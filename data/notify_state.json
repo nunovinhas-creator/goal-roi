@@ -7142,12 +7142,17 @@
    "state": "delivered"
   },
   "game|id:le-havre-vs-strasbourg-20261128|452d52d32c03": {
+   "attempt_id": "ac33552021ea44239491c66ad9bca350",
+   "attempt_utc": "2026-11-28T20:52:50+00:00",
+   "chars": 200,
    "created_utc": "2026-11-28T20:52:48+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "da657e2f8393a6cfe172396c925e0062f1d6791423771536650f2890d618fe98",
+   "state": "in_flight"
   },
   "game|id:le-havre-vs-strasbourg-20261128|93cc9ca44cab": {
    "attempt_id": "a6a0c73f534c4f6981ab255e658449ae",
@@ -10464,13 +10469,15 @@
    "attempt_utc": "2026-11-28T20:52:48+00:00",
    "chars": 205,
    "created_utc": "2026-11-28T20:52:48+00:00",
+   "done_utc": "2026-11-28T20:52:48+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "c6a732ebd98119c1c02d236249086ee03c57cab7843b18fba436b16bb872d326",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:real-madrid-vs-alaves-20261128|a7950ef4490a": {
    "attempt_id": "b6623689166a4106b37ff8cb0e966b95",
@@ -13648,7 +13655,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 867,
+  "delivered": 868,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-28T20:42:40+00:00",
@@ -14199,6 +14206,7 @@
   "2026-11-28T20:27:13+00:00|Real Madrid — Alaves|AH2(+0.5)": true,
   "2026-11-28T20:33:38+00:00|Real Madrid — Alaves|Draw": true,
   "2026-11-28T20:38:11+00:00|Le Havre — Strasbourg|Under 2.5": true,
+  "2026-11-28T20:42:39+00:00|Le Havre — Strasbourg|Over 2.5": true,
   "2026-11-28T20:46:52+00:00|Real Madrid — Alaves|AH1(-0.5)": true
  },
  "migrations": {
@@ -16015,6 +16023,9 @@
   "item|id:kyrgyzstan-vs-vietnam-20261117|1X2|2": {
    "at_utc": "2026-11-17T12:58:31+00:00"
   },
+  "item|id:le-havre-vs-strasbourg-20261128|Total Goals|Over 2.5": {
+   "at_utc": "2026-11-28T20:52:48+00:00"
+  },
   "item|id:le-havre-vs-strasbourg-20261128|Total Goals|Under 2.5": {
    "at_utc": "2026-11-28T20:42:40+00:00"
   },
@@ -17385,7 +17396,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1179,
+ "sent_total": 1180,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -19005,6 +19016,7 @@
   "2026-11-28T20:27:13+00:00|Real Madrid — Alaves|AH2(+0.5)",
   "2026-11-28T20:33:38+00:00|Real Madrid — Alaves|Draw",
   "2026-11-28T20:38:11+00:00|Le Havre — Strasbourg|Under 2.5",
+  "2026-11-28T20:42:39+00:00|Le Havre — Strasbourg|Over 2.5",
   "2026-11-28T20:46:52+00:00|Real Madrid — Alaves|AH1(-0.5)"
  ]
 }
