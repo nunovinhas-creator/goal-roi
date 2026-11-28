@@ -5112,13 +5112,15 @@
    "attempt_utc": "2026-11-28T18:28:14+00:00",
    "chars": 201,
    "created_utc": "2026-11-28T18:28:14+00:00",
+   "done_utc": "2026-11-28T18:28:14+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "c386fc32ce5f577dd1fedb4b74a8b731830509dc89332651f19161f9e0412c98",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:ferencvaros-vs-nk-celje-20261126|c138c8fbda85": {
    "attempt_id": "42f602291c444410afc38c31b09db611",
@@ -11915,12 +11917,17 @@
    "state": "delivered"
   },
   "game|id:torino-vs-lazio-20261128|ce35da898ec8": {
+   "attempt_id": "0b858ccdf5004a7ab16f89a0605cb7f9",
+   "attempt_utc": "2026-11-28T18:28:16+00:00",
+   "chars": 310,
    "created_utc": "2026-11-28T18:28:14+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "3223cfc6fdcd16e85ceda1922b91b2f565890fdc0cd899a4788df6ab76fb02f5",
+   "state": "in_flight"
   },
   "game|id:torino-vs-lazio-20261128|eee5365c4815": {
    "attempt_id": "01951c1f8cb7436c979ddc1eba4aee33",
@@ -13251,7 +13258,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 840,
+  "delivered": 841,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-28T18:21:39+00:00",
@@ -13771,6 +13778,8 @@
   "2026-11-28T17:30:00+00:00|Kruger United — Mamelodi Sundowns|Over 3": true,
   "2026-11-28T17:48:00+00:00|Real Madrid C — Salamanca CF UDS|Over 2.5": true,
   "2026-11-28T17:56:54+00:00|Ajel de Rufisque — US Ouakam|Over 6.5": true,
+  "2026-11-28T18:19:29+00:00|Torino — Lazio|Under 3.5": true,
+  "2026-11-28T18:21:37+00:00|Torino — Lazio|Over 3": true,
   "2026-11-28T18:22:32+00:00|FC Wil 1900 — Yverdon|Over 5": true
  },
  "migrations": {
@@ -13988,14 +13997,14 @@
   "Polymarket | Competição = liga & Dia = dia de semana & Momento = antes do jogo": 79,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": 93,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": 91,
-  "Polymarket | Competição = liga & Golos até ao sinal = 1 ou 2 & Número de apostas = várias": 29,
+  "Polymarket | Competição = liga & Golos até ao sinal = 1 ou 2 & Número de apostas = várias": 30,
   "Polymarket | Competição = liga & Minuto = 61 em diante": 31,
   "Polymarket | Competição = liga & Momento = antes do jogo": 102,
   "Polymarket | Competição = liga & Momento = antes do jogo & Quota de mercado = 80 % ou mais": 87,
   "Polymarket | Competição = liga & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 94,
   "Polymarket | Competição = liga & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 76,
-  "Polymarket | Competição = liga & Momento = durante o jogo": 79,
-  "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 62,
+  "Polymarket | Competição = liga & Momento = durante o jogo": 80,
+  "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 63,
   "Polymarket | Competição = liga & Número de apostas = uma": 85,
   "Polymarket | Competição = liga & Número de apostas = várias & Quota de mercado = menos de 80 %": 74,
   "Polymarket | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": 80,
@@ -14009,7 +14018,7 @@
   "Polymarket | Dia = dia de semana & Momento = antes do jogo & Quota de mercado = 80 % ou mais": 77,
   "Polymarket | Dia = dia de semana & Quota de mercado = 80 % ou mais": 88,
   "Polymarket | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos)": 31,
-  "Polymarket | Dia = fim de semana & Momento = durante o jogo & Número de apostas = várias": 34,
+  "Polymarket | Dia = fim de semana & Momento = durante o jogo & Número de apostas = várias": 35,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00": 117,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 28,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Valor da aposta = menos de 10 mil $": 46,
@@ -14028,7 +14037,7 @@
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 14,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo & Valor da aposta = menos de 10 mil $": 31,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = durante o jogo": 44,
-  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = durante o jogo & Número de apostas = várias": 38,
+  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = durante o jogo & Número de apostas = várias": 40,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Número de apostas = várias & Valor da aposta = menos de 10 mil $": 53,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 86,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = menos de 80 %": 59,
@@ -16637,6 +16646,12 @@
   "item|id:torino-vs-lazio-20261128|1x2|Lazio": {
    "at_utc": "2026-11-28T12:56:00+00:00"
   },
+  "item|id:torino-vs-lazio-20261128|Asian Total|Over 3": {
+   "at_utc": "2026-11-28T18:28:14+00:00"
+  },
+  "item|id:torino-vs-lazio-20261128|Asian Total|Under 3.5": {
+   "at_utc": "2026-11-28T18:28:14+00:00"
+  },
   "item|id:torreense-vs-celtic-20261126|Asian Total|Under 3": {
    "at_utc": "2026-11-26T19:14:59+00:00"
   },
@@ -16852,7 +16867,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1152,
+ "sent_total": 1153,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -18448,6 +18463,8 @@
   "2026-11-28T17:30:00+00:00|Kruger United — Mamelodi Sundowns|Over 3",
   "2026-11-28T17:48:00+00:00|Real Madrid C — Salamanca CF UDS|Over 2.5",
   "2026-11-28T17:56:54+00:00|Ajel de Rufisque — US Ouakam|Over 6.5",
+  "2026-11-28T18:19:29+00:00|Torino — Lazio|Under 3.5",
+  "2026-11-28T18:21:37+00:00|Torino — Lazio|Over 3",
   "2026-11-28T18:22:32+00:00|FC Wil 1900 — Yverdon|Over 5"
  ]
 }
