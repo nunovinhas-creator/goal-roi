@@ -5809,12 +5809,17 @@
    "state": "delivered"
   },
   "game|id:grasshopper-vs-basel-20261128|abc87d47b018": {
+   "attempt_id": "da7324555ed448ada790d4c7defb748f",
+   "attempt_utc": "2026-11-28T18:49:36+00:00",
+   "chars": 189,
    "created_utc": "2026-11-28T18:49:32+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "616a57b3af3d470eed5a58b22b73cf5cf230f38500c73c6f174c3faa0eb253d7",
+   "state": "in_flight"
   },
   "game|id:grassy-park-united-vs-kayamandi-20261120|e5ac5ecfbb87": {
    "attempt_utc": "2026-11-20T18:49:24+00:00",
@@ -6495,13 +6500,15 @@
    "attempt_utc": "2026-11-28T18:49:34+00:00",
    "chars": 201,
    "created_utc": "2026-11-28T18:49:32+00:00",
+   "done_utc": "2026-11-28T18:49:32+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "7c447940bf8ba8edba741841093da4ed05ccfe50e0a78ab5aad8801d8b9875e2",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:ipswich-vs-aston-villa-20261128|aa9718dd91ed": {
    "attempt_id": "a28da9006f2346a4b76c95f728fb403a",
@@ -13378,7 +13385,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 849,
+  "delivered": 850,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-28T18:42:36+00:00",
@@ -13907,6 +13914,7 @@
   "2026-11-28T18:35:21+00:00|Torino — Lazio|Under 3.5": true,
   "2026-11-28T18:37:52+00:00|Ipswich — Aston Villa|Over 4.5": true,
   "2026-11-28T18:38:26+00:00|Nice — Troyes|AH1(-0.5)": true,
+  "2026-11-28T18:40:50+00:00|Grasshopper — Basel|Under 2.5": true,
   "2026-11-28T18:42:56+00:00|Ipswich — Aston Villa|Under 4.5": true,
   "2026-11-28T18:45:07+00:00|Nice — Troyes|Under 2.5": true
  },
@@ -14126,7 +14134,7 @@
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": 93,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": 91,
   "Polymarket | Competição = liga & Golos até ao sinal = 1 ou 2 & Número de apostas = várias": 30,
-  "Polymarket | Competição = liga & Minuto = 61 em diante": 31,
+  "Polymarket | Competição = liga & Minuto = 61 em diante": 32,
   "Polymarket | Competição = liga & Momento = antes do jogo": 102,
   "Polymarket | Competição = liga & Momento = antes do jogo & Quota de mercado = 80 % ou mais": 87,
   "Polymarket | Competição = liga & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 94,
@@ -14185,6 +14193,7 @@
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Momento = antes do jogo & Valor da aposta = menos de 10 mil $": 26,
   "Polymarket | Hora (UTC) = noite & Momento = antes do jogo": 72,
   "Polymarket | Hora (UTC) = noite & Momento = antes do jogo & Número de apostas = várias": 64,
+  "Polymarket | Hora (UTC) = noite & Número de apostas = uma & Quota de mercado = menos de 80 %": 23,
   "Polymarket | Hora (UTC) = noite & Número de apostas = várias": 81,
   "Polymarket | Hora (UTC) = noite & Número de apostas = várias & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 69,
   "Polymarket | Hora (UTC) = tarde & Mercado = golos (mais/menos) & Número de apostas = várias": 47,
@@ -14202,7 +14211,7 @@
   "Polymarket | Mercado = outro mercado & Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não": 27,
   "Polymarket | Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = não": 83,
   "Polymarket | Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 48,
-  "Polymarket | Minuto = 61 em diante": 40,
+  "Polymarket | Minuto = 61 em diante": 41,
   "Polymarket | Minuto = 61 em diante & Número de apostas = várias": 27,
   "Polymarket | Minuto = 61 em diante & Valor da aposta = menos de 10 mil $": 27,
   "Polymarket | Momento = antes do jogo": 134,
@@ -15426,6 +15435,9 @@
   },
   "item|id:gomel-vs-bate-borisov-20261121|Asian Total|Over 3": {
    "at_utc": "2026-11-21T12:20:27+00:00"
+  },
+  "item|id:grasshopper-vs-basel-20261128|Asian Total|Under 2.5": {
+   "at_utc": "2026-11-28T18:49:32+00:00"
   },
   "item|id:grassy-park-united-vs-kayamandi-20261120|Asian Total|Over 2.5": {
    "at_utc": "2026-11-20T18:49:24+00:00"
@@ -17022,7 +17034,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1161,
+ "sent_total": 1162,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -18627,6 +18639,7 @@
   "2026-11-28T18:35:21+00:00|Torino — Lazio|Under 3.5",
   "2026-11-28T18:37:52+00:00|Ipswich — Aston Villa|Over 4.5",
   "2026-11-28T18:38:26+00:00|Nice — Troyes|AH1(-0.5)",
+  "2026-11-28T18:40:50+00:00|Grasshopper — Basel|Under 2.5",
   "2026-11-28T18:42:56+00:00|Ipswich — Aston Villa|Under 4.5",
   "2026-11-28T18:45:07+00:00|Nice — Troyes|Under 2.5"
  ]
