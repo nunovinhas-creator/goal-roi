@@ -7141,6 +7141,14 @@
    "sha256": "7b0068cb1b590190fc3c8d0ff2c8a01b8002974764a0435c41f08d562133f678",
    "state": "delivered"
   },
+  "game|id:le-havre-vs-strasbourg-20261128|452d52d32c03": {
+   "created_utc": "2026-11-28T20:52:48+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:le-havre-vs-strasbourg-20261128|93cc9ca44cab": {
    "attempt_id": "a6a0c73f534c4f6981ab255e658449ae",
    "attempt_utc": "2026-11-28T20:42:40+00:00",
@@ -10451,6 +10459,19 @@
    "sha256": "3a3fe9ea170acfa8d87baf92294634928a8664e0da6f8832229c864144668938",
    "state": "delivered"
   },
+  "game|id:real-madrid-vs-alaves-20261128|9b6471e7e70a": {
+   "attempt_id": "72815bfc2ad349cebcb8de1ecf73307c",
+   "attempt_utc": "2026-11-28T20:52:48+00:00",
+   "chars": 205,
+   "created_utc": "2026-11-28T20:52:48+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "c6a732ebd98119c1c02d236249086ee03c57cab7843b18fba436b16bb872d326",
+   "state": "in_flight"
+  },
   "game|id:real-madrid-vs-alaves-20261128|a7950ef4490a": {
    "attempt_id": "b6623689166a4106b37ff8cb0e966b95",
    "attempt_utc": "2026-11-28T14:44:26+00:00",
@@ -13634,10 +13655,10 @@
  "health": {
   "reference": {
    "bsd_results": 73,
-   "eligible": 3170,
+   "eligible": 3175,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 186,
-   "hypotheses": 18894,
+   "hypotheses": 18906,
    "settled_bets": 2412,
    "status_rules": "chronological_eprocess_v3",
    "statuses": 582,
@@ -14177,7 +14198,8 @@
   "2026-11-28T20:27:07+00:00|Lyon — Monaco|Over 3": true,
   "2026-11-28T20:27:13+00:00|Real Madrid — Alaves|AH2(+0.5)": true,
   "2026-11-28T20:33:38+00:00|Real Madrid — Alaves|Draw": true,
-  "2026-11-28T20:38:11+00:00|Le Havre — Strasbourg|Under 2.5": true
+  "2026-11-28T20:38:11+00:00|Le Havre — Strasbourg|Under 2.5": true,
+  "2026-11-28T20:46:52+00:00|Real Madrid — Alaves|AH1(-0.5)": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -14423,9 +14445,10 @@
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": 93,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos) & Momento = antes do jogo": 80,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos) & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 79,
+  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Momento = durante o jogo": 30,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Quota de mercado = menos de 80 %": 55,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = não": 24,
-  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = sim": 60,
+  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = sim": 61,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Valor da aposta = menos de 10 mil $": 48,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": 42,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo & Número de apostas = várias": 87,
@@ -14435,7 +14458,7 @@
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 14,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo & Valor da aposta = menos de 10 mil $": 31,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = durante o jogo": 44,
-  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = durante o jogo & Número de apostas = várias": 40,
+  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = durante o jogo & Número de apostas = várias": 41,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Número de apostas = várias & Valor da aposta = menos de 10 mil $": 53,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 86,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = menos de 80 %": 59,
@@ -16727,6 +16750,9 @@
   "item|id:real-madrid-vs-alaves-20261128|Half Time Result|Draw": {
    "at_utc": "2026-11-28T20:42:40+00:00"
   },
+  "item|id:real-madrid-vs-alaves-20261128|Polymarket|AH1(-0.5)": {
+   "at_utc": "2026-11-28T20:52:48+00:00"
+  },
   "item|id:real-madrid-vs-alaves-20261128|Polymarket|AH2(+0.5)": {
    "at_utc": "2026-11-28T20:42:40+00:00"
   },
@@ -18978,6 +19004,7 @@
   "2026-11-28T20:27:07+00:00|Lyon — Monaco|Over 3",
   "2026-11-28T20:27:13+00:00|Real Madrid — Alaves|AH2(+0.5)",
   "2026-11-28T20:33:38+00:00|Real Madrid — Alaves|Draw",
-  "2026-11-28T20:38:11+00:00|Le Havre — Strasbourg|Under 2.5"
+  "2026-11-28T20:38:11+00:00|Le Havre — Strasbourg|Under 2.5",
+  "2026-11-28T20:46:52+00:00|Real Madrid — Alaves|AH1(-0.5)"
  ]
 }
