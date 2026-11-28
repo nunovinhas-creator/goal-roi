@@ -3462,13 +3462,15 @@
    "attempt_utc": "2026-11-28T21:21:59+00:00",
    "chars": 208,
    "created_utc": "2026-11-28T21:21:59+00:00",
+   "done_utc": "2026-11-28T21:21:59+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "4fb6a7aad0853385aac77ea8bcbb34820fe9daf4d42edcffbf073ff074eaf3d5",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:cd-suchitepequez-vs-antigua-gfc-20261116|141494be87b9": {
    "attempt_utc": "2026-11-17T12:58:31+00:00",
@@ -7170,12 +7172,17 @@
    "state": "delivered"
   },
   "game|id:le-havre-vs-strasbourg-20261128|1f4bb5970686": {
+   "attempt_id": "1149801c1bf44f7ba9633b22b5c022f7",
+   "attempt_utc": "2026-11-28T21:22:00+00:00",
+   "chars": 310,
    "created_utc": "2026-11-28T21:21:59+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "468d7fa3d51f2657342d44ba5ebd0966e7ccd014f8e886fdce91f305f9b2aed6",
+   "state": "in_flight"
   },
   "game|id:le-havre-vs-strasbourg-20261128|452d52d32c03": {
    "attempt_id": "ac33552021ea44239491c66ad9bca350",
@@ -13723,7 +13730,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 872,
+  "delivered": 873,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-28T21:14:13+00:00",
@@ -14280,6 +14287,8 @@
   "2026-11-28T20:54:58+00:00|Real Madrid — Alaves|Deportivo Alaves (0.5)": true,
   "2026-11-28T21:08:03+00:00|Inter Milan — Genoa|Over 5": true,
   "2026-11-28T21:10:21+00:00|Le Havre — Strasbourg|AH1(+1.5)": true,
+  "2026-11-28T21:12:19+00:00|Le Havre — Strasbourg|AH1(+2.5)": true,
+  "2026-11-28T21:14:18+00:00|Le Havre — Strasbourg|Over 3": true,
   "2026-11-28T21:18:45+00:00|CD Extremadura — Cacereno|Over 4": true
  },
  "migrations": {
@@ -14499,7 +14508,7 @@
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": 93,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": 91,
   "Polymarket | Competição = liga & Golos até ao sinal = 1 ou 2 & Número de apostas = várias": 31,
-  "Polymarket | Competição = liga & Minuto = 61 em diante": 32,
+  "Polymarket | Competição = liga & Minuto = 61 em diante": 33,
   "Polymarket | Competição = liga & Momento = antes do jogo": 102,
   "Polymarket | Competição = liga & Momento = antes do jogo & Quota de mercado = 80 % ou mais": 87,
   "Polymarket | Competição = liga & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 94,
@@ -14577,8 +14586,8 @@
   "Polymarket | Mercado = outro mercado & Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não": 27,
   "Polymarket | Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = não": 83,
   "Polymarket | Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 48,
-  "Polymarket | Minuto = 61 em diante": 41,
-  "Polymarket | Minuto = 61 em diante & Número de apostas = várias": 28,
+  "Polymarket | Minuto = 61 em diante": 42,
+  "Polymarket | Minuto = 61 em diante & Número de apostas = várias": 29,
   "Polymarket | Minuto = 61 em diante & Valor da aposta = menos de 10 mil $": 27,
   "Polymarket | Momento = antes do jogo": 134,
   "Polymarket | Momento = antes do jogo & Número de apostas = uma": 80,
@@ -16102,8 +16111,14 @@
   "item|id:kyrgyzstan-vs-vietnam-20261117|1X2|2": {
    "at_utc": "2026-11-17T12:58:31+00:00"
   },
+  "item|id:le-havre-vs-strasbourg-20261128|Asian Total|Over 3": {
+   "at_utc": "2026-11-28T21:21:59+00:00"
+  },
   "item|id:le-havre-vs-strasbourg-20261128|Polymarket|AH1(+1.5)": {
    "at_utc": "2026-11-28T21:14:13+00:00"
+  },
+  "item|id:le-havre-vs-strasbourg-20261128|Polymarket|AH1(+2.5)": {
+   "at_utc": "2026-11-28T21:21:59+00:00"
   },
   "item|id:le-havre-vs-strasbourg-20261128|Total Goals|Over 2.5": {
    "at_utc": "2026-11-28T20:52:48+00:00"
@@ -17484,7 +17499,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1184,
+ "sent_total": 1185,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -19110,6 +19125,8 @@
   "2026-11-28T20:54:58+00:00|Real Madrid — Alaves|Deportivo Alaves (0.5)",
   "2026-11-28T21:08:03+00:00|Inter Milan — Genoa|Over 5",
   "2026-11-28T21:10:21+00:00|Le Havre — Strasbourg|AH1(+1.5)",
+  "2026-11-28T21:12:19+00:00|Le Havre — Strasbourg|AH1(+2.5)",
+  "2026-11-28T21:14:18+00:00|Le Havre — Strasbourg|Over 3",
   "2026-11-28T21:18:45+00:00|CD Extremadura — Cacereno|Over 4"
  ]
 }
