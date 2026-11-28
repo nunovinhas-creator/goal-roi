@@ -6378,12 +6378,17 @@
    "state": "delivered"
   },
   "game|id:inter-milan-vs-genoa-20261128|1a3110b235ef": {
+   "attempt_id": "d137629bc13d4233a7f40773fa3f6aca",
+   "attempt_utc": "2026-11-28T21:14:14+00:00",
+   "chars": 212,
    "created_utc": "2026-11-28T21:14:13+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "3a108909880d11ac1837d0afdea52a2d2e3bcbe6911646926734d362524ad30d",
+   "state": "in_flight"
   },
   "game|id:inter-milan-vs-genoa-20261128|3a75fa2e0c64": {
    "attempt_id": "0dbaa226f17a48afaea7061f9d4e087c",
@@ -7184,13 +7189,15 @@
    "attempt_utc": "2026-11-28T21:14:13+00:00",
    "chars": 207,
    "created_utc": "2026-11-28T21:14:13+00:00",
+   "done_utc": "2026-11-28T21:14:13+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "a25430d9543184fb92491253a0adc4d38a6d91531da7926159abf5b3773b5fae",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:le-mans-vs-lille-20261128|d6a67f0d9afd": {
    "attempt_id": "d5c6cb6b785a4c8e919bb8210e9ca53d",
@@ -13693,7 +13700,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 870,
+  "delivered": 871,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-28T21:07:32+00:00",
@@ -14248,6 +14255,7 @@
   "2026-11-28T20:46:52+00:00|Real Madrid — Alaves|AH1(-0.5)": true,
   "2026-11-28T20:48:57+00:00|Real Madrid — Alaves|Deportivo Alaves": true,
   "2026-11-28T20:54:58+00:00|Real Madrid — Alaves|Deportivo Alaves (0.5)": true,
+  "2026-11-28T21:08:03+00:00|Inter Milan — Genoa|Over 5": true,
   "2026-11-28T21:10:21+00:00|Le Havre — Strasbourg|AH1(+1.5)": true
  },
  "migrations": {
@@ -15905,6 +15913,9 @@
   "item|id:inter-milan-vs-genoa-20261128|Asian Handicap|Inter (-2)": {
    "at_utc": "2026-11-28T18:56:24+00:00"
   },
+  "item|id:inter-milan-vs-genoa-20261128|Asian Total|Over 5": {
+   "at_utc": "2026-11-28T21:14:13+00:00"
+  },
   "item|id:inter-milan-vs-stuttgart-20261125|Asian Handicap|Inter (-1.75)": {
    "at_utc": "2026-11-25T18:56:20+00:00"
   },
@@ -17446,7 +17457,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1182,
+ "sent_total": 1183,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -19070,6 +19081,7 @@
   "2026-11-28T20:46:52+00:00|Real Madrid — Alaves|AH1(-0.5)",
   "2026-11-28T20:48:57+00:00|Real Madrid — Alaves|Deportivo Alaves",
   "2026-11-28T20:54:58+00:00|Real Madrid — Alaves|Deportivo Alaves (0.5)",
+  "2026-11-28T21:08:03+00:00|Inter Milan — Genoa|Over 5",
   "2026-11-28T21:10:21+00:00|Le Havre — Strasbourg|AH1(+1.5)"
  ]
 }
