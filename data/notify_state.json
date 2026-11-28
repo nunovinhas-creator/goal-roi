@@ -4791,12 +4791,17 @@
    "state": "delivered"
   },
   "game|id:eibar-vs-burgos-20261128|df353b86dbb6": {
+   "attempt_id": "c595ec5668a94408999331d65587047e",
+   "attempt_utc": "2026-11-28T18:42:41+00:00",
+   "chars": 180,
    "created_utc": "2026-11-28T18:42:36+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "c9a890dbe8f7c1237aa79b64d179bedb68462353488f5ba99edba716a703360e",
+   "state": "in_flight"
   },
   "game|id:eintracht-frankfurt-vs-hoffenheim-20261121|6549a4338226": {
    "attempt_utc": "2026-11-19T12:53:18+00:00",
@@ -11981,13 +11986,15 @@
    "attempt_utc": "2026-11-28T18:42:39+00:00",
    "chars": 199,
    "created_utc": "2026-11-28T18:42:36+00:00",
+   "done_utc": "2026-11-28T18:42:36+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "4d432dbc166bca7e1ac1e2ba4e4543e5bd392aa743adec8c649020b3cb74db51",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:torino-vs-lazio-20261128|ce35da898ec8": {
    "attempt_id": "0b858ccdf5004a7ab16f89a0605cb7f9",
@@ -13333,7 +13340,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 846,
+  "delivered": 847,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-28T18:36:11+00:00",
@@ -13858,6 +13865,7 @@
   "2026-11-28T18:21:37+00:00|Torino — Lazio|Over 3": true,
   "2026-11-28T18:22:32+00:00|FC Wil 1900 — Yverdon|Over 5": true,
   "2026-11-28T18:33:07+00:00|Le Mans — Lille|AH1(+0.5)": true,
+  "2026-11-28T18:35:07+00:00|Eibar — Burgos|Over 2.75": true,
   "2026-11-28T18:35:21+00:00|Torino — Lazio|Under 3.5": true,
   "2026-11-28T18:37:52+00:00|Ipswich — Aston Villa|Over 4.5": true,
   "2026-11-28T18:38:26+00:00|Nice — Troyes|AH1(-0.5)": true
@@ -14070,9 +14078,9 @@
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": 31,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte": 45,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": 97,
-  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": 41,
+  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": 45,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Ritmo indicado pelo bot = menos de 90": 33,
-  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 119,
+  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 123,
   "Jogo aberto | Ritmo indicado pelo bot = menos de 90": 86,
   "Polymarket | Competição = liga & Dia = dia de semana & Momento = antes do jogo": 79,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": 93,
@@ -15138,6 +15146,9 @@
   },
   "item|id:egypt-stars-vs-sila-20261125|Asian Total|Over 5.5": {
    "at_utc": "2026-11-25T14:04:41+00:00"
+  },
+  "item|id:eibar-vs-burgos-20261128|Asian Total|Over 2.75": {
+   "at_utc": "2026-11-28T18:42:36+00:00"
   },
   "item|id:eintracht-frankfurt-vs-hoffenheim-20261121|1x2|Eintracht Frankfurt": {
    "at_utc": "2026-11-19T12:53:18+00:00"
@@ -16965,7 +16976,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1158,
+ "sent_total": 1159,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -18566,6 +18577,7 @@
   "2026-11-28T18:21:37+00:00|Torino — Lazio|Over 3",
   "2026-11-28T18:22:32+00:00|FC Wil 1900 — Yverdon|Over 5",
   "2026-11-28T18:33:07+00:00|Le Mans — Lille|AH1(+0.5)",
+  "2026-11-28T18:35:07+00:00|Eibar — Burgos|Over 2.75",
   "2026-11-28T18:35:21+00:00|Torino — Lazio|Under 3.5",
   "2026-11-28T18:37:52+00:00|Ipswich — Aston Villa|Over 4.5",
   "2026-11-28T18:38:26+00:00|Nice — Troyes|AH1(-0.5)"
