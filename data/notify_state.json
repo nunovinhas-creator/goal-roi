@@ -6347,6 +6347,19 @@
    "sha256": "de084affeb9577fd46db0d4df404709a210e30f9315953f65e15ba58366ade6c",
    "state": "delivered"
   },
+  "game|id:inter-milan-vs-genoa-20261128|3a75fa2e0c64": {
+   "attempt_id": "0dbaa226f17a48afaea7061f9d4e087c",
+   "attempt_utc": "2026-11-28T18:56:24+00:00",
+   "chars": 199,
+   "created_utc": "2026-11-28T18:56:24+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "462548a131bd78604eecdb62e5781e70e1a5c5011fe6974d1b2e8c858c347aef",
+   "state": "in_flight"
+  },
   "game|id:inter-milan-vs-stuttgart-20261125|0477c0cdeb7e": {
    "attempt_id": "db93b991143a48f8a28fff6a14a00dba",
    "attempt_utc": "2026-11-25T18:56:23+00:00",
@@ -13394,10 +13407,10 @@
  "health": {
   "reference": {
    "bsd_results": 72,
-   "eligible": 3116,
+   "eligible": 3122,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 185,
-   "hypotheses": 18694,
+   "hypotheses": 18709,
    "settled_bets": 2363,
    "status_rules": "chronological_eprocess_v3",
    "statuses": 589,
@@ -13918,7 +13931,8 @@
   "2026-11-28T18:38:26+00:00|Nice — Troyes|AH1(-0.5)": true,
   "2026-11-28T18:40:50+00:00|Grasshopper — Basel|Under 2.5": true,
   "2026-11-28T18:42:56+00:00|Ipswich — Aston Villa|Under 4.5": true,
-  "2026-11-28T18:45:07+00:00|Nice — Troyes|Under 2.5": true
+  "2026-11-28T18:45:07+00:00|Nice — Troyes|Under 2.5": true,
+  "2026-11-28T18:53:51+00:00|Inter Milan — Genoa|Inter (-2)": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -14255,8 +14269,9 @@
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00": 65,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite": 24,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 44,
-  "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 53,
-  "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 27,
+  "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 37,
+  "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 56,
+  "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 28,
   "Stake | Competição = liga & Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não": 39,
   "Stake | Competição = liga & Mercado = outros mercados": 91,
   "Stake | Competição = liga & Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 69,
@@ -14299,12 +14314,13 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": 22,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Valor da aposta = menos de 10 mil $": 19,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 55,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 43,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 46,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": 26,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 43,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 19,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 65,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 68,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim": 38,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 31,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 32,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": 45,
   "Stake | Golos até ao sinal = nenhum & Momento do aviso = até 45 min depois do início": 32,
   "Stake | Golos até ao sinal = nenhum & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 29,
@@ -15557,6 +15573,9 @@
   },
   "item|id:inter-milan-u19-vs-stuttgart-u19-20261125|Asian Total|Over 4": {
    "at_utc": "2026-11-25T15:27:08+00:00"
+  },
+  "item|id:inter-milan-vs-genoa-20261128|Asian Handicap|Inter (-2)": {
+   "at_utc": "2026-11-28T18:56:24+00:00"
   },
   "item|id:inter-milan-vs-stuttgart-20261125|Asian Handicap|Inter (-1.75)": {
    "at_utc": "2026-11-25T18:56:20+00:00"
@@ -18643,6 +18662,7 @@
   "2026-11-28T18:38:26+00:00|Nice — Troyes|AH1(-0.5)",
   "2026-11-28T18:40:50+00:00|Grasshopper — Basel|Under 2.5",
   "2026-11-28T18:42:56+00:00|Ipswich — Aston Villa|Under 4.5",
-  "2026-11-28T18:45:07+00:00|Nice — Troyes|Under 2.5"
+  "2026-11-28T18:45:07+00:00|Nice — Troyes|Under 2.5",
+  "2026-11-28T18:53:51+00:00|Inter Milan — Genoa|Inter (-2)"
  ]
 }
