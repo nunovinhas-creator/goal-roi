@@ -7784,12 +7784,17 @@
    "state": "delivered"
   },
   "game|id:lyon-vs-monaco-20261129|18f8ee39b197": {
+   "attempt_id": "1b3d6cdba70842ab95fb2cf4ffed2945",
+   "attempt_utc": "2026-11-28T20:42:44+00:00",
+   "chars": 267,
    "created_utc": "2026-11-28T20:42:40+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "75d4ee6dc4669184c2f48ac7cf76e3e33ec7bd0d5623c8f4edfeee918199a50d",
+   "state": "in_flight"
   },
   "game|id:macarthur-fc-vs-melbourne-city-20261127|6e6d3a511997": {
    "attempt_id": "9e28f35b0c974f4da4771dcced097910",
@@ -10457,13 +10462,15 @@
    "attempt_utc": "2026-11-28T20:42:42+00:00",
    "chars": 383,
    "created_utc": "2026-11-28T20:42:40+00:00",
+   "done_utc": "2026-11-28T20:42:40+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "262926de7b3619165ef56337a312ffa41ae5d24b88299c831d12a85a8810e718",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:real-madrid-vs-celta-vigo-20261121|0b6867c7795a": {
    "attempt_utc": "2026-11-21T20:41:21+00:00",
@@ -13604,7 +13611,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 863,
+  "delivered": 864,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-28T19:39:22+00:00",
@@ -14148,6 +14155,8 @@
   "2026-11-28T19:25:28+00:00|Vitoria Guimaraes — Estrela Amadora|Over 2.5": true,
   "2026-11-28T19:29:58+00:00|Viseu — Alverca|Over 2.75": true,
   "2026-11-28T20:15:36+00:00|Real Madrid — Alaves|Under 3.5": true,
+  "2026-11-28T20:27:06+00:00|Lyon — Monaco|Over 2.75": true,
+  "2026-11-28T20:27:07+00:00|Lyon — Monaco|Over 3": true,
   "2026-11-28T20:27:13+00:00|Real Madrid — Alaves|AH2(+0.5)": true,
   "2026-11-28T20:33:38+00:00|Real Madrid — Alaves|Draw": true,
   "2026-11-28T20:38:11+00:00|Le Havre — Strasbourg|Under 2.5": true
@@ -14492,7 +14501,7 @@
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 56,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 28,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": 36,
-  "Stake | Competição = liga & Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não": 39,
+  "Stake | Competição = liga & Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não": 41,
   "Stake | Competição = liga & Mercado = outros mercados": 91,
   "Stake | Competição = liga & Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 69,
   "Stake | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 75,
@@ -14538,6 +14547,7 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 46,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": 26,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 44,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 25,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 19,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 68,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim": 41,
@@ -16093,6 +16103,12 @@
   "item|id:lyon-vs-lillestrom-20261126|Asian Total|Over 1.5": {
    "at_utc": "2026-11-26T21:02:41+00:00"
   },
+  "item|id:lyon-vs-monaco-20261129|Asian Total|Over 2.75": {
+   "at_utc": "2026-11-28T20:42:40+00:00"
+  },
+  "item|id:lyon-vs-monaco-20261129|Asian Total|Over 3": {
+   "at_utc": "2026-11-28T20:42:40+00:00"
+  },
   "item|id:macarthur-fc-vs-melbourne-city-20261127|1X2|2": {
    "at_utc": "2026-11-27T07:51:16+00:00"
   },
@@ -17319,7 +17335,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1175,
+ "sent_total": 1176,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -18932,6 +18948,8 @@
   "2026-11-28T19:25:28+00:00|Vitoria Guimaraes — Estrela Amadora|Over 2.5",
   "2026-11-28T19:29:58+00:00|Viseu — Alverca|Over 2.75",
   "2026-11-28T20:15:36+00:00|Real Madrid — Alaves|Under 3.5",
+  "2026-11-28T20:27:06+00:00|Lyon — Monaco|Over 2.75",
+  "2026-11-28T20:27:07+00:00|Lyon — Monaco|Over 3",
   "2026-11-28T20:27:13+00:00|Real Madrid — Alaves|AH2(+0.5)",
   "2026-11-28T20:33:38+00:00|Real Madrid — Alaves|Draw",
   "2026-11-28T20:38:11+00:00|Le Havre — Strasbourg|Under 2.5"
