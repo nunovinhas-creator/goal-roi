@@ -7139,13 +7139,15 @@
    "attempt_utc": "2026-11-28T20:42:40+00:00",
    "chars": 198,
    "created_utc": "2026-11-28T20:42:40+00:00",
+   "done_utc": "2026-11-28T20:42:40+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "ac8da991cc7328cb1cef8211157fad4ccbeefdd53a4e81d27a634aefd11f0d4a",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:le-mans-vs-lille-20261128|d6a67f0d9afd": {
    "attempt_id": "d5c6cb6b785a4c8e919bb8210e9ca53d",
@@ -10451,12 +10453,17 @@
    "state": "delivered"
   },
   "game|id:real-madrid-vs-alaves-20261128|bdd3f11ad857": {
+   "attempt_id": "ef012a15dd0a44dbaf40dc020abcc522",
+   "attempt_utc": "2026-11-28T20:42:42+00:00",
+   "chars": 383,
    "created_utc": "2026-11-28T20:42:40+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "262926de7b3619165ef56337a312ffa41ae5d24b88299c831d12a85a8810e718",
+   "state": "in_flight"
   },
   "game|id:real-madrid-vs-celta-vigo-20261121|0b6867c7795a": {
    "attempt_utc": "2026-11-21T20:41:21+00:00",
@@ -13597,7 +13604,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 862,
+  "delivered": 863,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-28T19:39:22+00:00",
@@ -14140,6 +14147,9 @@
   "2026-11-28T19:24:57+00:00|CE Europa — Villarreal B|Over 3": true,
   "2026-11-28T19:25:28+00:00|Vitoria Guimaraes — Estrela Amadora|Over 2.5": true,
   "2026-11-28T19:29:58+00:00|Viseu — Alverca|Over 2.75": true,
+  "2026-11-28T20:15:36+00:00|Real Madrid — Alaves|Under 3.5": true,
+  "2026-11-28T20:27:13+00:00|Real Madrid — Alaves|AH2(+0.5)": true,
+  "2026-11-28T20:33:38+00:00|Real Madrid — Alaves|Draw": true,
   "2026-11-28T20:38:11+00:00|Le Havre — Strasbourg|Under 2.5": true
  },
  "migrations": {
@@ -14358,14 +14368,14 @@
   "Polymarket | Competição = liga & Dia = dia de semana & Momento = antes do jogo": 79,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": 93,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": 91,
-  "Polymarket | Competição = liga & Golos até ao sinal = 1 ou 2 & Número de apostas = várias": 30,
+  "Polymarket | Competição = liga & Golos até ao sinal = 1 ou 2 & Número de apostas = várias": 31,
   "Polymarket | Competição = liga & Minuto = 61 em diante": 32,
   "Polymarket | Competição = liga & Momento = antes do jogo": 102,
   "Polymarket | Competição = liga & Momento = antes do jogo & Quota de mercado = 80 % ou mais": 87,
   "Polymarket | Competição = liga & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 94,
   "Polymarket | Competição = liga & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 76,
-  "Polymarket | Competição = liga & Momento = durante o jogo": 80,
-  "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 63,
+  "Polymarket | Competição = liga & Momento = durante o jogo": 82,
+  "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 65,
   "Polymarket | Competição = liga & Número de apostas = uma": 85,
   "Polymarket | Competição = liga & Número de apostas = várias & Quota de mercado = menos de 80 %": 74,
   "Polymarket | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": 80,
@@ -14379,7 +14389,7 @@
   "Polymarket | Dia = dia de semana & Momento = antes do jogo & Quota de mercado = 80 % ou mais": 77,
   "Polymarket | Dia = dia de semana & Quota de mercado = 80 % ou mais": 88,
   "Polymarket | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos)": 35,
-  "Polymarket | Dia = fim de semana & Momento = durante o jogo & Número de apostas = várias": 35,
+  "Polymarket | Dia = fim de semana & Momento = durante o jogo & Número de apostas = várias": 37,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00": 117,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 28,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Valor da aposta = menos de 10 mil $": 46,
@@ -14535,14 +14545,14 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 32,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": 46,
   "Stake | Golos até ao sinal = nenhum & Momento do aviso = até 45 min depois do início": 32,
-  "Stake | Golos até ao sinal = nenhum & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 29,
+  "Stake | Golos até ao sinal = nenhum & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 31,
   "Stake | Hora (UTC) = noite & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 36,
   "Stake | Hora (UTC) = noite & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 22,
   "Stake | Hora (UTC) = noite & Número de apostas = uma": 35,
   "Stake | Hora (UTC) = noite & Valor da aposta = menos de 10 mil $": 38,
   "Stake | Hora (UTC) = tarde": 80,
   "Stake | Marcador no momento = empatado & Momento do aviso = até 45 min depois do início": 33,
-  "Stake | Marcador no momento = empatado & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 38,
+  "Stake | Marcador no momento = empatado & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 39,
   "Stake | Mercado = golos (total asiático) & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não": 51,
   "Stake | Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 23,
   "Stake | Mercado = outros mercados": 108,
@@ -16677,8 +16687,17 @@
   "item|id:real-madrid-vs-alaves-20261128|Asian Handicap|Deportivo Alaves (2.5)": {
    "at_utc": "2026-11-28T04:54:26+00:00"
   },
+  "item|id:real-madrid-vs-alaves-20261128|Half Time Result|Draw": {
+   "at_utc": "2026-11-28T20:42:40+00:00"
+  },
+  "item|id:real-madrid-vs-alaves-20261128|Polymarket|AH2(+0.5)": {
+   "at_utc": "2026-11-28T20:42:40+00:00"
+  },
   "item|id:real-madrid-vs-alaves-20261128|Polymarket|AH2(+2.5)": {
    "at_utc": "2026-11-28T14:44:26+00:00"
+  },
+  "item|id:real-madrid-vs-alaves-20261128|Total Goals|Under 3.5": {
+   "at_utc": "2026-11-28T20:42:40+00:00"
   },
   "item|id:real-madrid-vs-celta-vigo-20261121|1st Half - Asian Total|Under 1.5": {
    "at_utc": "2026-11-21T20:46:58+00:00"
@@ -17300,7 +17319,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1174,
+ "sent_total": 1175,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -18912,6 +18931,9 @@
   "2026-11-28T19:24:57+00:00|CE Europa — Villarreal B|Over 3",
   "2026-11-28T19:25:28+00:00|Vitoria Guimaraes — Estrela Amadora|Over 2.5",
   "2026-11-28T19:29:58+00:00|Viseu — Alverca|Over 2.75",
+  "2026-11-28T20:15:36+00:00|Real Madrid — Alaves|Under 3.5",
+  "2026-11-28T20:27:13+00:00|Real Madrid — Alaves|AH2(+0.5)",
+  "2026-11-28T20:33:38+00:00|Real Madrid — Alaves|Draw",
   "2026-11-28T20:38:11+00:00|Le Havre — Strasbourg|Under 2.5"
  ]
 }
