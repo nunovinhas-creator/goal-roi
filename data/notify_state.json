@@ -1754,13 +1754,15 @@
    "attempt_utc": "2026-11-29T09:19:48+00:00",
    "chars": 288,
    "created_utc": "2026-11-29T09:19:41+00:00",
+   "done_utc": "2026-11-29T09:19:41+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "c82f753ca6f0ac6b56f7cff70b0a2936f939077d7a8343d56af29859678ed81c",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:arsenal-vs-manchester-city-20261129|493b895f5178": {
    "attempt_id": "e1bf860e89684a0c854ff2c295335140",
@@ -11085,12 +11087,17 @@
    "state": "delivered"
   },
   "game|id:roma-vs-monza-20261129|cc4b3dc210df": {
+   "attempt_id": "bff7c03ab52c42449d1edd1abdb3dcc3",
+   "attempt_utc": "2026-11-29T09:19:50+00:00",
+   "chars": 177,
    "created_utc": "2026-11-29T09:19:41+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "786e35df9b03b325eebd12bd336f490243824f3069ab07fafbcc84682da99123",
+   "state": "in_flight"
   },
   "game|id:rostov-vs-kryliya-sovetov-20261120|d06703b301a3": {
    "attempt_utc": "2026-11-20T16:19:30+00:00",
@@ -13918,7 +13925,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 885,
+  "delivered": 886,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-29T03:12:03+00:00",
@@ -14488,6 +14495,7 @@
   "2026-11-29T02:29:09+00:00|Atlas — Toluca|Over 3": true,
   "2026-11-29T03:03:23+00:00|Los Angeles — St. Louis City SC|Over 4": true,
   "2026-11-29T06:24:15+00:00|Arsenal — Manchester City|AH2(+0.5)": true,
+  "2026-11-29T06:51:22+00:00|Roma — Monza|Over 4": true,
   "2026-11-29T08:05:16+00:00|Arsenal — Manchester City|BTTS: Yes": true,
   "2026-11-29T08:14:43+00:00|Fortuna Sittard — SC Heerenveen|Heerenveen": true,
   "2026-11-29T08:14:53+00:00|Sunderland — Tottenham|AH1(+0.5)": true,
@@ -14833,7 +14841,7 @@
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 48,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 42,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 59,
-  "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 28,
+  "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 31,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": 38,
   "Stake | Competição = liga & Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não": 43,
   "Stake | Competição = liga & Mercado = outros mercados": 91,
@@ -14881,12 +14889,12 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 47,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": 26,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 48,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 25,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 28,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 19,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 71,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim": 41,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": 39,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 32,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 35,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": 48,
   "Stake | Golos até ao sinal = nenhum & Momento do aviso = até 45 min depois do início": 32,
   "Stake | Golos até ao sinal = nenhum & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 31,
@@ -17200,6 +17208,9 @@
   "item|id:roan-united-vs-mufulira-wanderers-20261125|Asian Total|Over 3": {
    "at_utc": "2026-11-25T13:51:09+00:00"
   },
+  "item|id:roma-vs-monza-20261129|Asian Total|Over 4": {
+   "at_utc": "2026-11-29T09:19:41+00:00"
+  },
   "item|id:rostov-vs-kryliya-sovetov-20261120|1x2|Rostov": {
    "at_utc": "2026-11-20T16:19:30+00:00"
   },
@@ -17745,7 +17756,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1197,
+ "sent_total": 1198,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -19376,6 +19387,7 @@
   "2026-11-29T02:29:09+00:00|Atlas — Toluca|Over 3",
   "2026-11-29T03:03:23+00:00|Los Angeles — St. Louis City SC|Over 4",
   "2026-11-29T06:24:15+00:00|Arsenal — Manchester City|AH2(+0.5)",
+  "2026-11-29T06:51:22+00:00|Roma — Monza|Over 4",
   "2026-11-29T08:05:16+00:00|Arsenal — Manchester City|BTTS: Yes",
   "2026-11-29T08:14:43+00:00|Fortuna Sittard — SC Heerenveen|Heerenveen",
   "2026-11-29T08:14:53+00:00|Sunderland — Tottenham|AH1(+0.5)",
