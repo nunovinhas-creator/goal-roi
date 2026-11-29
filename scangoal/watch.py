@@ -123,6 +123,15 @@ async def rounds(read, on_new, sleep=asyncio.sleep, clock=time.monotonic, total=
     return done
 
 
+def write_report(path, rep):
+    """Grava o relatório no MESMO formato de `python -m scangoal.report` (indent=1). Com formatos diferentes (uma linha
+    aqui, indentado na recolha completa), cada recolha regravava o ficheiro inteiro e o Git não aproveitava as diferenças:
+    ~110 KB por versão em vez de ~13 KB (medido a 29/11/2026 com versões reais, depois de git gc)."""
+    temporary = path.with_suffix('.tmp')
+    temporary.write_text(json.dumps(rep, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    temporary.replace(path)
+
+
 def refresh(publisher=None):
     """Relatório e avisos, como os passos da recolha completa."""
     from . import notify, report, stake_alerts
@@ -131,7 +140,7 @@ def refresh(publisher=None):
     docs = pathlib.Path('docs')
     rep = report.build(docs / 'bets.csv' if docs.is_dir() else None, register=True)
     out = data_dir() / 'report.json'
-    reader.write_json(out, rep)
+    write_report(out, rep)
     if docs.is_dir():
         target = docs / 'report.json'
         temporary = target.with_suffix('.tmp')
