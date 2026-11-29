@@ -18,6 +18,8 @@ INCIDENT_ID = re.compile(r'[0-9a-f]{32}')
 GIT_SHA = re.compile(r'[0-9a-f]{40}')
 OUTCOMES = {'confirmed', 'rejected', 'uncertain'}
 MAX_CAS_ATTEMPTS = 4
+READ_ATTEMPTS = 5          # leituras de ls-remote quando as duas referências divergem a meio de um push atómico
+READ_BACKOFF = 0.2         # segundos; espera crescente entre leituras (no máximo 2 s no total)
 
 
 class StateUnavailable(RuntimeError):
@@ -107,7 +109,7 @@ class GitState:
             raise StateUnavailable('incident Git operation failed')
         return result
 
-    def read(self):
+    def refs(self):
         found = self.git('ls-remote', '--exit-code', 'origin', REF, WITNESS, allow_failure=True)
         if found.returncode:
             raise StateUnavailable('incident refs missing or inaccessible')
@@ -117,7 +119,20 @@ class GitState:
             if len(fields) != 2 or not GIT_SHA.fullmatch(fields[0]) or fields[1] in refs:
                 raise StateUnavailable('invalid incident refs')
             refs[fields[1]] = fields[0]
-        if set(refs) != {REF, WITNESS} or refs[REF] != refs[WITNESS]:
+        return refs
+
+    def read(self, sleep=time.sleep):
+        # Um push --atomic atualiza as duas referências numa transação, mas quem lê a meio pode ver uma já nova e a outra
+        # ainda antiga. Divergência com as duas presentes: transitória, volta a ler. Persistente: falha (fail-closed).
+        for attempt in range(READ_ATTEMPTS):
+            refs = self.refs()
+            if set(refs) != {REF, WITNESS}:
+                raise StateUnavailable('incident refs absent or divergent')
+            if refs[REF] == refs[WITNESS]:
+                break
+            if attempt + 1 < READ_ATTEMPTS:
+                sleep(READ_BACKOFF * (attempt + 1))
+        else:
             raise StateUnavailable('incident refs absent or divergent')
         tip = refs[REF]
         if self.git('cat-file', '-e', tip, allow_failure=True).returncode:

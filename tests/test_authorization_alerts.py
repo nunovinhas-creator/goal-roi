@@ -311,6 +311,38 @@ worker.deliver(state['active'], state)
         self.assertEqual(len(self.storage.read()[1]['incidents']), 1)
 
 
+
+class ReadDuringAtomicPush(unittest.TestCase):
+    """CI de 29/11/2026 (#116): o processo que perdeu a corrida leu as referências a meio do push atómico do outro."""
+    A, B = 'a' * 40, 'b' * 40
+
+    def storage(self, answers):
+        state = alerts.GitState(Path('/nonexistent'))
+        seq = iter(answers)
+        state.refs = lambda: next(seq)
+        state.git = lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError('stop after refs'))
+        return state
+
+    def test_transient_divergence_is_read_again(self):
+        state, slept = self.storage([{alerts.REF: self.B, alerts.WITNESS: self.A},
+                                     {alerts.REF: self.B, alerts.WITNESS: self.B}]), []
+        with self.assertRaises(AssertionError):    # passou a verificação das referências e seguiu para o conteúdo
+            state.read(sleep=slept.append)
+        self.assertEqual(slept, [alerts.READ_BACKOFF])
+
+    def test_persistent_divergence_still_fails_closed(self):
+        state, slept = self.storage([{alerts.REF: self.B, alerts.WITNESS: self.A}] * alerts.READ_ATTEMPTS), []
+        with self.assertRaisesRegex(alerts.StateUnavailable, 'absent or divergent'):
+            state.read(sleep=slept.append)
+        self.assertEqual(len(slept), alerts.READ_ATTEMPTS - 1)
+        self.assertLessEqual(sum(slept), 2.0)
+
+    def test_a_missing_ref_is_never_retried(self):
+        state, slept = self.storage([{alerts.REF: self.A}]), []
+        with self.assertRaisesRegex(alerts.StateUnavailable, 'absent or divergent'):
+            state.read(sleep=slept.append)
+        self.assertEqual(slept, [])
+
 class DetectionHandoff(unittest.TestCase):
     def setUp(self):
         self.dir = Path(self.enterContext(tempfile.TemporaryDirectory()))
