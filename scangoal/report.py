@@ -633,6 +633,35 @@ def questions(bets):
     return q
 
 
+def reference_decidable(bets):
+    """Q7 só com apostas decidíveis quando foram lidas (chronology.decidable). Indicador DESCRITIVO e adicional.
+
+    Mesma regra de aposta, mesmas odds e o mesmo cálculo da Q7 (block). Não substitui a Q7, os grupos nem o limiar de
+    conclusão: mostra quanto da referência vem de apostas lidas quando já não dava para apostar (leitura tardia, por
+    exemplo durante uma paragem da recolha). Proposta: Brain, investigação candidata de 29/11/2026.
+    """
+    keep = [b for b in bets if chronology.decidable(b)]
+    out = block(keep)
+    out.pop('cumulative')
+    late = [b for b in bets if b['w'] is not None and not chronology.decidable(b)]
+    by = collections.OrderedDict()
+    for b in bets:
+        if b['w'] is None:
+            continue
+        name = b['type'] if b['type'] != 'BETFAIR' else 'BETFAIR/%s' % b['phase']
+        row = by.setdefault(name, {'settled': 0, 'not_decidable': 0, 'units_not_decidable': 0.0})
+        row['settled'] += 1
+        if not chronology.decidable(b):
+            row['not_decidable'] += 1
+            row['units_not_decidable'] += pl(b['w'], b['odds'])
+    for row in by.values():
+        row['units_not_decidable'] = round(row['units_not_decidable'], 2)
+    out.update(not_decidable_settled=len(late), not_decidable_units=round(sum(pl(b['w'], b['odds']) for b in late), 2),
+               by_type=dict(sorted(by.items())), rule='chronology.decidable', status='descriptive_only',
+               note='não substitui a Q7; exploratório (definido depois de ver os dados)')
+    return out
+
+
 def timeline(bets):
     """Saldo acumulado (unidades) das apostas liquidadas, por ordem do sinal. Últimas 600."""
     out, total = [], 0.0
@@ -971,7 +1000,7 @@ def build(csv_path=None, register=False, now=None, *, as_of=None, register_certi
         'simulation': portfolio(bets, now),
         'operational': operational_evidence(signals, now),
         polymarket_alerts.REPORT_KEY: polymarket_alerts.candidates(msgs, finished_matches, now),
-        'questions': questions(bets), 'recent_bets': recent, 'unsettled': unsettled(signals, now), 'matches': match_stories({b['match_id'] for b in bets[-60:]}, msgs, dict({b['match_id']: b['ft'] for b in signals if b['ft']}, **options['ft']), options['bsd'], options['details']), 'timeline': timeline(bets), 'daily': daily(bets),
+        'questions': questions(bets), 'reference_decidable': reference_decidable(bets), 'recent_bets': recent, 'unsettled': unsettled(signals, now), 'matches': match_stories({b['match_id'] for b in bets[-60:]}, msgs, dict({b['match_id']: b['ft'] for b in signals if b['ft']}, **options['ft']), options['bsd'], options['details']), 'timeline': timeline(bets), 'daily': daily(bets),
     }
 
 
