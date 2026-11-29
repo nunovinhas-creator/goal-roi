@@ -4775,6 +4775,19 @@
    "sha256": "5e53b5442842c9bc0c8ad52be8686a3c93cbaa917d196a9fb692796338a634ac",
    "state": "delivered"
   },
+  "game|id:corinthians-vs-gremio-20261130|62dc71609bfe": {
+   "attempt_id": "7c8ec4ef65a04d3aac8c134e0c8af4d0",
+   "attempt_utc": "2026-11-29T21:50:05+00:00",
+   "chars": 187,
+   "created_utc": "2026-11-29T21:50:05+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "d8b67192e85f9584662aa2d190a9fb95277cd101d7dc20180c0a3cc3e7e9f1a1",
+   "state": "in_flight"
+  },
   "game|id:coritiba-vs-flamengo-20261129|515525affe0d": {
    "attempt_id": "84f8f729bc6d456aaf3c5f2283557552",
    "attempt_utc": "2026-11-29T15:26:32+00:00",
@@ -15313,14 +15326,14 @@
  "format_last_run_utc": "2026-11-29T21:44:19+00:00",
  "health": {
   "reference": {
-   "bsd_results": 83,
-   "eligible": 3513,
+   "bsd_results": 89,
+   "eligible": 3515,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 265,
-   "hypotheses": 19760,
-   "settled_bets": 2734,
+   "hypotheses": 19766,
+   "settled_bets": 2745,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 712,
+   "statuses": 721,
    "validation_state": "not_activated"
   }
  },
@@ -15977,7 +15990,8 @@
   "2026-11-29T20:34:34+00:00|Al Ansar (Leb) — AC Tripoli|Over 5": true,
   "2026-11-29T20:40:21+00:00|AL Hilal Omdurman — Horoya|AL Hilal": true,
   "2026-11-29T20:58:40+00:00|Lyon — Monaco|Over 3.5": true,
-  "2026-11-29T21:27:06+00:00|Real Sociedad — Sevilla|AH2(-0.5)": true
+  "2026-11-29T21:27:06+00:00|Real Sociedad — Sevilla|AH2(-0.5)": true,
+  "2026-11-29T21:42:03+00:00|Corinthians — Gremio|Corinthians": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -16381,7 +16395,7 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": 54,
   "Stake | Golos até ao sinal = nenhum & Momento do aviso = até 45 min depois do início": 32,
   "Stake | Golos até ao sinal = nenhum & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 33,
-  "Stake | Hora (UTC) = noite & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 39,
+  "Stake | Hora (UTC) = noite & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 40,
   "Stake | Hora (UTC) = noite & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 22,
   "Stake | Hora (UTC) = noite & Número de apostas = uma": 35,
   "Stake | Hora (UTC) = noite & Valor da aposta = menos de 10 mil $": 38,
@@ -17268,6 +17282,9 @@
   },
   "item|id:corinthians-vs-botafogo-20261119|Asian Handicap|Corinthians (-2.5)": {
    "at_utc": "2026-11-19T01:10:00+00:00"
+  },
+  "item|id:corinthians-vs-gremio-20261130|Match Result|Corinthians": {
+   "at_utc": "2026-11-29T21:50:05+00:00"
   },
   "item|id:coritiba-vs-flamengo-20261129|Asian Handicap|Flamengo (-1)": {
    "at_utc": "2026-11-29T15:26:32+00:00"
@@ -19542,6 +19559,7 @@
   "Betfair | Antecedência = mais de 60 min & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Betfair | Antecedência = mais de 60 min & Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -19551,6 +19569,7 @@
   "Betfair | Competição = liga & Momento = antes do jogo & Odd depois do sinal = subiu": "abandonada",
   "Betfair | Competição = liga & Momento = antes do jogo & Quota depois do sinal = desceu": "abandonada",
   "Betfair | Competição = liga & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Betfair | Competição = liga & Momento = antes do jogo & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Competição = liga & Odd depois do sinal = subiu & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
   "Betfair | Competição = liga & Quota depois do sinal = desceu & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -19562,6 +19581,7 @@
   "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = sim": "promissora",
+  "Betfair | Faixa de odd = odd 2,00 a 3,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota depois do sinal = subiu": "promissora",
   "Betfair | Faixa de odd = odd 2,00 a 3,00 & Quota depois do sinal = subiu": "promissora",
   "Betfair | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Faixa de odd = odd acima de 3,00 & Quota de mercado = menos de 80 %": "abandonada",
@@ -19578,11 +19598,13 @@
   "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota depois do sinal = desceu": "abandonada",
   "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota depois do sinal = desceu & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota depois do sinal = subiu & Tamanho do mercado = 10 mil $ ou mais": "promissora",
+  "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Quota de mercado = menos de 80 % & Reforço = sem reforço & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Quota de mercado = menos de 80 % & Reforço = sem reforço & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
+  "Betfair | Quota depois do sinal = desceu & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Reforço = reforço ×4 ou mais & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = 10 mil $ ou mais & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -19601,6 +19623,7 @@
   "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado": "abandonada",
   "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo & Minuto = 31 a 60": "abandonada",
   "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo & Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Forma de golos | Competição = liga & Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
   "Forma de golos | Competição = liga & Hora (UTC) = tarde & Minuto = 31 a 60": "abandonada",
   "Forma de golos | Competição = liga & Hora (UTC) = tarde & Parte do jogo = 2.ª parte": "abandonada",
@@ -19835,7 +19858,6 @@
   "Polymarket | Competição = liga & Quota de mercado = 80 % ou mais & Valor da aposta = menos de 10 mil $": "abandonada",
   "Polymarket | Competição = liga & Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = 10 mil $ ou mais": "abandonada",
-  "Polymarket | Competição = liga & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Dia = dia de semana": "abandonada",
   "Polymarket | Dia = dia de semana & Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": "abandonada",
   "Polymarket | Dia = dia de semana & Faixa de odd = odd 1,50 a 2,00 & Quota de mercado = 80 % ou mais": "abandonada",
@@ -19933,7 +19955,6 @@
   "Polymarket | Hora (UTC) = noite & Momento = antes do jogo & Número de apostas = várias": "abandonada",
   "Polymarket | Hora (UTC) = noite & Momento = antes do jogo & Quota de mercado = 80 % ou mais": "abandonada",
   "Polymarket | Hora (UTC) = noite & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
-  "Polymarket | Hora (UTC) = noite & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Hora (UTC) = noite & Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
   "Polymarket | Hora (UTC) = noite & Número de apostas = uma & Quota de mercado = menos de 80 %": "promissora",
   "Polymarket | Hora (UTC) = noite & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -20060,6 +20081,7 @@
   "Stake | Competição = liga & Dia = fim de semana & Valor da aposta = menos de 10 mil $": "abandonada",
   "Stake | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = noite": "abandonada",
   "Stake | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = outros mercados": "abandonada",
+  "Stake | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00": "promissora",
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite": "promissora",
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": "promissora",
@@ -20105,6 +20127,7 @@
   "Stake | Dia = dia de semana & Valor da aposta = menos de 10 mil $": "promissora",
   "Stake | Dia = fim de semana": "abandonada",
   "Stake | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00": "abandonada",
+  "Stake | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = nenhum": "abandonada",
   "Stake | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = manhã": "abandonada",
   "Stake | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado": "abandonada",
   "Stake | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Mercado = outros mercados": "abandonada",
@@ -20154,6 +20177,7 @@
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = nenhum & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = noite & Número de apostas = várias": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
+  "Stake | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = noite & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Mercado = outros mercados": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado & Momento do aviso = mais de 45 min depois do início": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
@@ -20164,6 +20188,7 @@
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
+  "Stake | Faixa de odd = odd 1,50 a 2,00 & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Faixa de odd = odd 2,00 a 3,00": "promissora",
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite": "promissora",
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Mercado = outros mercados": "promissora",
@@ -20227,6 +20252,7 @@
   "Stake | Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": "promissora",
   "Stake | Mercado = outros mercados & Número de apostas = várias & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Mercado = outros mercados & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
+  "Stake | Mercado = outros mercados & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Momento do aviso = antes do início & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
   "Stake | Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
   "Stake | Momento do aviso = mais de 45 min depois do início & Número de apostas = várias": "abandonada",
@@ -21396,6 +21422,7 @@
   "2026-11-29T20:34:34+00:00|Al Ansar (Leb) — AC Tripoli|Over 5",
   "2026-11-29T20:40:21+00:00|AL Hilal Omdurman — Horoya|AL Hilal",
   "2026-11-29T20:58:40+00:00|Lyon — Monaco|Over 3.5",
-  "2026-11-29T21:27:06+00:00|Real Sociedad — Sevilla|AH2(-0.5)"
+  "2026-11-29T21:27:06+00:00|Real Sociedad — Sevilla|AH2(-0.5)",
+  "2026-11-29T21:42:03+00:00|Corinthians — Gremio|Corinthians"
  ]
 }
