@@ -89,6 +89,17 @@ class SessionLog(unittest.TestCase):
         out.assert_called_with('TELEGRAM_SESSION_LOG_FAILED', 'OSError')
         self.assertEqual(self.rows(), [])
 
+    def test_only_the_collection_workflow_writes(self):
+        async def fine():
+            return None
+        for workflow in (None, 'Tests', 'collect scangoal'):
+            env = {k: v for k, v in os.environ.items() if k != 'GITHUB_WORKFLOW'}
+            if workflow:
+                env['GITHUB_WORKFLOW'] = workflow
+            with self.subTest(workflow=workflow), patch.dict(os.environ, env, clear=True):
+                self.run_session('SCANGOAL', fine)
+        self.assertEqual(self.rows(), [])
+
     def test_other_prefixes_do_not_record(self):
         async def fine():
             return None

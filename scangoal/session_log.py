@@ -40,9 +40,14 @@ def entry(step, outcome, fields=(), now=None):
     return row
 
 
+WORKFLOW = 'Collect ScanGoal'   # só o workflow de recolha escreve (os testes e outros workflows nunca)
+
+
 def record(step, outcome, fields=(), now=None):
     """Acrescenta uma linha. outcome: 'ok', 'error' ou 'authorization_lost'. Nunca levanta exceção."""
     if outcome not in ('ok', 'error', 'authorization_lost') or step not in ('reader', 'watch'):
+        return None
+    if os.environ.get('GITHUB_WORKFLOW') != WORKFLOW:
         return None
     try:
         row = entry(step, outcome, fields, now)
