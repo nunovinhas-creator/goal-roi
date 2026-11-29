@@ -159,6 +159,25 @@ class B4Ledger(unittest.TestCase):
         self.assertEqual(s['H1']['status'], 'insufficient_games')
         self.assertEqual(s['H2']['games_settled'], 1)
 
+    def test_result_arriving_after_outcome_missing_stays_out_of_h1_and_h2(self):
+        # Protocolo congelado: outcome_missing -> fora das estimativas. Um resultado tardio (por exemplo, depois de um alias
+        # novo) entra no diário e é contado à parte, mas nunca em H1 nem em H2.
+        a, b = _signal(5, T0 + timedelta(minutes=1)), _signal(6, T0 + timedelta(minutes=2))
+        P.record(T0, signals=[], providers={})
+        P.record(T0 + timedelta(minutes=10), signals=[a, b], providers={})
+        P.record(T0 + timedelta(hours=80), signals=[a, b], providers={'BSD': {a['match_id']: _provider(a, [2, 0])}})
+        P.record(T0 + timedelta(hours=90), signals=[a, b], providers={'BSD': {a['match_id']: _provider(a, [2, 0]),
+                                                                              b['match_id']: _provider(b, [3, 0])}})
+        entries = P.load()
+        late = [e for e in entries if e['kind'] == 'outcome' and e['match_id'] == b['match_id']]
+        self.assertEqual(len(late), 1)                    # o diário guarda o resultado tardio
+        s = P.summary(entries)
+        self.assertEqual(s['games_with_independent_result'], 2)
+        self.assertEqual(s['games_confirmed_after_72h'], 1)
+        self.assertEqual(s['games_without_result_after_72h'], 0)
+        self.assertEqual((s['H1']['games_with_result'], s['H1']['observed']), (1, 1))   # só o jogo a tempo
+        self.assertEqual(s['H2']['games_settled'], 1)
+
     def test_divergent_sources_are_a_diagnostic(self):
         P.record(T0, signals=[], providers={})
         over = _signal(7, T0 + timedelta(minutes=1))
