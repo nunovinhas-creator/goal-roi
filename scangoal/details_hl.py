@@ -3,7 +3,7 @@
 Serve para: medir "Goal brewing" (golo dentro da janela), obter o resultado aos 90 minutos em jogos com prolongamento,
 e medir o tempo até ao golo seguinte com uma fonte independente do bot.
 Só se usa um jogo cujos golos, somados, dão o resultado final da própria fonte ('consistent').
-Orçamento: de 2 em 2 horas, <= 5 pedidos por execução, e pára se restarem menos de 15 pedidos no dia.
+Orçamento: de 2 em 2 horas, <= 5 pedidos por execução, e pára se restarem menos de 60 pedidos no dia (reserva para os resultados).
 """
 import fcntl, json, os, re, sys
 from datetime import datetime, timedelta, timezone
@@ -18,7 +18,7 @@ from .store import data_dir
 ROOT = 'https://sports.highlightly.net/football/matches/'
 MAX_REQUESTS = int(os.environ.get('HL_DETAILS_MAX', '5'))
 MIN_INTERVAL_MIN = int(os.environ.get('HL_DETAILS_INTERVAL_MIN', '120'))
-MIN_REMAINING = 30          # os resultados têm prioridade sobre os minutos dos golos na quota do dia
+MIN_REMAINING = 60          # os resultados têm prioridade sobre os minutos dos golos na quota do dia (antes 30; 29/11: ~27 de 100 pedidos)
 GOAL_TYPES = {'goal': 0, 'penalty': 0, 'own goal': 1}     # 1 = pode estar atribuído à equipa de quem marcou na própria baliza
 UTC = timezone.utc
 REFRESH_WINDOW = timedelta(hours=48)

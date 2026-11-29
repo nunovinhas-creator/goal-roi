@@ -21,7 +21,7 @@ MAX_REQUESTS = int(os.environ.get('HL_MAX_REQUESTS', '8'))
 MIN_INTERVAL_MIN = int(os.environ.get('HL_MIN_INTERVAL_MIN', '90'))
 GIVE_UP_AFTER_H, GIVE_UP_CHECKS = 8, 2      # jogo ausente da lista completa do dia, 8 h depois, em 2 leituras: a fonte não o cobre
 MIN_REMAINING = 15
-MAX_AGE_DAYS = 2
+MAX_AGE_DAYS = 3                            # = prazo de 72 h do registo prospetivo (antes 2: o jogo deixava de ser procurado 24 h antes)
 PAGE_SIZE = 100
 UTC = timezone.utc
 

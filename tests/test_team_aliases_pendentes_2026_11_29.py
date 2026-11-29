@@ -49,9 +49,6 @@ REVIEWED = {
     "Ballymena": [
         "Ballymena United"
     ],
-    "Bandirmaspor": [
-        "Bandırmaspor"
-    ],
     "Bayer 04 Leverkusen": [
         "Bayer Leverkusen"
     ],
@@ -173,9 +170,6 @@ REVIEWED = {
     ],
     "Kryliya Sovetov": [
         "Krylya Sovetov"
-    ],
-    "LKS Lodz": [
-        "ŁKS Łódź"
     ],
     "Las Palmas": [
         "UD Las Palmas"
@@ -335,9 +329,6 @@ REVIEWED = {
     "Westerlo": [
         "KVC Westerlo"
     ],
-    "Widzew Lodz": [
-        "Widzew Łódź"
-    ],
     "Wolverhampton": [
         "Wolves"
     ],
@@ -352,6 +343,8 @@ REVIEWED = {
     ]
 }
 LEFT_OUT = ('Brno', 'Aris Limassol', 'RC Kadiogo', 'Masters Security', 'Chicago', 'Charleroi', 'Vanspor', 'Smederevo', 'APIA Leichhardt Tigers', 'Lobos Huerta FC', 'Majees')
+# Retirados a 29/11 (noite): a normalização passou a tratar ı e ł, por isso estes nomes já coincidem sem alias.
+NOW_EQUAL = (('Bandirmaspor', 'Bandırmaspor'), ('LKS Lodz', 'ŁKS Łódź'), ('Widzew Lodz', 'Widzew Łódź'))
 LEFT_OUT_PAIRS = (('Rapid Bucharest', 'Rapid'),)
 
 
@@ -363,13 +356,16 @@ def aliases():
 class PendingAliases(unittest.TestCase):
     def test_reviewed_entries_present_and_doubtful_left_out(self):
         a = aliases()
-        self.assertEqual(len(REVIEWED), 109)
+        self.assertEqual(len(REVIEWED), 106)
         for bot, names in REVIEWED.items():
             with self.subTest(bot=bot):
                 self.assertEqual(a[norm_team(bot)], names)
                 for name in names:
                     self.assertNotEqual(norm_team(name), norm_team(bot))
         for bot in LEFT_OUT:
+            self.assertNotIn(norm_team(bot), a)
+        for bot, name in NOW_EQUAL:
+            self.assertEqual(norm_team(bot), norm_team(name))
             self.assertNotIn(norm_team(bot), a)
         for bot, name in LEFT_OUT_PAIRS:
             self.assertNotIn(name, a.get(norm_team(bot), []))

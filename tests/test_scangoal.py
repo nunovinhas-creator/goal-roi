@@ -634,7 +634,7 @@ class GoalMinutes(Hardening):
                 asked = []
                 def fetch(i, token):
                     asked.append(i)
-                    return self.hl('Second half' if i == 3 else 'Finished', '1 - 0', [('5', 'A', 'Goal')]), 14 if len(asked) == 4 else 50
+                    return self.hl('Second half' if i == 3 else 'Finished', '1 - 0', [('5', 'A', 'Goal')]), 14 if len(asked) == 4 else 70   # reserva de 60 (29/11)
                 now = datetime.fromisoformat('2026-11-12T12:00:00+00:00')
                 st = details_hl.run(fetch, now, 'k', priority={'m3'})
                 self.assertEqual(asked[:2], [3, 99])                                                    # primeiro os que desbloqueiam medições
