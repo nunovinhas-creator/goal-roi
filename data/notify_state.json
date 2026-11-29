@@ -4474,12 +4474,17 @@
    "state": "delivered"
   },
   "game|id:crystal-palace-vs-hull-20261129|5c25ddaf3016": {
+   "attempt_id": "38a6d43fe800487a9c0ab0a97021f0da",
+   "attempt_utc": "2026-11-29T09:31:30+00:00",
+   "chars": 205,
    "created_utc": "2026-11-29T09:31:25+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "84aaa0cbfaab68a9c9749064bc59c499622b462dffd23c0640ce29005b50c852",
+   "state": "in_flight"
   },
   "game|id:crystal-palace-vs-real-sociedad-20261126|1c6e4aead716": {
    "attempt_id": "e756aa903f8a4db2911c8af3c35cbbb4",
@@ -12781,13 +12786,15 @@
    "attempt_utc": "2026-11-29T09:31:27+00:00",
    "chars": 189,
    "created_utc": "2026-11-29T09:31:25+00:00",
+   "done_utc": "2026-11-29T09:31:25+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "9cdd32ee43e216f517ba08c89370d27f521524706729fed1736fa6383bf26059",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:unam-pumas-vs-monterrey-20261122|423698675875": {
    "attempt_utc": "2026-11-22T02:46:27+00:00",
@@ -13963,7 +13970,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 888,
+  "delivered": 889,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-29T09:19:41+00:00",
@@ -14532,6 +14539,7 @@
   "2026-11-29T02:09:28+00:00|Portland — Dallas|Dallas": true,
   "2026-11-29T02:29:09+00:00|Atlas — Toluca|Over 3": true,
   "2026-11-29T03:03:23+00:00|Los Angeles — St. Louis City SC|Over 4": true,
+  "2026-11-29T05:55:52+00:00|Crystal Palace — Hull|AH2(+0.5)": true,
   "2026-11-29T06:06:34+00:00|Udinese — Fiorentina|Under 2.5": true,
   "2026-11-29T06:24:15+00:00|Arsenal — Manchester City|AH2(+0.5)": true,
   "2026-11-29T06:51:22+00:00|Roma — Monza|Over 4": true,
@@ -15756,6 +15764,9 @@
   },
   "item|id:crystal-palace-vs-hull-20261129|1X2|1": {
    "at_utc": "2026-11-27T14:12:56+00:00"
+  },
+  "item|id:crystal-palace-vs-hull-20261129|Polymarket|AH2(+0.5)": {
+   "at_utc": "2026-11-29T09:31:25+00:00"
   },
   "item|id:crystal-palace-vs-real-sociedad-20261126|1x2|Crystal Palace": {
    "at_utc": "2026-11-26T09:46:40+00:00"
@@ -17802,7 +17813,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1200,
+ "sent_total": 1201,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -19432,6 +19443,7 @@
   "2026-11-29T02:09:28+00:00|Portland — Dallas|Dallas",
   "2026-11-29T02:29:09+00:00|Atlas — Toluca|Over 3",
   "2026-11-29T03:03:23+00:00|Los Angeles — St. Louis City SC|Over 4",
+  "2026-11-29T05:55:52+00:00|Crystal Palace — Hull|AH2(+0.5)",
   "2026-11-29T06:06:34+00:00|Udinese — Fiorentina|Under 2.5",
   "2026-11-29T06:24:15+00:00|Arsenal — Manchester City|AH2(+0.5)",
   "2026-11-29T06:51:22+00:00|Roma — Monza|Over 4",
