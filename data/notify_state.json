@@ -5453,12 +5453,17 @@
    "state": "delivered"
   },
   "game|id:fortuna-sittard-vs-sc-heerenveen-20261129|705be4e999a3": {
+   "attempt_id": "ba7f06c1869a41d3ae224aea4be20bab",
+   "attempt_utc": "2026-11-29T09:19:46+00:00",
+   "chars": 199,
    "created_utc": "2026-11-29T09:19:41+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "81cc2fd44ac1f7aec63c2e04b711048622e497a69d45ae94c93e4c0d395fff1a",
+   "state": "in_flight"
   },
   "game|id:francs-borains-vs-eupen-20261127|6f1d76a5255e": {
    "attempt_id": "ed93b65ff76a451eb516a78837ec50a7",
@@ -12303,13 +12308,15 @@
    "attempt_utc": "2026-11-29T09:19:43+00:00",
    "chars": 207,
    "created_utc": "2026-11-29T09:19:41+00:00",
+   "done_utc": "2026-11-29T09:19:41+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "d710f58a50025b51cfeb4e156edb9f8fe25a10e1b5375bae67c8b46aec87f047",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:swit-szczecin-vs-stal-stalowa-wola-20261120|966b3211345b": {
    "attempt_utc": "2026-11-20T12:53:34+00:00",
@@ -13904,7 +13911,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 883,
+  "delivered": 884,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-29T03:12:03+00:00",
@@ -14473,6 +14480,7 @@
   "2026-11-29T02:09:28+00:00|Portland — Dallas|Dallas": true,
   "2026-11-29T02:29:09+00:00|Atlas — Toluca|Over 3": true,
   "2026-11-29T03:03:23+00:00|Los Angeles — St. Louis City SC|Over 4": true,
+  "2026-11-29T08:14:43+00:00|Fortuna Sittard — SC Heerenveen|Heerenveen": true,
   "2026-11-29T08:14:53+00:00|Sunderland — Tottenham|AH1(+0.5)": true,
   "2026-11-29T08:57:39+00:00|Vasteras SK — Hammarby|Over 3.5": true
  },
@@ -15913,6 +15921,9 @@
   },
   "item|id:fluminense-rj-vs-mirassol-20261123|Total Goals|Over 1.5": {
    "at_utc": "2026-11-22T21:55:01+00:00"
+  },
+  "item|id:fortuna-sittard-vs-sc-heerenveen-20261129|1x2|Heerenveen": {
+   "at_utc": "2026-11-29T09:19:41+00:00"
   },
   "item|id:francs-borains-vs-eupen-20261127|Asian Total|Over 5": {
    "at_utc": "2026-11-27T20:28:44+00:00"
@@ -17719,7 +17730,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1195,
+ "sent_total": 1196,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -19349,6 +19360,7 @@
   "2026-11-29T02:09:28+00:00|Portland — Dallas|Dallas",
   "2026-11-29T02:29:09+00:00|Atlas — Toluca|Over 3",
   "2026-11-29T03:03:23+00:00|Los Angeles — St. Louis City SC|Over 4",
+  "2026-11-29T08:14:43+00:00|Fortuna Sittard — SC Heerenveen|Heerenveen",
   "2026-11-29T08:14:53+00:00|Sunderland — Tottenham|AH1(+0.5)",
   "2026-11-29T08:57:39+00:00|Vasteras SK — Hammarby|Over 3.5"
  ]
