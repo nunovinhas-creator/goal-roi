@@ -14,8 +14,6 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-import yaml
-
 from scangoal import watch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -130,25 +128,28 @@ class CancelledByTimeout(unittest.TestCase):
 
 
 class ContinuityWorkflow(unittest.TestCase):
+    """Lido como texto (o CI não tem PyYAML)."""
     def setUp(self):
-        self.text = (ROOT / '.github/workflows/continuity.yml').read_text(encoding='utf-8')
-        self.wf = yaml.safe_load(self.text)
+        text = (ROOT / '.github/workflows/continuity.yml').read_text(encoding='utf-8')
+        jobs = text.split('\njobs:\n', 1)[1]
+        self.classify = jobs.split('\n  classify:\n', 1)[1].split('\n  restart:\n', 1)[0]
+        self.restart = jobs.split('\n  restart:\n', 1)[1].split('\n  observe:\n', 1)[0]
 
     def test_classifier_is_read_only_and_outside_the_writer_lock(self):
-        classify = self.wf['jobs']['classify']
-        self.assertEqual(classify['permissions'], {'contents': 'read', 'actions': 'read'})
-        self.assertNotIn('concurrency', classify)
-        self.assertIn("conclusion == 'cancelled'", classify['if'])
-        self.assertNotIn('secrets.', json.dumps(classify))
+        self.assertIn('    permissions:\n      contents: read\n      actions: read\n', self.classify)
+        self.assertNotIn('concurrency', self.classify)
+        self.assertNotIn('write', self.classify)
+        self.assertIn("github.event.workflow_run.conclusion == 'cancelled'", self.classify)
+        self.assertNotIn('secrets.', self.classify)
+        self.assertIn('run: python3 -I scripts/cancelled_by_timeout.py', self.classify)
 
     def test_restart_keeps_the_failure_path_and_adds_only_eligible_cancels(self):
-        restart = self.wf['jobs']['restart']
-        self.assertEqual(restart['needs'], 'classify')
-        self.assertEqual(restart['concurrency']['group'], 'scangoal-write')
-        self.assertIn('always()', restart['if'])
-        self.assertIn('["failure","timed_out","startup_failure"]', restart['if'])
-        self.assertIn("needs.classify.outputs.eligible == 'true'", restart['if'])
-        self.assertEqual(re.findall(r"github.event_name == 'workflow_run'", restart['if']), ["github.event_name == 'workflow_run'"])
+        self.assertTrue(self.restart.startswith('    needs: classify\n'))
+        self.assertIn('      group: scangoal-write\n', self.restart)
+        self.assertIn('always() &&', self.restart)
+        self.assertIn('["failure","timed_out","startup_failure"]', self.restart)
+        self.assertIn("needs.classify.outputs.eligible == 'true'", self.restart)
+        self.assertIn("github.event_name == 'workflow_run' &&", self.restart)
 
     def test_collect_job_limit_matches_the_classifier(self):
         collect = (ROOT / '.github/workflows/collect.yml').read_text(encoding='utf-8')
