@@ -6644,6 +6644,19 @@
    "sha256": "c770b7541e880a150668f5a4b6404815124448b1bcd1ad84ae6555cdfa705e80",
    "state": "delivered"
   },
+  "game|id:goztepe-vs-trabzonspor-20261130|84da698b08cc": {
+   "attempt_id": "568f177d41b749f89ffb4109ce5ee2e5",
+   "attempt_utc": "2026-11-29T22:23:48+00:00",
+   "chars": 193,
+   "created_utc": "2026-11-29T22:23:48+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "aa15f68cd10ce8abc7877e8ed17d53ad55b04645de4be9045d5583bdad218cf3",
+   "state": "in_flight"
+  },
   "game|id:grasshopper-vs-basel-20261128|abc87d47b018": {
    "attempt_id": "da7324555ed448ada790d4c7defb748f",
    "attempt_utc": "2026-11-28T18:49:36+00:00",
@@ -15340,13 +15353,13 @@
  "health": {
   "reference": {
    "bsd_results": 89,
-   "eligible": 3518,
+   "eligible": 3519,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 276,
-   "hypotheses": 19774,
-   "settled_bets": 2749,
+   "hypotheses": 19777,
+   "settled_bets": 2755,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 717,
+   "statuses": 721,
    "validation_state": "not_activated"
   }
  },
@@ -16004,7 +16017,8 @@
   "2026-11-29T20:40:21+00:00|AL Hilal Omdurman — Horoya|AL Hilal": true,
   "2026-11-29T20:58:40+00:00|Lyon — Monaco|Over 3.5": true,
   "2026-11-29T21:27:06+00:00|Real Sociedad — Sevilla|AH2(-0.5)": true,
-  "2026-11-29T21:42:03+00:00|Corinthians — Gremio|Corinthians": true
+  "2026-11-29T21:42:03+00:00|Corinthians — Gremio|Corinthians": true,
+  "2026-11-29T22:20:44+00:00|Goztepe — Trabzonspor|Over 1.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -16424,7 +16438,7 @@
   "Stake | Mercado = outros mercados & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 75,
   "Stake | Momento do aviso = antes do início": 73,
   "Stake | Momento do aviso = antes do início & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 64,
-  "Stake | Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 80,
+  "Stake | Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 82,
   "Stake | Momento do aviso = até 45 min depois do início": 44,
   "Stake | Momento do aviso = até 45 min depois do início & Número de apostas = uma": 36,
   "Stake | Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 83,
@@ -17720,6 +17734,9 @@
   },
   "item|id:gomel-vs-bate-borisov-20261121|Asian Total|Over 3": {
    "at_utc": "2026-11-21T12:20:27+00:00"
+  },
+  "item|id:goztepe-vs-trabzonspor-20261130|Trabzonspor Total|Over 1.5": {
+   "at_utc": "2026-11-29T22:23:48+00:00"
   },
   "item|id:grasshopper-vs-basel-20261128|Asian Total|Under 2.5": {
    "at_utc": "2026-11-28T18:49:32+00:00"
@@ -19573,10 +19590,12 @@
   "Betfair | Antecedência = mais de 60 min & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Betfair | Antecedência = mais de 60 min & Reforço = reforço ×4 ou mais & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Tamanho do mercado = menos de 10 mil $": "abandonada",
+  "Betfair | Antecedência = mais de 60 min & Velocidade do reforço = ×4 em mais de 30 min & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Competição = liga & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Competição = liga & Faixa de odd = odd acima de 3,00": "abandonada",
@@ -19963,6 +19982,7 @@
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = 10 mil $ ou mais": "abandonada",
+  "Polymarket | Golos até ao sinal = 3 ou mais": "promissora",
   "Polymarket | Hora (UTC) = madrugada & Mercado = golos (mais/menos) & Momento = antes do jogo": "abandonada",
   "Polymarket | Hora (UTC) = noite & Mercado = outro mercado & Momento = antes do jogo": "abandonada",
   "Polymarket | Hora (UTC) = noite & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -20019,6 +20039,7 @@
   "Polymarket | Minuto = 31 a 60 & Valor da aposta = menos de 10 mil $": "abandonada",
   "Polymarket | Minuto = 61 em diante": "promissora",
   "Polymarket | Minuto = 61 em diante & Número de apostas = várias": "promissora",
+  "Polymarket | Minuto = 61 em diante & Número de apostas = várias & Quota de mercado = menos de 80 %": "promissora",
   "Polymarket | Minuto = 61 em diante & Valor da aposta = menos de 10 mil $": "promissora",
   "Polymarket | Momento = antes do jogo": "abandonada",
   "Polymarket | Momento = antes do jogo & Número de apostas = uma": "abandonada",
@@ -21434,6 +21455,7 @@
   "2026-11-29T20:40:21+00:00|AL Hilal Omdurman — Horoya|AL Hilal",
   "2026-11-29T20:58:40+00:00|Lyon — Monaco|Over 3.5",
   "2026-11-29T21:27:06+00:00|Real Sociedad — Sevilla|AH2(-0.5)",
-  "2026-11-29T21:42:03+00:00|Corinthians — Gremio|Corinthians"
+  "2026-11-29T21:42:03+00:00|Corinthians — Gremio|Corinthians",
+  "2026-11-29T22:20:44+00:00|Goztepe — Trabzonspor|Over 1.5"
  ]
 }
