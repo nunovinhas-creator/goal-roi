@@ -327,6 +327,9 @@ def summary(entries):
     conflicted |= {m for m, r in results.items() if len({tuple(v) for v in r.values()}) > 1}
     confirmed = {m: next(iter(r.values())) for m, r in results.items() if m not in conflicted}
     missing = {e['match_id'] for e in entries if e['kind'] == 'outcome_missing'}
+    # Protocolo congelado: um jogo com outcome_missing fica fora das estimativas, mesmo que um resultado chegue depois
+    # (alias novo, fornecedor atrasado). Esse resultado fica no diário e é contado à parte, nunca em H1 nem em H2.
+    estimable = {m: ft for m, ft in confirmed.items() if m not in missing}
     games = {e['match_id'] for e in signals}
 
     def first(rows, predicate):
@@ -339,10 +342,10 @@ def summary(entries):
     h1 = first(clean, lambda e: e['h1'])
     rows = []
     for mid, e in h1.items():
-        if mid in confirmed:
+        if mid in estimable:
             minute, score = e['minute'], e['score_at_signal']
             p0 = 1 - math.exp(-GOALS_PER_MIN * max(1, 95 - minute))
-            rows.append(dict(y=int(sum(confirmed[mid]) > sum(score)), p0=p0, band=_band(minute), state=_state(score)))
+            rows.append(dict(y=int(sum(estimable[mid]) > sum(score)), p0=p0, band=_band(minute), state=_state(score)))
     o, ex = sum(r['y'] for r in rows), sum(r['p0'] for r in rows)
     var = sum(r['p0'] * (1 - r['p0']) for r in rows)
     z = (o - ex) / math.sqrt(var) if var > 0 else None
@@ -364,8 +367,8 @@ def summary(entries):
     h2 = first(clean, lambda e: e['h2'])
     h2_rows = []
     for mid, e in h2.items():
-        if mid in confirmed:
-            w = settle(e['market'], e['selection'], confirmed[mid], e['teams'])
+        if mid in estimable:
+            w = settle(e['market'], e['selection'], estimable[mid], e['teams'])
             if w is not None:
                 h2_rows.append(dict(w=w, odds=e['odds']))
     return dict(
@@ -376,6 +379,7 @@ def summary(entries):
         signals_result_known_at_registration=len(signals) - len(clean),
         games_with_independent_result=len(confirmed), games_with_conflicting_results=len(conflicted),
         games_without_result_after_72h=len(missing - set(confirmed) - conflicted),
+        games_confirmed_after_72h=len(missing & set(confirmed)),
         independent_result_share=round(len(confirmed) / len(games), 4) if games else None,
         H1=dict(games_in_population=len(h1), games_with_result=len(rows), observed=o, expected=round(ex, 3),
                 z=round(z, 3) if z is not None else None, minute_bands=bands, score_strata=dict(strata),
