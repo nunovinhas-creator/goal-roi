@@ -89,8 +89,15 @@ class V6Science(unittest.TestCase):
         perf = self.snap('performance')['data']
         self.assertEqual(perf['reference'], ref)
         self.assertEqual(perf['groups'], report['groups'])
-        by_source = sum(row['units'] for row in perf['periods']['by_source'].values())
-        self.assertAlmostEqual(by_source, ref['units'], delta=0.05)
+        # by_source vem da carteira ponto-a-ponto (só liquidações com instante provado); a Q7 conta todas as liquidadas.
+        sim = report['simulation']
+        rows = perf['periods']['by_source'].values()
+        timed = sum(e['w'] * (e['o'] - 1) if e['w'] > 0 else e['w'] for e in sim['entries'] if e['w'] is not None)
+        self.assertEqual(sum(row['settled'] for row in rows), sim['timed_settlements'])
+        self.assertAlmostEqual(sum(row['units'] for row in rows), timed, delta=0.05)
+        self.assertGreaterEqual(sim['settled_bets'], sim['timed_settlements'])
+        if sim['settled_bets'] == sim['timed_settlements']:
+            self.assertAlmostEqual(sum(row['units'] for row in rows), ref['units'], delta=0.05)
 
     def test_no_private_fields(self):
         text = ''.join((self.out / f).read_text(encoding='utf-8') for f in (m['path'] for m in self.manifest['files'].values()))

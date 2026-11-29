@@ -24,6 +24,34 @@ FAILED_EXIT = 3
 # A refresh killed mid-way leaves a pushed intent unsent (`uncertain`): never a duplicate, but a lost notice.
 HARD_SECONDS = int(os.environ.get('WATCH_HARD_SECONDS', '525'))
 REFRESH_ESTIMATE = int(os.environ.get('WATCH_REFRESH_ESTIMATE', '240'))
+# Prazo dentro do job (collect.yml, timeout-minutes: 18). Medido desde GOAL_ROI_JOB_STARTED_UTC (primeiro passo). Depois
+# das leituras rápidas ainda correm a publicação, a verificação e o lançamento da recolha seguinte (até 85 s): JOB_DEADLINE
+# deixa-lhes 4,5 min. Sem este prazo, quando os passos anteriores demoravam ~10 min, os 540 s das leituras passavam o
+# limite do job, o GitHub cancelava-o e a recolha seguinte nunca era lançada (paragens de horas em 28-29/11/2026).
+JOB_DEADLINE = int(os.environ.get('WATCH_JOB_DEADLINE_SECONDS', '810'))
+END_MARGIN = 15   # segundos entre o fim das leituras e o prazo, para desligar do Telegram
+
+
+def budget(started=None, now=None, deadline=None):
+    """-> segundos que as leituras rápidas ainda podem usar dentro do job, ou None sem hora de início válida."""
+    started = os.environ.get('GOAL_ROI_JOB_STARTED_UTC', '') if started is None else started
+    deadline = JOB_DEADLINE if deadline is None else deadline
+    try:
+        began = datetime.fromisoformat(started.strip().replace('Z', '+00:00'))
+    except ValueError:
+        return None
+    if began.tzinfo is None:
+        return None
+    now = datetime.now(timezone.utc) if now is None else now
+    return max(0.0, deadline - (now - began).total_seconds())
+
+
+def limits(left):
+    """-> (total, hard): duração das leituras e prazo dos relatórios, cortados pelo tempo que resta no job."""
+    if left is None:
+        return WATCH_SECONDS, HARD_SECONDS
+    usable = max(0, int(left) - END_MARGIN)
+    return min(WATCH_SECONDS, usable), min(HARD_SECONDS, usable)
 
 
 class WatchStopped(RuntimeError):
@@ -119,7 +147,7 @@ def refresh(publisher=None):
             publisher.publish()
 
 
-async def watch():
+async def watch(total=None, hard=None):
     from .publication import Publisher, PublicationError
 
     publisher = Publisher() if os.environ.get('NOTIFY_DURABLE') == 'git' else None
@@ -163,7 +191,8 @@ async def watch():
 
     problems = []
     async with diagnosed_session(client, 'WATCH', tolerate_disconnect_error=True):
-        done = await rounds(read, lambda: refresh(publisher), problems=problems, hard=HARD_SECONDS)
+        done = await rounds(read, lambda: refresh(publisher), problems=problems, total=total,
+                            hard=HARD_SECONDS if hard is None else hard)
         check_background_rpc_error(client)
         if problems:
             print('WATCH_PROBLEMS', ' '.join(sorted(set(problems))))
@@ -174,15 +203,25 @@ async def watch():
 
 def main():
     start, code = time.monotonic(), 0
-    if all(os.environ.get(k, '').strip() for k in ('TG_API_ID', 'TG_API_HASH', 'TG_SESSION', 'TG_SCANGOAL')):
+    left = budget()
+    total, hard = limits(left)
+    if left is not None:
+        print('WATCH_BUDGET', int(left), 'total', total, 'hard', hard)
+    if total < INTERVAL:
+        print('WATCH_SKIPPED_NO_TIME')
+    elif all(os.environ.get(k, '').strip() for k in ('TG_API_ID', 'TG_API_HASH', 'TG_SESSION', 'TG_SCANGOAL')):
         try:
-            print('WATCH_DONE reads', asyncio.run(watch()))
+            if left is None:       # sem hora de início: exatamente como antes
+                run = watch()
+            else:                  # uma leitura presa nunca leva o job além do prazo
+                run = asyncio.wait_for(watch(total=total, hard=hard), max(total, hard) + END_MARGIN)
+            print('WATCH_DONE reads', asyncio.run(run))
         except (Exception, asyncio.CancelledError) as exc:
             print('WATCH_FAILED', *error_fields(exc))
             code = FAILED_EXIT
     else:
         print('WATCH_NOT_CONFIGURED')
-    time.sleep(max(0.0, WATCH_SECONDS - (time.monotonic() - start)))   # a cadência das recolhas fica igual, com ou sem leituras
+    time.sleep(max(0.0, total - (time.monotonic() - start)))   # a cadência fica igual, com ou sem leituras, dentro do prazo
     sys.exit(code)
 
 
