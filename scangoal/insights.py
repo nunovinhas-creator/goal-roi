@@ -3,8 +3,10 @@
 Tudo aqui é exploratório, exceto quando um segmento atinge o limiar de conclusão do relatório.
 Dimensões fixadas a 12/11/2026, antes de haver dados suficientes para as escolher pelo resultado.
 """
+import bisect
 import math
 from datetime import datetime
+from functools import lru_cache
 
 from .eligibility import bet_identity, game_identity
 from .parser import competition_kind
@@ -33,6 +35,7 @@ def _betacf(a, b, x):
     return h
 
 
+@lru_cache(maxsize=262144)   # função pura de três números: o mesmo valor, sem refazer a fração contínua
 def beta_cdf(x, a, b):
     """Função beta incompleta regularizada I_x(a, b)."""
     if x <= 0:
@@ -81,6 +84,7 @@ def tail_below(hits, misses, break_even):
     return beta_cdf(break_even, a, b)
 
 
+@lru_cache(maxsize=65536)
 def beta_ppf(q, a, b):
     """Quantil da distribuição Beta, por bisseção."""
     lo, hi = 0.0, 1.0
@@ -120,6 +124,11 @@ class Votes:
     def __init__(self):
         self.m = {}
         self.unidentified = 0
+        # Contributo de cada jogo para totals() (refeito só quando o jogo muda) e a ordem fixa dos jogos. Os mesmos números
+        # somados pela mesma ordem: o resultado é igual, sem refazer todos os jogos a cada chamada (game_steps chama
+        # totals() depois de cada jogo novo).
+        self._part = {}
+        self._order = []
 
     def add(self, r):
         if r['w'] is None or r['w'] == 0:
@@ -128,7 +137,11 @@ class Votes:
         if key is None:
             self.unidentified += 1
             return
-        game = self.m.setdefault(key, {})
+        game = self.m.get(key)
+        if game is None:
+            game = self.m[key] = {}
+            bisect.insort(self._order, key, key=str)
+        self._part.pop(key, None)
         u = game.setdefault(bet_identity(r), [0.0, 0.0, 0, 0.0, 0])   # acertos, falhas, sinais, soma de 1/odd, sinais com odd
         u[0] += max(r['w'], 0)
         u[1] += max(-r['w'], 0)
@@ -142,10 +155,12 @@ class Votes:
         key, bet = game_identity(r), bet_identity(r)
         game = self.m[key]
         u = game[bet]
+        self._part.pop(key, None)
         if u[2] == 1:
             del game[bet]
             if not game:
                 del self.m[key]
+                self._order.remove(key)
             return
         u[0] -= max(r['w'], 0)
         u[1] -= max(-r['w'], 0)
@@ -158,13 +173,18 @@ class Votes:
         """-> (acertos, falhas, taxa necessária, jogos). A soma segue uma ordem fixa: o resultado não depende da ordem de entrada."""
         hits = misses = 0.0
         priced = []
-        for key in sorted(self.m, key=str):
-            bets = [self.m[key][b] for b in sorted(self.m[key], key=str)]
-            hits += sum(u[0] / u[2] for u in bets) / len(bets)
-            misses += sum(u[1] / u[2] for u in bets) / len(bets)
-            inv = [u[3] / u[4] for u in bets if u[4]]
-            if inv:
-                priced.append(sum(inv) / len(inv))
+        part = self._part
+        for key in self._order:
+            p = part.get(key)
+            if p is None:
+                bets = [self.m[key][b] for b in sorted(self.m[key], key=str)]
+                inv = [u[3] / u[4] for u in bets if u[4]]
+                p = part[key] = (sum(u[0] / u[2] for u in bets) / len(bets), sum(u[1] / u[2] for u in bets) / len(bets),
+                                 sum(inv) / len(inv) if inv else None)
+            hits += p[0]
+            misses += p[1]
+            if p[2] is not None:
+                priced.append(p[2])
         return hits, misses, sum(priced) / len(priced) if priced else None, len(self.m)
 
     def bets(self):
@@ -208,9 +228,62 @@ def summarize(rows):
     return out
 
 
+class PoolVotes:
+    """Votos por jogo de um conjunto fixo, para obter clustered(conjunto − parte) sem refazer os jogos que a parte não toca.
+
+    Cada jogo guarda os seus sinais pela ordem do conjunto. Os jogos que a parte não toca contribuem exatamente com o
+    mesmo valor; os tocados são refeitos com os sinais que sobram. A soma segue a mesma ordem fixa de Votes.totals().
+    """
+    def __init__(self, rows):
+        self.games = {}
+        for r in rows:
+            if r['w'] is None or r['w'] == 0:
+                continue
+            key = game_identity(r)
+            if key is not None:
+                self.games.setdefault(key, []).append(r)
+        self.order = sorted(self.games, key=str)
+        self._part = {}
+
+    @staticmethod
+    def _part_of(key, rows):
+        v = Votes()
+        for r in rows:
+            v.add(r)
+        v.totals()
+        return v._part.get(key)
+
+    def totals_without(self, part):
+        """-> o mesmo que clustered([r for r in conjunto if r não está em `part` and r['w'] is not None])."""
+        drop = {id(r) for r in part}
+        touched = {game_identity(r) for r in part if r['w'] is not None and r['w'] != 0}
+        hits = misses = 0.0
+        priced, games = [], 0
+        for key in self.order:
+            if key in touched:
+                rest = [r for r in self.games[key] if id(r) not in drop]
+                if not rest:
+                    continue
+                p = self._part_of(key, rest)
+            else:
+                p = self._part.get(key)
+                if p is None:
+                    p = self._part[key] = self._part_of(key, self.games[key])
+            hits += p[0]
+            misses += p[1]
+            if p[2] is not None:
+                priced.append(p[2])
+            games += 1
+        return hits, misses, sum(priced) / len(priced) if priced else None, games
+
+
 def prob_better(a, b):
     """Probabilidade (aprox. normal) de a vantagem do conjunto a ser maior do que a do conjunto b. Precisa de 5 jogos em cada."""
-    pa, pb = clustered([r for r in a if r['w'] is not None]), clustered([r for r in b if r['w'] is not None])
+    return prob_better_totals(clustered([r for r in a if r['w'] is not None]), clustered([r for r in b if r['w'] is not None]))
+
+
+def prob_better_totals(pa, pb):
+    """prob_better a partir dos totais por jogo (Votes.totals) dos dois conjuntos."""
     if pa[2] is None or pb[2] is None or pa[3] < 5 or pb[3] < 5:
         return None
     mean = var = 0.0

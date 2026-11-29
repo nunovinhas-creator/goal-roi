@@ -82,6 +82,7 @@ class TelegramDiagnostics(unittest.TestCase):
         async def sleep(seconds):
             clock[0] += seconds
 
+        kwargs.pop('total', None)   # watch() passa o total cortado pelo prazo do job (#117); aqui fixa-se 480 s
         return real(read, refresh, sleep=sleep, clock=lambda: clock[0], every=120, total=480, **kwargs)
 
     def test_definitive_authentication_requires_a_specific_error(self):
