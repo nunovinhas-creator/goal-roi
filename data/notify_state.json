@@ -3350,13 +3350,15 @@
    "attempt_utc": "2026-11-29T13:19:51+00:00",
    "chars": 219,
    "created_utc": "2026-11-29T13:19:51+00:00",
+   "done_utc": "2026-11-29T13:19:51+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "4bff9398a27b98cb8eeeea2c15d633ff61b06eb3e042f04b10665cc908378bb2",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:brisbane-roar-vs-sydney-fc-20261121|0fc73f885e21": {
    "attempt_utc": "2026-11-21T08:27:42+00:00",
@@ -5204,12 +5206,17 @@
    "state": "delivered"
   },
   "game|id:everton-vs-liverpool-20261129|955a7dbd4c0a": {
+   "attempt_id": "9a16b81a703c4e45a5d0579456af907d",
+   "attempt_utc": "2026-11-29T13:19:53+00:00",
+   "chars": 203,
    "created_utc": "2026-11-29T13:19:51+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "9a535912bdac33a567bf5100c451ef74b4e1b24e87b3d5131940f4ff95018dab",
+   "state": "in_flight"
   },
   "game|id:far-rabat-vs-durban-city-20261128|458e7d3f269a": {
    "attempt_id": "8449586fdcfe4d76a798af1a00ef1ae4",
@@ -14173,7 +14180,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 902,
+  "delivered": 903,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-29T13:08:57+00:00",
@@ -14764,6 +14771,7 @@
   "2026-11-29T12:26:44+00:00|Crystal Palace — Hull|Under 2.5": true,
   "2026-11-29T12:41:37+00:00|ADO Den Haag — Utrecht|Over 7": true,
   "2026-11-29T12:41:55+00:00|FC Goa — Kerala Blasters|Over 3": true,
+  "2026-11-29T13:05:10+00:00|Everton — Liverpool|AH1(+0.5)": true,
   "2026-11-29T13:12:14+00:00|Brighton — Newcastle United|Over 3.5": true
  },
  "migrations": {
@@ -14982,15 +14990,15 @@
   "Polymarket | Competição = liga & Dia = dia de semana & Momento = antes do jogo": 79,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": 93,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": 91,
-  "Polymarket | Competição = liga & Golos até ao sinal = 1 ou 2 & Número de apostas = várias": 31,
+  "Polymarket | Competição = liga & Golos até ao sinal = 1 ou 2 & Número de apostas = várias": 33,
   "Polymarket | Competição = liga & Minuto = 61 em diante": 33,
   "Polymarket | Competição = liga & Minuto = 61 em diante & Quota de mercado = menos de 80 %": 28,
   "Polymarket | Competição = liga & Momento = antes do jogo": 102,
   "Polymarket | Competição = liga & Momento = antes do jogo & Quota de mercado = 80 % ou mais": 87,
   "Polymarket | Competição = liga & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 94,
   "Polymarket | Competição = liga & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 76,
-  "Polymarket | Competição = liga & Momento = durante o jogo": 82,
-  "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 65,
+  "Polymarket | Competição = liga & Momento = durante o jogo": 84,
+  "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 67,
   "Polymarket | Competição = liga & Número de apostas = uma": 85,
   "Polymarket | Competição = liga & Número de apostas = várias & Quota de mercado = menos de 80 %": 74,
   "Polymarket | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": 80,
@@ -15004,7 +15012,7 @@
   "Polymarket | Dia = dia de semana & Momento = antes do jogo & Quota de mercado = 80 % ou mais": 77,
   "Polymarket | Dia = dia de semana & Quota de mercado = 80 % ou mais": 88,
   "Polymarket | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos)": 39,
-  "Polymarket | Dia = fim de semana & Momento = durante o jogo & Número de apostas = várias": 37,
+  "Polymarket | Dia = fim de semana & Momento = durante o jogo & Número de apostas = várias": 39,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00": 117,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 28,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Valor da aposta = menos de 10 mil $": 46,
@@ -16140,6 +16148,9 @@
   },
   "item|id:everton-vs-liverpool-20261129|1st Half - 1x2|Liverpool": {
    "at_utc": "2026-11-29T10:42:50+00:00"
+  },
+  "item|id:everton-vs-liverpool-20261129|Polymarket|AH1(+0.5)": {
+   "at_utc": "2026-11-29T13:19:51+00:00"
   },
   "item|id:everton-vs-liverpool-20261129|Polymarket|AH2(-0.5)": {
    "at_utc": "2026-11-29T01:42:31+00:00"
@@ -18072,7 +18083,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1214,
+ "sent_total": 1215,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -19723,6 +19734,7 @@
   "2026-11-29T12:26:44+00:00|Crystal Palace — Hull|Under 2.5",
   "2026-11-29T12:41:37+00:00|ADO Den Haag — Utrecht|Over 7",
   "2026-11-29T12:41:55+00:00|FC Goa — Kerala Blasters|Over 3",
+  "2026-11-29T13:05:10+00:00|Everton — Liverpool|AH1(+0.5)",
   "2026-11-29T13:12:14+00:00|Brighton — Newcastle United|Over 3.5"
  ]
 }
