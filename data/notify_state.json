@@ -1692,6 +1692,14 @@
    "sha256": "bd4f97dc89245d8357fd073b84ba25d69eb08d8d12c8bb179ef1d317bfb9979f",
    "state": "delivered"
   },
+  "game|id:arezzo-vs-pisa-20261129|1fdf03c2ecf0": {
+   "created_utc": "2026-11-29T18:13:11+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:arminia-bielefeld-vs-magdeburg-20261120|6bcee4b7e851": {
    "attempt_utc": "2026-11-20T18:58:09+00:00",
    "chars": 218,
@@ -4612,6 +4620,19 @@
    "kind": "hint",
    "sha256": "b0ebbdbce848838f49d6ff8cc348e34e5720bb79e66fd29d01d5959cd0a9f5f8",
    "state": "delivered"
+  },
+  "game|id:como-vs-juventus-20261129|3b911fbcf8a5": {
+   "attempt_id": "12fa79278b4844dd935d23f6f5f59602",
+   "attempt_utc": "2026-11-29T18:13:11+00:00",
+   "chars": 193,
+   "created_utc": "2026-11-29T18:13:11+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "f73f79ae4f8b05411d05f89b65e2d585e6a10d8c144583b5e7154f143669e46b",
+   "state": "in_flight"
   },
   "game|id:cong-an-ha-noi-vs-johor-darul-takzim-20261119|5c7e53009cfc": {
    "attempt_utc": "2026-11-19T12:14:02+00:00",
@@ -15028,14 +15049,14 @@
  "format_last_run_utc": "2026-11-29T18:07:49+00:00",
  "health": {
   "reference": {
-   "bsd_results": 81,
-   "eligible": 3456,
+   "bsd_results": 82,
+   "eligible": 3461,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 257,
-   "hypotheses": 19633,
-   "settled_bets": 2648,
+   "hypotheses": 19641,
+   "settled_bets": 2659,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 671,
+   "statuses": 673,
    "validation_state": "not_activated"
   }
  },
@@ -15673,7 +15694,8 @@
   "2026-11-29T17:59:24+00:00|Roma — Monza|Monza (3.5)": true,
   "2026-11-29T18:01:54+00:00|Arsenal — Manchester City|Arsenal or Draw": true,
   "2026-11-29T18:01:54+00:00|Dortmund — Bayer 04 Leverkusen|Draw or Bayer Leverkusen": true,
-  "2026-11-29T18:02:06+00:00|Roma — Monza|Under 4.5": true
+  "2026-11-29T18:02:06+00:00|Roma — Monza|Under 4.5": true,
+  "2026-11-29T18:10:33+00:00|Como — Juventus|AH1(-0.5)": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -15923,7 +15945,7 @@
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Momento = durante o jogo": 31,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Quota de mercado = menos de 80 %": 55,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = não": 24,
-  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = sim": 68,
+  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = sim": 69,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Valor da aposta = menos de 10 mil $": 48,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": 42,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo & Número de apostas = várias": 87,
@@ -16931,6 +16953,9 @@
   },
   "item|id:como-vs-juventus-20261129|1X2|1": {
    "at_utc": "2026-11-27T20:06:20+00:00"
+  },
+  "item|id:como-vs-juventus-20261129|Polymarket|AH1(-0.5)": {
+   "at_utc": "2026-11-29T18:13:11+00:00"
   },
   "item|id:cong-an-ha-noi-vs-johor-darul-takzim-20261119|1st Half - 1x2|Johor Darul Takzim FC": {
    "at_utc": "2026-11-19T12:14:02+00:00"
@@ -19181,6 +19206,7 @@
   "Betfair | Antecedência = mais de 60 min & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Competição = liga & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Betfair | Competição = liga & Faixa de odd = odd acima de 3,00": "abandonada",
   "Betfair | Competição = liga & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Competição = liga & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -19748,6 +19774,7 @@
   "Stake | Dia = fim de semana & Mercado = outros mercados & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Dia = fim de semana & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Dia = fim de semana & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
+  "Stake | Dia = fim de semana & Momento do aviso = mais de 45 min depois do início": "abandonada",
   "Stake | Dia = fim de semana & Número de apostas = uma": "abandonada",
   "Stake | Dia = fim de semana & Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Dia = fim de semana & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
@@ -20975,6 +21002,7 @@
   "2026-11-29T17:59:24+00:00|Roma — Monza|Monza (3.5)",
   "2026-11-29T18:01:54+00:00|Arsenal — Manchester City|Arsenal or Draw",
   "2026-11-29T18:01:54+00:00|Dortmund — Bayer 04 Leverkusen|Draw or Bayer Leverkusen",
-  "2026-11-29T18:02:06+00:00|Roma — Monza|Under 4.5"
+  "2026-11-29T18:02:06+00:00|Roma — Monza|Under 4.5",
+  "2026-11-29T18:10:33+00:00|Como — Juventus|AH1(-0.5)"
  ]
 }
