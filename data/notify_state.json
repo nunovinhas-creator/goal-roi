@@ -4598,13 +4598,15 @@
    "attempt_utc": "2026-11-29T14:52:54+00:00",
    "chars": 227,
    "created_utc": "2026-11-29T14:52:54+00:00",
+   "done_utc": "2026-11-29T14:52:54+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "656361ffb4fc82e60814d2e6a2a48d6a754213bf66b188e4f1c3d4167cc5fe2f",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:crystal-palace-vs-hull-20261129|55fb7e022cdd": {
    "attempt_id": "c50e4b7bf54140fbbf8c1b3956d35069",
@@ -12840,12 +12842,17 @@
    "state": "delivered"
   },
   "game|id:thun-vs-st-gallen-20261129|27d2df9e763e": {
+   "attempt_id": "1ba36af864024ed7b11ef6b93720f2cd",
+   "attempt_utc": "2026-11-29T14:52:56+00:00",
+   "chars": 203,
    "created_utc": "2026-11-29T14:52:54+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "ceb097bbb1d9bfc7bf0cc0ac0e9b1c516325febdc51e3270d9800817c3ce8048",
+   "state": "in_flight"
   },
   "game|id:thun-vs-st-gallen-20261129|e9d0afbfeddc": {
    "attempt_id": "769248f8109c486db886a0fc3a569b3a",
@@ -14443,7 +14450,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 920,
+  "delivered": 921,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-29T14:48:12+00:00",
@@ -15053,6 +15060,7 @@
   "2026-11-29T14:34:25+00:00|Sunderland — Tottenham|AH2(-1.5)": true,
   "2026-11-29T14:39:13+00:00|Crystal Palace — Hull|Under 0.5": true,
   "2026-11-29T14:39:28+00:00|Fulham — Bournemouth|AH1(+0.5)": true,
+  "2026-11-29T14:49:28+00:00|Thun — St. Gallen|Over 3.5": true,
   "2026-11-29T14:49:29+00:00|Crystal Palace — Hull|Crystal Palace (0.5)": true
  },
  "migrations": {
@@ -15439,6 +15447,7 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Número de apostas = uma": 24,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": 23,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Valor da aposta = menos de 10 mil $": 20,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = tarde & Momento do aviso = antes do início": 23,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 60,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Momento do aviso = antes do início": 30,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 48,
@@ -18141,6 +18150,9 @@
   "item|id:termez-surkhon-vs-andijan-20261119|Polymarket|FC Andijon": {
    "at_utc": "2026-11-19T11:50:03+00:00"
   },
+  "item|id:thun-vs-st-gallen-20261129|Asian Total|Over 3.5": {
+   "at_utc": "2026-11-29T14:52:54+00:00"
+  },
   "item|id:thun-vs-st-gallen-20261129|Asian Total|Under 3.75": {
    "at_utc": "2026-11-29T09:31:25+00:00"
   },
@@ -18419,7 +18431,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1232,
+ "sent_total": 1233,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -20093,6 +20105,7 @@
   "2026-11-29T14:34:25+00:00|Sunderland — Tottenham|AH2(-1.5)",
   "2026-11-29T14:39:13+00:00|Crystal Palace — Hull|Under 0.5",
   "2026-11-29T14:39:28+00:00|Fulham — Bournemouth|AH1(+0.5)",
+  "2026-11-29T14:49:28+00:00|Thun — St. Gallen|Over 3.5",
   "2026-11-29T14:49:29+00:00|Crystal Palace — Hull|Crystal Palace (0.5)"
  ]
 }
