@@ -4570,13 +4570,15 @@
    "attempt_utc": "2026-11-29T15:26:32+00:00",
    "chars": 201,
    "created_utc": "2026-11-29T15:26:32+00:00",
+   "done_utc": "2026-11-29T15:26:32+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "193a276f56aa0a1ed54cb80142088a44d64f89b950d732324cbe9902738af348",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:corluspor-1947-vs-mus-spor-20261118|c42b46c138bb": {
    "attempt_utc": "2026-11-18T11:25:08+00:00",
@@ -9071,12 +9073,17 @@
    "state": "delivered"
   },
   "game|id:modena-vs-padova-20261129|47b9c9bfe83c": {
+   "attempt_id": "648dfabd17714ceb8735e9040309e2f8",
+   "attempt_utc": "2026-11-29T15:26:34+00:00",
+   "chars": 177,
    "created_utc": "2026-11-29T15:26:32+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "0127532cf3363d57377c495903b23e1d86daa5340f5930ff0a517f8e76757f7a",
+   "state": "in_flight"
   },
   "game|id:monaco-vs-aj-auxerre-20261121|abb1505033e1": {
    "attempt_utc": "2026-11-20T15:37:50+00:00",
@@ -14617,7 +14624,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 930,
+  "delivered": 931,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-29T15:20:50+00:00",
@@ -15237,6 +15244,7 @@
   "2026-11-29T15:06:52+00:00|Fortuna Sittard — SC Heerenveen|AH1(-0.5)": true,
   "2026-11-29T15:13:20+00:00|AJ Auxerre — Marseille|AH1(+2.5)": true,
   "2026-11-29T15:16:46+00:00|Feyenoord — Ajax|Under 2.5": true,
+  "2026-11-29T15:22:28+00:00|Modena — Padova|Over 3": true,
   "2026-11-29T15:23:20+00:00|Coritiba — Flamengo|Flamengo (-1)": true
  },
  "migrations": {
@@ -17477,6 +17485,9 @@
   "item|id:mito-vs-tokyo-verdy-20261125|Asian Total|Over 0.5": {
    "at_utc": "2026-11-25T11:31:16+00:00"
   },
+  "item|id:modena-vs-padova-20261129|Asian Total|Over 3": {
+   "at_utc": "2026-11-29T15:26:32+00:00"
+  },
   "item|id:monaco-vs-aj-auxerre-20261121|Asian Total|Under 3": {
    "at_utc": "2026-11-20T15:37:50+00:00"
   },
@@ -18634,7 +18645,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1242,
+ "sent_total": 1243,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -20320,6 +20331,7 @@
   "2026-11-29T15:06:52+00:00|Fortuna Sittard — SC Heerenveen|AH1(-0.5)",
   "2026-11-29T15:13:20+00:00|AJ Auxerre — Marseille|AH1(+2.5)",
   "2026-11-29T15:16:46+00:00|Feyenoord — Ajax|Under 2.5",
+  "2026-11-29T15:22:28+00:00|Modena — Padova|Over 3",
   "2026-11-29T15:23:20+00:00|Coritiba — Flamengo|Flamengo (-1)"
  ]
 }
