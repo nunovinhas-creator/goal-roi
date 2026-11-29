@@ -30,8 +30,14 @@ class BSDError(RuntimeError):
     pass
 
 
+LATIN_FOLD = str.maketrans({'ı': 'i', 'İ': 'I', 'ł': 'l', 'Ł': 'L', 'ø': 'o', 'Ø': 'O', 'đ': 'd', 'Đ': 'D',
+                            'ß': 'ss', 'æ': 'ae', 'Æ': 'AE', 'œ': 'oe', 'Œ': 'OE', 'þ': 'th', 'ð': 'd'})
+
+
 def norm_team(value):
-    value = unicodedata.normalize('NFKD', value if isinstance(value, str) else '')
+    # Letras sem decomposição NFKD (Bandırmaspor, Łódź, Bodø, Großaspach) passam à forma latina simples.
+    value = (value if isinstance(value, str) else '').translate(LATIN_FOLD)
+    value = unicodedata.normalize('NFKD', value)
     value = ''.join(c for c in value if not unicodedata.combining(c)).casefold().replace('&', 'and')
     words = re.findall(r'[a-z0-9]+', value)
     designators = {'fc', 'fk', 'sv', 'afc', 'cf', 'sc'}   # só nas pontas; nunca remover u19, women, ii, etc.
