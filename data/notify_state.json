@@ -3738,6 +3738,14 @@
    "sha256": "92646596ff46646bc26293a1077cef94ce47f7fa33ba291d105f4924623b3561",
    "state": "delivered"
   },
+  "game|id:cerdanyola-del-valles-vs-ue-tona-20261129|67f2f098e616": {
+   "created_utc": "2026-11-29T12:42:12+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:cerro-porteno-vs-sol-de-america-20261116|b388f052c8c2": {
    "attempt_utc": "2026-11-17T13:01:06+00:00",
    "chars": 152,
@@ -4532,6 +4540,19 @@
    "kind": "hint",
    "sha256": "84aaa0cbfaab68a9c9749064bc59c499622b462dffd23c0640ce29005b50c852",
    "state": "delivered"
+  },
+  "game|id:crystal-palace-vs-hull-20261129|dbc77d4a8dba": {
+   "attempt_id": "d9cad30bab6e440e810ea4938313045c",
+   "attempt_utc": "2026-11-29T12:42:12+00:00",
+   "chars": 208,
+   "created_utc": "2026-11-29T12:42:12+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "418411ab8ef07627257a07c08aa540777b18172577c1d789b1576bec8966d73e",
+   "state": "in_flight"
   },
   "game|id:crystal-palace-vs-real-sociedad-20261126|1c6e4aead716": {
    "attempt_id": "e756aa903f8a4db2911c8af3c35cbbb4",
@@ -14099,13 +14120,13 @@
  "health": {
   "reference": {
    "bsd_results": 76,
-   "eligible": 3274,
+   "eligible": 3278,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 234,
-   "hypotheses": 19237,
-   "settled_bets": 2506,
+   "hypotheses": 19252,
+   "settled_bets": 2508,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 575,
+   "statuses": 571,
    "validation_state": "not_activated"
   }
  },
@@ -14678,7 +14699,8 @@
   "2026-11-29T11:17:41+00:00|Neman Grodno — Gomel|Over 4": true,
   "2026-11-29T11:46:13+00:00|Hellas Syrou — Larissa|Over 2.5": true,
   "2026-11-29T12:18:08+00:00|Arsenal — Manchester City|Under 2.5": true,
-  "2026-11-29T12:20:14+00:00|Valladolid Promesas — Conquense|Over 5": true
+  "2026-11-29T12:20:14+00:00|Valladolid Promesas — Conquense|Over 5": true,
+  "2026-11-29T12:26:44+00:00|Crystal Palace — Hull|Under 2.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -15907,6 +15929,9 @@
   },
   "item|id:crystal-palace-vs-hull-20261129|1X2|1": {
    "at_utc": "2026-11-27T14:12:56+00:00"
+  },
+  "item|id:crystal-palace-vs-hull-20261129|Asian Total|Under 2.5": {
+   "at_utc": "2026-11-29T12:42:12+00:00"
   },
   "item|id:crystal-palace-vs-hull-20261129|Polymarket|AH2(+0.5)": {
    "at_utc": "2026-11-29T09:31:25+00:00"
@@ -18031,9 +18056,7 @@
   "Jogo aberto | Competição = liga & Faixa de odd = odd até 1,50": "abandonada",
   "Jogo aberto | Competição = liga & Faixa de odd = odd até 1,50 & Golos até ao sinal = 1 ou 2": "abandonada",
   "Jogo aberto | Competição = liga & Faixa de odd = odd até 1,50 & Minuto = 31 a 60": "abandonada",
-  "Jogo aberto | Competição = liga & Faixa de odd = odd até 1,50 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Competição = liga & Faixa de odd = odd até 1,50 & Parte do jogo = 2.ª parte": "abandonada",
-  "Jogo aberto | Competição = liga & Faixa de odd = odd até 1,50 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Competição = liga & Golos até ao sinal = 1 ou 2 & Hora (UTC) = tarde": "abandonada",
   "Jogo aberto | Competição = liga & Golos até ao sinal = 1 ou 2 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Competição = liga & Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado": "abandonada",
@@ -18229,7 +18252,6 @@
   "Polymarket | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos)": "promissora",
   "Polymarket | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado": "abandonada",
   "Polymarket | Dia = fim de semana & Hora (UTC) = tarde & Número de apostas = uma": "abandonada",
-  "Polymarket | Dia = fim de semana & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Dia = fim de semana & Momento = durante o jogo & Número de apostas = várias": "promissora",
   "Polymarket | Dia = fim de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = manhã & Quota de mercado = 80 % ou mais": "abandonada",
@@ -18336,7 +18358,6 @@
   "Polymarket | Momento = antes do jogo & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Polymarket | Momento = antes do jogo & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Momento = antes do jogo & Número de apostas = várias & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
-  "Polymarket | Momento = antes do jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Momento = antes do jogo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Polymarket | Momento = antes do jogo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = 80 % ou mais": "abandonada",
   "Polymarket | Momento = antes do jogo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -19619,6 +19640,7 @@
   "2026-11-29T11:17:41+00:00|Neman Grodno — Gomel|Over 4",
   "2026-11-29T11:46:13+00:00|Hellas Syrou — Larissa|Over 2.5",
   "2026-11-29T12:18:08+00:00|Arsenal — Manchester City|Under 2.5",
-  "2026-11-29T12:20:14+00:00|Valladolid Promesas — Conquense|Over 5"
+  "2026-11-29T12:20:14+00:00|Valladolid Promesas — Conquense|Over 5",
+  "2026-11-29T12:26:44+00:00|Crystal Palace — Hull|Under 2.5"
  ]
 }
