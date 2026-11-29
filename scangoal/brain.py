@@ -735,6 +735,7 @@ def evaluate(signals, registry, min_settled, *, exploratory=False, selected=None
     multi, earlier = multi_matches(signals), earlier_index(signals)
     have = [(b, insights.family(b), set(atoms(b, multi, earlier))) for b in signals]
     rows, matched, born_of, ordered, matches = [], {}, {}, {}, {}
+    pools, pool_votes = {}, {}
     for hid in sorted(registry):
         h = registry[hid]
         conds = {tuple(c) for c in h['conditions']}
@@ -744,14 +745,25 @@ def evaluate(signals, registry, min_settled, *, exploratory=False, selected=None
         research_safe = h.get('source') != 'llm' or research_conditions(h)
         experimental = experimental_conditions(h)
         # Propostas de quem já viu resultados (llm/manual) só contam sinais posteriores ao registo; sem registo válido, nenhum.
-        pool = [(b, at) for b, fam, at in have if fam == h['family'] and (gen or (born is not None and (chronology.signal_time(b) or born) > born))]
+        pool_key = (h['family'], gen, None if gen else born)
+        pool = pools.get(pool_key)
+        if pool is None:
+            pool = pools[pool_key] = [(b, at) for b, fam, at in have if fam == h['family'] and (gen or (born is not None and (chronology.signal_time(b) or born) > born))]
         match = [b for b, at in pool if conds <= at]
         s = insights.summarize(match)
         # Hit metrics remain descriptive while monetary returns use one commitment per fixture.
         committed = committed_fixtures(match, as_of)
         game_roi_values = game_roi([(None, None, [bet]) for bet in committed])
         s['roi'] = game_roi_values[0]
-        s['prob_adds'] = insights.prob_better(match, [b for b, at in pool if not conds <= at]) if conds else None
+        if conds:
+            votes = pool_votes.get(pool_key)
+            if votes is None:
+                votes = pool_votes[pool_key] = insights.PoolVotes([b for b, at in pool])
+            # O mesmo que insights.prob_better(match, pool − match), sem refazer os jogos que a hipótese não toca.
+            s['prob_adds'] = insights.prob_better_totals(insights.clustered([b for b in match if b['w'] is not None]),
+                                                         votes.totals_without(match))
+        else:
+            s['prob_adds'] = None
         if s['games'] >= HINT_AT:
             matched[hid] = match
         row = dict(s, id=hid, family=h['family'], conditions=h['conditions'], source=h.get('source'), born_utc=h.get('born_utc'), reason=h.get('reason'), expect=h.get('expect'), mode=h.get('mode'),
