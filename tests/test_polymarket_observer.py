@@ -108,8 +108,8 @@ class Observation(Harness):
 
     def test_ineligible_signals_are_not_queried(self):
         follower = self.follower()
-        self.add(3, body=text(selection='Under 2.5'))
-        self.add(4, body=text(selection='Over 3.5'))
+        self.add(3, body=text(selection='Over 2.25'))        # linha asiática: fora (Under 2.5 e Over 3.5 entraram a 29/11)
+        self.add(4, body=text(selection='Over 3'))
         self.add(5, body='Promotional message without a signal')
         self.assertEqual(follower.tick(), 0)
         self.assertEqual(self.remote.urls, [])

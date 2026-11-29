@@ -232,12 +232,53 @@ class MatchIdentity(unittest.TestCase):
         self.assertEqual(ps.observe(signal(), get=remote)['reason'], 'child_event_identity_mismatch')
 
     def test_out_of_scope_signals_refused_before_any_request(self):
-        for change in ({'selection': 'Under 2.5'}, {'phase': 'live'}, {'period': 'first_half'},
-                       {'market_scope': 'team_goals'}, {'type': 'BETFAIR'}):
+        # Desde 29/11/2026 'Under N.5' e outras linhas N.5 estão no âmbito; linhas asiáticas e inteiras não.
+        for change in ({'selection': 'Over 2.25'}, {'selection': 'Under 3'}, {'selection': 'Over 7.5'},
+                       {'selection': 'Over 2.50'}, {'selection': 'AH1(+0.5)'}, {'phase': 'live'},
+                       {'period': 'first_half'}, {'market_scope': 'team_goals'}, {'type': 'BETFAIR'}):
             with self.subTest(change=change):
                 remote = FakeRemote()
                 self.assertEqual(ps.observe(signal(**change), get=remote)['reason'], 'signal_not_in_scope')
                 self.assertEqual(remote.urls, [])
+
+
+class TotalsBeyondPilot(unittest.TestCase):
+    """Alargamento de 29/11/2026: Under e outras linhas N.5, com as mesmas recusas fechadas."""
+
+    def test_scope_accepts_both_sides_of_every_half_line(self):
+        for n in range(0, 7):
+            for side in ('Over', 'Under'):
+                with self.subTest(n=n, side=side):
+                    self.assertEqual(ps.selection_of(signal(selection='%s %d.5' % (side, n))), (side, Decimal('%d.5' % n)))
+                    self.assertTrue(ps.in_scope(signal(selection='%s %d.5' % (side, n))))
+
+    def test_under_reads_the_under_book_first(self):
+        remote = FakeRemote()
+        obs = ps.observe(signal(selection='Under 2.5'), get=remote)
+        self.assertEqual(obs['status'], 'observed', obs.get('reason'))
+        self.assertEqual((obs['contract']['side'], obs['contract']['token_selected']), ('Under', UNDER))
+        self.assertEqual(obs['quote']['token'], 'Under')
+        books = [u for u in remote.urls if '/book?' in u]
+        self.assertIn('token_id=' + UNDER, books[0])
+        self.assertIn('token_id=' + OVER, books[1])
+        cheapest = min(FIXTURE['book_under']['asks'], key=lambda level: Decimal(level['price']))['price']
+        self.assertEqual(Decimal(obs['quote']['best_ask']), Decimal(cheapest))
+        self.assertEqual(obs['orders_sent'], 0)
+
+    def test_over_35_selects_the_35_contract_and_its_threshold(self):
+        remote = FakeRemote()
+        market = contract_market(remote, 'es2-ceu-alm-2026-11-23-total-3pt5')
+        self.assertIn('4 or more goals', market['description'])
+        contract = ps.select_contract([remote.data['parent'], remote.data['child']], signal(selection='Over 3.5'))
+        self.assertEqual((contract['slug'], contract['line'], contract['side']), (market['slug'], '3.5', 'Over'))
+        market['description'] = market['description'].replace('4 or more goals', '3 or more goals')
+        with self.assertRaises(ps.Refusal) as ctx:
+            ps.select_contract([remote.data['parent'], remote.data['child']], signal(selection='Over 3.5'))
+        self.assertEqual(ctx.exception.code, 'rules_not_regulation_over25')
+
+    def test_line_without_full_match_contract_is_not_found(self):
+        remote = FakeRemote()
+        self.assertEqual(ps.observe(signal(selection='Over 4.5'), get=remote)['reason'], 'contract_not_found')
 
 
 class ContractRules(unittest.TestCase):
