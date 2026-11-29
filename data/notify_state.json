@@ -5100,6 +5100,19 @@
    "sha256": "d02a269732c4ebd1bed919e7a90697a5190eff1dc2d411dba09c5cfb511d4839",
    "state": "delivered"
   },
+  "game|id:everton-vs-liverpool-20261129|7019141dd12f": {
+   "attempt_id": "cf2910a59dc14dab8347dfc8b4cd6550",
+   "attempt_utc": "2026-11-29T10:42:50+00:00",
+   "chars": 212,
+   "created_utc": "2026-11-29T10:42:50+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "4c76f3486eeb5cb553fd47fb356401d951a160e56ed33bff58352a89adfea3d8",
+   "state": "in_flight"
+  },
   "game|id:far-rabat-vs-durban-city-20261128|458e7d3f269a": {
    "attempt_id": "8449586fdcfe4d76a798af1a00ef1ae4",
    "attempt_utc": "2026-11-28T20:42:48+00:00",
@@ -13994,13 +14007,13 @@
  "health": {
   "reference": {
    "bsd_results": 76,
-   "eligible": 3255,
+   "eligible": 3256,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 233,
-   "hypotheses": 19186,
-   "settled_bets": 2502,
+   "hypotheses": 19195,
+   "settled_bets": 2503,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 574,
+   "statuses": 573,
    "validation_state": "not_activated"
   }
  },
@@ -14565,7 +14578,8 @@
   "2026-11-29T08:14:53+00:00|Sunderland — Tottenham|AH1(+0.5)": true,
   "2026-11-29T08:57:39+00:00|Vasteras SK — Hammarby|Over 3.5": true,
   "2026-11-29T09:23:23+00:00|Thun — St. Gallen|Under 3.75": true,
-  "2026-11-29T10:16:24+00:00|Corum Belediyespor — Kocaeli Birlik Spor|Under 2.5": true
+  "2026-11-29T10:16:24+00:00|Corum Belediyespor — Kocaeli Birlik Spor|Under 2.5": true,
+  "2026-11-29T10:37:29+00:00|Everton — Liverpool|Liverpool": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -14904,7 +14918,7 @@
   "Stake | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = outros mercados": 67,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00": 71,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite": 25,
-  "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 48,
+  "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 49,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 42,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 59,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 31,
@@ -14950,9 +14964,9 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Número de apostas = uma": 24,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": 23,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Valor da aposta = menos de 10 mil $": 20,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 59,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Momento do aviso = antes do início": 27,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 47,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 60,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Momento do aviso = antes do início": 30,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 48,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": 26,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 48,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 28,
@@ -15917,6 +15931,9 @@
   },
   "item|id:everton-vs-liverpool-20261129|1X2|2": {
    "at_utc": "2026-11-27T12:04:49+00:00"
+  },
+  "item|id:everton-vs-liverpool-20261129|1st Half - 1x2|Liverpool": {
+   "at_utc": "2026-11-29T10:42:50+00:00"
   },
   "item|id:everton-vs-liverpool-20261129|Polymarket|AH2(-0.5)": {
    "at_utc": "2026-11-29T01:42:31+00:00"
@@ -18231,7 +18248,6 @@
   "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
-  "Polymarket | Quota de mercado = 80 % ou mais": "abandonada",
   "Polymarket | Quota de mercado = 80 % ou mais & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Polymarket | Quota de mercado = 80 % ou mais & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": "abandonada",
   "Polymarket | Quota de mercado = 80 % ou mais & Valor da aposta = menos de 10 mil $": "abandonada",
@@ -19473,6 +19489,7 @@
   "2026-11-29T08:14:53+00:00|Sunderland — Tottenham|AH1(+0.5)",
   "2026-11-29T08:57:39+00:00|Vasteras SK — Hammarby|Over 3.5",
   "2026-11-29T09:23:23+00:00|Thun — St. Gallen|Under 3.75",
-  "2026-11-29T10:16:24+00:00|Corum Belediyespor — Kocaeli Birlik Spor|Under 2.5"
+  "2026-11-29T10:16:24+00:00|Corum Belediyespor — Kocaeli Birlik Spor|Under 2.5",
+  "2026-11-29T10:37:29+00:00|Everton — Liverpool|Liverpool"
  ]
 }
