@@ -47,7 +47,7 @@ REVIEWED = {
     'Petrolina SFC': ['Petrolina'],
     'Sabah Baku': ['Sabah FA', 'Sabah FK'],
 }
-LEFT_OUT = ('Al Jndal', 'Tai Po FC', 'Central PE', 'Bekasi City')
+LEFT_OUT = ('Bekasi City',)   # os 3 duvidosos entraram a 29/11 depois de confirmados (ver test_team_aliases_confirmados)
 
 
 def aliases():
