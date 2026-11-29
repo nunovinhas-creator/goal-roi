@@ -3376,12 +3376,17 @@
    "state": "delivered"
   },
   "game|id:brighton-vs-newcastle-united-20261129|34878f13f956": {
+   "attempt_id": "ecbeff941d9d49c3b95378cf10c0d2d0",
+   "attempt_utc": "2026-11-29T14:29:58+00:00",
+   "chars": 329,
    "created_utc": "2026-11-29T14:29:57+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "b1a2a2fe4c3705f738610992436863db37630fbf77082faa7939882a2d39b26e",
+   "state": "in_flight"
   },
   "game|id:brighton-vs-newcastle-united-20261129|42e6dcc90e33": {
    "attempt_id": "c067d13b75164e64a0676bd843b8510f",
@@ -7136,13 +7141,15 @@
    "attempt_utc": "2026-11-29T14:29:57+00:00",
    "chars": 189,
    "created_utc": "2026-11-29T14:29:57+00:00",
+   "done_utc": "2026-11-29T14:29:57+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "350f188d90d9af28aeeaf7797cb28ecc29da8ae157d0744b3dacfdbeae1c382e",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:juarez-vs-atlas-20261121|f8bd32bca59c": {
    "attempt_utc": "2026-11-21T02:59:00+00:00",
@@ -14302,7 +14309,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 909,
+  "delivered": 910,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-29T14:23:22+00:00",
@@ -14900,6 +14907,8 @@
   "2026-11-29T13:46:43+00:00|NK Croatia Zmijavci — NK Jadran Luka Ploce|Over 3": true,
   "2026-11-29T14:10:14+00:00|Simba (TAN) — Orlando Pirates (RSA)|Over 2.75": true,
   "2026-11-29T14:13:20+00:00|AS Maniema Union — Singida Black Stars|Over 3": true,
+  "2026-11-29T14:22:06+00:00|Brighton — Newcastle United|Newcastle United": true,
+  "2026-11-29T14:22:37+00:00|Brighton — Newcastle United|AH1(-1.5)": true,
   "2026-11-29T14:25:09+00:00|JS Omrane — Monastir|Over 3": true
  },
  "migrations": {
@@ -15125,7 +15134,7 @@
   "Polymarket | Competição = liga & Momento = antes do jogo & Quota de mercado = 80 % ou mais": 87,
   "Polymarket | Competição = liga & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 94,
   "Polymarket | Competição = liga & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 76,
-  "Polymarket | Competição = liga & Momento = durante o jogo": 84,
+  "Polymarket | Competição = liga & Momento = durante o jogo": 85,
   "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 67,
   "Polymarket | Competição = liga & Número de apostas = uma": 85,
   "Polymarket | Competição = liga & Número de apostas = várias & Quota de mercado = menos de 80 %": 74,
@@ -15880,6 +15889,12 @@
   },
   "item|id:brighton-vs-newcastle-united-20261129|Asian Total|Over 3.5": {
    "at_utc": "2026-11-29T13:19:51+00:00"
+  },
+  "item|id:brighton-vs-newcastle-united-20261129|Match Result|Newcastle United": {
+   "at_utc": "2026-11-29T14:29:57+00:00"
+  },
+  "item|id:brighton-vs-newcastle-united-20261129|Polymarket|AH1(-1.5)": {
+   "at_utc": "2026-11-29T14:29:57+00:00"
   },
   "item|id:brisbane-roar-vs-sydney-fc-20261121|1st Half - Asian Total|Over 0.5": {
    "at_utc": "2026-11-21T09:17:48+00:00"
@@ -18229,7 +18244,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1221,
+ "sent_total": 1222,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -19891,6 +19906,8 @@
   "2026-11-29T13:46:43+00:00|NK Croatia Zmijavci — NK Jadran Luka Ploce|Over 3",
   "2026-11-29T14:10:14+00:00|Simba (TAN) — Orlando Pirates (RSA)|Over 2.75",
   "2026-11-29T14:13:20+00:00|AS Maniema Union — Singida Black Stars|Over 3",
+  "2026-11-29T14:22:06+00:00|Brighton — Newcastle United|Newcastle United",
+  "2026-11-29T14:22:37+00:00|Brighton — Newcastle United|AH1(-1.5)",
   "2026-11-29T14:25:09+00:00|JS Omrane — Monastir|Over 3"
  ]
 }
