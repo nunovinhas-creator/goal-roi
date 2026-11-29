@@ -5093,6 +5093,19 @@
    "sha256": "bde238b75abe5620a3c5f903190777d24f4f17b1f9d54de17820fe43fde030c1",
    "state": "delivered"
   },
+  "game|id:dortmund-vs-bayer-04-leverkusen-20261129|001957658406": {
+   "attempt_id": "36c14bdf89e746f6b6a69ad324cd0350",
+   "attempt_utc": "2026-11-29T17:47:36+00:00",
+   "chars": 204,
+   "created_utc": "2026-11-29T17:47:36+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "2e9bb91b07699f100bda4b4ac2222b29a0076bf784e1eed8cc1dfd1ea11d049f",
+   "state": "in_flight"
+  },
   "game|id:dubai-united-vs-al-wahda-abu-dhabi-20261121|b403c59a3994": {
    "attempt_utc": "2026-11-21T04:26:33+00:00",
    "chars": 214,
@@ -14909,13 +14922,13 @@
  "health": {
   "reference": {
    "bsd_results": 81,
-   "eligible": 3441,
+   "eligible": 3443,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 257,
-   "hypotheses": 19587,
-   "settled_bets": 2642,
+   "hypotheses": 19592,
+   "settled_bets": 2646,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 668,
+   "statuses": 671,
    "validation_state": "not_activated"
   }
  },
@@ -15544,7 +15557,8 @@
   "2026-11-29T17:11:57+00:00|Roma — Monza|Over 3.5": true,
   "2026-11-29T17:16:06+00:00|Roma — Monza|Monza (2.5)": true,
   "2026-11-29T17:21:30+00:00|Fk Decic Tuzi — Sutjeska Niksic|Over 0.5": true,
-  "2026-11-29T17:38:26+00:00|Celta Vigo — Villarreal|AH2(-0.5)": true
+  "2026-11-29T17:38:26+00:00|Celta Vigo — Villarreal|AH2(-0.5)": true,
+  "2026-11-29T17:44:52+00:00|Dortmund — Bayer 04 Leverkusen|Under 3.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -15891,6 +15905,7 @@
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 62,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 31,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": 40,
+  "Stake | Competição = liga & Mercado = golos (total asiático) & Momento do aviso = antes do início": 53,
   "Stake | Competição = liga & Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não": 43,
   "Stake | Competição = liga & Mercado = outros mercados": 91,
   "Stake | Competição = liga & Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 69,
@@ -16909,6 +16924,9 @@
   },
   "item|id:diriangen-vs-matagalpa-fc-20261127|Asian Total|Over 5": {
    "at_utc": "2026-11-27T01:32:41+00:00"
+  },
+  "item|id:dortmund-vs-bayer-04-leverkusen-20261129|Asian Total|Under 3.5": {
+   "at_utc": "2026-11-29T17:47:36+00:00"
   },
   "item|id:dubai-united-vs-al-wahda-abu-dhabi-20261121|Asian Total|Over 3.5": {
    "at_utc": "2026-11-21T04:26:33+00:00"
@@ -19046,6 +19064,7 @@
   "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota depois do sinal = subiu & Tamanho do mercado = 10 mil $ ou mais": "promissora",
   "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Tamanho do mercado = menos de 10 mil $": "abandonada",
+  "Betfair | Quota de mercado = menos de 80 % & Reforço = sem reforço & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Quota de mercado = menos de 80 % & Reforço = sem reforço & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -19064,6 +19083,7 @@
   "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo & Minuto = 31 a 60": "abandonada",
   "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Competição = liga & Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
+  "Forma de golos | Competição = liga & Hora (UTC) = tarde & Minuto = 31 a 60": "abandonada",
   "Forma de golos | Competição = liga & Hora (UTC) = tarde & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Competição = liga & Marcador no momento = empatado": "abandonada",
   "Forma de golos | Competição = liga & Marcador no momento = empatado & Parte do jogo = 2.ª parte": "abandonada",
@@ -19071,11 +19091,8 @@
   "Forma de golos | Competição = liga & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Faixa de odd = odd até 1,50": "abandonada",
   "Forma de golos | Faixa de odd = odd até 1,50 & Golos até ao sinal = nenhum": "abandonada",
-  "Forma de golos | Faixa de odd = odd até 1,50 & Golos até ao sinal = nenhum & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Forma de golos | Faixa de odd = odd até 1,50 & Marcador no momento = empatado": "abandonada",
-  "Forma de golos | Faixa de odd = odd até 1,50 & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Forma de golos | Faixa de odd = odd até 1,50 & Parte do jogo = 2.ª parte": "abandonada",
-  "Forma de golos | Faixa de odd = odd até 1,50 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Forma de golos | Golos até ao sinal = nenhum & Minuto = 31 a 60 & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Golos em falta para ganhar = até 1 golo & Minuto = 31 a 60": "abandonada",
   "Forma de golos | Golos em falta para ganhar = até 1 golo & Minuto = 31 a 60 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
@@ -19112,6 +19129,7 @@
   "Jogo aberto | Competição = liga & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Competição = liga & Minuto = 31 a 60 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Competição = liga & Minuto = 61 em diante & Ritmo indicado pelo bot = menos de 90": "abandonada",
+  "Jogo aberto | Competição = liga & Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Competição = liga & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = diferença de 2 ou mais golos": "promissora",
@@ -19574,6 +19592,7 @@
   "Stake | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Dia = fim de semana & Golos até ao sinal = 1 ou 2": "abandonada",
   "Stake | Dia = fim de semana & Golos até ao sinal = 1 ou 2 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
+  "Stake | Dia = fim de semana & Golos até ao sinal = 1 ou 2 & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Dia = fim de semana & Hora (UTC) = tarde": "abandonada",
   "Stake | Dia = fim de semana & Hora (UTC) = tarde & Mercado = outros mercados": "abandonada",
   "Stake | Dia = fim de semana & Hora (UTC) = tarde & Número de apostas = uma": "abandonada",
@@ -19672,9 +19691,11 @@
   "Stake | Mercado = outros mercados & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Momento do aviso = antes do início & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
   "Stake | Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
+  "Stake | Momento do aviso = mais de 45 min depois do início & Número de apostas = várias": "abandonada",
   "Stake | Número de apostas = uma & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
   "Stake | Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
+  "Stake | Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
   "Stake | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = 10 mil $ ou mais": "promissora",
@@ -20806,6 +20827,7 @@
   "2026-11-29T17:11:57+00:00|Roma — Monza|Over 3.5",
   "2026-11-29T17:16:06+00:00|Roma — Monza|Monza (2.5)",
   "2026-11-29T17:21:30+00:00|Fk Decic Tuzi — Sutjeska Niksic|Over 0.5",
-  "2026-11-29T17:38:26+00:00|Celta Vigo — Villarreal|AH2(-0.5)"
+  "2026-11-29T17:38:26+00:00|Celta Vigo — Villarreal|AH2(-0.5)",
+  "2026-11-29T17:44:52+00:00|Dortmund — Bayer 04 Leverkusen|Under 3.5"
  ]
 }
