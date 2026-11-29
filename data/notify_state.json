@@ -11950,6 +11950,19 @@
    "sha256": "8223bfa5a462e723bcc853c1dfdb04382e02c6bb792e57145aac614801759f2a",
    "state": "delivered"
   },
+  "game|id:sampdoria-vs-cremonese-20261129|9b4fad29ed8b": {
+   "attempt_id": "0898a4ee3bc44227a00d32fe18e518eb",
+   "attempt_utc": "2026-11-29T15:52:14+00:00",
+   "chars": 205,
+   "created_utc": "2026-11-29T15:52:14+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "70d6aff257c53a654829cc01db2d2233b51c13838f91bdf91f099e0e2389b81f",
+   "state": "in_flight"
+  },
   "game|id:samsunspor-vs-genclerbirligi-20261128|04c5ede9a8ef": {
    "attempt_id": "d19afbc7278249918e8bb189ab02d8e4",
    "attempt_utc": "2026-11-28T12:42:13+00:00",
@@ -14699,13 +14712,13 @@
  "health": {
   "reference": {
    "bsd_results": 79,
-   "eligible": 3390,
+   "eligible": 3394,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 248,
-   "hypotheses": 19490,
-   "settled_bets": 2562,
+   "hypotheses": 19511,
+   "settled_bets": 2568,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 581,
+   "statuses": 587,
    "validation_state": "not_activated"
   }
  },
@@ -15320,7 +15333,8 @@
   "2026-11-29T15:23:20+00:00|Coritiba — Flamengo|Flamengo (-1)": true,
   "2026-11-29T15:33:59+00:00|Atletico Mineiro — Vasco da Gama (Bra)|Under 2.75": true,
   "2026-11-29T15:45:24+00:00|Sampdoria — Cremonese|Sampdoria (0)": true,
-  "2026-11-29T15:45:25+00:00|Sampdoria — Cremonese|Sampdoria": true
+  "2026-11-29T15:45:25+00:00|Sampdoria — Cremonese|Sampdoria": true,
+  "2026-11-29T15:48:21+00:00|Sampdoria — Cremonese|AH2(+0.5)": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -18217,6 +18231,9 @@
   "item|id:sampdoria-vs-cremonese-20261129|Draw No Bet|Sampdoria": {
    "at_utc": "2026-11-29T15:47:05+00:00"
   },
+  "item|id:sampdoria-vs-cremonese-20261129|Polymarket|AH2(+0.5)": {
+   "at_utc": "2026-11-29T15:52:14+00:00"
+  },
   "item|id:samsunspor-vs-genclerbirligi-20261128|Asian Total|Over 2.5": {
    "at_utc": "2026-11-28T12:42:11+00:00"
   },
@@ -18930,6 +18947,7 @@
   "Polymarket | Competição = liga & Dia = dia de semana & Mercado = golos (mais/menos)": "abandonada",
   "Polymarket | Competição = liga & Dia = dia de semana & Momento = antes do jogo": "abandonada",
   "Polymarket | Competição = liga & Dia = dia de semana & Valor da aposta = 10 mil $ ou mais": "abandonada",
+  "Polymarket | Competição = liga & Dia = fim de semana & Número de apostas = uma": "abandonada",
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": "abandonada",
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": "abandonada",
   "Polymarket | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado": "abandonada",
@@ -18938,6 +18956,7 @@
   "Polymarket | Competição = liga & Hora (UTC) = noite & Quota de mercado = 80 % ou mais": "abandonada",
   "Polymarket | Competição = liga & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Polymarket | Competição = liga & Hora (UTC) = tarde & Número de apostas = uma": "abandonada",
+  "Polymarket | Competição = liga & Hora (UTC) = tarde & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Competição = liga & Mercado = golos (mais/menos) & Momento = antes do jogo": "abandonada",
   "Polymarket | Competição = liga & Mercado = golos (mais/menos) & Número de apostas = uma": "abandonada",
   "Polymarket | Competição = liga & Mercado = golos (mais/menos) & Quota de mercado = 80 % ou mais": "abandonada",
@@ -18945,6 +18964,7 @@
   "Polymarket | Competição = liga & Minuto = 61 em diante & Número de apostas = várias": "promissora",
   "Polymarket | Competição = liga & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
   "Polymarket | Competição = liga & Minuto = 61 em diante & Quota de mercado = menos de 80 %": "promissora",
+  "Polymarket | Competição = liga & Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = sim": "promissora",
   "Polymarket | Competição = liga & Momento = antes do jogo": "abandonada",
   "Polymarket | Competição = liga & Momento = antes do jogo & Número de apostas = uma": "abandonada",
   "Polymarket | Competição = liga & Momento = antes do jogo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
@@ -19004,6 +19024,7 @@
   "Polymarket | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado": "abandonada",
   "Polymarket | Dia = fim de semana & Hora (UTC) = tarde & Número de apostas = uma": "abandonada",
   "Polymarket | Dia = fim de semana & Momento = durante o jogo & Número de apostas = várias": "promissora",
+  "Polymarket | Dia = fim de semana & Número de apostas = uma & Quota de mercado = menos de 80 %": "abandonada",
   "Polymarket | Dia = fim de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = manhã & Quota de mercado = 80 % ou mais": "abandonada",
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = noite & Quota de mercado = 80 % ou mais": "abandonada",
@@ -19070,6 +19091,7 @@
   "Polymarket | Hora (UTC) = tarde & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Hora (UTC) = tarde & Momento = durante o jogo & Número de apostas = várias": "promissora",
   "Polymarket | Hora (UTC) = tarde & Número de apostas = uma": "abandonada",
+  "Polymarket | Hora (UTC) = tarde & Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Polymarket | Hora (UTC) = tarde & Número de apostas = uma & Quota de mercado = menos de 80 %": "abandonada",
   "Polymarket | Hora (UTC) = tarde & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Polymarket | Hora (UTC) = tarde & Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais": "abandonada",
@@ -19129,6 +19151,7 @@
   "Polymarket | Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Polymarket | Número de apostas = uma & Quota de mercado = menos de 80 %": "abandonada",
   "Polymarket | Número de apostas = uma & Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Polymarket | Número de apostas = uma & Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Número de apostas = uma & Quota de mercado = menos de 80 % & Valor da aposta = menos de 10 mil $": "abandonada",
   "Polymarket | Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Polymarket | Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": "abandonada",
@@ -20437,6 +20460,7 @@
   "2026-11-29T15:23:20+00:00|Coritiba — Flamengo|Flamengo (-1)",
   "2026-11-29T15:33:59+00:00|Atletico Mineiro — Vasco da Gama (Bra)|Under 2.75",
   "2026-11-29T15:45:24+00:00|Sampdoria — Cremonese|Sampdoria (0)",
-  "2026-11-29T15:45:25+00:00|Sampdoria — Cremonese|Sampdoria"
+  "2026-11-29T15:45:25+00:00|Sampdoria — Cremonese|Sampdoria",
+  "2026-11-29T15:48:21+00:00|Sampdoria — Cremonese|AH2(+0.5)"
  ]
 }
