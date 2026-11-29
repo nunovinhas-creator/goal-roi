@@ -1859,13 +1859,15 @@
    "attempt_utc": "2026-11-29T18:07:51+00:00",
    "chars": 230,
    "created_utc": "2026-11-29T18:07:49+00:00",
+   "done_utc": "2026-11-29T18:07:49+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "3bbb8eaf571ab9608e3ed67420c473488fdc34eb08c3d17e25634b620154a2dd",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:arsenal-vs-manchester-city-20261129|e6bb2a13e5f9": {
    "attempt_id": "410c152c02944d56b28fade1a107d87b",
@@ -5167,12 +5169,17 @@
    "state": "delivered"
   },
   "game|id:dortmund-vs-bayer-04-leverkusen-20261129|c88e9c8d9c61": {
+   "attempt_id": "de66fe8db9f34bfb8bab7f95c1d34f67",
+   "attempt_utc": "2026-11-29T18:07:53+00:00",
+   "chars": 236,
    "created_utc": "2026-11-29T18:07:49+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "6c0c135526d17f69fa8761dbc635d5c8b92bac79ae7a6d647829c47c932cb95d",
+   "state": "in_flight"
   },
   "game|id:dubai-united-vs-al-wahda-abu-dhabi-20261121|b403c59a3994": {
    "attempt_utc": "2026-11-21T04:26:33+00:00",
@@ -15013,7 +15020,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 958,
+  "delivered": 959,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-29T18:01:00+00:00",
@@ -15663,6 +15670,7 @@
   "2026-11-29T17:57:05+00:00|Dortmund — Bayer 04 Leverkusen|Borussia Dortmund": true,
   "2026-11-29T17:59:24+00:00|Roma — Monza|Monza (3.5)": true,
   "2026-11-29T18:01:54+00:00|Arsenal — Manchester City|Arsenal or Draw": true,
+  "2026-11-29T18:01:54+00:00|Dortmund — Bayer 04 Leverkusen|Draw or Bayer Leverkusen": true,
   "2026-11-29T18:02:06+00:00|Roma — Monza|Under 4.5": true
  },
  "migrations": {
@@ -16067,7 +16075,7 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": 51,
   "Stake | Golos até ao sinal = nenhum & Momento do aviso = até 45 min depois do início": 32,
   "Stake | Golos até ao sinal = nenhum & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 32,
-  "Stake | Hora (UTC) = noite & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 36,
+  "Stake | Hora (UTC) = noite & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 39,
   "Stake | Hora (UTC) = noite & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 22,
   "Stake | Hora (UTC) = noite & Número de apostas = uma": 35,
   "Stake | Hora (UTC) = noite & Valor da aposta = menos de 10 mil $": 38,
@@ -17044,6 +17052,9 @@
   },
   "item|id:dortmund-vs-bayer-04-leverkusen-20261129|Asian Total|Under 3.5": {
    "at_utc": "2026-11-29T17:47:36+00:00"
+  },
+  "item|id:dortmund-vs-bayer-04-leverkusen-20261129|Double Chance|Draw or Bayer Leverkusen": {
+   "at_utc": "2026-11-29T18:07:49+00:00"
   },
   "item|id:dubai-united-vs-al-wahda-abu-dhabi-20261121|Asian Total|Over 3.5": {
    "at_utc": "2026-11-21T04:26:33+00:00"
@@ -19153,7 +19164,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1270,
+ "sent_total": 1271,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -20961,6 +20972,7 @@
   "2026-11-29T17:57:05+00:00|Dortmund — Bayer 04 Leverkusen|Borussia Dortmund",
   "2026-11-29T17:59:24+00:00|Roma — Monza|Monza (3.5)",
   "2026-11-29T18:01:54+00:00|Arsenal — Manchester City|Arsenal or Draw",
+  "2026-11-29T18:01:54+00:00|Dortmund — Bayer 04 Leverkusen|Draw or Bayer Leverkusen",
   "2026-11-29T18:02:06+00:00|Roma — Monza|Under 4.5"
  ]
 }
