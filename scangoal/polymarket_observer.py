@@ -1,6 +1,6 @@
 """P2 — observação automática, prospetiva e só leitura de preços Polymarket (DESATIVADA por defeito).
 
-Objetivo: para cada sinal elegível (Polymarket, pré-jogo, Asian Total, Over 2.5, jogo inteiro, 90 minutos), ler o livro
+Objetivo: para cada sinal elegível (Polymarket, pré-jogo, Asian Total Over/Under N.5, jogo inteiro, 90 minutos), ler o livro
 público até 120 s depois da PRIMEIRA leitura do sinal e antes do início, e guardar a evidência. Não aposta, não envia
 ordens, não faz POST, não usa credenciais. Uma cotação contemporânea não prova que a aposta fosse executável.
 
@@ -425,6 +425,7 @@ def build_record(m, version_sha, obs, status, reason, *, attempted, run):
         'share': m.get('share'), 'total': m.get('total'),
         'attempted_utc': iso(attempted), 'status': status, 'reason': reason, 'detail': obs.get('detail'),
         'condition_id': contract.get('condition_id'), 'token_over': contract.get('token_over'),
+        'selection': m.get('selection'), 'token_side': contract.get('side'), 'token_selected': contract.get('token_selected'),
         'market_slug': contract.get('slug'), 'rules_sha256': contract.get('rules_sha256'),
         'fee': (dict(clob['fee'], source='clob /clob-markets fd (taker only)') if clob.get('fee') else None),
         'quote': ({k: quote.get(k) for k in ('best_ask', 'best_ask_size', 'best_bid', 'book_hash', 'source_utc',

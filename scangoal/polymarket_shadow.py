@@ -1,8 +1,9 @@
-"""P1 — observação SOMBRA, só leitura, do livro Polymarket para sinais Over 2,5 pré-jogo.
+"""P1 — observação SOMBRA, só leitura, do livro Polymarket para sinais de golos do jogo inteiro (pré-jogo).
 
-O que faz: para um sinal do bot (POLYMARKET, pré-jogo, Asian Total Over 2.5, jogo inteiro, 90 minutos), encontra o
-contrato Polymarket regulamentar correspondente, verifica a identidade do encontro e as regras de liquidação, lê o
-livro público do token "Over" e calcula, a partir dos níveis "ask", o preço médio e as odds decimais líquidas da taxa
+O que faz: para um sinal do bot (POLYMARKET, pré-jogo, Asian Total Over/Under N.5 com N de 0 a 6, jogo inteiro,
+90 minutos), encontra o contrato Polymarket regulamentar da mesma linha, verifica a identidade do encontro e as regras
+de liquidação ("N+1 or more goals" e 90 minutos), lê o livro público do token do lado do sinal ("Over" ou "Under") e
+calcula, a partir dos níveis "ask", o preço médio e as odds decimais líquidas da taxa
 de taker para stakes fixas.
 
 O que NUNCA faz: enviar ordens, usar credenciais ou cookies, pedir a hosts fora de ALLOWED_HOSTS, usar métodos que
@@ -36,17 +37,25 @@ REQUEST_HEADERS = {'User-Agent': 'goal-roi-shadow/0.1', 'Accept': 'application/j
 MAX_BODY = 5_000_000
 TIMEOUT = 20
 
-LINE = Decimal('2.5')
+LINE = Decimal('2.5')                 # linha do piloto P1 (mantida para referência)
+# Alargado a 29/11/2026 (decisão do Nuno): todas as linhas inteiras + 0,5 de 0,5 a 6,5, lado Over ou Under. Linhas
+# asiáticas (,25/,75) e inteiras ficam de fora: o contrato Polymarket é binário e não devolve meia aposta.
+LINES = tuple(Decimal(n) + Decimal('0.5') for n in range(0, 7))
+SELECTION = re.compile(r'^(Over|Under) ([0-6])\.5$')
 STAKES_USDC = (Decimal('10'), Decimal('50'), Decimal('100'), Decimal('500'))
 CLOCK_SKEW = timedelta(seconds=2)
 MAX_DECISION_LAG = timedelta(seconds=120)
 QUIET_BOOK = timedelta(minutes=5)
 FEE_DECIMALS = Decimal('0.00001')
-RULE_OVER = '3 or more goals'
+RULE_OVER = '3 or more goals'          # limiar da linha 2,5 (piloto P1)
 RULE_REGULATION = 'first 90 minutes of regular play plus stoppage time'
 RULE_VOID = 'resolve 50-50'
 CONDITION_ID = re.compile(r'^0x[0-9a-f]{64}$')
 TOKEN_ID = re.compile(r'^[0-9]{10,80}$')
+
+
+def rule_over(line):
+    return '%d or more goals' % (int(line) + 1)
 
 
 class Refusal(Exception):
@@ -165,9 +174,18 @@ def iso(value):
 
 # --------------------------------------------------------------------------------------------- âmbito do sinal
 
+def selection_of(signal):
+    """('Over' ou 'Under', linha) para seleções exatas 'Over N.5' / 'Under N.5'; None para tudo o resto."""
+    m = SELECTION.match(signal.get('selection') if isinstance(signal.get('selection'), str) else '')
+    if not m:
+        return None
+    line = Decimal(m.group(2)) + Decimal('0.5')
+    return (m.group(1), line) if line in LINES else None
+
+
 def in_scope(signal):
     return (signal.get('type') == 'POLYMARKET' and signal.get('phase') == 'pre'
-            and signal.get('market') == 'Asian Total' and signal.get('selection') == 'Over 2.5'
+            and signal.get('market') == 'Asian Total' and selection_of(signal) is not None
             and signal.get('market_scope') == 'match_goals' and signal.get('period') == 'regulation')
 
 
@@ -231,6 +249,7 @@ def verify_child(child, parent, signal, aliases):
 # --------------------------------------------------------------------------------------------- contrato e regras
 
 def select_contract(events, signal):
+    _, wanted = selection_of(signal)
     found = []
     for event in events:
         for market in event.get('markets') or []:
@@ -240,7 +259,7 @@ def select_contract(events, signal):
                 line = dec(market.get('line'), 'line')
             except Refusal:
                 continue
-            if line == LINE:
+            if line == wanted:
                 found.append((event, market))
     if not found:
         raise Refusal('contract_not_found')
@@ -260,8 +279,11 @@ def verify_contract(market, signal):
         raise Refusal('outcomes_invalid')
     if not all(isinstance(t, str) and TOKEN_ID.match(t) for t in tokens):
         raise Refusal('token_invalid')
+    side, line = selection_of(signal)
     rules = market.get('description')
-    if not isinstance(rules, str) or RULE_OVER not in rules or RULE_REGULATION not in rules:
+    # Over N.5 ganha com N+1 golos ou mais; o texto das regras tem de dizer exatamente esse limiar e os 90 minutos.
+    # (O código de recusa mantém o nome do piloto para não partir os registos e relatórios existentes.)
+    if not isinstance(rules, str) or rule_over(line) not in rules or RULE_REGULATION not in rules:
         raise Refusal('rules_not_regulation_over25')
     if market.get('negRisk') is not False:
         raise Refusal('neg_risk_market')
@@ -269,7 +291,9 @@ def verify_contract(market, signal):
     if utc(market.get('gameStartTime'), 'gameStartTime') != kickoff:
         raise Refusal('kickoff_mismatch')
     over = outcomes.index('Over')
+    chosen = outcomes.index(side)
     return {
+        'side': side, 'line': str(line), 'token_selected': tokens[chosen],
         'market_id': str(market.get('id')), 'slug': market.get('slug'), 'question': market.get('question'),
         'condition_id': condition, 'question_id': market.get('questionID'),
         'token_over': tokens[over], 'token_under': tokens[1 - over],
@@ -426,7 +450,7 @@ def receipt(response):
 
 
 def locate(signal, fetch, aliases, statuses=('active',)):
-    """Evento principal → evento "More Markets" ligado → contrato O/U 2.5 regulamentar. Sem preços."""
+    """Evento principal → evento "More Markets" ligado → contrato O/U N.5 regulamentar da linha do sinal. Sem preços."""
     if not in_scope(signal):
         raise Refusal('signal_not_in_scope')
     utc(signal.get('kickoff_utc'), 'signal.kickoff_utc')
@@ -484,25 +508,28 @@ def observe(signal, *, get=http_get, aliases=None, stakes=STAKES_USDC):
         clob = verify_clob_market(fetch(CLOB + '/clob-markets/' + contract['condition_id'])['payload'], contract, signal)
         record['clob'] = {k: (str(v) if isinstance(v, Decimal) else v) for k, v in clob.items() if k != 'fee'}
         record['clob']['fee'] = ({k: str(v) for k, v in clob['fee'].items()} if clob['fee'] else None)
-        over_response = fetch(CLOB + '/book?' + urlencode({'token_id': contract['token_over']}))
-        if str(over_response['headers'].get('cf-cache-status', '')).upper() == 'HIT':
+        # Livro do lado do sinal primeiro (é o que conta para o tempo); o outro lado só serve para o espelho.
+        side_token = contract['token_selected']
+        other_token = contract['token_under'] if side_token == contract['token_over'] else contract['token_over']
+        side_response = fetch(CLOB + '/book?' + urlencode({'token_id': side_token}))
+        if str(side_response['headers'].get('cf-cache-status', '')).upper() == 'HIT':
             raise Refusal('book_served_from_cache')
-        over = read_book(over_response['payload'], token_id=contract['token_over'],
-                         condition_id=contract['condition_id'], tick=clob['tick'])
-        under_response = fetch(CLOB + '/book?' + urlencode({'token_id': contract['token_under']}))
-        under = read_book(under_response['payload'], token_id=contract['token_under'],
+        chosen = read_book(side_response['payload'], token_id=side_token,
+                           condition_id=contract['condition_id'], tick=clob['tick'])
+        other_response = fetch(CLOB + '/book?' + urlencode({'token_id': other_token}))
+        other = read_book(other_response['payload'], token_id=other_token,
                           condition_id=contract['condition_id'], tick=clob['tick'])
-        received = over_response['received_utc']
-        record['timing'] = classify_timing(signal, received, over['source_utc'], kickoff)
-        best_ask, best_bid = over['asks'][0], (over['bids'][0] if over['bids'] else None)
+        received = side_response['received_utc']
+        record['timing'] = classify_timing(signal, received, chosen['source_utc'], kickoff)
+        best_ask, best_bid = chosen['asks'][0], (chosen['bids'][0] if chosen['bids'] else None)
         record['quote'] = {
-            'token': 'Over', 'book_hash': over['hash'], 'source_utc': over['source_utc'].isoformat(),
+            'token': contract['side'], 'book_hash': chosen['hash'], 'source_utc': chosen['source_utc'].isoformat(),
             'received_utc': received.isoformat(),
             'best_ask': str(best_ask[0]), 'best_ask_size': str(best_ask[1]),
             'best_bid': str(best_bid[0]) if best_bid else None,
-            'ask_depth_usdc_top5': str(sum(p * s for p, s in over['asks'][:5]).quantize(Decimal('0.01'))),
-            'mirror_consistent': mirror_consistent(over, under),
-            'fills': [fill(over['asks'], Decimal(stake), clob['fee'], clob['min_order_size']) for stake in stakes],
+            'ask_depth_usdc_top5': str(sum(p * s for p, s in chosen['asks'][:5]).quantize(Decimal('0.01'))),
+            'mirror_consistent': mirror_consistent(chosen, other),
+            'fills': [fill(chosen['asks'], Decimal(stake), clob['fee'], clob['min_order_size']) for stake in stakes],
         }
         record['status'] = 'observed'
     except Refusal as exc:
