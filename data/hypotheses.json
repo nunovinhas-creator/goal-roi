@@ -1474,6 +1474,25 @@
   "family": "Betfair",
   "source": "gerador"
  },
+ "Betfair | Antecedência = 60 min ou menos & Faixa de odd = odd 1,50 a 2,00 & Tamanho do mercado = menos de 10 mil $": {
+  "born_utc": "2026-11-29T16:35:36+00:00",
+  "conditions": [
+   [
+    "Antecedência",
+    "60 min ou menos"
+   ],
+   [
+    "Faixa de odd",
+    "odd 1,50 a 2,00"
+   ],
+   [
+    "Tamanho do mercado",
+    "menos de 10 mil $"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
  "Betfair | Antecedência = 60 min ou menos & Faixa de odd = odd 1,50 a 2,00 & Volume na seleção = menos de 10 mil $": {
   "born_utc": "2026-11-28T13:25:50+00:00",
   "conditions": [
@@ -22205,6 +22224,25 @@
   "family": "Betfair",
   "source": "gerador"
  },
+ "Betfair | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em 30 min ou menos": {
+  "born_utc": "2026-11-29T16:35:36+00:00",
+  "conditions": [
+   [
+    "Competição",
+    "liga"
+   ],
+   [
+    "Sinal anterior de outro tipo no mesmo jogo",
+    "não"
+   ],
+   [
+    "Velocidade do reforço",
+    "×4 em 30 min ou menos"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
  "Betfair | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min": {
   "born_utc": "2026-11-26T10:56:19+00:00",
   "conditions": [
@@ -22390,6 +22428,25 @@
   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
   "reason": "mercado grande em ligas",
   "source": "llm"
+ },
+ "Betfair | Competição = liga & Tamanho do mercado = 10 mil $ ou mais & Velocidade do reforço = ×4 em 30 min ou menos": {
+  "born_utc": "2026-11-29T16:35:36+00:00",
+  "conditions": [
+   [
+    "Competição",
+    "liga"
+   ],
+   [
+    "Tamanho do mercado",
+    "10 mil $ ou mais"
+   ],
+   [
+    "Velocidade do reforço",
+    "×4 em 30 min ou menos"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
  },
  "Betfair | Competição = liga & Tamanho do mercado = 10 mil $ ou mais & Velocidade do reforço = ×4 em mais de 30 min": {
   "born_utc": "2026-11-26T18:53:29+00:00",
@@ -41222,6 +41279,21 @@
   "family": "Betfair",
   "source": "gerador"
  },
+ "Betfair | Dia = fim de semana & Velocidade do reforço = ×4 em 30 min ou menos": {
+  "born_utc": "2026-11-29T16:35:36+00:00",
+  "conditions": [
+   [
+    "Dia",
+    "fim de semana"
+   ],
+   [
+    "Velocidade do reforço",
+    "×4 em 30 min ou menos"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
  "Betfair | Dia = fim de semana & Velocidade do reforço = ×4 em mais de 30 min": {
   "born_utc": "2026-11-28T14:56:34+00:00",
   "conditions": [
@@ -51481,6 +51553,21 @@
    [
     "Tamanho do mercado",
     "menos de 10 mil $"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
+ "Betfair | Faixa de odd = odd 2,00 a 3,00 & Velocidade do reforço = ×4 em 30 min ou menos": {
+  "born_utc": "2026-11-29T16:35:36+00:00",
+  "conditions": [
+   [
+    "Faixa de odd",
+    "odd 2,00 a 3,00"
+   ],
+   [
+    "Velocidade do reforço",
+    "×4 em 30 min ou menos"
    ]
   ],
   "family": "Betfair",
@@ -66709,6 +66796,25 @@
   "family": "Betfair",
   "source": "gerador"
  },
+ "Betfair | Hora (UTC) = tarde & Quota depois do sinal = subiu & Velocidade do reforço = ×4 em 30 min ou menos": {
+  "born_utc": "2026-11-29T16:35:36+00:00",
+  "conditions": [
+   [
+    "Hora (UTC)",
+    "tarde"
+   ],
+   [
+    "Quota depois do sinal",
+    "subiu"
+   ],
+   [
+    "Velocidade do reforço",
+    "×4 em 30 min ou menos"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
  "Betfair | Hora (UTC) = tarde & Quota depois do sinal = subiu & Velocidade do reforço = ×4 em mais de 30 min": {
   "born_utc": "2026-11-27T08:59:20+00:00",
   "conditions": [
@@ -69708,6 +69814,21 @@
    [
     "Liga",
     "Spanish La Liga Primera"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
+ "Betfair | Liga = Spanish La Liga Primera & Reforço = reforço ×4 ou mais": {
+  "born_utc": "2026-11-29T16:35:36+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "Spanish La Liga Primera"
+   ],
+   [
+    "Reforço",
+    "reforço ×4 ou mais"
    ]
   ],
   "family": "Betfair",
@@ -78549,6 +78670,21 @@
   "family": "Betfair",
   "source": "gerador"
  },
+ "Betfair | Odd depois do sinal = desceu & Velocidade do reforço = ×4 em 30 min ou menos": {
+  "born_utc": "2026-11-29T16:35:36+00:00",
+  "conditions": [
+   [
+    "Odd depois do sinal",
+    "desceu"
+   ],
+   [
+    "Velocidade do reforço",
+    "×4 em 30 min ou menos"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
  "Betfair | Odd depois do sinal = desceu & Velocidade do reforço = ×4 em mais de 30 min": {
   "born_utc": "2026-11-26T19:40:31+00:00",
   "conditions": [
@@ -82100,6 +82236,25 @@
   "family": "Betfair",
   "source": "gerador"
  },
+ "Betfair | Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Quota depois do sinal = subiu & Velocidade do reforço = ×4 em 30 min ou menos": {
+  "born_utc": "2026-11-29T16:35:36+00:00",
+  "conditions": [
+   [
+    "Outros sinais no mesmo jogo",
+    "jogo com um só tipo de sinal"
+   ],
+   [
+    "Quota depois do sinal",
+    "subiu"
+   ],
+   [
+    "Velocidade do reforço",
+    "×4 em 30 min ou menos"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
  "Betfair | Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Quota depois do sinal = subiu & Velocidade do reforço = ×4 em mais de 30 min": {
   "born_utc": "2026-11-28T19:07:38+00:00",
   "conditions": [
@@ -82645,6 +82800,25 @@
    [
     "Tamanho do mercado",
     "menos de 10 mil $"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
+ "Betfair | Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Seleção = equipa da casa & Velocidade do reforço = ×4 em 30 min ou menos": {
+  "born_utc": "2026-11-29T16:35:36+00:00",
+  "conditions": [
+   [
+    "Outros sinais no mesmo jogo",
+    "jogo com um só tipo de sinal"
+   ],
+   [
+    "Seleção",
+    "equipa da casa"
+   ],
+   [
+    "Velocidade do reforço",
+    "×4 em 30 min ou menos"
    ]
   ],
   "family": "Betfair",
@@ -90115,6 +90289,25 @@
    [
     "Tamanho do mercado",
     "10 mil $ ou mais"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
+ "Betfair | Quota depois do sinal = subiu & Tamanho do mercado = 10 mil $ ou mais & Velocidade do reforço = ×4 em 30 min ou menos": {
+  "born_utc": "2026-11-29T16:35:36+00:00",
+  "conditions": [
+   [
+    "Quota depois do sinal",
+    "subiu"
+   ],
+   [
+    "Tamanho do mercado",
+    "10 mil $ ou mais"
+   ],
+   [
+    "Velocidade do reforço",
+    "×4 em 30 min ou menos"
    ]
   ],
   "family": "Betfair",
