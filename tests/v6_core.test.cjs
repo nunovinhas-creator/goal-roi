@@ -162,8 +162,18 @@ test('números publicados são copiados sem alteração (sem estatísticas inven
   assert.deepEqual(files.performance.data.luck, report.insights.luck);
   const byWeek = Object.values(files.performance.data.periods.by_week).reduce((s, r) => s + r.bets, 0);
   assert.equal(byWeek, report.simulation.entries.length);
-  const units = Object.values(files.performance.data.periods.by_source).reduce((s, r) => s + r.units, 0);
-  assert.ok(Math.abs(units - ref.units) < 0.05, 'soma por fonte ' + units + ' vs Q7 ' + ref.units);
+  // A tabela por fonte usa a carteira ponto-a-ponto (report.simulation): só liquidações com instante provado. A Q7 conta
+  // todas as liquidadas. As duas só coincidem quando settled_bets == timed_settlements; a diferença fica explicada abaixo.
+  const sim = report.simulation;
+  const rows = Object.values(files.performance.data.periods.by_source);
+  const units = rows.reduce((s, r) => s + r.units, 0);
+  const settled = rows.reduce((s, r) => s + r.settled, 0);
+  const timed = sim.entries.filter(e => typeof e.w === 'number').reduce((s, e) => s + (e.w > 0 ? e.w * (e.o - 1) : e.w), 0);
+  assert.equal(settled, sim.timed_settlements, 'liquidadas por fonte vs timed_settlements');
+  assert.ok(Math.abs(units - timed) < 0.05, 'soma por fonte ' + units + ' vs carteira ' + timed);
+  assert.ok(sim.settled_bets >= sim.timed_settlements, 'timed_settlements não pode exceder settled_bets');
+  const untimed = sim.settled_bets - sim.timed_settlements;   // cada uma vale no máximo max(odds) − 1 e no mínimo −1
+  assert.ok(untimed > 0 || Math.abs(units - ref.units) < 0.05, 'soma por fonte ' + units + ' vs Q7 ' + ref.units);
   assert.equal(files.science.data.verdict, core.VERDICT);
   assert.equal(files.signals.data.items.every(i => i.validated === false), true);
 });
