@@ -1171,12 +1171,17 @@
    "state": "delivered"
   },
   "game|id:aj-auxerre-vs-marseille-20261129|7d2b1f2e56a2": {
+   "attempt_id": "3dade3fc04bd45939abb2897ff9f7549",
+   "attempt_utc": "2026-11-29T15:19:01+00:00",
+   "chars": 194,
    "created_utc": "2026-11-29T15:18:59+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "b2231709cd0d638e48f07e3e299a91ae40d554488ac69f44bcc72eb3f76b4139",
+   "state": "in_flight"
   },
   "game|id:ajaccio-gfca-vs-aj-auxerre-ii-20261121|4fce0e5f3e0b": {
    "attempt_utc": "2026-11-21T18:09:49+00:00",
@@ -5570,13 +5575,15 @@
    "attempt_utc": "2026-11-29T15:18:59+00:00",
    "chars": 203,
    "created_utc": "2026-11-29T15:18:59+00:00",
+   "done_utc": "2026-11-29T15:18:59+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "d014056fd330feab3b009a80db6edac9cdb5e12a7b94f83a700841d53c7e0e2a",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:feyenoord-vs-porto-20261124|1e8ec855b146": {
    "attempt_id": "f03ad5a286894069a7d8d82b437e5078",
@@ -14563,7 +14570,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 928,
+  "delivered": 929,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-29T15:13:05+00:00",
@@ -15181,6 +15188,7 @@
   "2026-11-29T15:06:39+00:00|Feyenoord — Ajax|Feyenoord": true,
   "2026-11-29T15:06:40+00:00|Crystal Palace — Hull|Crystal Palace or Draw": true,
   "2026-11-29T15:06:52+00:00|Fortuna Sittard — SC Heerenveen|AH1(-0.5)": true,
+  "2026-11-29T15:13:20+00:00|AJ Auxerre — Marseille|AH1(+2.5)": true,
   "2026-11-29T15:16:46+00:00|Feyenoord — Ajax|Under 2.5": true
  },
  "migrations": {
@@ -15668,6 +15676,9 @@
   },
   "item|id:agf-aarhus-vs-lyngby-20261120|Asian Total|Over 4": {
    "at_utc": "2026-11-20T19:26:35+00:00"
+  },
+  "item|id:aj-auxerre-vs-marseille-20261129|Polymarket|AH1(+2.5)": {
+   "at_utc": "2026-11-29T15:18:59+00:00"
   },
   "item|id:ajaccio-gfca-vs-aj-auxerre-ii-20261121|Asian Total|Over 4": {
    "at_utc": "2026-11-21T18:09:49+00:00"
@@ -18572,7 +18583,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1240,
+ "sent_total": 1241,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -20256,6 +20267,7 @@
   "2026-11-29T15:06:39+00:00|Feyenoord — Ajax|Feyenoord",
   "2026-11-29T15:06:40+00:00|Crystal Palace — Hull|Crystal Palace or Draw",
   "2026-11-29T15:06:52+00:00|Fortuna Sittard — SC Heerenveen|AH1(-0.5)",
+  "2026-11-29T15:13:20+00:00|AJ Auxerre — Marseille|AH1(+2.5)",
   "2026-11-29T15:16:46+00:00|Feyenoord — Ajax|Under 2.5"
  ]
 }
