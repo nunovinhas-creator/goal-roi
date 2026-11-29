@@ -5136,13 +5136,15 @@
    "attempt_utc": "2026-11-29T18:01:00+00:00",
    "chars": 231,
    "created_utc": "2026-11-29T18:01:00+00:00",
+   "done_utc": "2026-11-29T18:01:00+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "fea5dec57883d626a0e4dedfafdacf17e409e05046cd45772bd0030d0fab4657",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:dubai-united-vs-al-wahda-abu-dhabi-20261121|b403c59a3994": {
    "attempt_utc": "2026-11-21T04:26:33+00:00",
@@ -11813,12 +11815,17 @@
    "state": "delivered"
   },
   "game|id:roma-vs-monza-20261129|45a947092f4e": {
+   "attempt_id": "7cab2e6163084c3a992172d55baedfa1",
+   "attempt_utc": "2026-11-29T18:01:02+00:00",
+   "chars": 195,
    "created_utc": "2026-11-29T18:01:00+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "77d293ff72e73f99cfc38efd47e03db9c89873d6b918e67df24c5b4498f05f2b",
+   "state": "in_flight"
   },
   "game|id:roma-vs-monza-20261129|a79501a65468": {
    "attempt_id": "35ec99e9455f497095cbbfbcc4090a67",
@@ -14961,7 +14968,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 954,
+  "delivered": 955,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-29T17:54:26+00:00",
@@ -15606,6 +15613,7 @@
   "2026-11-29T17:38:26+00:00|Celta Vigo — Villarreal|AH2(-0.5)": true,
   "2026-11-29T17:44:52+00:00|Dortmund — Bayer 04 Leverkusen|Under 3.5": true,
   "2026-11-29T17:49:52+00:00|Bari — AC Savoia 1908|Over 3": true,
+  "2026-11-29T17:57:03+00:00|Roma — Monza|Under 4.5": true,
   "2026-11-29T17:57:05+00:00|Dortmund — Bayer 04 Leverkusen|Borussia Dortmund": true
  },
  "migrations": {
@@ -18482,6 +18490,9 @@
   "item|id:roma-vs-monza-20261129|Total Goals|Over 3.5": {
    "at_utc": "2026-11-29T17:13:38+00:00"
   },
+  "item|id:roma-vs-monza-20261129|Total Goals|Under 4.5": {
+   "at_utc": "2026-11-29T18:01:00+00:00"
+  },
   "item|id:rostov-vs-kryliya-sovetov-20261120|1x2|Rostov": {
    "at_utc": "2026-11-20T16:19:30+00:00"
   },
@@ -19081,7 +19092,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1266,
+ "sent_total": 1267,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -20884,6 +20895,7 @@
   "2026-11-29T17:38:26+00:00|Celta Vigo — Villarreal|AH2(-0.5)",
   "2026-11-29T17:44:52+00:00|Dortmund — Bayer 04 Leverkusen|Under 3.5",
   "2026-11-29T17:49:52+00:00|Bari — AC Savoia 1908|Over 3",
+  "2026-11-29T17:57:03+00:00|Roma — Monza|Under 4.5",
   "2026-11-29T17:57:05+00:00|Dortmund — Bayer 04 Leverkusen|Borussia Dortmund"
  ]
 }
