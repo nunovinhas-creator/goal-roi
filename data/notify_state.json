@@ -1825,12 +1825,17 @@
    "state": "delivered"
   },
   "game|id:arsenal-vs-manchester-city-20261129|1d9fa513ff73": {
+   "attempt_id": "ebdf2d473d544b138a7e4a521fb44c5f",
+   "attempt_utc": "2026-11-29T18:18:28+00:00",
+   "chars": 221,
    "created_utc": "2026-11-29T18:18:24+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "c1eac3e18129df28399eaf2eb274e72ba93e08c24a83b9e6b2d3572a77510553",
+   "state": "in_flight"
   },
   "game|id:arsenal-vs-manchester-city-20261129|24cded9608a9": {
    "attempt_id": "d6868e9cc177488aaef5ca981ba74038",
@@ -12835,13 +12840,15 @@
    "attempt_utc": "2026-11-29T18:18:26+00:00",
    "chars": 193,
    "created_utc": "2026-11-29T18:18:24+00:00",
+   "done_utc": "2026-11-29T18:18:24+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "5a664e0bb2d96ea1b743d83bcf1c6a5f039360721aca2d74240db6983ff6210f",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:simba-tan-vs-orlando-pirates-rsa-20261129|33df7394d1c3": {
    "attempt_id": "e19ec785506d42a48b23a27a89f97642",
@@ -15088,7 +15095,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 963,
+  "delivered": 964,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-29T18:13:11+00:00",
@@ -15742,6 +15749,7 @@
   "2026-11-29T18:02:06+00:00|Roma — Monza|Under 4.5": true,
   "2026-11-29T18:10:25+00:00|Arezzo — Pisa|Over 2.5": true,
   "2026-11-29T18:10:33+00:00|Como — Juventus|AH1(-0.5)": true,
+  "2026-11-29T18:12:53+00:00|Arsenal — Manchester City|Over 3.5": true,
   "2026-11-29T18:15:25+00:00|Silkeborg — AGF Aarhus|Over 3": true,
   "2026-11-29T18:16:24+00:00|Dortmund — Bayer 04 Leverkusen|Over 3.5": true
  },
@@ -16085,9 +16093,9 @@
   "Stake | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = outros mercados": 67,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00": 75,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite": 28,
-  "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 51,
+  "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 52,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 44,
-  "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 63,
+  "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 64,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 32,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": 40,
   "Stake | Competição = liga & Mercado = golos (total asiático) & Momento do aviso = antes do início": 53,
@@ -16133,18 +16141,18 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": 23,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Valor da aposta = menos de 10 mil $": 20,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = tarde & Momento do aviso = antes do início": 24,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 62,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 63,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Momento do aviso = antes do início": 30,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 51,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 52,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": 31,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 50,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 28,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 22,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 75,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 76,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim": 45,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": 42,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": 43,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 36,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": 51,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": 52,
   "Stake | Golos até ao sinal = nenhum & Momento do aviso = até 45 min depois do início": 32,
   "Stake | Golos até ao sinal = nenhum & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 32,
   "Stake | Hora (UTC) = noite & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 39,
@@ -16389,6 +16397,9 @@
   },
   "item|id:arsenal-vs-manchester-city-20261129|Polymarket|BTTS: Yes": {
    "at_utc": "2026-11-29T09:19:41+00:00"
+  },
+  "item|id:arsenal-vs-manchester-city-20261129|Total Goals|Over 3.5": {
+   "at_utc": "2026-11-29T18:18:24+00:00"
   },
   "item|id:arsenal-women-vs-lyon-women-20261119|1st Half - Asian Total|Over 0.5": {
    "at_utc": "2026-11-19T20:22:33+00:00"
@@ -19248,7 +19259,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1275,
+ "sent_total": 1276,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -21062,6 +21073,7 @@
   "2026-11-29T18:02:06+00:00|Roma — Monza|Under 4.5",
   "2026-11-29T18:10:25+00:00|Arezzo — Pisa|Over 2.5",
   "2026-11-29T18:10:33+00:00|Como — Juventus|AH1(-0.5)",
+  "2026-11-29T18:12:53+00:00|Arsenal — Manchester City|Over 3.5",
   "2026-11-29T18:15:25+00:00|Silkeborg — AGF Aarhus|Over 3",
   "2026-11-29T18:16:24+00:00|Dortmund — Bayer 04 Leverkusen|Over 3.5"
  ]
