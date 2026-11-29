@@ -8451,12 +8451,17 @@
    "state": "delivered"
   },
   "game|id:maceratese-vs-vigor-senigallia-20261129|35bbcb2ef9ac": {
+   "attempt_id": "63f9f73a4d98443f93d1c77713829b61",
+   "attempt_utc": "2026-11-29T15:26:36+00:00",
+   "chars": 220,
    "created_utc": "2026-11-29T15:26:32+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "7a2697f856ee039a20adee70dfa66a141e8ccf476fd2d58fafa5c52bb8e5d5bd",
+   "state": "in_flight"
   },
   "game|id:magesi-vs-lerumo-lions-20261128|c99471fba78a": {
    "attempt_id": "79f9f9f473554039aae1766d0f30d8ca",
@@ -9077,13 +9082,15 @@
    "attempt_utc": "2026-11-29T15:26:34+00:00",
    "chars": 177,
    "created_utc": "2026-11-29T15:26:32+00:00",
+   "done_utc": "2026-11-29T15:26:32+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "0127532cf3363d57377c495903b23e1d86daa5340f5930ff0a517f8e76757f7a",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:monaco-vs-aj-auxerre-20261121|abb1505033e1": {
    "attempt_utc": "2026-11-20T15:37:50+00:00",
@@ -14624,7 +14631,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 931,
+  "delivered": 932,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-29T15:20:50+00:00",
@@ -15244,6 +15251,7 @@
   "2026-11-29T15:06:52+00:00|Fortuna Sittard — SC Heerenveen|AH1(-0.5)": true,
   "2026-11-29T15:13:20+00:00|AJ Auxerre — Marseille|AH1(+2.5)": true,
   "2026-11-29T15:16:46+00:00|Feyenoord — Ajax|Under 2.5": true,
+  "2026-11-29T15:21:30+00:00|Maceratese — Vigor Senigallia|Over 4.75": true,
   "2026-11-29T15:22:28+00:00|Modena — Padova|Over 3": true,
   "2026-11-29T15:23:20+00:00|Coritiba — Flamengo|Flamengo (-1)": true
  },
@@ -15431,7 +15439,7 @@
   "Betfair | Reforço = sem reforço": 51,
   "Jogo aberto | Competição = liga & Dia = fim de semana & Parte do jogo = 2.ª parte": 104,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = diferença de 2 ou mais golos": 59,
-  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Ritmo indicado pelo bot = 90 ou mais": 61,
+  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Ritmo indicado pelo bot = 90 ou mais": 62,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Golos em falta para ganhar = até 1 golo & Ritmo indicado pelo bot = 90 ou mais": 47,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte": 70,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 60,
@@ -15440,7 +15448,7 @@
   "Jogo aberto | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": 26,
   "Jogo aberto | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": 29,
   "Jogo aberto | Dia = fim de semana & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": 84,
-  "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = 3 ou mais & Ritmo indicado pelo bot = 90 ou mais": 60,
+  "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = 3 ou mais & Ritmo indicado pelo bot = 90 ou mais": 61,
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = noite & Marcador no momento = diferença de 2 ou mais golos": 45,
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Minuto = 61 em diante & Ritmo indicado pelo bot = 90 ou mais": 41,
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Marcador no momento = diferença de 2 ou mais golos": 31,
@@ -17344,6 +17352,9 @@
   "item|id:maccabi-yavne-vs-maccabi-ironi-ashdod-20261127|Asian Total|Over 7": {
    "at_utc": "2026-11-27T11:59:40+00:00"
   },
+  "item|id:maceratese-vs-vigor-senigallia-20261129|Asian Total|Over 4.75": {
+   "at_utc": "2026-11-29T15:26:32+00:00"
+  },
   "item|id:magesi-vs-lerumo-lions-20261128|Asian Total|Over 4": {
    "at_utc": "2026-11-28T15:00:46+00:00"
   },
@@ -18645,7 +18656,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1243,
+ "sent_total": 1244,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -20331,6 +20342,7 @@
   "2026-11-29T15:06:52+00:00|Fortuna Sittard — SC Heerenveen|AH1(-0.5)",
   "2026-11-29T15:13:20+00:00|AJ Auxerre — Marseille|AH1(+2.5)",
   "2026-11-29T15:16:46+00:00|Feyenoord — Ajax|Under 2.5",
+  "2026-11-29T15:21:30+00:00|Maceratese — Vigor Senigallia|Over 4.75",
   "2026-11-29T15:22:28+00:00|Modena — Padova|Over 3",
   "2026-11-29T15:23:20+00:00|Coritiba — Flamengo|Flamengo (-1)"
  ]
