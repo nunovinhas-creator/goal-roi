@@ -908,6 +908,25 @@
   "family": "Betfair",
   "source": "gerador"
  },
+ "Betfair | Antecedência = 60 min ou menos & Dia = fim de semana & Odd depois do sinal = desceu": {
+  "born_utc": "2026-11-29T13:23:11+00:00",
+  "conditions": [
+   [
+    "Antecedência",
+    "60 min ou menos"
+   ],
+   [
+    "Dia",
+    "fim de semana"
+   ],
+   [
+    "Odd depois do sinal",
+    "desceu"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
  "Betfair | Antecedência = 60 min ou menos & Dia = fim de semana & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": {
   "born_utc": "2026-11-28T13:25:50+00:00",
   "conditions": [
@@ -1503,6 +1522,25 @@
    [
     "Hora (UTC)",
     "tarde"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
+ "Betfair | Antecedência = 60 min ou menos & Faixa de odd = odd 2,00 a 3,00 & Odd depois do sinal = desceu": {
+  "born_utc": "2026-11-29T13:23:11+00:00",
+  "conditions": [
+   [
+    "Antecedência",
+    "60 min ou menos"
+   ],
+   [
+    "Faixa de odd",
+    "odd 2,00 a 3,00"
+   ],
+   [
+    "Odd depois do sinal",
+    "desceu"
    ]
   ],
   "family": "Betfair",
@@ -164385,6 +164423,17 @@
   "family": "Jogo aberto",
   "source": "gerador"
  },
+ "Jogo aberto | Liga = England Championship": {
+  "born_utc": "2026-11-29T13:23:11+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "England Championship"
+   ]
+  ],
+  "family": "Jogo aberto",
+  "source": "gerador"
+ },
  "Jogo aberto | Liga = England League 2": {
   "born_utc": "2026-11-28T16:28:43+00:00",
   "conditions": [
@@ -195145,6 +195194,25 @@
    [
     "Quota de mercado",
     "menos de 80 %"
+   ]
+  ],
+  "family": "Polymarket",
+  "source": "gerador"
+ },
+ "Polymarket | Dia = fim de semana & Liga = Dutch Eredivisie & Sinal anterior de outro tipo no mesmo jogo = sim": {
+  "born_utc": "2026-11-29T13:23:11+00:00",
+  "conditions": [
+   [
+    "Dia",
+    "fim de semana"
+   ],
+   [
+    "Liga",
+    "Dutch Eredivisie"
+   ],
+   [
+    "Sinal anterior de outro tipo no mesmo jogo",
+    "sim"
    ]
   ],
   "family": "Polymarket",
@@ -233045,6 +233113,25 @@
   "family": "Polymarket",
   "source": "gerador"
  },
+ "Polymarket | Hora (UTC) = tarde & Liga = Dutch Eredivisie & Mercado = outro mercado": {
+  "born_utc": "2026-11-29T13:23:11+00:00",
+  "conditions": [
+   [
+    "Hora (UTC)",
+    "tarde"
+   ],
+   [
+    "Liga",
+    "Dutch Eredivisie"
+   ],
+   [
+    "Mercado",
+    "outro mercado"
+   ]
+  ],
+  "family": "Polymarket",
+  "source": "gerador"
+ },
  "Polymarket | Hora (UTC) = tarde & Liga = Dutch Eredivisie & Momento = antes do jogo": {
   "born_utc": "2026-11-28T13:32:32+00:00",
   "conditions": [
@@ -238433,6 +238520,82 @@
   "family": "Polymarket",
   "source": "gerador"
  },
+ "Polymarket | Liga = Dutch Eredivisie & Mercado = outro mercado & Número de apostas = várias": {
+  "born_utc": "2026-11-29T13:23:11+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "Dutch Eredivisie"
+   ],
+   [
+    "Mercado",
+    "outro mercado"
+   ],
+   [
+    "Número de apostas",
+    "várias"
+   ]
+  ],
+  "family": "Polymarket",
+  "source": "gerador"
+ },
+ "Polymarket | Liga = Dutch Eredivisie & Mercado = outro mercado & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": {
+  "born_utc": "2026-11-29T13:23:11+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "Dutch Eredivisie"
+   ],
+   [
+    "Mercado",
+    "outro mercado"
+   ],
+   [
+    "Outros sinais no mesmo jogo",
+    "jogo com vários tipos de sinal"
+   ]
+  ],
+  "family": "Polymarket",
+  "source": "gerador"
+ },
+ "Polymarket | Liga = Dutch Eredivisie & Mercado = outro mercado & Quota de mercado = menos de 80 %": {
+  "born_utc": "2026-11-29T13:23:11+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "Dutch Eredivisie"
+   ],
+   [
+    "Mercado",
+    "outro mercado"
+   ],
+   [
+    "Quota de mercado",
+    "menos de 80 %"
+   ]
+  ],
+  "family": "Polymarket",
+  "source": "gerador"
+ },
+ "Polymarket | Liga = Dutch Eredivisie & Mercado = outro mercado & Valor da aposta = 10 mil $ ou mais": {
+  "born_utc": "2026-11-29T13:23:11+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "Dutch Eredivisie"
+   ],
+   [
+    "Mercado",
+    "outro mercado"
+   ],
+   [
+    "Valor da aposta",
+    "10 mil $ ou mais"
+   ]
+  ],
+  "family": "Polymarket",
+  "source": "gerador"
+ },
  "Polymarket | Liga = Dutch Eredivisie & Momento = antes do jogo": {
   "born_utc": "2026-11-22T11:15:07+00:00",
   "conditions": [
@@ -238524,6 +238687,25 @@
   "family": "Polymarket",
   "source": "gerador"
  },
+ "Polymarket | Liga = Dutch Eredivisie & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = sim": {
+  "born_utc": "2026-11-29T13:23:11+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "Dutch Eredivisie"
+   ],
+   [
+    "Momento",
+    "antes do jogo"
+   ],
+   [
+    "Sinal anterior de outro tipo no mesmo jogo",
+    "sim"
+   ]
+  ],
+  "family": "Polymarket",
+  "source": "gerador"
+ },
  "Polymarket | Liga = Dutch Eredivisie & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": {
   "born_utc": "2026-11-27T20:48:03+00:00",
   "conditions": [
@@ -238610,6 +238792,25 @@
    [
     "Sinal anterior de outro tipo no mesmo jogo",
     "não"
+   ]
+  ],
+  "family": "Polymarket",
+  "source": "gerador"
+ },
+ "Polymarket | Liga = Dutch Eredivisie & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": {
+  "born_utc": "2026-11-29T13:23:11+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "Dutch Eredivisie"
+   ],
+   [
+    "Número de apostas",
+    "várias"
+   ],
+   [
+    "Sinal anterior de outro tipo no mesmo jogo",
+    "sim"
    ]
   ],
   "family": "Polymarket",
@@ -238755,6 +238956,25 @@
   "family": "Polymarket",
   "source": "gerador"
  },
+ "Polymarket | Liga = Dutch Eredivisie & Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = sim": {
+  "born_utc": "2026-11-29T13:23:11+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "Dutch Eredivisie"
+   ],
+   [
+    "Quota de mercado",
+    "menos de 80 %"
+   ],
+   [
+    "Sinal anterior de outro tipo no mesmo jogo",
+    "sim"
+   ]
+  ],
+  "family": "Polymarket",
+  "source": "gerador"
+ },
  "Polymarket | Liga = Dutch Eredivisie & Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais": {
   "born_utc": "2026-11-28T13:32:32+00:00",
   "conditions": [
@@ -238818,6 +239038,25 @@
    [
     "Sinal anterior de outro tipo no mesmo jogo",
     "sim"
+   ]
+  ],
+  "family": "Polymarket",
+  "source": "gerador"
+ },
+ "Polymarket | Liga = Dutch Eredivisie & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": {
+  "born_utc": "2026-11-29T13:23:11+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "Dutch Eredivisie"
+   ],
+   [
+    "Sinal anterior de outro tipo no mesmo jogo",
+    "sim"
+   ],
+   [
+    "Valor da aposta",
+    "10 mil $ ou mais"
    ]
   ],
   "family": "Polymarket",
@@ -333380,6 +333619,44 @@
    [
     "Outros sinais no mesmo jogo",
     "jogo com vários tipos de sinal"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
+ "Stake | Liga = Dutch Eredivisie & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": {
+  "born_utc": "2026-11-29T13:23:11+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "Dutch Eredivisie"
+   ],
+   [
+    "Outros sinais no mesmo jogo",
+    "jogo com vários tipos de sinal"
+   ],
+   [
+    "Sinal anterior de outro tipo no mesmo jogo",
+    "não"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
+ "Stake | Liga = Dutch Eredivisie & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = menos de 10 mil $": {
+  "born_utc": "2026-11-29T13:23:11+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "Dutch Eredivisie"
+   ],
+   [
+    "Outros sinais no mesmo jogo",
+    "jogo com vários tipos de sinal"
+   ],
+   [
+    "Valor da aposta",
+    "menos de 10 mil $"
    ]
   ],
   "family": "Stake",
