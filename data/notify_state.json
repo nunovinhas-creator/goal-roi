@@ -6705,13 +6705,15 @@
    "attempt_utc": "2026-11-29T16:18:04+00:00",
    "chars": 190,
    "created_utc": "2026-11-29T16:18:03+00:00",
+   "done_utc": "2026-11-29T16:18:03+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "9a44b162830f1799d9f4f9e2fc6226d514e4bf46c725b28a311dbb32fdbaff18",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:hoffenheim-vs-sk-sturm-graz-20261126|12a316880555": {
    "attempt_id": "50ed201be8374b498a4c1b43316c316e",
@@ -14378,12 +14380,17 @@
    "state": "delivered"
   },
   "regime|STAKE_LOAD|estável>piorou|2026-11-29": {
+   "attempt_id": "ca742036c4774d6b8fcced789d35945e",
+   "attempt_utc": "2026-11-29T16:18:05+00:00",
+   "chars": 165,
    "created_utc": "2026-11-29T16:18:03+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "regime",
-   "state": "pending"
+   "sha256": "3cff6c2284dad2d27fcccca0e499a5055bb31f30d9c32864ca09eda23f4ecdac",
+   "state": "in_flight"
   },
   "regime|TOTALS_FORM|estável>melhorou|2026-11-25": {
    "attempt_id": "eee97b86d7514133ac6267f45984f7ab",
@@ -14743,7 +14750,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 940,
+  "delivered": 941,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-29T16:12:40+00:00",
@@ -18790,7 +18797,7 @@
   "BETFAIR/pre": "estável",
   "OPEN_GAME": "estável",
   "POLYMARKET": "estável",
-  "STAKE_LOAD": "estável",
+  "STAKE_LOAD": "piorou",
   "TOTALS_FORM": "estável",
   "WEAKENED_LINEUP": "poucos dados"
  },
@@ -18804,7 +18811,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1252,
+ "sent_total": 1253,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
