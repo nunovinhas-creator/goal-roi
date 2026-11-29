@@ -342,7 +342,10 @@ REVIEWED = {
         "Zenit Saint Petersburg"
     ]
 }
-LEFT_OUT = ('Brno', 'Aris Limassol', 'RC Kadiogo', 'Masters Security', 'Chicago', 'Charleroi', 'Vanspor', 'Smederevo', 'APIA Leichhardt Tigers', 'Lobos Huerta FC', 'Majees')
+LEFT_OUT = ('Brno', 'Aris Limassol', 'Charleroi', 'Lobos Huerta FC', 'Majees')
+# Lista B confirmada a 29/11 (noite) com fontes públicas; Lobos Huerta FC -> Lobos ULMX rejeitado (clubes diferentes).
+CONFIRMED_B = {"RC Kadiogo": ["RCK"], "Vanspor": ["Van BB"], "Smederevo": ["Semendrija 1924"], "APIA Leichhardt Tigers": ["Wests APIA"], "Masters Security": ["Masters Fc"], "Chicago": ["Chicago Fire"]}
+REJECTED_PAIRS = (('Lobos Huerta FC', 'Lobos ULMX'),)
 # Retirados a 29/11 (noite): a normalização passou a tratar ı e ł, por isso estes nomes já coincidem sem alias.
 NOW_EQUAL = (('Bandirmaspor', 'Bandırmaspor'), ('LKS Lodz', 'ŁKS Łódź'), ('Widzew Lodz', 'Widzew Łódź'))
 LEFT_OUT_PAIRS = (('Rapid Bucharest', 'Rapid'),)
@@ -364,6 +367,10 @@ class PendingAliases(unittest.TestCase):
                     self.assertNotEqual(norm_team(name), norm_team(bot))
         for bot in LEFT_OUT:
             self.assertNotIn(norm_team(bot), a)
+        for bot, names in CONFIRMED_B.items():
+            self.assertEqual(a[norm_team(bot)], names)
+        for bot, name in REJECTED_PAIRS:
+            self.assertNotIn(name, a.get(norm_team(bot), []))
         for bot, name in NOW_EQUAL:
             self.assertEqual(norm_team(bot), norm_team(name))
             self.assertNotIn(norm_team(bot), a)
