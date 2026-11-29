@@ -1871,13 +1871,15 @@
    "attempt_utc": "2026-11-29T14:15:47+00:00",
    "chars": 225,
    "created_utc": "2026-11-29T14:15:47+00:00",
+   "done_utc": "2026-11-29T14:15:47+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "ffa34d3b6a1e898a6ce19ce962aaa57d46c113d439f42ce9fc6dba9212cd1e8d",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:asc-police-vs-as-pompier-20261120|b25ccb730468": {
    "attempt_utc": "2026-11-20T21:05:20+00:00",
@@ -12116,12 +12118,17 @@
    "state": "delivered"
   },
   "game|id:simba-tan-vs-orlando-pirates-rsa-20261129|33df7394d1c3": {
+   "attempt_id": "e19ec785506d42a48b23a27a89f97642",
+   "attempt_utc": "2026-11-29T14:15:49+00:00",
+   "chars": 218,
    "created_utc": "2026-11-29T14:15:47+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "13cb69b76c6f6d78c3644faa2bc2da2fdd3cd1b2c3abc22c5e4d4c959a5dfcca",
+   "state": "in_flight"
   },
   "game|id:sivasspor-vs-bodrumspor-20261128|1b0414615186": {
    "attempt_id": "4710949b78514ccfa519e0fcea77c9d7",
@@ -14248,7 +14255,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 907,
+  "delivered": 908,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-29T14:10:18+00:00",
@@ -14844,6 +14851,7 @@
   "2026-11-29T13:22:25+00:00|Fortuna Sittard — SC Heerenveen|AH2(-0.5)": true,
   "2026-11-29T13:27:12+00:00|Betis Deportivo — Club Atletico Central|Over 3": true,
   "2026-11-29T13:46:43+00:00|NK Croatia Zmijavci — NK Jadran Luka Ploce|Over 3": true,
+  "2026-11-29T14:10:14+00:00|Simba (TAN) — Orlando Pirates (RSA)|Over 2.75": true,
   "2026-11-29T14:13:20+00:00|AS Maniema Union — Singida Black Stars|Over 3": true
  },
  "migrations": {
@@ -17772,6 +17780,9 @@
   "item|id:shirak-vs-gandzasar-kapan-20261120|Both Teams to Score|No": {
    "at_utc": "2026-11-20T16:09:34+00:00"
   },
+  "item|id:simba-tan-vs-orlando-pirates-rsa-20261129|Asian Total|Over 2.75": {
+   "at_utc": "2026-11-29T14:15:47+00:00"
+  },
   "item|id:sivasspor-vs-bodrumspor-20261128|Asian Total|Over 3": {
    "at_utc": "2026-11-28T11:56:16+00:00"
   },
@@ -18167,7 +18178,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1219,
+ "sent_total": 1220,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -19827,6 +19838,7 @@
   "2026-11-29T13:22:25+00:00|Fortuna Sittard — SC Heerenveen|AH2(-0.5)",
   "2026-11-29T13:27:12+00:00|Betis Deportivo — Club Atletico Central|Over 3",
   "2026-11-29T13:46:43+00:00|NK Croatia Zmijavci — NK Jadran Luka Ploce|Over 3",
+  "2026-11-29T14:10:14+00:00|Simba (TAN) — Orlando Pirates (RSA)|Over 2.75",
   "2026-11-29T14:13:20+00:00|AS Maniema Union — Singida Black Stars|Over 3"
  ]
 }
