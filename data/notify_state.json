@@ -1127,12 +1127,17 @@
    "state": "delivered"
   },
   "game|id:ado-den-haag-vs-utrecht-20261129|2b9555736b40": {
+   "attempt_id": "10bee7f885084215a3e2ca28357052ae",
+   "attempt_utc": "2026-11-29T12:56:05+00:00",
+   "chars": 218,
    "created_utc": "2026-11-29T12:56:02+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "678d98387bf63d174f911161ceb6bf5f73190fc75a110ef8aef9984895dc4c10",
+   "state": "in_flight"
   },
   "game|id:ado-den-haag-vs-utrecht-20261129|7794cd9e057e": {
    "attempt_id": "a4e91356ff004e55be4b60a8d5dfccd2",
@@ -5316,13 +5321,15 @@
    "attempt_utc": "2026-11-29T12:56:03+00:00",
    "chars": 197,
    "created_utc": "2026-11-29T12:56:02+00:00",
+   "done_utc": "2026-11-29T12:56:02+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "8f573479a905126ea7e68cf06cb5b5b40130f5770d2d047caff09617d491b030",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:fc-imabari-vs-tegevajaro-miyazaki-20261125|129bc7aa2e2a": {
    "attempt_id": "96aa8ad1108a4acbabb11169a3a34d93",
@@ -14143,7 +14150,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 900,
+  "delivered": 901,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-29T12:42:12+00:00",
@@ -14732,6 +14739,7 @@
   "2026-11-29T12:20:14+00:00|Valladolid Promesas — Conquense|Over 5": true,
   "2026-11-29T12:26:02+00:00|Cerdanyola del Valles — UE Tona|Over 3.75": true,
   "2026-11-29T12:26:44+00:00|Crystal Palace — Hull|Under 2.5": true,
+  "2026-11-29T12:41:37+00:00|ADO Den Haag — Utrecht|Over 7": true,
   "2026-11-29T12:41:55+00:00|FC Goa — Kerala Blasters|Over 3": true
  },
  "migrations": {
@@ -15205,6 +15213,9 @@
   },
   "item|id:ad-ceuta-fc-vs-almeria-20261123|UD Almería Total Goals|Over 2.5": {
    "at_utc": "2026-11-23T20:53:47+00:00"
+  },
+  "item|id:ado-den-haag-vs-utrecht-20261129|Asian Total|Over 7": {
+   "at_utc": "2026-11-29T12:56:02+00:00"
   },
   "item|id:ado-den-haag-vs-utrecht-20261129|Asian Total|Under 3.25": {
    "at_utc": "2026-11-29T11:08:14+00:00"
@@ -18034,7 +18045,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1212,
+ "sent_total": 1213,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -19681,6 +19692,7 @@
   "2026-11-29T12:20:14+00:00|Valladolid Promesas — Conquense|Over 5",
   "2026-11-29T12:26:02+00:00|Cerdanyola del Valles — UE Tona|Over 3.75",
   "2026-11-29T12:26:44+00:00|Crystal Palace — Hull|Under 2.5",
+  "2026-11-29T12:41:37+00:00|ADO Den Haag — Utrecht|Over 7",
   "2026-11-29T12:41:55+00:00|FC Goa — Kerala Blasters|Over 3"
  ]
 }
