@@ -8211,12 +8211,17 @@
    "state": "delivered"
   },
   "game|id:lyngby-vs-viborg-20261129|073ff81e00aa": {
+   "attempt_id": "a789453e20dc4129a07e3e38aee9c38a",
+   "attempt_utc": "2026-11-29T14:36:19+00:00",
+   "chars": 188,
    "created_utc": "2026-11-29T14:36:15+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "50f605152792cad9fa8720c4863c758c196129f31dd23d0b32d15c25bacdcdf3",
+   "state": "in_flight"
   },
   "game|id:lyon-vs-lillestrom-20261126|50202e22f99e": {
    "attempt_id": "6201852b39734d5a957ae5aed5a2abae",
@@ -13331,13 +13336,15 @@
    "attempt_utc": "2026-11-29T14:36:17+00:00",
    "chars": 188,
    "created_utc": "2026-11-29T14:36:15+00:00",
+   "done_utc": "2026-11-29T14:36:15+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "3497c9fd5dd5dbc8782f5171eeeb810dbde5c6a949318b31cd35fa1afc638eae",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:valladolid-promesas-vs-conquense-20261129|0dd7e2c25a5e": {
    "attempt_id": "c7bf5ccc60c34d46be9dcfdc72b453f9",
@@ -14368,7 +14375,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 915,
+  "delivered": 916,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-29T14:29:57+00:00",
@@ -14966,6 +14973,7 @@
   "2026-11-29T13:46:43+00:00|NK Croatia Zmijavci — NK Jadran Luka Ploce|Over 3": true,
   "2026-11-29T14:10:14+00:00|Simba (TAN) — Orlando Pirates (RSA)|Over 2.75": true,
   "2026-11-29T14:13:20+00:00|AS Maniema Union — Singida Black Stars|Over 3": true,
+  "2026-11-29T14:21:02+00:00|Lyngby — Viborg|Over 4": true,
   "2026-11-29T14:22:06+00:00|Brighton — Newcastle United|Newcastle United": true,
   "2026-11-29T14:22:07+00:00|Valencia — Osasuna|Draw": true,
   "2026-11-29T14:22:08+00:00|Sassuolo — Napoli|Napoli": true,
@@ -15159,7 +15167,7 @@
   "Betfair | Reforço = sem reforço": 51,
   "Jogo aberto | Competição = liga & Dia = fim de semana & Parte do jogo = 2.ª parte": 104,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = diferença de 2 ou mais golos": 59,
-  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Ritmo indicado pelo bot = 90 ou mais": 60,
+  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Ritmo indicado pelo bot = 90 ou mais": 61,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Golos em falta para ganhar = até 1 golo & Ritmo indicado pelo bot = 90 ou mais": 47,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte": 70,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 60,
@@ -15168,7 +15176,7 @@
   "Jogo aberto | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": 26,
   "Jogo aberto | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": 29,
   "Jogo aberto | Dia = fim de semana & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": 84,
-  "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = 3 ou mais & Ritmo indicado pelo bot = 90 ou mais": 59,
+  "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = 3 ou mais & Ritmo indicado pelo bot = 90 ou mais": 60,
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = noite & Marcador no momento = diferença de 2 ou mais golos": 45,
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Minuto = 61 em diante & Ritmo indicado pelo bot = 90 ou mais": 41,
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Marcador no momento = diferença de 2 ou mais golos": 31,
@@ -17019,6 +17027,9 @@
   "item|id:lusail-vs-al-arabi-doha-20261127|Asian Total|Over 0.5": {
    "at_utc": "2026-11-27T17:11:47+00:00"
   },
+  "item|id:lyngby-vs-viborg-20261129|Asian Total|Over 4": {
+   "at_utc": "2026-11-29T14:36:15+00:00"
+  },
   "item|id:lyon-vs-lillestrom-20261126|Asian Total|Over 1.5": {
    "at_utc": "2026-11-26T21:02:41+00:00"
   },
@@ -18323,7 +18334,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1227,
+ "sent_total": 1228,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -19985,6 +19996,7 @@
   "2026-11-29T13:46:43+00:00|NK Croatia Zmijavci — NK Jadran Luka Ploce|Over 3",
   "2026-11-29T14:10:14+00:00|Simba (TAN) — Orlando Pirates (RSA)|Over 2.75",
   "2026-11-29T14:13:20+00:00|AS Maniema Union — Singida Black Stars|Over 3",
+  "2026-11-29T14:21:02+00:00|Lyngby — Viborg|Over 4",
   "2026-11-29T14:22:06+00:00|Brighton — Newcastle United|Newcastle United",
   "2026-11-29T14:22:07+00:00|Valencia — Osasuna|Draw",
   "2026-11-29T14:22:08+00:00|Sassuolo — Napoli|Napoli",
