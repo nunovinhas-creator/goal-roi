@@ -1814,13 +1814,15 @@
    "attempt_utc": "2026-11-29T16:50:51+00:00",
    "chars": 325,
    "created_utc": "2026-11-29T16:50:51+00:00",
+   "done_utc": "2026-11-29T16:50:51+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "8b2aaed35470d7822d5e1bcae6b7a7022fa60530f764cde639880836e2cf76dd",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:arsenal-vs-manchester-city-20261129|2db677a64801": {
    "attempt_id": "2efbf56257f6489d9e2a183e4d17530a",
@@ -8598,12 +8600,17 @@
    "state": "delivered"
   },
   "game|id:mallorca-vs-cd-castellon-20261129|d7e8cba88b3d": {
+   "attempt_id": "a3b8e7b967ba4d1e90ccddacbd4f0662",
+   "attempt_utc": "2026-11-29T16:50:54+00:00",
+   "chars": 206,
    "created_utc": "2026-11-29T16:50:51+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "2b0e78ca57ad8a922c62a70c211b108fe6e4d077675c713cbc48bd76cee2bf6a",
+   "state": "in_flight"
   },
   "game|id:malmo-vs-brommapojkarna-20261129|6d50c142b23a": {
    "attempt_id": "1fdf16cb273e4c3b8e128367ef63b28d",
@@ -14818,7 +14825,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 945,
+  "delivered": 946,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-29T16:48:59+00:00",
@@ -15454,7 +15461,8 @@
   "2026-11-29T16:23:37+00:00|Atromitos — Panathinaikos|Over 3": true,
   "2026-11-29T16:47:09+00:00|UD Carrion — Daimiel|Over 3": true,
   "2026-11-29T16:47:35+00:00|Arsenal — Manchester City|Arsenal": true,
-  "2026-11-29T16:47:36+00:00|Arsenal — Manchester City|Over 0.5": true
+  "2026-11-29T16:47:36+00:00|Arsenal — Manchester City|Over 0.5": true,
+  "2026-11-29T16:47:36+00:00|Mallorca — CD Castellon|CD Castellon": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -15850,7 +15858,7 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 22,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 74,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim": 44,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": 40,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": 41,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 35,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": 50,
   "Stake | Golos até ao sinal = nenhum & Momento do aviso = até 45 min depois do início": 32,
@@ -17586,6 +17594,9 @@
   "item|id:malawi-vs-egypt-20261117|1X2|2": {
    "at_utc": "2026-11-17T14:47:46+00:00"
   },
+  "item|id:mallorca-vs-cd-castellon-20261129|Match Result|CD Castellon": {
+   "at_utc": "2026-11-29T16:50:51+00:00"
+  },
   "item|id:malmo-vs-brommapojkarna-20261129|Asian Total|Over 3": {
    "at_utc": "2026-11-29T15:33:23+00:00"
   },
@@ -18899,7 +18910,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1257,
+ "sent_total": 1258,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -20669,6 +20680,7 @@
   "2026-11-29T16:23:37+00:00|Atromitos — Panathinaikos|Over 3",
   "2026-11-29T16:47:09+00:00|UD Carrion — Daimiel|Over 3",
   "2026-11-29T16:47:35+00:00|Arsenal — Manchester City|Arsenal",
-  "2026-11-29T16:47:36+00:00|Arsenal — Manchester City|Over 0.5"
+  "2026-11-29T16:47:36+00:00|Arsenal — Manchester City|Over 0.5",
+  "2026-11-29T16:47:36+00:00|Mallorca — CD Castellon|CD Castellon"
  ]
 }
