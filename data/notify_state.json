@@ -1780,12 +1780,17 @@
    "state": "delivered"
   },
   "game|id:arsenal-vs-manchester-city-20261129|2db677a64801": {
+   "attempt_id": "2efbf56257f6489d9e2a183e4d17530a",
+   "attempt_utc": "2026-11-29T12:28:27+00:00",
+   "chars": 216,
    "created_utc": "2026-11-29T12:28:25+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "c87e0edb8c2def3acf18ccde315bb31a007b2f4ca97ef7475035b922b152ba0d",
+   "state": "in_flight"
   },
   "game|id:arsenal-vs-manchester-city-20261129|493b895f5178": {
    "attempt_id": "e1bf860e89684a0c854ff2c295335140",
@@ -13061,13 +13066,15 @@
    "attempt_utc": "2026-11-29T12:28:25+00:00",
    "chars": 220,
    "created_utc": "2026-11-29T12:28:25+00:00",
+   "done_utc": "2026-11-29T12:28:25+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "8f6f43064174af21bd0d980b429cdbc35c8868456514a0292e89a094f8c0a11f",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:valladolid-vs-sociedad-b-20261128|b064789c02e9": {
    "attempt_id": "f3b356bd0611422d9a7d5e847764b3c8",
@@ -14083,7 +14090,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 896,
+  "delivered": 897,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-29T12:16:15+00:00",
@@ -14668,6 +14675,7 @@
   "2026-11-29T11:02:27+00:00|ADO Den Haag — Utrecht|Under 3.5": true,
   "2026-11-29T11:17:41+00:00|Neman Grodno — Gomel|Over 4": true,
   "2026-11-29T11:46:13+00:00|Hellas Syrou — Larissa|Over 2.5": true,
+  "2026-11-29T12:18:08+00:00|Arsenal — Manchester City|Under 2.5": true,
   "2026-11-29T12:20:14+00:00|Valladolid Promesas — Conquense|Over 5": true
  },
  "migrations": {
@@ -14941,7 +14949,7 @@
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 24,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Valor da aposta = menos de 10 mil $": 83,
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos) & Número de apostas = várias": 51,
-  "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos) & Quota de mercado = menos de 80 %": 54,
+  "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos) & Quota de mercado = menos de 80 %": 57,
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado": 87,
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado & Momento = antes do jogo": 72,
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado & Número de apostas = várias": 84,
@@ -15279,6 +15287,9 @@
   },
   "item|id:arsenal-vs-manchester-city-20261129|1X2|1": {
    "at_utc": "2026-11-27T16:36:46+00:00"
+  },
+  "item|id:arsenal-vs-manchester-city-20261129|Asian Total|Under 2.5": {
+   "at_utc": "2026-11-29T12:28:25+00:00"
   },
   "item|id:arsenal-vs-manchester-city-20261129|Polymarket|AH2(+0.5)": {
    "at_utc": "2026-11-29T09:19:41+00:00"
@@ -17958,7 +17969,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1208,
+ "sent_total": 1209,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -19605,6 +19616,7 @@
   "2026-11-29T11:02:27+00:00|ADO Den Haag — Utrecht|Under 3.5",
   "2026-11-29T11:17:41+00:00|Neman Grodno — Gomel|Over 4",
   "2026-11-29T11:46:13+00:00|Hellas Syrou — Larissa|Over 2.5",
+  "2026-11-29T12:18:08+00:00|Arsenal — Manchester City|Under 2.5",
   "2026-11-29T12:20:14+00:00|Valladolid Promesas — Conquense|Over 5"
  ]
 }
