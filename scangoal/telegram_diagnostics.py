@@ -5,7 +5,7 @@ import logging
 import os
 from contextlib import asynccontextmanager
 
-from . import authorization_events
+from . import authorization_events, session_log
 
 
 # Os logs internos do Telethon podem formatar mensagens RPC e pedidos.
@@ -96,6 +96,14 @@ async def diagnosed_session(client, prefix, *, tolerate_disconnect_error=False):
             authorization = cleanup if is_definitive_auth_error(cleanup) else background_rpc_error(client)
             if authorization is not None:
                 report_authorization_loss(prefix, authorization)
+        step = {'SCANGOAL': 'reader', 'WATCH': 'watch'}.get(prefix)
+        if step is not None:
+            if authorization is not None:
+                session_log.record(step, 'authorization_lost', error_fields(authorization))
+            elif primary is not None:           # inclui cancelamento (por exemplo, o prazo do job)
+                session_log.record(step, 'error', error_fields(primary))
+            else:
+                session_log.record(step, 'ok')
 
         # O cancelamento do chamador tem precedência. Um erro secundário normal
         # não substitui a exceção original da operação.
