@@ -35,6 +35,7 @@ from pathlib import Path
 
 from . import chronology, polymarket_shadow as ps
 from .eligibility import eligible, game_identity
+from . import polymarket_close as pc
 from .parser import URL, parse
 from .store import data_dir, message_rows
 
@@ -315,9 +316,9 @@ def ingest(directory, spool):
     directory, spool = Path(directory), Path(spool)
     directory.mkdir(parents=True, exist_ok=True)
     lock_path = directory.parent / ('.' + directory.name + '.polymarket.lock')
-    stats = {'added': 0, 'duplicates': 0, 'rejected': 0, 'runs_added': 0}
+    stats = {'added': 0, 'duplicates': 0, 'rejected': 0, 'runs_added': 0, 'closes_added': 0}
     files = sorted(p for p in spool.glob('*.json') if p.is_file() and not p.is_symlink())
-    observations, runs, invalid = [], [], []
+    observations, runs, closes, invalid = [], [], [], []
     for item in files:
         try:
             record = json.loads(item.read_bytes())
@@ -327,6 +328,8 @@ def ingest(directory, spool):
             observations.append((item, record))
         elif valid_run(record):
             runs.append((item, record))
+        elif pc.valid(record):
+            closes.append((item, record))
         else:
             invalid.append(item)
     stats['rejected'] = len(invalid)
@@ -338,8 +341,12 @@ def ingest(directory, spool):
         added, duplicates, run_keys = _append(directory / RUNS_JOURNAL, [r for _, r in runs],
                                               lambda r: (r['at_utc'], r['key']))
         stats['runs_added'], stats['duplicates'] = added, stats['duplicates'] + duplicates
-    for item, record in observations + runs:              # só sai do spool o que já está num diário
-        if record['key'] in (observation_keys if record['schema'] == SCHEMA else run_keys):
+        added, duplicates, close_keys = _append(directory / pc.JOURNAL, [r for _, r in closes],
+                                                lambda r: (r.get('kickoff_utc') or '', r['key']))
+        stats['closes_added'], stats['duplicates'] = added, stats['duplicates'] + duplicates
+    journals = {SCHEMA: observation_keys, RUN_SCHEMA: run_keys, pc.SCHEMA: close_keys}
+    for item, record in observations + runs + closes:     # só sai do spool o que já está num diário
+        if record['key'] in journals[record['schema']]:
             item.unlink(missing_ok=True)
     rejected = spool / 'rejected'
     for item in invalid:
@@ -541,6 +548,19 @@ def peak_rss_mb():
     return None
 
 
+def closes_pass(follower):
+    """Uma vez por execução: preço de fecho das observações já começadas (CLV). Nunca pára o seguidor."""
+    try:
+        _, observations = journal_rows(follower.directory / JOURNAL)
+        _, closes = journal_rows(follower.directory / pc.JOURNAL)
+        records = pc.run(observations, closes, follower.get, follower.clock())
+        for record in records:
+            atomic_write(follower.spool / ('close-' + key_file(record['key'])), (canonical(record) + '\n').encode('utf-8'))
+        print('POLYMARKET_CLOSES', len(records))
+    except Exception as exc:
+        print('POLYMARKET_CLOSES_FAILED', type(exc).__name__)
+
+
 def follow(directory, spool, *, seconds=LIFETIME_SECONDS, sleep=time.sleep, monotonic=time.monotonic, **kwargs):
     start, cpu = monotonic(), time.process_time()
     follower = Follower(directory, spool, **kwargs)
@@ -553,6 +573,7 @@ def follow(directory, spool, *, seconds=LIFETIME_SECONDS, sleep=time.sleep, mono
                 'fresh_book_max_age_seconds': FRESH_BOOK_MAX_AGE.total_seconds()})) + '\n').encode('utf-8'))
     pid = spool / 'follower.pid'
     atomic_write(pid, str(os.getpid()).encode())
+    closes_pass(follower)
     reason = 'lifetime'
     try:
         while monotonic() - start < seconds:
