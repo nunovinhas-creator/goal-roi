@@ -947,6 +947,19 @@
    "sha256": "5e099f729bd1671217676cee240424ae749e22f09d6855a72383c99f29340318",
    "state": "delivered"
   },
+  "drop|38362": {
+   "attempt_id": "5c848b8ebf644ecd9de27aa252db94dd",
+   "attempt_utc": "2026-11-30T19:37:25+00:00",
+   "chars": 346,
+   "created_utc": "2026-11-30T19:37:25+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "drop",
+   "sha256": "61f5b4eaee498266618f7ecdc0b3fbd6bbba1d496b68e6e9a9336451ac260fb8",
+   "state": "in_flight"
+  },
   "game|id:76-igdir-belediyespor-vs-umraniyespor-20261120|5cb014e40428": {
    "attempt_utc": "2026-11-20T16:30:01+00:00",
    "chars": 744,
@@ -3874,6 +3887,14 @@
    "sha256": "9965b61c87beaf86c92a609fd4392201e8c167f81e7175a0b8123d92e6f3ac20",
    "state": "uncertain"
   },
+  "game|id:cagliari-vs-ac-milan-20261130|6eecf9fd4798": {
+   "created_utc": "2026-11-30T19:37:25+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:cagliari-vs-ac-milan-20261130|884f864cc5ac": {
    "attempt_id": "6cd2dc76e21e471485ac79bc733af2ae",
    "attempt_utc": "2026-11-30T19:12:09+00:00",
@@ -3947,6 +3968,14 @@
    "kind": "hint",
    "sha256": "feadd4b1c609994ead5767f0c4237d982a428837567f33aead7567484a49fc3e",
    "state": "delivered"
+  },
+  "game|id:casa-pia-vs-braga-20261130|ca56075cea7f": {
+   "created_utc": "2026-11-30T19:37:25+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:catanzaro-vs-avellino-20261130|bd7bd6d2adc1": {
    "attempt_id": "2df36d2fc6574766a1845230432cfdf4",
@@ -15775,11 +15804,11 @@
  "health": {
   "reference": {
    "bsd_results": 177,
-   "eligible": 3603,
+   "eligible": 3607,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 333,
    "hypotheses": 20056,
-   "settled_bets": 2813,
+   "settled_bets": 2819,
    "status_rules": "chronological_eprocess_v3",
    "statuses": 742,
    "validation_state": "not_activated"
@@ -20136,7 +20165,6 @@
   "Betfair | Antecedência = mais de 60 min & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Competição = liga & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Competição = liga & Faixa de odd = odd acima de 3,00": "abandonada",
-  "Betfair | Competição = liga & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Competição = liga & Momento = antes do jogo & Odd depois do sinal = subiu": "abandonada",
   "Betfair | Competição = liga & Momento = antes do jogo & Quota depois do sinal = desceu": "abandonada",
   "Betfair | Competição = liga & Momento = antes do jogo & Tamanho do mercado = menos de 10 mil $": "abandonada",
@@ -20153,7 +20181,6 @@
   "Betfair | Faixa de odd = odd 2,00 a 3,00 & Quota depois do sinal = subiu": "promissora",
   "Betfair | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Faixa de odd = odd acima de 3,00 & Quota de mercado = menos de 80 %": "abandonada",
-  "Betfair | Hora (UTC) = tarde & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Momento = antes do jogo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota depois do sinal = desceu": "abandonada",
   "Betfair | Momento = antes do jogo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Tamanho do mercado = menos de 10 mil $": "abandonada",
@@ -20287,7 +20314,9 @@
   "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
   "Jogo aberto | Dia = dia de semana & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
+  "Jogo aberto | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Dia = dia de semana & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
+  "Jogo aberto | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Jogo aberto | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado": "abandonada",
   "Jogo aberto | Dia = fim de semana & Faixa de odd = odd até 1,50": "abandonada",
   "Jogo aberto | Dia = fim de semana & Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo": "abandonada",
