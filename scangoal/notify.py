@@ -31,7 +31,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from . import equivalence, freshness, polymarket_alerts
+from . import drop_patterns, equivalence, freshness, polymarket_alerts
 from .eligibility import text_identity
 from .results_bsd import load_json
 from .store import data_dir
@@ -1009,6 +1009,36 @@ def hello_notice(report):
                                             'alertas de apostas e, às 22:00 (Lisboa), um resumo diário com as mudanças de estado das táticas.', PAGE], [['hello']])
 
 
+class DropNotice(Notice):
+    """Aviso de queda de odds (drop_patterns): só é válido até 1 min antes do início do jogo."""
+
+    def __init__(self, key, lines, kickoff):
+        super().__init__(key, 'drop', lines, [])
+        self.kickoff = kickoff
+
+    def still_current(self, t):
+        return t < self.kickoff - drop_patterns.ALERT_BEFORE_KICKOFF
+
+
+def drop_notices(report, now):
+    """Uma mensagem por queda que encaixa nos padrões (P1–P5), com a aposta. Ver scangoal/drop_patterns.py."""
+    out = []
+    for g in drop_patterns.alert_candidates(report.get(drop_patterns.REPORT_KEY), now):
+        kick = parse_time(g['kickoff_utc'])
+        bet = g['bet']
+        names = ', '.join('%s (%s)' % (p, drop_patterns.PATTERNS[p][1].lower()) for p in g['patterns'])
+        local = kick.astimezone(LISBON).strftime('%H:%M') if kick else '?'
+        odd = ('~%s (estimada, verifica na casa)' % bet['odds']) if bet['odds_estimated'] else bet['odds']
+        lines = ['📉 Queda de odds · %s' % ('seguir' if g['action'] == 'seguir' else 'contra a queda'),
+                 '%s – %s · %s · começa às %s' % (g['home'], g['away'], g['competition'], local),
+                 'Queda: %s → %s (−%s %%) em %s' % (g['odds_before'], g['odds_now'], g['drop_shown'], g['market_text'].split(' — ')[0]),
+                 'Aposta: %s · odd %s' % (bet['label'], odd),
+                 'Padrões: %s' % names,
+                 'Hipóteses de um só dia; ROI a medir no painel. A decisão e o risco são teus.']
+        out.append(DropNotice('drop|%s' % g['message_id'], lines, kick))
+    return out
+
+
 def plan(report, state, now, excluded_items=(), *, hints=True):
     """Relatório + estado -> avisos por esta ordem. Aplica ao estado só o que não depende de uma entrega (migrações
     silenciosas, referência de saúde, `statuses` a seguir o relatório, regimes sem aviso, oscilações). Os efeitos de cada
@@ -1019,6 +1049,7 @@ def plan(report, state, now, excluded_items=(), *, hints=True):
     if isinstance(report.get(polymarket_alerts.REPORT_KEY), list):
         state.setdefault('migrations', {}).setdefault(polymarket_alerts.ACTIVATION, {'at_utc': now.isoformat()})
     out = [] if state.get('hello') else [hello_notice(report)]
+    out += drop_notices(report, now)
     out += game_notices(report, state, now, excluded_items)
     new = eligible_statuses(report)
     changes = []

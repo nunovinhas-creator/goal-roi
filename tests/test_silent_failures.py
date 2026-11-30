@@ -431,6 +431,8 @@ class Steps(unittest.TestCase):
                                      # B4 (autorizado em 2026-11-24): registo prospetivo, só acrescenta, nunca bloqueia a recolha.
                                      'Prospective ledger (append-only)',
                                      'Report Telegram authorization alert worker outcome',
+                                     # 30/11/2026: resultados das quedas de odds (drop_results), só leitura da BSD.
+                                     'Results for dropping odds (BSD, hourly at most; skipped without key)',
                                      'Results from BSD (hourly at most; skipped without key)',
                                      'Results from Highlightly (every 90 minutes at most; skipped without key)',
                                      # P2 Polymarket (ativação): observador sombra, só leitura, nunca bloqueia a recolha.

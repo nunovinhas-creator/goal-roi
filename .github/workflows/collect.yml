@@ -117,6 +117,12 @@ jobs:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
           BSD_MIN_INTERVAL_MIN: ${{ inputs.force_results && '0' || '50' }}
         run: python -u -m scangoal.results_bsd
+      - name: Results for dropping odds (BSD, hourly at most; skipped without key)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+        run: python -u -m scangoal.drop_results
       - name: Report (fixed rules)
         if: ${{ !cancelled() }}
         run: python -m scangoal.report > /dev/null && cp data/report.json docs/report.json
