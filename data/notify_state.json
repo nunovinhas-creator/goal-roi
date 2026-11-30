@@ -952,13 +952,15 @@
    "attempt_utc": "2026-11-30T19:37:25+00:00",
    "chars": 346,
    "created_utc": "2026-11-30T19:37:25+00:00",
+   "done_utc": "2026-11-30T19:37:25+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "drop",
    "sha256": "61f5b4eaee498266618f7ecdc0b3fbd6bbba1d496b68e6e9a9336451ac260fb8",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:76-igdir-belediyespor-vs-umraniyespor-20261120|5cb014e40428": {
    "attempt_utc": "2026-11-20T16:30:01+00:00",
@@ -3888,12 +3890,17 @@
    "state": "uncertain"
   },
   "game|id:cagliari-vs-ac-milan-20261130|6eecf9fd4798": {
+   "attempt_id": "874c172425a244eaaff594c5ee09bf53",
+   "attempt_utc": "2026-11-30T19:37:28+00:00",
+   "chars": 211,
    "created_utc": "2026-11-30T19:37:25+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "33802d7d2f4b48d584033f83a68636715adb4762cc7cc41c617653df37673c42",
+   "state": "in_flight"
   },
   "game|id:cagliari-vs-ac-milan-20261130|884f864cc5ac": {
    "attempt_id": "6cd2dc76e21e471485ac79bc733af2ae",
@@ -15797,7 +15804,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1010,
+  "delivered": 1011,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-30T19:32:33+00:00",
@@ -16497,7 +16504,8 @@
   "2026-11-30T19:06:37+00:00|Lecce — Atalanta|Under 3.5": true,
   "2026-11-30T19:18:33+00:00|Besiktas — Galatasaray|Besiktas JK": true,
   "2026-11-30T19:22:25+00:00|Odense BK — Nordsjaelland|Over 4": true,
-  "2026-11-30T19:29:02+00:00|Besiktas — Galatasaray|Under 2.5": true
+  "2026-11-30T19:29:02+00:00|Besiktas — Galatasaray|Under 2.5": true,
+  "2026-11-30T19:32:46+00:00|Cagliari — AC Milan|Over 1.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -17595,6 +17603,9 @@
   },
   "item|id:cagliari-vs-ac-milan-20261130|1x2|AC Milan": {
    "at_utc": "2026-11-30T10:09:09+00:00"
+  },
+  "item|id:cagliari-vs-ac-milan-20261130|AC Milan Total|Over 1.5": {
+   "at_utc": "2026-11-30T19:37:25+00:00"
   },
   "item|id:cagliari-vs-ac-milan-20261130|Asian Total|Over 2.5": {
    "at_utc": "2026-11-30T11:59:49+00:00"
@@ -20142,7 +20153,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1322,
+ "sent_total": 1323,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Odd depois do sinal = subiu": "abandonada",
@@ -22071,6 +22082,7 @@
   "2026-11-30T19:06:37+00:00|Lecce — Atalanta|Under 3.5",
   "2026-11-30T19:18:33+00:00|Besiktas — Galatasaray|Besiktas JK",
   "2026-11-30T19:22:25+00:00|Odense BK — Nordsjaelland|Over 4",
-  "2026-11-30T19:29:02+00:00|Besiktas — Galatasaray|Under 2.5"
+  "2026-11-30T19:29:02+00:00|Besiktas — Galatasaray|Under 2.5",
+  "2026-11-30T19:32:46+00:00|Cagliari — AC Milan|Over 1.5"
  ]
 }
