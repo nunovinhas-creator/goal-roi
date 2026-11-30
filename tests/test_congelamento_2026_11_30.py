@@ -9,25 +9,18 @@ from tests.test_stale_notices import games, live
 
 
 class HintsSwitch(unittest.TestCase):
-    def _sent(self):
-        t = next(c for c in vars(stale).values() if isinstance(c, type) and hasattr(c, 'sent'))
-        return t('test_01_02_recent_live_hints_are_sent').sent([live('a', 5), live('b', 29)])[0]
+    def test_plan_drops_only_hints_when_off(self):
+        t = next(c for c in vars(stale).values() if isinstance(c, type) and hasattr(c, 'sent'))('test_01_02_recent_live_hints_are_sent')
+        self.assertEqual(len(games(t.sent([live('a', 5), live('b', 29)])[0])), 2)
+        real = notify.plan
+        with patch.object(notify, 'plan', lambda *a, **k: real(*a, **dict(k, hints=False))):
+            self.assertEqual(games(t.sent([live('a', 5), live('b', 29)])[0]), [])
 
-    def test_hints_on_by_default(self):
-        with patch.dict(os.environ, {}, clear=False):
-            os.environ.pop('GOAL_ROI_HINTS', None)
-            self.assertEqual(len(games(self._sent())), 2)
-
-    def test_hints_off_sends_nothing(self):
-        with patch.dict(os.environ, {'GOAL_ROI_HINTS': 'off'}):
-            self.assertTrue(notify.hints_disabled())
-            self.assertEqual(games(self._sent()), [])
-
-    def test_any_other_value_keeps_hints(self):
+    def test_switch_values(self):
+        self.assertTrue(notify.hints_disabled({'GOAL_ROI_HINTS': 'off'}))
         for v in ('on', 'OFF', '', 'false'):
-            with self.subTest(v=v), patch.dict(os.environ, {'GOAL_ROI_HINTS': v}):
-                self.assertFalse(notify.hints_disabled())
-
+            self.assertFalse(notify.hints_disabled({'GOAL_ROI_HINTS': v}))
+        self.assertFalse(notify.hints_disabled({}))
 
 class GeneratorSwitch(unittest.TestCase):
     def test_off_builds_without_registering(self):

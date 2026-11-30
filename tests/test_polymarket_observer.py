@@ -910,10 +910,11 @@ class ProductionIsolation(unittest.TestCase):
     def test_production_workflow_untouched(self):
         self.assertNotIn(self.MARKER, self.original)
         self.assertNotIn('polymarket', self.original.lower())
-        # PR #116 restores the authorization fallback when the worker is off. Previous pin:
+        # 30/11/2026: GOAL_ROI_BRAIN_GENERATOR e GOAL_ROI_HINTS (off por omissão) no env do job. Pins anteriores:
+        # e1a6e5c4e00e6274581fea425e59eb2b14f3b6639e647de589c7bb5fde36287c (PR #116),
         # a91ece0e0090ec858928bb16636a7bdacb9a2bc72535fabd4039d6278d7d957c
         self.assertEqual(hashlib.sha256(self.original.encode()).hexdigest(),
-                         'e1a6e5c4e00e6274581fea425e59eb2b14f3b6639e647de589c7bb5fde36287c')
+                         '4ef70a8e6095b7dd0a6131ff5901432ecf5ef11ced80814c754f0cfdd32a99f0')
 
     def test_patch_only_adds_gated_bounded_non_blocking_steps(self):
         blocks, names = self.blocks(self.patched)
