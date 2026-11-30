@@ -342,7 +342,8 @@ REVIEWED = {
         "Zenit Saint Petersburg"
     ]
 }
-LEFT_OUT = ('Brno', 'Aris Limassol', 'Charleroi', 'Lobos Huerta FC', 'Majees')
+# Brno, Aris Limassol, Charleroi e Majees foram confirmados a 30/11 (tests/test_team_aliases_pendentes_2026_11_30.py).
+LEFT_OUT = ('Lobos Huerta FC',)
 # Lista B confirmada a 29/11 (noite) com fontes públicas; Lobos Huerta FC -> Lobos ULMX rejeitado (clubes diferentes).
 CONFIRMED_B = {"RC Kadiogo": ["RCK"], "Vanspor": ["Van BB"], "Smederevo": ["Semendrija 1924"], "APIA Leichhardt Tigers": ["Wests APIA"], "Masters Security": ["Masters Fc"], "Chicago": ["Chicago Fire"]}
 REJECTED_PAIRS = (('Lobos Huerta FC', 'Lobos ULMX'),)
