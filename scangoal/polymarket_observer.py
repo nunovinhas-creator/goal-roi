@@ -348,7 +348,7 @@ def ingest(directory, spool):
         added, duplicates, close_keys = _append(directory / pc.JOURNAL, [r for _, r in closes],
                                                 lambda r: (r.get('kickoff_utc') or '', r['key']))
         stats['closes_added'], stats['duplicates'] = added, stats['duplicates'] + duplicates
-    journals = {SCHEMA: observation_keys, RUN_SCHEMA: run_keys, pc.SCHEMA: close_keys}
+    journals = {SCHEMA: observation_keys, RUN_SCHEMA: run_keys, pc.SCHEMA: close_keys, pc.BOOK_SCHEMA: close_keys}
     for item, record in observations + runs + closes:     # só sai do spool o que já está num diário
         if record['key'] in journals[record['schema']]:
             item.unlink(missing_ok=True)
@@ -479,6 +479,7 @@ class Follower:
         self.cursor.read(collect=False)                       # histórico: só os IDs, nunca observado
         self.done = self.existing_keys()
         self.ticks = self.history_skipped = 0
+        self.book_due = []                                    # (hora, observação ao vivo) para o livro no fecho
 
     def existing_keys(self):
         keys = set()
@@ -496,7 +497,7 @@ class Follower:
     def tick(self):
         """Uma passagem: só o acréscimo do diário, só mensagens novas lidas depois do arranque. -> registos escritos."""
         self.ticks += 1
-        written = 0
+        written = self.close_books()
         for row in self.cursor.read():
             read = chronology.parse_utc(row.get('collected_at_utc'))
             if read is None or read < self.started - HISTORY_SKEW:
@@ -505,6 +506,22 @@ class Follower:
             m = first_signal(row)
             if eligible_signal(m):
                 written += self.consider(m, version_sha(row))
+        return written
+
+    def close_books(self):
+        """Livro real do sinal ao vivo 5 min depois da leitura, se o seguidor ainda estiver vivo. Nunca falha."""
+        now, written, later = self.clock(), 0, []
+        for due, record in self.book_due:
+            if now < due:
+                later.append((due, record))
+                continue
+            try:
+                book = pc.book_close(record, self.get, now)
+                atomic_write(self.spool / ('closebook-' + key_file(book['key'])), (canonical(book) + '\n').encode('utf-8'))
+                written += 1
+            except Exception as exc:
+                print('POLYMARKET_CLOSE_BOOK_FAILED', type(exc).__name__)
+        self.book_due = later
         return written
 
     def consider(self, m, version_sha):
@@ -540,6 +557,9 @@ class Follower:
         record = build_record(m, version_sha, obs, status, reason, attempted=attempted, run=self.run)
         atomic_write(self.spool / key_file(key), (canonical(record) + '\n').encode('utf-8'))
         self.done.add(key)
+        read = chronology.parse_utc(record.get('first_read_utc'))
+        if live and status == 'contemporaneous' and record.get('token_selected') and read:
+            self.book_due.append((read + pc.LIVE_AFTER_READ, record))
         print('POLYMARKET_SHADOW_RECORD', m['message_id'], status, reason or '')
         return 1
 
