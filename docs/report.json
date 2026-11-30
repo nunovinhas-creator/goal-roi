@@ -1,11 +1,11 @@
 {
- "generated_at_utc": "2026-11-30T21:06:14.308815+00:00",
- "messages": 9606,
+ "generated_at_utc": "2026-11-30T21:13:19.414294+00:00",
+ "messages": 9608,
  "types": {
   "SERVICE": 11,
-  "GOAL_BREWING": 140,
+  "GOAL_BREWING": 141,
   "BETFAIR": 2342,
-  "STAKE_LOAD": 1842,
+  "STAKE_LOAD": 1843,
   "OPEN_GAME": 663,
   "TOTALS_FORM": 244,
   "WEAKENED_LINEUP": 45,
@@ -33,10 +33,10 @@
  "excluded_burst": 19,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 14183,
+  "versions": 14185,
   "edits_changing_signal": 6,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-11-30T21:06:13.335922+00:00",
+  "last_collected_at_utc": "2026-11-30T21:13:19.205127+00:00",
   "impossible_ft_observations": 10,
   "hl_results": 333,
   "hl_vs_bot_disagreements": 2,
@@ -50,7 +50,7 @@
   "goal_minutes_inconsistent": 10,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-11-30T21:06:13.335922+00:00",
+  "collector_last_run_utc": "2026-11-30T21:13:19.205127+00:00",
   "name_review": [
    {
     "bot": [
@@ -481,13 +481,13 @@
   "deleted_by_bot": 0,
   "ended_after_90": 6,
   "hl_vs_bsd_disagreements": 0,
-  "stake_original_seen": 1389,
-  "stake_no_score_after_kickoff": 194,
-  "stake_sent_45_after_kickoff": 411,
+  "stake_original_seen": 1390,
+  "stake_no_score_after_kickoff": 195,
+  "stake_sent_45_after_kickoff": 412,
   "goal_lists": 2033,
   "goal_lists_consistent": 806
  },
- "unique_bets": 3635,
+ "unique_bets": 3636,
  "settled_bets": 2833,
  "unsettled_market": 561,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -2327,7 +2327,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "STAKE_LOAD/pre": {
-   "bets": 837,
+   "bets": 838,
    "settled": 524,
    "matches": 256,
    "wins": 264,
@@ -3148,7 +3148,7 @@
    "prob_above_cut": 0.2637
   },
   "GOAL_BREWING": {
-   "signals": 140,
+   "signals": 141,
    "with_result": 4,
    "hits": 2,
    "misses": 2,
@@ -3296,7 +3296,7 @@
    "prob_above_cut": 0.1781
   },
   "STAKE_LOAD": {
-   "signals": 1410,
+   "signals": 1411,
    "with_result": 842,
    "hits": 431,
    "misses": 384,
@@ -3757,7 +3757,7 @@
    },
    {
     "n": 399,
-    "signals": 681,
+    "signals": 682,
     "hits": 237,
     "misses": 162,
     "hit_rate": 0.5954,
@@ -4815,7 +4815,7 @@
    },
    {
     "n": 1518,
-    "signals": 2109,
+    "signals": 2110,
     "hits": 866,
     "misses": 652,
     "hit_rate": 0.561,
@@ -4919,13 +4919,13 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 4189,
-   "eligible": 3627,
-   "excluded": 562,
+   "total": 4191,
+   "eligible": 3628,
+   "excluded": 563,
    "reasons": {
-    "no_valid_odds": 463,
-    "no_market": 463,
-    "no_selection": 463,
+    "no_valid_odds": 464,
+    "no_market": 464,
+    "no_selection": 464,
     "burst": 16,
     "provenance_not_verified": 98,
     "had_ft_at_first_sight": 81,
@@ -9091,6 +9091,198 @@
      "bad_total": 47
     },
     {
+     "match_id": "cagliari-vs-ac-milan-20261130",
+     "match": "Cagliari — AC Milan",
+     "league": "Italian Serie A",
+     "family": "Stake",
+     "type": "STAKE_LOAD",
+     "phase": "pre",
+     "when": "a decorrer",
+     "kickoff_utc": "2026-11-30T19:45+00:00",
+     "date_utc": "2026-11-30T21:10:31+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "Total Goals",
+     "selection": "Over 1.5",
+     "odds": 1.55,
+     "odds_last": 1.55,
+     "max_mult": 1,
+     "share": null,
+     "share_last": null,
+     "verdict": "misto",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 453,
+     "good": [
+      {
+       "id": "Stake | Hora (UTC) = noite & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma",
+       "conditions": [
+        [
+         "Hora (UTC)",
+         "noite"
+        ],
+        [
+         "Momento do aviso",
+         "mais de 45 min depois do início"
+        ],
+        [
+         "Número de apostas",
+         "uma"
+        ]
+       ],
+       "n": 136,
+       "games": 83,
+       "hits": 80,
+       "break_even": 0.5188,
+       "prob_above": 0.8417,
+       "roi": 0.402,
+       "economics": {
+        "admitted": 58,
+        "results_confirmed": 40,
+        "wins": 26,
+        "losses": 13,
+        "voids": 1,
+        "imputed_losses": 15,
+        "pending": 3,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 58
+        },
+        "decision_days": 15,
+        "largest_day_share": 0.1455,
+        "se_day_clustered_odds_minus_2pct": 0.1539,
+        "mean_advertised_odds": 1.9802,
+        "resolved_stake_units": 55,
+        "profit_advertised": 1.77,
+        "profit_odds_minus_2pct": 0.6746,
+        "roi_advertised": 0.0322,
+        "roi_odds_minus_2pct": 0.0123,
+        "confirmed_hit_rate": 0.6667,
+        "expected_profit": null
+       },
+       "edge": 0.0515,
+       "status": "em observação",
+       "source": "gerador"
+      }
+     ],
+     "good_total": 1,
+     "bad": [
+      {
+       "id": "Stake | Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais",
+       "conditions": [
+        [
+         "Faixa de odd",
+         "odd 1,50 a 2,00"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "sim"
+        ],
+        [
+         "Valor da aposta",
+         "10 mil $ ou mais"
+        ]
+       ],
+       "n": 165,
+       "games": 110,
+       "hits": 83,
+       "break_even": 0.5793,
+       "prob_above": 0.0487,
+       "roi": 0.0078,
+       "economics": {
+        "admitted": 110,
+        "results_confirmed": 70,
+        "wins": 39,
+        "losses": 26,
+        "voids": 5,
+        "imputed_losses": 27,
+        "pending": 12,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 44,
+         "pre": 66
+        },
+        "decision_days": 15,
+        "largest_day_share": 0.1649,
+        "se_day_clustered_odds_minus_2pct": 0.0736,
+        "mean_advertised_odds": 1.7479,
+        "resolved_stake_units": 97,
+        "profit_advertised": -23.71,
+        "profit_odds_minus_2pct": -25.0558,
+        "roi_advertised": -0.2444,
+        "roi_odds_minus_2pct": -0.2583,
+        "confirmed_hit_rate": 0.6,
+        "expected_profit": null
+       },
+       "edge": -0.0759,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Stake | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais",
+       "conditions": [
+        [
+         "Competição",
+         "liga"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "sim"
+        ],
+        [
+         "Valor da aposta",
+         "10 mil $ ou mais"
+        ]
+       ],
+       "n": 248,
+       "games": 124,
+       "hits": 119,
+       "break_even": 0.5258,
+       "prob_above": 0.0534,
+       "roi": -0.0097,
+       "economics": {
+        "admitted": 127,
+        "results_confirmed": 82,
+        "wins": 39,
+        "losses": 40,
+        "voids": 3,
+        "imputed_losses": 29,
+        "pending": 15,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 52,
+         "pre": 75
+        },
+        "decision_days": 10,
+        "largest_day_share": 0.2252,
+        "se_day_clustered_odds_minus_2pct": 0.0819,
+        "mean_advertised_odds": 2.1545,
+        "resolved_stake_units": 111,
+        "profit_advertised": -29.03,
+        "profit_odds_minus_2pct": -30.5894,
+        "roi_advertised": -0.2615,
+        "roi_odds_minus_2pct": -0.2756,
+        "confirmed_hit_rate": 0.4937,
+        "expected_profit": null
+       },
+       "edge": -0.0701,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 40
+    },
+    {
      "match_id": "kobe-vs-newcastle-jets-20261201",
      "match": "Kobe — Newcastle Jets",
      "league": "Asian AFC Champions League Elite",
@@ -10545,12 +10737,12 @@
    ],
    "counts": {
     "favorável": 0,
-    "misto": 9,
+    "misto": 10,
     "sem evidência": 0,
     "contraditório": 4,
     "evitar": 2
    },
-   "generated_utc": "2026-11-30T21:06:14+00:00",
+   "generated_utc": "2026-11-30T21:13:19+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -176067,10 +176259,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 3635,
+  "total_bets": 3636,
   "settled_bets": 2833,
   "committed_games": 1507,
-  "bets_with_fixture": 3627,
+  "bets_with_fixture": 3628,
   "max_units_per_game": 35,
   "games_with_multiple_units": 523,
   "timed_settlements": 2832,
@@ -201522,6 +201714,13 @@
     "w": null,
     "o": 1.6,
     "t": "STAKE_LOAD"
+   },
+   {
+    "d": "2026-11-30T21:13:19.205127+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.55,
+    "t": "STAKE_LOAD"
    }
   ]
  },
@@ -201645,7 +201844,7 @@
     "days_to_conclusion": 0
    },
    "STAKE_LOAD": {
-    "signals": 1388,
+    "signals": 1389,
     "with_result": 823,
     "hits": 423,
     "misses": 374,
@@ -201844,7 +202043,7 @@
  },
  "polymarket_over25": [],
  "drop_patterns": {
-  "as_of_utc": "2026-11-30T21:06:14.308815+00:00",
+  "as_of_utc": "2026-11-30T21:13:19.414294+00:00",
   "drops": 574,
   "with_bet": 0,
   "with_bet_archive": 67,
@@ -204891,7 +205090,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 3635,
+   "bets": 3636,
    "settled": 2833,
    "matches": 1281,
    "wins": 1376,
@@ -205001,6 +205200,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-11-30T21:10:31+00:00",
+   "match_id": "cagliari-vs-ac-milan-20261130",
+   "group": "STAKE_LOAD/pre",
+   "match": "Cagliari — AC Milan",
+   "selection": "Total Goals: Over 1.5",
+   "odds": 1.55,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-11-30T20:54:42+00:00",
    "match_id": "cagliari-vs-ac-milan-20261130",
@@ -205851,22 +206063,6 @@
     1
    ],
    "w": -1.0,
-   "settled_by": "resultado",
-   "n_signals": 1,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-11-30T16:18:30+00:00",
-   "match_id": "torpedo-kutaisi-vs-gagra-20261130",
-   "group": "OPEN_GAME",
-   "match": "Torpedo Kutaisi — Gagra",
-   "selection": "Over 6",
-   "odds": 1.76,
-   "ft": [
-    4,
-    4
-   ],
-   "w": 1.0,
    "settled_by": "resultado",
    "n_signals": 1,
    "max_mult": 1
@@ -207523,58 +207719,6 @@
    "goals": null,
    "goals_source": null,
    "ft": null
-  },
-  "torpedo-kutaisi-vs-gagra-20261130": {
-   "teams": [
-    "Torpedo Kutaisi",
-    "Gagra"
-   ],
-   "events": [
-    {
-     "d": "2026-11-30T16:18:30+00:00",
-     "k": "OPEN_GAME",
-     "phase": "live",
-     "selection": "Over 6",
-     "odds": 1.76,
-     "minute": 62,
-     "score_at_signal": [
-      3,
-      2
-     ],
-     "rhythm": 86,
-     "bot_over_pct": 100,
-     "market": "Asian Total"
-    },
-    {
-     "d": "2026-11-30T16:18:42+00:00",
-     "k": "TOTALS_FORM_NO_ODDS",
-     "phase": "live",
-     "minute": 62,
-     "score_at_signal": [
-      3,
-      2
-     ]
-    }
-   ],
-   "goals": [
-    [
-     70,
-     "4-2"
-    ],
-    [
-     85,
-     "4-3"
-    ],
-    [
-     89,
-     "4-4"
-    ]
-   ],
-   "goals_source": "bot",
-   "ft": [
-    4,
-    4
-   ]
   },
   "rustavi-vs-fc-spaeri-20261130": {
    "teams": [
@@ -214381,7 +214525,7 @@
    "day": "2026-11-29"
   },
   {
-   "bets": 99,
+   "bets": 100,
    "settled": 42,
    "wins": 16,
    "units": -7.59,
