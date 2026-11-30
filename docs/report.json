@@ -1,6 +1,6 @@
 {
- "generated_at_utc": "2026-11-30T23:15:44.375885+00:00",
- "messages": 9653,
+ "generated_at_utc": "2026-11-30T23:23:04.974013+00:00",
+ "messages": 9655,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 143,
@@ -12,13 +12,11 @@
   "OPEN_GAME_NO_ODDS": 26,
   "FULL_TIME_NOTE": 112,
   "POLYMARKET": 2021,
-  "None": 1885,
+  "None": 1887,
   "TOTALS_FORM_NO_ODDS": 299
  },
- "unparsed": 3373,
+ "unparsed": 3375,
  "unparsed_samples": [
-  "🏁 Signal result",
-  "💷 🟨 Betfair · LIVE",
   "📉 Odds drop",
   "📉 Odds drop",
   "💷 🟨 Betfair · LIVE",
@@ -26,17 +24,19 @@
   "📉 Odds drop: Atletico Bucaramanga",
   "📉 Odds drop: Caja Oblatos CFD II",
   "📉 Odds drop",
-  "📉 Odds drop: Zeljeznicar"
+  "📉 Odds drop: Zeljeznicar",
+  "📉 Odds drop: Wales Women",
+  "📉 Odds drop: Scotland Women"
  ],
  "excluded_first_seen_with_result": 76,
  "excluded_edited_before_seen": 1,
  "excluded_burst": 19,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 14275,
+  "versions": 14277,
   "edits_changing_signal": 6,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-11-30T23:14:45.717161+00:00",
+  "last_collected_at_utc": "2026-11-30T23:23:04.833253+00:00",
   "impossible_ft_observations": 10,
   "hl_results": 333,
   "hl_vs_bot_disagreements": 2,
@@ -50,7 +50,7 @@
   "goal_minutes_inconsistent": 10,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-11-30T23:15:43.746169+00:00",
+  "collector_last_run_utc": "2026-11-30T23:23:04.833253+00:00",
   "name_review": [
    {
     "bot": [
@@ -10305,7 +10305,7 @@
     "contraditório": 4,
     "evitar": 1
    },
-   "generated_utc": "2026-11-30T23:15:44+00:00",
+   "generated_utc": "2026-11-30T23:23:04+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -202445,10 +202445,10 @@
  },
  "polymarket_over25": [],
  "drop_patterns": {
-  "as_of_utc": "2026-11-30T23:15:44.375885+00:00",
-  "drops": 587,
+  "as_of_utc": "2026-11-30T23:23:04.974013+00:00",
+  "drops": 589,
   "with_bet": 0,
-  "with_bet_archive": 69,
+  "with_bet_archive": 70,
   "conflicts": 1,
   "settled": 0,
   "units": 0,
@@ -202505,7 +202505,7 @@
    "P1": {
     "description": "Queda de 10–15 % num underdog",
     "action": "contra",
-    "bets": 5,
+    "bets": 6,
     "settled": 1,
     "units": -1.0,
     "wins": 0,
@@ -202923,6 +202923,44 @@
     },
     "conflict": false,
     "game_key": "club sure|caja oblatos cfd ii|2026-12-01",
+    "ft": null,
+    "result_source": null,
+    "units": null,
+    "counts_for_roi": true
+   },
+   {
+    "competition": "Womens World Cup Qual",
+    "home": "Wales Women",
+    "away": "Norway Women",
+    "sent_utc": "2026-11-30T23:21:53+00:00",
+    "kickoff_utc": "2026-12-01T19:14:53+00:00",
+    "header_team": "Wales Women",
+    "market": "handicap",
+    "side": "home",
+    "line": "1.25",
+    "odds_before": "2.14",
+    "odds_now": "1.87",
+    "drop_shown": "13",
+    "drop_pct": "12.62",
+    "market_text": "Handicap Wales Women (+1.25) — odds 2.14 → 1.87 (−13%)",
+    "go": "32209",
+    "message_id": 38514,
+    "first_read_utc": "2026-11-30T23:23:04.833253+00:00",
+    "edited_at_first_sight": false,
+    "patterns": [
+     "P1"
+    ],
+    "action": "contra",
+    "bet": {
+     "odds": "1.92",
+     "odds_estimated": true,
+     "market": "handicap",
+     "side": "away",
+     "line": "-1.25",
+     "label": "Handicap Norway Women (-1.25)"
+    },
+    "conflict": false,
+    "game_key": "wales women|norway women|2026-12-01",
     "ft": null,
     "result_source": null,
     "units": null,
@@ -206622,6 +206660,15 @@
    "signals": 1
   },
   {
+   "match_id": "portadown-u20-vs-glentoran-reserves-20261130",
+   "match": "Portadown U20 — Glentoran Reserves",
+   "league": "Northern Ireland Premiership Development League",
+   "date_utc": "2026-11-30T21:21:33+00:00",
+   "kickoff_utc": null,
+   "why": "à espera dos minutos dos golos",
+   "signals": 1
+  },
+  {
    "match_id": "limavady-united-reserves-vs-dungannon-swifts-u20-20261130",
    "match": "Limavady United Reserves — Dungannon Swifts U20",
    "league": "Northern Ireland Premiership Development League",
@@ -207132,15 +207179,6 @@
    "date_utc": "2026-11-29T06:14:00+00:00",
    "kickoff_utc": null,
    "why": "as fontes não cobrem este jogo",
-   "signals": 1
-  },
-  {
-   "match_id": "iwaki-sc-vs-hokkaido-consadole-sapporo-20261129",
-   "match": "Iwaki SC — Hokkaido Consadole Sapporo",
-   "league": "Japanese J-League 2",
-   "date_utc": "2026-11-29T05:57:41+00:00",
-   "kickoff_utc": "2026-11-29T06:00+00:00",
-   "why": "à espera da fonte de resultados",
    "signals": 1
   }
  ],
