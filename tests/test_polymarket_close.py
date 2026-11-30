@@ -88,3 +88,49 @@ class Ingest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class LatencyAndBook(unittest.TestCase):
+    def test_latency_marks(self):
+        sent = KICK - timedelta(hours=8)
+        read = sent + timedelta(seconds=30)
+        o = obs(signal_sent_utc=sent.isoformat(), first_read_utc=read.isoformat())
+        get = history((sent - timedelta(minutes=1), 0.48), (read + timedelta(minutes=1), 0.50),
+                      (read + timedelta(minutes=4), 0.52), (read + timedelta(minutes=9), 0.53))
+        lat = pc.latency(o, get)
+        self.assertEqual([lat[k] and lat[k]['price'] for k in ('sent', 'read', 'read_2m', 'read_5m', 'read_10m')],
+                         ['0.48', '0.48', '0.5', '0.52', '0.53'])
+
+    def test_capture_adds_latency_and_basis(self):
+        sent = KICK - timedelta(hours=8)
+        o = obs(signal_sent_utc=sent.isoformat(), first_read_utc=(sent + timedelta(seconds=30)).isoformat())
+        r = pc.capture(o, history((KICK - timedelta(minutes=2), 0.55), (sent, 0.5)), KICK + timedelta(minutes=10))
+        self.assertIn('não ask', r['close_basis'])
+        self.assertEqual(r['latency']['status'], 'ok')
+
+    def test_book_close_ask_clv_and_identity(self):
+        o = obs(condition_id='0xabc', phase='live')
+        book = {'asset_id': o['token_selected'], 'market': '0xabc', 'asks': [{'price': '0.56', 'size': '10'}, {'price': '0.6', 'size': '5'}],
+                'bids': [{'price': '0.54', 'size': '3'}], 'hash': 'h', 'timestamp': '1'}
+        get = lambda url: {'payload': book, 'received_utc': KICK, 'url': url}
+        r = pc.book_close(o, get, KICK)
+        self.assertEqual((r['status'], r['best_ask'], r['best_bid'], r['clv_ask_gross']), ('ok', '0.56', '0.54', '0.1200'))
+        self.assertTrue(pc.valid(r))
+        bad = lambda url: {'payload': dict(book, market='0xdef'), 'received_utc': KICK}
+        self.assertEqual(pc.book_close(o, bad, KICK)['reason'], 'book_identity_mismatch')
+
+    def test_follower_reads_book_five_minutes_after_live_read(self):
+        with tempfile.TemporaryDirectory() as d:
+            data, spool = Path(d) / 'data', Path(d) / 'spool'
+            data.mkdir()
+            spool.mkdir()
+            (data / 'messages.jsonl').write_text('', encoding='utf-8')
+            now = [KICK]
+            book = {'asset_id': obs()['token_selected'], 'market': '0xabc', 'asks': [{'price': '0.55'}], 'bids': []}
+            f = po.Follower(data, spool, get=lambda url: {'payload': book, 'received_utc': now[0]}, clock=lambda: now[0])
+            f.book_due.append((KICK + timedelta(minutes=5), obs(condition_id='0xabc', phase='live')))
+            self.assertEqual(f.close_books(), 0)
+            now[0] = KICK + timedelta(minutes=5)
+            self.assertEqual(f.close_books(), 1)
+            self.assertEqual(po.ingest(data, spool)['closes_added'], 1)
+            self.assertEqual(list(spool.glob('closebook-*.json')), [])

@@ -62,7 +62,8 @@ def game_key(row):
 
 def price_index(data):
     """(casa, fora, seleção, envio) -> (observação contemporânea, fecho)."""
-    closes = {c['observation_key']: c for c in jsonl(data / 'polymarket_closes.jsonl') if c.get('status') == 'ok'}
+    closes = {c['observation_key']: c for c in jsonl(data / 'polymarket_closes.jsonl')
+              if c.get('status') == 'ok' and c.get('schema', 'goal-roi/polymarket-close/v1') == 'goal-roi/polymarket-close/v1'}
     out = {}
     for o in jsonl(data / 'polymarket_observations.jsonl'):
         if o.get('status') != 'contemporaneous' or not o.get('teams'):

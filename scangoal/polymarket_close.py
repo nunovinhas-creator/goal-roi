@@ -19,6 +19,7 @@ from . import chronology
 from . import polymarket_shadow as ps
 
 SCHEMA = 'goal-roi/polymarket-close/v1'
+BOOK_SCHEMA = 'goal-roi/polymarket-close-book/v1'     # livro real no fecho ao vivo (ask executável)
 JOURNAL = 'polymarket_closes.jsonl'
 BEFORE_KICKOFF = timedelta(minutes=1)     # alvo do fecho no pré-jogo
 LIVE_AFTER_READ = timedelta(minutes=5)    # alvo do fecho ao vivo: 5 min depois da primeira leitura do sinal
@@ -26,6 +27,10 @@ DUE_AFTER = timedelta(minutes=5)          # só se pede depois do início (o his
 MAX_POINT_AGE = timedelta(minutes=30)     # ponto mais antigo aceite antes do alvo
 GIVE_UP_AFTER = timedelta(hours=48)       # sem histórico até aqui: regista no_data e não volta a pedir
 MAX_PER_RUN = 10
+# Latência (auditoria externa de 30/11): preço do histórico no envio do sinal, na leitura e 2, 5 e 10 min depois.
+LATENCY_MARKS = (('sent', None), ('read', timedelta(0)), ('read_2m', timedelta(minutes=2)),
+                 ('read_5m', timedelta(minutes=5)), ('read_10m', timedelta(minutes=10)))
+LATENCY_POINT_AGE = timedelta(minutes=10)
 
 
 def _dec(value):
@@ -75,6 +80,44 @@ def _entry(obs):
             _dec(fills[0].get('net_decimal_odds')) if fills and isinstance(fills[0], dict) else None)
 
 
+def _history(get, token, start, end):
+    url = ps.CLOB + '/prices-history?' + urlencode({'market': token, 'startTs': int(start.timestamp()),
+                                                    'endTs': int(end.timestamp()), 'fidelity': 1})
+    response = get(url)
+    payload = response.get('payload')
+    points = []
+    for point in (payload.get('history') if isinstance(payload, dict) else None) or ():
+        if isinstance(point, dict):
+            t, p = point.get('t'), _dec(point.get('p'))
+            if isinstance(t, (int, float)) and p is not None and 0 < p < 1:
+                points.append((t, p))
+    return url, response, sorted(points)
+
+
+def _at(points, when, max_age):
+    """Último ponto até `when`, no máximo `max_age` antes. -> (t, p) ou None."""
+    ok = [(t, p) for t, p in points if when.timestamp() - max_age.total_seconds() <= t <= when.timestamp()]
+    return max(ok) if ok else None
+
+
+def latency(obs, get):
+    """Preço do token do sinal em cada marca de LATENCY_MARKS (descritivo; não decide nada). None se não der."""
+    sent, read = chronology.parse_utc(obs.get('signal_sent_utc')), chronology.parse_utc(obs.get('first_read_utc'))
+    if sent is None or read is None:
+        return None
+    try:
+        url, _, points = _history(get, obs['token_selected'], sent - LATENCY_POINT_AGE, read + LATENCY_MARKS[-1][1])
+    except ps.Refusal as exc:
+        return {'status': 'unavailable', 'reason': exc.code}
+    out = {'status': 'ok', 'source': url}
+    for label, offset in LATENCY_MARKS:
+        when = sent if offset is None else read + offset
+        hit = _at(points, when, LATENCY_POINT_AGE)
+        out[label] = ({'price': str(hit[1]), 'point_utc': _iso(datetime.fromtimestamp(hit[0], timezone.utc))}
+                      if hit else None)
+    return out
+
+
 def capture(obs, get, now):
     """-> registo de fecho, ou None para tentar de novo mais tarde."""
     target = target_of(obs)
@@ -119,12 +162,47 @@ def capture(obs, get, now):
     if bid is not None and 0 <= bid < 1:
         record['entry_opposite_ask'] = str(1 - bid)
         record['clv_opposite_gross'] = str(round((1 - p) / (1 - bid) - 1, 4))
+    record['close_basis'] = 'prices-history (último ponto: negócio/meio, não ask)'
+    read = chronology.parse_utc(obs.get('first_read_utc'))
+    if read is not None and now >= read + LATENCY_MARKS[-1][1] + DUE_AFTER:
+        record['latency'] = latency(obs, get)
+    return record
+
+
+def book_close(obs, get, now):
+    """Ao vivo: livro real do token do sinal no alvo do fecho (5 min depois da leitura). CLV pelo ask executável."""
+    token = obs.get('token_selected')
+    record = {'schema': BOOK_SCHEMA, 'key': 'closebook:' + obs['key'], 'observation_key': obs['key'],
+              'message_id': obs.get('message_id'), 'match_id': obs.get('match_id'), 'selection': obs.get('selection'),
+              'token_id': token, 'phase': 'live', 'requested_utc': _iso(now), 'orders_sent': 0, 'credentials_used': False}
+    try:
+        response = get(ps.CLOB + '/book?' + urlencode({'token_id': token}))
+        book = response.get('payload')
+        if not isinstance(book, dict) or book.get('asset_id') != token or book.get('market') != obs.get('condition_id'):
+            raise ps.Refusal('book_identity_mismatch')
+        asks = [_dec(level.get('price')) for level in book.get('asks') or [] if isinstance(level, dict)]
+        bids = [_dec(level.get('price')) for level in book.get('bids') or [] if isinstance(level, dict)]
+        asks, bids = [a for a in asks if a and 0 < a < 1], [b for b in bids if b and 0 < b < 1]
+        if not asks:
+            raise ps.Refusal('book_no_asks')
+    except ps.Refusal as exc:
+        return dict(record, status='unavailable', reason=exc.code)
+    ask, bid = min(asks), (max(bids) if bids else None)
+    record.update(status='ok', best_ask=str(ask), best_bid=str(bid) if bid is not None else None,
+                  received_utc=_iso(response['received_utc']) if hasattr(response.get('received_utc'), 'isoformat')
+                  else response.get('received_utc'), book_hash=book.get('hash'), source_ms=book.get('timestamp'))
+    entry = _dec((obs.get('quote') or {}).get('best_ask'))
+    if entry and 0 < entry < 1:
+        record['entry_ask'] = str(entry)
+        record['clv_ask_gross'] = str(round(ask / entry - 1, 4))      # odd de entrada / odd de compra no fecho - 1
     return record
 
 
 def valid(record):
-    return (isinstance(record, dict) and record.get('schema') == SCHEMA and isinstance(record.get('key'), str)
-            and record['key'] == 'close:' + str(record.get('observation_key')) and record.get('orders_sent') == 0
+    if not isinstance(record, dict) or record.get('orders_sent') != 0 or not isinstance(record.get('key'), str):
+        return False
+    prefix = {SCHEMA: 'close:', BOOK_SCHEMA: 'closebook:'}.get(record.get('schema'))
+    return (prefix is not None and record['key'] == prefix + str(record.get('observation_key'))
             and record.get('status') in ('ok', 'no_data', 'unavailable'))
 
 
