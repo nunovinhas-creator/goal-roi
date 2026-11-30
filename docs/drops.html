@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quedas de odds — padrões P1–P5</title>
+<link rel="stylesheet" href="dashboard.css">
+<style>
+  body { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .kpi { padding: 12px; border-radius: 10px; }
+  .kpi strong { display: block; font-size: 1.4em; }
+  table { width: 100%; border-collapse: collapse; font-size: .9em; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(127,127,127,.25); vertical-align: top; }
+  th { font-weight: 600; }
+  .pos { color: #1a7f37; } .neg { color: #cf222e; } .muted { opacity: .7; }
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 6px; border: 1px solid rgba(127,127,127,.4); font-size: .8em; margin-right: 3px; }
+  .scroll { overflow-x: auto; }
+  h1 { margin-bottom: 4px; } h2 { margin-top: 28px; }
+  .tabs button { margin-right: 6px; padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(127,127,127,.4); background: none; color: inherit; cursor: pointer; }
+  .tabs button[aria-pressed="true"] { font-weight: 700; border-color: currentColor; }
+</style>
+</head>
+<body>
+<p><a href="index.html">← Dashboard</a></p>
+<h1>Quedas de odds — padrões P1–P5</h1>
+<p class="muted" id="note">A carregar…</p>
+
+<div class="grid" id="kpis"></div>
+
+<h2>ROI por padrão</h2>
+<div class="tabs"><button id="t-prosp" aria-pressed="true">Desde 01/12 (prospetivo)</button><button id="t-arch" aria-pressed="false">Arquivo 25–30/11</button></div>
+<div class="scroll"><table id="patterns"><thead><tr><th>Padrão</th><th>Ação</th><th>Apostas</th><th>Liquidadas</th><th>Acerto</th><th>Unidades</th><th>ROI</th></tr></thead><tbody></tbody></table></div>
+
+<h2>Próximos jogos</h2>
+<div class="scroll"><table id="upcoming"><thead><tr><th>Início</th><th>Jogo</th><th>Queda</th><th>Aposta</th><th>Odd</th><th>Padrões</th></tr></thead><tbody></tbody></table></div>
+
+<h2>Jogos passados</h2>
+<div class="scroll"><table id="recent"><thead><tr><th>Início</th><th>Jogo</th><th>Aposta</th><th>Odd</th><th>Resultado</th><th>Unidades</th><th>Padrões</th></tr></thead><tbody></tbody></table></div>
+
+<p class="muted">Hipóteses de um só dia (análise de 29/11/2026). Odds "contra" estimadas com margem de 5,5 %: verifica sempre na casa. Unidade: jogo (só a primeira queda com aposta de cada jogo conta). Resultados pela BSD. RENTABILIDADE NÃO DEMONSTRADA.</p>
+
+<script>
+(function () {
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
+  var pct = function (x) { return x == null ? '—' : (x >= 0 ? '+' : '') + (x * 100).toFixed(1) + ' %'; };
+  var cls = function (x) { return x == null ? '' : x > 0 ? 'pos' : x < 0 ? 'neg' : ''; };
+  var when = function (iso) { var d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleString('pt-PT', {timeZone: 'Europe/Lisbon', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}); };
+  var tags = function (ps) { return (ps || []).map(function (p) { return '<span class="tag">' + esc(p) + '</span>'; }).join(''); };
+  var block = null;
+
+  function patterns(which) {
+    var rows = block[which] || {}, out = '';
+    Object.keys(rows).forEach(function (k) {
+      var p = rows[k], hit = p.settled ? (p.wins / p.settled * 100).toFixed(0) + ' %' : '—';
+      out += '<tr><td><strong>' + esc(k) + '</strong> ' + esc(p.description) + '</td><td>' + esc(p.action) + '</td><td>' + p.bets +
+             '</td><td>' + p.settled + '</td><td>' + hit + '</td><td class="' + cls(p.units) + '">' + (p.settled ? p.units.toFixed(2) : '—') +
+             '</td><td class="' + cls(p.roi) + '">' + pct(p.roi) + '</td></tr>';
+    });
+    document.querySelector('#patterns tbody').innerHTML = out;
+    document.getElementById('t-prosp').setAttribute('aria-pressed', which === 'patterns');
+    document.getElementById('t-arch').setAttribute('aria-pressed', which === 'patterns_archive');
+  }
+
+  fetch('report.json', {cache: 'no-store'}).then(function (r) { return r.json(); }).then(function (rep) {
+    block = rep.drop_patterns;
+    if (!block) { document.getElementById('note').textContent = 'Ainda sem dados de quedas no relatório.'; return; }
+    document.getElementById('note').textContent = 'Atualizado: ' + when(block.as_of_utc) + ' · ' + block.note;
+    var k = [['Quedas lidas', block.drops], ['Apostas desde 01/12', block.with_bet], ['Liquidadas', block.settled],
+             ['Unidades', block.settled ? block.units.toFixed(2) : '—'], ['ROI', pct(block.roi)], ['Conflitos (sem aviso)', block.conflicts]];
+    document.getElementById('kpis').innerHTML = k.map(function (x) { return '<div class="kpi surface"><span class="muted">' + esc(x[0]) + '</span><strong>' + esc(x[1]) + '</strong></div>'; }).join('');
+    patterns('patterns');
+    document.getElementById('t-prosp').onclick = function () { patterns('patterns'); };
+    document.getElementById('t-arch').onclick = function () { patterns('patterns_archive'); };
+    document.querySelector('#upcoming tbody').innerHTML = (block.upcoming || []).map(function (g) {
+      var bet = g.bet ? esc(g.bet.label) : '<span class="muted">conflito: sem aposta</span>';
+      var odd = g.bet ? esc(g.bet.odds || '—') + (g.bet.odds_estimated ? ' <span class="muted">(estimada)</span>' : '') : '—';
+      return '<tr><td>' + when(g.kickoff_utc) + '</td><td>' + esc(g.home) + ' – ' + esc(g.away) + '<br><span class="muted">' + esc(g.competition) +
+             '</span></td><td>' + esc(g.market_text) + '</td><td>' + bet + '</td><td>' + odd + '</td><td>' + tags(g.patterns) + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" class="muted">Nenhum jogo por começar com padrão.</td></tr>';
+    document.querySelector('#recent tbody').innerHTML = (block.recent || []).map(function (g) {
+      var res = g.ft ? g.ft[0] + '–' + g.ft[1] : '<span class="muted">por liquidar</span>';
+      var bet = g.bet ? esc(g.bet.label) : '<span class="muted">conflito</span>';
+      var odd = g.bet ? esc(g.bet.odds || '—') + (g.bet.odds_estimated ? '*' : '') : '—';
+      var u = g.units == null ? '—' : (g.units >= 0 ? '+' : '') + g.units.toFixed(2);
+      return '<tr><td>' + when(g.kickoff_utc) + '</td><td>' + esc(g.home) + ' – ' + esc(g.away) + '<br><span class="muted">' + esc(g.competition) +
+             '</span></td><td>' + bet + (g.counts_for_roi ? '' : ' <span class="muted">(não conta)</span>') + '</td><td>' + odd + '</td><td>' + res +
+             '</td><td class="' + cls(g.units) + '">' + u + '</td><td>' + tags(g.patterns) + '</td></tr>';
+    }).join('') || '<tr><td colspan="7" class="muted">Ainda sem jogos passados.</td></tr>';
+  }).catch(function () { document.getElementById('note').textContent = 'Não foi possível ler o relatório.'; });
+})();
+</script>
+</body>
+</html>

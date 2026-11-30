@@ -9,7 +9,7 @@ import collections, csv, json, math, pathlib, re
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 
-from . import brain, certification, details_hl, insights, llm_eval, polymarket_alerts
+from . import brain, certification, details_hl, drop_patterns, drop_results, insights, llm_eval, polymarket_alerts
 from .eligibility import eligible, exclusion_reasons, game_identity
 from . import chronology, match_identity, opportunity_forward, opportunity_results
 from .parser import MIN_ODDS, URL, parse, selection_1x2, settle
@@ -1001,6 +1001,10 @@ def build(csv_path=None, register=False, now=None, *, as_of=None, register_certi
         'simulation': portfolio(bets, now),
         'operational': operational_evidence(signals, now),
         polymarket_alerts.REPORT_KEY: polymarket_alerts.candidates(msgs, finished_matches, now),
+        drop_patterns.REPORT_KEY: drop_patterns.report_block(
+            [r for _, r in message_rows(data_dir() / 'messages.jsonl')
+             if (seen := chronology.parse_utc(r.get('collected_at_utc'))) is not None and seen <= now],
+            drop_results.load_results(), now),
         'questions': questions(bets), 'reference_decidable': reference_decidable(bets), 'recent_bets': recent, 'unsettled': unsettled(signals, now), 'matches': match_stories({b['match_id'] for b in bets[-60:]}, msgs, dict({b['match_id']: b['ft'] for b in signals if b['ft']}, **options['ft']), options['bsd'], options['details']), 'timeline': timeline(bets), 'daily': daily(bets),
     }
 
