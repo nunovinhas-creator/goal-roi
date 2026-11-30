@@ -392,7 +392,7 @@ class Storage(Harness):
         (self.spool / '.abc.json.123.tmp').write_text('{"schema": "goal-roi/polym')
         (self.spool / 'truncated.json').write_text('{"schema": "goal-roi/polym')
         stats = po.ingest(self.data, self.spool)
-        self.assertEqual(stats, {'added': 0, 'duplicates': 0, 'rejected': 1, 'runs_added': 0})
+        self.assertEqual(stats, {'added': 0, 'duplicates': 0, 'rejected': 1, 'runs_added': 0, 'closes_added': 0})
         self.assertTrue((self.spool / 'rejected' / 'truncated.json').exists())
         self.assertFalse((self.data / po.JOURNAL).exists())
 
