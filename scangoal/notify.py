@@ -1009,7 +1009,7 @@ def hello_notice(report):
                                             'alertas de apostas e, às 22:00 (Lisboa), um resumo diário com as mudanças de estado das táticas.', PAGE], [['hello']])
 
 
-def plan(report, state, now, excluded_items=()):
+def plan(report, state, now, excluded_items=(), *, hints=True):
     """Relatório + estado -> avisos por esta ordem. Aplica ao estado só o que não depende de uma entrega (migrações
     silenciosas, referência de saúde, `statuses` a seguir o relatório, regimes sem aviso, oscilações). Os efeitos de cada
     aviso (o que fica marcado como avisado) só são aplicados quando a intenção de envio é gravada."""
@@ -1033,7 +1033,7 @@ def plan(report, state, now, excluded_items=()):
     out += regime_notices(report, state, now)
     if due:
         out.append(summary_notice(report, state, now, changes))
-    return out
+    return out if hints else [n for n in out if n.kind != 'hint']
 
 
 def apply_effects(state, effects, now):
@@ -1296,7 +1296,15 @@ def _expire(store, state, now, n, rec, t, reason):
     print('NOTIFY_EXPIRED_BEFORE_SEND' if reason == 'signal_expired_before_send' else 'NOTIFY_EXPIRED_BEFORE_INTENT')
 
 
-def deliver(store, report, state, now, sender, token, chat, checkpoint=None, publish=None, clock=None, *, excluded_items=()):
+def hints_disabled(env):
+    """Plano de 30/11/2026 (auditoria): com GOAL_ROI_HINTS=off os avisos de "indício" deixam de ser planeados e enviados.
+    Os pendentes expiram sem envio. Outros avisos (alertas, falhas da recolha, autorização) não mudam. Só `run` lê o
+    ambiente; a pré-visualização nunca o lê."""
+    return env.get('GOAL_ROI_HINTS', 'on') == 'off'
+
+
+def deliver(store, report, state, now, sender, token, chat, checkpoint=None, publish=None, clock=None, *, excluded_items=(),
+            hints=True):
     """Planeia e envia. Para cada aviso: intenção (efeitos + `in_flight`) gravada no estado e no registo ANTES do envio;
     resultado gravado depois. Uma falha ou incerteza para os envios desta execução (os seguintes ficam pendentes e só saem
     se ainda forem válidos na execução seguinte). publish (P0, `GitPublisher`): depois de gravar a intenção e ANTES de contactar
@@ -1312,7 +1320,7 @@ def deliver(store, report, state, now, sender, token, chat, checkpoint=None, pub
     clock = clock or run_clock(now)
     reconcile(store, state, now)
     recs = state.setdefault('deliveries', {})
-    notices = [n for n in plan(report, state, now, excluded_items) if recs.get(n.key, {}).get('state') in (None, 'pending')]
+    notices = [n for n in plan(report, state, now, excluded_items, hints=hints) if recs.get(n.key, {}).get('state') in (None, 'pending')]
     keys, new_log = {n.key for n in notices}, []
     for key, r in recs.items():
         if r.get('state') == 'pending' and key not in keys:
@@ -1511,7 +1519,7 @@ def run(sender=send, now=None, env=None, checkpoint=None):
             print('NOTIFY_STATE_MISSING')
             raise
         state, done = deliver(store, report, state, now, sender, token, chat, checkpoint, publish,
-                              excluded_items=stake_alerts.claimed_items(data_dir()))
+                              excluded_items=stake_alerts.claimed_items(data_dir()), hints=not hints_disabled(env))
     print('NOTIFY_OK sent', done)
     return state
 

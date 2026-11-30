@@ -4,6 +4,7 @@ Regra principal: 1 unidade na seleção indicada, à odd do PRIMEIRO sinal de ca
 Sinal = primeira versão da mensagem; resultado = FT em qualquer versão de qualquer mensagem do mesmo jogo.
 Secção "questions": cortes escritos ANTES de haver dados (exploratórios; nunca contam como conclusão).
 """
+import os
 import collections, csv, json, math, pathlib, re
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
@@ -1006,7 +1007,10 @@ def build(csv_path=None, register=False, now=None, *, as_of=None, register_certi
 
 def main():
     docs = pathlib.Path('docs')
-    report = build(docs / 'bets.csv' if docs.is_dir() else None, register=True)
+    # Plano de 30/11/2026 (auditoria): o gerador de hipóteses do cérebro pode ficar congelado. Com
+    # GOAL_ROI_BRAIN_GENERATOR=off não entram hipóteses novas; as existentes continuam a ser avaliadas.
+    register = os.environ.get('GOAL_ROI_BRAIN_GENERATOR', 'on') != 'off'
+    report = build(docs / 'bets.csv' if docs.is_dir() else None, register=register)
     out = data_dir() / 'report.json'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
