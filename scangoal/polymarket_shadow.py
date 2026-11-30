@@ -45,6 +45,8 @@ SELECTION = re.compile(r'^(Over|Under) ([0-6])\.5$')
 STAKES_USDC = (Decimal('10'), Decimal('50'), Decimal('100'), Decimal('500'))
 CLOCK_SKEW = timedelta(seconds=2)
 MAX_DECISION_LAG = timedelta(seconds=120)
+LIVE_KICKOFF_TOLERANCE = timedelta(minutes=20)   # início inferido do minuto do sinal ao vivo vs início do evento
+HALF_TIME = timedelta(minutes=15)
 QUIET_BOOK = timedelta(minutes=5)
 FEE_DECIMALS = Decimal('0.00001')
 RULE_OVER = '3 or more goals'          # limiar da linha 2,5 (piloto P1)
@@ -183,8 +185,9 @@ def selection_of(signal):
     return (m.group(1), line) if line in LINES else None
 
 
-def in_scope(signal):
-    return (signal.get('type') == 'POLYMARKET' and signal.get('phase') == 'pre'
+def in_scope(signal, live=False):
+    """Pré-jogo por omissão. live=True: o mesmo contrato para sinais ao vivo (grupo P_LIVE, plano de 30/11/2026)."""
+    return (signal.get('type') == 'POLYMARKET' and signal.get('phase') == ('live' if live else 'pre')
             and signal.get('market') == 'Asian Total' and selection_of(signal) is not None
             and signal.get('market_scope') == 'match_goals' and signal.get('period') == 'regulation')
 
@@ -219,6 +222,42 @@ def event_matches(event, signal, aliases):
     return (kickoff is not None and start == kickoff
             and bool(bot_keys(names[0], aliases) & team_keys(by_order['home']))
             and bool(bot_keys(names[1], aliases) & team_keys(by_order['away'])))
+
+
+def inferred_kickoff(signal):
+    """Início aproximado de um sinal ao vivo: hora do envio menos o minuto de jogo (e o intervalo, depois dos 45')."""
+    sent, minute = chronology.parse_utc(signal.get('date_utc')), signal.get('minute')
+    if sent is None or isinstance(minute, bool) or not isinstance(minute, int) or not 0 <= minute <= 130:
+        return None
+    return sent - timedelta(minutes=minute) - (HALF_TIME if minute > 45 else timedelta(0))
+
+
+def live_kickoff(signal, fetch, aliases):
+    """Hora de início de um sinal ao vivo, tirada do próprio evento Polymarket: as duas equipas iguais (casa e fora)
+    e um único evento com início a menos de LIVE_KICKOFF_TOLERANCE do início inferido. Nunca adivinha."""
+    guess = inferred_kickoff(signal)
+    if guess is None:
+        raise Refusal('live_minute_unproven')
+    teams = [str(t) for t in signal.get('teams') or []]
+    found = {}
+    for text in (' vs '.join(teams), ' '.join(teams)):
+        query = urlencode({'q': text, 'limit_per_type': 10, 'events_status': 'active'})
+        payload = fetch(GAMMA + '/public-search?' + query)['payload']
+        events = (payload.get('events') if isinstance(payload, dict) else None) or []
+        for event in events:
+            if not isinstance(event, dict) or event.get('parentEventId'):
+                continue
+            start = chronology.parse_utc(event.get('startTime'))
+            if (start is not None and abs(start - guess) <= LIVE_KICKOFF_TOLERANCE
+                    and event_matches(event, dict(signal, kickoff_utc=event.get('startTime')), aliases)):
+                found[str(event.get('id'))] = event.get('startTime')
+        if found:
+            break
+    if not found:
+        raise Refusal('identity_not_found')
+    if len(set(found.values())) > 1 or len(found) > 1:
+        raise Refusal('identity_ambiguous', sorted(found))
+    return next(iter(found.values()))
 
 
 def main_event(search_payload, signal, aliases):
@@ -415,11 +454,13 @@ def mirror_consistent(over, under):
 
 # --------------------------------------------------------------------------------------------- tempo e evidência
 
-def classify_timing(signal, received, source, kickoff):
+def classify_timing(signal, received, source, kickoff, live=False):
     if source > received + CLOCK_SKEW:
         raise Refusal('source_timestamp_in_future')
-    if received >= kickoff:
+    if not live and received >= kickoff:
         raise Refusal('after_kickoff')
+    if live and received < kickoff:
+        raise Refusal('live_before_kickoff')
     sent = chronology.parse_utc(signal.get('date_utc'))
     seen = chronology.parse_utc(signal.get('collected_at_utc'))
     if sent is None or seen is None or seen < sent:
@@ -449,9 +490,9 @@ def receipt(response):
             'headers': response['headers']}
 
 
-def locate(signal, fetch, aliases, statuses=('active',)):
+def locate(signal, fetch, aliases, statuses=('active',), live=False):
     """Evento principal → evento "More Markets" ligado → contrato O/U N.5 regulamentar da linha do sinal. Sem preços."""
-    if not in_scope(signal):
+    if not in_scope(signal, live):
         raise Refusal('signal_not_in_scope')
     utc(signal.get('kickoff_utc'), 'signal.kickoff_utc')
     teams = [str(t) for t in signal.get('teams') or []]
@@ -489,7 +530,7 @@ def coverage(signal, *, get=http_get, aliases=None):
     return row
 
 
-def observe(signal, *, get=http_get, aliases=None, stakes=STAKES_USDC):
+def observe(signal, *, get=http_get, aliases=None, stakes=STAKES_USDC, live=False):
     """Uma observação completa. Nunca lança: devolve status observed / refused / unavailable com o motivo."""
     aliases = aliases or {}
     record = {'schema': SCHEMA, 'mode': 'shadow_read_only', 'orders_sent': 0, 'credentials_used': False,
@@ -502,7 +543,12 @@ def observe(signal, *, get=http_get, aliases=None, stakes=STAKES_USDC):
         return response
 
     try:
-        record['event'], contract = locate(signal, fetch, aliases)
+        if live:                              # o sinal ao vivo não traz a hora de início: vem do próprio evento
+            if not in_scope(signal, live=True):
+                raise Refusal('signal_not_in_scope')
+            signal = dict(signal, kickoff_utc=live_kickoff(signal, fetch, aliases))
+            record.update(kickoff_utc=signal['kickoff_utc'], phase='live')
+        record['event'], contract = locate(signal, fetch, aliases, live=live)
         record['contract'] = contract
         kickoff = utc(signal.get('kickoff_utc'), 'signal.kickoff_utc')
         clob = verify_clob_market(fetch(CLOB + '/clob-markets/' + contract['condition_id'])['payload'], contract, signal)
@@ -520,7 +566,7 @@ def observe(signal, *, get=http_get, aliases=None, stakes=STAKES_USDC):
         other = read_book(other_response['payload'], token_id=other_token,
                           condition_id=contract['condition_id'], tick=clob['tick'])
         received = side_response['received_utc']
-        record['timing'] = classify_timing(signal, received, chosen['source_utc'], kickoff)
+        record['timing'] = classify_timing(signal, received, chosen['source_utc'], kickoff, live=live)
         best_ask, best_bid = chosen['asks'][0], (chosen['bids'][0] if chosen['bids'] else None)
         record['quote'] = {
             'token': contract['side'], 'book_hash': chosen['hash'], 'source_utc': chosen['source_utc'].isoformat(),

@@ -92,12 +92,16 @@ def canonical(value):
 # --------------------------------------------------------------------------------------------- elegibilidade
 
 def eligible_signal(m):
-    """Mesmo critério de origem do aviso PR #55, sem os cortes de quota e valor: primeiro registo comprovado."""
-    if not ps.in_scope(m):
+    """Mesmo critério de origem do aviso PR #55, sem os cortes de quota e valor: primeiro registo comprovado.
+    Pré-jogo: exige a hora de início. Ao vivo (P_LIVE, 30/11/2026): exige o minuto; o início vem do evento Polymarket."""
+    live = ps.in_scope(m, live=True)
+    if not (ps.in_scope(m) or live):
         return False
     original = m.get('bet') is True and all(
         m.get(k) is False for k in ('had_ft_at_first_sight', 'edited_at_first_sight', 'burst'))
-    return original and eligible(dict(m, in_roi=True)) and chronology.parse_utc(m.get('kickoff_utc')) is not None
+    if not (original and eligible(dict(m, in_roi=True))):
+        return False
+    return ps.inferred_kickoff(m) is not None if live else chronology.parse_utc(m.get('kickoff_utc')) is not None
 
 
 SIGNAL_FIELDS = ('message_id', 'match_id', 'teams', 'league', 'kickoff_utc', 'type', 'phase', 'market', 'selection',
@@ -418,6 +422,7 @@ def fresh_book(quote, reported_age):
 
 
 def build_record(m, version_sha, obs, status, reason, *, attempted, run):
+    """Ao vivo, a hora de início é a do evento Polymarket (obs['kickoff_utc']); o hash do sinal fica o do sinal lido."""
     quote, timing, clob, contract = (obs.get(k) or {} for k in ('quote', 'timing', 'clob', 'contract'))
     first_read = chronology.parse_utc(m.get('collected_at_utc'))
     received = chronology.parse_utc(quote.get('received_utc'))
@@ -427,7 +432,8 @@ def build_record(m, version_sha, obs, status, reason, *, attempted, run):
         'schema': SCHEMA, 'key': '%d:%s' % (m['message_id'], version_sha), 'run': run,
         'message_id': m['message_id'], 'version_sha256': version_sha, 'signal_sha256': signal_hash(m),
         'match_id': game_identity(m), 'teams': m.get('teams'), 'league': m.get('league'),
-        'kickoff_utc': m.get('kickoff_utc'), 'signal_sent_utc': m.get('date_utc'),
+        'kickoff_utc': obs.get('kickoff_utc') or m.get('kickoff_utc'), 'phase': m.get('phase'), 'minute': m.get('minute'),
+        'signal_sent_utc': m.get('date_utc'),
         'first_read_utc': m.get('collected_at_utc'), 'signal_odds': m.get('odds'),
         'share': m.get('share'), 'total': m.get('total'),
         'attempted_utc': iso(attempted), 'status': status, 'reason': reason, 'detail': obs.get('detail'),
@@ -507,12 +513,13 @@ class Follower:
             return 0
         attempted = self.clock()
         first_read = chronology.parse_utc(m.get('collected_at_utc'))
+        live = ps.in_scope(m, live=True)
         kickoff = chronology.parse_utc(m.get('kickoff_utc'))
         if first_read is None:
             obs, status, reason = {}, 'outside_window', 'first_read_unproven'
         elif attempted - first_read > WINDOW:
             obs, status, reason = {}, 'outside_window', 'detected_late'
-        elif kickoff is None or attempted >= kickoff:
+        elif not live and (kickoff is None or attempted >= kickoff):
             obs, status, reason = {}, 'outside_window', 'after_kickoff'
         elif self.observations >= self.max_observations:
             obs, status, reason = {}, 'technical_failure', 'observation_cap_reached'
@@ -520,9 +527,10 @@ class Follower:
             obs, status, reason = {'detail': self.budget.open_reason}, 'technical_failure', 'circuit_open'
         else:
             self.observations += 1
-            self.budget.deadline = min(first_read + WINDOW, kickoff, attempted + timedelta(seconds=OBSERVATION_SECONDS))
+            limits = [first_read + WINDOW, attempted + timedelta(seconds=OBSERVATION_SECONDS)] + ([] if live else [kickoff])
+            self.budget.deadline = min(limits)
             try:
-                obs = ps.observe(m, get=self.budget, aliases=self.aliases)
+                obs = ps.observe(m, get=self.budget, aliases=self.aliases, live=live)
             except Exception as exc:                      # nunca repetir a mesma chave por um erro interno
                 obs = {'status': 'unavailable', 'reason': 'internal_error', 'detail': type(exc).__name__}
             finally:

@@ -1,8 +1,8 @@
 """Preço de fecho Polymarket para o CLV (plano de 30/11/2026, protocolo económico pré-registado).
 
-Para cada observação contemporânea da sombra (sinal pré-jogo com livro fresco), lê no CLOB público o histórico de
-preços do token observado (`/prices-history`, só GET, sem credenciais) e grava o último ponto até 1 min antes do
-início. Daí sai o CLV na seleção do sinal e na seleção oposta (grupo PP_CONTRA):
+Para cada observação contemporânea da sombra (livro fresco), lê no CLOB público o histórico de preços do token
+observado (`/prices-history`, só GET, sem credenciais) e grava o último ponto até ao alvo: 1 min antes do início no
+pré-jogo, 5 min depois da primeira leitura do sinal ao vivo. Daí sai o CLV na seleção do sinal e na seleção oposta (grupo PP_CONTRA):
 
     clv_selected_gross = p_fecho / ask_entrada - 1            (odd de entrada 1/ask contra odd de fecho 1/p)
     clv_selected_net   = odd_líquida_entrada * p_fecho - 1     (comissão da 1.ª ordem simulada)
@@ -20,7 +20,8 @@ from . import polymarket_shadow as ps
 
 SCHEMA = 'goal-roi/polymarket-close/v1'
 JOURNAL = 'polymarket_closes.jsonl'
-BEFORE_KICKOFF = timedelta(minutes=1)     # alvo do fecho
+BEFORE_KICKOFF = timedelta(minutes=1)     # alvo do fecho no pré-jogo
+LIVE_AFTER_READ = timedelta(minutes=5)    # alvo do fecho ao vivo: 5 min depois da primeira leitura do sinal
 DUE_AFTER = timedelta(minutes=5)          # só se pede depois do início (o histórico já tem o ponto)
 MAX_POINT_AGE = timedelta(minutes=30)     # ponto mais antigo aceite antes do alvo
 GIVE_UP_AFTER = timedelta(hours=48)       # sem histórico até aqui: regista no_data e não volta a pedir
@@ -39,6 +40,15 @@ def _iso(dt):
     return dt.isoformat().replace('+00:00', 'Z')
 
 
+def target_of(obs):
+    """Pré-jogo: 1 min antes do início. Ao vivo: 5 min depois da primeira leitura do sinal (protocolo económico)."""
+    if obs.get('phase') == 'live':
+        read = chronology.parse_utc(obs.get('first_read_utc'))
+        return read + LIVE_AFTER_READ if read else None
+    kickoff = chronology.parse_utc(obs.get('kickoff_utc'))
+    return kickoff - BEFORE_KICKOFF if kickoff else None
+
+
 def key_for(observation):
     return 'close:' + observation['key']
 
@@ -50,11 +60,11 @@ def pending(observations, closes, now):
     for obs in observations:
         if obs.get('status') != 'contemporaneous' or not obs.get('token_selected') or key_for(obs) in done:
             continue
-        kickoff = chronology.parse_utc(obs.get('kickoff_utc'))
-        if kickoff is None or now < kickoff + DUE_AFTER:
+        target = target_of(obs)
+        if target is None or now < target + BEFORE_KICKOFF + DUE_AFTER:
             continue
         out.append(obs)
-    out.sort(key=lambda o: o.get('kickoff_utc') or '')
+    out.sort(key=lambda o: target_of(o))
     return out
 
 
@@ -67,14 +77,15 @@ def _entry(obs):
 
 def capture(obs, get, now):
     """-> registo de fecho, ou None para tentar de novo mais tarde."""
-    kickoff = chronology.parse_utc(obs['kickoff_utc'])
-    target = kickoff - BEFORE_KICKOFF
+    target = target_of(obs)
+    kickoff = target                       # referência dos prazos de nova tentativa
     start = target - MAX_POINT_AGE
     url = ps.CLOB + '/prices-history?' + urlencode({'market': obs['token_selected'], 'startTs': int(start.timestamp()),
                                                     'endTs': int(target.timestamp()), 'fidelity': 1})
     record = {'schema': SCHEMA, 'key': key_for(obs), 'observation_key': obs['key'], 'message_id': obs.get('message_id'),
               'match_id': obs.get('match_id'), 'selection': obs.get('selection'), 'token_id': obs['token_selected'],
-              'kickoff_utc': obs.get('kickoff_utc'), 'target_utc': _iso(target), 'requested_utc': _iso(now),
+              'kickoff_utc': obs.get('kickoff_utc'), 'phase': obs.get('phase') or 'pre', 'target_utc': _iso(target),
+              'requested_utc': _iso(now),
               'source': url, 'orders_sent': 0, 'credentials_used': False}
     try:
         response = get(url)
