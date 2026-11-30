@@ -30,6 +30,7 @@ P5_LINES = (Decimal('2.5'), Decimal('2.75'))
 PROSPECTIVE_START = datetime(2026, 12, 1, tzinfo=timezone.utc)   # depois da análise de 29/11: ROI daqui para a frente
 ALERT_MAX_AGE = timedelta(minutes=30)     # só avisa quedas lidas há pouco (nunca o arquivo antigo)
 ALERT_BEFORE_KICKOFF = timedelta(minutes=1)
+ALERT_MAX_LEAD = timedelta(hours=12)      # pedido do Nuno 30/11: só avisa jogos que começam nas próximas 12 h
 PATTERNS = {
     'P1': ('contra', 'Queda de 10–15 % num underdog'),
     'P2': ('contra', 'Jogo com equipa de reservas'),
@@ -308,7 +309,8 @@ def report_block(rows, results, now):
 
 
 def alert_candidates(block, now):
-    """Quedas com aposta, sem conflito, lidas há menos de ALERT_MAX_AGE e ainda antes do início."""
+    """Quedas com aposta, sem conflito, lidas há menos de ALERT_MAX_AGE, ainda antes do início e com início nas próximas
+    ALERT_MAX_LEAD (12 h). As restantes continuam no painel e no ROI."""
     out = []
     for g in (block or {}).get('upcoming') or []:
         read = g.get('first_read_utc')
@@ -318,6 +320,6 @@ def alert_candidates(block, now):
         except (TypeError, ValueError):
             continue
         if (g.get('bet') and not g.get('conflict') and not g.get('edited_at_first_sight') and g.get('counts_for_roi')
-                and now - read_dt <= ALERT_MAX_AGE and now < kick - ALERT_BEFORE_KICKOFF):
+                and now - read_dt <= ALERT_MAX_AGE and now < kick - ALERT_BEFORE_KICKOFF and kick - now <= ALERT_MAX_LEAD):
             out.append(g)
     return out

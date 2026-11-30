@@ -121,6 +121,19 @@ class ReportAndAlert(unittest.TestCase):
                                              SENT + timedelta(minutes=45)), [])
 
 
+class Lead(unittest.TestCase):
+    def test_no_alert_for_games_more_than_12h_away(self):
+        def rows(wait):
+            return [{'message_id': 5, 'date_utc': SENT.isoformat(), 'collected_at_utc': SENT.isoformat(),
+                     'text': msg('Total over 2.5 — odds 2.20 → 1.85 (−16%)', teams='Casa FC – Fora FC', comp='Liga', wait=wait)}]
+        now = SENT + timedelta(minutes=5)
+        far = dp.report_block(rows('12 h 53 min'), {}, now)
+        self.assertEqual(notify.drop_notices({dp.REPORT_KEY: far}, now), [])
+        self.assertEqual(len(far['upcoming']), 1)                 # continua no painel
+        near = dp.report_block(rows('11 h 50 min'), {}, now)
+        self.assertEqual(len(notify.drop_notices({dp.REPORT_KEY: near}, now)), 1)
+
+
 class Results(unittest.TestCase):
     def test_match_unique_event_by_teams_and_time(self):
         target = {'home': 'Casa FC', 'away': 'Fora FC', 'kickoff_utc': SENT.isoformat()}
