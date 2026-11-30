@@ -967,13 +967,15 @@
    "attempt_utc": "2026-11-30T19:56:18+00:00",
    "chars": 323,
    "created_utc": "2026-11-30T19:56:18+00:00",
+   "done_utc": "2026-11-30T19:56:18+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "drop",
    "sha256": "8b725f839f7ec2825de7f02373537d079be2ff848149961e390af87e64bc4ead",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:76-igdir-belediyespor-vs-umraniyespor-20261120|5cb014e40428": {
    "attempt_utc": "2026-11-20T16:30:01+00:00",
@@ -3993,12 +3995,17 @@
    "state": "delivered"
   },
   "game|id:cagliari-vs-ac-milan-20261130|dcdde3aa0b2b": {
+   "attempt_id": "b33ca15edfae426bbe50616193bf998d",
+   "attempt_utc": "2026-11-30T19:56:21+00:00",
+   "chars": 203,
    "created_utc": "2026-11-30T19:56:18+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "f8f38a4b2fea94fb4c040a0e3a899d884bd354a9b773acf59c6d71db6e267a66",
+   "state": "in_flight"
   },
   "game|id:cambuur-leeuwarden-vs-sparta-rotterdam-20261128|253294bfe44a": {
    "attempt_id": "99c5c8f86f444b488c9c11461783fa0b",
@@ -15864,7 +15871,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1015,
+  "delivered": 1016,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-11-30T19:50:20+00:00",
@@ -16569,7 +16576,8 @@
   "2026-11-30T19:32:46+00:00|Casa Pia — Braga|Under 2.5": true,
   "2026-11-30T19:39:09+00:00|Besiktas — Galatasaray|Draw": true,
   "2026-11-30T19:42:58+00:00|Cagliari — AC Milan|AC Milan (-1)": true,
-  "2026-11-30T19:42:58+00:00|Cagliari — AC Milan|Over 1": true
+  "2026-11-30T19:42:58+00:00|Cagliari — AC Milan|Over 1": true,
+  "2026-11-30T19:52:41+00:00|Cagliari — AC Milan|AH1(+0.5)": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -16789,6 +16797,7 @@
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": 93,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": 91,
   "Polymarket | Competição = liga & Golos até ao sinal = 1 ou 2 & Número de apostas = várias": 37,
+  "Polymarket | Competição = liga & Marcador no momento = empatado & Número de apostas = várias": 30,
   "Polymarket | Competição = liga & Minuto = 61 em diante": 35,
   "Polymarket | Competição = liga & Minuto = 61 em diante & Quota de mercado = menos de 80 %": 29,
   "Polymarket | Competição = liga & Momento = antes do jogo": 102,
@@ -16796,8 +16805,8 @@
   "Polymarket | Competição = liga & Momento = antes do jogo & Quota de mercado = 80 % ou mais": 117,
   "Polymarket | Competição = liga & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 94,
   "Polymarket | Competição = liga & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 76,
-  "Polymarket | Competição = liga & Momento = durante o jogo": 97,
-  "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 76,
+  "Polymarket | Competição = liga & Momento = durante o jogo": 98,
+  "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 77,
   "Polymarket | Competição = liga & Número de apostas = uma": 85,
   "Polymarket | Competição = liga & Número de apostas = várias & Quota de mercado = menos de 80 %": 74,
   "Polymarket | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": 80,
@@ -16888,8 +16897,8 @@
   "Polymarket | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 106,
   "Polymarket | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 98,
   "Polymarket | Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 77,
-  "Polymarket | Momento = durante o jogo & Número de apostas = várias": 95,
-  "Polymarket | Momento = durante o jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": 41,
+  "Polymarket | Momento = durante o jogo & Número de apostas = várias": 96,
+  "Polymarket | Momento = durante o jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": 42,
   "Polymarket | Número de apostas = uma": 98,
   "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = 80 % ou mais": 136,
   "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais": 74,
@@ -17683,6 +17692,9 @@
   },
   "item|id:cagliari-vs-ac-milan-20261130|Asian Total|Over 2.5": {
    "at_utc": "2026-11-30T11:59:49+00:00"
+  },
+  "item|id:cagliari-vs-ac-milan-20261130|Polymarket|AH1(+0.5)": {
+   "at_utc": "2026-11-30T19:56:18+00:00"
   },
   "item|id:cagliari-vs-ac-milan-20261130|Polymarket|AH2(-0.5)": {
    "at_utc": "2026-11-30T19:11:57+00:00"
@@ -20230,7 +20242,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1327,
+ "sent_total": 1328,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Odd depois do sinal = subiu": "abandonada",
@@ -22164,6 +22176,7 @@
   "2026-11-30T19:32:46+00:00|Casa Pia — Braga|Under 2.5",
   "2026-11-30T19:39:09+00:00|Besiktas — Galatasaray|Draw",
   "2026-11-30T19:42:58+00:00|Cagliari — AC Milan|AC Milan (-1)",
-  "2026-11-30T19:42:58+00:00|Cagliari — AC Milan|Over 1"
+  "2026-11-30T19:42:58+00:00|Cagliari — AC Milan|Over 1",
+  "2026-11-30T19:52:41+00:00|Cagliari — AC Milan|AH1(+0.5)"
  ]
 }
