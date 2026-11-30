@@ -2,7 +2,7 @@
 
 Mesmas regras de identidade da BSD (nomes iguais depois de normalizar ou alias revisto, hora compatível, um só candidato).
 Só conta o estado 'Finished' (90 minutos). 'Finished after extra time/penalties', 'Awarded', etc. ficam em aberto.
-Orçamento: no máximo de 4 em 4 horas, <= 8 pedidos por execução, e pára se restarem menos de 15 pedidos no dia.
+Orçamento: no máximo de 90 em 90 minutos, <= 8 pedidos por execução, e pára se restarem menos de 15 pedidos no dia.\nOs dias da janela são lidos em rotação (state['next_day']), do mais antigo para o mais recente.
 Segredo: HIGHLIGHTLY_KEY (só no cabeçalho x-rapidapi-key; nunca impresso). Sem chave, não faz nada.
 """
 import json, os, re, sys
@@ -53,6 +53,29 @@ def to_event(m):
             'league': (m.get('league') or {}).get('name')}
 
 
+def read_order(days, start):
+    """Dias por ordem crescente, em rotação a partir de 'start' (o dia onde a execução anterior parou).
+
+    Antes: sempre do mais recente para o mais antigo. Com a janela de 3 dias (#128) e 8 pedidos por execução, os dois
+    dias mais recentes (~8 páginas) gastavam o orçamento todo e o dia mais antigo, o mais perto do prazo de 72 h, nunca
+    era lido. Em rotação, cada dia volta a ser lido por inteiro dentro de poucas execuções; um dia só conta como completo
+    quando é lido por inteiro na mesma execução (a regra de 'complete' não muda).
+    """
+    if not days or not isinstance(start, str):
+        return list(days)
+    first = next((i for i, day in enumerate(days) if day >= start), 0)
+    return list(days[first:]) + list(days[:first])
+
+
+def next_start(days, per_day, stopped):
+    """Onde começar na execução seguinte: no dia interrompido, ou no primeiro dia que ficou por ler."""
+    for day in days:
+        page = per_day.get(day)
+        if page is None or page['count_reported'] is None or page['events_read'] < page['count_reported']:
+            return day
+    return None if stopped is None else (days[0] if days else None)
+
+
 def run(fetch=request_json, now=None, token=None):
     observed_clock = (lambda stamp=now: stamp) if now is not None else (lambda: datetime.now(UTC))
     now = observed_clock()
@@ -69,7 +92,8 @@ def run(fetch=request_json, now=None, token=None):
     pending = pending_targets(now, MAX_AGE_DAYS)
     targets = {m: t for m, t in pending.items() if m not in state['results'] and m not in not_covered}
     requests, remaining, stopped, events, per_day = 0, None, None, [], {}
-    for day in sorted({d for t in targets.values() for d in t['days']}, reverse=True):
+    days = read_order(sorted({d for t in targets.values() for d in t['days']}), state.get('next_day'))
+    for day in days:
         offset, total = 0, None
         while stopped is None:
             if requests >= MAX_REQUESTS:
@@ -144,6 +168,7 @@ def run(fetch=request_json, now=None, token=None):
     for mid in rechecked_matched:
         not_covered.pop(mid)
     state['near_misses'] = {m: n for m, n in {**state.get('near_misses', {}), **near}.items() if m not in state['results']}
+    state['next_day'] = next_start(days, per_day, stopped)
     state['last_run_utc'] = now.isoformat(timespec='seconds')
     state['stats'] = {'not_covered': len(not_covered), 'targets': len(targets), 'matched_this_run': len([m for m in targets if m in state['results']]), 'requests': requests,
                       'events_seen': len(unique), 'stopped': stopped, 'quota_remaining': remaining, 'per_day': per_day,
