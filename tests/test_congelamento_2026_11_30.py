@@ -22,17 +22,26 @@ class HintsSwitch(unittest.TestCase):
             self.assertFalse(notify.hints_disabled({'GOAL_ROI_HINTS': v}))
         self.assertFalse(notify.hints_disabled({}))
 
+class _Stop(Exception):
+    pass
+
+
 class GeneratorSwitch(unittest.TestCase):
     def test_off_builds_without_registering(self):
         from scangoal import report
         calls = []
-        with patch.object(report, 'build', side_effect=lambda *a, **k: calls.append(k['register']) or (_ for _ in ()).throw(StopIteration)):
+
+        def fake_build(*a, **k):
+            calls.append(k['register'])
+            raise _Stop
+
+        with patch.object(report, 'build', side_effect=fake_build):
             for value, expected in (('off', False), ('on', True), (None, True)):
                 env = {} if value is None else {'GOAL_ROI_BRAIN_GENERATOR': value}
                 with self.subTest(value=value), patch.dict(os.environ, env):
                     if value is None:
                         os.environ.pop('GOAL_ROI_BRAIN_GENERATOR', None)
-                    with self.assertRaises(StopIteration):
+                    with self.assertRaises(_Stop):
                         report.main()
                     self.assertIs(calls[-1], expected)
 
