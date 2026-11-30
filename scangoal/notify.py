@@ -1033,7 +1033,7 @@ def plan(report, state, now, excluded_items=()):
     out += regime_notices(report, state, now)
     if due:
         out.append(summary_notice(report, state, now, changes))
-    return out
+    return [n for n in out if n.kind != 'hint'] if hints_disabled() else out
 
 
 def apply_effects(state, effects, now):
@@ -1294,6 +1294,12 @@ def _expire(store, state, now, n, rec, t, reason):
     store.save_state(state)
     store.append_log([log_entry(now, n.key, 'expired', rec, reason=reason, checked_utc=iso(t))])
     print('NOTIFY_EXPIRED_BEFORE_SEND' if reason == 'signal_expired_before_send' else 'NOTIFY_EXPIRED_BEFORE_INTENT')
+
+
+def hints_disabled():
+    """Plano de 30/11/2026 (auditoria): com GOAL_ROI_HINTS=off os avisos de "indício" deixam de ser planeados e enviados.
+    Os pendentes expiram sem envio. Outros avisos (alertas, falhas da recolha, autorização) não mudam."""
+    return os.environ.get('GOAL_ROI_HINTS', 'on') == 'off'
 
 
 def deliver(store, report, state, now, sender, token, chat, checkpoint=None, publish=None, clock=None, *, excluded_items=()):

@@ -26,6 +26,9 @@ jobs:
     timeout-minutes: 18
     env:
       GOAL_ROI_TELEGRAM_AUTH_ALERTS: ${{ vars.GOAL_ROI_TELEGRAM_AUTH_ALERTS }}
+      # Plano de 30/11/2026: gerador de hipóteses e avisos de "indício" congelados por omissão; a variável 'on' reativa.
+      GOAL_ROI_BRAIN_GENERATOR: ${{ vars.GOAL_ROI_BRAIN_GENERATOR || 'off' }}
+      GOAL_ROI_HINTS: ${{ vars.GOAL_ROI_HINTS || 'off' }}
     steps:
       # BSD recovery tail only: real job start, so the tail can prove its margin to timeout-minutes.
       - run: |
