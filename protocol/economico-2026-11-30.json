@@ -1,0 +1,38 @@
+{
+ "schema": "goal_roi_economic_protocol_v1",
+ "name": "Lista curta económica e regra de PARAR",
+ "decided_by": "Nuno, 30/11/2026, após a auditoria independente (projeto Scangoal: claude/goal-roi-auditoria-lucro-2026-11-30.md)",
+ "status": "registered",
+ "independent_of": "scangoal/prospective_protocol.json (H1/H2 não mudam)",
+ "population": {
+  "start": "merge desta PR no main (hora UTC do commit de merge)",
+  "unit": "jogo: só o primeiro sinal elegível de cada jogo em cada grupo",
+  "excluded": "sinais vistos antes do início; sinais já com resultado quando foram lidos; sinais sem odd"
+ },
+ "groups": {
+  "P_LIVE": {"type": "POLYMARKET", "phase": "live", "side": "a seleção do sinal"},
+  "STAKE": {"type": "STAKE_LOAD", "phase": ["pre", "live"], "side": "a seleção do sinal"},
+  "OG18": {"type": "OPEN_GAME", "phase": "live", "odds_min": 1.80, "side": "a seleção do sinal"},
+  "PP_CONTRA": {"type": "POLYMARKET", "phase": "pre", "market": "Asian Total", "side": "a seleção oposta à do sinal (Over N.5 <-> Under N.5)"}
+ },
+ "prices": {
+  "entry": "preço executável medido na leitura do sinal: Polymarket = melhor ask líquido de comissão; pré-jogo de casa = odd 1xBet (The Odds API); sem medição = odd anunciada x 0,95",
+  "close": "Polymarket: preço 1 min antes do início (pré) ou 5 min depois do sinal (ao vivo); pré-jogo de casa: Pinnacle a ~10 min do início",
+  "clv": "entry_odds / close_odds - 1, por jogo"
+ },
+ "statistics": {
+  "multiplicity": "Bonferroni, 4 grupos: alfa = 0,05/4 = 0,0125",
+  "clv_pass": "CLV médio > 0 e limite inferior do IC bilateral 98,75 % > 0 (bootstrap agrupado por jogo)",
+  "roi": "ROI ao preço de entrada (unidade 1 por jogo), com IC 90 %"
+ },
+ "decision": {
+  "when": "aos 300 jogos com resultado e preço de fecho, ou a 2027-01-31T23:59:59Z, o que chegar primeiro",
+  "early_stop": "aos 100 jogos, PARAR o grupo se o CLV médio < -5 %",
+  "stop_group": "CLV médio <= 0, ou limite superior do IC 90 % do ROI ao preço de entrada < 0",
+  "candidate": "CLV aprovado (clv_pass) E ROI ao preço de entrada > 0 E ROI positivo nas duas metades temporais",
+  "stop_project": "nenhum grupo candidato na data de decisão",
+  "after_candidate": "só esse grupo passa a candidato a apostas pequenas, unidade fixa e orçamento fechado, decididos pelo Nuno"
+ },
+ "frozen": "Este ficheiro não muda depois do merge. Qualquer alteração é um protocolo novo, com data nova, e os jogos anteriores não contam para ele.",
+ "verdict": "RENTABILIDADE NÃO DEMONSTRADA — NENHUMA ESTRATÉGIA VALIDADA."
+}
