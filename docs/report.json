@@ -1,6 +1,6 @@
 {
- "generated_at_utc": "2026-12-01T15:07:30.989541+00:00",
- "messages": 9897,
+ "generated_at_utc": "2026-12-01T15:09:30.204868+00:00",
+ "messages": 9899,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 144,
@@ -12,13 +12,11 @@
   "OPEN_GAME_NO_ODDS": 26,
   "FULL_TIME_NOTE": 112,
   "POLYMARKET": 2027,
-  "None": 2049,
+  "None": 2051,
   "TOTALS_FORM_NO_ODDS": 307
  },
- "unparsed": 3558,
+ "unparsed": 3560,
  "unparsed_samples": [
-  "📉 Odds drop: Fc Shikun Hamizrah",
-  "📉 Odds drop",
   "💷 🟨 Betfair · LIVE",
   "📉 Odds drop",
   "📉 Odds drop: Wycombe Wanderers Development Team",
@@ -26,17 +24,19 @@
   "📉 Odds drop: Beitar Petah Tikva",
   "📉 Odds drop",
   "📉 Odds drop: Maccabi Tel Aviv",
-  "📉 Odds drop: Cheltenham"
+  "📉 Odds drop: Cheltenham",
+  "📉 Odds drop: Hapoel Kiryat Ono Fc",
+  "📉 Odds drop: Slovenia Women"
  ],
  "excluded_first_seen_with_result": 76,
  "excluded_edited_before_seen": 1,
  "excluded_burst": 19,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 14550,
+  "versions": 14552,
   "edits_changing_signal": 6,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-01T15:07:30.856352+00:00",
+  "last_collected_at_utc": "2026-12-01T15:09:30.116892+00:00",
   "impossible_ft_observations": 10,
   "hl_results": 343,
   "hl_vs_bot_disagreements": 2,
@@ -50,7 +50,7 @@
   "goal_minutes_inconsistent": 10,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-01T15:07:30.856352+00:00",
+  "collector_last_run_utc": "2026-12-01T15:09:30.116892+00:00",
   "name_review": [
    {
     "bot": [
@@ -12361,7 +12361,7 @@
     "contraditório": 2,
     "evitar": 8
    },
-   "generated_utc": "2026-12-01T15:07:30+00:00",
+   "generated_utc": "2026-12-01T15:09:30+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -207000,7 +207000,7 @@
     "roi_announced_odds": -0.0319,
     "seen_late": 0,
     "by_bot_mark": 520,
-    "per_day": 48.1,
+    "per_day": 48.0,
     "days_to_hint": 0,
     "days_to_conclusion": 0
    },
@@ -207204,9 +207204,9 @@
  },
  "polymarket_over25": [],
  "drop_patterns": {
-  "as_of_utc": "2026-12-01T15:07:30.989541+00:00",
-  "drops": 749,
-  "with_bet": 23,
+  "as_of_utc": "2026-12-01T15:09:30.204868+00:00",
+  "drops": 751,
+  "with_bet": 24,
   "with_bet_archive": 72,
   "conflicts": 2,
   "settled": 0,
@@ -207217,7 +207217,7 @@
    "P1": {
     "description": "Queda de 10–15 % num underdog",
     "action": "contra",
-    "bets": 6,
+    "bets": 7,
     "settled": 0,
     "units": 0.0,
     "wins": 0,
@@ -207235,7 +207235,7 @@
    "P3": {
     "description": "Queda de 10–15 % no visitante",
     "action": "contra",
-    "bets": 8,
+    "bets": 9,
     "settled": 0,
     "units": 0.0,
     "wins": 0,
@@ -208205,6 +208205,45 @@
     },
     "conflict": false,
     "game_key": "cheltenham|rochdale|2026-12-01",
+    "ft": null,
+    "result_source": null,
+    "units": null,
+    "counts_for_roi": true
+   },
+   {
+    "competition": "Israel Liga Bet South",
+    "home": "Hapoel Kafr Qasim Shouaa",
+    "away": "Hapoel Kiryat Ono Fc",
+    "sent_utc": "2026-12-01T15:08:02+00:00",
+    "kickoff_utc": "2026-12-01T17:59:02+00:00",
+    "header_team": "Hapoel Kiryat Ono Fc",
+    "market": "handicap",
+    "side": "away",
+    "line": "0.75",
+    "odds_before": "2.05",
+    "odds_now": "1.84",
+    "drop_shown": "10",
+    "drop_pct": "10.24",
+    "market_text": "Handicap Hapoel Kiryat Ono Fc (+0.75) — odds 2.05 → 1.84 (−10%)",
+    "go": "33650",
+    "message_id": 38783,
+    "first_read_utc": "2026-12-01T15:09:30.116892+00:00",
+    "edited_at_first_sight": false,
+    "patterns": [
+     "P1",
+     "P3"
+    ],
+    "action": "contra",
+    "bet": {
+     "odds": "1.95",
+     "odds_estimated": true,
+     "market": "handicap",
+     "side": "home",
+     "line": "-0.75",
+     "label": "Handicap Hapoel Kafr Qasim Shouaa (-0.75)"
+    },
+    "conflict": false,
+    "game_key": "hapoel kafr qasim shouaa|hapoel kiryat ono|2026-12-01",
     "ft": null,
     "result_source": null,
     "units": null,
