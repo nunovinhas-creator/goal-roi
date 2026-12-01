@@ -1,10 +1,10 @@
 {
- "generated_at_utc": "2026-12-01T22:23:06.042261+00:00",
- "messages": 10272,
+ "generated_at_utc": "2026-12-01T22:30:37.251277+00:00",
+ "messages": 10276,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 148,
-  "BETFAIR": 2565,
+  "BETFAIR": 2567,
   "STAKE_LOAD": 1928,
   "OPEN_GAME": 684,
   "TOTALS_FORM": 249,
@@ -12,31 +12,31 @@
   "OPEN_GAME_NO_ODDS": 26,
   "FULL_TIME_NOTE": 118,
   "POLYMARKET": 2037,
-  "None": 2139,
+  "None": 2141,
   "TOTALS_FORM_NO_ODDS": 314
  },
- "unparsed": 3774,
+ "unparsed": 3777,
  "unparsed_samples": [
-  "📊 🟩 Kalshi · LIVE 78' 1:0",
-  "💷 🟨 Betfair · LIVE",
-  "📉 Odds drop",
   "🏁 Signal result",
   "🏁 Signal result",
   "📉 Odds drop: Gremio",
   "💷 🟨 Betfair · LIVE",
   "💷 🟨 Betfair · LIVE",
   "📉 Odds drop: Rsc Anderlecht Reserves",
-  "🏁 Signal result"
+  "🏁 Signal result",
+  "💷 🟨 Betfair · LIVE",
+  "📉 Odds drop: Atromitos",
+  "📉 Odds drop"
  ],
  "excluded_first_seen_with_result": 76,
  "excluded_edited_before_seen": 1,
  "excluded_burst": 19,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 15017,
+  "versions": 15022,
   "edits_changing_signal": 7,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-01T22:21:32.588244+00:00",
+  "last_collected_at_utc": "2026-12-01T22:30:37.053768+00:00",
   "impossible_ft_observations": 10,
   "hl_results": 349,
   "hl_vs_bot_disagreements": 2,
@@ -50,7 +50,7 @@
   "goal_minutes_inconsistent": 10,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-01T22:23:00.372218+00:00",
+  "collector_last_run_utc": "2026-12-01T22:30:37.053768+00:00",
   "name_review": [
    {
     "bot": [
@@ -485,12 +485,12 @@
   "stake_original_seen": 1469,
   "stake_no_score_after_kickoff": 219,
   "stake_sent_45_after_kickoff": 443,
-  "goal_lists": 2154,
+  "goal_lists": 2155,
   "goal_lists_consistent": 842
  },
  "unique_bets": 3790,
- "settled_bets": 2947,
- "unsettled_market": 606,
+ "settled_bets": 2948,
+ "unsettled_market": 605,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
  "min_settled": 300,
  "groups": {
@@ -2373,37 +2373,36 @@
   },
   "STAKE_LOAD/pre": {
    "bets": 883,
-   "settled": 556,
+   "settled": 557,
    "matches": 272,
-   "wins": 277,
+   "wins": 278,
    "pushes": 21,
-   "units": 5.25,
-   "avg_odds": 3.694,
+   "units": 7.65,
+   "avg_odds": 3.693,
    "roi": {
     "odd-0%": {
-     "roi": 0.0095,
+     "roi": 0.0137,
      "ci95": [
-      -0.0836,
-      0.1025
+      -0.0783,
+      0.1057
      ]
     },
     "odd-2%": {
-     "roi": -0.0096,
+     "roi": -0.0054,
      "ci95": [
-      -0.1008,
-      0.0815
+      -0.0956,
+      0.0847
      ]
     },
     "odd-5%": {
-     "roi": -0.0383,
+     "roi": -0.0342,
      "ci95": [
-      -0.1267,
-      0.0501
+      -0.1217,
+      0.0533
      ]
     }
    },
    "cumulative": [
-    3.1,
     2.1,
     1.1,
     0.1,
@@ -2802,7 +2801,8 @@
     6.75,
     7.25,
     6.25,
-    5.25
+    5.25,
+    7.65
    ],
    "conclusive": true,
    "note": "ok"
@@ -3348,40 +3348,40 @@
   },
   "STAKE_LOAD": {
    "signals": 1490,
-   "with_result": 891,
-   "hits": 449,
+   "with_result": 892,
+   "hits": 450,
    "misses": 414,
    "pushes": 28,
-   "eff_hits": 442.0,
+   "eff_hits": 443.0,
    "eff_misses": 410.0,
-   "vote_hits": 194.67,
-   "vote_misses": 187.66,
-   "vote_break_even": 0.5304,
+   "vote_hits": 194.78,
+   "vote_misses": 187.56,
+   "vote_break_even": 0.5303,
    "games": 387,
    "no_source": 16,
-   "unsettleable": 578,
-   "hit_rate": 0.5188,
+   "unsettleable": 577,
+   "hit_rate": 0.5193,
    "ci95": [
-    0.4852,
-    0.5522
+    0.4858,
+    0.5527
    ],
    "avg_odds": 3.17,
-   "break_even": 0.5213,
+   "break_even": 0.521,
    "baseline": false,
-   "roi_announced_odds": 0.0082,
+   "roi_announced_odds": 0.0108,
    "seen_late": 19,
-   "by_bot_mark": 240,
-   "per_day": 42.3,
+   "by_bot_mark": 241,
+   "per_day": 42.4,
    "days_to_hint": 0,
    "days_to_conclusion": 0,
-   "prudent_rate": 0.5097,
-   "prob_above": 0.2063,
-   "edge": -0.0207,
+   "prudent_rate": 0.51,
+   "prob_above": 0.2104,
+   "edge": -0.0203,
    "edge_ci": [
-    -0.0622,
-    0.0207
+    -0.0618,
+    0.0211
    ],
-   "prob_above_cut": 0.1057
+   "prob_above_cut": 0.1084
   },
   "TOTALS_FORM": {
    "signals": 249,
@@ -3562,22 +3562,22 @@
    },
    {
     "type": "STAKE_LOAD",
-    "n": 863,
+    "n": 864,
     "needed": 80,
-    "state": "piorou",
+    "state": "estável",
     "before": {
-     "n": 823,
-     "hit_rate": 0.5286,
+     "n": 824,
+     "hit_rate": 0.528,
      "break_even": 0.5229,
-     "roi": 0.0262
+     "roi": 0.0249
     },
     "recent": {
      "n": 40,
-     "hit_rate": 0.3165,
-     "break_even": 0.4892,
-     "roi": -0.357
+     "hit_rate": 0.3418,
+     "break_even": 0.4837,
+     "roi": -0.272
     },
-    "z": -2.36
+    "z": -1.91
    },
    {
     "type": "TOTALS_FORM",
@@ -3888,28 +3888,28 @@
     "value": "taça"
    },
    {
-    "n": 447,
+    "n": 448,
     "signals": 761,
-    "hits": 255,
+    "hits": 256,
     "misses": 192,
-    "hit_rate": 0.5709,
+    "hit_rate": 0.5719,
     "ci95": [
-     0.5243,
-     0.6164
+     0.5253,
+     0.6173
     ],
-    "break_even": 0.5238,
-    "roi": 0.1156,
+    "break_even": 0.5233,
+    "roi": 0.1205,
     "games": 193,
-    "bets": 447,
+    "bets": 448,
     "unidentified": 0,
-    "prudent_rate": 0.5889,
-    "prob_above": 0.9198,
-    "edge": 0.049,
+    "prudent_rate": 0.5895,
+    "prob_above": 0.9224,
+    "edge": 0.0496,
     "edge_ci": [
-     -0.0085,
-     0.1056
+     -0.0079,
+     0.1062
     ],
-    "prob_above_cut": 0.8625,
+    "prob_above_cut": 0.8664,
     "family": "Stake",
     "dimension": "Dia",
     "value": "dia de semana"
@@ -4536,6 +4536,33 @@
     "value": "jogo com um só tipo de sinal"
    },
    {
+    "n": 90,
+    "signals": 158,
+    "hits": 23,
+    "misses": 67,
+    "hit_rate": 0.2556,
+    "ci95": [
+     0.1767,
+     0.3544
+    ],
+    "break_even": 0.2368,
+    "roi": 0.0461,
+    "games": 67,
+    "bets": 90,
+    "unidentified": 0,
+    "prudent_rate": 0.2575,
+    "prob_above": 0.5732,
+    "edge": 0.0112,
+    "edge_ci": [
+     -0.0665,
+     0.0962
+    ],
+    "prob_above_cut": 0.5329,
+    "family": "Stake",
+    "dimension": "Faixa de odd",
+    "value": "odd acima de 3,00"
+   },
+   {
     "n": 493,
     "signals": 521,
     "hits": 244,
@@ -4669,33 +4696,6 @@
     "family": "Jogo aberto",
     "dimension": "Ritmo indicado pelo bot",
     "value": "90 ou mais"
-   },
-   {
-    "n": 89,
-    "signals": 158,
-    "hits": 22,
-    "misses": 67,
-    "hit_rate": 0.2472,
-    "ci95": [
-     0.1693,
-     0.346
-    ],
-    "break_even": 0.2362,
-    "roi": 0.0197,
-    "games": 67,
-    "bets": 89,
-    "unidentified": 0,
-    "prudent_rate": 0.251,
-    "prob_above": 0.5211,
-    "edge": 0.0048,
-    "edge_ci": [
-     -0.0722,
-     0.0891
-    ],
-    "prob_above_cut": 0.4805,
-    "family": "Stake",
-    "dimension": "Faixa de odd",
-    "value": "odd acima de 3,00"
    },
    {
     "n": 125,
@@ -4915,48 +4915,47 @@
     "band": "odd 2,00 a 3,00"
    },
    {
-    "n": 245,
+    "n": 246,
     "signals": 376,
-    "hits": 53,
+    "hits": 54,
     "misses": 192,
-    "hit_rate": 0.2168,
+    "hit_rate": 0.22,
     "ci95": [
-     0.1697,
-     0.2726
+     0.1727,
+     0.2759
     ],
-    "break_even": 0.241,
-    "roi": -0.0783,
+    "break_even": 0.2412,
+    "roi": -0.0682,
     "games": 166,
-    "bets": 245,
+    "bets": 246,
     "unidentified": 0,
-    "prudent_rate": 0.2231,
-    "prob_above": 0.2188,
-    "edge": -0.0239,
+    "prudent_rate": 0.225,
+    "prob_above": 0.2367,
+    "edge": -0.0221,
     "edge_ci": [
-     -0.0736,
-     0.0293
+     -0.0719,
+     0.0313
     ],
-    "prob_above_cut": 0.1765,
+    "prob_above_cut": 0.1923,
     "band": "odd acima de 3,00"
    }
   ],
   "luck": {
-   "n": 2947,
-   "units": -37.11,
-   "luck_sd": 64.91,
-   "z": -0.57,
+   "n": 2948,
+   "units": -34.71,
+   "luck_sd": 64.92,
+   "z": -0.53,
    "max_drawdown": 62.95,
    "longest_losing_run": 10
   },
   "narrative": [
    "O tipo de sinal com melhor evidência é dinheiro na Betfair durante o jogo: acertou 14 em 41, precisa de 28 %, e a probabilidade de estar acima do mínimo é 77 %.",
-   "O mais fraco é aposta grande na Stake: 449 em 863, precisa de 52 %, probabilidade de estar acima do mínimo 21 %.",
-   "Saldo de -37,11 unidades em 2947 apostas, dentro do que a sorte explica (a oscilação normal nesta amostra é de cerca de ±129,8 unidades).",
+   "O mais fraco é aposta grande na Stake: 450 em 864, precisa de 52 %, probabilidade de estar acima do mínimo 21 %.",
+   "Saldo de -34,71 unidades em 2948 apostas, dentro do que a sorte explica (a oscilação normal nesta amostra é de cerca de ±129,8 unidades).",
    "Antes do jogo, a odd desceu depois do sinal em 82 de 193 apostas Betfair com reforço: o mercado não tem acompanhado o sinal.",
    "Forma de golos, outros sinais no mesmo jogo = jogo com um só tipo de sinal: 303 em 417 (71 % contra 61 % necessários). Indício positivo.",
    "Forma de golos, parte do jogo = 1.ª parte: 158 em 190 (83 % contra 63 % necessários). Indício positivo.",
    "Forma de golos, dia = fim de semana: 261 em 363 (70 % contra 60 % necessários). Indício positivo.",
-   "Mudança de comportamento em aposta grande na Stake: nos últimos 40 resultados o acerto foi 32 %, contra 53 % antes (piorou).",
    "Foram comparados 93 segmentos; com tantos cortes, alguns parecem bons ou maus só por acaso. Um segmento só conta depois de se repetir em dados novos e de chegar a 300 resultados."
   ],
   "method": {
@@ -4988,8 +4987,8 @@
   "exploratory": {
    "scope": "all_signals_not_for_recommendations",
    "counts": {
-    "em observação": 19713,
-    "abandonada": 598,
+    "em observação": 19716,
+    "abandonada": 595,
     "promissora": 230
    },
    "hypotheses": [
@@ -5002,7 +5001,7 @@
     },
     {
      "id": "Stake | Outros sinais no mesmo jogo = jogo com vários tipos de sinal",
-     "n": 741,
+     "n": 742,
      "games": 294,
      "roi": 0.0435,
      "status": "em observação"
@@ -5023,7 +5022,7 @@
     },
     {
      "id": "Stake | Competição = liga",
-     "n": 712,
+     "n": 713,
      "games": 317,
      "roi": 0.014,
      "status": "em observação"
@@ -5037,7 +5036,7 @@
     },
     {
      "id": "Stake | Número de apostas = uma",
-     "n": 657,
+     "n": 658,
      "games": 338,
      "roi": -0.001,
      "status": "em observação"
@@ -5072,14 +5071,14 @@
     },
     {
      "id": "Stake | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal",
-     "n": 617,
+     "n": 618,
      "games": 245,
      "roi": 0.0815,
      "status": "em observação"
     },
     {
      "id": "Stake | Sinal anterior de outro tipo no mesmo jogo = sim",
-     "n": 580,
+     "n": 581,
      "games": 231,
      "roi": -0.0041,
      "status": "abandonada"
@@ -5121,21 +5120,21 @@
     },
     {
      "id": "Stake | Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal",
-     "n": 551,
+     "n": 552,
      "games": 257,
      "roi": 0.0684,
      "status": "em observação"
     },
     {
      "id": "Stake | Competição = liga & Número de apostas = uma",
-     "n": 547,
+     "n": 548,
      "games": 280,
      "roi": 0.0222,
      "status": "em observação"
     },
     {
      "id": "Stake | Mercado = outros mercados",
-     "n": 544,
+     "n": 545,
      "games": 270,
      "roi": -0.0943,
      "status": "em observação"
@@ -5184,7 +5183,7 @@
     },
     {
      "id": "Stake | Mercado = outros mercados & Outros sinais no mesmo jogo = jogo com vários tipos de sinal",
-     "n": 492,
+     "n": 493,
      "games": 225,
      "roi": -0.0351,
      "status": "em observação"
@@ -5205,14 +5204,14 @@
     },
     {
      "id": "Stake | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = sim",
-     "n": 483,
+     "n": 484,
      "games": 194,
      "roi": 0.0278,
      "status": "em observação"
     },
     {
      "id": "Stake | Valor da aposta = 10 mil $ ou mais",
-     "n": 479,
+     "n": 480,
      "games": 252,
      "roi": -0.0027,
      "status": "abandonada"
@@ -5226,7 +5225,7 @@
     },
     {
      "id": "Stake | Competição = liga & Mercado = outros mercados",
-     "n": 466,
+     "n": 467,
      "games": 232,
      "roi": -0.0774,
      "status": "em observação"
@@ -5240,7 +5239,7 @@
     },
     {
      "id": "Stake | Competição = liga & Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal",
-     "n": 462,
+     "n": 463,
      "games": 216,
      "roi": 0.1074,
      "status": "em observação"
@@ -5289,7 +5288,7 @@
     },
     {
      "id": "Stake | Dia = dia de semana",
-     "n": 448,
+     "n": 449,
      "games": 194,
      "roi": 0.1692,
      "status": "promissora"
@@ -5345,14 +5344,14 @@
     },
     {
      "id": "Stake | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais",
-     "n": 423,
+     "n": 424,
      "games": 206,
      "roi": 0.065,
      "status": "em observação"
     },
     {
      "id": "Stake | Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim",
-     "n": 422,
+     "n": 423,
      "games": 198,
      "roi": 0.0218,
      "status": "em observação"
@@ -5373,7 +5372,7 @@
     },
     {
      "id": "Stake | Competição = liga & Mercado = outros mercados & Outros sinais no mesmo jogo = jogo com vários tipos de sinal",
-     "n": 416,
+     "n": 417,
      "games": 189,
      "roi": -0.0044,
      "status": "em observação"
@@ -5443,9 +5442,23 @@
     },
     {
      "id": "Stake | Mercado = outros mercados & Sinal anterior de outro tipo no mesmo jogo = sim",
-     "n": 406,
+     "n": 407,
      "games": 183,
      "roi": -0.0862,
+     "status": "em observação"
+    },
+    {
+     "id": "Stake | Competição = liga & Valor da aposta = 10 mil $ ou mais",
+     "n": 403,
+     "games": 212,
+     "roi": 0.0366,
+     "status": "em observação"
+    },
+    {
+     "id": "Stake | Mercado = outros mercados & Número de apostas = uma",
+     "n": 403,
+     "games": 231,
+     "roi": -0.0628,
      "status": "em observação"
     },
     {
@@ -5453,20 +5466,6 @@
      "n": 402,
      "games": 402,
      "roi": 0.0239,
-     "status": "em observação"
-    },
-    {
-     "id": "Stake | Competição = liga & Valor da aposta = 10 mil $ ou mais",
-     "n": 402,
-     "games": 212,
-     "roi": 0.0366,
-     "status": "em observação"
-    },
-    {
-     "id": "Stake | Mercado = outros mercados & Número de apostas = uma",
-     "n": 402,
-     "games": 231,
-     "roi": -0.0628,
      "status": "em observação"
     },
     {
@@ -5533,6 +5532,13 @@
      "status": "em observação"
     },
     {
+     "id": "Stake | Número de apostas = uma & Valor da aposta = 10 mil $ ou mais",
+     "n": 384,
+     "games": 219,
+     "roi": -0.0743,
+     "status": "abandonada"
+    },
+    {
      "id": "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = menos de 10 mil $",
      "n": 383,
      "games": 179,
@@ -5540,15 +5546,8 @@
      "status": "em observação"
     },
     {
-     "id": "Stake | Número de apostas = uma & Valor da aposta = 10 mil $ ou mais",
-     "n": 383,
-     "games": 219,
-     "roi": -0.0743,
-     "status": "abandonada"
-    },
-    {
      "id": "Stake | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal",
-     "n": 382,
+     "n": 383,
      "games": 145,
      "roi": 0.2366,
      "status": "promissora"
@@ -5603,17 +5602,17 @@
      "status": "em observação"
     },
     {
+     "id": "Stake | Hora (UTC) = noite",
+     "n": 370,
+     "games": 170,
+     "roi": -0.1136,
+     "status": "em observação"
+    },
+    {
      "id": "Polymarket | Competição = liga & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim",
      "n": 369,
      "games": 158,
      "roi": 0.0552,
-     "status": "em observação"
-    },
-    {
-     "id": "Stake | Hora (UTC) = noite",
-     "n": 369,
-     "games": 170,
-     "roi": -0.1136,
      "status": "em observação"
     },
     {
@@ -5632,7 +5631,7 @@
     },
     {
      "id": "Stake | Competição = liga & Dia = dia de semana",
-     "n": 367,
+     "n": 368,
      "games": 148,
      "roi": 0.2679,
      "status": "promissora"
@@ -5709,14 +5708,14 @@
     },
     {
      "id": "Stake | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais",
-     "n": 357,
+     "n": 358,
      "games": 176,
      "roi": 0.1089,
      "status": "em observação"
     },
     {
      "id": "Stake | Mercado = outros mercados & Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal",
-     "n": 355,
+     "n": 356,
      "games": 191,
      "roi": 0.0473,
      "status": "em observação"
@@ -5743,6 +5742,27 @@
      "status": "em observação"
     },
     {
+     "id": "Stake | Competição = liga & Mercado = outros mercados & Número de apostas = uma",
+     "n": 351,
+     "games": 203,
+     "roi": -0.0459,
+     "status": "em observação"
+    },
+    {
+     "id": "Stake | Competição = liga & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim",
+     "n": 351,
+     "games": 167,
+     "roi": 0.0438,
+     "status": "em observação"
+    },
+    {
+     "id": "Stake | Dia = dia de semana & Número de apostas = uma",
+     "n": 351,
+     "games": 169,
+     "roi": 0.1363,
+     "status": "em observação"
+    },
+    {
      "id": "Stake | Momento do aviso = antes do início & Outros sinais no mesmo jogo = jogo com vários tipos de sinal",
      "n": 351,
      "games": 173,
@@ -5754,27 +5774,6 @@
      "n": 350,
      "games": 156,
      "roi": -0.0311,
-     "status": "em observação"
-    },
-    {
-     "id": "Stake | Competição = liga & Mercado = outros mercados & Número de apostas = uma",
-     "n": 350,
-     "games": 203,
-     "roi": -0.0459,
-     "status": "em observação"
-    },
-    {
-     "id": "Stake | Competição = liga & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim",
-     "n": 350,
-     "games": 167,
-     "roi": 0.0438,
-     "status": "em observação"
-    },
-    {
-     "id": "Stake | Dia = dia de semana & Número de apostas = uma",
-     "n": 350,
-     "games": 169,
-     "roi": 0.1363,
      "status": "em observação"
     },
     {
@@ -5806,6 +5805,13 @@
      "status": "em observação"
     },
     {
+     "id": "Stake | Competição = liga & Mercado = outros mercados & Sinal anterior de outro tipo no mesmo jogo = sim",
+     "n": 346,
+     "games": 153,
+     "roi": -0.0531,
+     "status": "em observação"
+    },
+    {
      "id": "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Número de apostas = várias",
      "n": 345,
      "games": 236,
@@ -5818,13 +5824,6 @@
      "games": 176,
      "roi": -0.2265,
      "status": "abandonada"
-    },
-    {
-     "id": "Stake | Competição = liga & Mercado = outros mercados & Sinal anterior de outro tipo no mesmo jogo = sim",
-     "n": 345,
-     "games": 153,
-     "roi": -0.0531,
-     "status": "em observação"
     },
     {
      "id": "Polymarket | Competição = liga & Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = sim",
@@ -5932,6 +5931,13 @@
      "status": "em observação"
     },
     {
+     "id": "Stake | Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal",
+     "n": 334,
+     "games": 140,
+     "roi": -0.0036,
+     "status": "em observação"
+    },
+    {
      "id": "Polymarket | Dia = dia de semana & Número de apostas = várias",
      "n": 333,
      "games": 153,
@@ -5946,13 +5952,6 @@
      "status": "em observação"
     },
     {
-     "id": "Stake | Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal",
-     "n": 333,
-     "games": 140,
-     "roi": -0.0036,
-     "status": "em observação"
-    },
-    {
      "id": "Polymarket | Dia = fim de semana & Momento = antes do jogo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal",
      "n": 332,
      "games": 142,
@@ -5961,7 +5960,7 @@
     },
     {
      "id": "Stake | Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais",
-     "n": 331,
+     "n": 332,
      "games": 176,
      "roi": -0.0047,
      "status": "em observação"
@@ -5972,6 +5971,13 @@
      "games": 329,
      "roi": -0.0327,
      "status": "promissora"
+    },
+    {
+     "id": "Stake | Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais",
+     "n": 329,
+     "games": 162,
+     "roi": -0.0003,
+     "status": "abandonada"
     },
     {
      "id": "Polymarket | Competição = liga & Mercado = outro mercado & Momento = antes do jogo",
@@ -5986,13 +5992,6 @@
      "games": 173,
      "roi": 0.1213,
      "status": "em observação"
-    },
-    {
-     "id": "Stake | Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais",
-     "n": 328,
-     "games": 162,
-     "roi": -0.0003,
-     "status": "abandonada"
     },
     {
      "id": "Polymarket | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não",
@@ -6037,20 +6036,20 @@
      "status": "abandonada"
     },
     {
-     "id": "Polymarket | Competição = liga & Dia = dia de semana",
-     "n": 320,
-     "games": 143,
-     "roi": -0.0534,
-     "status": "em observação"
+     "id": "Stake | Competição = liga & Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal",
+     "n": 321,
+     "games": 114,
+     "roi": 0.3415,
+     "status": "promissora"
     }
    ]
   },
   "hypotheses": 20541,
-  "tested": 6068,
+  "tested": 6071,
   "corrected_bar": null,
   "counts": {
-   "em observação": 19748,
-   "abandonada": 660,
+   "em observação": 19750,
+   "abandonada": 658,
    "promissora": 133
   },
   "board": {
@@ -6219,7 +6218,7 @@
       0.3032
      ],
      "prob_above_cut": 0.8301,
-     "prob_adds": 0.8868,
+     "prob_adds": 0.8862,
      "bets": 8,
      "pending_status": null,
      "entry_status": "em observação",
@@ -6285,7 +6284,7 @@
       0.3303
      ],
      "prob_above_cut": 0.9127,
-     "prob_adds": 0.9589,
+     "prob_adds": 0.9586,
      "bets": 8,
      "pending_status": null,
      "entry_status": "em observação",
@@ -6487,7 +6486,7 @@
       -0.0481
      ],
      "prob_above_cut": 0.0013,
-     "prob_adds": 0.0025,
+     "prob_adds": 0.0024,
      "bets": 248,
      "pending_status": null,
      "entry_status": "abandonada",
@@ -9937,7 +9936,7 @@
        "source": "gerador"
       }
      ],
-     "bad_total": 34
+     "bad_total": 32
     },
     {
      "match_id": "manchester-city-vs-leeds-20261202",
@@ -9954,10 +9953,10 @@
      "market": "1X2",
      "selection": "Manchester City",
      "odds": 1.68,
-     "odds_last": 1.7,
-     "max_mult": 4,
+     "odds_last": 1.71,
+     "max_mult": 8,
      "share": 59,
-     "share_last": 72,
+     "share_last": 79,
      "verdict": "evitar",
      "conflict": false,
      "validated": false,
@@ -10116,11 +10115,11 @@
          "10 mil $ ou mais"
         ]
        ],
-       "n": 240,
+       "n": 241,
        "games": 125,
-       "hits": 114,
-       "break_even": 0.5105,
-       "prob_above": 0.0315,
+       "hits": 115,
+       "break_even": 0.5096,
+       "prob_above": 0.0344,
        "roi": -0.0714,
        "economics": {
         "admitted": 134,
@@ -10150,7 +10149,7 @@
         "confirmed_hit_rate": 0.4875,
         "expected_profit": null
        },
-       "edge": -0.0803,
+       "edge": -0.0787,
        "status": "abandonada",
        "source": "gerador"
       },
@@ -10170,11 +10169,11 @@
          "10 mil $ ou mais"
         ]
        ],
-       "n": 266,
+       "n": 267,
        "games": 132,
-       "hits": 125,
-       "break_even": 0.5215,
-       "prob_above": 0.0444,
+       "hits": 126,
+       "break_even": 0.5206,
+       "prob_above": 0.0469,
        "roi": -0.001,
        "economics": {
         "admitted": 134,
@@ -10204,7 +10203,7 @@
         "confirmed_hit_rate": 0.4941,
         "expected_profit": null
        },
-       "edge": -0.0718,
+       "edge": -0.0707,
        "status": "abandonada",
        "source": "gerador"
       }
@@ -10353,7 +10352,7 @@
     "contraditório": 2,
     "evitar": 4
    },
-   "generated_utc": "2026-12-01T22:23:06+00:00",
+   "generated_utc": "2026-12-01T22:30:37+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -11240,7 +11239,7 @@
    "first_followed_utc": "2026-11-14T01:19:17+00:00",
    "first_decision_utc": "2026-11-12T10:39:40+00:00",
    "chronology": {
-    "results_verified": 2699,
+    "results_verified": 2700,
     "results_unknown_time": 0,
     "results_contradictory_time": 0,
     "hypotheses_without_valid_birth": 0
@@ -11259,23 +11258,23 @@
    }
   },
   "multiplicity": {
-   "tested_now": 6068,
-   "distinct_game_sets_tested": 5662,
+   "tested_now": 6071,
+   "distinct_game_sets_tested": 5664,
    "distinct_game_sets_promising_or_better": 131,
    "promising_or_better": 133,
    "promising_sum_games": 9355,
    "promising_union_games": 751,
    "evidence_levels": {
-    "exploratória": 1415,
+    "exploratória": 1418,
     "prospetiva": 4653,
     "não verificável": 0
    },
    "prospective_categories_tested": {
-    "prospective": 361854,
+    "prospective": 361895,
     "mixed": 20032,
-    "before_registration": 31862,
-    "after_registration_not_operational": 36273,
-    "result_known_before_decision": 2810,
+    "before_registration": 31877,
+    "after_registration_not_operational": 36294,
+    "result_known_before_decision": 2825,
     "result_time_unproven": 0
    },
    "note": "promissora/abandonada are uncorrected and exploratory; expected_by_chance is an expectation only (dependence widens its spread)"
@@ -11349,7 +11348,7 @@
    "newly_selected": [],
    "candidates_meaning": "promising hypotheses awaiting an independently witnessed selection"
   },
-  "expected_by_chance": 303.4,
+  "expected_by_chance": 303.6,
   "top": [
    {
     "id": "Stake | Competição = liga & Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00",
@@ -11586,7 +11585,7 @@
      0.2473
     ],
     "prob_above_cut": 0.9957,
-    "prob_adds": 0.9996,
+    "prob_adds": 0.9995,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-17T12:44:43+00:00",
@@ -11978,7 +11977,7 @@
      0.2506
     ],
     "prob_above_cut": 0.9907,
-    "prob_adds": 0.9979,
+    "prob_adds": 0.9978,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-14T23:20:28+00:00",
@@ -13596,7 +13595,7 @@
      0.3296
     ],
     "prob_above_cut": 0.9857,
-    "prob_adds": 0.996,
+    "prob_adds": 0.9959,
     "pending_status": null,
     "entry_status": "em observação",
     "born_utc": "2026-11-21T17:46:58+00:00",
@@ -13688,7 +13687,7 @@
      0.1948
     ],
     "prob_above_cut": 0.9814,
-    "prob_adds": 0.9988,
+    "prob_adds": 0.9987,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-17T10:13:02+00:00",
@@ -13847,6 +13846,108 @@
     "last_change": null
    },
    {
+    "id": "Stake | Competição = liga & Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal",
+    "family": "Stake",
+    "conditions": [
+     [
+      "Competição",
+      "liga"
+     ],
+     [
+      "Dia",
+      "dia de semana"
+     ],
+     [
+      "Outros sinais no mesmo jogo",
+      "jogo com vários tipos de sinal"
+     ]
+    ],
+    "n": 306,
+    "hits": 180,
+    "hit_rate": 0.589,
+    "break_even": 0.521,
+    "prob_above": 0.9885,
+    "roi": 0.3846,
+    "status": "promissora",
+    "tradable": false,
+    "experimental": false,
+    "expect": null,
+    "games": 108,
+    "bets": 306,
+    "edge": 0.1038,
+    "edge_ci": [
+     0.0293,
+     0.1756
+    ],
+    "prob_above_cut": 0.9793,
+    "prob_adds": 0.9995,
+    "pending_status": null,
+    "entry_status": "promissora",
+    "born_utc": "2026-11-18T22:53:07+00:00",
+    "born_verified": true,
+    "evidence_level": "prospetiva",
+    "prospective": {
+     "games": 59,
+     "hits": 42.07,
+     "misses": 16.17,
+     "prob_above": 0.997,
+     "roi": -0.0141,
+     "economics": {
+      "admitted": 111,
+      "results_confirmed": 73,
+      "wins": 52,
+      "losses": 18,
+      "voids": 3,
+      "imputed_losses": 34,
+      "pending": 4,
+      "quarantined": 0,
+      "scope": "prospective_exploratory",
+      "status": "nonpositive_exploratory",
+      "stake_per_game": 1,
+      "phases": {
+       "live": 21,
+       "pre": 90
+      },
+      "decision_days": 9,
+      "largest_day_share": 0.2617,
+      "se_day_clustered_odds_minus_2pct": 0.1104,
+      "mean_advertised_odds": 1.9299,
+      "resolved_stake_units": 107,
+      "profit_advertised": -1.51,
+      "profit_odds_minus_2pct": -3.5398,
+      "roi_advertised": -0.0141,
+      "roi_odds_minus_2pct": -0.0331,
+      "confirmed_hit_rate": 0.7429,
+      "expected_profit": null
+     },
+     "categories": {
+      "prospective": 59,
+      "mixed": 31,
+      "before_registration": 4,
+      "after_registration_not_operational": 14,
+      "result_known_before_decision": 0,
+      "result_time_unproven": 0
+     }
+    },
+    "at_birth": {
+     "games": 2,
+     "prob_above": 0.4536
+    },
+    "result_time_unknown": 0,
+    "game_set": "3468321c11dcd3e0",
+    "confirmation": null,
+    "validation_blocked": null,
+    "certification": null,
+    "status_changes": 1,
+    "last_change": {
+     "games": 72,
+     "from": "em observação",
+     "to": "promissora",
+     "prob_above": 0.9507,
+     "known_utc": "2026-11-26T22:05:13+00:00"
+    }
+   },
+   {
     "id": "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não",
     "family": "Jogo aberto",
     "conditions": [
@@ -13982,7 +14083,7 @@
      0.2468
     ],
     "prob_above_cut": 0.9824,
-    "prob_adds": 0.9964,
+    "prob_adds": 0.9963,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-17T15:25:36+00:00",
@@ -14047,108 +14148,6 @@
      "to": "promissora",
      "prob_above": 0.9875,
      "known_utc": "2026-11-26T05:13:39+00:00"
-    }
-   },
-   {
-    "id": "Stake | Competição = liga & Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal",
-    "family": "Stake",
-    "conditions": [
-     [
-      "Competição",
-      "liga"
-     ],
-     [
-      "Dia",
-      "dia de semana"
-     ],
-     [
-      "Outros sinais no mesmo jogo",
-      "jogo com vários tipos de sinal"
-     ]
-    ],
-    "n": 305,
-    "hits": 179,
-    "hit_rate": 0.5876,
-    "break_even": 0.5217,
-    "prob_above": 0.9877,
-    "roi": 0.3846,
-    "status": "promissora",
-    "tradable": false,
-    "experimental": false,
-    "expect": null,
-    "games": 108,
-    "bets": 305,
-    "edge": 0.1027,
-    "edge_ci": [
-     0.0282,
-     0.1746
-    ],
-    "prob_above_cut": 0.9781,
-    "prob_adds": 0.9995,
-    "pending_status": null,
-    "entry_status": "promissora",
-    "born_utc": "2026-11-18T22:53:07+00:00",
-    "born_verified": true,
-    "evidence_level": "prospetiva",
-    "prospective": {
-     "games": 59,
-     "hits": 42.07,
-     "misses": 16.17,
-     "prob_above": 0.997,
-     "roi": -0.0141,
-     "economics": {
-      "admitted": 111,
-      "results_confirmed": 73,
-      "wins": 52,
-      "losses": 18,
-      "voids": 3,
-      "imputed_losses": 34,
-      "pending": 4,
-      "quarantined": 0,
-      "scope": "prospective_exploratory",
-      "status": "nonpositive_exploratory",
-      "stake_per_game": 1,
-      "phases": {
-       "live": 21,
-       "pre": 90
-      },
-      "decision_days": 9,
-      "largest_day_share": 0.2617,
-      "se_day_clustered_odds_minus_2pct": 0.1104,
-      "mean_advertised_odds": 1.9299,
-      "resolved_stake_units": 107,
-      "profit_advertised": -1.51,
-      "profit_odds_minus_2pct": -3.5398,
-      "roi_advertised": -0.0141,
-      "roi_odds_minus_2pct": -0.0331,
-      "confirmed_hit_rate": 0.7429,
-      "expected_profit": null
-     },
-     "categories": {
-      "prospective": 59,
-      "mixed": 31,
-      "before_registration": 4,
-      "after_registration_not_operational": 14,
-      "result_known_before_decision": 0,
-      "result_time_unproven": 0
-     }
-    },
-    "at_birth": {
-     "games": 2,
-     "prob_above": 0.4536
-    },
-    "result_time_unknown": 0,
-    "game_set": "3468321c11dcd3e0",
-    "confirmation": null,
-    "validation_blocked": null,
-    "certification": null,
-    "status_changes": 1,
-    "last_change": {
-     "games": 72,
-     "from": "em observação",
-     "to": "promissora",
-     "prob_above": 0.9507,
-     "known_utc": "2026-11-26T22:05:13+00:00"
     }
    },
    {
@@ -14375,7 +14374,7 @@
      0.2233
     ],
     "prob_above_cut": 0.9803,
-    "prob_adds": 0.9949,
+    "prob_adds": 0.9947,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-14T21:34:53+00:00",
@@ -15219,7 +15218,7 @@
      0.2754
     ],
     "prob_above_cut": 0.9803,
-    "prob_adds": 0.9918,
+    "prob_adds": 0.9917,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-17T14:11:55+00:00",
@@ -15466,6 +15465,99 @@
     "last_change": null
    },
    {
+    "id": "Stake | Competição = liga & Faixa de odd = odd acima de 3,00 & Hora (UTC) = noite",
+    "family": "Stake",
+    "conditions": [
+     [
+      "Competição",
+      "liga"
+     ],
+     [
+      "Faixa de odd",
+      "odd acima de 3,00"
+     ],
+     [
+      "Hora (UTC)",
+      "noite"
+     ]
+    ],
+    "n": 33,
+    "hits": 15,
+    "hit_rate": 0.4545,
+    "break_even": 0.2359,
+    "prob_above": 0.9847,
+    "roi": 0.902,
+    "status": "em observação",
+    "tradable": true,
+    "experimental": false,
+    "expect": null,
+    "games": 27,
+    "bets": 33,
+    "edge": 0.1636,
+    "edge_ci": [
+     0.0357,
+     0.2977
+    ],
+    "prob_above_cut": 0.9817,
+    "prob_adds": 0.9877,
+    "pending_status": null,
+    "entry_status": "em observação",
+    "born_utc": "2026-11-22T20:05:01+00:00",
+    "born_verified": true,
+    "evidence_level": "exploratória",
+    "prospective": {
+     "games": 14,
+     "hits": 7.0,
+     "misses": 7.0,
+     "prob_above": 0.9328,
+     "roi": 0.3684,
+     "economics": {
+      "admitted": 26,
+      "results_confirmed": 14,
+      "wins": 7,
+      "losses": 7,
+      "voids": 0,
+      "imputed_losses": 5,
+      "pending": 7,
+      "quarantined": 0,
+      "scope": "prospective_exploratory",
+      "status": "positive_exploratory",
+      "stake_per_game": 1,
+      "phases": {
+       "live": 18,
+       "pre": 8
+      },
+      "decision_days": 9,
+      "largest_day_share": 0.1579,
+      "se_day_clustered_odds_minus_2pct": 0.5125,
+      "mean_advertised_odds": 5.1107,
+      "resolved_stake_units": 19,
+      "profit_advertised": 7.0,
+      "profit_odds_minus_2pct": 6.48,
+      "roi_advertised": 0.3684,
+      "roi_odds_minus_2pct": 0.3411,
+      "confirmed_hit_rate": 0.5,
+      "expected_profit": null
+     },
+     "categories": {
+      "prospective": 14,
+      "mixed": 2,
+      "before_registration": 3,
+      "after_registration_not_operational": 7,
+      "result_known_before_decision": 1,
+      "result_time_unproven": 0
+     }
+    },
+    "at_birth": null,
+    "result_time_unknown": null,
+    "game_set": "ee491dd422ccb180",
+    "confirmation": null,
+    "validation_blocked": null,
+    "certification": null,
+    "status_changes": 0,
+    "last_change": null
+   },
+   {
     "id": "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início",
     "family": "Stake",
     "conditions": [
@@ -15500,7 +15592,7 @@
      0.2646
     ],
     "prob_above_cut": 0.9783,
-    "prob_adds": 0.9941,
+    "prob_adds": 0.994,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-17T15:25:36+00:00",
@@ -16450,7 +16542,7 @@
      0.2263
     ],
     "prob_above_cut": 0.975,
-    "prob_adds": 0.9947,
+    "prob_adds": 0.9945,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-17T14:11:55+00:00",
@@ -16648,7 +16740,7 @@
      0.2613
     ],
     "prob_above_cut": 0.9752,
-    "prob_adds": 0.9931,
+    "prob_adds": 0.9929,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-17T19:29:11+00:00",
@@ -17299,7 +17391,7 @@
      0.2432
     ],
     "prob_above_cut": 0.97,
-    "prob_adds": 0.9933,
+    "prob_adds": 0.9932,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-15T16:02:55+00:00",
@@ -17876,7 +17968,7 @@
      0.269
     ],
     "prob_above_cut": 0.9703,
-    "prob_adds": 0.9908,
+    "prob_adds": 0.9906,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-17T21:06:47+00:00",
@@ -18158,7 +18250,7 @@
      0.2303
     ],
     "prob_above_cut": 0.968,
-    "prob_adds": 0.9895,
+    "prob_adds": 0.9893,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-14T23:20:28+00:00",
@@ -18311,99 +18403,6 @@
     "at_birth": null,
     "result_time_unknown": null,
     "game_set": "f018978f0579e52d",
-    "confirmation": null,
-    "validation_blocked": null,
-    "certification": null,
-    "status_changes": 0,
-    "last_change": null
-   },
-   {
-    "id": "Stake | Competição = liga & Faixa de odd = odd acima de 3,00 & Hora (UTC) = noite",
-    "family": "Stake",
-    "conditions": [
-     [
-      "Competição",
-      "liga"
-     ],
-     [
-      "Faixa de odd",
-      "odd acima de 3,00"
-     ],
-     [
-      "Hora (UTC)",
-      "noite"
-     ]
-    ],
-    "n": 32,
-    "hits": 14,
-    "hit_rate": 0.4375,
-    "break_even": 0.2341,
-    "prob_above": 0.9766,
-    "roi": 0.902,
-    "status": "em observação",
-    "tradable": true,
-    "experimental": false,
-    "expect": null,
-    "games": 27,
-    "bets": 32,
-    "edge": 0.1502,
-    "edge_ci": [
-     0.0234,
-     0.2838
-    ],
-    "prob_above_cut": 0.9723,
-    "prob_adds": 0.982,
-    "pending_status": null,
-    "entry_status": "em observação",
-    "born_utc": "2026-11-22T20:05:01+00:00",
-    "born_verified": true,
-    "evidence_level": "exploratória",
-    "prospective": {
-     "games": 14,
-     "hits": 7.0,
-     "misses": 7.0,
-     "prob_above": 0.9328,
-     "roi": 0.3684,
-     "economics": {
-      "admitted": 26,
-      "results_confirmed": 14,
-      "wins": 7,
-      "losses": 7,
-      "voids": 0,
-      "imputed_losses": 5,
-      "pending": 7,
-      "quarantined": 0,
-      "scope": "prospective_exploratory",
-      "status": "positive_exploratory",
-      "stake_per_game": 1,
-      "phases": {
-       "live": 18,
-       "pre": 8
-      },
-      "decision_days": 9,
-      "largest_day_share": 0.1579,
-      "se_day_clustered_odds_minus_2pct": 0.5125,
-      "mean_advertised_odds": 5.1107,
-      "resolved_stake_units": 19,
-      "profit_advertised": 7.0,
-      "profit_odds_minus_2pct": 6.48,
-      "roi_advertised": 0.3684,
-      "roi_odds_minus_2pct": 0.3411,
-      "confirmed_hit_rate": 0.5,
-      "expected_profit": null
-     },
-     "categories": {
-      "prospective": 14,
-      "mixed": 2,
-      "before_registration": 3,
-      "after_registration_not_operational": 7,
-      "result_known_before_decision": 1,
-      "result_time_unproven": 0
-     }
-    },
-    "at_birth": null,
-    "result_time_unknown": null,
-    "game_set": "ee491dd422ccb180",
     "confirmation": null,
     "validation_blocked": null,
     "certification": null,
@@ -18625,7 +18624,7 @@
      0.3067
     ],
     "prob_above_cut": 0.9693,
-    "prob_adds": 0.9877,
+    "prob_adds": 0.9876,
     "pending_status": null,
     "entry_status": "em observação",
     "born_utc": "2026-11-20T20:06:57+00:00",
@@ -18810,7 +18809,7 @@
      0.1754
     ],
     "prob_above_cut": 0.9602,
-    "prob_adds": 0.9963,
+    "prob_adds": 0.9962,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-19T10:45:38+00:00",
@@ -18911,7 +18910,7 @@
      0.3015
     ],
     "prob_above_cut": 0.9682,
-    "prob_adds": 0.989,
+    "prob_adds": 0.9889,
     "pending_status": null,
     "entry_status": "em observação",
     "born_utc": "2026-11-21T09:17:07+00:00",
@@ -19091,7 +19090,7 @@
      0.1671
     ],
     "prob_above_cut": 0.9583,
-    "prob_adds": 0.9965,
+    "prob_adds": 0.9963,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-17T08:54:49+00:00",
@@ -19284,7 +19283,7 @@
      0.215
     ],
     "prob_above_cut": 0.9628,
-    "prob_adds": 0.9929,
+    "prob_adds": 0.9928,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-17T15:25:36+00:00",
@@ -20121,7 +20120,7 @@
      0.175
     ],
     "prob_above_cut": 0.9582,
-    "prob_adds": 0.9875,
+    "prob_adds": 0.9872,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-14T21:21:51+00:00",
@@ -20549,6 +20548,104 @@
     "last_change": null
    },
    {
+    "id": "Stake | Competição = liga & Dia = dia de semana",
+    "family": "Stake",
+    "conditions": [
+     [
+      "Competição",
+      "liga"
+     ],
+     [
+      "Dia",
+      "dia de semana"
+     ]
+    ],
+    "n": 363,
+    "hits": 212,
+    "hit_rate": 0.5846,
+    "break_even": 0.5249,
+    "prob_above": 0.9722,
+    "roi": 0.2751,
+    "status": "promissora",
+    "tradable": true,
+    "experimental": false,
+    "expect": null,
+    "games": 146,
+    "bets": 363,
+    "edge": 0.0761,
+    "edge_ci": [
+     0.0109,
+     0.1397
+    ],
+    "prob_above_cut": 0.9499,
+    "prob_adds": 0.9992,
+    "pending_status": null,
+    "entry_status": "promissora",
+    "born_utc": "2026-11-18T08:17:15+00:00",
+    "born_verified": true,
+    "evidence_level": "prospetiva",
+    "prospective": {
+     "games": 82,
+     "hits": 55.4,
+     "misses": 25.83,
+     "prob_above": 0.9924,
+     "roi": -0.0867,
+     "economics": {
+      "admitted": 146,
+      "results_confirmed": 93,
+      "wins": 61,
+      "losses": 28,
+      "voids": 4,
+      "imputed_losses": 41,
+      "pending": 12,
+      "quarantined": 0,
+      "scope": "prospective_exploratory",
+      "status": "nonpositive_exploratory",
+      "stake_per_game": 1,
+      "phases": {
+       "live": 39,
+       "pre": 107
+      },
+      "decision_days": 10,
+      "largest_day_share": 0.2388,
+      "se_day_clustered_odds_minus_2pct": 0.0897,
+      "mean_advertised_odds": 1.9123,
+      "resolved_stake_units": 134,
+      "profit_advertised": -11.62,
+      "profit_odds_minus_2pct": -13.9676,
+      "roi_advertised": -0.0867,
+      "roi_odds_minus_2pct": -0.1042,
+      "confirmed_hit_rate": 0.6854,
+      "expected_profit": null
+     },
+     "categories": {
+      "prospective": 82,
+      "mixed": 31,
+      "before_registration": 2,
+      "after_registration_not_operational": 30,
+      "result_known_before_decision": 1,
+      "result_time_unproven": 0
+     }
+    },
+    "at_birth": {
+     "games": 1,
+     "prob_above": 0.617
+    },
+    "result_time_unknown": 0,
+    "game_set": "3146b1b5c712c2a9",
+    "confirmation": null,
+    "validation_blocked": null,
+    "certification": null,
+    "status_changes": 1,
+    "last_change": {
+     "games": 70,
+     "from": "em observação",
+     "to": "promissora",
+     "prob_above": 0.9618,
+     "known_utc": "2026-11-25T22:04:21+00:00"
+    }
+   },
+   {
     "id": "Polymarket | Competição = liga & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com vários tipos de sinal",
     "family": "Polymarket",
     "conditions": [
@@ -20954,7 +21051,7 @@
      0.2285
     ],
     "prob_above_cut": 0.9603,
-    "prob_adds": 0.9837,
+    "prob_adds": 0.9835,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-17T15:18:44+00:00",
@@ -21111,104 +21208,6 @@
     "certification": null,
     "status_changes": 0,
     "last_change": null
-   },
-   {
-    "id": "Stake | Competição = liga & Dia = dia de semana",
-    "family": "Stake",
-    "conditions": [
-     [
-      "Competição",
-      "liga"
-     ],
-     [
-      "Dia",
-      "dia de semana"
-     ]
-    ],
-    "n": 362,
-    "hits": 211,
-    "hit_rate": 0.5835,
-    "break_even": 0.5256,
-    "prob_above": 0.9709,
-    "roi": 0.2751,
-    "status": "promissora",
-    "tradable": true,
-    "experimental": false,
-    "expect": null,
-    "games": 146,
-    "bets": 362,
-    "edge": 0.0753,
-    "edge_ci": [
-     0.0101,
-     0.1389
-    ],
-    "prob_above_cut": 0.9478,
-    "prob_adds": 0.9992,
-    "pending_status": null,
-    "entry_status": "promissora",
-    "born_utc": "2026-11-18T08:17:15+00:00",
-    "born_verified": true,
-    "evidence_level": "prospetiva",
-    "prospective": {
-     "games": 82,
-     "hits": 55.4,
-     "misses": 25.83,
-     "prob_above": 0.9924,
-     "roi": -0.0867,
-     "economics": {
-      "admitted": 146,
-      "results_confirmed": 93,
-      "wins": 61,
-      "losses": 28,
-      "voids": 4,
-      "imputed_losses": 41,
-      "pending": 12,
-      "quarantined": 0,
-      "scope": "prospective_exploratory",
-      "status": "nonpositive_exploratory",
-      "stake_per_game": 1,
-      "phases": {
-       "live": 39,
-       "pre": 107
-      },
-      "decision_days": 10,
-      "largest_day_share": 0.2388,
-      "se_day_clustered_odds_minus_2pct": 0.0897,
-      "mean_advertised_odds": 1.9123,
-      "resolved_stake_units": 134,
-      "profit_advertised": -11.62,
-      "profit_odds_minus_2pct": -13.9676,
-      "roi_advertised": -0.0867,
-      "roi_odds_minus_2pct": -0.1042,
-      "confirmed_hit_rate": 0.6854,
-      "expected_profit": null
-     },
-     "categories": {
-      "prospective": 82,
-      "mixed": 31,
-      "before_registration": 2,
-      "after_registration_not_operational": 30,
-      "result_known_before_decision": 1,
-      "result_time_unproven": 0
-     }
-    },
-    "at_birth": {
-     "games": 1,
-     "prob_above": 0.617
-    },
-    "result_time_unknown": 0,
-    "game_set": "3146b1b5c712c2a9",
-    "confirmation": null,
-    "validation_blocked": null,
-    "certification": null,
-    "status_changes": 1,
-    "last_change": {
-     "games": 70,
-     "from": "em observação",
-     "to": "promissora",
-     "prob_above": 0.9618,
-     "known_utc": "2026-11-25T22:04:21+00:00"
-    }
    },
    {
     "id": "Polymarket | Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = sim",
@@ -21711,7 +21710,7 @@
      0.2319
     ],
     "prob_above_cut": 0.959,
-    "prob_adds": 0.9826,
+    "prob_adds": 0.9823,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-14T22:06:13+00:00",
@@ -21901,7 +21900,7 @@
      0.3386
     ],
     "prob_above_cut": 0.9623,
-    "prob_adds": 0.9885,
+    "prob_adds": 0.9884,
     "pending_status": null,
     "entry_status": "em observação",
     "born_utc": "2026-11-18T22:46:07+00:00",
@@ -22358,7 +22357,7 @@
      0.2783
     ],
     "prob_above_cut": 0.9601,
-    "prob_adds": 0.9831,
+    "prob_adds": 0.9829,
     "pending_status": null,
     "entry_status": "em observação",
     "born_utc": "2026-11-20T15:37:10+00:00",
@@ -22741,7 +22740,7 @@
      0.2488
     ],
     "prob_above_cut": 0.9567,
-    "prob_adds": 0.9892,
+    "prob_adds": 0.9891,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-17T09:32:10+00:00",
@@ -22843,7 +22842,7 @@
      0.2627
     ],
     "prob_above_cut": 0.9586,
-    "prob_adds": 0.9858,
+    "prob_adds": 0.9857,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-17T22:16:11+00:00",
@@ -23129,7 +23128,7 @@
      0.1961
     ],
     "prob_above_cut": 0.9524,
-    "prob_adds": 0.9914,
+    "prob_adds": 0.9912,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-16T00:55:41+00:00",
@@ -23424,7 +23423,7 @@
      0.3518
     ],
     "prob_above_cut": 0.9609,
-    "prob_adds": 0.9874,
+    "prob_adds": 0.9873,
     "pending_status": null,
     "entry_status": "em observação",
     "born_utc": "2026-11-19T23:46:31+00:00",
@@ -23697,7 +23696,7 @@
      0.2512
     ],
     "prob_above_cut": 0.9572,
-    "prob_adds": 0.9845,
+    "prob_adds": 0.9843,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-15T20:30:28+00:00",
@@ -24267,7 +24266,7 @@
      0.2855
     ],
     "prob_above_cut": 0.9575,
-    "prob_adds": 0.9834,
+    "prob_adds": 0.9832,
     "pending_status": null,
     "entry_status": "em observação",
     "born_utc": "2026-11-17T18:23:17+00:00",
@@ -24360,7 +24359,7 @@
      0.2097
     ],
     "prob_above_cut": 0.9511,
-    "prob_adds": 0.9924,
+    "prob_adds": 0.9923,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-17T13:15:24+00:00",
@@ -24462,7 +24461,7 @@
      0.1821
     ],
     "prob_above_cut": 0.9509,
-    "prob_adds": 0.9826,
+    "prob_adds": 0.9822,
     "pending_status": null,
     "entry_status": "promissora",
     "born_utc": "2026-11-14T20:05:51+00:00",
@@ -24564,7 +24563,7 @@
      0.3182
     ],
     "prob_above_cut": 0.9577,
-    "prob_adds": 0.9878,
+    "prob_adds": 0.9877,
     "pending_status": null,
     "entry_status": "em observação",
     "born_utc": "2026-11-19T09:10:30+00:00",
@@ -24656,7 +24655,7 @@
      0.2594
     ],
     "prob_above_cut": 0.9543,
-    "prob_adds": 0.988,
+    "prob_adds": 0.9879,
     "pending_status": null,
     "entry_status": "em observação",
     "born_utc": "2026-11-19T09:32:32+00:00",
@@ -24938,7 +24937,7 @@
      0.323
     ],
     "prob_above_cut": 0.9566,
-    "prob_adds": 0.9863,
+    "prob_adds": 0.9861,
     "pending_status": null,
     "entry_status": "em observação",
     "born_utc": "2026-11-19T23:46:31+00:00",
@@ -25180,6 +25179,104 @@
     "certification": null,
     "status_changes": 0,
     "last_change": null
+   },
+   {
+    "id": "Stake | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal",
+    "family": "Stake",
+    "conditions": [
+     [
+      "Dia",
+      "dia de semana"
+     ],
+     [
+      "Outros sinais no mesmo jogo",
+      "jogo com vários tipos de sinal"
+     ]
+    ],
+    "n": 362,
+    "hits": 209,
+    "hit_rate": 0.5787,
+    "break_even": 0.5169,
+    "prob_above": 0.9644,
+    "roi": 0.2986,
+    "status": "promissora",
+    "tradable": false,
+    "experimental": false,
+    "expect": null,
+    "games": 135,
+    "bets": 362,
+    "edge": 0.0746,
+    "edge_ci": [
+     0.0067,
+     0.1407
+    ],
+    "prob_above_cut": 0.9389,
+    "prob_adds": 0.9983,
+    "pending_status": null,
+    "entry_status": "promissora",
+    "born_utc": "2026-11-14T11:33:14+00:00",
+    "born_verified": true,
+    "evidence_level": "prospetiva",
+    "prospective": {
+     "games": 77,
+     "hits": 51.57,
+     "misses": 24.67,
+     "prob_above": 0.9901,
+     "roi": -0.0605,
+     "economics": {
+      "admitted": 138,
+      "results_confirmed": 88,
+      "wins": 62,
+      "losses": 23,
+      "voids": 3,
+      "imputed_losses": 43,
+      "pending": 7,
+      "quarantined": 0,
+      "scope": "prospective_exploratory",
+      "status": "nonpositive_exploratory",
+      "stake_per_game": 1,
+      "phases": {
+       "live": 33,
+       "pre": 105
+      },
+      "decision_days": 12,
+      "largest_day_share": 0.2137,
+      "se_day_clustered_odds_minus_2pct": 0.0881,
+      "mean_advertised_odds": 1.9287,
+      "resolved_stake_units": 131,
+      "profit_advertised": -7.93,
+      "profit_odds_minus_2pct": -10.3114,
+      "roi_advertised": -0.0605,
+      "roi_odds_minus_2pct": -0.0787,
+      "confirmed_hit_rate": 0.7294,
+      "expected_profit": null
+     },
+     "categories": {
+      "prospective": 77,
+      "mixed": 35,
+      "before_registration": 4,
+      "after_registration_not_operational": 19,
+      "result_known_before_decision": 0,
+      "result_time_unproven": 0
+     }
+    },
+    "at_birth": {
+     "games": 4,
+     "prob_above": 0.1386
+    },
+    "result_time_unknown": 0,
+    "game_set": "6fa3aa523f2b56f2",
+    "confirmation": null,
+    "validation_blocked": null,
+    "certification": null,
+    "status_changes": 1,
+    "last_change": {
+     "games": 105,
+     "from": "em observação",
+     "to": "promissora",
+     "prob_above": 0.9553,
+     "known_utc": "2026-11-27T19:55:37+00:00"
+    }
    },
    {
     "id": "Polymarket | Competição = liga & Marcador no momento = diferença de 2 ou mais golos",
@@ -25450,96 +25547,6 @@
     "certification": null,
     "status_changes": 0,
     "last_change": null
-   },
-   {
-    "id": "Polymarket | Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais",
-    "family": "Polymarket",
-    "conditions": [
-     [
-      "Marcador no momento",
-      "diferença de 2 ou mais golos"
-     ],
-     [
-      "Sinal anterior de outro tipo no mesmo jogo",
-      "sim"
-     ],
-     [
-      "Valor da aposta",
-      "10 mil $ ou mais"
-     ]
-    ],
-    "n": 12,
-    "hits": 11,
-    "hit_rate": 0.9167,
-    "break_even": 0.5797,
-    "prob_above": 0.9628,
-    "roi": 0.581,
-    "status": "em observação",
-    "tradable": true,
-    "experimental": false,
-    "expect": null,
-    "games": 10,
-    "bets": 12,
-    "edge": 0.1821,
-    "edge_ci": [
-     0.0161,
-     0.3171
-    ],
-    "prob_above_cut": 0.9536,
-    "prob_adds": 0.9812,
-    "pending_status": null,
-    "entry_status": "em observação",
-    "born_utc": "2026-11-30T15:45:03+00:00",
-    "born_verified": true,
-    "evidence_level": "exploratória",
-    "prospective": {
-     "games": 0,
-     "hits": 0.0,
-     "misses": 0.0,
-     "prob_above": null,
-     "roi": null,
-     "economics": {
-      "admitted": 0,
-      "results_confirmed": 0,
-      "wins": 0,
-      "losses": 0,
-      "voids": 0,
-      "imputed_losses": 0,
-      "pending": 0,
-      "quarantined": 0,
-      "scope": "prospective_exploratory",
-      "status": "insufficient",
-      "stake_per_game": 1,
-      "phases": {},
-      "decision_days": 0,
-      "largest_day_share": null,
-      "se_day_clustered_odds_minus_2pct": null,
-      "mean_advertised_odds": null,
-      "resolved_stake_units": 0,
-      "profit_advertised": 0,
-      "profit_odds_minus_2pct": 0,
-      "roi_advertised": null,
-      "roi_odds_minus_2pct": null,
-      "confirmed_hit_rate": null,
-      "expected_profit": null
-     },
-     "categories": {
-      "prospective": 0,
-      "mixed": 0,
-      "before_registration": 10,
-      "after_registration_not_operational": 0,
-      "result_known_before_decision": 0,
-      "result_time_unproven": 0
-     }
-    },
-    "at_birth": null,
-    "result_time_unknown": null,
-    "game_set": "1d30fd957c78ad86",
-    "confirmation": null,
-    "validation_blocked": null,
-    "certification": null,
-    "status_changes": 0,
-    "last_change": null
    }
   ],
   "status_list": {
@@ -25555,9 +25562,9 @@
    "Polymarket | Dia = fim de semana & Momento = durante o jogo & Número de apostas = várias": "promissora",
    "Stake | Marcador no momento = empatado & Número de apostas = uma & Valor da aposta = menos de 10 mil $": "promissora",
    "Stake | Dia = dia de semana & Momento do aviso = antes do início & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
+   "Stake | Competição = liga & Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
    "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
    "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": "promissora",
-   "Stake | Competição = liga & Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
    "Jogo aberto | Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
    "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite": "promissora",
    "Polymarket | Competição = liga & Minuto = 61 em diante": "promissora",
@@ -25583,9 +25590,9 @@
    "Stake | Dia = dia de semana & Momento do aviso = antes do início": "promissora",
    "Stake | Dia = dia de semana & Momento do aviso = antes do início & Valor da aposta = menos de 10 mil $": "promissora",
    "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
+   "Stake | Competição = liga & Dia = dia de semana": "promissora",
    "Polymarket | Competição = liga & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
    "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": "promissora",
-   "Stake | Competição = liga & Dia = dia de semana": "promissora",
    "Polymarket | Golos até ao sinal = 3 ou mais": "promissora",
    "Polymarket | Hora (UTC) = tarde & Momento = durante o jogo & Número de apostas = várias": "promissora",
    "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": "promissora",
@@ -25607,16 +25614,16 @@
    "Polymarket | Competição = liga & Momento = durante o jogo": "promissora",
    "Polymarket | Competição = liga & Minuto = 61 em diante & Quota de mercado = menos de 80 %": "promissora",
    "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos": "promissora",
+   "Stake | Dia = dia de semana & Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
    "Polymarket | Momento = durante o jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": "promissora",
    "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = durante o jogo & Número de apostas = várias": "promissora",
    "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = sim": "promissora",
+   "Stake | Dia = dia de semana & Mercado = outros mercados & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
    "Stake | Dia = dia de semana & Número de apostas = uma & Valor da aposta = menos de 10 mil $": "promissora",
    "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
    "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Minuto = 31 a 60 & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
-   "Stake | Dia = dia de semana & Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
    "Stake | Dia = dia de semana & Momento do aviso = antes do início & Número de apostas = uma": "promissora",
    "Betfair | Faixa de odd = odd 2,00 a 3,00 & Quota depois do sinal = subiu": "promissora",
-   "Stake | Dia = dia de semana & Mercado = outros mercados & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
    "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Mercado = outros mercados": "promissora",
    "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": "promissora",
    "Polymarket | Competição = liga & Número de apostas = várias & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
@@ -25630,6 +25637,7 @@
    "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
    "Stake | Dia = dia de semana & Valor da aposta = menos de 10 mil $": "promissora",
    "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos) & Número de apostas = várias": "promissora",
+   "Stake | Competição = liga & Dia = dia de semana & Mercado = outros mercados": "promissora",
    "Stake | Competição = liga & Dia = dia de semana & Valor da aposta = menos de 10 mil $": "promissora",
    "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite": "promissora",
    "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
@@ -25637,39 +25645,38 @@
    "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": "promissora",
    "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
    "Polymarket | Minuto = 61 em diante & Valor da aposta = menos de 10 mil $": "promissora",
-   "Stake | Competição = liga & Dia = dia de semana & Mercado = outros mercados": "promissora",
+   "Stake | Faixa de odd = odd acima de 3,00 & Hora (UTC) = noite & Mercado = outros mercados": "promissora",
    "Stake | Dia = dia de semana & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": "promissora",
    "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Momento = durante o jogo": "promissora",
    "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": "promissora",
+   "Stake | Dia = dia de semana & Mercado = outros mercados & Número de apostas = uma": "promissora",
    "Stake | Competição = liga & Dia = dia de semana & Hora (UTC) = tarde": "promissora",
+   "Stake | Dia = dia de semana & Mercado = outros mercados": "promissora",
+   "Stake | Dia = dia de semana": "promissora",
    "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos) & Quota de mercado = menos de 80 %": "promissora",
    "Stake | Faixa de odd = odd 2,00 a 3,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
-   "Stake | Dia = dia de semana & Mercado = outros mercados": "promissora",
    "Stake | Competição = liga & Dia = dia de semana & Mercado = golos (total asiático)": "promissora",
-   "Stake | Dia = dia de semana & Mercado = outros mercados & Número de apostas = uma": "promissora",
-   "Stake | Dia = dia de semana": "promissora",
    "Polymarket | Hora (UTC) = noite & Número de apostas = uma & Quota de mercado = menos de 80 %": "promissora",
    "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": "promissora",
    "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = sim": "promissora",
    "Stake | Hora (UTC) = noite & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": "promissora",
    "Stake | Competição = liga & Dia = dia de semana & Golos até ao sinal = 1 ou 2": "promissora",
    "Polymarket | Mercado = golos (mais/menos) & Número de apostas = várias & Quota de mercado = menos de 80 % & Valor da aposta = menos de 10 mil $": "promissora",
-   "Polymarket | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00 & Quota de mercado = 80 % ou mais": "promissora",
    "Stake | Competição = liga & Dia = dia de semana & Número de apostas = uma": "promissora",
+   "Polymarket | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00 & Quota de mercado = 80 % ou mais": "promissora",
    "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = sim & Tamanho do mercado = 10 mil $ ou mais": "promissora",
    "Polymarket | Hora (UTC) = noite & Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
    "Stake | Competição = liga & Mercado = golos (total asiático) & Momento do aviso = antes do início": "promissora",
-   "Stake | Faixa de odd = odd acima de 3,00 & Hora (UTC) = noite & Mercado = outros mercados": "promissora",
    "Stake | Faixa de odd = odd 2,00 a 3,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
    "Stake | Faixa de odd = odd 2,00 a 3,00": "promissora",
    "Stake | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
    "Stake | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
    "Stake | Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
+   "Stake | Dia = dia de semana & Número de apostas = uma": "promissora",
    "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": "promissora",
    "Stake | Dia = dia de semana & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
    "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": "promissora",
    "Stake | Dia = dia de semana & Mercado = golos (total asiático) & Valor da aposta = menos de 10 mil $": "promissora",
-   "Stake | Dia = dia de semana & Número de apostas = uma": "promissora",
    "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Valor da aposta = menos de 10 mil $": "promissora",
    "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
    "Stake | Momento do aviso = antes do início & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
@@ -25913,11 +25920,10 @@
    "Betfair | Antecedência = mais de 60 min & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
    "Polymarket | Hora (UTC) = noite & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
    "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
-   "Stake | Mercado = outros mercados & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": "abandonada",
    "Betfair | Dia = dia de semana & Momento = antes do jogo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
    "Betfair | Momento = antes do jogo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+   "Stake | Dia = dia de semana & Hora (UTC) = noite & Valor da aposta = 10 mil $ ou mais": "abandonada",
    "Polymarket | Competição = liga & Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais": "abandonada",
-   "Stake | Momento do aviso = mais de 45 min depois do início & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": "abandonada",
    "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
    "Betfair | Odd depois do sinal = subiu & Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
    "Stake | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = noite": "abandonada",
@@ -25948,6 +25954,7 @@
    "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": "abandonada",
    "Polymarket | Faixa de odd = odd acima de 3,00 & Mercado = outro mercado & Quota de mercado = menos de 80 %": "abandonada",
    "Stake | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = nenhum": "abandonada",
+   "Stake | Momento do aviso = mais de 45 min depois do início & Valor da aposta = 10 mil $ ou mais": "abandonada",
    "Polymarket | Momento = antes do jogo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
    "Jogo aberto | Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado": "abandonada",
    "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = 80 % ou mais & Valor da aposta = menos de 10 mil $": "abandonada",
@@ -25963,7 +25970,6 @@
    "Stake | Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado": "abandonada",
    "Polymarket | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
    "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais": "abandonada",
-   "Stake | Dia = dia de semana & Hora (UTC) = noite & Valor da aposta = 10 mil $ ou mais": "abandonada",
    "Stake | Dia = fim de semana & Momento do aviso = mais de 45 min depois do início": "abandonada",
    "Jogo aberto | Golos em falta para ganhar = até 1 golo & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
    "Jogo aberto | Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
@@ -25997,6 +26003,7 @@
    "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": "abandonada",
    "Polymarket | Mercado = golos (mais/menos) & Momento = antes do jogo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
    "Betfair | Hora (UTC) = noite & Momento = antes do jogo & Volume na seleção = menos de 10 mil $": "abandonada",
+   "Stake | Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
    "Stake | Hora (UTC) = tarde & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": "abandonada",
    "Jogo aberto | Dia = fim de semana & Marcador no momento = empatado": "abandonada",
    "Jogo aberto | Golos em falta para ganhar = até 1 golo & Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
@@ -26008,8 +26015,6 @@
    "Stake | Mercado = outros mercados & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
    "Jogo aberto | Golos até ao sinal = 1 ou 2 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
    "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
-   "Stake | Momento do aviso = mais de 45 min depois do início & Valor da aposta = 10 mil $ ou mais": "abandonada",
-   "Stake | Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
    "Forma de golos | Competição = liga & Hora (UTC) = tarde & Parte do jogo = 2.ª parte": "abandonada",
    "Jogo aberto | Dia = fim de semana & Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado": "abandonada",
    "Polymarket | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Quota de mercado = 80 % ou mais": "abandonada",
@@ -26118,6 +26123,7 @@
    "Polymarket | Momento = antes do jogo & Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais": "abandonada",
    "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
    "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
+   "Stake | Mercado = outros mercados & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
    "Polymarket | Hora (UTC) = noite & Momento = antes do jogo & Quota de mercado = 80 % ou mais": "abandonada",
    "Stake | Dia = fim de semana & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
    "Betfair | Antecedência = mais de 60 min & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Tamanho do mercado = menos de 10 mil $": "abandonada",
@@ -26134,10 +26140,10 @@
    "Polymarket | Competição = liga & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
    "Polymarket | Dia = dia de semana & Quota de mercado = 80 % ou mais & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
    "Stake | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
-   "Stake | Mercado = outros mercados & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
    "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
    "Jogo aberto | Dia = fim de semana & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": "abandonada",
    "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min & Volume na seleção = menos de 10 mil $": "abandonada",
+   "Stake | Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": "abandonada",
    "Stake | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = outros mercados": "abandonada",
    "Jogo aberto | Competição = liga & Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado": "abandonada",
    "Stake | Marcador no momento = empatado & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": "abandonada",
@@ -26151,7 +26157,6 @@
    "Jogo aberto | Dia = fim de semana & Golos até ao sinal = 1 ou 2 & Hora (UTC) = tarde": "abandonada",
    "Jogo aberto | Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
    "Polymarket | Momento = antes do jogo & Número de apostas = uma & Quota de mercado = menos de 80 %": "abandonada",
-   "Stake | Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": "abandonada",
    "Betfair | Dia = dia de semana & Odd depois do sinal = subiu & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
    "Stake | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = nenhum & Valor da aposta = 10 mil $ ou mais": "abandonada",
    "Jogo aberto | Competição = liga & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
@@ -26167,7 +26172,9 @@
    "Stake | Competição = liga & Dia = fim de semana & Golos até ao sinal = 1 ou 2": "abandonada",
    "Jogo aberto | Competição = liga & Dia = dia de semana & Minuto = 61 em diante": "abandonada",
    "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos) & Quota de mercado = menos de 80 %": "abandonada",
+   "Stake | Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
    "Polymarket | Mercado = golos (mais/menos) & Número de apostas = uma & Quota de mercado = 80 % ou mais": "abandonada",
+   "Stake | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
    "Stake | Dia = fim de semana & Golos até ao sinal = 1 ou 2 & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
    "Betfair | Competição = liga & Faixa de odd = odd acima de 3,00 & Quota de mercado = menos de 80 %": "abandonada",
    "Polymarket | Momento = antes do jogo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
@@ -26184,9 +26191,7 @@
    "Polymarket | Dia = dia de semana & Momento = antes do jogo": "abandonada",
    "Stake | Competição = liga & Dia = fim de semana & Momento do aviso = mais de 45 min depois do início": "abandonada",
    "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = 10 mil $ ou mais": "abandonada",
-   "Stake | Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
    "Stake | Competição = liga & Dia = fim de semana & Marcador no momento = diferença de 1 golo": "abandonada",
-   "Stake | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
    "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
    "Polymarket | Dia = dia de semana & Momento = antes do jogo & Quota de mercado = 80 % ou mais": "abandonada",
    "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -26228,6 +26233,7 @@
    "Polymarket | Dia = dia de semana & Momento = antes do jogo & Número de apostas = uma": "abandonada",
    "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo & Valor da aposta = menos de 10 mil $": "abandonada",
    "Jogo aberto | Dia = fim de semana & Golos até ao sinal = 1 ou 2 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
+   "Stake | Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
    "Polymarket | Hora (UTC) = tarde & Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
    "Betfair | Odd depois do sinal = subiu & Quota de mercado = 80 % ou mais": "abandonada",
    "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -26239,7 +26245,6 @@
    "Polymarket | Dia = dia de semana & Mercado = golos (mais/menos) & Momento = antes do jogo": "abandonada",
    "Jogo aberto | Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
    "Polymarket | Mercado = golos (mais/menos) & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
-   "Stake | Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
    "Polymarket | Hora (UTC) = noite & Quota de mercado = 80 % ou mais & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
    "Stake | Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
    "Betfair | Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -26921,7 +26926,7 @@
      0.0472
     ],
     "prob_above_cut": 0.1685,
-    "prob_adds": 0.332,
+    "prob_adds": 0.3299,
     "id": "Stake | Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = menos de 10 mil $",
     "family": "Stake",
     "conditions": [
@@ -27486,7 +27491,7 @@
      0.2473
     ],
     "prob_above_cut": 0.6382,
-    "prob_adds": 0.6932,
+    "prob_adds": 0.6915,
     "id": "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Mercado = outros mercados & Número de apostas = várias",
     "family": "Stake",
     "conditions": [
@@ -28203,7 +28208,7 @@
      0.2431
     ],
     "prob_above_cut": 0.8768,
-    "prob_adds": 0.9436,
+    "prob_adds": 0.9427,
     "id": "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Número de apostas = uma",
     "family": "Stake",
     "conditions": [
@@ -28869,7 +28874,7 @@
      0.1049
     ],
     "prob_above_cut": 0.3162,
-    "prob_adds": 0.5,
+    "prob_adds": 0.4981,
     "id": "Stake | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = noite & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não",
     "family": "Stake",
     "conditions": [
@@ -29347,7 +29352,7 @@
      0.0085
     ],
     "prob_above_cut": 0.0465,
-    "prob_adds": 0.0895,
+    "prob_adds": 0.0889,
     "id": "Stake | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $",
     "family": "Stake",
     "conditions": [
@@ -29593,18 +29598,18 @@
      {
       "id": "Stake | Competição = liga & Dia = dia de semana",
       "status": "promissora",
-      "n": 362,
+      "n": 363,
       "games": 146,
-      "hit_rate": 0.5835,
-      "prob_above": 0.9709,
-      "edge": 0.0753,
+      "hit_rate": 0.5846,
+      "prob_above": 0.9722,
+      "edge": 0.0761,
       "edge_ci": [
-       0.0101,
-       0.1389
+       0.0109,
+       0.1397
       ],
-      "prob_above_cut": 0.9478,
-      "prudent_rate": 0.6111,
-      "break_even": 0.5256,
+      "prob_above_cut": 0.9499,
+      "prudent_rate": 0.6118,
+      "break_even": 0.5249,
       "certified": false
      },
      {
@@ -29727,6 +29732,23 @@
       "certified": false
      },
      {
+      "id": "Stake | Competição = liga & Dia = dia de semana & Mercado = outros mercados",
+      "status": "promissora",
+      "n": 215,
+      "games": 103,
+      "hit_rate": 0.5667,
+      "prob_above": 0.9422,
+      "edge": 0.0738,
+      "edge_ci": [
+       -0.0034,
+       0.1491
+      ],
+      "prob_above_cut": 0.9119,
+      "prudent_rate": 0.5878,
+      "break_even": 0.5075,
+      "certified": false
+     },
+     {
       "id": "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite",
       "status": "promissora",
       "n": 71,
@@ -29761,23 +29783,6 @@
       "certified": false
      },
      {
-      "id": "Stake | Competição = liga & Dia = dia de semana & Mercado = outros mercados",
-      "status": "promissora",
-      "n": 214,
-      "games": 103,
-      "hit_rate": 0.5647,
-      "prob_above": 0.9391,
-      "edge": 0.0725,
-      "edge_ci": [
-       -0.0046,
-       0.1479
-      ],
-      "prob_above_cut": 0.9077,
-      "prudent_rate": 0.5867,
-      "break_even": 0.5085,
-      "certified": false
-     },
-     {
       "id": "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma",
       "status": "promissora",
       "n": 136,
@@ -29795,54 +29800,54 @@
       "certified": false
      },
      {
-      "id": "Stake | Dia = dia de semana & Mercado = outros mercados",
+      "id": "Stake | Dia = dia de semana & Mercado = outros mercados & Número de apostas = uma",
       "status": "promissora",
-      "n": 250,
-      "games": 122,
-      "hit_rate": 0.5553,
-      "prob_above": 0.9319,
-      "edge": 0.0647,
+      "n": 190,
+      "games": 104,
+      "hit_rate": 0.557,
+      "prob_above": 0.9363,
+      "edge": 0.0713,
       "edge_ci": [
-       -0.0068,
-       0.1349
+       -0.0057,
+       0.1467
       ],
-      "prob_above_cut": 0.8949,
-      "prudent_rate": 0.5748,
-      "break_even": 0.4985,
+      "prob_above_cut": 0.9042,
+      "prudent_rate": 0.5763,
+      "break_even": 0.4934,
       "certified": false
      },
      {
-      "id": "Stake | Dia = dia de semana & Mercado = outros mercados & Número de apostas = uma",
+      "id": "Stake | Dia = dia de semana & Mercado = outros mercados",
       "status": "promissora",
-      "n": 189,
-      "games": 104,
-      "hit_rate": 0.5547,
-      "prob_above": 0.9318,
-      "edge": 0.0696,
+      "n": 251,
+      "games": 122,
+      "hit_rate": 0.5571,
+      "prob_above": 0.935,
+      "edge": 0.0657,
       "edge_ci": [
-       -0.0074,
-       0.1451
+       -0.0057,
+       0.1359
       ],
-      "prob_above_cut": 0.8981,
-      "prudent_rate": 0.5749,
-      "break_even": 0.4945,
+      "prob_above_cut": 0.8992,
+      "prudent_rate": 0.5757,
+      "break_even": 0.4977,
       "certified": false
      },
      {
       "id": "Stake | Dia = dia de semana",
       "status": "promissora",
-      "n": 436,
+      "n": 437,
       "games": 187,
-      "hit_rate": 0.5739,
-      "prob_above": 0.9315,
-      "edge": 0.0527,
+      "hit_rate": 0.5749,
+      "prob_above": 0.9339,
+      "edge": 0.0534,
       "edge_ci": [
-       -0.0057,
-       0.1101
+       -0.005,
+       0.1107
       ],
-      "prob_above_cut": 0.8812,
-      "prudent_rate": 0.5916,
-      "break_even": 0.5231,
+      "prob_above_cut": 0.8847,
+      "prudent_rate": 0.5922,
+      "break_even": 0.5226,
       "certified": false
      },
      {
@@ -29865,18 +29870,18 @@
      {
       "id": "Stake | Competição = liga & Dia = dia de semana & Número de apostas = uma",
       "status": "promissora",
-      "n": 281,
+      "n": 282,
       "games": 129,
-      "hit_rate": 0.5761,
-      "prob_above": 0.9198,
-      "edge": 0.0593,
+      "hit_rate": 0.5776,
+      "prob_above": 0.9245,
+      "edge": 0.0606,
       "edge_ci": [
-       -0.0103,
-       0.1273
+       -0.009,
+       0.1286
       ],
-      "prob_above_cut": 0.8747,
-      "prudent_rate": 0.5948,
-      "break_even": 0.5264,
+      "prob_above_cut": 0.8812,
+      "prudent_rate": 0.596,
+      "break_even": 0.5256,
       "certified": false
      },
      {
@@ -29894,6 +29899,23 @@
       "prob_above_cut": 0.8731,
       "prudent_rate": 0.5131,
       "break_even": 0.454,
+      "certified": false
+     },
+     {
+      "id": "Stake | Dia = dia de semana & Número de apostas = uma",
+      "status": "promissora",
+      "n": 342,
+      "games": 162,
+      "hit_rate": 0.5699,
+      "prob_above": 0.9092,
+      "edge": 0.0508,
+      "edge_ci": [
+       -0.0119,
+       0.1124
+      ],
+      "prob_above_cut": 0.8536,
+      "prudent_rate": 0.5863,
+      "break_even": 0.5204,
       "certified": false
      },
      {
@@ -29928,23 +29950,6 @@
       "prob_above_cut": 0.8801,
       "prudent_rate": 0.5262,
       "break_even": 0.4393,
-      "certified": false
-     },
-     {
-      "id": "Stake | Dia = dia de semana & Número de apostas = uma",
-      "status": "promissora",
-      "n": 341,
-      "games": 162,
-      "hit_rate": 0.5687,
-      "prob_above": 0.9044,
-      "edge": 0.0497,
-      "edge_ci": [
-       -0.013,
-       0.1113
-      ],
-      "prob_above_cut": 0.8469,
-      "prudent_rate": 0.5853,
-      "break_even": 0.5211,
       "certified": false
      },
      {
@@ -130928,16 +130933,16 @@
      ],
      "expect": null,
      "games": 146,
-     "n": 362,
+     "n": 363,
      "roi": 0.2751,
      "game_roi": 0.2751,
      "game_roi_cut": 0.2504,
-     "prob_above": 0.9709,
-     "prob_above_cut": 0.9478,
-     "edge": 0.0753,
+     "prob_above": 0.9722,
+     "prob_above_cut": 0.9499,
+     "edge": 0.0761,
      "edge_ci": [
-      0.0101,
-      0.1389
+      0.0109,
+      0.1397
      ],
      "prospective_games": 82,
      "born_utc": "2026-11-18T08:17:15+00:00",
@@ -131541,16 +131546,16 @@
      ],
      "expect": null,
      "games": 103,
-     "n": 214,
+     "n": 215,
      "roi": 0.1821,
      "game_roi": 0.1821,
      "game_roi_cut": 0.1588,
-     "prob_above": 0.9391,
-     "prob_above_cut": 0.9077,
-     "edge": 0.0725,
+     "prob_above": 0.9422,
+     "prob_above_cut": 0.9119,
+     "edge": 0.0738,
      "edge_ci": [
-      -0.0046,
-      0.1479
+      -0.0034,
+      0.1491
      ],
      "prospective_games": 60,
      "born_utc": "2026-11-18T19:03:43+00:00",
@@ -131827,16 +131832,16 @@
      ],
      "expect": null,
      "games": 129,
-     "n": 281,
+     "n": 282,
      "roi": 0.2347,
      "game_roi": 0.2347,
      "game_roi_cut": 0.2109,
-     "prob_above": 0.9198,
-     "prob_above_cut": 0.8747,
-     "edge": 0.0593,
+     "prob_above": 0.9245,
+     "prob_above_cut": 0.8812,
+     "edge": 0.0606,
      "edge_ci": [
-      -0.0103,
-      0.1273
+      -0.009,
+      0.1286
      ],
      "prospective_games": 76,
      "born_utc": "2026-11-18T19:03:43+00:00",
@@ -132002,16 +132007,16 @@
      ],
      "expect": null,
      "games": 108,
-     "n": 305,
+     "n": 306,
      "roi": 0.3846,
      "game_roi": 0.3846,
      "game_roi_cut": 0.3578,
-     "prob_above": 0.9877,
-     "prob_above_cut": 0.9781,
-     "edge": 0.1027,
+     "prob_above": 0.9885,
+     "prob_above_cut": 0.9793,
+     "edge": 0.1038,
      "edge_ci": [
-      0.0282,
-      0.1746
+      0.0293,
+      0.1756
      ],
      "prospective_games": 59,
      "born_utc": "2026-11-18T22:53:07+00:00",
@@ -138705,16 +138710,16 @@
      ],
      "expect": null,
      "games": 229,
-     "n": 462,
+     "n": 463,
      "roi": -0.0798,
      "game_roi": -0.0798,
      "game_roi_cut": -0.0978,
-     "prob_above": 0.1642,
-     "prob_above_cut": 0.0972,
-     "edge": -0.0317,
+     "prob_above": 0.1686,
+     "prob_above_cut": 0.1003,
+     "edge": -0.0311,
      "edge_ci": [
-      -0.0848,
-      0.0216
+      -0.0842,
+      0.0222
      ],
      "prospective_games": 147,
      "born_utc": "2026-11-14T20:05:51+00:00",
@@ -139138,16 +139143,16 @@
      ],
      "expect": null,
      "games": 200,
-     "n": 346,
+     "n": 347,
      "roi": -0.0481,
      "game_roi": -0.0481,
      "game_roi_cut": -0.067,
-     "prob_above": 0.304,
-     "prob_above_cut": 0.2093,
-     "edge": -0.0177,
+     "prob_above": 0.3131,
+     "prob_above_cut": 0.2167,
+     "edge": -0.0168,
      "edge_ci": [
-      -0.0745,
-      0.0392
+      -0.0736,
+      0.0401
      ],
      "prospective_games": 132,
      "born_utc": "2026-11-14T22:06:13+00:00",
@@ -139384,16 +139389,16 @@
      ],
      "expect": null,
      "games": 183,
-     "n": 406,
+     "n": 407,
      "roi": 0.0012,
      "game_roi": 0.0012,
      "game_roi_cut": -0.0183,
-     "prob_above": 0.3086,
-     "prob_above_cut": 0.2148,
-     "edge": -0.0181,
+     "prob_above": 0.3156,
+     "prob_above_cut": 0.2206,
+     "edge": -0.0173,
      "edge_ci": [
-      -0.0773,
-      0.0413
+      -0.0766,
+      0.042
      ],
      "prospective_games": 118,
      "born_utc": "2026-11-15T08:20:35+00:00",
@@ -139613,16 +139618,16 @@
      ],
      "expect": null,
      "games": 150,
-     "n": 338,
+     "n": 339,
      "roi": -0.0494,
      "game_roi": -0.0494,
      "game_roi_cut": -0.0682,
-     "prob_above": 0.2224,
-     "prob_above_cut": 0.1522,
-     "edge": -0.0303,
+     "prob_above": 0.2289,
+     "prob_above_cut": 0.1574,
+     "edge": -0.0294,
      "edge_ci": [
-      -0.0952,
-      0.0349
+      -0.0944,
+      0.0358
      ],
      "prospective_games": 90,
      "born_utc": "2026-11-19T15:27:55+00:00",
@@ -140850,16 +140855,16 @@
      ],
      "expect": null,
      "games": 275,
-     "n": 537,
+     "n": 538,
      "roi": 0.0224,
      "game_roi": 0.0224,
      "game_roi_cut": 0.0026,
-     "prob_above": 0.2886,
-     "prob_above_cut": 0.1805,
-     "edge": -0.0166,
+     "prob_above": 0.2962,
+     "prob_above_cut": 0.1864,
+     "edge": -0.016,
      "edge_ci": [
-      -0.0656,
-      0.0323
+      -0.065,
+      0.033
      ],
      "prospective_games": 175,
      "born_utc": "2026-11-14T22:06:13+00:00",
@@ -141286,16 +141291,16 @@
      ],
      "expect": null,
      "games": 206,
-     "n": 446,
+     "n": 447,
      "roi": 0.1176,
      "game_roi": 0.1176,
      "game_roi_cut": 0.096,
-     "prob_above": 0.6052,
-     "prob_above_cut": 0.4827,
-     "edge": 0.0091,
+     "prob_above": 0.6149,
+     "prob_above_cut": 0.4929,
+     "edge": 0.0099,
      "edge_ci": [
-      -0.0473,
-      0.0651
+      -0.0464,
+      0.0659
      ],
      "prospective_games": 135,
      "born_utc": "2026-11-15T14:07:56+00:00",
@@ -141538,16 +141543,16 @@
      ],
      "expect": null,
      "games": 162,
-     "n": 339,
+     "n": 340,
      "roi": 0.043,
      "game_roi": 0.043,
      "game_roi_cut": 0.0228,
-     "prob_above": 0.2643,
-     "prob_above_cut": 0.182,
-     "edge": -0.0242,
+     "prob_above": 0.2737,
+     "prob_above_cut": 0.1896,
+     "edge": -0.0231,
      "edge_ci": [
-      -0.0871,
-      0.0387
+      -0.086,
+      0.0398
      ],
      "prospective_games": 103,
      "born_utc": "2026-11-19T15:27:55+00:00",
@@ -141746,16 +141751,16 @@
      ],
      "expect": null,
      "games": 181,
-     "n": 318,
+     "n": 319,
      "roi": -0.0096,
      "game_roi": -0.0096,
      "game_roi_cut": -0.0287,
-     "prob_above": 0.1153,
-     "prob_above_cut": 0.0679,
-     "edge": -0.0436,
+     "prob_above": 0.1217,
+     "prob_above_cut": 0.0723,
+     "edge": -0.0424,
      "edge_ci": [
-      -0.1032,
-      0.0162
+      -0.102,
+      0.0174
      ],
      "prospective_games": 123,
      "born_utc": "2026-11-15T18:30:36+00:00",
@@ -142498,16 +142503,16 @@
      ],
      "expect": null,
      "games": 235,
-     "n": 596,
+     "n": 597,
      "roi": 0.0935,
      "game_roi": 0.0935,
      "game_roi_cut": 0.0726,
-     "prob_above": 0.5202,
-     "prob_above_cut": 0.3888,
-     "edge": 0.0016,
+     "prob_above": 0.5266,
+     "prob_above_cut": 0.395,
+     "edge": 0.0021,
      "edge_ci": [
-      -0.0513,
-      0.0542
+      -0.0508,
+      0.0547
      ],
      "prospective_games": 153,
      "born_utc": "2026-11-14T22:42:38+00:00",
@@ -143096,16 +143101,16 @@
      ],
      "expect": null,
      "games": 187,
-     "n": 467,
+     "n": 468,
      "roi": 0.0186,
      "game_roi": 0.0186,
      "game_roi_cut": -0.0011,
-     "prob_above": 0.1572,
-     "prob_above_cut": 0.0956,
-     "edge": -0.036,
+     "prob_above": 0.1615,
+     "prob_above_cut": 0.0987,
+     "edge": -0.0354,
      "edge_ci": [
-      -0.0947,
-      0.0228
+      -0.0941,
+      0.0234
      ],
      "prospective_games": 115,
      "born_utc": "2026-11-15T16:02:55+00:00",
@@ -143329,16 +143334,16 @@
      ],
      "expect": null,
      "games": 132,
-     "n": 266,
+     "n": 267,
      "roi": -0.001,
      "game_roi": -0.001,
      "game_roi_cut": -0.0202,
-     "prob_above": 0.0444,
-     "prob_above_cut": 0.0252,
-     "edge": -0.0718,
+     "prob_above": 0.0469,
+     "prob_above_cut": 0.0267,
+     "edge": -0.0707,
      "edge_ci": [
-      -0.1405,
-      -0.0024
+      -0.1395,
+      -0.0013
      ],
      "prospective_games": 85,
      "born_utc": "2026-11-20T19:42:10+00:00",
@@ -143898,16 +143903,16 @@
      ],
      "expect": null,
      "games": 187,
-     "n": 436,
+     "n": 437,
      "roi": 0.1905,
      "game_roi": 0.1905,
      "game_roi_cut": 0.1675,
-     "prob_above": 0.9315,
-     "prob_above_cut": 0.8812,
-     "edge": 0.0527,
+     "prob_above": 0.9339,
+     "prob_above_cut": 0.8847,
+     "edge": 0.0534,
      "edge_ci": [
-      -0.0057,
-      0.1101
+      -0.005,
+      0.1107
      ],
      "prospective_games": 112,
      "born_utc": "2026-11-12T15:16:56+00:00",
@@ -145236,16 +145241,16 @@
      ],
      "expect": null,
      "games": 64,
-     "n": 117,
+     "n": 118,
      "roi": -0.1978,
      "game_roi": -0.1978,
      "game_roi_cut": -0.2126,
-     "prob_above": 0.0902,
-     "prob_above_cut": 0.0633,
-     "edge": -0.0785,
+     "prob_above": 0.099,
+     "prob_above_cut": 0.0701,
+     "edge": -0.0754,
      "edge_ci": [
-      -0.1736,
-      0.0179
+      -0.1706,
+      0.0209
      ],
      "prospective_games": 36,
      "born_utc": "2026-11-17T20:05:28+00:00",
@@ -145557,16 +145562,16 @@
      ],
      "expect": null,
      "games": 122,
-     "n": 250,
+     "n": 251,
      "roi": 0.1483,
      "game_roi": 0.1483,
      "game_roi_cut": 0.1256,
-     "prob_above": 0.9319,
-     "prob_above_cut": 0.8949,
-     "edge": 0.0647,
+     "prob_above": 0.935,
+     "prob_above_cut": 0.8992,
+     "edge": 0.0657,
      "edge_ci": [
-      -0.0068,
-      0.1349
+      -0.0057,
+      0.1359
      ],
      "prospective_games": 71,
      "born_utc": "2026-11-17T08:52:49+00:00",
@@ -145840,16 +145845,16 @@
      ],
      "expect": null,
      "games": 59,
-     "n": 87,
+     "n": 88,
      "roi": 0.141,
      "game_roi": 0.141,
      "game_roi_cut": 0.1185,
-     "prob_above": 0.6726,
-     "prob_above_cut": 0.6096,
-     "edge": 0.0267,
+     "prob_above": 0.7062,
+     "prob_above_cut": 0.6458,
+     "edge": 0.0325,
      "edge_ci": [
-      -0.0719,
-      0.1246
+      -0.0663,
+      0.1301
      ],
      "prospective_games": 30,
      "born_utc": "2026-11-18T19:28:24+00:00",
@@ -145945,16 +145950,16 @@
      ],
      "expect": null,
      "games": 104,
-     "n": 189,
+     "n": 190,
      "roi": 0.1585,
      "game_roi": 0.1585,
      "game_roi_cut": 0.1354,
-     "prob_above": 0.9318,
-     "prob_above_cut": 0.8981,
-     "edge": 0.0696,
+     "prob_above": 0.9363,
+     "prob_above_cut": 0.9042,
+     "edge": 0.0713,
      "edge_ci": [
-      -0.0074,
-      0.1451
+      -0.0057,
+      0.1467
      ],
      "prospective_games": 64,
      "born_utc": "2026-11-17T09:10:19+00:00",
@@ -146095,16 +146100,16 @@
      ],
      "expect": null,
      "games": 102,
-     "n": 223,
+     "n": 224,
      "roi": 0.2483,
      "game_roi": 0.2483,
      "game_roi_cut": 0.2237,
-     "prob_above": 0.9551,
-     "prob_above_cut": 0.9302,
-     "edge": 0.0799,
+     "prob_above": 0.9575,
+     "prob_above_cut": 0.9336,
+     "edge": 0.0811,
      "edge_ci": [
-      0.0024,
-      0.1554
+      0.0037,
+      0.1566
      ],
      "prospective_games": 58,
      "born_utc": "2026-11-17T10:13:02+00:00",
@@ -146866,16 +146871,16 @@
      ],
      "expect": null,
      "games": 162,
-     "n": 341,
+     "n": 342,
      "roi": 0.1736,
      "game_roi": 0.1736,
      "game_roi_cut": 0.1509,
-     "prob_above": 0.9044,
-     "prob_above_cut": 0.8469,
-     "edge": 0.0497,
+     "prob_above": 0.9092,
+     "prob_above_cut": 0.8536,
+     "edge": 0.0508,
      "edge_ci": [
-      -0.013,
-      0.1113
+      -0.0119,
+      0.1124
      ],
      "prospective_games": 99,
      "born_utc": "2026-11-14T10:43:06+00:00",
@@ -147074,16 +147079,16 @@
      ],
      "expect": null,
      "games": 116,
-     "n": 278,
+     "n": 279,
      "roi": 0.2863,
      "game_roi": 0.2863,
      "game_roi_cut": 0.2614,
-     "prob_above": 0.9564,
-     "prob_above_cut": 0.9293,
-     "edge": 0.076,
+     "prob_above": 0.9595,
+     "prob_above_cut": 0.9338,
+     "edge": 0.0775,
      "edge_ci": [
-      0.003,
-      0.1469
+      0.0045,
+      0.1484
      ],
      "prospective_games": 69,
      "born_utc": "2026-11-14T11:39:43+00:00",
@@ -147510,16 +147515,16 @@
      ],
      "expect": null,
      "games": 135,
-     "n": 361,
+     "n": 362,
      "roi": 0.2986,
      "game_roi": 0.2986,
      "game_roi_cut": 0.2734,
-     "prob_above": 0.9627,
-     "prob_above_cut": 0.9363,
-     "edge": 0.0737,
+     "prob_above": 0.9644,
+     "prob_above_cut": 0.9389,
+     "edge": 0.0746,
      "edge_ci": [
-      0.0058,
-      0.1399
+      0.0067,
+      0.1407
      ],
      "prospective_games": 77,
      "born_utc": "2026-11-14T11:33:14+00:00",
@@ -166124,16 +166129,16 @@
      ],
      "expect": null,
      "games": 34,
-     "n": 41,
+     "n": 42,
      "roi": 0.6661,
      "game_roi": 0.6661,
      "game_roi_cut": 0.6328,
-     "prob_above": 0.9169,
-     "prob_above_cut": 0.9044,
-     "edge": 0.0955,
+     "prob_above": 0.9394,
+     "prob_above_cut": 0.9294,
+     "edge": 0.1068,
      "edge_ci": [
-      -0.0159,
-      0.2155
+      -0.0059,
+      0.2275
      ],
      "prospective_games": 16,
      "born_utc": "2026-11-17T21:34:13+00:00",
@@ -167036,16 +167041,16 @@
      ],
      "expect": null,
      "games": 93,
-     "n": 150,
+     "n": 151,
      "roi": 0.2758,
      "game_roi": 0.2758,
      "game_roi_cut": 0.2512,
-     "prob_above": 0.7467,
-     "prob_above_cut": 0.6727,
-     "edge": 0.0325,
+     "prob_above": 0.7712,
+     "prob_above_cut": 0.7006,
+     "edge": 0.0364,
      "edge_ci": [
-      -0.0488,
-      0.1125
+      -0.0449,
+      0.1163
      ],
      "prospective_games": 44,
      "born_utc": "2026-11-14T22:06:13+00:00",
@@ -172713,16 +172718,16 @@
      ],
      "expect": null,
      "games": 264,
-     "n": 537,
+     "n": 538,
      "roi": -0.0832,
      "game_roi": -0.0832,
      "game_roi_cut": -0.1011,
-     "prob_above": 0.1868,
-     "prob_above_cut": 0.1091,
-     "edge": -0.0269,
+     "prob_above": 0.1913,
+     "prob_above_cut": 0.1123,
+     "edge": -0.0264,
      "edge_ci": [
-      -0.0765,
-      0.0229
+      -0.076,
+      0.0234
      ],
      "prospective_games": 168,
      "born_utc": "2026-11-14T10:43:06+00:00",
@@ -173581,16 +173586,16 @@
      ],
      "expect": null,
      "games": 226,
-     "n": 396,
+     "n": 397,
      "roi": -0.0538,
      "game_roi": -0.0538,
      "game_roi_cut": -0.0724,
-     "prob_above": 0.3135,
-     "prob_above_cut": 0.2126,
-     "edge": -0.0158,
+     "prob_above": 0.3222,
+     "prob_above_cut": 0.2197,
+     "edge": -0.0151,
      "edge_ci": [
-      -0.0694,
-      0.0379
+      -0.0686,
+      0.0386
      ],
      "prospective_games": 146,
      "born_utc": "2026-11-14T14:06:49+00:00",
@@ -173942,16 +173947,16 @@
      ],
      "expect": null,
      "games": 183,
-     "n": 345,
+     "n": 346,
      "roi": 0.0644,
      "game_roi": 0.0644,
      "game_roi_cut": 0.0435,
-     "prob_above": 0.5961,
-     "prob_above_cut": 0.4839,
-     "edge": 0.0088,
+     "prob_above": 0.6065,
+     "prob_above_cut": 0.4946,
+     "edge": 0.0097,
      "edge_ci": [
-      -0.0506,
-      0.068
+      -0.0497,
+      0.069
      ],
      "prospective_games": 120,
      "born_utc": "2026-11-14T15:31:12+00:00",
@@ -174171,16 +174176,16 @@
      ],
      "expect": null,
      "games": 151,
-     "n": 279,
+     "n": 280,
      "roi": 0.042,
      "game_roi": 0.042,
      "game_roi_cut": 0.0217,
-     "prob_above": 0.441,
-     "prob_above_cut": 0.3429,
-     "edge": -0.0059,
+     "prob_above": 0.4527,
+     "prob_above_cut": 0.3538,
+     "edge": -0.0047,
      "edge_ci": [
-      -0.0708,
-      0.0592
+      -0.0696,
+      0.0603
      ],
      "prospective_games": 93,
      "born_utc": "2026-11-14T15:56:32+00:00",
@@ -174341,15 +174346,15 @@
      ]
     },
     "Stake | Mercado = outros mercados & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": {
-     "status": "abandonada",
+     "status": "em observação",
      "pending_status": null,
-     "changes": 3,
+     "changes": 2,
      "last_change": {
-      "games": 138,
-      "from": "em observação",
-      "to": "abandonada",
-      "prob_above": 0.0995,
-      "known_utc": "2026-12-01T22:21:32+00:00"
+      "games": 74,
+      "from": "abandonada",
+      "to": "em observação",
+      "prob_above": 0.24,
+      "known_utc": "2026-11-25T22:17:04+00:00"
      },
      "family": "Stake",
      "conditions": [
@@ -174368,16 +174373,16 @@
      ],
      "expect": null,
      "games": 138,
-     "n": 222,
+     "n": 223,
      "roi": -0.1344,
      "game_roi": -0.1344,
      "game_roi_cut": -0.1516,
-     "prob_above": 0.0995,
-     "prob_above_cut": 0.0631,
-     "edge": -0.0527,
+     "prob_above": 0.1061,
+     "prob_above_cut": 0.0678,
+     "edge": -0.0512,
      "edge_ci": [
-      -0.1193,
-      0.0149
+      -0.1179,
+      0.0164
      ],
      "prospective_games": 95,
      "born_utc": "2026-11-14T17:57:05+00:00",
@@ -174814,16 +174819,16 @@
      ],
      "expect": null,
      "games": 216,
-     "n": 479,
+     "n": 480,
      "roi": -0.013,
      "game_roi": -0.013,
      "game_roi_cut": -0.0322,
-     "prob_above": 0.3228,
-     "prob_above_cut": 0.2199,
-     "edge": -0.0154,
+     "prob_above": 0.3293,
+     "prob_above_cut": 0.2253,
+     "edge": -0.0148,
      "edge_ci": [
-      -0.0701,
-      0.0395
+      -0.0695,
+      0.0401
      ],
      "prospective_games": 139,
      "born_utc": "2026-11-14T11:39:43+00:00",
@@ -175072,16 +175077,16 @@
      ],
      "expect": null,
      "games": 178,
-     "n": 397,
+     "n": 398,
      "roi": -0.0694,
      "game_roi": -0.0694,
      "game_roi_cut": -0.0876,
-     "prob_above": 0.1631,
-     "prob_above_cut": 0.103,
-     "edge": -0.0359,
+     "prob_above": 0.168,
+     "prob_above_cut": 0.1066,
+     "edge": -0.0352,
      "edge_ci": [
-      -0.0957,
-      0.0243
+      -0.095,
+      0.025
      ],
      "prospective_games": 108,
      "born_utc": "2026-11-14T15:16:13+00:00",
@@ -175296,16 +175301,16 @@
      ],
      "expect": null,
      "games": 116,
-     "n": 211,
+     "n": 212,
      "roi": -0.0205,
      "game_roi": -0.0205,
      "game_roi_cut": -0.0398,
-     "prob_above": 0.0554,
-     "prob_above_cut": 0.0341,
-     "edge": -0.0709,
+     "prob_above": 0.0585,
+     "prob_above_cut": 0.0363,
+     "edge": -0.0697,
      "edge_ci": [
-      -0.1428,
-      0.0023
+      -0.1416,
+      0.0035
      ],
      "prospective_games": 75,
      "born_utc": "2026-11-14T16:53:20+00:00",
@@ -177719,151 +177724,6 @@
       "wales-vs-portugal-20261117"
      ]
     },
-    "Stake | Momento do aviso = mais de 45 min depois do início & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": {
-     "status": "abandonada",
-     "pending_status": null,
-     "changes": 1,
-     "last_change": {
-      "games": 99,
-      "from": "em observação",
-      "to": "abandonada",
-      "prob_above": 0.0988,
-      "known_utc": "2026-12-01T22:21:32+00:00"
-     },
-     "family": "Stake",
-     "conditions": [
-      [
-       "Momento do aviso",
-       "mais de 45 min depois do início"
-      ],
-      [
-       "Número de apostas",
-       "uma"
-      ],
-      [
-       "Valor da aposta",
-       "10 mil $ ou mais"
-      ]
-     ],
-     "expect": null,
-     "games": 99,
-     "n": 131,
-     "roi": -0.0001,
-     "game_roi": -0.0001,
-     "game_roi_cut": -0.0193,
-     "prob_above": 0.0988,
-     "prob_above_cut": 0.0654,
-     "edge": -0.0621,
-     "edge_ci": [
-      -0.1405,
-      0.0172
-     ],
-     "prospective_games": 60,
-     "born_utc": "2026-11-14T22:06:13+00:00",
-     "evidence_level": "prospetiva",
-     "confirmation": null,
-     "game_ids": [
-      "ajax-vs-thun-20261126",
-      "al-ain-fc-vs-esteghlal-tehran-20261123",
-      "alcoyano-vs-mallorca-20261118",
-      "arsenal-vs-dortmund-20261124",
-      "arsenal-vs-manchester-city-20261129",
-      "aston-villa-vs-sunderland-20261121",
-      "atalanta-vs-inter-milan-20261122",
-      "athletic-bilbao-vs-rcd-espanyol-20261120",
-      "auckland-fc-vs-melbourne-victory-20261121",
-      "austria-vs-rep-of-ireland-20261114",
-      "bayern-munchen-vs-cologne-20261120",
-      "beijing-guoan-vs-ratchaburi-fc-20261201",
-      "belgium-vs-italy-20261115",
-      "bk-hacken-women-vs-manchester-city-women-20261118",
-      "boca-juniors-vs-gimnasia-la-plata-20261130",
-      "bodo-glimt-vs-lask-linz-20261124",
-      "borussia-monchengladbach-vs-darmstadt-20261201",
-      "brighton-vs-newcastle-united-20261129",
-      "brisbane-roar-vs-sydney-fc-20261121",
-      "burgos-vs-albacete-20261122",
-      "cagliari-vs-ac-milan-20261130",
-      "cd-extremadura-vs-real-betis-20261201",
-      "cd-tacon-women-vs-inter-milan-women-20261118",
-      "celta-b-vs-valladolid-20261122",
-      "central-coast-mariners-vs-perth-glory-20261121",
-      "chelsea-vs-leeds-20261121",
-      "chelsea-women-vs-paris-saint-germain-women-20261118",
-      "club-brugge-vs-liverpool-20261125",
-      "como-vs-juventus-20261129",
-      "coventry-vs-crystal-palace-20261121",
-      "coventry-vs-ipswich-20261201",
-      "crystal-palace-vs-hull-20261129",
-      "crystal-palace-vs-real-sociedad-20261126",
-      "dallas-vs-portland-20261122",
-      "defensor-vs-penarol-20261116",
-      "denmark-vs-norway-20261117",
-      "deportivo-cali-vs-los-millionarios-20261121",
-      "dortmund-vs-bayer-04-leverkusen-20261129",
-      "feyenoord-vs-sbv-excelsior-20261121",
-      "fk-decic-tuzi-vs-sutjeska-niksic-20261129",
-      "france-vs-turkey-20261115",
-      "galatasaray-vs-aston-villa-20261124",
-      "galatasaray-vs-samsunspor-20261121",
-      "gangwon-vs-kitchee-20261126",
-      "georgia-vs-hungary-20261114",
-      "gulf-united-fc-vs-palm-city-fc-20261127",
-      "hoffenheim-vs-augsburg-20261129",
-      "huesca-vs-girona-20261201",
-      "incheon-united-vs-ulsan-hyundai-20261121",
-      "inter-milan-vs-stuttgart-20261125",
-      "ipswich-vs-aston-villa-20261128",
-      "jablonec-vs-lugano-20261126",
-      "johor-darul-takzim-vs-daejeon-citizen-20261201",
-      "kashiwa-vs-cong-an-ha-noi-20261201",
-      "kawasaki-vs-avispa-fukuoka-20261121",
-      "keciorengucu-vs-kayserispor-20261129",
-      "koper-vs-aluminij-20261123",
-      "kosovo-vs-israel-20261114",
-      "latvia-vs-armenia-20261115",
-      "levante-vs-racing-santander-20261127",
-      "lille-vs-bayern-munchen-20261125",
-      "liverpool-vs-manchester-united-20261122",
-      "lyon-vs-monaco-20261129",
-      "manchester-city-vs-napoli-20261124",
-      "napoli-vs-torino-20261121",
-      "nec-nijmegen-vs-twente-20261129",
-      "newcastle-united-vs-arsenal-20261121",
-      "norway-vs-wales-20261114",
-      "nottingham-forest-vs-chelsea-20261127",
-      "olympiacos-vs-ac-milan-20261126",
-      "pafos-fc-vs-aris-limassol-20261129",
-      "palestino-vs-deportes-union-la-calera-20261121",
-      "paris-saint-germain-vs-roma-20261125",
-      "pohang-steelers-vs-shanghai-port-20261201",
-      "porto-vs-sporting-lisbon-20261129",
-      "portugal-vs-denmark-20261114",
-      "qatar-vs-south-korea-20261117",
-      "real-betis-vs-rayo-vallecano-20261128",
-      "real-madrid-vs-alaves-20261128",
-      "rep-of-ireland-vs-kosovo-20261117",
-      "reus-fc-reddis-vs-racing-santander-20261201",
-      "sabah-baku-vs-barcelona-20261125",
-      "seattle-sounders-vs-salt-lake-20261120",
-      "shakhtar-donetsk-vs-fenerbahce-20261125",
-      "spain-vs-england-20261115",
-      "spezia-vs-vado-fc-20261115",
-      "sporting-lisbon-vs-manchester-united-20261125",
-      "standard-liege-vs-club-brugge-20261129",
-      "strasbourg-vs-brest-20261121",
-      "stuttgart-vs-dynamo-dresden-20261201",
-      "sunderland-vs-tottenham-20261129",
-      "torino-vs-lazio-20261128",
-      "union-berlin-vs-leipzig-20261121",
-      "union-st-gilloise-vs-lech-poznan-20261126",
-      "valencia-vs-osasuna-20261129",
-      "vancouver-vs-salt-lake-20261123",
-      "velez-sarsfield-vs-belgrano-20261121",
-      "venezia-vs-bologna-20261127",
-      "werder-bremen-vs-hamburg-20261122"
-     ]
-    },
     "Stake | Momento do aviso = mais de 45 min depois do início & Número de apostas = várias": {
      "status": "abandonada",
      "pending_status": null,
@@ -178319,16 +178179,16 @@
      ],
      "expect": null,
      "games": 117,
-     "n": 160,
+     "n": 161,
      "roi": -0.015,
      "game_roi": -0.015,
      "game_roi_cut": -0.034,
-     "prob_above": 0.0811,
-     "prob_above_cut": 0.0505,
-     "edge": -0.0623,
+     "prob_above": 0.0922,
+     "prob_above_cut": 0.0583,
+     "edge": -0.0592,
      "edge_ci": [
-      -0.135,
-      0.011
+      -0.132,
+      0.0141
      ],
      "prospective_games": 74,
      "born_utc": "2026-11-14T21:17:52+00:00",
@@ -178665,16 +178525,16 @@
      ],
      "expect": null,
      "games": 242,
-     "n": 530,
+     "n": 531,
      "roi": 0.0983,
      "game_roi": 0.0983,
      "game_roi_cut": 0.077,
-     "prob_above": 0.5542,
-     "prob_above_cut": 0.4205,
-     "edge": 0.0042,
+     "prob_above": 0.5635,
+     "prob_above_cut": 0.4298,
+     "edge": 0.005,
      "edge_ci": [
-      -0.0479,
-      0.0561
+      -0.0472,
+      0.0569
      ],
      "prospective_games": 156,
      "born_utc": "2026-11-13T14:48:36+00:00",
@@ -179077,16 +178937,16 @@
      ],
      "expect": null,
      "games": 169,
-     "n": 323,
+     "n": 324,
      "roi": 0.0237,
      "game_roi": 0.0237,
      "game_roi_cut": 0.0038,
-     "prob_above": 0.2312,
-     "prob_above_cut": 0.1544,
-     "edge": -0.0277,
+     "prob_above": 0.2415,
+     "prob_above_cut": 0.1625,
+     "edge": -0.0264,
      "edge_ci": [
-      -0.0894,
-      0.0341
+      -0.0881,
+      0.0354
      ],
      "prospective_games": 113,
      "born_utc": "2026-11-14T15:07:51+00:00",
@@ -179811,16 +179671,16 @@
      ],
      "expect": null,
      "games": 190,
-     "n": 408,
+     "n": 409,
      "roi": 0.0423,
      "game_roi": 0.0423,
      "game_roi_cut": 0.0222,
-     "prob_above": 0.2175,
-     "prob_above_cut": 0.1401,
-     "edge": -0.0277,
+     "prob_above": 0.2254,
+     "prob_above_cut": 0.1461,
+     "edge": -0.0268,
      "edge_ci": [
-      -0.086,
-      0.0306
+      -0.0851,
+      0.0316
      ],
      "prospective_games": 118,
      "born_utc": "2026-11-14T15:07:51+00:00",
@@ -180047,16 +179907,16 @@
      ],
      "expect": null,
      "games": 125,
-     "n": 240,
+     "n": 241,
      "roi": -0.0714,
      "game_roi": -0.0714,
      "game_roi_cut": -0.0892,
-     "prob_above": 0.0315,
-     "prob_above_cut": 0.0177,
-     "edge": -0.0803,
+     "prob_above": 0.0344,
+     "prob_above_cut": 0.0194,
+     "edge": -0.0787,
      "edge_ci": [
-      -0.1504,
-      -0.0093
+      -0.1488,
+      -0.0076
      ],
      "prospective_games": 79,
      "born_utc": "2026-11-14T16:02:55+00:00",
@@ -180377,16 +180237,16 @@
      ],
      "expect": null,
      "games": 214,
-     "n": 377,
+     "n": 378,
      "roi": -0.0542,
      "game_roi": -0.0542,
      "game_roi_cut": -0.0725,
-     "prob_above": 0.0512,
-     "prob_above_cut": 0.0255,
-     "edge": -0.0548,
+     "prob_above": 0.0544,
+     "prob_above_cut": 0.0273,
+     "edge": -0.0538,
      "edge_ci": [
-      -0.1097,
-      0.0004
+      -0.1087,
+      0.0014
      ],
      "prospective_games": 147,
      "born_utc": "2026-11-14T10:43:06+00:00",
@@ -181657,16 +181517,16 @@
      ],
      "expect": null,
      "games": 279,
-     "n": 713,
+     "n": 714,
      "roi": 0.0632,
      "game_roi": 0.0632,
      "game_roi_cut": 0.043,
-     "prob_above": 0.4045,
-     "prob_above_cut": 0.2725,
-     "edge": -0.0072,
+     "prob_above": 0.4103,
+     "prob_above_cut": 0.2774,
+     "edge": -0.0068,
      "edge_ci": [
-      -0.0559,
-      0.0413
+      -0.0554,
+      0.0417
      ],
      "prospective_games": 179,
      "born_utc": "2026-11-12T15:16:56+00:00",
@@ -182596,16 +182456,16 @@
      ],
      "expect": null,
      "games": 221,
-     "n": 561,
+     "n": 562,
      "roi": 0.0046,
      "game_roi": 0.0046,
      "game_roi_cut": -0.0147,
-     "prob_above": 0.0809,
-     "prob_above_cut": 0.0422,
-     "edge": -0.0462,
+     "prob_above": 0.0834,
+     "prob_above_cut": 0.0438,
+     "edge": -0.0457,
      "edge_ci": [
-      -0.1003,
-      0.0081
+      -0.0998,
+      0.0087
      ],
      "prospective_games": 134,
      "born_utc": "2026-11-14T13:22:27+00:00",
@@ -182859,16 +182719,16 @@
      ],
      "expect": null,
      "games": 154,
-     "n": 319,
+     "n": 320,
      "roi": 0.0108,
      "game_roi": 0.0108,
      "game_roi_cut": -0.0085,
-     "prob_above": 0.0447,
-     "prob_above_cut": 0.0243,
-     "edge": -0.0667,
+     "prob_above": 0.047,
+     "prob_above_cut": 0.0257,
+     "edge": -0.0657,
      "edge_ci": [
-      -0.1307,
-      -0.0021
+      -0.1298,
+      -0.0012
      ],
      "prospective_games": 97,
      "born_utc": "2026-11-14T15:07:51+00:00",
@@ -183276,7 +183136,7 @@
     "redundant_game_set": 1269,
     "no_prospective_results": 1138,
     "not_significant_after_multiplicity": 919,
-    "abandoned_by_brain": 660,
+    "abandoned_by_brain": 658,
     "experimental_profile": 38,
     "no_prospective_evidence_possible": 22,
     "avoid_hypothesis": 12
@@ -185543,7 +185403,7 @@
    {
     "phase": "pre",
     "level": 8,
-    "signals": 62,
+    "signals": 63,
     "n": 58,
     "hits": 25,
     "hit_rate": 0.431,
@@ -185630,12 +185490,12 @@
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
   "total_bets": 3790,
-  "settled_bets": 2947,
+  "settled_bets": 2948,
   "committed_games": 1579,
   "bets_with_fixture": 3781,
   "max_units_per_game": 35,
   "games_with_multiple_units": 550,
-  "timed_settlements": 2946,
+  "timed_settlements": 2947,
   "payoff_revisions": 0,
   "priced_at_execution": null,
   "known_costs": null,
@@ -212151,8 +212011,8 @@
    },
    {
     "d": "2026-12-01T21:50:03.535683+00:00",
-    "z": null,
-    "w": null,
+    "z": "2026-12-01T22:30:37.053768+00:00",
+    "w": 1.0,
     "o": 3.4,
     "t": "STAKE_LOAD"
    },
@@ -212293,29 +212153,29 @@
    },
    "STAKE_LOAD": {
     "signals": 1468,
-    "with_result": 872,
-    "hits": 441,
+    "with_result": 873,
+    "hits": 442,
     "misses": 404,
     "pushes": 27,
-    "eff_hits": 434.0,
+    "eff_hits": 435.0,
     "eff_misses": 400.0,
-    "vote_hits": 190.01,
-    "vote_misses": 182.33,
-    "vote_break_even": 0.5286,
+    "vote_hits": 190.11,
+    "vote_misses": 182.22,
+    "vote_break_even": 0.5285,
     "games": 377,
     "no_source": 15,
-    "unsettleable": 576,
-    "hit_rate": 0.5204,
+    "unsettleable": 575,
+    "hit_rate": 0.521,
     "ci95": [
-     0.4865,
-     0.5541
+     0.4871,
+     0.5547
     ],
     "avg_odds": 3.199,
-    "break_even": 0.5203,
+    "break_even": 0.5201,
     "baseline": false,
-    "roi_announced_odds": 0.013,
+    "roi_announced_odds": 0.0157,
     "seen_late": 0,
-    "by_bot_mark": 237,
+    "by_bot_mark": 238,
     "per_day": 43.8,
     "days_to_hint": 0,
     "days_to_conclusion": 0
@@ -212445,22 +212305,22 @@
    },
    {
     "type": "STAKE_LOAD",
-    "n": 845,
+    "n": 846,
     "needed": 80,
-    "state": "piorou",
+    "state": "estável",
     "before": {
-     "n": 805,
-     "hit_rate": 0.5305,
+     "n": 806,
+     "hit_rate": 0.5299,
      "break_even": 0.5219,
-     "roi": 0.0318
+     "roi": 0.0305
     },
     "recent": {
      "n": 40,
-     "hit_rate": 0.3165,
-     "break_even": 0.4892,
-     "roi": -0.357
+     "hit_rate": 0.3418,
+     "break_even": 0.4837,
+     "roi": -0.272
     },
-    "z": -2.4
+    "z": -1.95
    },
    {
     "type": "TOTALS_FORM",
@@ -212491,9 +212351,9 @@
  },
  "polymarket_over25": [],
  "drop_patterns": {
-  "as_of_utc": "2026-12-01T22:23:06.042261+00:00",
-  "drops": 816,
-  "with_bet": 35,
+  "as_of_utc": "2026-12-01T22:30:37.251277+00:00",
+  "drops": 818,
+  "with_bet": 36,
   "with_bet_archive": 72,
   "conflicts": 2,
   "settled": 0,
@@ -212540,7 +212400,7 @@
    "P5": {
     "description": "Over com linha 2.5–2.75",
     "action": "seguir",
-    "bets": 6,
+    "bets": 7,
     "settled": 0,
     "units": 0.0,
     "wins": 0,
@@ -213311,6 +213171,44 @@
     },
     "conflict": false,
     "game_key": "sunderland u21|rsc anderlecht reserves|2026-12-02",
+    "ft": null,
+    "result_source": null,
+    "units": null,
+    "counts_for_roi": true
+   },
+   {
+    "competition": "2nd Division",
+    "home": "FC Masar",
+    "away": "Belqas",
+    "sent_utc": "2026-12-01T22:28:38+00:00",
+    "kickoff_utc": "2026-12-03T12:29:38+00:00",
+    "header_team": null,
+    "market": "total",
+    "side": "over",
+    "line": "2.5",
+    "odds_before": "1.91",
+    "odds_now": "1.81",
+    "drop_shown": "5",
+    "drop_pct": "5.24",
+    "market_text": "Total over 2.5 — odds 1.91 → 1.81 (−5%)",
+    "go": "34418",
+    "message_id": 39224,
+    "first_read_utc": "2026-12-01T22:30:37.053768+00:00",
+    "edited_at_first_sight": false,
+    "patterns": [
+     "P5"
+    ],
+    "action": "seguir",
+    "bet": {
+     "market": "total",
+     "side": "over",
+     "line": "2.5",
+     "odds": "1.81",
+     "odds_estimated": false,
+     "label": "Total Over 2.5"
+    },
+    "conflict": false,
+    "game_key": "masar|belqas|2026-12-03",
     "ft": null,
     "result_source": null,
     "units": null,
@@ -217089,32 +216987,32 @@
   },
   "Q7 Todas as apostas (referência)": {
    "bets": 3790,
-   "settled": 2947,
+   "settled": 2948,
    "matches": 1331,
-   "wins": 1429,
+   "wins": 1430,
    "pushes": 198,
-   "units": -37.11,
+   "units": -34.71,
    "avg_odds": 2.43,
    "roi": {
     "odd-0%": {
-     "roi": -0.0126,
+     "roi": -0.0118,
      "ci95": [
-      -0.0462,
-      0.0211
+      -0.0453,
+      0.0217
      ]
     },
     "odd-2%": {
-     "roi": -0.0306,
+     "roi": -0.0298,
      "ci95": [
-      -0.0636,
-      0.0023
+      -0.0627,
+      0.003
      ]
     },
     "odd-5%": {
-     "roi": -0.0577,
+     "roi": -0.057,
      "ci95": [
-      -0.0897,
-      -0.0258
+      -0.0888,
+      -0.0251
      ]
     }
    },
@@ -217155,8 +217053,8 @@
   },
   "conclusive": true,
   "note": "não substitui a Q7; exploratório (definido depois de ver os dados)",
-  "not_decidable_settled": 421,
-  "not_decidable_units": -16.92,
+  "not_decidable_settled": 422,
+  "not_decidable_units": -14.52,
   "by_type": {
    "BETFAIR/live": {
     "settled": 41,
@@ -217179,9 +217077,9 @@
     "units_not_decidable": -0.14
    },
    "STAKE_LOAD": {
-    "settled": 872,
-    "not_decidable": 233,
-    "units_not_decidable": -23.03
+    "settled": 873,
+    "not_decidable": 234,
+    "units_not_decidable": -20.63
    },
    "TOTALS_FORM": {
     "settled": 232,
@@ -217235,8 +217133,8 @@
     2,
     0
    ],
-   "w": null,
-   "settled_by": null,
+   "w": 1.0,
+   "settled_by": "marca do bot",
    "n_signals": 1,
    "max_mult": 1
   },
@@ -218110,6 +218008,15 @@
  ],
  "unsettled": [
   {
+   "match_id": "wales-women-vs-norway-women-20261201",
+   "match": "Wales Women — Norway Women",
+   "league": "Womens World Cup Qual",
+   "date_utc": "2026-12-01T20:25:21+00:00",
+   "kickoff_utc": null,
+   "why": "à espera da fonte de resultados",
+   "signals": 1
+  },
+  {
    "match_id": "borussia-monchengladbach-vs-darmstadt-20261201",
    "match": "Borussia Monchengladbach — Darmstadt",
    "league": "German Bundesliga",
@@ -218341,7 +218248,7 @@
    "date_utc": "2026-12-01T15:18:30+00:00",
    "kickoff_utc": "2026-12-01T20:00+00:00",
    "why": "mercado que o resultado final não decide",
-   "signals": 12
+   "signals": 11
   },
   {
    "match_id": "bayern-munchen-vs-hertha-berlin-20261201",
@@ -218639,15 +218546,6 @@
    "kickoff_utc": "2026-11-29T23:30+00:00",
    "why": "mercado que o resultado final não decide",
    "signals": 1
-  },
-  {
-   "match_id": "argentina-women-vs-germany-women-20261130",
-   "match": "Argentina Women — Germany Women",
-   "league": "International Friendlies Womens International",
-   "date_utc": "2026-11-29T23:25:44+00:00",
-   "kickoff_utc": "2026-11-29T23:15+00:00",
-   "why": "à espera da fonte de resultados",
-   "signals": 2
   }
  ],
  "matches": {
@@ -220674,16 +220572,6 @@
   }
  },
  "timeline": [
-  {
-   "d": "2026-11-28T14:49:25+00:00",
-   "u": -1.18,
-   "g": 1.38,
-   "w": 1.0,
-   "t": "POLYMARKET",
-   "m": "Westerlo — RAAL La Louviere",
-   "s": "Under 2.5",
-   "o": 2.38
-  },
   {
    "d": "2026-11-28T14:51:34+00:00",
    "u": -0.48,
@@ -226673,6 +226561,16 @@
    "m": "CD Extremadura — Real Betis",
    "s": "Over 3",
    "o": 1.6
+  },
+  {
+   "d": "2026-12-01T21:46:26+00:00",
+   "u": -34.71,
+   "g": 2.4,
+   "w": 1.0,
+   "t": "STAKE_LOAD",
+   "m": "Coventry — Ipswich",
+   "s": "Total Goals: Over 1.5",
+   "o": 3.4
   }
  ],
  "daily": [
@@ -226818,9 +226716,9 @@
   },
   {
    "bets": 143,
-   "settled": 82,
-   "wins": 40,
-   "units": -8.27,
+   "settled": 83,
+   "wins": 41,
+   "units": -5.87,
    "day": "2026-12-01"
   }
  ]
