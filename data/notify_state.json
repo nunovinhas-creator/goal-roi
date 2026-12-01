@@ -4477,12 +4477,17 @@
    "state": "uncertain"
   },
   "game|id:busaiteen-vs-al-budaiya-20261201|8c2f86e0b026": {
+   "attempt_id": "cc59f6791495406a896fe3f6e702f299",
+   "attempt_utc": "2026-12-01T17:30:59+00:00",
+   "chars": 203,
    "created_utc": "2026-12-01T17:30:54+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "3018dca9437e7eaa034c13e6ac4455a4702d85682d765bcc682811cd47067956",
+   "state": "in_flight"
   },
   "game|id:cagliari-vs-ac-milan-20261130|2c6a048dd83d": {
    "attempt_id": "ed8f508ca5064a47bff970db1473ec9c",
@@ -8211,13 +8216,15 @@
    "attempt_utc": "2026-12-01T17:30:57+00:00",
    "chars": 198,
    "created_utc": "2026-12-01T17:30:54+00:00",
+   "done_utc": "2026-12-01T17:30:54+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "80b9709a0a8fd8d69c16a1fe9dc31c1c830a1e1b694aa11e3e4b6a07724cf0ab",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:hue-vs-pvf-cand-20261201|bc0fa981cdff": {
    "attempt_id": "701107ea6c0e4fe7af47d8062610da19",
@@ -16901,7 +16908,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1074,
+  "delivered": 1075,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-12-01T17:23:59+00:00",
@@ -17639,6 +17646,7 @@
   "2026-12-01T16:32:11+00:00|Slovenia Women — Netherlands Women|Over 1.5": true,
   "2026-12-01T17:02:55+00:00|Karabuk Idmanyurdu Spor — Konyaspor|Konyaspor": true,
   "2026-12-01T17:15:35+00:00|AEK Larnaca — AEL Limassol|Draw": true,
+  "2026-12-01T17:22:36+00:00|Busaiteen — Al Budaiya|Over 5": true,
   "2026-12-01T17:24:31+00:00|Holstein Kiel — Cologne|Koln": true,
   "2026-12-01T17:26:17+00:00|Stuttgart — Dynamo Dresden|Over 1.5": true
  },
@@ -17866,10 +17874,10 @@
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos": 64,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": 31,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte": 45,
-  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": 126,
+  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": 127,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": 50,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Ritmo indicado pelo bot = menos de 90": 33,
-  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 150,
+  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 151,
   "Jogo aberto | Minuto = 31 a 60 & Parte do jogo = 2.ª parte & Ritmo indicado pelo bot = menos de 90": 122,
   "Jogo aberto | Minuto = 61 em diante & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": 32,
   "Jogo aberto | Ritmo indicado pelo bot = menos de 90": 86,
@@ -18774,6 +18782,9 @@
   },
   "item|id:burnley-women-vs-southampton-wfc-women-20261115|1X2|X": {
    "at_utc": "2026-11-17T13:01:06+00:00"
+  },
+  "item|id:busaiteen-vs-al-budaiya-20261201|Asian Total|Over 5": {
+   "at_utc": "2026-12-01T17:30:54+00:00"
   },
   "item|id:cagliari-vs-ac-milan-20261130|1st Half - Asian Total|Over 1": {
    "at_utc": "2026-11-30T19:44:49+00:00"
@@ -21432,7 +21443,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1386,
+ "sent_total": 1387,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Odd depois do sinal = subiu": "abandonada",
@@ -23426,6 +23437,7 @@
   "2026-12-01T16:32:11+00:00|Slovenia Women — Netherlands Women|Over 1.5",
   "2026-12-01T17:02:55+00:00|Karabuk Idmanyurdu Spor — Konyaspor|Konyaspor",
   "2026-12-01T17:15:35+00:00|AEK Larnaca — AEL Limassol|Draw",
+  "2026-12-01T17:22:36+00:00|Busaiteen — Al Budaiya|Over 5",
   "2026-12-01T17:24:31+00:00|Holstein Kiel — Cologne|Koln",
   "2026-12-01T17:26:17+00:00|Stuttgart — Dynamo Dresden|Over 1.5"
  ]
