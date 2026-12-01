@@ -4087,12 +4087,17 @@
    "state": "delivered"
   },
   "game|id:borussia-monchengladbach-vs-darmstadt-20261201|ff5b625935c8": {
+   "attempt_id": "647d9ee5bd4b4dfc8f0963257a9ed1d6",
+   "attempt_utc": "2026-12-01T21:05:05+00:00",
+   "chars": 268,
    "created_utc": "2026-12-01T21:05:02+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "f35d3bbfd9c64c361dab95a54bce96547aee5758dafa7819cf601e4aab192aa3",
+   "state": "in_flight"
   },
   "game|id:borussia-monchengladbach-vs-dortmund-20261121|d77e6aef53e0": {
    "attempt_utc": "2026-11-21T13:25:24+00:00",
@@ -5395,13 +5400,15 @@
    "attempt_utc": "2026-12-01T21:05:02+00:00",
    "chars": 185,
    "created_utc": "2026-12-01T21:05:02+00:00",
+   "done_utc": "2026-12-01T21:05:02+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "32452a0cd5a890dc60d8d7d826f6636245c73566115c0ee4d6a72beed63009d4",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:club-atletico-pulpileno-vs-deportivo-maritimo-20261118|b577057ebe10": {
    "attempt_utc": "2026-11-18T20:13:25+00:00",
@@ -17426,7 +17433,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1109,
+  "delivered": 1110,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-12-01T21:00:02+00:00",
@@ -18205,6 +18212,7 @@
   "2026-12-01T20:32:58+00:00|Coventry — Ipswich|Coventry City": true,
   "2026-12-01T20:42:17+00:00|Coventry — Ipswich|Draw": true,
   "2026-12-01T20:57:15+00:00|Bayern Munchen — Hertha Berlin|Over 5.5": true,
+  "2026-12-01T21:01:02+00:00|Borussia Monchengladbach — Darmstadt|Borussia Monchengladbach or Draw": true,
   "2026-12-01T21:03:12+00:00|Clitheroe — Bootle|Over 4": true
  },
  "migrations": {
@@ -19252,6 +19260,9 @@
   },
   "item|id:borussia-monchengladbach-vs-darmstadt-20261201|1x2|Borussia Monchengladbach": {
    "at_utc": "2026-12-01T18:58:49+00:00"
+  },
+  "item|id:borussia-monchengladbach-vs-darmstadt-20261201|Double Chance|Borussia Monchengladbach or Draw": {
+   "at_utc": "2026-12-01T21:05:02+00:00"
   },
   "item|id:borussia-monchengladbach-vs-dortmund-20261121|1x2|Borussia Dortmund": {
    "at_utc": "2026-11-21T13:25:24+00:00"
@@ -22126,7 +22137,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1421,
+ "sent_total": 1422,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Odd depois do sinal = subiu": "abandonada",
@@ -24169,6 +24180,7 @@
   "2026-12-01T20:32:58+00:00|Coventry — Ipswich|Coventry City",
   "2026-12-01T20:42:17+00:00|Coventry — Ipswich|Draw",
   "2026-12-01T20:57:15+00:00|Bayern Munchen — Hertha Berlin|Over 5.5",
+  "2026-12-01T21:01:02+00:00|Borussia Monchengladbach — Darmstadt|Borussia Monchengladbach or Draw",
   "2026-12-01T21:03:12+00:00|Clitheroe — Bootle|Over 4"
  ]
 }
