@@ -4016,13 +4016,15 @@
    "attempt_utc": "2026-12-01T19:04:13+00:00",
    "chars": 242,
    "created_utc": "2026-12-01T19:04:13+00:00",
+   "done_utc": "2026-12-01T19:04:13+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "6a030ee7962998eb2af09d1b04ecb60bbcbef875ec5b1448f7265cf615733b4c",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:borussia-monchengladbach-vs-dortmund-20261121|d77e6aef53e0": {
    "attempt_utc": "2026-11-21T13:25:24+00:00",
@@ -12183,12 +12185,17 @@
    "state": "delivered"
   },
   "game|id:oxford-vs-sheff-wed-20261201|9f106f7e9c54": {
+   "attempt_id": "f44af3599bc34121b1e075d478cc85d1",
+   "attempt_utc": "2026-12-01T19:04:15+00:00",
+   "chars": 191,
    "created_utc": "2026-12-01T19:04:13+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "6f98d04e605dbd89186acd49033972b293fe6ec8b63500898ba263ed5e4b2137",
+   "state": "in_flight"
   },
   "game|id:pachuca-vs-chivas-guadalajara-20261127|e5f22cc15af6": {
    "attempt_id": "e9ae8c46e5564eb48e020f5a4022fcc0",
@@ -17111,7 +17118,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1088,
+  "delivered": 1089,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-12-01T18:58:49+00:00",
@@ -17865,7 +17872,8 @@
   "2026-12-01T18:38:42+00:00|Stuttgart — Dynamo Dresden|Over 3.5": true,
   "2026-12-01T18:54:13+00:00|Notts County — Wimbledon|Notts County": true,
   "2026-12-01T18:54:16+00:00|Borussia Monchengladbach — Darmstadt|Borussia Monchengladbach": true,
-  "2026-12-01T19:00:43+00:00|Borussia Monchengladbach — Darmstadt|1": true
+  "2026-12-01T19:00:43+00:00|Borussia Monchengladbach — Darmstadt|1": true,
+  "2026-12-01T19:00:43+00:00|Oxford — Sheff Wed|1": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -20712,6 +20720,9 @@
   "item|id:orlando-pirates-rsa-vs-golden-arrows-20261124|Polymarket|AH1(-0.5)": {
    "at_utc": "2026-11-24T17:46:36+00:00"
   },
+  "item|id:oxford-vs-sheff-wed-20261201|1X2|1": {
+   "at_utc": "2026-12-01T19:04:13+00:00"
+  },
   "item|id:pachuca-vs-chivas-guadalajara-20261127|Asian Total|Over 2.5": {
    "at_utc": "2026-11-27T02:14:50+00:00"
   },
@@ -21704,7 +21715,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1400,
+ "sent_total": 1401,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Odd depois do sinal = subiu": "abandonada",
@@ -23722,6 +23733,7 @@
   "2026-12-01T18:38:42+00:00|Stuttgart — Dynamo Dresden|Over 3.5",
   "2026-12-01T18:54:13+00:00|Notts County — Wimbledon|Notts County",
   "2026-12-01T18:54:16+00:00|Borussia Monchengladbach — Darmstadt|Borussia Monchengladbach",
-  "2026-12-01T19:00:43+00:00|Borussia Monchengladbach — Darmstadt|1"
+  "2026-12-01T19:00:43+00:00|Borussia Monchengladbach — Darmstadt|1",
+  "2026-12-01T19:00:43+00:00|Oxford — Sheff Wed|1"
  ]
 }
