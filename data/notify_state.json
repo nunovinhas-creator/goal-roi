@@ -5842,13 +5842,15 @@
    "attempt_utc": "2026-12-01T19:51:22+00:00",
    "chars": 206,
    "created_utc": "2026-12-01T19:51:22+00:00",
+   "done_utc": "2026-12-01T19:51:22+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "fda82d111cf0fcc59d87926041abc12a03a2bd586cdd669b067f8131b868158e",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:coventry-vs-ipswich-20261201|530c1d70c5d2": {
    "attempt_id": "dc914f19799f464fa451a7ceb105b4c9",
@@ -8437,12 +8439,17 @@
    "state": "delivered"
   },
   "game|id:huesca-vs-girona-20261201|10c342b1982a": {
+   "attempt_id": "d1c9c20384f445fbbed83b8c0ae7d116",
+   "attempt_utc": "2026-12-01T19:51:25+00:00",
+   "chars": 177,
    "created_utc": "2026-12-01T19:51:22+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "1965d283f1f1e10381b630fc379b7824b834ab25942bf61ed18b0ed1dfdf099e",
+   "state": "in_flight"
   },
   "game|id:hull-vs-brighton-20261122|521d6ef12a82": {
    "attempt_utc": "2026-11-22T12:52:02+00:00",
@@ -17276,7 +17283,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1099,
+  "delivered": 1100,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-12-01T19:44:54+00:00",
@@ -18042,6 +18049,7 @@
   "2026-12-01T19:26:37+00:00|Hapoel Jerusalem — Hapoel Haifa|Hapoel Haifa": true,
   "2026-12-01T19:32:31+00:00|Coventry — Ipswich|Ipswich Town (0.5)": true,
   "2026-12-01T19:38:24+00:00|Inter Milan — Genoa|Inter (-1.5)": true,
+  "2026-12-01T19:48:19+00:00|Huesca — Girona|Over 5": true,
   "2026-12-01T19:48:28+00:00|Coventry — Ipswich|Over 2.5": true
  },
  "migrations": {
@@ -20059,6 +20067,9 @@
   "item|id:hue-vs-pvf-cand-20261201|Asian Total|Over 3": {
    "at_utc": "2026-12-01T09:50:47+00:00"
   },
+  "item|id:huesca-vs-girona-20261201|Asian Total|Over 5": {
+   "at_utc": "2026-12-01T19:51:22+00:00"
+  },
   "item|id:hull-vs-brighton-20261122|Asian Total|Over 2.5": {
    "at_utc": "2026-11-22T12:52:02+00:00"
   },
@@ -21918,7 +21929,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1411,
+ "sent_total": 1412,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Odd depois do sinal = subiu": "abandonada",
@@ -23950,6 +23961,7 @@
   "2026-12-01T19:26:37+00:00|Hapoel Jerusalem — Hapoel Haifa|Hapoel Haifa",
   "2026-12-01T19:32:31+00:00|Coventry — Ipswich|Ipswich Town (0.5)",
   "2026-12-01T19:38:24+00:00|Inter Milan — Genoa|Inter (-1.5)",
+  "2026-12-01T19:48:19+00:00|Huesca — Girona|Over 5",
   "2026-12-01T19:48:28+00:00|Coventry — Ipswich|Over 2.5"
  ]
 }
