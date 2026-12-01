@@ -9152,6 +9152,21 @@
   "family": "Betfair",
   "source": "gerador"
  },
+ "Betfair | Antecedência = mais de 60 min & Liga = England League 1": {
+  "born_utc": "2026-12-01T16:03:23+00:00",
+  "conditions": [
+   [
+    "Antecedência",
+    "mais de 60 min"
+   ],
+   [
+    "Liga",
+    "England League 1"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
  "Betfair | Antecedência = mais de 60 min & Liga = Spanish La Liga Primera": {
   "born_utc": "2026-11-29T01:39:44+00:00",
   "conditions": [
@@ -42645,6 +42660,25 @@
   "family": "Betfair",
   "source": "gerador"
  },
+ "Betfair | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = manhã & Odd depois do sinal = subiu": {
+  "born_utc": "2026-12-01T16:03:23+00:00",
+  "conditions": [
+   [
+    "Faixa de odd",
+    "odd 1,50 a 2,00"
+   ],
+   [
+    "Hora (UTC)",
+    "manhã"
+   ],
+   [
+    "Odd depois do sinal",
+    "subiu"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
  "Betfair | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = manhã & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": {
   "born_utc": "2026-11-28T07:00:53+00:00",
   "conditions": [
@@ -59260,6 +59294,25 @@
   "family": "Betfair",
   "source": "gerador"
  },
+ "Betfair | Hora (UTC) = manhã & Odd depois do sinal = subiu & Quota de mercado = 80 % ou mais": {
+  "born_utc": "2026-12-01T16:03:23+00:00",
+  "conditions": [
+   [
+    "Hora (UTC)",
+    "manhã"
+   ],
+   [
+    "Odd depois do sinal",
+    "subiu"
+   ],
+   [
+    "Quota de mercado",
+    "80 % ou mais"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
  "Betfair | Hora (UTC) = manhã & Odd depois do sinal = subiu & Quota de mercado = menos de 80 %": {
   "born_utc": "2026-11-28T11:07:24+00:00",
   "conditions": [
@@ -60027,6 +60080,25 @@
   "family": "Betfair",
   "source": "gerador"
  },
+ "Betfair | Hora (UTC) = manhã & Quota de mercado = 80 % ou mais & Reforço = reforço ×4 ou mais": {
+  "born_utc": "2026-12-01T16:03:23+00:00",
+  "conditions": [
+   [
+    "Hora (UTC)",
+    "manhã"
+   ],
+   [
+    "Quota de mercado",
+    "80 % ou mais"
+   ],
+   [
+    "Reforço",
+    "reforço ×4 ou mais"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
  "Betfair | Hora (UTC) = manhã & Quota de mercado = 80 % ou mais & Reforço = sem reforço": {
   "born_utc": "2026-11-28T09:27:54+00:00",
   "conditions": [
@@ -60125,6 +60197,25 @@
   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
   "reason": "quota alta em mercado pequeno e hora de menos jogos",
   "source": "llm"
+ },
+ "Betfair | Hora (UTC) = manhã & Quota de mercado = 80 % ou mais & Velocidade do reforço = ×4 em mais de 30 min": {
+  "born_utc": "2026-12-01T16:03:23+00:00",
+  "conditions": [
+   [
+    "Hora (UTC)",
+    "manhã"
+   ],
+   [
+    "Quota de mercado",
+    "80 % ou mais"
+   ],
+   [
+    "Velocidade do reforço",
+    "×4 em mais de 30 min"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
  },
  "Betfair | Hora (UTC) = manhã & Quota de mercado = 80 % ou mais & Volume na seleção = menos de 10 mil $": {
   "born_utc": "2026-11-21T09:54:55+00:00",
@@ -62317,6 +62408,25 @@
    [
     "Odd depois do sinal",
     "desceu"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
+ "Betfair | Hora (UTC) = noite & Odd depois do sinal = desceu & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": {
+  "born_utc": "2026-12-01T16:03:23+00:00",
+  "conditions": [
+   [
+    "Hora (UTC)",
+    "noite"
+   ],
+   [
+    "Odd depois do sinal",
+    "desceu"
+   ],
+   [
+    "Outros sinais no mesmo jogo",
+    "jogo com um só tipo de sinal"
    ]
   ],
   "family": "Betfair",
@@ -71194,6 +71304,36 @@
   "family": "Betfair",
   "source": "gerador"
  },
+ "Betfair | Liga = England League 1 & Reforço = sem reforço": {
+  "born_utc": "2026-12-01T16:03:23+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "England League 1"
+   ],
+   [
+    "Reforço",
+    "sem reforço"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
+ "Betfair | Liga = England League 1 & Sinal anterior de outro tipo no mesmo jogo = não": {
+  "born_utc": "2026-12-01T16:03:23+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "England League 1"
+   ],
+   [
+    "Sinal anterior de outro tipo no mesmo jogo",
+    "não"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
  "Betfair | Liga = England Premier League": {
   "born_utc": "2026-11-27T14:10:38+00:00",
   "conditions": [
@@ -71215,6 +71355,25 @@
    [
     "Odd depois do sinal",
     "desceu"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
+ "Betfair | Liga = England Premier League & Odd depois do sinal = desceu & Volume na seleção = 10 mil $ ou mais": {
+  "born_utc": "2026-12-01T16:03:23+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "England Premier League"
+   ],
+   [
+    "Odd depois do sinal",
+    "desceu"
+   ],
+   [
+    "Volume na seleção",
+    "10 mil $ ou mais"
    ]
   ],
   "family": "Betfair",
