@@ -1479,13 +1479,15 @@
    "attempt_utc": "2026-12-01T19:39:44+00:00",
    "chars": 390,
    "created_utc": "2026-12-01T19:39:44+00:00",
+   "done_utc": "2026-12-01T19:39:44+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "drop",
    "sha256": "79beba8fbc85ce5bb6ac99f8d8493a8fce6e9d0b7f58641c565cc49f8cf3d318",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:76-igdir-belediyespor-vs-umraniyespor-20261120|5cb014e40428": {
    "attempt_utc": "2026-11-20T16:30:01+00:00",
@@ -5926,12 +5928,17 @@
    "state": "delivered"
   },
   "game|id:coventry-vs-ipswich-20261201|eb29e0bcf92c": {
+   "attempt_id": "79ec66e84b7b48028340d085cf912b9e",
+   "attempt_utc": "2026-12-01T19:39:46+00:00",
+   "chars": 219,
    "created_utc": "2026-12-01T19:39:44+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "cc783c241da49efb0c8173d93bf0daf2074835fbde557696d39b699c5a3c390c",
+   "state": "in_flight"
   },
   "game|id:coventry-vs-ipswich-20261201|eeac6020be4b": {
    "attempt_id": "bb4180f7d32f439db2c2e22265c15c19",
@@ -17231,7 +17238,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1096,
+  "delivered": 1097,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-12-01T19:32:03+00:00",
@@ -17994,7 +18001,8 @@
   "2026-12-01T19:22:28+00:00|Mansfield — Stockport County|Under 3": true,
   "2026-12-01T19:22:32+00:00|Mansfield — Stockport County|Under 3.25": true,
   "2026-12-01T19:24:29+00:00|Coventry — Ipswich|Over 9.5": true,
-  "2026-12-01T19:26:37+00:00|Hapoel Jerusalem — Hapoel Haifa|Hapoel Haifa": true
+  "2026-12-01T19:26:37+00:00|Hapoel Jerusalem — Hapoel Haifa|Hapoel Haifa": true,
+  "2026-12-01T19:32:31+00:00|Coventry — Ipswich|Ipswich Town (0.5)": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -18388,9 +18396,9 @@
   "Stake | Dia = dia de semana & Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não": 34,
   "Stake | Dia = dia de semana & Mercado = golos (total asiático) & Valor da aposta = menos de 10 mil $": 30,
   "Stake | Dia = dia de semana & Mercado = outros mercados": 65,
-  "Stake | Dia = dia de semana & Mercado = outros mercados & Momento do aviso = antes do início": 45,
+  "Stake | Dia = dia de semana & Mercado = outros mercados & Momento do aviso = antes do início": 46,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Momento do aviso = mais de 45 min depois do início": 24,
-  "Stake | Dia = dia de semana & Mercado = outros mercados & Número de apostas = uma": 57,
+  "Stake | Dia = dia de semana & Mercado = outros mercados & Número de apostas = uma": 58,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 46,
   "Stake | Dia = dia de semana & Momento do aviso = antes do início": 66,
   "Stake | Dia = dia de semana & Momento do aviso = antes do início & Número de apostas = uma": 55,
@@ -19434,6 +19442,9 @@
   },
   "item|id:coventry-vs-ipswich-20261201|1x2|Draw": {
    "at_utc": "2026-12-01T18:24:34+00:00"
+  },
+  "item|id:coventry-vs-ipswich-20261201|Asian Handicap|Ipswich Town (0.5)": {
+   "at_utc": "2026-12-01T19:39:44+00:00"
   },
   "item|id:coventry-vs-ipswich-20261201|Halftime/Fulltime|Ipswich Town/Draw": {
    "at_utc": "2026-12-01T18:19:11+00:00"
@@ -21861,7 +21872,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1408,
+ "sent_total": 1409,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Odd depois do sinal = subiu": "abandonada",
@@ -23890,6 +23901,7 @@
   "2026-12-01T19:22:28+00:00|Mansfield — Stockport County|Under 3",
   "2026-12-01T19:22:32+00:00|Mansfield — Stockport County|Under 3.25",
   "2026-12-01T19:24:29+00:00|Coventry — Ipswich|Over 9.5",
-  "2026-12-01T19:26:37+00:00|Hapoel Jerusalem — Hapoel Haifa|Hapoel Haifa"
+  "2026-12-01T19:26:37+00:00|Hapoel Jerusalem — Hapoel Haifa|Hapoel Haifa",
+  "2026-12-01T19:32:31+00:00|Coventry — Ipswich|Ipswich Town (0.5)"
  ]
 }
