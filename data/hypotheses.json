@@ -779,6 +779,25 @@
   "family": "Betfair",
   "source": "gerador"
  },
+ "Betfair | Antecedência = 60 min ou menos & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = sim": {
+  "born_utc": "2026-12-01T18:42:05+00:00",
+  "conditions": [
+   [
+    "Antecedência",
+    "60 min ou menos"
+   ],
+   [
+    "Dia",
+    "dia de semana"
+   ],
+   [
+    "Sinal anterior de outro tipo no mesmo jogo",
+    "sim"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
  "Betfair | Antecedência = 60 min ou menos & Dia = dia de semana & Tamanho do mercado = 10 mil $ ou mais": {
   "born_utc": "2026-11-26T16:53:54+00:00",
   "conditions": [
@@ -281807,6 +281826,25 @@
   "family": "Stake",
   "source": "gerador"
  },
+ "Stake | Competição = liga & Golos até ao sinal = 3 ou mais & Número de apostas = várias": {
+  "born_utc": "2026-12-01T18:42:05+00:00",
+  "conditions": [
+   [
+    "Competição",
+    "liga"
+   ],
+   [
+    "Golos até ao sinal",
+    "3 ou mais"
+   ],
+   [
+    "Número de apostas",
+    "várias"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
  "Stake | Competição = liga & Golos até ao sinal = 3 ou mais & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": {
   "born_utc": "2026-11-28T12:39:06+00:00",
   "conditions": [
@@ -283860,6 +283898,25 @@
    [
     "Número de apostas",
     "uma"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
+ "Stake | Competição = liga & Marcador no momento = diferença de 2 ou mais golos & Número de apostas = várias": {
+  "born_utc": "2026-12-01T18:42:05+00:00",
+  "conditions": [
+   [
+    "Competição",
+    "liga"
+   ],
+   [
+    "Marcador no momento",
+    "diferença de 2 ou mais golos"
+   ],
+   [
+    "Número de apostas",
+    "várias"
    ]
   ],
   "family": "Stake",
@@ -289990,6 +290047,25 @@
   "family": "Stake",
   "source": "gerador"
  },
+ "Stake | Competição = taça & Dia = dia de semana & Hora (UTC) = noite": {
+  "born_utc": "2026-12-01T18:42:05+00:00",
+  "conditions": [
+   [
+    "Competição",
+    "taça"
+   ],
+   [
+    "Dia",
+    "dia de semana"
+   ],
+   [
+    "Hora (UTC)",
+    "noite"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
  "Stake | Competição = taça & Dia = dia de semana & Hora (UTC) = tarde": {
   "born_utc": "2026-12-01T17:34:47+00:00",
   "conditions": [
@@ -290023,6 +290099,25 @@
    [
     "Mercado",
     "outros mercados"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
+ "Stake | Competição = taça & Dia = dia de semana & Momento do aviso = mais de 45 min depois do início": {
+  "born_utc": "2026-12-01T18:42:05+00:00",
+  "conditions": [
+   [
+    "Competição",
+    "taça"
+   ],
+   [
+    "Dia",
+    "dia de semana"
+   ],
+   [
+    "Momento do aviso",
+    "mais de 45 min depois do início"
    ]
   ],
   "family": "Stake",
@@ -290085,6 +290180,25 @@
   "family": "Stake",
   "source": "gerador"
  },
+ "Stake | Competição = taça & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = sim": {
+  "born_utc": "2026-12-01T18:42:05+00:00",
+  "conditions": [
+   [
+    "Competição",
+    "taça"
+   ],
+   [
+    "Dia",
+    "dia de semana"
+   ],
+   [
+    "Sinal anterior de outro tipo no mesmo jogo",
+    "sim"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
  "Stake | Competição = taça & Dia = dia de semana & Valor da aposta = menos de 10 mil $": {
   "born_utc": "2026-12-01T14:15:46+00:00",
   "conditions": [
@@ -290114,6 +290228,40 @@
    [
     "Faixa de odd",
     "odd 1,50 a 2,00"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
+ "Stake | Competição = taça & Faixa de odd = odd 1,50 a 2,00 & Número de apostas = uma": {
+  "born_utc": "2026-12-01T18:42:05+00:00",
+  "conditions": [
+   [
+    "Competição",
+    "taça"
+   ],
+   [
+    "Faixa de odd",
+    "odd 1,50 a 2,00"
+   ],
+   [
+    "Número de apostas",
+    "uma"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
+ "Stake | Competição = taça & Hora (UTC) = noite": {
+  "born_utc": "2026-12-01T18:42:05+00:00",
+  "conditions": [
+   [
+    "Competição",
+    "taça"
+   ],
+   [
+    "Hora (UTC)",
+    "noite"
    ]
   ],
   "family": "Stake",
@@ -290273,6 +290421,40 @@
    [
     "Momento do aviso",
     "até 45 min depois do início"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
+ "Stake | Competição = taça & Momento do aviso = mais de 45 min depois do início": {
+  "born_utc": "2026-12-01T18:42:05+00:00",
+  "conditions": [
+   [
+    "Competição",
+    "taça"
+   ],
+   [
+    "Momento do aviso",
+    "mais de 45 min depois do início"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
+ "Stake | Competição = taça & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": {
+  "born_utc": "2026-12-01T18:42:05+00:00",
+  "conditions": [
+   [
+    "Competição",
+    "taça"
+   ],
+   [
+    "Momento do aviso",
+    "mais de 45 min depois do início"
+   ],
+   [
+    "Número de apostas",
+    "uma"
    ]
   ],
   "family": "Stake",
@@ -292967,6 +293149,25 @@
    [
     "Sinal anterior de outro tipo no mesmo jogo",
     "sim"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
+ "Stake | Dia = dia de semana & Golos até ao sinal = 3 ou mais & Valor da aposta = 10 mil $ ou mais": {
+  "born_utc": "2026-12-01T18:42:05+00:00",
+  "conditions": [
+   [
+    "Dia",
+    "dia de semana"
+   ],
+   [
+    "Golos até ao sinal",
+    "3 ou mais"
+   ],
+   [
+    "Valor da aposta",
+    "10 mil $ ou mais"
    ]
   ],
   "family": "Stake",
@@ -332309,6 +332510,25 @@
   "family": "Stake",
   "source": "gerador"
  },
+ "Stake | Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos & Valor da aposta = 10 mil $ ou mais": {
+  "born_utc": "2026-12-01T18:42:05+00:00",
+  "conditions": [
+   [
+    "Golos até ao sinal",
+    "3 ou mais"
+   ],
+   [
+    "Marcador no momento",
+    "diferença de 2 ou mais golos"
+   ],
+   [
+    "Valor da aposta",
+    "10 mil $ ou mais"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
  "Stake | Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos & Valor da aposta = menos de 10 mil $": {
   "born_utc": "2026-11-29T14:34:23+00:00",
   "conditions": [
@@ -365236,6 +365456,25 @@
    [
     "Sinal anterior de outro tipo no mesmo jogo",
     "sim"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
+ "Stake | Marcador no momento = diferença de 1 golo & Mercado = golos (total asiático) & Valor da aposta = 10 mil $ ou mais": {
+  "born_utc": "2026-12-01T18:42:05+00:00",
+  "conditions": [
+   [
+    "Marcador no momento",
+    "diferença de 1 golo"
+   ],
+   [
+    "Mercado",
+    "golos (total asiático)"
+   ],
+   [
+    "Valor da aposta",
+    "10 mil $ ou mais"
    ]
   ],
   "family": "Stake",
