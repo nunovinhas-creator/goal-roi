@@ -8304,12 +8304,17 @@
    "state": "delivered"
   },
   "game|id:holstein-kiel-vs-cologne-20261201|c937a4e66c5b": {
+   "attempt_id": "c377d738ed6743f1bedf2239c654a72f",
+   "attempt_utc": "2026-12-01T18:37:52+00:00",
+   "chars": 204,
    "created_utc": "2026-12-01T18:37:49+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "c90b7a7043d8d583adb03fb3608b68d81597ecdda8826343a9497e2a09fbca3b",
+   "state": "in_flight"
   },
   "game|id:hue-vs-pvf-cand-20261201|bc0fa981cdff": {
    "attempt_id": "701107ea6c0e4fe7af47d8062610da19",
@@ -16451,13 +16456,15 @@
    "attempt_utc": "2026-12-01T18:37:50+00:00",
    "chars": 220,
    "created_utc": "2026-12-01T18:37:49+00:00",
+   "done_utc": "2026-12-01T18:37:49+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "cc2127020bc27f3bf8784d158c81c97ecba28df88458bbd2531c311264d74451",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:winterthur-vs-rapperswil-jona-20261127|56a80c7cb106": {
    "attempt_id": "836bc83a381043acbe067899232172c8",
@@ -17036,7 +17043,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1083,
+  "delivered": 1084,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-12-01T18:31:58+00:00",
@@ -17785,6 +17792,7 @@
   "2026-12-01T18:20:31+00:00|Coventry — Ipswich|Draw": true,
   "2026-12-01T18:24:14+00:00|Holstein Kiel — Cologne|Koln": true,
   "2026-12-01T18:24:15+00:00|Holstein Kiel — Cologne|Over 5": true,
+  "2026-12-01T18:32:52+00:00|Holstein Kiel — Cologne|Over 6.5": true,
   "2026-12-01T18:35:01+00:00|Willem II — Sbv Excelsior|2": true
  },
  "migrations": {
@@ -19771,6 +19779,9 @@
   "item|id:holstein-kiel-vs-cologne-20261201|Asian Total|Over 5": {
    "at_utc": "2026-12-01T18:31:58+00:00"
   },
+  "item|id:holstein-kiel-vs-cologne-20261201|Asian Total|Over 6.5": {
+   "at_utc": "2026-12-01T18:37:49+00:00"
+  },
   "item|id:holstein-kiel-vs-cologne-20261201|Draw No Bet|Koln": {
    "at_utc": "2026-12-01T17:30:54+00:00"
   },
@@ -21609,7 +21620,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1395,
+ "sent_total": 1396,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Odd depois do sinal = subiu": "abandonada",
@@ -23615,6 +23626,7 @@
   "2026-12-01T18:20:31+00:00|Coventry — Ipswich|Draw",
   "2026-12-01T18:24:14+00:00|Holstein Kiel — Cologne|Koln",
   "2026-12-01T18:24:15+00:00|Holstein Kiel — Cologne|Over 5",
+  "2026-12-01T18:32:52+00:00|Holstein Kiel — Cologne|Over 6.5",
   "2026-12-01T18:35:01+00:00|Willem II — Sbv Excelsior|2"
  ]
 }
