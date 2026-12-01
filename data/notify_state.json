@@ -6002,6 +6002,19 @@
    "sha256": "b877d0551ab0094672eee38725b0458459eb2594ce2d2e4f936743678eb016c7",
    "state": "delivered"
   },
+  "game|id:coventry-vs-ipswich-20261201|dc95ea5de12f": {
+   "attempt_id": "f541225e87784eef971856266a69ab8a",
+   "attempt_utc": "2026-12-01T20:52:32+00:00",
+   "chars": 204,
+   "created_utc": "2026-12-01T20:52:32+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "c4c0622a9ab8df552fc8ae886171d6a7db631172dab2137ae2b62c7cbaf7762f",
+   "state": "in_flight"
+  },
   "game|id:coventry-vs-ipswich-20261201|eb29e0bcf92c": {
    "attempt_id": "79ec66e84b7b48028340d085cf912b9e",
    "attempt_utc": "2026-12-01T19:39:46+00:00",
@@ -17382,13 +17395,13 @@
  "health": {
   "reference": {
    "bsd_results": 180,
-   "eligible": 3762,
+   "eligible": 3763,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 345,
    "hypotheses": 20498,
    "settled_bets": 2902,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 779,
+   "statuses": 780,
    "validation_state": "not_activated"
   }
  },
@@ -18151,7 +18164,8 @@
   "2026-12-01T20:13:14+00:00|Coventry — Ipswich|Over 4.5": true,
   "2026-12-01T20:19:39+00:00|Borussia Monchengladbach — Darmstadt|Borussia Monchengladbach": true,
   "2026-12-01T20:25:21+00:00|Wales Women — Norway Women|Over 3": true,
-  "2026-12-01T20:32:58+00:00|Coventry — Ipswich|Coventry City": true
+  "2026-12-01T20:32:58+00:00|Coventry — Ipswich|Coventry City": true,
+  "2026-12-01T20:42:17+00:00|Coventry — Ipswich|Draw": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -18537,21 +18551,21 @@
   "Stake | Competição = liga & Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 69,
   "Stake | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 75,
   "Stake | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = sim": 74,
-  "Stake | Dia = dia de semana": 106,
+  "Stake | Dia = dia de semana": 107,
   "Stake | Dia = dia de semana & Faixa de odd = odd 1,50 a 2,00 & Número de apostas = uma": 40,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 44,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 26,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 29,
   "Stake | Dia = dia de semana & Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não": 34,
   "Stake | Dia = dia de semana & Mercado = golos (total asiático) & Valor da aposta = menos de 10 mil $": 32,
-  "Stake | Dia = dia de semana & Mercado = outros mercados": 66,
+  "Stake | Dia = dia de semana & Mercado = outros mercados": 67,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Momento do aviso = antes do início": 46,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Momento do aviso = mais de 45 min depois do início": 24,
-  "Stake | Dia = dia de semana & Mercado = outros mercados & Número de apostas = uma": 59,
+  "Stake | Dia = dia de semana & Mercado = outros mercados & Número de apostas = uma": 60,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 46,
   "Stake | Dia = dia de semana & Momento do aviso = antes do início": 66,
   "Stake | Dia = dia de semana & Momento do aviso = antes do início & Número de apostas = uma": 55,
-  "Stake | Dia = dia de semana & Número de apostas = uma": 93,
+  "Stake | Dia = dia de semana & Número de apostas = uma": 94,
   "Stake | Dia = dia de semana & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não": 60,
   "Stake | Dia = dia de semana & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 54,
   "Stake | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": 71,
@@ -19627,6 +19641,9 @@
   },
   "item|id:coventry-vs-ipswich-20261201|Ipswich Town Total|Over 1.5": {
    "at_utc": "2026-12-01T18:04:36+00:00"
+  },
+  "item|id:coventry-vs-ipswich-20261201|Match Result|Draw": {
+   "at_utc": "2026-12-01T20:52:32+00:00"
   },
   "item|id:coventry-vs-ipswich-20261201|Polymarket|AH2(+0.5)": {
    "at_utc": "2026-12-01T15:58:32+00:00"
@@ -22833,6 +22850,7 @@
   "Stake | Momento do aviso = até 45 min depois do início & Número de apostas = várias": "abandonada",
   "Stake | Momento do aviso = mais de 45 min depois do início & Número de apostas = várias": "abandonada",
   "Stake | Momento do aviso = mais de 45 min depois do início & Número de apostas = várias & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
+  "Stake | Momento do aviso = mais de 45 min depois do início & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Número de apostas = uma & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Número de apostas = uma & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
   "Stake | Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
@@ -24105,6 +24123,7 @@
   "2026-12-01T20:13:14+00:00|Coventry — Ipswich|Over 4.5",
   "2026-12-01T20:19:39+00:00|Borussia Monchengladbach — Darmstadt|Borussia Monchengladbach",
   "2026-12-01T20:25:21+00:00|Wales Women — Norway Women|Over 3",
-  "2026-12-01T20:32:58+00:00|Coventry — Ipswich|Coventry City"
+  "2026-12-01T20:32:58+00:00|Coventry — Ipswich|Coventry City",
+  "2026-12-01T20:42:17+00:00|Coventry — Ipswich|Draw"
  ]
 }
