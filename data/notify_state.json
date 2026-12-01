@@ -8243,6 +8243,19 @@
    "sha256": "80b9709a0a8fd8d69c16a1fe9dc31c1c830a1e1b694aa11e3e4b6a07724cf0ab",
    "state": "delivered"
   },
+  "game|id:holstein-kiel-vs-cologne-20261201|7954ac042d8d": {
+   "attempt_id": "46677b4baa664218b179bd0cc51317a1",
+   "attempt_utc": "2026-12-01T18:11:28+00:00",
+   "chars": 211,
+   "created_utc": "2026-12-01T18:11:28+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "f6f7b4ed44e804c677885ab270b095149def3a3b59e052b29925a44dea3708ba",
+   "state": "in_flight"
+  },
   "game|id:hue-vs-pvf-cand-20261201|bc0fa981cdff": {
    "attempt_id": "701107ea6c0e4fe7af47d8062610da19",
    "attempt_utc": "2026-12-01T09:50:47+00:00",
@@ -16947,13 +16960,13 @@
  "health": {
   "reference": {
    "bsd_results": 180,
-   "eligible": 3705,
+   "eligible": 3707,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 343,
    "hypotheses": 20331,
-   "settled_bets": 2882,
+   "settled_bets": 2883,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 769,
+   "statuses": 770,
    "validation_state": "not_activated"
   }
  },
@@ -17682,7 +17695,8 @@
   "2026-12-01T17:24:31+00:00|Holstein Kiel — Cologne|Koln": true,
   "2026-12-01T17:26:17+00:00|Stuttgart — Dynamo Dresden|Over 1.5": true,
   "2026-12-01T17:48:33+00:00|Stuttgart — Dynamo Dresden|Over 4": true,
-  "2026-12-01T18:01:42+00:00|Coventry — Ipswich|Over 1.5": true
+  "2026-12-01T18:01:42+00:00|Coventry — Ipswich|Over 1.5": true,
+  "2026-12-01T18:03:35+00:00|Holstein Kiel — Cologne|AH2(+0.5)": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -17984,6 +17998,7 @@
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado & Momento = antes do jogo": 72,
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado & Número de apostas = várias": 84,
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Momento = antes do jogo & Valor da aposta = menos de 10 mil $": 26,
+  "Polymarket | Golos até ao sinal = 3 ou mais": 26,
   "Polymarket | Hora (UTC) = noite & Momento = antes do jogo": 72,
   "Polymarket | Hora (UTC) = noite & Momento = antes do jogo & Número de apostas = várias": 64,
   "Polymarket | Hora (UTC) = noite & Número de apostas = uma & Quota de mercado = menos de 80 %": 23,
@@ -18024,8 +18039,8 @@
   "Polymarket | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 106,
   "Polymarket | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 98,
   "Polymarket | Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 77,
-  "Polymarket | Momento = durante o jogo & Número de apostas = várias": 96,
-  "Polymarket | Momento = durante o jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": 42,
+  "Polymarket | Momento = durante o jogo & Número de apostas = várias": 97,
+  "Polymarket | Momento = durante o jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": 43,
   "Polymarket | Número de apostas = uma": 98,
   "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = 80 % ou mais": 136,
   "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais": 74,
@@ -19656,6 +19671,9 @@
   },
   "item|id:holstein-kiel-vs-cologne-20261201|Draw No Bet|Koln": {
    "at_utc": "2026-12-01T17:30:54+00:00"
+  },
+  "item|id:holstein-kiel-vs-cologne-20261201|Polymarket|AH2(+0.5)": {
+   "at_utc": "2026-12-01T18:11:28+00:00"
   },
   "item|id:hue-vs-pvf-cand-20261201|Asian Total|Over 3": {
    "at_utc": "2026-12-01T09:50:47+00:00"
@@ -21626,6 +21644,7 @@
   "Jogo aberto | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Competição = liga & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = diferença de 2 ou mais golos": "promissora",
+  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos": "promissora",
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte": "promissora",
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
@@ -23481,6 +23500,7 @@
   "2026-12-01T17:24:31+00:00|Holstein Kiel — Cologne|Koln",
   "2026-12-01T17:26:17+00:00|Stuttgart — Dynamo Dresden|Over 1.5",
   "2026-12-01T17:48:33+00:00|Stuttgart — Dynamo Dresden|Over 4",
-  "2026-12-01T18:01:42+00:00|Coventry — Ipswich|Over 1.5"
+  "2026-12-01T18:01:42+00:00|Coventry — Ipswich|Over 1.5",
+  "2026-12-01T18:03:35+00:00|Holstein Kiel — Cologne|AH2(+0.5)"
  ]
 }
