@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-01T04:49:36.083445+00:00",
+ "generated_at_utc": "2026-12-01T04:56:47.010518+00:00",
  "messages": 9696,
  "types": {
   "SERVICE": 11,
@@ -50,7 +50,7 @@
   "goal_minutes_inconsistent": 10,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-01T04:49:35.951979+00:00",
+  "collector_last_run_utc": "2026-12-01T04:56:46.219497+00:00",
   "name_review": [
    {
     "bot": [
@@ -3442,7 +3442,7 @@
    "by_bot_mark": 0,
    "per_day": 0.6,
    "days_to_hint": 34,
-   "days_to_conclusion": 511,
+   "days_to_conclusion": 512,
    "prudent_rate": 0.4814,
    "prob_above": 0.3886,
    "edge": -0.0314,
@@ -6211,66 +6211,70 @@
      "missing": 22
     },
     {
-     "id": "Stake | Liga = Spanish La Liga Primera & Momento do aviso = antes do início",
+     "id": "Stake | Faixa de odd = odd 2,00 a 3,00 & Golos até ao sinal = 3 ou mais & Mercado = outros mercados",
      "family": "Stake",
      "conditions": [
       [
-       "Liga",
-       "Spanish La Liga Primera"
+       "Faixa de odd",
+       "odd 2,00 a 3,00"
       ],
       [
-       "Momento do aviso",
-       "antes do início"
+       "Golos até ao sinal",
+       "3 ou mais"
+      ],
+      [
+       "Mercado",
+       "outros mercados"
       ]
      ],
-     "n": 15,
-     "hits": 9,
-     "hit_rate": 0.6,
-     "break_even": 0.5225,
-     "prob_above": 0.853,
-     "roi": 1.0644,
+     "n": 10,
+     "hits": 7,
+     "hit_rate": 0.7,
+     "break_even": 0.4464,
+     "prob_above": 0.8142,
+     "roi": 0.6643,
      "source": "gerador",
      "reason": null,
-     "games": 12,
-     "edge": 0.1088,
+     "games": 8,
+     "edge": 0.1045,
      "edge_ci": [
-      -0.0642,
-      0.2695
+      -0.0871,
+      0.2886
      ],
-     "prob_above_cut": 0.8299,
-     "prob_adds": 0.8887,
-     "bets": 15,
+     "prob_above_cut": 0.7927,
+     "prob_adds": 0.8449,
+     "bets": 10,
      "pending_status": null,
      "entry_status": "em observação",
      "economics": {
-      "admitted": 7,
-      "results_confirmed": 4,
-      "wins": 4,
+      "admitted": 4,
+      "results_confirmed": 2,
+      "wins": 2,
       "losses": 0,
       "voids": 0,
       "imputed_losses": 0,
-      "pending": 3,
+      "pending": 2,
       "quarantined": 0,
       "scope": "prospective_exploratory",
       "status": "positive_exploratory",
       "stake_per_game": 1,
       "phases": {
-       "pre": 7
+       "live": 4
       },
-      "decision_days": 4,
-      "largest_day_share": 0.25,
-      "se_day_clustered_odds_minus_2pct": 0.4883,
-      "mean_advertised_odds": 2.5775,
-      "resolved_stake_units": 4,
-      "profit_advertised": 6.31,
-      "profit_odds_minus_2pct": 6.1038,
-      "roi_advertised": 1.5775,
-      "roi_odds_minus_2pct": 1.5259,
+      "decision_days": 1,
+      "largest_day_share": 1.0,
+      "se_day_clustered_odds_minus_2pct": null,
+      "mean_advertised_odds": 2.55,
+      "resolved_stake_units": 2,
+      "profit_advertised": 3.1,
+      "profit_odds_minus_2pct": 2.998,
+      "roi_advertised": 1.55,
+      "roi_odds_minus_2pct": 1.499,
       "confirmed_hit_rate": 1.0,
       "expected_profit": null
      },
      "level": "indício inicial",
-     "missing": 18
+     "missing": 22
     },
     {
      "id": "Betfair | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = madrugada & Momento = antes do jogo",
@@ -6449,8 +6453,8 @@
       "wins": 34,
       "losses": 48,
       "voids": 2,
-      "imputed_losses": 32,
-      "pending": 28,
+      "imputed_losses": 33,
+      "pending": 27,
       "quarantined": 1,
       "scope": "prospective_exploratory",
       "status": "nonpositive_exploratory",
@@ -6460,14 +6464,14 @@
        "pre": 83
       },
       "decision_days": 5,
-      "largest_day_share": 0.3707,
-      "se_day_clustered_odds_minus_2pct": 0.1219,
+      "largest_day_share": 0.3675,
+      "se_day_clustered_odds_minus_2pct": 0.1183,
       "mean_advertised_odds": 2.3137,
-      "resolved_stake_units": 116,
-      "profit_advertised": -48.84,
-      "profit_odds_minus_2pct": -50.1432,
-      "roi_advertised": -0.421,
-      "roi_odds_minus_2pct": -0.4323,
+      "resolved_stake_units": 117,
+      "profit_advertised": -49.84,
+      "profit_odds_minus_2pct": -51.1432,
+      "roi_advertised": -0.426,
+      "roi_odds_minus_2pct": -0.4371,
       "confirmed_hit_rate": 0.4146,
       "expected_profit": null
      },
@@ -6595,20 +6599,20 @@
        "prob_above": 0.9864,
        "roi": 0.1913,
        "economics": {
-        "admitted": 81,
+        "admitted": 82,
         "results_confirmed": 78,
         "wins": 55,
         "losses": 23,
         "voids": 0,
         "imputed_losses": 1,
-        "pending": 2,
+        "pending": 3,
         "quarantined": 0,
         "scope": "prospective_exploratory",
         "status": "positive_exploratory",
         "stake_per_game": 1,
         "phases": {
          "live": 22,
-         "pre": 59
+         "pre": 60
         },
         "decision_days": 16,
         "largest_day_share": 0.1392,
@@ -6649,19 +6653,19 @@
        "prob_above": 0.9548,
        "roi": 0.6117,
        "economics": {
-        "admitted": 6,
+        "admitted": 7,
         "results_confirmed": 6,
         "wins": 5,
         "losses": 1,
         "voids": 0,
         "imputed_losses": 0,
-        "pending": 0,
+        "pending": 1,
         "quarantined": 0,
         "scope": "prospective_exploratory",
         "status": "positive_exploratory",
         "stake_per_game": 1,
         "phases": {
-         "pre": 6
+         "pre": 7
         },
         "decision_days": 5,
         "largest_day_share": 0.3333,
@@ -6702,19 +6706,19 @@
        "prob_above": 0.9334,
        "roi": 0.4786,
        "economics": {
-        "admitted": 10,
+        "admitted": 11,
         "results_confirmed": 9,
         "wins": 7,
         "losses": 2,
         "voids": 0,
         "imputed_losses": 1,
-        "pending": 0,
+        "pending": 1,
         "quarantined": 0,
         "scope": "prospective_exploratory",
         "status": "positive_exploratory",
         "stake_per_game": 1,
         "phases": {
-         "pre": 10
+         "pre": 11
         },
         "decision_days": 7,
         "largest_day_share": 0.2,
@@ -6758,19 +6762,19 @@
        "prob_above": 0.0309,
        "roi": -0.1272,
        "economics": {
-        "admitted": 115,
+        "admitted": 116,
         "results_confirmed": 104,
         "wins": 47,
         "losses": 57,
         "voids": 0,
         "imputed_losses": 11,
-        "pending": 0,
+        "pending": 1,
         "quarantined": 0,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
-         "pre": 115
+         "pre": 116
         },
         "decision_days": 8,
         "largest_day_share": 0.3043,
@@ -6811,19 +6815,19 @@
        "prob_above": 0.0337,
        "roi": -0.1762,
        "economics": {
-        "admitted": 90,
+        "admitted": 91,
         "results_confirmed": 82,
         "wins": 38,
         "losses": 44,
         "voids": 0,
         "imputed_losses": 8,
-        "pending": 0,
+        "pending": 1,
         "quarantined": 0,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
-         "pre": 90
+         "pre": 91
         },
         "decision_days": 11,
         "largest_day_share": 0.2556,
@@ -10633,7 +10637,7 @@
     "contraditório": 4,
     "evitar": 2
    },
-   "generated_utc": "2026-12-01T04:49:36+00:00",
+   "generated_utc": "2026-12-01T04:56:47+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -10914,15 +10918,15 @@
     {
      "id": "Stake | Mercado = outros mercados & Valor da aposta = menos de 10 mil $",
      "games": 110,
-     "roi": -0.3931,
+     "roi": -0.3963,
      "economics": {
       "admitted": 213,
       "results_confirmed": 102,
       "wins": 59,
       "losses": 42,
       "voids": 1,
-      "imputed_losses": 83,
-      "pending": 28,
+      "imputed_losses": 84,
+      "pending": 27,
       "quarantined": 0,
       "scope": "prospective_exploratory",
       "status": "nonpositive_exploratory",
@@ -10932,14 +10936,14 @@
        "pre": 121
       },
       "decision_days": 17,
-      "largest_day_share": 0.1622,
-      "se_day_clustered_odds_minus_2pct": 0.0812,
+      "largest_day_share": 0.1613,
+      "se_day_clustered_odds_minus_2pct": 0.0797,
       "mean_advertised_odds": 3.6625,
-      "resolved_stake_units": 185,
-      "profit_advertised": -72.715,
-      "profit_odds_minus_2pct": -74.9207,
-      "roi_advertised": -0.3931,
-      "roi_odds_minus_2pct": -0.405,
+      "resolved_stake_units": 186,
+      "profit_advertised": -73.715,
+      "profit_odds_minus_2pct": -75.9207,
+      "roi_advertised": -0.3963,
+      "roi_odds_minus_2pct": -0.4082,
       "confirmed_hit_rate": 0.5842,
       "expected_profit": null
      },
@@ -15748,20 +15752,20 @@
      "prob_above": 0.9951,
      "roi": 0.2006,
      "economics": {
-      "admitted": 81,
+      "admitted": 82,
       "results_confirmed": 78,
       "wins": 55,
       "losses": 23,
       "voids": 0,
       "imputed_losses": 1,
-      "pending": 2,
+      "pending": 3,
       "quarantined": 0,
       "scope": "prospective_exploratory",
       "status": "positive_exploratory",
       "stake_per_game": 1,
       "phases": {
        "live": 22,
-       "pre": 59
+       "pre": 60
       },
       "decision_days": 16,
       "largest_day_share": 0.1392,
@@ -28639,20 +28643,20 @@
      "prob_above": 0.804,
      "roi": -0.0995,
      "economics": {
-      "admitted": 40,
+      "admitted": 41,
       "results_confirmed": 38,
       "wins": 21,
       "losses": 17,
       "voids": 0,
       "imputed_losses": 2,
-      "pending": 0,
+      "pending": 1,
       "quarantined": 0,
       "scope": "prospective_exploratory",
       "status": "nonpositive_exploratory",
       "stake_per_game": 1,
       "phases": {
        "live": 4,
-       "pre": 36
+       "pre": 37
       },
       "decision_days": 6,
       "largest_day_share": 0.375,
@@ -175134,8 +175138,8 @@
    "criteria_sha256": "dedf0eb3dd1ce73dbb999bdd56f6d0108fa3f69fe39bb5156da662b4c84525e0",
    "counts": {
     "em_observacao": 4210,
-    "evidencia_insuficiente": 2462,
-    "rejeitada": 13454,
+    "evidencia_insuficiente": 2461,
+    "rejeitada": 13455,
     "validada": 0
    },
    "reasons": {
@@ -175143,15 +175147,15 @@
     "mixed_pre_live": 5054,
     "below_observe_minimum": 3119,
     "not_known_at_decision": 3048,
-    "costs_unknown": 2461,
-    "no_executable_prices": 2461,
-    "not_certified": 2461,
-    "below_confirmation_sample": 2442,
-    "concentrated_in_few_days": 1911,
-    "result_coverage": 1716,
-    "non_positive_return": 1604,
+    "costs_unknown": 2460,
+    "no_executable_prices": 2460,
+    "not_certified": 2460,
+    "below_confirmation_sample": 2441,
+    "concentrated_in_few_days": 1910,
+    "result_coverage": 1718,
+    "non_positive_return": 1603,
     "below_decision_minimum": 1511,
-    "negative_return": 1287,
+    "negative_return": 1294,
     "redundant_game_set": 1259,
     "no_prospective_results": 1091,
     "not_significant_after_multiplicity": 827,
@@ -175883,7 +175887,7 @@
       "description": "Stake/pre sem condições, mesma janela",
       "overlapping": true,
       "confirmed": 147,
-      "roi_odds_minus_2pct": -0.1638
+      "roi_odds_minus_2pct": -0.1679
      }
     },
     {
@@ -175941,7 +175945,7 @@
       "description": "Stake/pre sem condições, mesma janela",
       "overlapping": true,
       "confirmed": 142,
-      "roi_odds_minus_2pct": -0.1713
+      "roi_odds_minus_2pct": -0.1755
      }
     },
     {
@@ -176166,7 +176170,7 @@
       "description": "Stake/pre sem condições, mesma janela",
       "overlapping": true,
       "confirmed": 129,
-      "roi_odds_minus_2pct": -0.1485
+      "roi_odds_minus_2pct": -0.1533
      }
     },
     {
@@ -203237,7 +203241,7 @@
     "roi_announced_odds": -0.0475,
     "seen_late": 0,
     "by_bot_mark": 0,
-    "per_day": 12.2,
+    "per_day": 12.1,
     "days_to_hint": 0,
     "days_to_conclusion": 6
    },
@@ -203268,7 +203272,7 @@
     "by_bot_mark": 0,
     "per_day": 0.6,
     "days_to_hint": 34,
-    "days_to_conclusion": 511
+    "days_to_conclusion": 512
    }
   },
   "regime": [
@@ -203383,7 +203387,7 @@
  },
  "polymarket_over25": [],
  "drop_patterns": {
-  "as_of_utc": "2026-12-01T04:49:36.083445+00:00",
+  "as_of_utc": "2026-12-01T04:56:47.010518+00:00",
   "drops": 622,
   "with_bet": 4,
   "with_bet_archive": 72,
