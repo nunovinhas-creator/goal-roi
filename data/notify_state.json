@@ -5883,12 +5883,17 @@
    "state": "delivered"
   },
   "game|id:coventry-vs-ipswich-20261201|a0476aae5c1d": {
+   "attempt_id": "297c413477d8423c943cc3386877ef5c",
+   "attempt_utc": "2026-12-01T19:32:06+00:00",
+   "chars": 201,
    "created_utc": "2026-12-01T19:32:03+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "63b3aa49048eec80ccc9509695bedc9bb74ac126b89821dcbcd29f8e69e9e40f",
+   "state": "in_flight"
   },
   "game|id:coventry-vs-ipswich-20261201|b5b5a2a9e64a": {
    "attempt_id": "e71d26cfeba7475ba8cb2dabb9a2311d",
@@ -8063,13 +8068,15 @@
    "attempt_utc": "2026-12-01T19:32:03+00:00",
    "chars": 223,
    "created_utc": "2026-12-01T19:32:03+00:00",
+   "done_utc": "2026-12-01T19:32:03+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "8ff79c37ce89f14682368331a8382da766caacdc1d3f1a4899b46bcb5d1dd17b",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:hasselt-vs-rfc-de-liege-20261129|10e067564a76": {
    "attempt_id": "5cb387e23925472ba105cf05cd356a3b",
@@ -17187,7 +17194,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1092,
+  "delivered": 1093,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-12-01T19:23:55+00:00",
@@ -17946,6 +17953,7 @@
   "2026-12-01T19:02:34+00:00|Inter Milan — Genoa|Inter (-2)": true,
   "2026-12-01T19:06:52+00:00|Inter Milan — Genoa|Genoa": true,
   "2026-12-01T19:09:51+00:00|Reus FC Reddis — Racing Santander|Draw or Racing Santander": true,
+  "2026-12-01T19:24:29+00:00|Coventry — Ipswich|Over 9.5": true,
   "2026-12-01T19:26:37+00:00|Hapoel Jerusalem — Hapoel Haifa|Hapoel Haifa": true
  },
  "migrations": {
@@ -19398,6 +19406,9 @@
   },
   "item|id:coventry-vs-ipswich-20261201|Total & Both Teams to Score|Over 2.5 & Yes": {
    "at_utc": "2026-12-01T15:25:07+00:00"
+  },
+  "item|id:coventry-vs-ipswich-20261201|Total Corners|Over 9.5": {
+   "at_utc": "2026-12-01T19:32:03+00:00"
   },
   "item|id:cracovia-krakow-vs-jagiellonia-20261121|Asian Total|Over 4": {
    "at_utc": "2026-11-21T15:06:31+00:00"
@@ -21801,7 +21812,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1404,
+ "sent_total": 1405,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Odd depois do sinal = subiu": "abandonada",
@@ -23826,6 +23837,7 @@
   "2026-12-01T19:02:34+00:00|Inter Milan — Genoa|Inter (-2)",
   "2026-12-01T19:06:52+00:00|Inter Milan — Genoa|Genoa",
   "2026-12-01T19:09:51+00:00|Reus FC Reddis — Racing Santander|Draw or Racing Santander",
+  "2026-12-01T19:24:29+00:00|Coventry — Ipswich|Over 9.5",
   "2026-12-01T19:26:37+00:00|Hapoel Jerusalem — Hapoel Haifa|Hapoel Haifa"
  ]
 }
