@@ -4001,13 +4001,15 @@
    "attempt_utc": "2026-12-01T18:58:49+00:00",
    "chars": 235,
    "created_utc": "2026-12-01T18:58:49+00:00",
+   "done_utc": "2026-12-01T18:58:49+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "f2374913026dabbe01ae4a83c9c9e5d90022d0764ea9d005cdeef620a7b91919",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:borussia-monchengladbach-vs-dortmund-20261121|d77e6aef53e0": {
    "attempt_utc": "2026-11-21T13:25:24+00:00",
@@ -11796,12 +11798,17 @@
    "state": "delivered"
   },
   "game|id:notts-county-vs-wimbledon-20261201|a61f6b94f2ba": {
+   "attempt_id": "7b7f257918b34547848cd678387f64ad",
+   "attempt_utc": "2026-12-01T18:58:51+00:00",
+   "chars": 199,
    "created_utc": "2026-12-01T18:58:49+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "dfb7ed3ddc1775f205297ef106a4a4ba22924b7e987ed1425ba48ebed9bc81cc",
+   "state": "in_flight"
   },
   "game|id:nurnberg-vs-eintracht-braunschweig-20261121|cb03e0614fac": {
    "attempt_utc": "2026-11-21T11:45:27+00:00",
@@ -17081,7 +17088,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1086,
+  "delivered": 1087,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-12-01T18:51:39+00:00",
@@ -17833,6 +17840,7 @@
   "2026-12-01T18:32:52+00:00|Holstein Kiel — Cologne|Over 6.5": true,
   "2026-12-01T18:35:01+00:00|Willem II — Sbv Excelsior|2": true,
   "2026-12-01T18:38:42+00:00|Stuttgart — Dynamo Dresden|Over 3.5": true,
+  "2026-12-01T18:54:13+00:00|Notts County — Wimbledon|Notts County": true,
   "2026-12-01T18:54:16+00:00|Borussia Monchengladbach — Darmstadt|Borussia Monchengladbach": true
  },
  "migrations": {
@@ -20593,6 +20601,9 @@
   "item|id:nottingham-forest-vs-chelsea-20261127|Total Goals|Over 3.5": {
    "at_utc": "2026-11-27T20:41:42+00:00"
   },
+  "item|id:notts-county-vs-wimbledon-20261201|1x2|Notts County": {
+   "at_utc": "2026-12-01T18:58:49+00:00"
+  },
   "item|id:nurnberg-vs-eintracht-braunschweig-20261121|Asian Total|Under 2.75": {
    "at_utc": "2026-11-21T11:45:27+00:00"
   },
@@ -21666,7 +21677,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1398,
+ "sent_total": 1399,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Odd depois do sinal = subiu": "abandonada",
@@ -23675,6 +23686,7 @@
   "2026-12-01T18:32:52+00:00|Holstein Kiel — Cologne|Over 6.5",
   "2026-12-01T18:35:01+00:00|Willem II — Sbv Excelsior|2",
   "2026-12-01T18:38:42+00:00|Stuttgart — Dynamo Dresden|Over 3.5",
+  "2026-12-01T18:54:13+00:00|Notts County — Wimbledon|Notts County",
   "2026-12-01T18:54:16+00:00|Borussia Monchengladbach — Darmstadt|Borussia Monchengladbach"
  ]
 }
