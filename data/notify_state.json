@@ -5827,13 +5827,15 @@
    "attempt_utc": "2026-12-01T18:19:11+00:00",
    "chars": 223,
    "created_utc": "2026-12-01T18:19:11+00:00",
+   "done_utc": "2026-12-01T18:19:11+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "c014a4d505aca78f13dccdfab8855de214b9e2a70a81e7558fedf756005f628d",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:coventry-vs-ipswich-20261201|b5b5a2a9e64a": {
    "attempt_id": "e71d26cfeba7475ba8cb2dabb9a2311d",
@@ -13559,12 +13561,17 @@
    "state": "delivered"
   },
   "game|id:reus-fc-reddis-vs-racing-santander-20261201|9362e124434c": {
+   "attempt_id": "c762b9db689a4869a5b29a74867d1bc2",
+   "attempt_utc": "2026-12-01T18:19:14+00:00",
+   "chars": 233,
    "created_utc": "2026-12-01T18:19:11+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "cf2cba11a12e2da94f15545a1deb9ca661ff7b51f264e41616269dc13941daf6",
+   "state": "in_flight"
   },
   "game|id:river-plate-arg-vs-lanus-20261123|6059e88aa40b": {
    "attempt_utc": "2026-11-22T22:20:13+00:00",
@@ -16976,7 +16983,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1079,
+  "delivered": 1080,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-12-01T18:11:28+00:00",
@@ -17720,6 +17727,7 @@
   "2026-12-01T17:48:33+00:00|Stuttgart — Dynamo Dresden|Over 4": true,
   "2026-12-01T18:01:42+00:00|Coventry — Ipswich|Over 1.5": true,
   "2026-12-01T18:03:35+00:00|Holstein Kiel — Cologne|AH2(+0.5)": true,
+  "2026-12-01T18:10:45+00:00|Reus FC Reddis — Racing Santander|Racing Santander": true,
   "2026-12-01T18:12:43+00:00|Coventry — Ipswich|Ipswich Town/Draw": true
  },
  "migrations": {
@@ -18148,7 +18156,7 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = tarde & Momento do aviso = antes do início": 24,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 69,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Momento do aviso = antes do início": 30,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 54,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 56,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": 31,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 50,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 28,
@@ -20872,6 +20880,9 @@
   "item|id:republic-of-ireland-u21-vs-finland-u21-20261117|1X2|1": {
    "at_utc": "2026-11-17T17:52:57+00:00"
   },
+  "item|id:reus-fc-reddis-vs-racing-santander-20261201|1st Half - 1x2|Racing Santander": {
+   "at_utc": "2026-12-01T18:19:11+00:00"
+  },
   "item|id:river-plate-arg-vs-lanus-20261123|Match Result|River Plate": {
    "at_utc": "2026-11-22T22:20:13+00:00"
   },
@@ -21528,7 +21539,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1391,
+ "sent_total": 1392,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Odd depois do sinal = subiu": "abandonada",
@@ -23529,6 +23540,7 @@
   "2026-12-01T17:48:33+00:00|Stuttgart — Dynamo Dresden|Over 4",
   "2026-12-01T18:01:42+00:00|Coventry — Ipswich|Over 1.5",
   "2026-12-01T18:03:35+00:00|Holstein Kiel — Cologne|AH2(+0.5)",
+  "2026-12-01T18:10:45+00:00|Reus FC Reddis — Racing Santander|Racing Santander",
   "2026-12-01T18:12:43+00:00|Coventry — Ipswich|Ipswich Town/Draw"
  ]
 }
