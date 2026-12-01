@@ -5887,13 +5887,15 @@
    "attempt_utc": "2026-12-01T19:32:06+00:00",
    "chars": 201,
    "created_utc": "2026-12-01T19:32:03+00:00",
+   "done_utc": "2026-12-01T19:32:03+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "63b3aa49048eec80ccc9509695bedc9bb74ac126b89821dcbcd29f8e69e9e40f",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:coventry-vs-ipswich-20261201|b5b5a2a9e64a": {
    "attempt_id": "e71d26cfeba7475ba8cb2dabb9a2311d",
@@ -10720,12 +10722,17 @@
    "state": "delivered"
   },
   "game|id:mansfield-vs-stockport-county-20261201|63d8c462cbaa": {
+   "attempt_id": "34afddff209141148726756742984fe3",
+   "attempt_utc": "2026-12-01T19:32:09+00:00",
+   "chars": 299,
    "created_utc": "2026-12-01T19:32:03+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "d4e08383b190dab3d4c8c2dc25aaeb2395ccfc773b0b5eb4e1893e52ad2043da",
+   "state": "in_flight"
   },
   "game|id:manta-vs-delfin-20261122|0fc16f6927e5": {
    "attempt_utc": "2026-11-22T16:44:10+00:00",
@@ -17194,7 +17201,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1093,
+  "delivered": 1094,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-12-01T19:23:55+00:00",
@@ -17953,6 +17960,8 @@
   "2026-12-01T19:02:34+00:00|Inter Milan — Genoa|Inter (-2)": true,
   "2026-12-01T19:06:52+00:00|Inter Milan — Genoa|Genoa": true,
   "2026-12-01T19:09:51+00:00|Reus FC Reddis — Racing Santander|Draw or Racing Santander": true,
+  "2026-12-01T19:22:28+00:00|Mansfield — Stockport County|Under 3": true,
+  "2026-12-01T19:22:32+00:00|Mansfield — Stockport County|Under 3.25": true,
   "2026-12-01T19:24:29+00:00|Coventry — Ipswich|Over 9.5": true,
   "2026-12-01T19:26:37+00:00|Hapoel Jerusalem — Hapoel Haifa|Hapoel Haifa": true
  },
@@ -18316,7 +18325,7 @@
   "Stake | Competição = liga & Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 37,
   "Stake | Competição = liga & Dia = dia de semana & Golos até ao sinal = 1 ou 2": 30,
   "Stake | Competição = liga & Dia = dia de semana & Hora (UTC) = tarde": 39,
-  "Stake | Competição = liga & Dia = dia de semana & Mercado = golos (total asiático)": 38,
+  "Stake | Competição = liga & Dia = dia de semana & Mercado = golos (total asiático)": 39,
   "Stake | Competição = liga & Dia = dia de semana & Mercado = outros mercados": 56,
   "Stake | Competição = liga & Dia = dia de semana & Momento do aviso = antes do início": 58,
   "Stake | Competição = liga & Dia = dia de semana & Número de apostas = uma": 71,
@@ -18352,8 +18361,8 @@
   "Stake | Dia = dia de semana & Mercado = outros mercados & Momento do aviso = mais de 45 min depois do início": 24,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Número de apostas = uma": 57,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 46,
-  "Stake | Dia = dia de semana & Momento do aviso = antes do início": 65,
-  "Stake | Dia = dia de semana & Momento do aviso = antes do início & Número de apostas = uma": 54,
+  "Stake | Dia = dia de semana & Momento do aviso = antes do início": 66,
+  "Stake | Dia = dia de semana & Momento do aviso = antes do início & Número de apostas = uma": 55,
   "Stake | Dia = dia de semana & Número de apostas = uma": 92,
   "Stake | Dia = dia de semana & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não": 60,
   "Stake | Dia = dia de semana & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 53,
@@ -20463,6 +20472,12 @@
   "item|id:manchester-united-vs-brentford-20261128|Total Goals|Over 3.5": {
    "at_utc": "2026-11-28T15:18:08+00:00"
   },
+  "item|id:mansfield-vs-stockport-county-20261201|Asian Total|Under 3": {
+   "at_utc": "2026-12-01T19:32:03+00:00"
+  },
+  "item|id:mansfield-vs-stockport-county-20261201|Asian Total|Under 3.25": {
+   "at_utc": "2026-12-01T19:32:03+00:00"
+  },
   "item|id:manta-vs-delfin-20261122|Asian Total|Over 2.5": {
    "at_utc": "2026-11-22T16:00:32+00:00"
   },
@@ -21812,7 +21827,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1405,
+ "sent_total": 1406,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Odd depois do sinal = subiu": "abandonada",
@@ -23837,6 +23852,8 @@
   "2026-12-01T19:02:34+00:00|Inter Milan — Genoa|Inter (-2)",
   "2026-12-01T19:06:52+00:00|Inter Milan — Genoa|Genoa",
   "2026-12-01T19:09:51+00:00|Reus FC Reddis — Racing Santander|Draw or Racing Santander",
+  "2026-12-01T19:22:28+00:00|Mansfield — Stockport County|Under 3",
+  "2026-12-01T19:22:32+00:00|Mansfield — Stockport County|Under 3.25",
   "2026-12-01T19:24:29+00:00|Coventry — Ipswich|Over 9.5",
   "2026-12-01T19:26:37+00:00|Hapoel Jerusalem — Hapoel Haifa|Hapoel Haifa"
  ]
