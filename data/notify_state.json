@@ -4011,6 +4011,19 @@
    "sha256": "f2374913026dabbe01ae4a83c9c9e5d90022d0764ea9d005cdeef620a7b91919",
    "state": "delivered"
   },
+  "game|id:borussia-monchengladbach-vs-darmstadt-20261201|5a65cb2338e4": {
+   "attempt_id": "2a82c4838d394260993aabd875a354bd",
+   "attempt_utc": "2026-12-01T19:04:13+00:00",
+   "chars": 242,
+   "created_utc": "2026-12-01T19:04:13+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "6a030ee7962998eb2af09d1b04ecb60bbcbef875ec5b1448f7265cf615733b4c",
+   "state": "in_flight"
+  },
   "game|id:borussia-monchengladbach-vs-dortmund-20261121|d77e6aef53e0": {
    "attempt_utc": "2026-11-21T13:25:24+00:00",
    "chars": 214,
@@ -12169,6 +12182,14 @@
    "sha256": "70925a7cc090b131f4b8b03e4323ad3949d6e3787e6662373fd9dfb8772aad23",
    "state": "delivered"
   },
+  "game|id:oxford-vs-sheff-wed-20261201|9f106f7e9c54": {
+   "created_utc": "2026-12-01T19:04:13+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:pachuca-vs-chivas-guadalajara-20261127|e5f22cc15af6": {
    "attempt_id": "e9ae8c46e5564eb48e020f5a4022fcc0",
    "attempt_utc": "2026-11-27T02:14:50+00:00",
@@ -17097,13 +17118,13 @@
  "health": {
   "reference": {
    "bsd_results": 180,
-   "eligible": 3720,
+   "eligible": 3724,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 343,
    "hypotheses": 20370,
-   "settled_bets": 2883,
+   "settled_bets": 2893,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 770,
+   "statuses": 777,
    "validation_state": "not_activated"
   }
  },
@@ -17843,7 +17864,8 @@
   "2026-12-01T18:35:01+00:00|Willem II — Sbv Excelsior|2": true,
   "2026-12-01T18:38:42+00:00|Stuttgart — Dynamo Dresden|Over 3.5": true,
   "2026-12-01T18:54:13+00:00|Notts County — Wimbledon|Notts County": true,
-  "2026-12-01T18:54:16+00:00|Borussia Monchengladbach — Darmstadt|Borussia Monchengladbach": true
+  "2026-12-01T18:54:16+00:00|Borussia Monchengladbach — Darmstadt|Borussia Monchengladbach": true,
+  "2026-12-01T19:00:43+00:00|Borussia Monchengladbach — Darmstadt|1": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -18874,6 +18896,9 @@
   },
   "item|id:borac-banja-luka-vs-atalanta-20261126|Asian Total|Over 4": {
    "at_utc": "2026-11-26T21:02:41+00:00"
+  },
+  "item|id:borussia-monchengladbach-vs-darmstadt-20261201|1X2|1": {
+   "at_utc": "2026-12-01T19:04:13+00:00"
   },
   "item|id:borussia-monchengladbach-vs-darmstadt-20261201|1x2|Borussia Monchengladbach": {
    "at_utc": "2026-12-01T18:58:49+00:00"
@@ -21685,6 +21710,7 @@
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Odd depois do sinal = subiu": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Volume na seleção = menos de 10 mil $": "abandonada",
+  "Betfair | Antecedência = mais de 60 min & Dia = dia de semana": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde": "abandonada",
@@ -21711,6 +21737,7 @@
   "Betfair | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Dia = dia de semana & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Dia = dia de semana & Momento = antes do jogo & Volume na seleção = menos de 10 mil $": "abandonada",
+  "Betfair | Dia = dia de semana & Odd depois do sinal = subiu & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Dia = dia de semana & Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -21733,6 +21760,7 @@
   "Betfair | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Momento = antes do jogo & Tamanho do mercado = menos de 10 mil $": "abandonada",
+  "Betfair | Odd depois do sinal = subiu & Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota depois do sinal = desceu": "abandonada",
   "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota depois do sinal = desceu & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota depois do sinal = subiu & Tamanho do mercado = 10 mil $ ou mais": "promissora",
@@ -21966,7 +21994,6 @@
   "Jogo aberto | Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": "abandonada",
   "Jogo aberto | Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
-  "Jogo aberto | Marcador no momento = empatado & Parte do jogo = 2.ª parte": "abandonada",
   "Jogo aberto | Marcador no momento = empatado & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Marcador no momento = empatado & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Marcador no momento = empatado & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -22109,7 +22136,9 @@
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Quota de mercado = 80 % ou mais": "abandonada",
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
+  "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = 10 mil $ ou mais": "abandonada",
+  "Polymarket | Faixa de odd = odd acima de 3,00 & Mercado = outro mercado & Quota de mercado = menos de 80 %": "abandonada",
   "Polymarket | Golos até ao sinal = 3 ou mais": "promissora",
   "Polymarket | Hora (UTC) = madrugada & Mercado = golos (mais/menos)": "abandonada",
   "Polymarket | Hora (UTC) = madrugada & Mercado = golos (mais/menos) & Momento = antes do jogo": "abandonada",
@@ -22129,7 +22158,6 @@
   "Polymarket | Hora (UTC) = noite & Quota de mercado = 80 % ou mais & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Polymarket | Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Polymarket | Hora (UTC) = tarde & Momento = antes do jogo & Número de apostas = uma": "abandonada",
-  "Polymarket | Hora (UTC) = tarde & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Polymarket | Hora (UTC) = tarde & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Hora (UTC) = tarde & Momento = durante o jogo & Número de apostas = várias": "promissora",
   "Polymarket | Hora (UTC) = tarde & Número de apostas = uma": "abandonada",
@@ -22363,6 +22391,7 @@
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Mercado = outros mercados & Número de apostas = várias": "abandonada",
+  "Stake | Faixa de odd = odd 1,50 a 2,00 & Momento do aviso = mais de 45 min depois do início": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Momento do aviso = mais de 45 min depois do início & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": "abandonada",
@@ -22398,6 +22427,7 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": "promissora",
+  "Stake | Faixa de odd = odd acima de 3,00 & Hora (UTC) = noite & Mercado = outros mercados": "promissora",
   "Stake | Golos até ao sinal = 1 ou 2 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Golos até ao sinal = 1 ou 2 & Momento do aviso = mais de 45 min depois do início & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Golos até ao sinal = 1 ou 2 & Valor da aposta = 10 mil $ ou mais": "abandonada",
@@ -22411,6 +22441,7 @@
   "Stake | Hora (UTC) = tarde & Mercado = outros mercados & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Hora (UTC) = tarde & Mercado = outros mercados & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Hora (UTC) = tarde & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": "abandonada",
+  "Stake | Hora (UTC) = tarde & Momento do aviso = mais de 45 min depois do início": "abandonada",
   "Stake | Hora (UTC) = tarde & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": "abandonada",
   "Stake | Hora (UTC) = tarde & Momento do aviso = mais de 45 min depois do início & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Hora (UTC) = tarde & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
@@ -22436,6 +22467,7 @@
   "Stake | Mercado = outros mercados & Número de apostas = uma & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Stake | Mercado = outros mercados & Número de apostas = várias & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Mercado = outros mercados & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
+  "Stake | Mercado = outros mercados & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Momento do aviso = antes do início & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
   "Stake | Momento do aviso = até 45 min depois do início & Número de apostas = várias": "abandonada",
   "Stake | Momento do aviso = mais de 45 min depois do início & Número de apostas = várias": "abandonada",
@@ -23689,6 +23721,7 @@
   "2026-12-01T18:35:01+00:00|Willem II — Sbv Excelsior|2",
   "2026-12-01T18:38:42+00:00|Stuttgart — Dynamo Dresden|Over 3.5",
   "2026-12-01T18:54:13+00:00|Notts County — Wimbledon|Notts County",
-  "2026-12-01T18:54:16+00:00|Borussia Monchengladbach — Darmstadt|Borussia Monchengladbach"
+  "2026-12-01T18:54:16+00:00|Borussia Monchengladbach — Darmstadt|Borussia Monchengladbach",
+  "2026-12-01T19:00:43+00:00|Borussia Monchengladbach — Darmstadt|1"
  ]
 }
