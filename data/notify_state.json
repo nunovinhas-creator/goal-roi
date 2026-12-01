@@ -4086,6 +4086,14 @@
    "sha256": "885271039731801322715b22dd5e9f9cd10fa2a71cbf8d34ec08388020777d1b",
    "state": "delivered"
   },
+  "game|id:borussia-monchengladbach-vs-darmstadt-20261201|ff5b625935c8": {
+   "created_utc": "2026-12-01T21:05:02+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:borussia-monchengladbach-vs-dortmund-20261121|d77e6aef53e0": {
    "attempt_utc": "2026-11-21T13:25:24+00:00",
    "chars": 214,
@@ -5381,6 +5389,19 @@
    "kind": "hint",
    "sha256": "66507394429bf078f55095ac77b7bb4474c58d8416ebcd661fa5985937b20bf9",
    "state": "delivered"
+  },
+  "game|id:clitheroe-vs-bootle-20261201|4a96cade35b7": {
+   "attempt_id": "5843830390c649caaa184aa83b4da5a7",
+   "attempt_utc": "2026-12-01T21:05:02+00:00",
+   "chars": 185,
+   "created_utc": "2026-12-01T21:05:02+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "32452a0cd5a890dc60d8d7d826f6636245c73566115c0ee4d6a72beed63009d4",
+   "state": "in_flight"
   },
   "game|id:club-atletico-pulpileno-vs-deportivo-maritimo-20261118|b577057ebe10": {
    "attempt_utc": "2026-11-18T20:13:25+00:00",
@@ -17412,13 +17433,13 @@
  "health": {
   "reference": {
    "bsd_results": 180,
-   "eligible": 3764,
+   "eligible": 3766,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 345,
    "hypotheses": 20509,
-   "settled_bets": 2902,
+   "settled_bets": 2905,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 780,
+   "statuses": 777,
    "validation_state": "not_activated"
   }
  },
@@ -18183,7 +18204,8 @@
   "2026-12-01T20:25:21+00:00|Wales Women — Norway Women|Over 3": true,
   "2026-12-01T20:32:58+00:00|Coventry — Ipswich|Coventry City": true,
   "2026-12-01T20:42:17+00:00|Coventry — Ipswich|Draw": true,
-  "2026-12-01T20:57:15+00:00|Bayern Munchen — Hertha Berlin|Over 5.5": true
+  "2026-12-01T20:57:15+00:00|Bayern Munchen — Hertha Berlin|Over 5.5": true,
+  "2026-12-01T21:03:12+00:00|Clitheroe — Bootle|Over 4": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -19521,6 +19543,9 @@
   },
   "item|id:cincinnati-vs-nashville-20261129|Asian Total|Under 3": {
    "at_utc": "2026-11-28T14:27:21+00:00"
+  },
+  "item|id:clitheroe-vs-bootle-20261201|Asian Total|Over 4": {
+   "at_utc": "2026-12-01T21:05:02+00:00"
   },
   "item|id:club-atletico-pulpileno-vs-deportivo-maritimo-20261118|Asian Total|Over 2.5": {
    "at_utc": "2026-11-18T20:13:25+00:00"
@@ -22139,6 +22164,7 @@
   "Betfair | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Dia = dia de semana & Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Betfair | Dia = dia de semana & Quota de mercado = menos de 80 % & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = sim": "promissora",
@@ -22175,11 +22201,7 @@
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Forma de golos | Competição = liga": "abandonada",
-  "Forma de golos | Competição = liga & Dia = dia de semana & Golos em falta para ganhar = até 1 golo": "abandonada",
-  "Forma de golos | Competição = liga & Dia = dia de semana & Parte do jogo = 2.ª parte": "abandonada",
-  "Forma de golos | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = nenhum": "abandonada",
   "Forma de golos | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde": "abandonada",
-  "Forma de golos | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado": "abandonada",
   "Forma de golos | Competição = liga & Faixa de odd = odd até 1,50": "abandonada",
   "Forma de golos | Competição = liga & Faixa de odd = odd até 1,50 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Forma de golos | Competição = liga & Faixa de odd = odd até 1,50 & Parte do jogo = 2.ª parte": "abandonada",
@@ -24146,6 +24168,7 @@
   "2026-12-01T20:25:21+00:00|Wales Women — Norway Women|Over 3",
   "2026-12-01T20:32:58+00:00|Coventry — Ipswich|Coventry City",
   "2026-12-01T20:42:17+00:00|Coventry — Ipswich|Draw",
-  "2026-12-01T20:57:15+00:00|Bayern Munchen — Hertha Berlin|Over 5.5"
+  "2026-12-01T20:57:15+00:00|Bayern Munchen — Hertha Berlin|Over 5.5",
+  "2026-12-01T21:03:12+00:00|Clitheroe — Bootle|Over 4"
  ]
 }
