@@ -1404,13 +1404,15 @@
    "attempt_utc": "2026-12-01T13:45:32+00:00",
    "chars": 271,
    "created_utc": "2026-12-01T13:45:32+00:00",
+   "done_utc": "2026-12-01T13:45:32+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "drop",
    "sha256": "06a09e960e2ce5a80c4c5dc78f64020ac9b64e552dc957d963a020aba591b5c3",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:76-igdir-belediyespor-vs-umraniyespor-20261120|5cb014e40428": {
    "attempt_utc": "2026-11-20T16:30:01+00:00",
@@ -3340,12 +3342,17 @@
    "state": "delivered"
   },
   "game|id:beijing-guoan-vs-ratchaburi-fc-20261201|5a1f394698ac": {
+   "attempt_id": "b48ed29499704e4189b42e318b329fda",
+   "attempt_utc": "2026-12-01T13:45:34+00:00",
+   "chars": 216,
    "created_utc": "2026-12-01T13:45:32+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "b9a7f6588172ed29c5ecf5bd5fc125e20aaa2e157488374137cc015f9fa7b5ee",
+   "state": "in_flight"
   },
   "game|id:beijing-guoan-vs-shanghai-port-20261120|ab6ad51fe8eb": {
    "attempt_utc": "2026-11-20T13:02:02+00:00",
@@ -16586,7 +16593,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1053,
+  "delivered": 1054,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-12-01T13:39:38+00:00",
@@ -17308,7 +17315,8 @@
   "2026-12-01T11:43:55+00:00|Pohang Steelers — Shanghai Port|Over 2.5": true,
   "2026-12-01T12:19:12+00:00|Plymouth — Bromley|Over 2.75": true,
   "2026-12-01T12:31:51+00:00|Willem II — Sbv Excelsior|Under 2.5": true,
-  "2026-12-01T12:42:27+00:00|Beijing Guoan — Ratchaburi FC|Beijing Guoan": true
+  "2026-12-01T12:42:27+00:00|Beijing Guoan — Ratchaburi FC|Beijing Guoan": true,
+  "2026-12-01T13:40:47+00:00|Beijing Guoan — Ratchaburi FC|Draw": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -17665,6 +17673,8 @@
   "Polymarket | Valor da aposta = 10 mil $ ou mais": 94,
   "Stake | Competição = liga & Dia = dia de semana": 75,
   "Stake | Competição = liga & Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 36,
+  "Stake | Competição = liga & Dia = dia de semana & Golos até ao sinal = 1 ou 2": 30,
+  "Stake | Competição = liga & Dia = dia de semana & Hora (UTC) = tarde": 38,
   "Stake | Competição = liga & Dia = dia de semana & Mercado = golos (total asiático)": 36,
   "Stake | Competição = liga & Dia = dia de semana & Mercado = outros mercados": 55,
   "Stake | Competição = liga & Dia = dia de semana & Momento do aviso = antes do início": 58,
@@ -18202,6 +18212,9 @@
   },
   "item|id:beijing-guoan-vs-ratchaburi-fc-20261201|1st Half - 2nd Goal|Beijing Guoan": {
    "at_utc": "2026-12-01T12:51:43+00:00"
+  },
+  "item|id:beijing-guoan-vs-ratchaburi-fc-20261201|1x2|Draw": {
+   "at_utc": "2026-12-01T13:45:32+00:00"
   },
   "item|id:beijing-guoan-vs-shanghai-port-20261120|Asian Total|Over 3": {
    "at_utc": "2026-11-20T13:02:02+00:00"
@@ -21046,7 +21059,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1365,
+ "sent_total": 1366,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Odd depois do sinal = subiu": "abandonada",
@@ -23019,6 +23032,7 @@
   "2026-12-01T11:43:55+00:00|Pohang Steelers — Shanghai Port|Over 2.5",
   "2026-12-01T12:19:12+00:00|Plymouth — Bromley|Over 2.75",
   "2026-12-01T12:31:51+00:00|Willem II — Sbv Excelsior|Under 2.5",
-  "2026-12-01T12:42:27+00:00|Beijing Guoan — Ratchaburi FC|Beijing Guoan"
+  "2026-12-01T12:42:27+00:00|Beijing Guoan — Ratchaburi FC|Beijing Guoan",
+  "2026-12-01T13:40:47+00:00|Beijing Guoan — Ratchaburi FC|Draw"
  ]
 }
