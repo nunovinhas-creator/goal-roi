@@ -4626,6 +4626,19 @@
    "sha256": "fc03c6d2bf348880f00a3d57c805d60d8ab74cc318f257f74ee9ff29b0294f10",
    "state": "delivered"
   },
+  "game|id:bournemouth-vs-brighton-20261202|08888d284971": {
+   "attempt_id": "618ef79f0a584910aa683e17dcaec0e5",
+   "attempt_utc": "2026-12-02T19:09:34+00:00",
+   "chars": 192,
+   "created_utc": "2026-12-02T19:09:34+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "70e2bf21fb65b931f1db76f95a4eeca25f12ded91d5e1a61e04ee89e4cd973c5",
+   "state": "in_flight"
+  },
   "game|id:bournemouth-vs-nottingham-forest-20261121|3b3aeb37c3eb": {
    "attempt_utc": "2026-11-21T16:26:15+00:00",
    "chars": 210,
@@ -4728,6 +4741,14 @@
    "kind": "hint",
    "sha256": "8efb9b8505262ab2593d25178bf49f79ac7f9ca3a3a51533776389a21961b188",
    "state": "delivered"
+  },
+  "game|id:brentford-vs-arsenal-20261202|97a00e7ded04": {
+   "created_utc": "2026-12-02T19:09:34+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:brentford-vs-everton-20261123|01853c3576b4": {
    "attempt_id": "9a509aff6e584d59bee9274d2509c632",
@@ -12750,6 +12771,14 @@
    "sha256": "a8cb33a6206901db1003de3ae4d9bba8e4690452223e12d642473a8c7d7ac7d9",
    "state": "delivered"
   },
+  "game|id:newcastle-united-vs-manchester-united-20261202|a58f25adcb52": {
+   "created_utc": "2026-12-02T19:09:34+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:newcastle-united-vs-manchester-united-20261202|d22efc4bec48": {
    "attempt_id": "d98ea284eef442ae8b756a4aabefb751",
    "attempt_utc": "2026-12-02T08:18:35+00:00",
@@ -18750,13 +18779,13 @@
  "health": {
   "reference": {
    "bsd_results": 186,
-   "eligible": 3901,
+   "eligible": 3907,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 356,
    "hypotheses": 20863,
-   "settled_bets": 2987,
+   "settled_bets": 2990,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 810,
+   "statuses": 808,
    "validation_state": "not_activated"
   }
  },
@@ -19595,7 +19624,8 @@
   "2026-12-02T18:35:23+00:00|Real Sociedad — Real Madrid|Real Madrid": true,
   "2026-12-02T18:44:00+00:00|Real Sociedad — Real Madrid|Real Madrid": true,
   "2026-12-02T18:52:16+00:00|Real Sociedad — Real Madrid|Over 1.5": true,
-  "2026-12-02T18:52:17+00:00|Newcastle United — Manchester United|Under 4.5": true
+  "2026-12-02T18:52:17+00:00|Newcastle United — Manchester United|Under 4.5": true,
+  "2026-12-02T19:07:31+00:00|Bournemouth — Brighton|AH2(+0.5)": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -20736,6 +20766,9 @@
   },
   "item|id:botafogo-vs-bahia-20261129|Asian Total|Over 3": {
    "at_utc": "2026-11-29T01:42:31+00:00"
+  },
+  "item|id:bournemouth-vs-brighton-20261202|Polymarket|AH2(+0.5)": {
+   "at_utc": "2026-12-02T19:09:34+00:00"
   },
   "item|id:bournemouth-vs-nottingham-forest-20261121|Asian Total|Over 2.5": {
    "at_utc": "2026-11-21T16:26:15+00:00"
@@ -23959,7 +23992,6 @@
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Faixa de odd = odd 1,50 a 2,00 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Faixa de odd = odd até 1,50": "abandonada",
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": "abandonada",
-  "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Golos em falta para ganhar = até 1 golo & Marcador no momento = diferença de 2 ou mais golos": "abandonada",
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Golos em falta para ganhar = até 1 golo & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Hora (UTC) = tarde": "abandonada",
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
@@ -24033,7 +24065,6 @@
   "Jogo aberto | Faixa de odd = odd até 1,50 & Minuto = 31 a 60": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Parte do jogo = 2.ª parte": "abandonada",
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": "abandonada",
-  "Jogo aberto | Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo & Marcador no momento = diferença de 2 ou mais golos": "abandonada",
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Hora (UTC) = tarde": "abandonada",
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
@@ -25927,6 +25958,7 @@
   "2026-12-02T18:35:23+00:00|Real Sociedad — Real Madrid|Real Madrid",
   "2026-12-02T18:44:00+00:00|Real Sociedad — Real Madrid|Real Madrid",
   "2026-12-02T18:52:16+00:00|Real Sociedad — Real Madrid|Over 1.5",
-  "2026-12-02T18:52:17+00:00|Newcastle United — Manchester United|Under 4.5"
+  "2026-12-02T18:52:17+00:00|Newcastle United — Manchester United|Under 4.5",
+  "2026-12-02T19:07:31+00:00|Bournemouth — Brighton|AH2(+0.5)"
  ]
 }
