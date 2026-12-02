@@ -4046,6 +4046,19 @@
    "sha256": "a2f32794cf0e9a930f25fa7df98232dd46eebe849660aeca617d747d907b3b67",
    "state": "delivered"
   },
+  "game|id:benfica-b-vs-avs-20261202|d5735d11c5cf": {
+   "attempt_id": "3d1a444a5562400e83b07e4278ce4cbc",
+   "attempt_utc": "2026-12-02T19:15:07+00:00",
+   "chars": 190,
+   "created_utc": "2026-12-02T19:15:07+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "e7f89b7e0adde262d4c8dd2df45948a045de87b6edfe271ee42394e779bf3fa0",
+   "state": "in_flight"
+  },
   "game|id:besiktas-vs-galatasaray-20261130|62a3d1a812f9": {
    "attempt_id": "685a71a8b275468f8209354bc6c6a1f8",
    "attempt_utc": "2026-11-30T19:12:03+00:00",
@@ -15052,6 +15065,14 @@
    "sha256": "7806e3743bcc3e179a719663be1aee79f6c53d8ddc8da195f5d57700a4b908b7",
    "state": "delivered"
   },
+  "game|id:real-sociedad-vs-real-madrid-20261202|9cd4e3c6ca4a": {
+   "created_utc": "2026-12-02T19:15:07+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:real-sociedad-vs-real-madrid-20261202|a19b2524844c": {
    "attempt_id": "2ba308306d6e404fb8f3643891b9e42c",
    "attempt_utc": "2026-12-02T18:36:27+00:00",
@@ -18795,10 +18816,10 @@
  "health": {
   "reference": {
    "bsd_results": 186,
-   "eligible": 3907,
+   "eligible": 3910,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 356,
-   "hypotheses": 20863,
+   "hypotheses": 20891,
    "settled_bets": 2990,
    "status_rules": "chronological_eprocess_v3",
    "statuses": 808,
@@ -19643,7 +19664,8 @@
   "2026-12-02T18:52:17+00:00|Newcastle United — Manchester United|Under 4.5": true,
   "2026-12-02T19:03:02+00:00|Newcastle United — Manchester United|Manchester United": true,
   "2026-12-02T19:07:26+00:00|Brentford — Arsenal|Draw": true,
-  "2026-12-02T19:07:31+00:00|Bournemouth — Brighton|AH2(+0.5)": true
+  "2026-12-02T19:07:31+00:00|Bournemouth — Brighton|AH2(+0.5)": true,
+  "2026-12-02T19:12:24+00:00|Benfica B — AVS|Over 3": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -19842,7 +19864,7 @@
   "Jogo aberto | Competição = liga & Dia = fim de semana & Hora (UTC) = tarde": 133,
   "Jogo aberto | Competição = liga & Dia = fim de semana & Parte do jogo = 2.ª parte": 104,
   "Jogo aberto | Competição = liga & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": 161,
-  "Jogo aberto | Competição = liga & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 118,
+  "Jogo aberto | Competição = liga & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 119,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = diferença de 2 ou mais golos": 69,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Ritmo indicado pelo bot = 90 ou mais": 69,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Golos em falta para ganhar = até 1 golo & Marcador no momento = diferença de 2 ou mais golos": 78,
@@ -19853,9 +19875,9 @@
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Ritmo indicado pelo bot = menos de 90": 36,
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Dia = fim de semana & Golos em falta para ganhar = até 1 golo": 135,
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Golos em falta para ganhar = até 1 golo": 203,
-  "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Parte do jogo = 2.ª parte": 76,
+  "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Parte do jogo = 2.ª parte": 77,
   "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 46,
-  "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": 59,
+  "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": 60,
   "Jogo aberto | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": 26,
   "Jogo aberto | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": 29,
   "Jogo aberto | Dia = fim de semana & Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo": 136,
@@ -19867,8 +19889,8 @@
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos": 68,
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = 3 ou mais & Ritmo indicado pelo bot = 90 ou mais": 68,
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = noite & Marcador no momento = diferença de 2 ou mais golos": 45,
-  "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 113,
-  "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 106,
+  "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 114,
+  "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 107,
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Minuto = 61 em diante & Ritmo indicado pelo bot = 90 ou mais": 45,
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo": 203,
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Marcador no momento = diferença de 2 ou mais golos": 31,
@@ -19889,13 +19911,13 @@
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": 81,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": 31,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte": 45,
-  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": 133,
+  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": 134,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": 50,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Ritmo indicado pelo bot = menos de 90": 33,
-  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 157,
+  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 158,
   "Jogo aberto | Marcador no momento = empatado": 127,
-  "Jogo aberto | Minuto = 31 a 60 & Parte do jogo = 2.ª parte & Ritmo indicado pelo bot = menos de 90": 127,
-  "Jogo aberto | Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 149,
+  "Jogo aberto | Minuto = 31 a 60 & Parte do jogo = 2.ª parte & Ritmo indicado pelo bot = menos de 90": 128,
+  "Jogo aberto | Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 150,
   "Jogo aberto | Minuto = 61 em diante & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": 32,
   "Jogo aberto | Ritmo indicado pelo bot = menos de 90": 86,
   "Polymarket | Competição = liga & Dia = dia de semana & Momento = antes do jogo": 79,
@@ -20655,6 +20677,9 @@
   },
   "item|id:benevento-vs-empoli-20261124|Polymarket|AH2(+1.5)": {
    "at_utc": "2026-11-24T18:26:30+00:00"
+  },
+  "item|id:benfica-b-vs-avs-20261202|Asian Total|Over 3": {
+   "at_utc": "2026-12-02T19:15:07+00:00"
   },
   "item|id:besiktas-vs-galatasaray-20261130|3rd Team to Score|Besiktas JK": {
    "at_utc": "2026-11-30T19:24:32+00:00"
@@ -25985,6 +26010,7 @@
   "2026-12-02T18:52:17+00:00|Newcastle United — Manchester United|Under 4.5",
   "2026-12-02T19:03:02+00:00|Newcastle United — Manchester United|Manchester United",
   "2026-12-02T19:07:26+00:00|Brentford — Arsenal|Draw",
-  "2026-12-02T19:07:31+00:00|Bournemouth — Brighton|AH2(+0.5)"
+  "2026-12-02T19:07:31+00:00|Bournemouth — Brighton|AH2(+0.5)",
+  "2026-12-02T19:12:24+00:00|Benfica B — AVS|Over 3"
  ]
 }
