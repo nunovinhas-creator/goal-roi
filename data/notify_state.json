@@ -4392,12 +4392,17 @@
    "state": "delivered"
   },
   "game|id:bochum-vs-augsburg-20261202|63a42ebebc3b": {
+   "attempt_id": "0ea02c45d9b24ec2b7202520096555b9",
+   "attempt_utc": "2026-12-02T21:17:40+00:00",
+   "chars": 193,
    "created_utc": "2026-12-02T21:17:37+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "be5688498242f248ee36ccf60c7878ef04711c5f4e2392595edb62ae7ff5e452",
+   "state": "in_flight"
   },
   "game|id:bochum-vs-darmstadt-20261127|91d60133edea": {
    "attempt_id": "beb29278899547d39e561b1e89b7f2f5",
@@ -11375,13 +11380,15 @@
    "attempt_utc": "2026-12-02T21:17:37+00:00",
    "chars": 212,
    "created_utc": "2026-12-02T21:17:37+00:00",
+   "done_utc": "2026-12-02T21:17:37+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "449a93ebf2cc1be46e6b53b9a0cfcf560089ae13cff469290d6a6b85c045a40d",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:lks-lodz-vs-lechia-gdansk-20261129|abb998560d66": {
    "attempt_id": "ae06d668495b423c9ac040e4cf28e084",
@@ -19154,7 +19161,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1214,
+  "delivered": 1215,
   "uncertain": 7
  },
  "format_last_run_utc": "2026-12-02T21:11:06+00:00",
@@ -20032,6 +20039,7 @@
   "2026-12-02T21:03:22+00:00|Dundee — Celtic|Over 3": true,
   "2026-12-02T21:07:38+00:00|Hearts — Aberdeen|Over 5": true,
   "2026-12-02T21:07:46+00:00|Chelsea — Crystal Palace|AH2(-0.5)": true,
+  "2026-12-02T21:09:50+00:00|Bochum — Augsburg|Over 3": true,
   "2026-12-02T21:11:49+00:00|Liverpool — Sunderland|X": true
  },
  "migrations": {
@@ -21127,6 +21135,9 @@
   },
   "item|id:boca-juniors-vs-rivadavia-20261126|Half Time Total Goals|Over 1.5": {
    "at_utc": "2026-11-26T00:39:27+00:00"
+  },
+  "item|id:bochum-vs-augsburg-20261202|Asian Total|Over 3": {
+   "at_utc": "2026-12-02T21:17:37+00:00"
   },
   "item|id:bochum-vs-darmstadt-20261127|1X2|1": {
    "at_utc": "2026-11-27T07:43:03+00:00"
@@ -24298,7 +24309,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1526,
+ "sent_total": 1527,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -26480,6 +26491,7 @@
   "2026-12-02T21:03:22+00:00|Dundee — Celtic|Over 3",
   "2026-12-02T21:07:38+00:00|Hearts — Aberdeen|Over 5",
   "2026-12-02T21:07:46+00:00|Chelsea — Crystal Palace|AH2(-0.5)",
+  "2026-12-02T21:09:50+00:00|Bochum — Augsburg|Over 3",
   "2026-12-02T21:11:49+00:00|Liverpool — Sunderland|X"
  ]
 }
