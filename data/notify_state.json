@@ -5609,6 +5609,19 @@
    "sha256": "ed0d14dd98bc6f2211758f7f19407d7a46afe831351ac98c9053781220b3b7bf",
    "state": "delivered"
   },
+  "game|id:chelsea-vs-crystal-palace-20261202|18ca3d1d4c58": {
+   "attempt_id": "a11eedd9b61d423d8f63dc9cbfe58cf0",
+   "attempt_utc": "2026-12-02T17:03:01+00:00",
+   "chars": 206,
+   "created_utc": "2026-12-02T17:03:01+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "7ebf40f4d8557f0976733a29a7708aa4ac4acd4178d0175d174ae7f68ed1396c",
+   "state": "in_flight"
+  },
   "game|id:chelsea-vs-leeds-20261121|360ba00581b0": {
    "attempt_utc": "2026-11-21T16:00:17+00:00",
    "chars": 194,
@@ -18375,13 +18388,13 @@
  "health": {
   "reference": {
    "bsd_results": 186,
-   "eligible": 3855,
+   "eligible": 3859,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 356,
-   "hypotheses": 20767,
-   "settled_bets": 2979,
+   "hypotheses": 20783,
+   "settled_bets": 2981,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 809,
+   "statuses": 813,
    "validation_state": "not_activated"
   }
  },
@@ -19195,7 +19208,8 @@
   "2026-12-02T16:14:32+00:00|Doqarah FC — Al Baqaa|Over 2.5": true,
   "2026-12-02T16:17:32+00:00|Ceramica Cleopatra — Ghazl El Mehalla|Over 3": true,
   "2026-12-02T16:52:18+00:00|FC Copenhagen — Midtjylland|Over 2.25": true,
-  "2026-12-02T16:52:18+00:00|FC Copenhagen — Midtjylland|Over 2.5": true
+  "2026-12-02T16:52:18+00:00|FC Copenhagen — Midtjylland|Over 2.5": true,
+  "2026-12-02T16:57:55+00:00|Chelsea — Crystal Palace|Chelsea": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -20560,6 +20574,9 @@
   },
   "item|id:charlton-vs-lincoln-20261124|Asian Total|Over 4": {
    "at_utc": "2026-11-24T20:58:59+00:00"
+  },
+  "item|id:chelsea-vs-crystal-palace-20261202|1st Half - 1x2|Chelsea": {
+   "at_utc": "2026-12-02T17:03:01+00:00"
   },
   "item|id:chelsea-vs-leeds-20261121|Asian Handicap|Leeds United (0.5)": {
    "at_utc": "2026-11-20T14:17:18+00:00"
@@ -23499,6 +23516,8 @@
   "Jogo aberto | Dia = dia de semana & Golos em falta para ganhar = até 1 golo & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Dia = dia de semana & Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
   "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
+  "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Parte do jogo = 2.ª parte": "promissora",
+  "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": "promissora",
   "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
   "Jogo aberto | Dia = dia de semana & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
@@ -23595,6 +23614,7 @@
   "Jogo aberto | Hora (UTC) = tarde & Minuto = 61 em diante & Ritmo indicado pelo bot = menos de 90": "abandonada",
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Minuto = 31 a 60 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": "promissora",
+  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": "promissora",
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
@@ -23617,6 +23637,7 @@
   "Jogo aberto | Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Minuto = 31 a 60 & Parte do jogo = 2.ª parte & Ritmo indicado pelo bot = menos de 90": "promissora",
   "Jogo aberto | Minuto = 31 a 60 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
+  "Jogo aberto | Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": "promissora",
   "Jogo aberto | Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Ritmo indicado pelo bot = menos de 90": "abandonada",
   "Jogo aberto | Minuto = 61 em diante & Ritmo indicado pelo bot = menos de 90": "abandonada",
   "Jogo aberto | Minuto = 61 em diante & Ritmo indicado pelo bot = menos de 90 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -25419,6 +25440,7 @@
   "2026-12-02T16:14:32+00:00|Doqarah FC — Al Baqaa|Over 2.5",
   "2026-12-02T16:17:32+00:00|Ceramica Cleopatra — Ghazl El Mehalla|Over 3",
   "2026-12-02T16:52:18+00:00|FC Copenhagen — Midtjylland|Over 2.25",
-  "2026-12-02T16:52:18+00:00|FC Copenhagen — Midtjylland|Over 2.5"
+  "2026-12-02T16:52:18+00:00|FC Copenhagen — Midtjylland|Over 2.5",
+  "2026-12-02T16:57:55+00:00|Chelsea — Crystal Palace|Chelsea"
  ]
 }
