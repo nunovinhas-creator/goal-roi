@@ -4051,13 +4051,15 @@
    "attempt_utc": "2026-12-02T19:15:07+00:00",
    "chars": 190,
    "created_utc": "2026-12-02T19:15:07+00:00",
+   "done_utc": "2026-12-02T19:15:07+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "e7f89b7e0adde262d4c8dd2df45948a045de87b6edfe271ee42394e779bf3fa0",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:besiktas-vs-galatasaray-20261130|62a3d1a812f9": {
    "attempt_id": "685a71a8b275468f8209354bc6c6a1f8",
@@ -15066,12 +15068,17 @@
    "state": "delivered"
   },
   "game|id:real-sociedad-vs-real-madrid-20261202|9cd4e3c6ca4a": {
+   "attempt_id": "e4ffeda1f16640d088aa4ff887df7969",
+   "attempt_utc": "2026-12-02T19:15:11+00:00",
+   "chars": 219,
    "created_utc": "2026-12-02T19:15:07+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "11fba30cfd3d26a90db8b2f506663c85adc2bf82083113d883577dbae7235822",
+   "state": "in_flight"
   },
   "game|id:real-sociedad-vs-real-madrid-20261202|a19b2524844c": {
    "attempt_id": "2ba308306d6e404fb8f3643891b9e42c",
@@ -18809,7 +18816,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1191,
+  "delivered": 1192,
   "uncertain": 7
  },
  "format_last_run_utc": "2026-12-02T19:09:34+00:00",
@@ -19665,6 +19672,7 @@
   "2026-12-02T19:03:02+00:00|Newcastle United — Manchester United|Manchester United": true,
   "2026-12-02T19:07:26+00:00|Brentford — Arsenal|Draw": true,
   "2026-12-02T19:07:31+00:00|Bournemouth — Brighton|AH2(+0.5)": true,
+  "2026-12-02T19:10:20+00:00|Real Sociedad — Real Madrid|AH2(-0.5)": true,
   "2026-12-02T19:12:24+00:00|Benfica B — AVS|Over 3": true
  },
  "migrations": {
@@ -19925,7 +19933,7 @@
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": 91,
   "Polymarket | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado": 94,
   "Polymarket | Competição = liga & Golos até ao sinal = 1 ou 2 & Número de apostas = várias": 39,
-  "Polymarket | Competição = liga & Marcador no momento = empatado & Número de apostas = várias": 30,
+  "Polymarket | Competição = liga & Marcador no momento = empatado & Número de apostas = várias": 32,
   "Polymarket | Competição = liga & Mercado = golos (mais/menos) & Momento = antes do jogo": 122,
   "Polymarket | Competição = liga & Mercado = golos (mais/menos) & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 127,
   "Polymarket | Competição = liga & Minuto = 61 em diante": 35,
@@ -19935,8 +19943,8 @@
   "Polymarket | Competição = liga & Momento = antes do jogo & Quota de mercado = 80 % ou mais": 117,
   "Polymarket | Competição = liga & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 94,
   "Polymarket | Competição = liga & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 76,
-  "Polymarket | Competição = liga & Momento = durante o jogo": 99,
-  "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 78,
+  "Polymarket | Competição = liga & Momento = durante o jogo": 100,
+  "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 79,
   "Polymarket | Competição = liga & Número de apostas = uma": 85,
   "Polymarket | Competição = liga & Número de apostas = várias & Quota de mercado = menos de 80 %": 74,
   "Polymarket | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": 80,
@@ -19959,7 +19967,7 @@
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos) & Momento = antes do jogo": 80,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos) & Número de apostas = várias": 117,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos) & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 79,
-  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Momento = durante o jogo": 31,
+  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Momento = durante o jogo": 37,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Quota de mercado = menos de 80 %": 55,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = não": 68,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = sim": 80,
@@ -19972,7 +19980,7 @@
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 14,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo & Valor da aposta = menos de 10 mil $": 31,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = durante o jogo": 44,
-  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = durante o jogo & Número de apostas = várias": 46,
+  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = durante o jogo & Número de apostas = várias": 47,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Número de apostas = várias & Valor da aposta = menos de 10 mil $": 53,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 86,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = menos de 80 %": 59,
@@ -20034,8 +20042,8 @@
   "Polymarket | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 106,
   "Polymarket | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 98,
   "Polymarket | Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 77,
-  "Polymarket | Momento = durante o jogo & Número de apostas = várias": 98,
-  "Polymarket | Momento = durante o jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": 44,
+  "Polymarket | Momento = durante o jogo & Número de apostas = várias": 99,
+  "Polymarket | Momento = durante o jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": 45,
   "Polymarket | Número de apostas = uma": 98,
   "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = 80 % ou mais": 136,
   "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais": 74,
@@ -23153,6 +23161,9 @@
   "item|id:real-sociedad-vs-real-madrid-20261202|Polymarket|AH1(+1.5)": {
    "at_utc": "2026-12-02T10:45:44+00:00"
   },
+  "item|id:real-sociedad-vs-real-madrid-20261202|Polymarket|AH2(-0.5)": {
+   "at_utc": "2026-12-02T19:15:07+00:00"
+  },
   "item|id:real-sociedad-vs-real-madrid-20261202|Total Goals|Over 1.5": {
    "at_utc": "2026-12-02T18:57:44+00:00"
   },
@@ -23860,7 +23871,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1503,
+ "sent_total": 1504,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -26011,6 +26022,7 @@
   "2026-12-02T19:03:02+00:00|Newcastle United — Manchester United|Manchester United",
   "2026-12-02T19:07:26+00:00|Brentford — Arsenal|Draw",
   "2026-12-02T19:07:31+00:00|Bournemouth — Brighton|AH2(+0.5)",
+  "2026-12-02T19:10:20+00:00|Real Sociedad — Real Madrid|AH2(-0.5)",
   "2026-12-02T19:12:24+00:00|Benfica B — AVS|Over 3"
  ]
 }
