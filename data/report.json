@@ -1,10 +1,10 @@
 {
- "generated_at_utc": "2026-12-02T04:43:36.359340+00:00",
- "messages": 10319,
+ "generated_at_utc": "2026-12-02T04:51:05.822180+00:00",
+ "messages": 10320,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 149,
-  "BETFAIR": 2580,
+  "BETFAIR": 2581,
   "STAKE_LOAD": 1930,
   "OPEN_GAME": 686,
   "TOTALS_FORM": 249,
@@ -33,10 +33,10 @@
  "excluded_burst": 19,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 15073,
+  "versions": 15074,
   "edits_changing_signal": 7,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-02T04:43:35.363612+00:00",
+  "last_collected_at_utc": "2026-12-02T04:51:05.620837+00:00",
   "impossible_ft_observations": 10,
   "hl_results": 354,
   "hl_vs_bot_disagreements": 2,
@@ -50,7 +50,7 @@
   "goal_minutes_inconsistent": 10,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-02T04:43:35.363612+00:00",
+  "collector_last_run_utc": "2026-12-02T04:51:05.620837+00:00",
   "name_review": [
    {
     "bot": [
@@ -488,7 +488,7 @@
   "goal_lists": 2163,
   "goal_lists_consistent": 847
  },
- "unique_bets": 3794,
+ "unique_bets": 3795,
  "settled_bets": 2955,
  "unsettled_market": 606,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -699,7 +699,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "BETFAIR/pre/mkt>=10K": {
-   "bets": 220,
+   "bets": 221,
    "settled": 187,
    "matches": 169,
    "wins": 86,
@@ -3164,7 +3164,7 @@
    "prob_above_cut": 0.7427
   },
   "BETFAIR/pre": {
-   "signals": 313,
+   "signals": 314,
    "with_result": 249,
    "hits": 109,
    "misses": 140,
@@ -4377,7 +4377,7 @@
    },
    {
     "n": 33,
-    "signals": 202,
+    "signals": 203,
     "hits": 16,
     "misses": 17,
     "hit_rate": 0.4848,
@@ -4868,7 +4868,7 @@
    },
    {
     "n": 1589,
-    "signals": 2201,
+    "signals": 2202,
     "hits": 907,
     "misses": 682,
     "hit_rate": 0.5612,
@@ -4972,8 +4972,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 4372,
-   "eligible": 3785,
+   "total": 4373,
+   "eligible": 3786,
    "excluded": 587,
    "reasons": {
     "no_valid_odds": 487,
@@ -4989,7 +4989,7 @@
   "exploratory": {
    "scope": "all_signals_not_for_recommendations",
    "counts": {
-    "em observação": 19722,
+    "em observação": 19726,
     "abandonada": 598,
     "promissora": 231
    },
@@ -6046,11 +6046,11 @@
     }
    ]
   },
-  "hypotheses": 20551,
+  "hypotheses": 20555,
   "tested": 6090,
   "corrected_bar": null,
   "counts": {
-   "em observação": 19752,
+   "em observação": 19756,
    "abandonada": 662,
    "promissora": 137
   },
@@ -10211,6 +10211,139 @@
       }
      ],
      "bad_total": 47
+    },
+    {
+     "match_id": "atletico-paranaense-vs-sao-paulo-20261203",
+     "match": "Atletico Paranaense — Sao Paulo",
+     "league": "Brazilian BRAZIL SERIE A",
+     "family": "Betfair",
+     "type": "BETFAIR",
+     "phase": "pre",
+     "when": "por começar",
+     "kickoff_utc": "2026-12-03T00:30+00:00",
+     "date_utc": "2026-12-02T04:46:37+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "1X2",
+     "selection": "Atletico Paranaense",
+     "odds": 1.51,
+     "odds_last": 1.51,
+     "max_mult": 1,
+     "share": 86,
+     "share_last": 86,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 86,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não",
+       "conditions": [
+        [
+         "Dia",
+         "dia de semana"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
+        ]
+       ],
+       "n": 94,
+       "games": 89,
+       "hits": 33,
+       "break_even": 0.4629,
+       "prob_above": 0.0189,
+       "roi": -0.308,
+       "economics": {
+        "admitted": 141,
+        "results_confirmed": 76,
+        "wins": 26,
+        "losses": 50,
+        "voids": 0,
+        "imputed_losses": 40,
+        "pending": 24,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 33,
+         "pre": 108
+        },
+        "decision_days": 12,
+        "largest_day_share": 0.181,
+        "se_day_clustered_odds_minus_2pct": 0.1277,
+        "mean_advertised_odds": 2.382,
+        "resolved_stake_units": 116,
+        "profit_advertised": -64.43,
+        "profit_odds_minus_2pct": -65.4614,
+        "roi_advertised": -0.5554,
+        "roi_odds_minus_2pct": -0.5643,
+        "confirmed_hit_rate": 0.3421,
+        "expected_profit": null
+       },
+       "edge": -0.1027,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Betfair | Dia = dia de semana & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não",
+       "conditions": [
+        [
+         "Dia",
+         "dia de semana"
+        ],
+        [
+         "Momento",
+         "antes do jogo"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
+        ]
+       ],
+       "n": 90,
+       "games": 85,
+       "hits": 32,
+       "break_even": 0.4691,
+       "prob_above": 0.0199,
+       "roi": -0.2974,
+       "economics": {
+        "admitted": 97,
+        "results_confirmed": 67,
+        "wins": 24,
+        "losses": 43,
+        "voids": 0,
+        "imputed_losses": 6,
+        "pending": 23,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 97
+        },
+        "decision_days": 7,
+        "largest_day_share": 0.2877,
+        "se_day_clustered_odds_minus_2pct": 0.0799,
+        "mean_advertised_odds": 2.2113,
+        "resolved_stake_units": 73,
+        "profit_advertised": -26.83,
+        "profit_odds_minus_2pct": -27.7534,
+        "roi_advertised": -0.3675,
+        "roi_odds_minus_2pct": -0.3802,
+        "confirmed_hit_rate": 0.3582,
+        "expected_profit": null
+       },
+       "edge": -0.1039,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 30
     }
    ],
    "counts": {
@@ -10218,9 +10351,9 @@
     "misto": 10,
     "sem evidência": 0,
     "contraditório": 2,
-    "evitar": 3
+    "evitar": 4
    },
-   "generated_utc": "2026-12-02T04:43:36+00:00",
+   "generated_utc": "2026-12-02T04:51:05+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -10233,7 +10366,7 @@
   "track": {
    "by_source": {
     "gerador": {
-     "hypotheses": 20453,
+     "hypotheses": 20457,
      "with_prospective_evidence": 9536,
      "prospective_games": 413296
     },
@@ -10675,7 +10808,7 @@
   },
   "walk_forward": {
    "followed": {
-    "bets": 984,
+    "bets": 985,
     "settled": 834,
     "games": 834,
     "wins": 399,
@@ -184507,13 +184640,13 @@
    },
    "criteria_sha256": "dedf0eb3dd1ce73dbb999bdd56f6d0108fa3f69fe39bb5156da662b4c84525e0",
    "counts": {
-    "em_observacao": 4289,
+    "em_observacao": 4292,
     "evidencia_insuficiente": 2568,
-    "rejeitada": 13683,
+    "rejeitada": 13684,
     "validada": 0
    },
    "reasons": {
-    "post_signal_condition": 5897,
+    "post_signal_condition": 5898,
     "mixed_pre_live": 5147,
     "below_observe_minimum": 3155,
     "not_known_at_decision": 3102,
@@ -184527,7 +184660,7 @@
     "below_decision_minimum": 1547,
     "negative_return": 1403,
     "redundant_game_set": 1269,
-    "no_prospective_results": 1134,
+    "no_prospective_results": 1137,
     "not_significant_after_multiplicity": 936,
     "abandoned_by_brain": 662,
     "experimental_profile": 38,
@@ -186763,7 +186896,7 @@
    {
     "phase": "pre",
     "level": 1,
-    "signals": 300,
+    "signals": 301,
     "n": 242,
     "hits": 104,
     "hit_rate": 0.4298,
@@ -186882,10 +187015,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 3794,
+  "total_bets": 3795,
   "settled_bets": 2955,
-  "committed_games": 1582,
-  "bets_with_fixture": 3785,
+  "committed_games": 1583,
+  "bets_with_fixture": 3786,
   "max_units_per_game": 35,
   "games_with_multiple_units": 551,
   "timed_settlements": 2954,
@@ -213450,6 +213583,13 @@
     "w": 0.5,
     "o": 1.61,
     "t": "OPEN_GAME"
+   },
+   {
+    "d": "2026-12-02T04:51:05.620837+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.51,
+    "t": "BETFAIR/pre"
    }
   ]
  },
@@ -213486,7 +213626,7 @@
     "days_to_conclusion": 131
    },
    "BETFAIR/pre": {
-    "signals": 300,
+    "signals": 301,
     "with_result": 242,
     "hits": 104,
     "misses": 138,
@@ -213772,7 +213912,7 @@
  },
  "polymarket_over25": [],
  "drop_patterns": {
-  "as_of_utc": "2026-12-02T04:43:36.359340+00:00",
+  "as_of_utc": "2026-12-02T04:51:05.822180+00:00",
   "drops": 840,
   "with_bet": 38,
   "with_bet_archive": 72,
@@ -218209,7 +218349,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q2 Betfair: sem reforço (sinal único)": {
-   "bets": 223,
+   "bets": 224,
    "settled": 116,
    "matches": 111,
    "wins": 41,
@@ -218277,7 +218417,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q3 Betfair: odd [1.50; 2.50)": {
-   "bets": 241,
+   "bets": 242,
    "settled": 167,
    "matches": 167,
    "wins": 85,
@@ -218345,7 +218485,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q4 Betfair: quota de mercado >= 80 %": {
-   "bets": 166,
+   "bets": 167,
    "settled": 92,
    "matches": 92,
    "wins": 43,
@@ -218379,7 +218519,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q5 Betfair pré-jogo: sinal a mais de 60 min do início": {
-   "bets": 182,
+   "bets": 183,
    "settled": 151,
    "matches": 138,
    "wins": 65,
@@ -218515,7 +218655,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 3794,
+   "bets": 3795,
    "settled": 2955,
    "matches": 1336,
    "wins": 1434,
@@ -218550,7 +218690,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 3171,
+  "bets": 3172,
   "settled": 2531,
   "matches": 1265,
   "wins": 1242,
@@ -218625,6 +218765,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-02T04:46:37+00:00",
+   "match_id": "atletico-paranaense-vs-sao-paulo-20261203",
+   "group": "BETFAIR/pre/mkt>=10K",
+   "match": "Atletico Paranaense — Sao Paulo",
+   "selection": "Atletico Paranaense",
+   "odds": 1.51,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-02T03:24:49+00:00",
    "match_id": "soles-de-sonora-vs-obson-dynamo-fc-20261202",
@@ -219530,22 +219683,6 @@
    ],
    "w": -1.0,
    "settled_by": "resultado",
-   "n_signals": 1,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-01T19:06:52+00:00",
-   "match_id": "inter-milan-vs-genoa-20261201",
-   "group": "STAKE_LOAD/pre",
-   "match": "Inter Milan — Genoa",
-   "selection": "1st Half - 1x2: Genoa",
-   "odds": 8.4,
-   "ft": [
-    1,
-    0
-   ],
-   "w": null,
-   "settled_by": null,
    "n_signals": 1,
    "max_mult": 1
   }
@@ -222284,6 +222421,28 @@
     1,
     2
    ]
+  },
+  "atletico-paranaense-vs-sao-paulo-20261203": {
+   "teams": [
+    "Atletico Paranaense",
+    "Sao Paulo"
+   ],
+   "events": [
+    {
+     "d": "2026-12-02T04:46:37+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "1",
+     "odds": 1.51,
+     "mult": 1,
+     "share": 86,
+     "mkt_volume": 34000.0,
+     "market": "1X2"
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
   }
  },
  "timeline": [
@@ -228437,7 +228596,7 @@
    "day": "2026-12-01"
   },
   {
-   "bets": 3,
+   "bets": 4,
    "settled": 3,
    "wins": 2,
    "units": 0.17,
