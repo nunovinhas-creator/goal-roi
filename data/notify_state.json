@@ -8909,13 +8909,15 @@
    "attempt_utc": "2026-12-02T05:31:17+00:00",
    "chars": 212,
    "created_utc": "2026-12-02T05:31:17+00:00",
+   "done_utc": "2026-12-02T05:31:17+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "29026e593d4864aaf3917d9c51de5657f959467dcfbbddcd63edb0cd76edbe9d",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:hungary-u19-vs-czech-republic-u19-20261117|4d70a177c2df": {
    "attempt_utc": "2026-11-17T12:58:31+00:00",
@@ -12059,12 +12061,17 @@
    "state": "delivered"
   },
   "game|id:newcastle-united-vs-manchester-united-20261202|43a92476d8fe": {
+   "attempt_id": "c49a4cea2d6d45d9814d48e09238c024",
+   "attempt_utc": "2026-12-02T05:31:19+00:00",
+   "chars": 263,
    "created_utc": "2026-12-02T05:31:17+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "18e744d7f82a260024c5665e188c46aa0cbc73ed763063e772395d3b097d3427",
+   "state": "in_flight"
   },
   "game|id:newcastle-united-vs-manchester-united-20261202|86390a4c9d8f": {
    "attempt_id": "d44ef1ff9a354d6686a8a91a38f69055",
@@ -17774,7 +17781,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1123,
+  "delivered": 1124,
   "uncertain": 6
  },
  "format_last_run_utc": "2026-12-02T05:25:42+00:00",
@@ -18563,6 +18570,7 @@
   "2026-12-01T23:54:04+00:00|Atletico Bucaramanga — Deportivo Cali|Under 2.5": true,
   "2026-12-02T00:31:14+00:00|Atletico Bucaramanga — Deportivo Cali|Over 3": true,
   "2026-12-02T05:10:45+00:00|Aston Villa — Everton|Over 3": true,
+  "2026-12-02T05:28:21+00:00|Newcastle United — Manchester United|Manchester United (-0.25)": true,
   "2026-12-02T05:28:22+00:00|Hull — Nottingham Forest|Hull City": true
  },
  "migrations": {
@@ -19012,7 +19020,7 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": 23,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Valor da aposta = menos de 10 mil $": 20,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = tarde & Momento do aviso = antes do início": 24,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 69,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 70,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Momento do aviso = antes do início": 30,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 56,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": 31,
@@ -19023,7 +19031,7 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim": 49,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": 44,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 36,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": 58,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": 59,
   "Stake | Faixa de odd = odd acima de 3,00 & Hora (UTC) = noite & Mercado = outros mercados": 14,
   "Stake | Golos até ao sinal = nenhum & Momento do aviso = até 45 min depois do início": 32,
   "Stake | Golos até ao sinal = nenhum & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 33,
@@ -21369,6 +21377,9 @@
   "item|id:newcastle-united-vs-arsenal-20261121|Total Goals|Over 2.5": {
    "at_utc": "2026-11-21T18:27:57+00:00"
   },
+  "item|id:newcastle-united-vs-manchester-united-20261202|Asian Handicap|Manchester United (-0.25)": {
+   "at_utc": "2026-12-02T05:31:17+00:00"
+  },
   "item|id:newcastle-united-vs-manchester-united-20261202|Asian Handicap|Manchester United (0)": {
    "at_utc": "2026-12-01T21:59:04+00:00"
   },
@@ -22538,7 +22549,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1435,
+ "sent_total": 1436,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Odd depois do sinal = subiu": "abandonada",
@@ -24613,6 +24624,7 @@
   "2026-12-01T23:54:04+00:00|Atletico Bucaramanga — Deportivo Cali|Under 2.5",
   "2026-12-02T00:31:14+00:00|Atletico Bucaramanga — Deportivo Cali|Over 3",
   "2026-12-02T05:10:45+00:00|Aston Villa — Everton|Over 3",
+  "2026-12-02T05:28:21+00:00|Newcastle United — Manchester United|Manchester United (-0.25)",
   "2026-12-02T05:28:22+00:00|Hull — Nottingham Forest|Hull City"
  ]
 }
