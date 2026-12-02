@@ -1767,13 +1767,15 @@
    "attempt_utc": "2026-12-02T17:18:12+00:00",
    "chars": 353,
    "created_utc": "2026-12-02T17:18:12+00:00",
+   "done_utc": "2026-12-02T17:18:12+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "drop",
    "sha256": "6f42f5f92cf1405ba8f49fc9044aa3ea594774645ed80aec3dd64a85175612c2",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
@@ -5638,12 +5640,17 @@
    "state": "delivered"
   },
   "game|id:chelsea-vs-crystal-palace-20261202|f73868688e9e": {
+   "attempt_id": "72a1338a69c64f9790e3775645437134",
+   "attempt_utc": "2026-12-02T17:18:14+00:00",
+   "chars": 211,
    "created_utc": "2026-12-02T17:18:12+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "e660732d1e9ecf82b078008399e4d7490244c7aab595e6515636aac66d20f1db",
+   "state": "in_flight"
   },
   "game|id:chelsea-vs-leeds-20261121|360ba00581b0": {
    "attempt_utc": "2026-11-21T16:00:17+00:00",
@@ -18412,7 +18419,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1164,
+  "delivered": 1165,
   "uncertain": 7
  },
  "format_last_run_utc": "2026-12-02T17:10:42+00:00",
@@ -19240,7 +19247,8 @@
   "2026-12-02T16:17:32+00:00|Ceramica Cleopatra — Ghazl El Mehalla|Over 3": true,
   "2026-12-02T16:52:18+00:00|FC Copenhagen — Midtjylland|Over 2.25": true,
   "2026-12-02T16:52:18+00:00|FC Copenhagen — Midtjylland|Over 2.5": true,
-  "2026-12-02T16:57:55+00:00|Chelsea — Crystal Palace|Chelsea": true
+  "2026-12-02T16:57:55+00:00|Chelsea — Crystal Palace|Chelsea": true,
+  "2026-12-02T17:11:33+00:00|Chelsea — Crystal Palace|AH1(-0.5)": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -20608,6 +20616,9 @@
   },
   "item|id:chelsea-vs-crystal-palace-20261202|1st Half - 1x2|Chelsea": {
    "at_utc": "2026-12-02T17:03:01+00:00"
+  },
+  "item|id:chelsea-vs-crystal-palace-20261202|Polymarket|AH1(-0.5)": {
+   "at_utc": "2026-12-02T17:18:12+00:00"
   },
   "item|id:chelsea-vs-leeds-20261121|Asian Handicap|Leeds United (0.5)": {
    "at_utc": "2026-11-20T14:17:18+00:00"
@@ -23344,7 +23355,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1476,
+ "sent_total": 1477,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -25472,6 +25483,7 @@
   "2026-12-02T16:17:32+00:00|Ceramica Cleopatra — Ghazl El Mehalla|Over 3",
   "2026-12-02T16:52:18+00:00|FC Copenhagen — Midtjylland|Over 2.25",
   "2026-12-02T16:52:18+00:00|FC Copenhagen — Midtjylland|Over 2.5",
-  "2026-12-02T16:57:55+00:00|Chelsea — Crystal Palace|Chelsea"
+  "2026-12-02T16:57:55+00:00|Chelsea — Crystal Palace|Chelsea",
+  "2026-12-02T17:11:33+00:00|Chelsea — Crystal Palace|AH1(-0.5)"
  ]
 }
