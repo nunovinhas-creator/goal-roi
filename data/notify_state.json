@@ -5644,13 +5644,15 @@
    "attempt_utc": "2026-12-02T17:18:14+00:00",
    "chars": 211,
    "created_utc": "2026-12-02T17:18:12+00:00",
+   "done_utc": "2026-12-02T17:18:12+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "e660732d1e9ecf82b078008399e4d7490244c7aab595e6515636aac66d20f1db",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:chelsea-vs-leeds-20261121|360ba00581b0": {
    "attempt_utc": "2026-11-21T16:00:17+00:00",
@@ -11368,12 +11370,17 @@
    "state": "delivered"
   },
   "game|id:manchester-city-vs-leeds-20261202|0bdd0c693a31": {
+   "attempt_id": "f3c1a6e9798e4dd4b6904c99c43a71d4",
+   "attempt_utc": "2026-12-02T17:18:16+00:00",
+   "chars": 209,
    "created_utc": "2026-12-02T17:18:12+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "d51ca80d56d77185cdc8b0d3a2e1c1b6f700f60f0000d3e81c0012eb0b7a630d",
+   "state": "in_flight"
   },
   "game|id:manchester-city-vs-leeds-20261202|6df3af91b2fc": {
    "attempt_id": "f9084537538b4b678501a1e7a5e74d1d",
@@ -18419,7 +18426,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1165,
+  "delivered": 1166,
   "uncertain": 7
  },
  "format_last_run_utc": "2026-12-02T17:10:42+00:00",
@@ -19248,7 +19255,8 @@
   "2026-12-02T16:52:18+00:00|FC Copenhagen — Midtjylland|Over 2.25": true,
   "2026-12-02T16:52:18+00:00|FC Copenhagen — Midtjylland|Over 2.5": true,
   "2026-12-02T16:57:55+00:00|Chelsea — Crystal Palace|Chelsea": true,
-  "2026-12-02T17:11:33+00:00|Chelsea — Crystal Palace|AH1(-0.5)": true
+  "2026-12-02T17:11:33+00:00|Chelsea — Crystal Palace|AH1(-0.5)": true,
+  "2026-12-02T17:11:33+00:00|Manchester City — Leeds|AH1(-0.5)": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -21898,6 +21906,9 @@
   "item|id:manchester-city-vs-leeds-20261202|1x2|Manchester City": {
    "at_utc": "2026-12-02T15:10:24+00:00"
   },
+  "item|id:manchester-city-vs-leeds-20261202|Polymarket|AH1(-0.5)": {
+   "at_utc": "2026-12-02T17:18:12+00:00"
+  },
   "item|id:manchester-city-vs-napoli-20261124|1st Half - Manchester City Exact Corners|4+": {
    "at_utc": "2026-11-24T16:26:11+00:00"
   },
@@ -23355,7 +23366,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1477,
+ "sent_total": 1478,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -25484,6 +25495,7 @@
   "2026-12-02T16:52:18+00:00|FC Copenhagen — Midtjylland|Over 2.25",
   "2026-12-02T16:52:18+00:00|FC Copenhagen — Midtjylland|Over 2.5",
   "2026-12-02T16:57:55+00:00|Chelsea — Crystal Palace|Chelsea",
-  "2026-12-02T17:11:33+00:00|Chelsea — Crystal Palace|AH1(-0.5)"
+  "2026-12-02T17:11:33+00:00|Chelsea — Crystal Palace|AH1(-0.5)",
+  "2026-12-02T17:11:33+00:00|Manchester City — Leeds|AH1(-0.5)"
  ]
 }
