@@ -3041,13 +3041,15 @@
    "attempt_utc": "2026-12-02T21:52:23+00:00",
    "chars": 209,
    "created_utc": "2026-12-02T21:52:22+00:00",
+   "done_utc": "2026-12-02T21:52:22+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "67ac7ec33729f97fd06f20d6f39c7da70cfa970b6dba5a4021e722ccdc569c19",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:aston-villa-vs-everton-20261202|b842119a719f": {
    "attempt_id": "4fd0221c8850428788f0796cf1de97e4",
@@ -13169,12 +13171,17 @@
    "state": "delivered"
   },
   "game|id:newcastle-united-vs-manchester-united-20261202|e72e93a65fc9": {
+   "attempt_id": "33af885b5819463e99c3309bf730a5c4",
+   "attempt_utc": "2026-12-02T21:52:24+00:00",
+   "chars": 249,
    "created_utc": "2026-12-02T21:52:22+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "b4b335e727c785c25616c53ba4a0de51072b173e3bb896c7d39b441f379a26d9",
+   "state": "in_flight"
   },
   "game|id:newells-old-boys-reserves-vs-ferro-carril-oeste-reserves-20261118|1aa321aa9c26": {
    "attempt_utc": "2026-11-18T19:26:22+00:00",
@@ -19199,7 +19206,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1217,
+  "delivered": 1218,
   "uncertain": 7
  },
  "format_last_run_utc": "2026-12-02T21:46:22+00:00",
@@ -20079,6 +20086,7 @@
   "2026-12-02T21:07:46+00:00|Chelsea — Crystal Palace|AH2(-0.5)": true,
   "2026-12-02T21:09:50+00:00|Bochum — Augsburg|Over 3": true,
   "2026-12-02T21:11:49+00:00|Liverpool — Sunderland|X": true,
+  "2026-12-02T21:45:37+00:00|Newcastle United — Manchester United|Under 1.5": true,
   "2026-12-02T21:47:41+00:00|Aston Villa — Everton|X": true
  },
  "migrations": {
@@ -20342,7 +20350,7 @@
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": 93,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": 91,
   "Polymarket | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado": 94,
-  "Polymarket | Competição = liga & Golos até ao sinal = 1 ou 2 & Número de apostas = várias": 41,
+  "Polymarket | Competição = liga & Golos até ao sinal = 1 ou 2 & Número de apostas = várias": 42,
   "Polymarket | Competição = liga & Marcador no momento = empatado & Número de apostas = várias": 32,
   "Polymarket | Competição = liga & Mercado = golos (mais/menos) & Momento = antes do jogo": 122,
   "Polymarket | Competição = liga & Mercado = golos (mais/menos) & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 127,
@@ -20355,7 +20363,7 @@
   "Polymarket | Competição = liga & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 94,
   "Polymarket | Competição = liga & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 76,
   "Polymarket | Competição = liga & Momento = durante o jogo": 103,
-  "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 80,
+  "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 82,
   "Polymarket | Competição = liga & Número de apostas = uma": 85,
   "Polymarket | Competição = liga & Número de apostas = várias & Quota de mercado = menos de 80 %": 74,
   "Polymarket | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": 80,
@@ -20403,8 +20411,8 @@
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = não": 23,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 24,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Valor da aposta = menos de 10 mil $": 83,
-  "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos) & Número de apostas = várias": 67,
-  "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos) & Quota de mercado = menos de 80 %": 62,
+  "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos) & Número de apostas = várias": 69,
+  "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos) & Quota de mercado = menos de 80 %": 63,
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado": 87,
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado & Momento = antes do jogo": 72,
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado & Número de apostas = várias": 84,
@@ -20454,8 +20462,8 @@
   "Polymarket | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 106,
   "Polymarket | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 98,
   "Polymarket | Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 77,
-  "Polymarket | Momento = durante o jogo & Número de apostas = várias": 100,
-  "Polymarket | Momento = durante o jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": 46,
+  "Polymarket | Momento = durante o jogo & Número de apostas = várias": 102,
+  "Polymarket | Momento = durante o jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": 48,
   "Polymarket | Número de apostas = uma": 98,
   "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = 80 % ou mais": 136,
   "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais": 74,
@@ -23108,6 +23116,9 @@
   "item|id:newcastle-united-vs-manchester-united-20261202|Asian Handicap|Newcastle (0)": {
    "at_utc": "2026-12-02T08:18:33+00:00"
   },
+  "item|id:newcastle-united-vs-manchester-united-20261202|Asian Total|Under 1.5": {
+   "at_utc": "2026-12-02T21:52:22+00:00"
+  },
   "item|id:newcastle-united-vs-manchester-united-20261202|Draw No Bet|Newcastle": {
    "at_utc": "2026-12-02T07:07:03+00:00"
   },
@@ -24352,7 +24363,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1529,
+ "sent_total": 1530,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -26538,6 +26549,7 @@
   "2026-12-02T21:07:46+00:00|Chelsea — Crystal Palace|AH2(-0.5)",
   "2026-12-02T21:09:50+00:00|Bochum — Augsburg|Over 3",
   "2026-12-02T21:11:49+00:00|Liverpool — Sunderland|X",
+  "2026-12-02T21:45:37+00:00|Newcastle United — Manchester United|Under 1.5",
   "2026-12-02T21:47:41+00:00|Aston Villa — Everton|X"
  ]
 }
