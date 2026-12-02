@@ -4109,6 +4109,25 @@
   "family": "Betfair",
   "source": "gerador"
  },
+ "Betfair | Antecedência = 60 min ou menos & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Seleção = empate": {
+  "born_utc": "2026-12-02T21:15:26+00:00",
+  "conditions": [
+   [
+    "Antecedência",
+    "60 min ou menos"
+   ],
+   [
+    "Outros sinais no mesmo jogo",
+    "jogo com vários tipos de sinal"
+   ],
+   [
+    "Seleção",
+    "empate"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
  "Betfair | Antecedência = 60 min ou menos & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Seleção = equipa da casa": {
   "born_utc": "2026-11-26T19:56:49+00:00",
   "conditions": [
@@ -6509,6 +6528,25 @@
    [
     "Dia",
     "dia de semana"
+   ]
+  ],
+  "family": "Betfair",
+  "source": "gerador"
+ },
+ "Betfair | Antecedência = mais de 60 min & Competição = taça & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": {
+  "born_utc": "2026-12-02T21:15:26+00:00",
+  "conditions": [
+   [
+    "Antecedência",
+    "mais de 60 min"
+   ],
+   [
+    "Competição",
+    "taça"
+   ],
+   [
+    "Outros sinais no mesmo jogo",
+    "jogo com vários tipos de sinal"
    ]
   ],
   "family": "Betfair",
@@ -136246,6 +136284,25 @@
   "family": "Jogo aberto",
   "source": "gerador"
  },
+ "Jogo aberto | Competição = taça & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": {
+  "born_utc": "2026-12-02T21:15:26+00:00",
+  "conditions": [
+   [
+    "Competição",
+    "taça"
+   ],
+   [
+    "Hora (UTC)",
+    "noite"
+   ],
+   [
+    "Outros sinais no mesmo jogo",
+    "jogo com vários tipos de sinal"
+   ]
+  ],
+  "family": "Jogo aberto",
+  "source": "gerador"
+ },
  "Jogo aberto | Competição = taça & Hora (UTC) = noite & Parte do jogo = 2.ª parte": {
   "born_utc": "2026-12-01T21:24:08+00:00",
   "conditions": [
@@ -136643,6 +136700,25 @@
    [
     "Parte do jogo",
     "2.ª parte"
+   ]
+  ],
+  "family": "Jogo aberto",
+  "source": "gerador"
+ },
+ "Jogo aberto | Competição = taça & Marcador no momento = empatado & Ritmo indicado pelo bot = menos de 90": {
+  "born_utc": "2026-12-02T21:15:26+00:00",
+  "conditions": [
+   [
+    "Competição",
+    "taça"
+   ],
+   [
+    "Marcador no momento",
+    "empatado"
+   ],
+   [
+    "Ritmo indicado pelo bot",
+    "menos de 90"
    ]
   ],
   "family": "Jogo aberto",
@@ -137067,6 +137143,21 @@
    [
     "Sinal anterior de outro tipo no mesmo jogo",
     "não"
+   ]
+  ],
+  "family": "Jogo aberto",
+  "source": "gerador"
+ },
+ "Jogo aberto | Competição = taça & Sinal anterior de outro tipo no mesmo jogo = sim": {
+  "born_utc": "2026-12-02T21:15:26+00:00",
+  "conditions": [
+   [
+    "Competição",
+    "taça"
+   ],
+   [
+    "Sinal anterior de outro tipo no mesmo jogo",
+    "sim"
    ]
   ],
   "family": "Jogo aberto",
@@ -209843,6 +209934,25 @@
   "family": "Polymarket",
   "source": "gerador"
  },
+ "Polymarket | Dia = fim de semana & Golos até ao sinal = 1 ou 2 & Liga = England Premier League": {
+  "born_utc": "2026-12-02T21:15:26+00:00",
+  "conditions": [
+   [
+    "Dia",
+    "fim de semana"
+   ],
+   [
+    "Golos até ao sinal",
+    "1 ou 2"
+   ],
+   [
+    "Liga",
+    "England Premier League"
+   ]
+  ],
+  "family": "Polymarket",
+  "source": "gerador"
+ },
  "Polymarket | Dia = fim de semana & Golos até ao sinal = 1 ou 2 & Liga = Spanish La Liga Primera": {
   "born_utc": "2026-11-22T13:12:52+00:00",
   "conditions": [
@@ -220517,6 +220627,25 @@
    [
     "Momento",
     "antes do jogo"
+   ]
+  ],
+  "family": "Polymarket",
+  "source": "gerador"
+ },
+ "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Liga = England Premier League & Momento = durante o jogo": {
+  "born_utc": "2026-12-02T21:15:26+00:00",
+  "conditions": [
+   [
+    "Faixa de odd",
+    "odd 1,50 a 2,00"
+   ],
+   [
+    "Liga",
+    "England Premier League"
+   ],
+   [
+    "Momento",
+    "durante o jogo"
    ]
   ],
   "family": "Polymarket",
@@ -237628,6 +237757,44 @@
    [
     "Minuto",
     "31 a 60"
+   ]
+  ],
+  "family": "Polymarket",
+  "source": "gerador"
+ },
+ "Polymarket | Golos até ao sinal = 1 ou 2 & Liga = England Premier League & Número de apostas = várias": {
+  "born_utc": "2026-12-02T21:15:26+00:00",
+  "conditions": [
+   [
+    "Golos até ao sinal",
+    "1 ou 2"
+   ],
+   [
+    "Liga",
+    "England Premier League"
+   ],
+   [
+    "Número de apostas",
+    "várias"
+   ]
+  ],
+  "family": "Polymarket",
+  "source": "gerador"
+ },
+ "Polymarket | Golos até ao sinal = 1 ou 2 & Liga = England Premier League & Valor da aposta = 10 mil $ ou mais": {
+  "born_utc": "2026-12-02T21:15:26+00:00",
+  "conditions": [
+   [
+    "Golos até ao sinal",
+    "1 ou 2"
+   ],
+   [
+    "Liga",
+    "England Premier League"
+   ],
+   [
+    "Valor da aposta",
+    "10 mil $ ou mais"
    ]
   ],
   "family": "Polymarket",
@@ -259303,6 +259470,25 @@
    [
     "Quota de mercado",
     "menos de 80 %"
+   ]
+  ],
+  "family": "Polymarket",
+  "source": "gerador"
+ },
+ "Polymarket | Liga = England Premier League & Marcador no momento = empatado & Valor da aposta = 10 mil $ ou mais": {
+  "born_utc": "2026-12-02T21:15:26+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "England Premier League"
+   ],
+   [
+    "Marcador no momento",
+    "empatado"
+   ],
+   [
+    "Valor da aposta",
+    "10 mil $ ou mais"
    ]
   ],
   "family": "Polymarket",
@@ -322308,6 +322494,25 @@
    [
     "Número de apostas",
     "várias"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
+ "Stake | Faixa de odd = odd 1,50 a 2,00 & Liga = Spanish La Liga Primera & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": {
+  "born_utc": "2026-12-02T21:15:26+00:00",
+  "conditions": [
+   [
+    "Faixa de odd",
+    "odd 1,50 a 2,00"
+   ],
+   [
+    "Liga",
+    "Spanish La Liga Primera"
+   ],
+   [
+    "Outros sinais no mesmo jogo",
+    "jogo com um só tipo de sinal"
    ]
   ],
   "family": "Stake",
