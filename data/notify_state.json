@@ -11234,6 +11234,19 @@
    "sha256": "c4b95fb97f22573cf30f164097e70e34da42a6ed6703a29e6f17938a24d6846c",
    "state": "delivered"
   },
+  "game|id:manchester-city-vs-leeds-20261202|6df3af91b2fc": {
+   "attempt_id": "f9084537538b4b678501a1e7a5e74d1d",
+   "attempt_utc": "2026-12-02T15:10:24+00:00",
+   "chars": 201,
+   "created_utc": "2026-12-02T15:10:24+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "b6d9606c416203e1c59d8802f88933be3705c1d4f9a276df7d1d68391a162571",
+   "state": "in_flight"
+  },
   "game|id:manchester-city-vs-napoli-20261124|084572676799": {
    "attempt_id": "66b3deb68448457fad2adf52e82e1537",
    "attempt_utc": "2026-11-24T21:50:47+00:00",
@@ -18255,13 +18268,13 @@
  "health": {
   "reference": {
    "bsd_results": 186,
-   "eligible": 3841,
+   "eligible": 3842,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 356,
    "hypotheses": 20732,
-   "settled_bets": 2975,
+   "settled_bets": 2976,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 808,
+   "statuses": 809,
    "validation_state": "not_activated"
   }
  },
@@ -19066,7 +19079,8 @@
   "2026-12-02T14:01:48+00:00|Gremio — Mirassol|Over 2.5": true,
   "2026-12-02T14:01:49+00:00|Gremio — Mirassol|Over 2.75": true,
   "2026-12-02T14:25:31+00:00|Chirundu United — Green Buffaloes|Over 2.75": true,
-  "2026-12-02T14:50:59+00:00|Toluca — Cruz Azul|Under 3": true
+  "2026-12-02T14:50:59+00:00|Toluca — Cruz Azul|Under 3": true,
+  "2026-12-02T15:05:06+00:00|Manchester City — Leeds|Manchester City": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -19484,8 +19498,8 @@
   "Stake | Dia = dia de semana & Hora (UTC) = manhã & Número de apostas = uma": 13,
   "Stake | Dia = dia de semana & Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não": 34,
   "Stake | Dia = dia de semana & Mercado = golos (total asiático) & Valor da aposta = menos de 10 mil $": 34,
-  "Stake | Dia = dia de semana & Mercado = outros mercados": 72,
-  "Stake | Dia = dia de semana & Mercado = outros mercados & Momento do aviso = antes do início": 50,
+  "Stake | Dia = dia de semana & Mercado = outros mercados": 73,
+  "Stake | Dia = dia de semana & Mercado = outros mercados & Momento do aviso = antes do início": 51,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Momento do aviso = mais de 45 min depois do início": 24,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Número de apostas = uma": 65,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 49,
@@ -21683,6 +21697,9 @@
   "item|id:manchester-city-vs-fulham-20261121|Total Goals|Over 2.5": {
    "at_utc": "2026-11-21T12:47:14+00:00"
   },
+  "item|id:manchester-city-vs-leeds-20261202|1x2|Manchester City": {
+   "at_utc": "2026-12-02T15:10:24+00:00"
+  },
   "item|id:manchester-city-vs-napoli-20261124|1st Half - Manchester City Exact Corners|4+": {
    "at_utc": "2026-11-24T16:26:11+00:00"
   },
@@ -23121,7 +23138,7 @@
  "operational_regime": {
   "BETFAIR/live": "poucos dados",
   "BETFAIR/pre": "estável",
-  "OPEN_GAME": "melhorou",
+  "OPEN_GAME": "estável",
   "POLYMARKET": "estável",
   "STAKE_LOAD": "piorou",
   "TOTALS_FORM": "estável",
@@ -23293,6 +23310,7 @@
   "Jogo aberto | Competição = liga & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Competição = liga & Minuto = 31 a 60 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Competição = liga & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": "promissora",
+  "Jogo aberto | Competição = liga & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Competição = liga & Minuto = 61 em diante & Ritmo indicado pelo bot = menos de 90": "abandonada",
   "Jogo aberto | Competição = liga & Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
@@ -25250,6 +25268,7 @@
   "2026-12-02T14:01:48+00:00|Gremio — Mirassol|Over 2.5",
   "2026-12-02T14:01:49+00:00|Gremio — Mirassol|Over 2.75",
   "2026-12-02T14:25:31+00:00|Chirundu United — Green Buffaloes|Over 2.75",
-  "2026-12-02T14:50:59+00:00|Toluca — Cruz Azul|Under 3"
+  "2026-12-02T14:50:59+00:00|Toluca — Cruz Azul|Under 3",
+  "2026-12-02T15:05:06+00:00|Manchester City — Leeds|Manchester City"
  ]
 }
