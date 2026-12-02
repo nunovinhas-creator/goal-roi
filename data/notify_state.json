@@ -12665,13 +12665,15 @@
    "attempt_utc": "2026-12-02T18:57:44+00:00",
    "chars": 264,
    "created_utc": "2026-12-02T18:57:44+00:00",
+   "done_utc": "2026-12-02T18:57:44+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "057b0ded98c0984d13801fda8c0fdde61dc619bf90dbc1d5c1568bc6f86158fe",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:newcastle-united-vs-manchester-united-20261202|43a92476d8fe": {
    "attempt_id": "c49a4cea2d6d45d9814d48e09238c024",
@@ -14991,12 +14993,17 @@
    "state": "delivered"
   },
   "game|id:real-sociedad-vs-real-madrid-20261202|851183a6e786": {
+   "attempt_id": "6c9e12c7cc264af1b97f79d87de8df4a",
+   "attempt_utc": "2026-12-02T18:57:47+00:00",
+   "chars": 214,
    "created_utc": "2026-12-02T18:57:44+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "7806e3743bcc3e179a719663be1aee79f6c53d8ddc8da195f5d57700a4b908b7",
+   "state": "in_flight"
   },
   "game|id:real-sociedad-vs-real-madrid-20261202|a19b2524844c": {
    "attempt_id": "2ba308306d6e404fb8f3643891b9e42c",
@@ -18734,7 +18741,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1186,
+  "delivered": 1187,
   "uncertain": 7
  },
  "format_last_run_utc": "2026-12-02T18:52:01+00:00",
@@ -19585,6 +19592,7 @@
   "2026-12-02T18:33:38+00:00|Gremio — Mirassol|1": true,
   "2026-12-02T18:35:23+00:00|Real Sociedad — Real Madrid|Real Madrid": true,
   "2026-12-02T18:44:00+00:00|Real Sociedad — Real Madrid|Real Madrid": true,
+  "2026-12-02T18:52:16+00:00|Real Sociedad — Real Madrid|Over 1.5": true,
   "2026-12-02T18:52:17+00:00|Newcastle United — Manchester United|Under 4.5": true
  },
  "migrations": {
@@ -23061,6 +23069,9 @@
   "item|id:real-sociedad-vs-real-madrid-20261202|Polymarket|AH1(+1.5)": {
    "at_utc": "2026-12-02T10:45:44+00:00"
   },
+  "item|id:real-sociedad-vs-real-madrid-20261202|Total Goals|Over 1.5": {
+   "at_utc": "2026-12-02T18:57:44+00:00"
+  },
   "item|id:real-sociedad-vs-sevilla-20261129|Polymarket|AH2(-0.5)": {
    "at_utc": "2026-11-29T21:29:08+00:00"
   },
@@ -23765,7 +23776,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1498,
+ "sent_total": 1499,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -25913,6 +25924,7 @@
   "2026-12-02T18:33:38+00:00|Gremio — Mirassol|1",
   "2026-12-02T18:35:23+00:00|Real Sociedad — Real Madrid|Real Madrid",
   "2026-12-02T18:44:00+00:00|Real Sociedad — Real Madrid|Real Madrid",
+  "2026-12-02T18:52:16+00:00|Real Sociedad — Real Madrid|Over 1.5",
   "2026-12-02T18:52:17+00:00|Newcastle United — Manchester United|Under 4.5"
  ]
 }
