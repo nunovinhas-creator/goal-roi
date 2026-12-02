@@ -9626,6 +9626,19 @@
    "sha256": "1d0bcca0c8166a2af92db22c935c11ae21f6ed4be2ade487e093750daf8a0796",
    "state": "delivered"
   },
+  "game|id:kaiserslautern-vs-freiburg-20261202|fd127f562973": {
+   "attempt_id": "4bbcf432977b4a5a99042b24f0ed5b2e",
+   "attempt_utc": "2026-12-02T05:38:33+00:00",
+   "chars": 373,
+   "created_utc": "2026-12-02T05:38:33+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "436b6e756d97703ecb854b90e2d36ce16aec8bd384b41effe84c21c7d043da6d",
+   "state": "in_flight"
+  },
   "game|id:karabuk-idmanyurdu-spor-vs-konyaspor-20261201|46c9dea036fb": {
    "attempt_id": "521030394b0f4cf2b0a432dd47f532db",
    "attempt_utc": "2026-12-01T17:09:41+00:00",
@@ -17790,7 +17803,7 @@
  "health": {
   "reference": {
    "bsd_results": 186,
-   "eligible": 3789,
+   "eligible": 3792,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 354,
    "hypotheses": 20558,
@@ -18573,7 +18586,10 @@
   "2026-12-02T00:31:14+00:00|Atletico Bucaramanga — Deportivo Cali|Over 3": true,
   "2026-12-02T05:10:45+00:00|Aston Villa — Everton|Over 3": true,
   "2026-12-02T05:28:21+00:00|Newcastle United — Manchester United|Manchester United (-0.25)": true,
-  "2026-12-02T05:28:22+00:00|Hull — Nottingham Forest|Hull City": true
+  "2026-12-02T05:28:22+00:00|Hull — Nottingham Forest|Hull City": true,
+  "2026-12-02T05:32:11+00:00|Kaiserslautern — Freiburg|Under 2.75": true,
+  "2026-12-02T05:32:11+00:00|Kaiserslautern — Freiburg|Under 3": true,
+  "2026-12-02T05:33:59+00:00|Kaiserslautern — Freiburg|Under 2.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -18980,9 +18996,9 @@
   "Stake | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": 85,
   "Stake | Dia = dia de semana": 113,
   "Stake | Dia = dia de semana & Faixa de odd = odd 1,50 a 2,00 & Número de apostas = uma": 40,
-  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 44,
+  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 45,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 26,
-  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 29,
+  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 40,
   "Stake | Dia = dia de semana & Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não": 34,
   "Stake | Dia = dia de semana & Mercado = golos (total asiático) & Valor da aposta = menos de 10 mil $": 32,
   "Stake | Dia = dia de semana & Mercado = outros mercados": 72,
@@ -19026,12 +19042,12 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Momento do aviso = antes do início": 30,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 56,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": 31,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 50,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 56,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 28,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 22,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 83,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim": 49,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": 44,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": 48,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 36,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": 59,
   "Stake | Faixa de odd = odd acima de 3,00 & Hora (UTC) = noite & Mercado = outros mercados": 14,
@@ -20844,6 +20860,15 @@
   },
   "item|id:kahraba-ismailia-vs-ceramica-cleopatra-20261120|Asian Total|Over 3.75": {
    "at_utc": "2026-11-20T15:54:22+00:00"
+  },
+  "item|id:kaiserslautern-vs-freiburg-20261202|Asian Total|Under 2.5": {
+   "at_utc": "2026-12-02T05:38:33+00:00"
+  },
+  "item|id:kaiserslautern-vs-freiburg-20261202|Asian Total|Under 2.75": {
+   "at_utc": "2026-12-02T05:38:33+00:00"
+  },
+  "item|id:kaiserslautern-vs-freiburg-20261202|Asian Total|Under 3": {
+   "at_utc": "2026-12-02T05:38:33+00:00"
   },
   "item|id:karabuk-idmanyurdu-spor-vs-konyaspor-20261201|1x2|Konyaspor": {
    "at_utc": "2026-12-01T17:09:41+00:00"
@@ -24627,6 +24652,9 @@
   "2026-12-02T00:31:14+00:00|Atletico Bucaramanga — Deportivo Cali|Over 3",
   "2026-12-02T05:10:45+00:00|Aston Villa — Everton|Over 3",
   "2026-12-02T05:28:21+00:00|Newcastle United — Manchester United|Manchester United (-0.25)",
-  "2026-12-02T05:28:22+00:00|Hull — Nottingham Forest|Hull City"
+  "2026-12-02T05:28:22+00:00|Hull — Nottingham Forest|Hull City",
+  "2026-12-02T05:32:11+00:00|Kaiserslautern — Freiburg|Under 2.75",
+  "2026-12-02T05:32:11+00:00|Kaiserslautern — Freiburg|Under 3",
+  "2026-12-02T05:33:59+00:00|Kaiserslautern — Freiburg|Under 2.5"
  ]
 }
