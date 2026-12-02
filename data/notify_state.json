@@ -7449,12 +7449,17 @@
    "state": "delivered"
   },
   "game|id:dundee-vs-celtic-20261202|e589e351575d": {
+   "attempt_id": "140a6221ec914b8da9b0d678eb77eb6d",
+   "attempt_utc": "2026-12-02T21:11:12+00:00",
+   "chars": 204,
    "created_utc": "2026-12-02T21:11:06+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "f906458317896be3d659422df64f55637c45029bbaf20330d99248fe2129eb2a",
+   "state": "in_flight"
   },
   "game|id:dundee-vs-celtic-20261202|f0ab036ca97a": {
    "attempt_id": "881d3fe1cada43798ac02860d8ec5fb4",
@@ -9191,13 +9196,15 @@
    "attempt_utc": "2026-12-02T21:11:09+00:00",
    "chars": 193,
    "created_utc": "2026-12-02T21:11:06+00:00",
+   "done_utc": "2026-12-02T21:11:06+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "a98fba5f1f077ba09da5dca5231f479a6967173af75d38703af8562165b20472",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:hearts-vs-monaco-20261126|3f338e36de21": {
    "attempt_id": "8cd6f6a721554264bc70686c4c34aa34",
@@ -19124,7 +19131,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1212,
+  "delivered": 1213,
   "uncertain": 7
  },
  "format_last_run_utc": "2026-12-02T21:04:00+00:00",
@@ -19999,6 +20006,7 @@
   "2026-12-02T20:51:29+00:00|Hull — Nottingham Forest|Over 3": true,
   "2026-12-02T20:51:38+00:00|Barcelona — Atletico de Madrid|Over 0.5": true,
   "2026-12-02T20:51:38+00:00|Palmeiras — Coritiba|Palmeiras": true,
+  "2026-12-02T21:03:22+00:00|Dundee — Celtic|Over 3": true,
   "2026-12-02T21:07:38+00:00|Hearts — Aberdeen|Over 5": true,
   "2026-12-02T21:07:46+00:00|Chelsea — Crystal Palace|AH2(-0.5)": true
  },
@@ -20199,7 +20207,8 @@
   "Jogo aberto | Competição = liga & Dia = fim de semana & Hora (UTC) = tarde": 133,
   "Jogo aberto | Competição = liga & Dia = fim de semana & Parte do jogo = 2.ª parte": 104,
   "Jogo aberto | Competição = liga & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": 161,
-  "Jogo aberto | Competição = liga & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 119,
+  "Jogo aberto | Competição = liga & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 120,
+  "Jogo aberto | Competição = liga & Ritmo indicado pelo bot = menos de 90 & Sinal anterior de outro tipo no mesmo jogo = sim": 30,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = diferença de 2 ou mais golos": 70,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Ritmo indicado pelo bot = 90 ou mais": 69,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Golos em falta para ganhar = até 1 golo & Marcador no momento = diferença de 2 ou mais golos": 79,
@@ -21775,6 +21784,9 @@
   },
   "item|id:dubai-united-vs-al-wahda-abu-dhabi-20261121|Asian Total|Over 3.5": {
    "at_utc": "2026-11-21T04:26:33+00:00"
+  },
+  "item|id:dundee-vs-celtic-20261202|Asian Total|Over 3": {
+   "at_utc": "2026-12-02T21:11:06+00:00"
   },
   "item|id:dundee-vs-celtic-20261202|Asian Total|Under 3.25": {
    "at_utc": "2026-12-02T11:51:54+00:00"
@@ -24259,7 +24271,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1524,
+ "sent_total": 1525,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -26438,6 +26450,7 @@
   "2026-12-02T20:51:29+00:00|Hull — Nottingham Forest|Over 3",
   "2026-12-02T20:51:38+00:00|Barcelona — Atletico de Madrid|Over 0.5",
   "2026-12-02T20:51:38+00:00|Palmeiras — Coritiba|Palmeiras",
+  "2026-12-02T21:03:22+00:00|Dundee — Celtic|Over 3",
   "2026-12-02T21:07:38+00:00|Hearts — Aberdeen|Over 5",
   "2026-12-02T21:07:46+00:00|Chelsea — Crystal Palace|AH2(-0.5)"
  ]
