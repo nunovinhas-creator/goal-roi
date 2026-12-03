@@ -37,15 +37,21 @@ for m in ms[:8]:
 m = next((m for m in ms if m.get('sportsMarketType') == 'moneyline'), ms[0])
 cid = m['conditionId']
 tok = json.loads(m['clobTokenIds'])[0]
-tr = get('https://data-api.polymarket.com/trades', {'market': cid, 'limit': 5, 'takerOnly': 'true',
-                                                    'filterType': 'CASH', 'filterAmount': 50})
-print('trades sample', short(tr[:2]))
-tr_all = get('https://data-api.polymarket.com/trades', {'market': cid, 'limit': 500, 'offset': 0, 'takerOnly': 'true',
-                                                        'filterType': 'CASH', 'filterAmount': 50})
-print('trades >=50 first page', len(tr_all))
+conds = ','.join(x['conditionId'] for x in ms)
+tr = get('https://data-api.polymarket.com/v2/trades', {'condition': conds, 'limit': 1000,
+                                                       'filter_type': 'CASH', 'filter_amount': 50})
+print('trades page', len(tr['data']), tr['pagination'])
+print('trades sample', short([{k: r.get(k) for k in ('proxy_wallet', 'side', 'price', 'size', 'timestamp', 'outcome_index', 'outcome', 'condition_id')} for r in tr['data'][:3]]))
+print('ts range', min(r['timestamp'] for r in tr['data']), max(r['timestamp'] for r in tr['data']))
+tot = len(tr['data']); cur = tr['pagination'].get('next_cursor'); pages = 1
+while cur and pages < 30:
+    tr = get('https://data-api.polymarket.com/v2/trades', {'condition': conds, 'cursor': cur,
+                                                           'filter_type': 'CASH', 'filter_amount': 50})
+    tot += len(tr['data']); cur = tr['pagination'].get('next_cursor'); pages += 1
+print('total trades >=50 for event', tot, 'pages', pages)
 st = None
 try:
-    st = int(time.mktime(time.strptime(m.get('gameStartTime', '')[:19], '%Y-%m-%d %H:%M:%S')))
+    st = int(time.mktime(time.strptime(m.get('gameStartTime', '')[:19], '%Y-%m-%d %H:%M:%S')) - time.timezone)
 except Exception as exc:
     print('gst parse', exc, m.get('gameStartTime'))
 if st:
@@ -63,3 +69,14 @@ for off in range(0, 3000, 500):
     if len(page) < 500:
         break
 print('events week 1 aug', n)
+
+tot_ev = get('https://gamma-api.polymarket.com/events', {'tag_slug': 'soccer', 'closed': 'true', 'limit': 3,
+    'start_date_min': '2026-08-01T00:00:00Z'})
+print('startDate semantics check', [(x['title'], x.get('startDate'), x.get('startTime')) for x in tot_ev])
+types = {}
+for x in page[:200]:
+    for mm in x.get('markets', []):
+        types[mm.get('sportsMarketType')] = types.get(mm.get('sportsMarketType'), 0) + 1
+print('market types', types)
+vols = sorted(float(x.get('volume') or 0) for x in page)
+print('vol quantiles', [round(vols[int(q*(len(vols)-1))]) for q in (0, .25, .5, .75, .9, 1)] if vols else None)
