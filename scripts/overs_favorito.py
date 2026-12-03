@@ -30,7 +30,7 @@ ODD_LO, ODD_HI = 1.70, 1.90
 ODD_MIN = 1.74          # 1 / 0,576 (acerto no teste histórico)
 HIST_HIT = 57.6
 K, HFA = 20.0, 65.0
-STATE_VERSION = 2  # muda quando a correspondência de nomes muda: recalcula o Elo desde o instantâneo
+STATE_VERSION = 3  # muda quando a correspondência de nomes muda: recalcula o Elo desde o instantâneo
 # Ligas domésticas BSD -> país no clubelo
 LEAGUES = {1: ('ENG', 'Premier League'), 12: ('ENG', 'Championship'), 86: ('ENG', 'League One'),
            87: ('ENG', 'League Two'), 2: ('POR', 'Liga Portugal'), 88: ('POR', 'Liga Portugal 2'),
@@ -70,7 +70,11 @@ ALIAS = {  # nome BSD normalizado -> nome no ficheiro de ratings (estilo footbal
     'internazionale': 'Inter', 'inter milan': 'Inter', 'ac milan': 'Milan', 'as roma': 'Roma', 'ss lazio': 'Lazio',
     'hellas verona': 'Verona', 'ssc napoli': 'Napoli',
     'bodo glimt': 'Bodoe Glimt', 'bod glimt': 'Bodoe Glimt', 'tromso': 'Tromso', 'troms il': 'Tromso', 'troms': 'Tromso',
-    'preston north end': 'Preston', 'psv': 'PSV Eindhoven', 'az': 'AZ Alkmaar', 'fortuna sittard': 'For Sittard',
+    'preston north end': 'Preston', 'sporting braga': 'Sp Braga', 'basaksehir fk': 'Buyuksehyr',
+    'asteras aktor': 'Asteras Tripolis', 'asteras tripolis': 'Asteras Tripolis', 'apo levadiakos': 'Levadeiakos',
+    'levadiakos': 'Levadeiakos', 'wsg tirol': 'Wattens', 'nps volos': 'Volos NFC', 'volos': 'Volos NFC',
+    'aps atromitos athinon': 'Atromitos', 'sv zulte waregem': 'Waregem', 'ofi crete': 'OFI Crete', 'ofi': 'OFI Crete',
+    'celta fortuna': 'Celta B', 'psv': 'PSV Eindhoven', 'az': 'AZ Alkmaar', 'fortuna sittard': 'For Sittard',
     'nec': 'Nijmegen', 'nec nijmegen': 'Nijmegen', 'rkc waalwijk': 'Waalwijk', 'pec zwolle': 'Zwolle', 'fc utrecht': 'Utrecht',
     'sc heerenveen': 'Heerenveen', 'fc groningen': 'Groningen', 'heracles almelo': 'Heracles', 'fc volendam': 'Volendam',
     'sparta rotterdam': 'Sparta Rotterdam', 'go ahead eagles': 'Go Ahead Eagles', 'nac breda': 'NAC Breda',
@@ -100,14 +104,15 @@ ALIAS = {  # nome BSD normalizado -> nome no ficheiro de ratings (estilo footbal
 }
 SUFFIX = {'united', 'hotspur', 'county', 'city', 'albion', 'town', 'athletic', 'rovers', 'wanderers', 'and', 'hove',
           'coimbra', 'il', 'sk', 'if', 'aif', 'fk', 'bk', 'de', 'la', 'a', 'del', 'calcio', 'football', 'fc'}
-RESERVE = {'b', 'ii', 'u19', 'u21', 'u23', '2', 'reserves', 'women', 'w'}
+RESERVE = {'b', 'ii', 'u19', 'u21', 'u23', '2', 'reserves', 'women', 'w', 'castilla', 'fortuna', 'jong', 'promesas',
+           'mestalla', 'madrileno', 'atletic', 'primavera'}
 UNMATCHED = {}
 DESIG = {'fc', 'cf', 'sc', 'ac', 'afc', 'fk', 'sv', 'sk', 'cd', 'ud', 'sd', 'rc', 'ss', 'as', 'us', 'vfl', 'vfb', 'tsg',
          'bk', 'if', 'ik', 'aik', 'kv', 'krc', 'rsc', 'cs', 'ca', 'cp', 'rcd', 'club', 'de', 'calcio', '1', 'f', 'c'}
 
 
 def norm(s):
-    s = str(s or '').replace('ø', 'o').replace('Ø', 'O').replace('æ', 'ae').replace('ß', 'ss').replace('ı', 'i')
+    s = str(s or '').replace('ø', 'o').replace('Ø', 'O').replace('æ', 'ae').replace('ß', 'ss').replace('ı', 'i').replace('ł', 'l').replace('Ł', 'L').replace('đ', 'd')
     s = unicodedata.normalize('NFKD', s)
     s = ''.join(c for c in s if not unicodedata.combining(c)).casefold().replace('&', 'and')
     return ' '.join(re.findall(r'[a-z0-9]+', s))
@@ -207,7 +212,7 @@ def matcher(seed):
                 tt = set(v.split())
                 for c in clubs:
                     cc = set(core(c).split())
-                    if cc and cc <= tt and (tt - cc) <= SUFFIX:
+                    if cc and cc <= tt and (set(norm(c).split()) & RESERVE) == (tt & RESERVE) and len(''.join(cc)) >= 4:
                         hits.add(c)
             if len(hits) == 1:
                 res = hits.pop()
