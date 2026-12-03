@@ -42,7 +42,7 @@
 
 <div class="kpis" id="kpis"></div>
 
-<h2>Jogos das próximas 48 h</h2>
+<h2>Jogos dos próximos 4 dias</h2>
 <div class="legend">
   <span><span class="tag ok">verde</span> cumpre e odd ≥ 1,74</span>
   <span><span class="tag near">amarelo</span> cumpre, mas odd entre 1,70 e 1,74</span>
@@ -82,7 +82,7 @@ fetch(SRC + '?t=' + Date.now()).then(r => { if (!r.ok) throw new Error(r.status)
       <div class="row"><div><div class="muted" style="font-size:.8em">Over 2,5</div><div class="odd">${num(x.odd_over25)}</div>
       <div class="muted" style="font-size:.8em">${mov(x.movimento)}${x.abertura ? ' · abriu a ' + num(x.abertura) : ''}</div></div>
       <div class="elo"><span class="tag ${cls}">${x.acima_minimo ? 'acima do mínimo' : 'abaixo de 1,74'}</span><br><br>Elo ${x.elo_casa} vs ${x.elo_fora}<br>dif. ${Math.abs(x.dif_elo)}<br>${x.casas || '?'} casas</div></div></div>`;
-  }).join('') : '<p class="muted">Nenhum jogo cumpre a condição nas próximas 48 h.</p>';
+  }).join('') : '<p class="muted">Nenhum jogo cumpre a condição nos próximos 4 dias.</p>';
   const out = L.filter(x => !x.cumpre);
   document.querySelector('#outros tbody').innerHTML = out.map(x => `<tr><td>${esc(fmtT(x.inicio))}</td><td>${esc(x.jogo)}</td><td>${esc(x.liga)}</td><td>${Math.abs(x.dif_elo)}</td><td>${num(x.odd_over25)}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">—</td></tr>';
   const reg = (R.registo || []).slice().reverse();
