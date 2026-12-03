@@ -2254,6 +2254,19 @@
    "sha256": "83fcad7355aa11b719862bc5676075093858a8563682f066d3cd96cf414bb560",
    "state": "delivered"
   },
+  "drop|40735": {
+   "attempt_id": "b77e0d7caf1b477682bf96d90ee2805d",
+   "attempt_utc": "2026-12-03T23:16:34+00:00",
+   "chars": 396,
+   "created_utc": "2026-12-03T23:16:33+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "drop",
+   "sha256": "a8cdc2c0b3813013b56696795464538aa295622f0c4b1939cef653ad5b7efad5",
+   "state": "in_flight"
+  },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
    "attempt_utc": "2026-12-02T10:06:14+00:00",
@@ -20192,6 +20205,14 @@
    "sha256": "689a434e9cf152bf0eaf31c7c2b76f38f187fa6c2c362b433a22b8bb8a9e7ebd",
    "state": "delivered"
   },
+  "regime|OPEN_GAME|estável>piorou|2026-12-03": {
+   "created_utc": "2026-12-03T23:16:33+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "regime",
+   "state": "pending"
+  },
   "regime|POLYMARKET|estável>piorou|2026-11-24": {
    "attempt_id": "103cb82004804be69a3aeb3a9022a236",
    "attempt_utc": "2026-11-24T20:01:12+00:00",
@@ -20711,9 +20732,9 @@
    "evidence_scope": "eligible_bets_only",
    "hl_results": 396,
    "hypotheses": 21345,
-   "settled_bets": 3192,
+   "settled_bets": 3193,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 826,
+   "statuses": 829,
    "validation_state": "not_activated"
   }
  },
@@ -26434,6 +26455,7 @@
   "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
   "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
   "Jogo aberto | Dia = dia de semana & Minuto = 61 em diante": "abandonada",
+  "Jogo aberto | Dia = dia de semana & Minuto = 61 em diante & Ritmo indicado pelo bot = menos de 90": "abandonada",
   "Jogo aberto | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Jogo aberto | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Parte do jogo = 2.ª parte": "abandonada",
   "Jogo aberto | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
@@ -26513,7 +26535,9 @@
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Jogo aberto | Golos em falta para ganhar = até 1 golo & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Minuto = 61 em diante & Ritmo indicado pelo bot = menos de 90": "abandonada",
+  "Jogo aberto | Golos em falta para ganhar = até 1 golo & Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Jogo aberto | Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
