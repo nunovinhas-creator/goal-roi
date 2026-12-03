@@ -35,35 +35,79 @@ LEAGUES = {1: ('ENG', 'Premier League'), 12: ('ENG', 'Championship'), 86: ('ENG'
            87: ('ENG', 'League Two'), 2: ('POR', 'Liga Portugal'), 88: ('POR', 'Liga Portugal 2'),
            3: ('ESP', 'La Liga'), 38: ('ESP', 'Segunda División'), 4: ('ITA', 'Serie A'), 100: ('ITA', 'Serie B'),
            5: ('GER', 'Bundesliga'), 94: ('GER', '2. Bundesliga'), 6: ('FRA', 'Ligue 1'), 10: ('NED', 'Eredivisie'),
-           11: ('TUR', 'Süper Lig'), 13: ('SCO', 'Premiership'), 14: ('BEL', 'Pro League'), 15: ('SUI', 'Super League'),
-           23: ('ROM', 'Liga 1'), 24: ('GRE', 'Super League'), 25: ('POL', 'Ekstraklasa'), 26: ('SWE', 'Allsvenskan'),
-           54: ('NOR', 'Eliteserien'), 84: ('DEN', 'Superliga'), 96: ('AUT', 'Bundesliga'), 99: ('CZE', 'First League')}
-ALIAS = {  # nome BSD normalizado -> nome clubelo normalizado (só quando a regra automática falha)
-    'manchester city': 'man city', 'manchester united': 'man united', 'nottingham forest': 'forest',
-    'wolverhampton': 'wolves', 'wolverhampton wanderers': 'wolves', 'sheffield united': 'sheffield united',
-    'paris saint germain': 'paris sg', 'internazionale': 'inter', 'inter milan': 'inter', 'ac milan': 'milan',
-    'atletico madrid': 'atletico', 'atletico de madrid': 'atletico', 'real betis': 'betis', 'real sociedad': 'sociedad',
-    'borussia monchengladbach': 'gladbach', 'bayer leverkusen': 'leverkusen', 'eintracht frankfurt': 'frankfurt',
-    'bayern munich': 'bayern', 'bayern munchen': 'bayern', 'borussia dortmund': 'dortmund', 'rb leipzig': 'rb leipzig',
-    'sporting cp': 'sporting', 'sporting lisbon': 'sporting', 'sport lisboa e benfica': 'benfica', 'sl benfica': 'benfica',
-    'fc porto': 'porto', 'sc braga': 'braga', 'vitoria guimaraes': 'guimaraes', 'vitoria sc': 'guimaraes',
-    'psv eindhoven': 'psv', 'ajax amsterdam': 'ajax', 'az alkmaar': 'alkmaar', 'feyenoord rotterdam': 'feyenoord',
-    'olympique marseille': 'marseille', 'olympique lyonnais': 'lyon', 'olympique lyon': 'lyon', 'as monaco': 'monaco',
-    'tottenham hotspur': 'tottenham', 'brighton and hove albion': 'brighton', 'west ham united': 'west ham',
-    'newcastle united': 'newcastle', 'leeds united': 'leeds', 'leicester city': 'leicester', 'ipswich town': 'ipswich',
-    'celtic glasgow': 'celtic', 'glasgow rangers': 'rangers', 'galatasaray sk': 'galatasaray',
-    'fenerbahce sk': 'fenerbahce', 'besiktas jk': 'besiktas', 'club brugge kv': 'brugge', 'club brugge': 'brugge',
-    'rsc anderlecht': 'anderlecht', 'red bull salzburg': 'salzburg', 'fc salzburg': 'salzburg',
-    'fc copenhagen': 'fc kobenhavn', 'kobenhavn': 'fc kobenhavn', 'olympiacos piraeus': 'olympiakos',
-    'olympiacos': 'olympiakos', 'paok thessaloniki': 'paok', 'panathinaikos athens': 'panathinaikos',
+           11: ('TUR', 'Süper Lig'), 13: ('SCO', 'Premiership'), 14: ('BEL', 'Pro League'), 23: ('ROM', 'Liga 1'), 24: ('GRE', 'Super League'), 25: ('POL', 'Ekstraklasa'), 26: ('SWE', 'Allsvenskan'),
+           54: ('NOR', 'Eliteserien'), 84: ('DEN', 'Superliga'), 96: ('AUT', 'Bundesliga')}
+ALIAS = {  # nome BSD normalizado -> nome no ficheiro de ratings (estilo football-data)
+    'manchester city': 'Man City', 'manchester united': 'Man United', 'nottingham forest': "Nott'm Forest",
+    'wolverhampton wanderers': 'Wolves', 'wolverhampton': 'Wolves', 'queens park rangers': 'QPR',
+    'west bromwich albion': 'West Brom', 'sheffield wednesday': 'Sheffield Weds', 'peterborough united': 'Peterboro',
+    'bristol rovers': 'Bristol Rvs', 'mk dons': 'Milton Keynes Dons', 'milton keynes dons': 'Milton Keynes Dons',
+    'atletico madrid': 'Ath Madrid', 'atletico de madrid': 'Ath Madrid', 'athletic club': 'Ath Bilbao',
+    'athletic bilbao': 'Ath Bilbao', 'sporting gijon': 'Sp Gijon', 'deportivo de la coruna': 'La Coruna',
+    'deportivo la coruna': 'La Coruna', 'deportivo de a coruna': 'La Coruna', 'rcd espanyol': 'Espanol', 'espanyol': 'Espanol', 'rayo vallecano': 'Vallecano',
+    'real sociedad': 'Sociedad', 'real sociedad b': 'Sociedad B', 'real betis': 'Betis', 'celta vigo': 'Celta',
+    'racing santander': 'Santander', 'real racing club': 'Santander', 'real valladolid': 'Valladolid',
+    'sporting cp': 'Sp Lisbon', 'sporting clube de portugal': 'Sp Lisbon', 'sc braga': 'Sp Braga', 'braga': 'Sp Braga',
+    'estrela da amadora': 'Est Amadora', 'vitoria sc': 'Guimaraes', 'vitoria guimaraes': 'Guimaraes',
+    'fc porto': 'Porto', 'sl benfica': 'Benfica', 'pacos de ferreira': 'Pacos Ferreira', 'cd nacional': 'Nacional',
+    'heart of midlothian': 'Hearts', 'queen of the south': 'Queen of Sth', 'raith rovers': 'Raith Rvs',
+    'sint truidense vv': 'St Truiden', 'royale union saint gilloise': 'St. Gilloise', 'union saint gilloise': 'St. Gilloise',
+    'kaa gent': 'Gent', 'krc genk': 'Genk', 'royal antwerp': 'Antwerp', 'standard liege': 'Standard',
+    'zulte waregem': 'Waregem', 'oud heverlee leuven': 'Oud-Heverlee Leuven',
+    'eintracht frankfurt': 'Ein Frankfurt', 'borussia monchengladbach': "M'gladbach", "borussia m gladbach": "M'gladbach",
+    'bayer 04 leverkusen': 'Leverkusen', 'bayer leverkusen': 'Leverkusen', 'borussia dortmund': 'Dortmund',
+    'fc bayern munchen': 'Bayern Munich', 'bayern munchen': 'Bayern Munich', '1 fc koln': 'FC Koln', 'fc koln': 'FC Koln',
+    '1 fc heidenheim 1846': 'Heidenheim', 'tsg hoffenheim': 'Hoffenheim', '1 fsv mainz 05': 'Mainz',
+    'sv werder bremen': 'Werder Bremen', 'vfb stuttgart': 'Stuttgart', 'vfl wolfsburg': 'Wolfsburg',
+    'fc st pauli': 'St Pauli', 'hamburger sv': 'Hamburg', 'hertha bsc': 'Hertha', 'fc schalke 04': 'Schalke 04',
+    'sv darmstadt 98': 'Darmstadt', 'spvgg greuther furth': 'Greuther Furth', 'sv elversberg': 'Elversberg',
+    '1 fc nurnberg': 'Nurnberg', '1 fc kaiserslautern': 'Kaiserslautern', 'karlsruher sc': 'Karlsruhe',
+    'paris saint germain': 'Paris SG', 'stade rennais': 'Rennes', 'stade brestois 29': 'Brest', 'stade de reims': 'Reims',
+    'olympique de marseille': 'Marseille', 'olympique marseille': 'Marseille', 'olympique lyonnais': 'Lyon',
+    'as saint etienne': 'St Etienne', 'saint etienne': 'St Etienne', 'rc strasbourg alsace': 'Strasbourg',
+    'ogc nice': 'Nice', 'rc lens': 'Lens', 'losc lille': 'Lille', 'as monaco': 'Monaco', 'le havre ac': 'Le Havre',
+    'internazionale': 'Inter', 'inter milan': 'Inter', 'ac milan': 'Milan', 'as roma': 'Roma', 'ss lazio': 'Lazio',
+    'hellas verona': 'Verona', 'ssc napoli': 'Napoli',
+    'bodo glimt': 'Bodoe Glimt', 'bod glimt': 'Bodoe Glimt', 'tromso': 'Tromso', 'troms il': 'Tromso', 'troms': 'Tromso',
+    'preston north end': 'Preston', 'psv': 'PSV Eindhoven', 'az': 'AZ Alkmaar', 'fortuna sittard': 'For Sittard',
+    'nec': 'Nijmegen', 'nec nijmegen': 'Nijmegen', 'rkc waalwijk': 'Waalwijk', 'pec zwolle': 'Zwolle', 'fc utrecht': 'Utrecht',
+    'sc heerenveen': 'Heerenveen', 'fc groningen': 'Groningen', 'heracles almelo': 'Heracles', 'fc volendam': 'Volendam',
+    'sparta rotterdam': 'Sparta Rotterdam', 'go ahead eagles': 'Go Ahead Eagles', 'nac breda': 'NAC Breda',
+    'lech poznan': 'Lech', 'legia warszawa': 'Legia', 'legia warsaw': 'Legia', 'rakow czestochowa': 'Rakow',
+    'jagiellonia bialystok': 'Jagiellonia', 'pogon szczecin': 'Pogon', 'gornik zabrze': 'Gornik', 'slask wroclaw': 'Slask',
+    'zaglebie lubin': 'Lubin', 'wisla krakow': 'Wisla', 'widzew lodz': 'Widzew', 'lechia gdansk': 'Lechia',
+    'gks katowice': 'Katowice', 'korona kielce': 'Korona', 'cracovia': 'Cracovia', 'piast gliwice': 'Piast Gliwice',
+    'fcsb': 'Steaua', 'fc fcsb': 'Steaua', 'cfr cluj': 'CFR Cluj', 'universitatea craiova': 'Craiova',
+    'cs universitatea craiova': 'Craiova', 'fc rapid bucuresti': 'Rapid Bucuresti', 'rapid bucuresti': 'Rapid Bucuresti',
+    'dinamo bucuresti': 'Dinamo Bucuresti', 'farul constanta': 'Farul', 'sepsi osk': 'Sepsi', 'u cluj': 'Universitatea Cluj',
+    'fc botosani': 'Botosani', 'petrolul ploiesti': 'Petrolul Ploiesti', 'uta arad': 'UTA Arad', 'otelul galati': 'Otelul Galati',
+    'hermannstadt': 'Hermannstadt', 'fc hermannstadt': 'Hermannstadt', 'hamkam': 'Ham-Kam', 'tromso il': 'Tromso', 'lillestrom sk': 'Lillestrom',
+    'aalesunds fk': 'Aalesund', 'sarpsborg 08': 'Sarpsborg', 'stromsgodset': 'Stromsgodset', 'valerenga': 'Valerenga',
+    'ifk goteborg': 'Goeteborg', 'malmo ff': 'Malmoe', 'mjallby aif': 'Mjaellby', 'djurgardens if': 'Djurgarden',
+    'bk hacken': 'Haecken', 'ifk norrkoping': 'Norrkoeping', 'orgryte is': 'Oergryte', 'orebro sk': 'Oerebro',
+    'osters if': 'Oester', 'ik sirius': 'IK Sirius', 'if elfsborg': 'Elfsborg', 'hammarby if': 'Hammarby',
+    'degerfors if': 'Degerfors', 'halmstads bk': 'Halmstad', 'ifk varnamo': 'Varnamo', 'gais': 'GAIS',
+    'fc kobenhavn': 'FC Kobenhavn', 'fc copenhagen': 'FC Kobenhavn', 'fc nordsjaelland': 'Nordsjaelland',
+    'brondby if': 'Brondby', 'agf': 'Aarhus', 'aarhus gf': 'Aarhus', 'fc midtjylland': 'Midtjylland',
+    'randers fc': 'Randers', 'silkeborg if': 'Silkeborg', 'vejle boldklub': 'Vejle', 'odense boldklub': 'Odense',
+    'red bull salzburg': 'Salzburg', 'fc red bull salzburg': 'Salzburg', 'sk rapid': 'Rapid Wien', 'rapid wien': 'Rapid Wien',
+    'fk austria wien': 'Austria Wien', 'sk sturm graz': 'Sturm Graz', 'scr altach': 'Altach', 'wolfsberger ac': 'Wolfsberg',
+    'tsv hartberg': 'Hartberg', 'sv ried': 'Ried', 'grazer ak': 'GAK', 'fc blau weiss linz': 'BW Linz', 'lask': 'LASK',
+    'olympiacos': 'Olympiakos', 'olympiacos piraeus': 'Olympiakos', 'aek athens': 'AEK', 'paok': 'PAOK',
+    'caykur rizespor': 'Rizespor', 'goztepe': 'Goztep', 'istanbul basaksehir': 'Buyuksehyr', 'basaksehir': 'Buyuksehyr',
+    'fatih karagumruk': 'Karagumruk', 'genclerbirligi': 'Genclerbirligi', 'gaziantep fk': 'Gaziantep',
 }
+SUFFIX = {'united', 'hotspur', 'county', 'city', 'albion', 'town', 'athletic', 'rovers', 'wanderers', 'and', 'hove',
+          'coimbra', 'il', 'sk', 'if', 'aif', 'fk', 'bk', 'de', 'la', 'a', 'del', 'calcio', 'football', 'fc'}
+RESERVE = {'b', 'ii', 'u19', 'u21', 'u23', '2', 'reserves', 'women', 'w'}
 UNMATCHED = {}
 DESIG = {'fc', 'cf', 'sc', 'ac', 'afc', 'fk', 'sv', 'sk', 'cd', 'ud', 'sd', 'rc', 'ss', 'as', 'us', 'vfl', 'vfb', 'tsg',
          'bk', 'if', 'ik', 'aik', 'kv', 'krc', 'rsc', 'cs', 'ca', 'cp', 'rcd', 'club', 'de', 'calcio', '1', 'f', 'c'}
 
 
 def norm(s):
-    s = unicodedata.normalize('NFKD', str(s or ''))
+    s = str(s or '').replace('ø', 'o').replace('Ø', 'O').replace('æ', 'ae').replace('ß', 'ss').replace('ı', 'i')
+    s = unicodedata.normalize('NFKD', s)
     s = ''.join(c for c in s if not unicodedata.combining(c)).casefold().replace('&', 'and')
     return ' '.join(re.findall(r'[a-z0-9]+', s))
 
@@ -124,27 +168,61 @@ def load_seed(cache):
         return [dict(x, elo=float(x['elo'])) for x in csv.DictReader(fh)]
 
 
+def translit(s):
+    t = str(s or '')
+    for a, b in (('ö', 'oe'), ('ø', 'oe'), ('ä', 'ae'), ('æ', 'ae'), ('ü', 'ue'), ('å', 'aa'),
+                 ('Ö', 'Oe'), ('Ø', 'Oe'), ('Ä', 'Ae'), ('Ü', 'Ue'), ('Å', 'Aa')):
+        t = t.replace(a, b)
+    return t
+
+
 def matcher(seed):
+    import difflib
     by_country = {}
     for x in seed:
-        by_country.setdefault(x['country'], {})[norm(x['club'])] = x['club']
+        by_country.setdefault(x['country'], []).append(x['club'])
+    cache = {}
 
     def find(team, country):
-        names = by_country.get(country, {})
-        n = norm(team)
-        cands = [ALIAS.get(n), n, core(team)]
-        for c in cands:
-            if c and c in names:
-                return names[c]
-        c = core(team)
-        hits = [v for k, v in names.items() if core(k) == c]
-        if len(hits) == 1:
-            return hits[0]
-        toks = set(c.split())
-        best = [v for k, v in names.items() if toks and (set(core(k).split()) <= toks or toks <= set(core(k).split()))]
-        if len(best) == 1:
-            return best[0]
-        return None
+        key = (team, country)
+        if key in cache:
+            return cache[key]
+        clubs = by_country.get(country, [])
+        res = None
+        a = ALIAS.get(norm(team))
+        if a in clubs:
+            res = a
+        if res is None:
+            exact = {}
+            for c in clubs:
+                for v in (norm(c), core(c)):
+                    exact.setdefault(v, set()).add(c)
+            for v in (norm(team), core(team), norm(translit(team)), core(translit(team))):
+                if v in exact and len(exact[v]) == 1:
+                    res = next(iter(exact[v])); break
+        if res is None:
+            hits = set()
+            for v in (core(team), core(translit(team)), norm(team), norm(translit(team))):
+                tt = set(v.split())
+                for c in clubs:
+                    cc = set(core(c).split())
+                    if cc and cc <= tt and (tt - cc) <= SUFFIX:
+                        hits.add(c)
+            if len(hits) == 1:
+                res = hits.pop()
+        if res is None:
+            tres = set(norm(team).split()) & RESERVE
+            pool = [c for c in clubs if (set(norm(c).split()) & RESERVE) == tres]
+            best, score = None, 0.0
+            for v in {core(team), core(translit(team))}:
+                for c in pool:
+                    r = difflib.SequenceMatcher(None, v, core(c)).ratio()
+                    if r > score:
+                        best, score = c, r
+            if score >= 0.82:
+                res = best
+        cache[key] = res
+        return res
     return find
 
 
