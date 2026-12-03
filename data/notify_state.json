@@ -2107,13 +2107,15 @@
    "attempt_utc": "2026-12-03T14:12:04+00:00",
    "chars": 369,
    "created_utc": "2026-12-03T14:12:02+00:00",
+   "done_utc": "2026-12-03T14:12:02+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "drop",
    "sha256": "1fc5d655f5b967c5e4f74715acc282cb2fd9bbaa0a77bf231aa008464dcd43d0",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
@@ -8084,12 +8086,17 @@
    "state": "delivered"
   },
   "game|id:el-mansoura-vs-el-seka-el-hadid-20261203|bf1e33931464": {
+   "attempt_id": "e05de02c1aa14d09bd1477457f6cccba",
+   "attempt_utc": "2026-12-03T14:12:07+00:00",
+   "chars": 219,
    "created_utc": "2026-12-03T14:12:02+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "8ddb064594b2ae5dabcc86c8bda44f3c66a99c48fcc0ed737ac70fdabb5d8d90",
+   "state": "in_flight"
   },
   "game|id:elche-vs-atletico-de-madrid-20261128|fe7a209a69d0": {
    "attempt_id": "5b7de2fdb82349dfb9236927429ac0f8",
@@ -20004,7 +20011,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1265,
+  "delivered": 1266,
   "uncertain": 7
  },
  "format_last_run_utc": "2026-12-03T13:58:27+00:00",
@@ -20923,7 +20930,8 @@
   "2026-12-03T12:14:39+00:00|Lyngby — Nordsjaelland|Over 3.5": true,
   "2026-12-03T12:28:37+00:00|Al Karma U21 — Al Quwa Al Jawiya U21|Over 2.5": true,
   "2026-12-03T13:23:31+00:00|Pharco — Ismaily|Over 3": true,
-  "2026-12-03T13:33:04+00:00|Kitchee — Kuching City FC|Over 3": true
+  "2026-12-03T13:33:04+00:00|Kitchee — Kuching City FC|Over 3": true,
+  "2026-12-03T13:59:33+00:00|El Mansoura — El Seka El Hadid|Over 4": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -21139,7 +21147,7 @@
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Dia = fim de semana & Golos em falta para ganhar = até 1 golo": 135,
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Golos em falta para ganhar = até 1 golo": 224,
   "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Parte do jogo = 2.ª parte": 84,
-  "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 53,
+  "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 54,
   "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": 65,
   "Jogo aberto | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": 26,
   "Jogo aberto | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": 29,
@@ -22791,6 +22799,9 @@
   },
   "item|id:el-gounah-vs-el-zamalek-20261123|Asian Total|Over 2.75": {
    "at_utc": "2026-11-23T16:04:06+00:00"
+  },
+  "item|id:el-mansoura-vs-el-seka-el-hadid-20261203|Asian Total|Over 4": {
+   "at_utc": "2026-12-03T14:12:02+00:00"
   },
   "item|id:elche-vs-atletico-de-madrid-20261128|1X2|2": {
    "at_utc": "2026-11-26T22:24:21+00:00"
@@ -25332,7 +25343,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1577,
+ "sent_total": 1578,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -27566,6 +27577,7 @@
   "2026-12-03T12:14:39+00:00|Lyngby — Nordsjaelland|Over 3.5",
   "2026-12-03T12:28:37+00:00|Al Karma U21 — Al Quwa Al Jawiya U21|Over 2.5",
   "2026-12-03T13:23:31+00:00|Pharco — Ismaily|Over 3",
-  "2026-12-03T13:33:04+00:00|Kitchee — Kuching City FC|Over 3"
+  "2026-12-03T13:33:04+00:00|Kitchee — Kuching City FC|Over 3",
+  "2026-12-03T13:59:33+00:00|El Mansoura — El Seka El Hadid|Over 4"
  ]
 }
