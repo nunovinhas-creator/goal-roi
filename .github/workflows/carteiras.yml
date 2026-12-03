@@ -1,0 +1,20 @@
+name: Carteiras Polymarket (estudo)
+on:
+  push:
+    branches: [carteiras-polymarket]
+    paths: ['scripts/carteiras_*.py', '.github/workflows/carteiras.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: carteiras
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -u scripts/carteiras_probe.py
