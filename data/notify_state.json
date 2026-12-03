@@ -2062,13 +2062,15 @@
    "attempt_utc": "2026-12-03T12:22:55+00:00",
    "chars": 339,
    "created_utc": "2026-12-03T12:22:55+00:00",
+   "done_utc": "2026-12-03T12:22:55+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "drop",
    "sha256": "be1de0a59a3fd5d0f1d3e853fe7b10159cb873af8cac55e5898d0429d41aaa68",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
@@ -11903,12 +11905,17 @@
    "state": "delivered"
   },
   "game|id:lyngby-vs-nordsjaelland-20261203|0c11fb70459d": {
+   "attempt_id": "2a1831f4635149309ad9b1bb41972608",
+   "attempt_utc": "2026-12-03T12:22:57+00:00",
+   "chars": 418,
    "created_utc": "2026-12-03T12:22:55+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "ca60cf65c1d634f724e41d7287b1af31a0aacbd8d7d33f616ebe9e16aa537396",
+   "state": "in_flight"
   },
   "game|id:lyngby-vs-viborg-20261129|073ff81e00aa": {
    "attempt_id": "a789453e20dc4129a07e3e38aee9c38a",
@@ -19892,7 +19899,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1257,
+  "delivered": 1258,
   "uncertain": 7
  },
  "format_last_run_utc": "2026-12-03T12:16:19+00:00",
@@ -20803,7 +20810,11 @@
   "2026-12-03T10:52:55+00:00|Machida Zelvia — Tampines Rovers|Over 2.5": true,
   "2026-12-03T11:09:47+00:00|Machida Zelvia — Tampines Rovers|Machida Zelvia": true,
   "2026-12-03T11:46:31+00:00|Tottenham — Fulham|AH1(-0.5)": true,
-  "2026-12-03T12:08:58+00:00|Tottenham — Fulham|Under 4.5": true
+  "2026-12-03T12:08:58+00:00|Tottenham — Fulham|Under 4.5": true,
+  "2026-12-03T12:14:34+00:00|Lyngby — Nordsjaelland|Over 2.75": true,
+  "2026-12-03T12:14:35+00:00|Lyngby — Nordsjaelland|Over 3": true,
+  "2026-12-03T12:14:35+00:00|Lyngby — Nordsjaelland|Over 3.25": true,
+  "2026-12-03T12:14:39+00:00|Lyngby — Nordsjaelland|Over 3.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -21236,11 +21247,11 @@
   "Stake | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": 85,
   "Stake | Dia = dia de semana": 115,
   "Stake | Dia = dia de semana & Faixa de odd = odd 1,50 a 2,00 & Número de apostas = uma": 40,
-  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 53,
+  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 54,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 26,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 39,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 41,
-  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = menos de 10 mil $": 28,
+  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = menos de 10 mil $": 29,
   "Stake | Dia = dia de semana & Hora (UTC) = manhã": 29,
   "Stake | Dia = dia de semana & Hora (UTC) = manhã & Número de apostas = uma": 16,
   "Stake | Dia = dia de semana & Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não": 34,
@@ -21255,7 +21266,7 @@
   "Stake | Dia = dia de semana & Momento do aviso = antes do início & Valor da aposta = menos de 10 mil $": 39,
   "Stake | Dia = dia de semana & Número de apostas = uma": 99,
   "Stake | Dia = dia de semana & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não": 63,
-  "Stake | Dia = dia de semana & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 64,
+  "Stake | Dia = dia de semana & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 65,
   "Stake | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": 71,
   "Stake | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 31,
   "Stake | Dia = dia de semana & Valor da aposta = menos de 10 mil $": 80,
@@ -23530,6 +23541,18 @@
   "item|id:lusail-vs-al-arabi-doha-20261127|Asian Total|Over 0.5": {
    "at_utc": "2026-11-27T17:11:47+00:00"
   },
+  "item|id:lyngby-vs-nordsjaelland-20261203|Asian Total|Over 2.75": {
+   "at_utc": "2026-12-03T12:22:55+00:00"
+  },
+  "item|id:lyngby-vs-nordsjaelland-20261203|Asian Total|Over 3": {
+   "at_utc": "2026-12-03T12:22:55+00:00"
+  },
+  "item|id:lyngby-vs-nordsjaelland-20261203|Asian Total|Over 3.25": {
+   "at_utc": "2026-12-03T12:22:55+00:00"
+  },
+  "item|id:lyngby-vs-nordsjaelland-20261203|Asian Total|Over 3.5": {
+   "at_utc": "2026-12-03T12:22:55+00:00"
+  },
   "item|id:lyngby-vs-viborg-20261129|Asian Total|Over 4": {
    "at_utc": "2026-11-29T14:36:15+00:00"
   },
@@ -25188,7 +25211,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1569,
+ "sent_total": 1570,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -27413,6 +27436,10 @@
   "2026-12-03T10:52:55+00:00|Machida Zelvia — Tampines Rovers|Over 2.5",
   "2026-12-03T11:09:47+00:00|Machida Zelvia — Tampines Rovers|Machida Zelvia",
   "2026-12-03T11:46:31+00:00|Tottenham — Fulham|AH1(-0.5)",
-  "2026-12-03T12:08:58+00:00|Tottenham — Fulham|Under 4.5"
+  "2026-12-03T12:08:58+00:00|Tottenham — Fulham|Under 4.5",
+  "2026-12-03T12:14:34+00:00|Lyngby — Nordsjaelland|Over 2.75",
+  "2026-12-03T12:14:35+00:00|Lyngby — Nordsjaelland|Over 3",
+  "2026-12-03T12:14:35+00:00|Lyngby — Nordsjaelland|Over 3.25",
+  "2026-12-03T12:14:39+00:00|Lyngby — Nordsjaelland|Over 3.5"
  ]
 }
