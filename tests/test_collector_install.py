@@ -119,7 +119,7 @@ class WorkflowInstall(unittest.TestCase):
         workflows = ROOT/'.github/workflows'
         initializer = 'initialize-workers-ai-budget.yml'
         self.assertEqual(sorted(p.name for p in workflows.iterdir()),
-                         ['collect.yml', 'continuity.yml', 'dropping-odds.yml', initializer,
+                         ['carteiras.yml', 'collect.yml', 'continuity.yml', 'dropping-odds.yml', initializer,
                           'polymarket-rehearsal.yml', 'tests.yml'])
         rehearsal = (workflows/'polymarket-rehearsal.yml').read_text(encoding='utf-8')
         self.assertIn('permissions:\n  contents: read\njobs:', rehearsal)
@@ -130,6 +130,13 @@ class WorkflowInstall(unittest.TestCase):
         self.assertEqual(re.findall(r'^on: (.+)$', text, re.M), ['workflow_dispatch'])
         self.assertIn('permissions:\n  contents: write\n\njobs:', text)
         self.assertNotIn('scangoal-write', text)
+
+    def test_carteiras_workflow_is_isolated(self):
+        text = (ROOT/'.github/workflows/carteiras.yml').read_text(encoding='utf-8')
+        self.assertNotIn('secrets.', text)
+        self.assertNotIn('pull_request_target', text)
+        self.assertIn('  group: carteiras\n', text)
+        self.assertEqual(re.findall(r'git push[^\n]*', text), ['git push -f origin HEAD:refs/heads/carteiras-dados'])
 
     def test_dropping_odds_workflow_is_isolated_and_opt_in(self):
         text = (ROOT/'.github/workflows/dropping-odds.yml').read_text(encoding='utf-8')
