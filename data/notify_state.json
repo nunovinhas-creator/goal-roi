@@ -16453,13 +16453,27 @@
    "sha256": "cf2cba11a12e2da94f15545a1deb9ca661ff7b51f264e41616269dc13941daf6",
    "state": "delivered"
   },
+  "game|id:rijeka-vs-dinamo-zagreb-20261203|9f8ea64e61f5": {
+   "attempt_id": "a27afcebfc2346bcb6039e7af0515321",
+   "attempt_utc": "2026-12-03T17:25:23+00:00",
+   "chars": 383,
+   "created_utc": "2026-12-03T17:25:23+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "74075051942dd164aa8241ad67e67fefb8826717bf11eff4341923b21b03ec90",
+   "state": "in_flight"
+  },
   "game|id:rijeka-vs-dinamo-zagreb-20261203|f317715d2159": {
    "created_utc": "2026-12-03T17:19:05+00:00",
    "events": [
-    "pending"
+    "pending",
+    "expired"
    ],
    "kind": "hint",
-   "state": "pending"
+   "state": "expired"
   },
   "game|id:river-plate-arg-vs-lanus-20261123|6059e88aa40b": {
    "attempt_utc": "2026-11-22T22:20:13+00:00",
@@ -20210,16 +20224,17 @@
  },
  "delivery_counts": {
   "delivered": 1278,
+  "expired": 1,
   "uncertain": 8
  },
  "format_last_run_utc": "2026-12-03T17:19:05+00:00",
  "health": {
   "reference": {
    "bsd_results": 206,
-   "eligible": 4056,
+   "eligible": 4059,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 396,
-   "hypotheses": 21245,
+   "hypotheses": 21259,
    "settled_bets": 3151,
    "status_rules": "chronological_eprocess_v3",
    "statuses": 826,
@@ -21138,9 +21153,12 @@
   "2026-12-03T16:13:23+00:00|Ankaragucu — Genclerbirligi|Yes": true,
   "2026-12-03T16:48:20+00:00|UD Mutilvera — CD Pamplona|Over 4": true,
   "2026-12-03T16:56:26+00:00|Al Jazira (uae) — Al Ain FC|Over 3": true,
+  "2026-12-03T17:11:29+00:00|Rijeka — Dinamo Zagreb|GNK Dinamo Zagreb": true,
   "2026-12-03T17:13:47+00:00|Aris Limassol — Omonia 29th May|Over 2.5": true,
   "2026-12-03T17:13:47+00:00|Ham-Kam — Sandefjord|Under 3": true,
-  "2026-12-03T17:16:32+00:00|Al Ahli Doha — Al Sadd Doha|Over 4.5": true
+  "2026-12-03T17:13:47+00:00|Rijeka — Dinamo Zagreb|GNK Dinamo Zagreb": true,
+  "2026-12-03T17:16:32+00:00|Al Ahli Doha — Al Sadd Doha|Over 4.5": true,
+  "2026-12-03T17:18:57+00:00|Rijeka — Dinamo Zagreb|Over 0.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -21582,11 +21600,11 @@
   "Stake | Dia = dia de semana & Hora (UTC) = manhã & Número de apostas = uma": 16,
   "Stake | Dia = dia de semana & Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não": 34,
   "Stake | Dia = dia de semana & Mercado = golos (total asiático) & Valor da aposta = menos de 10 mil $": 36,
-  "Stake | Dia = dia de semana & Mercado = outros mercados": 81,
+  "Stake | Dia = dia de semana & Mercado = outros mercados": 82,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Momento do aviso = antes do início": 58,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Momento do aviso = mais de 45 min depois do início": 24,
-  "Stake | Dia = dia de semana & Mercado = outros mercados & Número de apostas = uma": 72,
-  "Stake | Dia = dia de semana & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 56,
+  "Stake | Dia = dia de semana & Mercado = outros mercados & Número de apostas = uma": 73,
+  "Stake | Dia = dia de semana & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 57,
   "Stake | Dia = dia de semana & Momento do aviso = antes do início": 82,
   "Stake | Dia = dia de semana & Momento do aviso = antes do início & Número de apostas = uma": 70,
   "Stake | Dia = dia de semana & Momento do aviso = antes do início & Valor da aposta = menos de 10 mil $": 39,
@@ -24879,6 +24897,15 @@
   "item|id:reus-fc-reddis-vs-racing-santander-20261201|Double Chance|Draw or Racing Santander": {
    "at_utc": "2026-12-01T19:17:40+00:00"
   },
+  "item|id:rijeka-vs-dinamo-zagreb-20261203|1st Half - 1st Goal|GNK Dinamo Zagreb": {
+   "at_utc": "2026-12-03T17:25:23+00:00"
+  },
+  "item|id:rijeka-vs-dinamo-zagreb-20261203|1st Half - Asian Total|Over 0.5": {
+   "at_utc": "2026-12-03T17:25:23+00:00"
+  },
+  "item|id:rijeka-vs-dinamo-zagreb-20261203|1x2|GNK Dinamo Zagreb": {
+   "at_utc": "2026-12-03T17:25:23+00:00"
+  },
   "item|id:river-plate-arg-vs-lanus-20261123|Match Result|River Plate": {
    "at_utc": "2026-11-22T22:20:13+00:00"
   },
@@ -27828,8 +27855,11 @@
   "2026-12-03T16:13:23+00:00|Ankaragucu — Genclerbirligi|Yes",
   "2026-12-03T16:48:20+00:00|UD Mutilvera — CD Pamplona|Over 4",
   "2026-12-03T16:56:26+00:00|Al Jazira (uae) — Al Ain FC|Over 3",
+  "2026-12-03T17:11:29+00:00|Rijeka — Dinamo Zagreb|GNK Dinamo Zagreb",
   "2026-12-03T17:13:47+00:00|Aris Limassol — Omonia 29th May|Over 2.5",
   "2026-12-03T17:13:47+00:00|Ham-Kam — Sandefjord|Under 3",
-  "2026-12-03T17:16:32+00:00|Al Ahli Doha — Al Sadd Doha|Over 4.5"
+  "2026-12-03T17:13:47+00:00|Rijeka — Dinamo Zagreb|GNK Dinamo Zagreb",
+  "2026-12-03T17:16:32+00:00|Al Ahli Doha — Al Sadd Doha|Over 4.5",
+  "2026-12-03T17:18:57+00:00|Rijeka — Dinamo Zagreb|Over 0.5"
  ]
 }
