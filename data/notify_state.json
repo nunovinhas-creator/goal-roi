@@ -2259,13 +2259,15 @@
    "attempt_utc": "2026-12-03T23:16:34+00:00",
    "chars": 396,
    "created_utc": "2026-12-03T23:16:33+00:00",
+   "done_utc": "2026-12-03T23:16:33+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "drop",
    "sha256": "a8cdc2c0b3813013b56696795464538aa295622f0c4b1939cef653ad5b7efad5",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
@@ -20206,12 +20208,17 @@
    "state": "delivered"
   },
   "regime|OPEN_GAME|estável>piorou|2026-12-03": {
+   "attempt_id": "cdb4f85f370140fca3bbd8630690d0fc",
+   "attempt_utc": "2026-12-03T23:16:36+00:00",
+   "chars": 171,
    "created_utc": "2026-12-03T23:16:33+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "regime",
-   "state": "pending"
+   "sha256": "f1637e293947c63ef406a1a4adac425d4e9398f1f2ba6ef5760d7832fab54ded",
+   "state": "in_flight"
   },
   "regime|POLYMARKET|estável>piorou|2026-11-24": {
    "attempt_id": "103cb82004804be69a3aeb3a9022a236",
@@ -20720,7 +20727,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1304,
+  "delivered": 1305,
   "expired": 1,
   "uncertain": 8
  },
@@ -26212,7 +26219,7 @@
  "operational_regime": {
   "BETFAIR/live": "poucos dados",
   "BETFAIR/pre": "estável",
-  "OPEN_GAME": "estável",
+  "OPEN_GAME": "piorou",
   "POLYMARKET": "estável",
   "STAKE_LOAD": "estável",
   "TOTALS_FORM": "estável",
@@ -26228,7 +26235,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1616,
+ "sent_total": 1617,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
