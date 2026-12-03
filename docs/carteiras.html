@@ -76,7 +76,7 @@ fetch(SRC + '?t=' + Date.now()).then(r => { if (!r.ok) throw new Error(r.status)
   document.querySelector('#sem tbody').innerHTML = (R.semanas || []).map(w =>
     `<tr><td>${w.semana}</td><td class="${cls(w.clv_pp)}">${pp(w.clv_pp)}</td><td class="${cls(w.seguidor10_liq_pp)}">${pp(w.seguidor10_liq_pp)}</td><td>${w.trades}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">sem dados</td></tr>';
   document.querySelector('#cart tbody').innerHTML = (R.carteiras || []).map(c =>
-    `<tr><td><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.carteira)}</a></td><td>${c.form_mercados}</td><td class="${cls(c.form_clv_pp)}">${pp(c.form_clv_pp)}</td><td>${c.form_t}</td><td>${c.aval_mercados}</td><td class="${cls(c.aval_clv_pp)}">${pp(c.aval_clv_pp)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">nenhuma carteira passou a seleção</td></tr>';
+    `<tr><td><a href=${JSON.stringify(esc(c.url))} target="_blank" rel="noopener">${esc(c.carteira)}</a></td><td>${c.form_mercados}</td><td class="${cls(c.form_clv_pp)}">${pp(c.form_clv_pp)}</td><td>${c.form_t}</td><td>${c.aval_mercados}</td><td class="${cls(c.aval_clv_pp)}">${pp(c.aval_clv_pp)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">nenhuma carteira passou a seleção</td></tr>';
   const Dd = R.dados;
   document.getElementById('metodo').innerHTML =
     `Formação: jogos de ${R.janelas.formacao[0]} a ${R.janelas.formacao[1]} (exclusive). Avaliação: ${R.janelas.avaliacao[0]} a ${R.janelas.avaliacao[1]} (exclusive). ` +
