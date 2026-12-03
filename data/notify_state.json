@@ -11064,12 +11064,17 @@
    "state": "delivered"
   },
   "game|id:juventus-vs-sassuolo-20261203|75582b01a685": {
+   "attempt_id": "74a7198d06744a8c8ff63889757e6482",
+   "attempt_utc": "2026-12-03T20:41:15+00:00",
+   "chars": 208,
    "created_utc": "2026-12-03T20:41:13+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "9300d345442007dbbca8bfe31cfc772b01f70d2f35165403876720d9f4a6fa96",
+   "state": "in_flight"
   },
   "game|id:juventus-vs-venezia-20261122|f1bd3961b539": {
    "attempt_utc": "2026-11-22T13:14:08+00:00",
@@ -18706,13 +18711,15 @@
    "attempt_utc": "2026-12-03T20:41:13+00:00",
    "chars": 201,
    "created_utc": "2026-12-03T20:41:13+00:00",
+   "done_utc": "2026-12-03T20:41:13+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "c27eade71c864ae609ab8c6061cbedd1158837113a09a128f9db884dbd19a897",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:tottenham-vs-fulham-20261203|68481b661c75": {
    "attempt_id": "a9e9dc6f2d864b4eb6eeb802a0ba952e",
@@ -20478,7 +20485,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1295,
+  "delivered": 1296,
   "expired": 1,
   "uncertain": 8
  },
@@ -21432,6 +21439,7 @@
   "2026-12-03T19:27:34+00:00|Coria — Malaga|2": true,
   "2026-12-03T20:18:00+00:00|Tottenham — Fulham|Tottenham Hotspur": true,
   "2026-12-03T20:26:37+00:00|Tottenham — Fulham|Fulham": true,
+  "2026-12-03T20:35:23+00:00|Juventus — Sassuolo|Over 1.5": true,
   "2026-12-03T20:37:18+00:00|Tottenham — Fulham|AH2(-0.5)": true
  },
  "migrations": {
@@ -23965,6 +23973,9 @@
   "item|id:juventus-vs-sassuolo-20261203|1st Half - 1x2|Juventus": {
    "at_utc": "2026-12-03T18:41:17+00:00"
   },
+  "item|id:juventus-vs-sassuolo-20261203|Sassuolo Total Goals|Over 1.5": {
+   "at_utc": "2026-12-03T20:41:13+00:00"
+  },
   "item|id:juventus-vs-venezia-20261122|Asian Total|Under 4.5": {
    "at_utc": "2026-11-22T13:14:08+00:00"
   },
@@ -25944,7 +25955,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1607,
+ "sent_total": 1608,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -28208,6 +28219,7 @@
   "2026-12-03T19:27:34+00:00|Coria — Malaga|2",
   "2026-12-03T20:18:00+00:00|Tottenham — Fulham|Tottenham Hotspur",
   "2026-12-03T20:26:37+00:00|Tottenham — Fulham|Fulham",
+  "2026-12-03T20:35:23+00:00|Juventus — Sassuolo|Over 1.5",
   "2026-12-03T20:37:18+00:00|Tottenham — Fulham|AH2(-0.5)"
  ]
 }
