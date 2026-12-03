@@ -1,0 +1,51 @@
+name: Overs — favorito forte (lista diária)
+# Separado do resto do Goal-ROI. Só lê a BSD (consenso grátis) e os ratings Elo públicos.
+# Estado e resultados vão para o ramo `overs-dados` (não toca em main nem em data/).
+on:
+  push:
+    branches: [overs-diario]
+    paths: ['scripts/overs_*.py', '.github/workflows/overs.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '41 * * * *'   # de hora a hora
+permissions:
+  contents: write
+concurrency:
+  group: overs
+  cancel-in-progress: false
+jobs:
+  lista:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: true
+      - name: Cache dos ratings iniciais
+        uses: actions/cache@v4
+        with:
+          path: .cache/overs
+          key: overs-seed-2026-09-01
+      - name: Estado anterior
+        run: |
+          mkdir -p "$RUNNER_TEMP/overs"
+          if git fetch -q --depth 1 origin overs-dados 2>/dev/null; then
+            git show FETCH_HEAD:overs_estado.json > "$RUNNER_TEMP/overs/overs_estado.json" || true
+          fi
+      - name: Lista e resultados
+        env:
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+        run: python3 -u scripts/overs_favorito.py --state "$RUNNER_TEMP/overs/overs_estado.json" --out "$RUNNER_TEMP/overs/overs.json"
+      - name: Publicar no ramo overs-dados
+        run: |
+          set -e
+          cp "$RUNNER_TEMP/overs/overs.json" "$RUNNER_TEMP/overs/overs_estado.json" /tmp/
+          git config user.name "goal-roi-overs"
+          git config user.email "goal-roi-overs@users.noreply.github.com"
+          git checkout --orphan overs-dados-tmp
+          git rm -rq --cached .
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .cache -exec rm -rf {} +
+          cp /tmp/overs.json /tmp/overs_estado.json .
+          git add overs.json overs_estado.json
+          git commit -qm "overs: $(date -u +%FT%TZ)"
+          git push -f origin HEAD:refs/heads/overs-dados
