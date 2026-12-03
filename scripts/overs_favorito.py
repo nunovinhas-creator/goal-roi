@@ -30,6 +30,7 @@ ODD_LO, ODD_HI = 1.70, 1.90
 ODD_MIN = 1.74          # 1 / 0,576 (acerto no teste histórico)
 HIST_HIT = 57.6
 K, HFA = 20.0, 65.0
+STATE_VERSION = 2  # muda quando a correspondência de nomes muda: recalcula o Elo desde o instantâneo
 # Ligas domésticas BSD -> país no clubelo
 LEAGUES = {1: ('ENG', 'Premier League'), 12: ('ENG', 'Championship'), 86: ('ENG', 'League One'),
            87: ('ENG', 'League Two'), 2: ('POR', 'Liga Portugal'), 88: ('POR', 'Liga Portugal 2'),
@@ -292,8 +293,9 @@ def main():
     find = matcher(seed)
     sp = Path(a.state)
     state = json.loads(sp.read_text()) if sp.exists() else {}
-    if not state.get('elo'):
-        state = {'elo': {x['club']: x['elo'] for x in seed}, 'eventos_processados': [], 'ate': SEED_DATE, 'registo': []}
+    if not state.get('elo') or state.get('versao') != STATE_VERSION:
+        state = {'versao': STATE_VERSION, 'elo': {x['club']: x['elo'] for x in seed}, 'eventos_processados': [],
+                 'ate': SEED_DATE, 'registo': state.get('registo', [])}
     # 1) atualizar Elo com resultados desde o último dia processado (com 2 dias de sobreposição)
     start = dt.date.fromisoformat(state['ate']) - dt.timedelta(days=2)
     day = start
