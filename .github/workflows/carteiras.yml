@@ -29,19 +29,11 @@ jobs:
           restore-keys: carteiras-
       - name: Dependências
         run: pip install --quiet numpy pandas
-      - name: Recolha (ensaio curto em push)
-        if: github.event_name == 'push'
-        run: python3 -u scripts/carteiras_collect.py --cache .cache/carteiras-ensaio --start 2026-10-25 --end 2026-10-26
-      - name: Recolha completa
-        if: github.event_name != 'push'
-        run: python3 -u scripts/carteiras_collect.py --cache .cache/carteiras --start 2026-08-01
+      - name: Recolha
+        run: python3 -u scripts/carteiras_collect.py --cache .cache/carteiras --start 2026-08-01 --end 2026-12-02
       - name: Análise
-        run: |
-          dir=.cache/carteiras
-          if [ "${{ github.event_name }}" = push ]; then dir=.cache/carteiras-ensaio; fi
-          python3 -u scripts/carteiras_analyse.py --cache "$dir" --out "$RUNNER_TEMP/carteiras.json"
+        run: python3 -u scripts/carteiras_analyse.py --cache .cache/carteiras --out "$RUNNER_TEMP/carteiras.json"
       - name: Publicar no ramo carteiras-dados
-        if: github.event_name != 'push'
         run: |
           set -e
           cp "$RUNNER_TEMP/carteiras.json" /tmp/carteiras.json
