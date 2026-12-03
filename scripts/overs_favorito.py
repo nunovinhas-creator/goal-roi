@@ -109,6 +109,7 @@ SUFFIX = {'united', 'hotspur', 'county', 'city', 'albion', 'town', 'athletic', '
 RESERVE = {'b', 'ii', 'u19', 'u21', 'u23', '2', 'reserves', 'women', 'w', 'castilla', 'fortuna', 'jong', 'promesas',
            'mestalla', 'madrileno', 'atletic', 'primavera'}
 UNMATCHED = {}
+CUPS = []
 DESIG = {'fc', 'cf', 'sc', 'ac', 'afc', 'fk', 'sv', 'sk', 'cd', 'ud', 'sd', 'rc', 'ss', 'as', 'us', 'vfl', 'vfb', 'tsg',
          'bk', 'if', 'ik', 'aik', 'kv', 'krc', 'rsc', 'cs', 'ca', 'cp', 'rcd', 'club', 'de', 'calcio', '1', 'f', 'c'}
 
@@ -319,6 +320,9 @@ def main():
     for e in upcoming:
         if e.get('league_id') not in LEAGUES or e.get('status') not in ('notstarted', None):
             continue
+        if str(e.get('stage') or 'regular-season') != 'regular-season':
+            CUPS.append((e.get('league_id'), e.get('stage'), e.get('home_team'), e.get('away_team')))
+            continue
         try:
             ko = dt.datetime.fromisoformat(str(e['event_date']).replace('Z', '+00:00'))
         except Exception:
@@ -336,7 +340,7 @@ def main():
         candidatos += 1
         o = over_odds(bsd, e['id'])
         odd = o and o.get('decimal_odds')
-        row = {'event_id': e['id'], 'jogo': f"{e.get('home_team')} — {e.get('away_team')}", 'liga': lname, 'pais': cty,
+        row = {'event_id': e['id'], 'league_id': e.get('league_id'), 'fase': e.get('stage'), 'jogo': f"{e.get('home_team')} — {e.get('away_team')}", 'liga': lname, 'pais': cty,
                'inicio': ko.strftime('%Y-%m-%dT%H:%MZ'), 'elo_casa': round(elo[ch]), 'elo_fora': round(elo[ca]),
                'dif_elo': round(diff), 'favorito': e.get('home_team') if diff > 0 else e.get('away_team'),
                'odd_over25': odd, 'casas': o and o.get('bookmaker_count'), 'movimento': o and o.get('movement'),
@@ -380,6 +384,7 @@ def main():
     print(json.dumps({k: out[k] for k in ('jogos_sem_elo', 'candidatos_elo', 'resultado', 'pedidos_bsd')}, ensure_ascii=False))
     um = sorted(UNMATCHED.items(), key=lambda x: -x[1])
     out_diag = {'equipas_sem_correspondencia': len(um), 'exemplos': um[:40]}
+    print('fora (não é fase regular):', CUPS[:20])
     print('diagnostico', json.dumps(out_diag, ensure_ascii=False))
     print('cumprem:', [(r['jogo'], r['odd_over25'], r['dif_elo']) for r in lista if r['cumpre']])
     print('outros favoritos fortes:', [(r['jogo'], r['odd_over25']) for r in lista if not r['cumpre']][:15])
