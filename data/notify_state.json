@@ -12823,6 +12823,19 @@
    "sha256": "27f6d813e24617de2a290cbe0d4402579e251698ed938327b68d059faf05e6f3",
    "state": "delivered"
   },
+  "game|id:monterrey-vs-chivas-guadalajara-20261204|e53117d0b79a": {
+   "attempt_id": "38639b2d2a1a40fc94570bba84db3301",
+   "attempt_utc": "2026-12-03T09:06:49+00:00",
+   "chars": 303,
+   "created_utc": "2026-12-03T09:06:49+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "90222e4fc33fc2a349f5d401c6fea7377f0a8dc6cd34cf830333a526bb35f717",
+   "state": "in_flight"
+  },
   "game|id:monterrey-vs-club-america-20261126|9f0c4c67458c": {
    "attempt_id": "643d5f3c013045dbb60dab7bbe601836",
    "attempt_utc": "2026-11-26T04:32:31+00:00",
@@ -19765,10 +19778,10 @@
  "health": {
   "reference": {
    "bsd_results": 206,
-   "eligible": 4005,
+   "eligible": 4007,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 396,
-   "hypotheses": 21154,
+   "hypotheses": 21165,
    "settled_bets": 3133,
    "status_rules": "chronological_eprocess_v3",
    "statuses": 827,
@@ -20662,7 +20675,9 @@
   "2026-12-03T02:46:46+00:00|Atletico Nacional Medellin — Independiente Santa Fe|Over 3": true,
   "2026-12-03T03:08:43+00:00|St. Louis City SC — Los Angeles|Yes": true,
   "2026-12-03T06:11:09+00:00|Tottenham — Fulham|Over 1.5": true,
-  "2026-12-03T08:58:05+00:00|Ajax — Den Bosch|Over 4.5": true
+  "2026-12-03T08:58:05+00:00|Ajax — Den Bosch|Over 4.5": true,
+  "2026-12-03T08:59:52+00:00|Monterrey — Chivas Guadalajara|Under 2.25": true,
+  "2026-12-03T08:59:53+00:00|Monterrey — Chivas Guadalajara|Under 2": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -21058,8 +21073,9 @@
   "Polymarket | Sinal anterior de outro tipo no mesmo jogo = não": 121,
   "Polymarket | Valor da aposta = 10 mil $ ou mais": 94,
   "Stake | Competição = liga & Dia = dia de semana": 91,
-  "Stake | Competição = liga & Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 38,
+  "Stake | Competição = liga & Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 42,
   "Stake | Competição = liga & Dia = dia de semana & Golos até ao sinal = 1 ou 2": 35,
+  "Stake | Competição = liga & Dia = dia de semana & Hora (UTC) = manhã": 21,
   "Stake | Competição = liga & Dia = dia de semana & Hora (UTC) = tarde": 41,
   "Stake | Competição = liga & Dia = dia de semana & Mercado = golos (total asiático)": 45,
   "Stake | Competição = liga & Dia = dia de semana & Mercado = outros mercados": 68,
@@ -21083,7 +21099,7 @@
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 56,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 44,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 72,
-  "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 32,
+  "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 39,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": 40,
   "Stake | Competição = liga & Mercado = golos (total asiático) & Momento do aviso = antes do início": 62,
   "Stake | Competição = liga & Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não": 45,
@@ -21099,8 +21115,8 @@
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 39,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 41,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = menos de 10 mil $": 28,
-  "Stake | Dia = dia de semana & Hora (UTC) = manhã": 24,
-  "Stake | Dia = dia de semana & Hora (UTC) = manhã & Número de apostas = uma": 13,
+  "Stake | Dia = dia de semana & Hora (UTC) = manhã": 29,
+  "Stake | Dia = dia de semana & Hora (UTC) = manhã & Número de apostas = uma": 16,
   "Stake | Dia = dia de semana & Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não": 34,
   "Stake | Dia = dia de semana & Mercado = golos (total asiático) & Valor da aposta = menos de 10 mil $": 36,
   "Stake | Dia = dia de semana & Mercado = outros mercados": 80,
@@ -23603,6 +23619,12 @@
   },
   "item|id:montenegro-women-vs-moldova-women-20261202|Asian Total|Over 4": {
    "at_utc": "2026-12-02T13:25:52+00:00"
+  },
+  "item|id:monterrey-vs-chivas-guadalajara-20261204|Asian Total|Under 2": {
+   "at_utc": "2026-12-03T09:06:49+00:00"
+  },
+  "item|id:monterrey-vs-chivas-guadalajara-20261204|Asian Total|Under 2.25": {
+   "at_utc": "2026-12-03T09:06:49+00:00"
   },
   "item|id:monterrey-vs-club-america-20261126|Double Chance|Monterrey or Draw": {
    "at_utc": "2026-11-26T04:32:31+00:00"
@@ -27243,6 +27265,8 @@
   "2026-12-03T02:46:46+00:00|Atletico Nacional Medellin — Independiente Santa Fe|Over 3",
   "2026-12-03T03:08:43+00:00|St. Louis City SC — Los Angeles|Yes",
   "2026-12-03T06:11:09+00:00|Tottenham — Fulham|Over 1.5",
-  "2026-12-03T08:58:05+00:00|Ajax — Den Bosch|Over 4.5"
+  "2026-12-03T08:58:05+00:00|Ajax — Den Bosch|Over 4.5",
+  "2026-12-03T08:59:52+00:00|Monterrey — Chivas Guadalajara|Under 2.25",
+  "2026-12-03T08:59:53+00:00|Monterrey — Chivas Guadalajara|Under 2"
  ]
 }
