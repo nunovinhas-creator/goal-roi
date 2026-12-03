@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carteiras afiadas — Polymarket</title>
+<link rel="stylesheet" href="dashboard.css">
+<style>
+  body { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  .kpi { padding: 12px; border-radius: 10px; border: 1px solid rgba(127,127,127,.25); }
+  .kpi strong { display: block; font-size: 1.4em; margin-top: 4px; }
+  .kpi small { opacity: .7; }
+  table { width: 100%; border-collapse: collapse; font-size: .9em; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(127,127,127,.25); }
+  th { font-weight: 600; }
+  .pos { color: #1a7f37; } .neg { color: #cf222e; } .muted { opacity: .7; }
+  .scroll { overflow-x: auto; }
+  .banner { padding: 12px 14px; border-radius: 10px; margin: 12px 0; border: 1px solid rgba(127,127,127,.35); }
+  .banner.ok { border-color: #1a7f37; } .banner.no { border-color: #cf222e; }
+  h1 { margin-bottom: 4px; } h2 { margin-top: 28px; }
+</style>
+</head>
+<body>
+<p><a href="index.html">← Dashboard</a></p>
+<h1>Carteiras afiadas — Polymarket</h1>
+<p class="muted">Estudo separado do resto do Goal-ROI. Pergunta: as carteiras que entram nos jogos de futebol da Polymarket a preço melhor do que o fecho continuam a fazê-lo depois — e quem as segue com atraso ainda ganha preço?</p>
+<div class="banner" id="banner">A carregar…</div>
+
+<div class="grid" id="kpis"></div>
+
+<h2>Como ler</h2>
+<p class="muted">CLV = diferença entre o preço de fecho (antes do início do jogo) e o preço de entrada, em pontos percentuais de probabilidade. Positivo = entrou melhor do que o mercado fechou. As carteiras são escolhidas só com os jogos da <b>formação</b> e julgadas nos jogos da <b>avaliação</b>. O seguidor entra 10 minutos depois e paga meio spread. Intervalos de 95 % agrupados por jogo.</p>
+
+<h2>Avaliação (fora da amostra)</h2>
+<div class="scroll"><table id="aval"><thead><tr><th>Medida</th><th>Média</th><th>IC 95 %</th><th>Pares carteira-mercado</th><th>Jogos</th></tr></thead><tbody></tbody></table></div>
+
+<h2>Por semana (carteiras escolhidas)</h2>
+<div class="scroll"><table id="sem"><thead><tr><th>Semana</th><th>CLV</th><th>Seguidor 10 min (líq.)</th><th>Trades</th></tr></thead><tbody></tbody></table></div>
+
+<h2>Carteiras escolhidas</h2>
+<div class="scroll"><table id="cart"><thead><tr><th>Carteira</th><th>Formação: mercados</th><th>Formação: CLV</th><th>t</th><th>Avaliação: mercados</th><th>Avaliação: CLV</th></tr></thead><tbody></tbody></table></div>
+
+<h2>Método</h2>
+<p class="muted" id="metodo"></p>
+
+<script>
+const SRC = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/carteiras-dados/carteiras.json';
+const pp = v => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(2) + ' pp';
+const cls = v => v == null ? '' : v > 0 ? 'pos' : v < 0 ? 'neg' : '';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function kpi(t, v, sub) { return `<div class="kpi"><small>${t}</small><strong class="${cls(v)}">${pp(v)}</strong><small>${sub || ''}</small></div>`; }
+fetch(SRC + '?t=' + Date.now()).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(R => {
+  const A = R.avaliacao, D = R.decisao, F = R.formacao;
+  const b = document.getElementById('banner');
+  b.className = 'banner ' + (D.passa ? 'ok' : 'no');
+  b.innerHTML = D.passa
+    ? '<b>Passa o critério pré-registado.</b> Próximo passo: medir a mesma direção contra as odds das casas portuguesas. Ainda não é recomendação de aposta.'
+    : `<b>Não passa o critério pré-registado.</b> Seguidor a 10 min com IC acima de zero: ${D.criterio1_seguidor_10min_liquido_ic_acima_de_zero ? 'sim' : 'não'} · escolhidas melhor do que as restantes: ${D.criterio2_escolhidas_melhor_que_restantes ? 'sim' : 'não'}.`;
+  const g = x => x ? x.media_pp : null;
+  document.getElementById('kpis').innerHTML =
+    kpi('CLV das escolhidas (avaliação)', g(A.clv_escolhidas), A.clv_escolhidas ? A.clv_escolhidas.jogos + ' jogos' : '') +
+    kpi('CLV das restantes', g(A.clv_restantes), A.clv_restantes ? A.clv_restantes.jogos + ' jogos' : '') +
+    kpi('Seguidor 10 min, líquido', g(A.seguidor_10min_liquido), 'depois de meio spread') +
+    `<div class="kpi"><small>Vs 200 sorteios de 50 carteiras</small><strong>${A.sorteios ? 'percentil ' + A.sorteios.percentil_escolhidas : '—'}</strong><small>${A.sorteios ? 'média dos sorteios ' + pp(A.sorteios.media_pp) : ''}</small></div>` +
+    `<div class="kpi"><small>Carteiras escolhidas</small><strong>${F.escolhidas}</strong><small>de ${F.elegiveis} elegíveis</small></div>`;
+  const rows = [['CLV das carteiras escolhidas', A.clv_escolhidas], ['CLV das restantes carteiras', A.clv_restantes],
+    ['Seguidor 2 min, bruto', A.seguidor_2min_bruto], ['Seguidor 2 min, líquido', A.seguidor_2min_liquido],
+    ['Seguidor 10 min, bruto', A.seguidor_10min_bruto], ['Seguidor 10 min, líquido (decisão)', A.seguidor_10min_liquido],
+    ['Moneyline (escolhidas)', R.por_tipo && R.por_tipo.moneyline], ['Totais (escolhidas)', R.por_tipo && R.por_tipo.totals]];
+  const roi = A.roi_seguidor_10min_info;
+  document.querySelector('#aval tbody').innerHTML = rows.map(([n, x]) => x
+    ? `<tr><td>${n}</td><td class="${cls(x.media_pp)}">${pp(x.media_pp)}</td><td>[${x.ic95_pp[0].toFixed(2)}; ${x.ic95_pp[1].toFixed(2)}]</td><td>${x.pares}</td><td>${x.jogos}</td></tr>`
+    : `<tr><td>${n}</td><td colspan="4" class="muted">sem dados</td></tr>`).join('') +
+    (roi ? `<tr><td>ROI do seguidor 10 min (só informação)</td><td class="${cls(roi.media_pp)}">${(roi.media_pp > 0 ? '+' : '') + roi.media_pp.toFixed(1)} %</td><td>[${roi.ic95_pp[0].toFixed(1)}; ${roi.ic95_pp[1].toFixed(1)}] %</td><td>${roi.pares}</td><td>${roi.jogos}</td></tr>` : '');
+  document.querySelector('#sem tbody').innerHTML = (R.semanas || []).map(w =>
+    `<tr><td>${w.semana}</td><td class="${cls(w.clv_pp)}">${pp(w.clv_pp)}</td><td class="${cls(w.seguidor10_liq_pp)}">${pp(w.seguidor10_liq_pp)}</td><td>${w.trades}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">sem dados</td></tr>';
+  document.querySelector('#cart tbody').innerHTML = (R.carteiras || []).map(c =>
+    `<tr><td><a href=${JSON.stringify(esc(c.url))} target="_blank" rel="noopener">${esc(c.carteira)}</a></td><td>${c.form_mercados}</td><td class="${cls(c.form_clv_pp)}">${pp(c.form_clv_pp)}</td><td>${c.form_t}</td><td>${c.aval_mercados}</td><td class="${cls(c.aval_clv_pp)}">${pp(c.aval_clv_pp)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">nenhuma carteira passou a seleção</td></tr>';
+  const Dd = R.dados;
+  document.getElementById('metodo').innerHTML =
+    `Formação: jogos de ${R.janelas.formacao[0]} a ${R.janelas.formacao[1]} (exclusive). Avaliação: ${R.janelas.avaliacao[0]} a ${R.janelas.avaliacao[1]} (exclusive). ` +
+    `Dados: ${Dd.trades.toLocaleString('pt-PT')} trades ≥ 50 USDC antes do início, ${Dd.jogos.toLocaleString('pt-PT')} jogos, ${Dd.carteiras.toLocaleString('pt-PT')} carteiras (${Dd.primeiro_dia} a ${Dd.ultimo_dia}). ` +
+    `Protocolo pré-registado: <a href="https://github.com/nunovinhas-creator/goal-roi/blob/main/protocol/carteiras-2026-12-03.md">carteiras-2026-12-03.md</a> (SHA-256 <code>${R.protocolo_sha256.slice(0, 12)}…</code>). Gerado em ${R.gerado_em}. ` +
+    `A Polymarket está bloqueada em Portugal: aqui serve só como fonte de informação.`;
+}).catch(e => {
+  const b = document.getElementById('banner');
+  b.textContent = 'Ainda sem resultados publicados (a primeira recolha completa demora cerca de 1h30).';
+});
+</script>
+</body>
+</html>
