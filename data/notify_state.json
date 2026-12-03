@@ -2689,6 +2689,14 @@
    "sha256": "f02b644d6c2807aead3978b9b459b956a2aa4d52e3c11e006cda6533e34195e4",
    "state": "delivered"
   },
+  "game|id:al-hilal-ksa-vs-al-draih-20261203|cc853b63428e": {
+   "created_utc": "2026-12-03T18:54:10+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:al-hilal-omdurman-vs-horoya-20261129|87cb60b58c75": {
    "attempt_id": "30b30ae1a45b4573ac0ea5b40be4a55c",
    "attempt_utc": "2026-11-29T20:46:34+00:00",
@@ -18663,6 +18671,19 @@
    "sha256": "1db17a71263a44972c8d822786da7fd86f166019a3ba0a41d94cd4d946cbedae",
    "state": "delivered"
   },
+  "game|id:tottenham-vs-fulham-20261203|ee428f3e3627": {
+   "attempt_id": "7f8c0809b9ad44c9a2171e0a7841da32",
+   "attempt_utc": "2026-12-03T18:54:10+00:00",
+   "chars": 302,
+   "created_utc": "2026-12-03T18:54:10+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "1f0ac676373920e17b5773084f7e791b8851f30385c5b4314d28138ec5fa5351",
+   "state": "in_flight"
+  },
   "game|id:tottenham-vs-ipswich-20261121|4744d5ce12f5": {
    "attempt_utc": "2026-11-21T14:31:56+00:00",
    "chars": 187,
@@ -20300,13 +20321,13 @@
  "health": {
   "reference": {
    "bsd_results": 206,
-   "eligible": 4071,
+   "eligible": 4075,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 396,
    "hypotheses": 21273,
-   "settled_bets": 3158,
+   "settled_bets": 3160,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 824,
+   "statuses": 823,
    "validation_state": "not_activated"
   }
  },
@@ -21233,7 +21254,9 @@
   "2026-12-03T17:59:58+00:00|Al Hilal (ksa) — Al Draih|Al Hilal": true,
   "2026-12-03T18:18:15+00:00|Tottenham — Fulham|Over 9.5": true,
   "2026-12-03T18:24:18+00:00|Tottenham — Fulham|Tottenham (-0.75)": true,
-  "2026-12-03T18:26:26+00:00|Juventus — Sassuolo|Juventus": true
+  "2026-12-03T18:26:26+00:00|Juventus — Sassuolo|Juventus": true,
+  "2026-12-03T18:46:01+00:00|Tottenham — Fulham|Over 2.5": true,
+  "2026-12-03T18:48:01+00:00|Tottenham — Fulham|Draw or Fulham": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -21666,7 +21689,7 @@
   "Stake | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": 85,
   "Stake | Dia = dia de semana": 115,
   "Stake | Dia = dia de semana & Faixa de odd = odd 1,50 a 2,00 & Número de apostas = uma": 40,
-  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 54,
+  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 55,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 26,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 39,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 41,
@@ -21719,7 +21742,7 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = tarde & Momento do aviso = antes do início": 24,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 71,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Momento do aviso = antes do início": 30,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 61,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 62,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": 31,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 56,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 28,
@@ -25443,6 +25466,12 @@
   "item|id:tottenham-vs-fulham-20261203|Asian Handicap|Tottenham (-0.75)": {
    "at_utc": "2026-12-03T18:27:52+00:00"
   },
+  "item|id:tottenham-vs-fulham-20261203|Asian Total|Over 2.5": {
+   "at_utc": "2026-12-03T18:54:10+00:00"
+  },
+  "item|id:tottenham-vs-fulham-20261203|Double Chance|Draw or Fulham": {
+   "at_utc": "2026-12-03T18:54:10+00:00"
+  },
   "item|id:tottenham-vs-fulham-20261203|Fulham Total Corners|Under 4.5": {
    "at_utc": "2026-12-03T12:16:19+00:00"
   },
@@ -25734,7 +25763,6 @@
   "Betfair | Competição = liga & Faixa de odd = odd acima de 3,00": "abandonada",
   "Betfair | Competição = liga & Faixa de odd = odd acima de 3,00 & Momento = antes do jogo": "abandonada",
   "Betfair | Competição = liga & Faixa de odd = odd acima de 3,00 & Quota de mercado = menos de 80 %": "abandonada",
-  "Betfair | Competição = liga & Momento = antes do jogo & Quota depois do sinal = desceu": "abandonada",
   "Betfair | Competição = liga & Momento = antes do jogo & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Competição = liga & Quota depois do sinal = desceu & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -27957,6 +27985,8 @@
   "2026-12-03T17:59:58+00:00|Al Hilal (ksa) — Al Draih|Al Hilal",
   "2026-12-03T18:18:15+00:00|Tottenham — Fulham|Over 9.5",
   "2026-12-03T18:24:18+00:00|Tottenham — Fulham|Tottenham (-0.75)",
-  "2026-12-03T18:26:26+00:00|Juventus — Sassuolo|Juventus"
+  "2026-12-03T18:26:26+00:00|Juventus — Sassuolo|Juventus",
+  "2026-12-03T18:46:01+00:00|Tottenham — Fulham|Over 2.5",
+  "2026-12-03T18:48:01+00:00|Tottenham — Fulham|Draw or Fulham"
  ]
 }
