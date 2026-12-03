@@ -30,7 +30,7 @@ ODD_LO, ODD_HI = 1.70, 1.90
 ODD_MIN = 1.74          # 1 / 0,576 (acerto no teste histórico)
 HIST_HIT = 57.6
 K, HFA = 20.0, 65.0
-STATE_VERSION = 3  # muda quando a correspondência de nomes muda: recalcula o Elo desde o instantâneo
+STATE_VERSION = 4  # muda quando a correspondência de nomes muda: recalcula o Elo desde o instantâneo
 # Ligas domésticas BSD -> país no clubelo
 LEAGUES = {1: ('ENG', 'Premier League'), 12: ('ENG', 'Championship'), 86: ('ENG', 'League One'),
            87: ('ENG', 'League Two'), 2: ('POR', 'Liga Portugal'), 88: ('POR', 'Liga Portugal 2'),
@@ -74,7 +74,8 @@ ALIAS = {  # nome BSD normalizado -> nome no ficheiro de ratings (estilo footbal
     'asteras aktor': 'Asteras Tripolis', 'asteras tripolis': 'Asteras Tripolis', 'apo levadiakos': 'Levadeiakos',
     'levadiakos': 'Levadeiakos', 'wsg tirol': 'Wattens', 'nps volos': 'Volos NFC', 'volos': 'Volos NFC',
     'aps atromitos athinon': 'Atromitos', 'sv zulte waregem': 'Waregem', 'ofi crete': 'OFI Crete', 'ofi': 'OFI Crete',
-    'celta fortuna': 'Celta B', 'psv': 'PSV Eindhoven', 'az': 'AZ Alkmaar', 'fortuna sittard': 'For Sittard',
+    'celta fortuna': 'Celta B', 'stade brestois': 'Brest', 'avs futebol sad': 'AVS', 'grazer ak 1902': 'GAK',
+    'odds bk': 'Odd Grenland', 'wisla plock': 'Plock', 'psv': 'PSV Eindhoven', 'az': 'AZ Alkmaar', 'fortuna sittard': 'For Sittard',
     'nec': 'Nijmegen', 'nec nijmegen': 'Nijmegen', 'rkc waalwijk': 'Waalwijk', 'pec zwolle': 'Zwolle', 'fc utrecht': 'Utrecht',
     'sc heerenveen': 'Heerenveen', 'fc groningen': 'Groningen', 'heracles almelo': 'Heracles', 'fc volendam': 'Volendam',
     'sparta rotterdam': 'Sparta Rotterdam', 'go ahead eagles': 'Go Ahead Eagles', 'nac breda': 'NAC Breda',

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overs — favorito forte</title>
+<link rel="stylesheet" href="dashboard.css">
+<style>
+  body { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  h1 { margin-bottom: 4px; } h2 { margin-top: 28px; }
+  .muted { opacity: .7; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 14px 0; }
+  .kpi { padding: 12px; border-radius: 12px; border: 1px solid rgba(127,127,127,.25); }
+  .kpi small { opacity: .7; display: block; }
+  .kpi strong { font-size: 1.5em; display: block; margin-top: 4px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .card { border-radius: 14px; padding: 14px; border: 2px solid rgba(127,127,127,.25); position: relative; }
+  .card.ok { border-color: #1a7f37; background: rgba(26,127,55,.07); }
+  .card.near { border-color: #bf8700; background: rgba(191,135,0,.07); }
+  .card .top { display: flex; justify-content: space-between; font-size: .85em; opacity: .75; }
+  .card .teams { margin: 10px 0 6px; font-size: 1.05em; line-height: 1.35; }
+  .card .fav { font-weight: 700; }
+  .card .fav::after { content: ' ★'; color: #bf8700; }
+  .card .row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 8px; }
+  .odd { font-size: 2em; font-weight: 800; line-height: 1; }
+  .card.ok .odd { color: #1a7f37; } .card.near .odd { color: #9a6700; }
+  .tag { display: inline-block; font-size: .75em; padding: 2px 8px; border-radius: 99px; border: 1px solid rgba(127,127,127,.35); }
+  .tag.ok { border-color: #1a7f37; color: #1a7f37; } .tag.near { border-color: #bf8700; color: #9a6700; }
+  .elo { font-size: .85em; opacity: .8; text-align: right; }
+  table { width: 100%; border-collapse: collapse; font-size: .9em; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(127,127,127,.25); }
+  .scroll { overflow-x: auto; }
+  .pos { color: #1a7f37; } .neg { color: #cf222e; }
+  details { margin-top: 10px; }
+  .legend { font-size: .85em; display: flex; gap: 14px; flex-wrap: wrap; margin: 6px 0 12px; }
+</style>
+</head>
+<body>
+<p><a href="index.html">← Dashboard</a></p>
+<h1>Overs — favorito forte</h1>
+<p class="muted">Over 2,5 quando há um favorito forte (diferença Elo &gt; 150) e a odd do Over 2,5 está entre 1,70 e 1,90. No histórico de 2022–26 acertou ~57,6 % (1 240 jogos) → <b>odd mínima para lucro: 1,74</b>. Está a ser confirmado jogo a jogo; ainda não é recomendação.</p>
+
+<div class="kpis" id="kpis"></div>
+
+<h2>Jogos das próximas 48 h</h2>
+<div class="legend">
+  <span><span class="tag ok">verde</span> cumpre e odd ≥ 1,74</span>
+  <span><span class="tag near">amarelo</span> cumpre, mas odd entre 1,70 e 1,74</span>
+  <span>★ favorito · horas de Lisboa · odd = consenso de várias casas (compara com a tua)</span>
+</div>
+<div class="cards" id="cards"><p class="muted">A carregar…</p></div>
+<details><summary>Outros jogos com favorito forte (odd fora da faixa)</summary><div class="scroll"><table id="outros"><thead><tr><th>Início</th><th>Jogo</th><th>Liga</th><th>Dif. Elo</th><th>Odd Over 2,5</th></tr></thead><tbody></tbody></table></div></details>
+
+<h2>Registo — resultado real</h2>
+<p class="muted" id="regra"></p>
+<div class="scroll"><table id="reg"><thead><tr><th>Início</th><th>Jogo</th><th>Liga</th><th>Odd registada</th><th>Odd fecho</th><th>Golos</th><th>Resultado</th></tr></thead><tbody></tbody></table></div>
+<p class="muted" id="meta"></p>
+
+<script>
+const SRC = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/overs-dados/overs.json';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtT = iso => new Date(iso.replace('Z', ':00Z')).toLocaleString('pt-PT', { timeZone: 'Europe/Lisbon', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+const num = (v, d = 2) => v == null ? '—' : Number(v).toFixed(d).replace('.', ',');
+const mov = m => m === 'SHORTENING' ? '↓ a descer' : m === 'DRIFTING' ? '↑ a subir' : '';
+function kpi(t, v, sub, c) { return `<div class="kpi"><small>${t}</small><strong class="${c || ''}">${v}</strong><small>${sub || ''}</small></div>`; }
+fetch(SRC + '?t=' + Date.now()).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(R => {
+  const C = R.condicao, L = R.proximas_48h || [], S = R.resultado || {};
+  const ok = L.filter(x => x.cumpre);
+  const n = S.jogos || 0;
+  document.getElementById('kpis').innerHTML =
+    kpi('Jogos na lista agora', ok.length, `${ok.filter(x => x.acima_minimo).length} com odd ≥ ${num(C.odd_minima_lucro)}`) +
+    kpi('Jogos liquidados', `${n} / 300`, 'decisão aos 300') +
+    kpi('Acerto real', n ? num(S.acerto, 1) + ' %' : '—', `precisa de ~${num(C.acerto_historico, 1)} %`, n ? (S.acerto >= C.acerto_historico ? 'pos' : 'neg') : '') +
+    kpi('ROI real', n ? (S.roi > 0 ? '+' : '') + num(S.roi, 1) + ' %' : '—', n && S.roi_ic95 ? `IC 95 %: ${num(S.roi_ic95[0], 1)} a ${num(S.roi_ic95[1], 1)}` : 'à odd registada', n ? (S.roi > 0 ? 'pos' : 'neg') : '') +
+    kpi('Lucro', n ? (S.lucro_unidades > 0 ? '+' : '') + num(S.lucro_unidades) + ' u' : '—', '1 unidade por jogo', n ? (S.lucro_unidades > 0 ? 'pos' : 'neg') : '');
+  document.getElementById('cards').innerHTML = ok.length ? ok.map(x => {
+    const cls = x.acima_minimo ? 'ok' : 'near';
+    const [h, a] = String(x.jogo).split(' — ');
+    const fh = x.favorito === h, fa = x.favorito === a;
+    return `<div class="card ${cls}"><div class="top"><span>${esc(fmtT(x.inicio))}</span><span>${esc(x.liga)}</span></div>
+      <div class="teams"><div class="${fh ? 'fav' : ''}">${esc(h)}</div><div class="${fa ? 'fav' : ''}">${esc(a)}</div></div>
+      <div class="row"><div><div class="muted" style="font-size:.8em">Over 2,5</div><div class="odd">${num(x.odd_over25)}</div>
+      <div class="muted" style="font-size:.8em">${mov(x.movimento)}${x.abertura ? ' · abriu a ' + num(x.abertura) : ''}</div></div>
+      <div class="elo"><span class="tag ${cls}">${x.acima_minimo ? 'acima do mínimo' : 'abaixo de 1,74'}</span><br><br>Elo ${x.elo_casa} vs ${x.elo_fora}<br>dif. ${Math.abs(x.dif_elo)}<br>${x.casas || '?'} casas</div></div></div>`;
+  }).join('') : '<p class="muted">Nenhum jogo cumpre a condição nas próximas 48 h.</p>';
+  const out = L.filter(x => !x.cumpre);
+  document.querySelector('#outros tbody').innerHTML = out.map(x => `<tr><td>${esc(fmtT(x.inicio))}</td><td>${esc(x.jogo)}</td><td>${esc(x.liga)}</td><td>${Math.abs(x.dif_elo)}</td><td>${num(x.odd_over25)}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">—</td></tr>';
+  const reg = (R.registo || []).slice().reverse();
+  document.querySelector('#reg tbody').innerHTML = reg.map(r => {
+    const res = r.resultado === 'ganha' ? '<span class="pos">✔ ganha</span>' : r.resultado === 'perde' ? '<span class="neg">✘ perde</span>' : r.resultado === 'anulado' ? 'anulado' : '<span class="muted">por jogar</span>';
+    return `<tr><td>${esc(fmtT(r.inicio))}</td><td>${esc(r.jogo)}</td><td>${esc(r.liga)}</td><td>${num(r.odd_lista)}</td><td>${num(r.odd_fecho)}</td><td>${r.golos == null ? '—' : r.golos}</td><td>${res}</td></tr>`;
+  }).join('') || '<tr><td colspan="7" class="muted">Ainda sem jogos registados.</td></tr>';
+  document.getElementById('regra').innerHTML = 'Cada jogo que entra na lista fica registado com a odd desse momento. Confirma-se aos 300 jogos se o ROI ficar acima de zero com margem (IC 95 %) e a odd registada não for pior do que a de fecho; corte antecipado aos 150 jogos se o ROI estiver abaixo de −10 %. Prazo: 31/05/2027.';
+  document.getElementById('meta').textContent = `Atualizado ${fmtT(R.gerado_em.slice(0, 16) + 'Z')} · ${R.candidatos_elo} jogos com favorito forte · ${R.jogos_sem_elo} sem Elo (equipas não reconhecidas).`;
+}).catch(() => { document.getElementById('cards').innerHTML = '<p class="muted">Ainda sem dados publicados.</p>'; });
+</script>
+</body>
+</html>
