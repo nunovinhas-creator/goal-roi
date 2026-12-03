@@ -2122,13 +2122,15 @@
    "attempt_utc": "2026-12-03T16:52:41+00:00",
    "chars": 274,
    "created_utc": "2026-12-03T16:52:40+00:00",
+   "done_utc": "2026-12-03T16:52:40+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "drop",
    "sha256": "c3dfb9905438bd37b4cdf93b07ad4439111636c356380dc6bad6919ca297722a",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
@@ -18688,12 +18690,17 @@
    "state": "delivered"
   },
   "game|id:ud-mutilvera-vs-cd-pamplona-20261203|db08bb5dd781": {
+   "attempt_id": "c6f860014f824dbd824746566e38ce5e",
+   "attempt_utc": "2026-12-03T16:52:44+00:00",
+   "chars": 211,
    "created_utc": "2026-12-03T16:52:40+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "acf265c2c90c101d6f274d45090396df5d068c7b4a649b86ab1bd865e48e2c68",
+   "state": "in_flight"
   },
   "game|id:udinese-vs-fiorentina-20261129|c02c10bab3d8": {
    "attempt_id": "9c7ce355c46744478599ee82bd0be074",
@@ -20124,7 +20131,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1273,
+  "delivered": 1274,
   "uncertain": 7
  },
  "format_last_run_utc": "2026-12-03T16:44:02+00:00",
@@ -21050,7 +21057,8 @@
   "2026-12-03T15:29:11+00:00|Ankaragucu — Genclerbirligi|Genclerbirligi (-1.5)": true,
   "2026-12-03T15:48:57+00:00|Al Shabab Riyadh — Al Ittifaq Dammam|Over 1.5": true,
   "2026-12-03T15:48:58+00:00|Al Jazira (uae) — Al Ain FC|AL Ain FC": true,
-  "2026-12-03T16:13:23+00:00|Ankaragucu — Genclerbirligi|Yes": true
+  "2026-12-03T16:13:23+00:00|Ankaragucu — Genclerbirligi|Yes": true,
+  "2026-12-03T16:48:20+00:00|UD Mutilvera — CD Pamplona|Over 4": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -21254,20 +21262,20 @@
   "Jogo aberto | Competição = liga & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": 168,
   "Jogo aberto | Competição = liga & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 124,
   "Jogo aberto | Competição = liga & Ritmo indicado pelo bot = menos de 90 & Sinal anterior de outro tipo no mesmo jogo = sim": 30,
-  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = diferença de 2 ou mais golos": 70,
+  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = diferença de 2 ou mais golos": 71,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Ritmo indicado pelo bot = 90 ou mais": 69,
-  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Golos em falta para ganhar = até 1 golo & Marcador no momento = diferença de 2 ou mais golos": 79,
+  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Golos em falta para ganhar = até 1 golo & Marcador no momento = diferença de 2 ou mais golos": 80,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Golos em falta para ganhar = até 1 golo & Ritmo indicado pelo bot = 90 ou mais": 47,
-  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos": 92,
+  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos": 93,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Minuto = 61 em diante": 50,
-  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte": 82,
+  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte": 83,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 67,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Ritmo indicado pelo bot = menos de 90": 36,
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Dia = fim de semana & Golos em falta para ganhar = até 1 golo": 135,
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Golos em falta para ganhar = até 1 golo": 224,
-  "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Parte do jogo = 2.ª parte": 84,
+  "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Parte do jogo = 2.ª parte": 85,
   "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 54,
-  "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": 65,
+  "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": 67,
   "Jogo aberto | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": 26,
   "Jogo aberto | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": 29,
   "Jogo aberto | Dia = fim de semana & Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo": 136,
@@ -21276,19 +21284,19 @@
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": 139,
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Parte do jogo = 2.ª parte": 139,
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não": 143,
-  "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos": 69,
+  "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos": 70,
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = 3 ou mais & Ritmo indicado pelo bot = 90 ou mais": 68,
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = noite & Marcador no momento = diferença de 2 ou mais golos": 45,
-  "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 118,
+  "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 120,
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 114,
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Minuto = 61 em diante & Ritmo indicado pelo bot = 90 ou mais": 45,
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo": 224,
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Marcador no momento = diferença de 2 ou mais golos": 31,
-  "Jogo aberto | Golos até ao sinal = 3 ou mais & Golos em falta para ganhar = até 1 golo & Marcador no momento = diferença de 2 ou mais golos": 79,
+  "Jogo aberto | Golos até ao sinal = 3 ou mais & Golos em falta para ganhar = até 1 golo & Marcador no momento = diferença de 2 ou mais golos": 80,
   "Jogo aberto | Golos até ao sinal = 3 ou mais & Golos em falta para ganhar = até 1 golo & Ritmo indicado pelo bot = 90 ou mais": 47,
-  "Jogo aberto | Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos": 90,
+  "Jogo aberto | Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos": 91,
   "Jogo aberto | Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos & Minuto = 61 em diante": 50,
-  "Jogo aberto | Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte": 82,
+  "Jogo aberto | Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte": 83,
   "Jogo aberto | Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 65,
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Hora (UTC) = noite": 45,
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": 201,
@@ -21300,13 +21308,13 @@
   "Jogo aberto | Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = não": 30,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos": 64,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 59,
-  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": 82,
+  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": 84,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": 31,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte": 45,
-  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": 138,
+  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": 139,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": 50,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Ritmo indicado pelo bot = menos de 90": 33,
-  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 163,
+  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 165,
   "Jogo aberto | Marcador no momento = empatado": 127,
   "Jogo aberto | Minuto = 31 a 60 & Parte do jogo = 2.ª parte & Ritmo indicado pelo bot = menos de 90": 134,
   "Jogo aberto | Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 157,
@@ -25275,6 +25283,9 @@
   "item|id:ud-carrion-vs-daimiel-20261129|Asian Total|Over 3": {
    "at_utc": "2026-11-29T16:48:59+00:00"
   },
+  "item|id:ud-mutilvera-vs-cd-pamplona-20261203|Asian Total|Over 4": {
+   "at_utc": "2026-12-03T16:52:40+00:00"
+  },
   "item|id:udinese-vs-fiorentina-20261129|Asian Total|Under 2.5": {
    "at_utc": "2026-11-29T09:31:25+00:00"
   },
@@ -25481,7 +25492,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1585,
+ "sent_total": 1586,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -27722,6 +27733,7 @@
   "2026-12-03T15:29:11+00:00|Ankaragucu — Genclerbirligi|Genclerbirligi (-1.5)",
   "2026-12-03T15:48:57+00:00|Al Shabab Riyadh — Al Ittifaq Dammam|Over 1.5",
   "2026-12-03T15:48:58+00:00|Al Jazira (uae) — Al Ain FC|AL Ain FC",
-  "2026-12-03T16:13:23+00:00|Ankaragucu — Genclerbirligi|Yes"
+  "2026-12-03T16:13:23+00:00|Ankaragucu — Genclerbirligi|Yes",
+  "2026-12-03T16:48:20+00:00|UD Mutilvera — CD Pamplona|Over 4"
  ]
 }
