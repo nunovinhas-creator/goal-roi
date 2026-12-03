@@ -7,7 +7,7 @@ on:
     paths: ['scripts/carteiras_*.py', '.github/workflows/carteiras.yml']
   workflow_dispatch:
   schedule:
-    - cron: '23 */3 * * *'   # de 3 em 3 horas (medição diária)
+    - cron: '23 * * * *'   # de hora a hora (medição diária)
 permissions:
   contents: write
 concurrency:
