@@ -7222,13 +7222,15 @@
    "attempt_utc": "2026-12-03T19:00:57+00:00",
    "chars": 178,
    "created_utc": "2026-12-03T19:00:57+00:00",
+   "done_utc": "2026-12-03T19:00:57+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "5b461810ca9a492c4fa683714695e0952ee53ade26d6e23df4f26d7117fe5485",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:corinthians-vs-botafogo-20261119|0e4288698855": {
    "attempt_utc": "2026-11-19T01:10:00+00:00",
@@ -15186,12 +15188,17 @@
    "state": "delivered"
   },
   "game|id:partizani-tirana-vs-egnatia-20261203|51a3100032f8": {
+   "attempt_id": "fef6ccce53ad478596fe56a9e4fcbe28",
+   "attempt_utc": "2026-12-03T19:01:00+00:00",
+   "chars": 204,
    "created_utc": "2026-12-03T19:00:57+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "95d915842ca7f43620535034bb01db1f375e75525d668065952363dff587c4b5",
+   "state": "in_flight"
   },
   "game|id:patro-maasmechelen-vs-gent-ii-20261128|f261ec95353d": {
    "attempt_id": "4bd50177281d4a69af017ddc8171ff7e",
@@ -20343,7 +20350,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1286,
+  "delivered": 1287,
   "expired": 1,
   "uncertain": 8
  },
@@ -21288,6 +21295,7 @@
   "2026-12-03T18:40:14+00:00|Al Hilal (ksa) — Al Draih|Over 2.5": true,
   "2026-12-03T18:46:01+00:00|Tottenham — Fulham|Over 2.5": true,
   "2026-12-03T18:48:01+00:00|Tottenham — Fulham|Draw or Fulham": true,
+  "2026-12-03T18:53:15+00:00|Partizani Tirana — Egnatia|Over 2.75": true,
   "2026-12-03T18:55:39+00:00|Coria — Malaga|Malaga (0)": true
  },
  "migrations": {
@@ -21505,7 +21513,7 @@
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Golos em falta para ganhar = até 1 golo": 224,
   "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Parte do jogo = 2.ª parte": 85,
   "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 54,
-  "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": 67,
+  "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": 68,
   "Jogo aberto | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": 26,
   "Jogo aberto | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": 29,
   "Jogo aberto | Dia = fim de semana & Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo": 136,
@@ -21538,10 +21546,10 @@
   "Jogo aberto | Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = não": 30,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos": 64,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 59,
-  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": 84,
+  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": 85,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": 31,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte": 45,
-  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": 140,
+  "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": 141,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": 50,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Ritmo indicado pelo bot = menos de 90": 33,
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 165,
@@ -24742,6 +24750,9 @@
   "item|id:partizan-belgrade-vs-radnicki-nis-20261128|Asian Total|Over 3.5": {
    "at_utc": "2026-11-28T05:43:48+00:00"
   },
+  "item|id:partizani-tirana-vs-egnatia-20261203|Asian Total|Over 2.75": {
+   "at_utc": "2026-12-03T19:00:57+00:00"
+  },
   "item|id:patro-maasmechelen-vs-gent-ii-20261128|Asian Total|Over 5": {
    "at_utc": "2026-11-28T16:32:54+00:00"
   },
@@ -25773,7 +25784,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1598,
+ "sent_total": 1599,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -28027,6 +28038,7 @@
   "2026-12-03T18:40:14+00:00|Al Hilal (ksa) — Al Draih|Over 2.5",
   "2026-12-03T18:46:01+00:00|Tottenham — Fulham|Over 2.5",
   "2026-12-03T18:48:01+00:00|Tottenham — Fulham|Draw or Fulham",
+  "2026-12-03T18:53:15+00:00|Partizani Tirana — Egnatia|Over 2.75",
   "2026-12-03T18:55:39+00:00|Coria — Malaga|Malaga (0)"
  ]
 }
