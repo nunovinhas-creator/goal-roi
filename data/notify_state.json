@@ -2394,6 +2394,19 @@
    "sha256": "95f8a75c85c1ba65e3854b3bb599dbb62a4c9e55e57a33c27e712d7d47736ad7",
    "state": "delivered"
   },
+  "game|id:ajax-vs-den-bosch-20261203|180dfbca505d": {
+   "attempt_id": "a35162936b4c410e8e6368aebf20b7a8",
+   "attempt_utc": "2026-12-03T09:00:58+00:00",
+   "chars": 187,
+   "created_utc": "2026-12-03T09:00:57+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "6cd9a4e8238b2a8c4e376a84cfa51aeeadc2da7d70d2a8c7b8bc4fe19b98b6fa",
+   "state": "in_flight"
+  },
   "game|id:ajax-vs-thun-20261126|04633f9bdb8e": {
    "attempt_id": "5f6869ca11384ce4bbff4c6dfcb297cf",
    "attempt_utc": "2026-11-26T18:42:44+00:00",
@@ -19750,7 +19763,7 @@
  "health": {
   "reference": {
    "bsd_results": 206,
-   "eligible": 4004,
+   "eligible": 4005,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 396,
    "hypotheses": 21154,
@@ -20646,7 +20659,8 @@
   "2026-12-03T01:59:35+00:00|Vasco da Gama (Bra) — Vitoria BA|Over 4": true,
   "2026-12-03T02:46:46+00:00|Atletico Nacional Medellin — Independiente Santa Fe|Over 3": true,
   "2026-12-03T03:08:43+00:00|St. Louis City SC — Los Angeles|Yes": true,
-  "2026-12-03T06:11:09+00:00|Tottenham — Fulham|Over 1.5": true
+  "2026-12-03T06:11:09+00:00|Tottenham — Fulham|Over 1.5": true,
+  "2026-12-03T08:58:05+00:00|Ajax — Den Bosch|Over 4.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -21078,9 +21092,11 @@
   "Stake | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": 85,
   "Stake | Dia = dia de semana": 115,
   "Stake | Dia = dia de semana & Faixa de odd = odd 1,50 a 2,00 & Número de apostas = uma": 40,
-  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 47,
+  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 53,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 26,
+  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 39,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 41,
+  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = menos de 10 mil $": 28,
   "Stake | Dia = dia de semana & Hora (UTC) = manhã": 24,
   "Stake | Dia = dia de semana & Hora (UTC) = manhã & Número de apostas = uma": 13,
   "Stake | Dia = dia de semana & Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não": 34,
@@ -21091,8 +21107,8 @@
   "Stake | Dia = dia de semana & Mercado = outros mercados & Número de apostas = uma": 71,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 55,
   "Stake | Dia = dia de semana & Momento do aviso = antes do início": 82,
-  "Stake | Dia = dia de semana & Momento do aviso = antes do início & Número de apostas = uma": 68,
-  "Stake | Dia = dia de semana & Momento do aviso = antes do início & Valor da aposta = menos de 10 mil $": 38,
+  "Stake | Dia = dia de semana & Momento do aviso = antes do início & Número de apostas = uma": 70,
+  "Stake | Dia = dia de semana & Momento do aviso = antes do início & Valor da aposta = menos de 10 mil $": 39,
   "Stake | Dia = dia de semana & Número de apostas = uma": 99,
   "Stake | Dia = dia de semana & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não": 63,
   "Stake | Dia = dia de semana & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 64,
@@ -21254,6 +21270,9 @@
   },
   "item|id:ajax-vs-ado-den-haag-20261122|Asian Total|Under 3.5": {
    "at_utc": "2026-11-22T15:13:25+00:00"
+  },
+  "item|id:ajax-vs-den-bosch-20261203|Asian Total|Over 4.5": {
+   "at_utc": "2026-12-03T09:00:57+00:00"
   },
   "item|id:ajax-vs-thun-20261126|Asian Handicap|Ajax (-3.25)": {
    "at_utc": "2026-11-26T18:42:44+00:00"
@@ -27221,6 +27240,7 @@
   "2026-12-03T01:59:35+00:00|Vasco da Gama (Bra) — Vitoria BA|Over 4",
   "2026-12-03T02:46:46+00:00|Atletico Nacional Medellin — Independiente Santa Fe|Over 3",
   "2026-12-03T03:08:43+00:00|St. Louis City SC — Los Angeles|Yes",
-  "2026-12-03T06:11:09+00:00|Tottenham — Fulham|Over 1.5"
+  "2026-12-03T06:11:09+00:00|Tottenham — Fulham|Over 1.5",
+  "2026-12-03T08:58:05+00:00|Ajax — Den Bosch|Over 4.5"
  ]
 }
