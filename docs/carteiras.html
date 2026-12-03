@@ -25,6 +25,15 @@
 <p><a href="index.html">← Dashboard</a></p>
 <h1>Carteiras afiadas — Polymarket</h1>
 <p class="muted">Estudo separado do resto do Goal-ROI. Pergunta: as carteiras que entram nos jogos de futebol da Polymarket a preço melhor do que o fecho continuam a fazê-lo depois — e quem as segue com atraso ainda ganha preço?</p>
+<h2>Medição diária — 6 variantes</h2>
+<p class="muted">Todos os dias as carteiras são escolhidas só com os 75 dias anteriores e julgadas nos jogos desse dia. Cada variante simula entrar 10 min depois da carteira, a pagar meio spread. Decide só com jogos a partir de 04/12/2026: <b>passa</b> com 300 jogos e intervalo (corrigido para 6 testes) acima de zero; <b>rejeitada</b> aos 300 jogos sem passar, ou antes se aos 100 jogos estiver abaixo de −0,5 pp.</p>
+<div class="banner" id="dbanner">A carregar…</div>
+<div class="scroll"><table id="var"><thead><tr><th>Variante</th><th>Estado</th><th>Jogos (desde 04/12)</th><th>Resultado líquido</th><th>IC 99,2 %</th><th>Histórico 16/10–03/12 (exploratório): líquido · bruto</th></tr></thead><tbody></tbody></table></div>
+<h3>Jogos por começar com entradas das carteiras escolhidas</h3>
+<p class="muted">Só observação: nenhuma variante passou. Últimas 36 h, ordenado pelo número de carteiras no mesmo lado.</p>
+<div class="scroll"><table id="hoje"><thead><tr><th>Início (UTC)</th><th>Jogo</th><th>Mercado</th><th>Lado</th><th>Carteiras</th><th>USDC</th><th>Preço médio</th></tr></thead><tbody></tbody></table></div>
+
+<h2>Estudo inicial (pré-registado, fechado)</h2>
 <div class="banner" id="banner">A carregar…</div>
 
 <div class="grid" id="kpis"></div>
@@ -50,6 +59,25 @@ const pp = v => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(2) + ' pp';
 const cls = v => v == null ? '' : v > 0 ? 'pos' : v < 0 ? 'neg' : '';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function kpi(t, v, sub) { return `<div class="kpi"><small>${t}</small><strong class="${cls(v)}">${pp(v)}</strong><small>${sub || ''}</small></div>`; }
+const SRC_D = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/carteiras-dados/carteiras_diario.json';
+const EST = {'passa': 'pos', 'rejeitada': 'neg', 'a acumular': ''};
+fetch(SRC_D + '?t=' + Date.now()).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(R => {
+  const V = R.variantes || [];
+  const pass = V.filter(v => v.estado === 'passa');
+  const b = document.getElementById('dbanner');
+  b.className = 'banner ' + (pass.length ? 'ok' : '');
+  b.innerHTML = pass.length ? `<b>${pass.map(v => v.id).join(', ')} passa(m) o critério.</b> Ainda falta confirmar contra odds de casas licenciadas.`
+    : `Nenhuma variante passou. Dados até ${esc(R.ultimo_dia_com_dados || '—')} · ${R.carteiras_escolhidas_hoje} carteiras escolhidas hoje · atualizado ${esc(R.gerado_em)}.`;
+  const f = x => x && x.media_pp != null ? `<span class="${cls(x.media_pp)}">${pp(x.media_pp)}</span>` : '—';
+  document.querySelector('#var tbody').innerHTML = V.map(v => `<tr><td><b>${v.id}</b> ${esc(v.descricao)}</td>` +
+    `<td class="${EST[v.estado] || ''}">${esc(v.estado)}</td><td>${v.prospetivo.jogos} / 300</td><td>${f(v.prospetivo)}</td>` +
+    `<td>${v.prospetivo.ic_pp ? '[' + v.prospetivo.ic_pp[0].toFixed(2) + '; ' + v.prospetivo.ic_pp[1].toFixed(2) + ']' : '—'}</td>` +
+    `<td>${f(v.historico_exploratorio)} · ${f(v.historico_bruto)} <span class="muted">(${v.historico_exploratorio.jogos} jogos)</span></td></tr>`).join('');
+  const H = R.hoje || [];
+  document.querySelector('#hoje tbody').innerHTML = H.length ? H.map(h => `<tr><td>${esc(h.inicio.replace('T', ' ').replace('Z', ''))}</td><td>${esc(h.jogo)}</td>` +
+    `<td>${esc(h.mercado)}</td><td>${esc(h.lado)}</td><td>${h.carteiras}</td><td>${Math.round(h.usd).toLocaleString('pt-PT')}</td><td>${h.preco_medio.toFixed(3)}</td></tr>`).join('')
+    : '<tr><td colspan="7" class="muted">sem entradas nas últimas 36 h</td></tr>';
+}).catch(() => { document.getElementById('dbanner').textContent = 'A medição diária ainda não publicou resultados.'; });
 fetch(SRC + '?t=' + Date.now()).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(R => {
   const A = R.avaliacao, D = R.decisao, F = R.formacao;
   const b = document.getElementById('banner');

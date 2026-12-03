@@ -3,11 +3,11 @@ name: Carteiras Polymarket (estudo)
 # Resultados vão para o ramo `carteiras-dados` (não toca em main nem em data/).
 on:
   push:
-    branches: [carteiras-polymarket]
+    branches: [carteiras-diario]
     paths: ['scripts/carteiras_*.py', '.github/workflows/carteiras.yml']
   workflow_dispatch:
   schedule:
-    - cron: '37 4 * * 1'   # segundas 04:37 UTC
+    - cron: '23 */3 * * *'   # de 3 em 3 horas (medição diária)
 permissions:
   contents: write
 concurrency:
@@ -30,19 +30,21 @@ jobs:
       - name: Dependências
         run: pip install --quiet numpy pandas
       - name: Recolha
-        run: python3 -u scripts/carteiras_collect.py --cache .cache/carteiras --start 2026-08-01 --end 2026-12-02
+        run: python3 -u scripts/carteiras_collect.py --cache .cache/carteiras --start 2026-08-01
       - name: Análise
-        run: python3 -u scripts/carteiras_analyse.py --cache .cache/carteiras --out "$RUNNER_TEMP/carteiras.json"
+        run: |
+          python3 -u scripts/carteiras_analyse.py --cache .cache/carteiras --out "$RUNNER_TEMP/carteiras.json"
+          python3 -u scripts/carteiras_diario.py --cache .cache/carteiras --out "$RUNNER_TEMP/carteiras_diario.json"
       - name: Publicar no ramo carteiras-dados
         run: |
           set -e
-          cp "$RUNNER_TEMP/carteiras.json" /tmp/carteiras.json
+          cp "$RUNNER_TEMP/carteiras.json" "$RUNNER_TEMP/carteiras_diario.json" /tmp/
           git config user.name "goal-roi-carteiras"
           git config user.email "goal-roi-carteiras@users.noreply.github.com"
           git checkout --orphan carteiras-dados-tmp
           git rm -rq --cached .
           find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .cache -exec rm -rf {} +
-          cp /tmp/carteiras.json carteiras.json
-          git add carteiras.json
+          cp /tmp/carteiras.json /tmp/carteiras_diario.json .
+          git add carteiras.json carteiras_diario.json
           git commit -qm "carteiras: resultados $(date -u +%FT%TZ)"
           git push -f origin HEAD:refs/heads/carteiras-dados
