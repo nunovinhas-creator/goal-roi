@@ -3193,13 +3193,15 @@
    "attempt_utc": "2026-12-03T17:19:08+00:00",
    "chars": 207,
    "created_utc": "2026-12-03T17:19:05+00:00",
+   "done_utc": "2026-12-03T17:19:05+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "f8f9175bd3b32a8e5ccd201e4806f5b87d6679abc048bfafce48b52abf6b7740",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:arminia-bielefeld-vs-magdeburg-20261120|6bcee4b7e851": {
    "attempt_utc": "2026-11-20T18:58:09+00:00",
@@ -9757,12 +9759,17 @@
    "state": "delivered"
   },
   "game|id:ham-kam-vs-sandefjord-20261206|76e0e9fccdc1": {
+   "attempt_id": "9a4e85920632452892a23a78a812ceac",
+   "attempt_utc": "2026-12-03T17:19:10+00:00",
+   "chars": 194,
    "created_utc": "2026-12-03T17:19:05+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "ff6184d872cae2b78ce1dcf230f021fbc7e7215f9a5a6557170ee6a28275c17e",
+   "state": "in_flight"
   },
   "game|id:hamburg-vs-bayern-munchen-20261128|8bfe7739406f": {
    "attempt_id": "fff368a79e4045db99ed331c472c1b3c",
@@ -20200,7 +20207,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1277,
+  "delivered": 1278,
   "uncertain": 7
  },
  "format_last_run_utc": "2026-12-03T17:06:39+00:00",
@@ -21130,6 +21137,7 @@
   "2026-12-03T16:48:20+00:00|UD Mutilvera — CD Pamplona|Over 4": true,
   "2026-12-03T16:56:26+00:00|Al Jazira (uae) — Al Ain FC|Over 3": true,
   "2026-12-03T17:13:47+00:00|Aris Limassol — Omonia 29th May|Over 2.5": true,
+  "2026-12-03T17:13:47+00:00|Ham-Kam — Sandefjord|Under 3": true,
   "2026-12-03T17:16:32+00:00|Al Ahli Doha — Al Sadd Doha|Over 4.5": true
  },
  "migrations": {
@@ -23384,6 +23392,9 @@
   "item|id:hajduk-split-vs-sint-truiden-20261126|Asian Total|Over 3": {
    "at_utc": "2026-11-26T21:26:03+00:00"
   },
+  "item|id:ham-kam-vs-sandefjord-20261206|Asian Total|Under 3": {
+   "at_utc": "2026-12-03T17:19:05+00:00"
+  },
   "item|id:hamburg-vs-bayern-munchen-20261128|Bayern Munich Total|Over 1.5": {
    "at_utc": "2026-11-28T15:18:08+00:00"
   },
@@ -25573,7 +25584,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1589,
+ "sent_total": 1590,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -27816,6 +27827,7 @@
   "2026-12-03T16:48:20+00:00|UD Mutilvera — CD Pamplona|Over 4",
   "2026-12-03T16:56:26+00:00|Al Jazira (uae) — Al Ain FC|Over 3",
   "2026-12-03T17:13:47+00:00|Aris Limassol — Omonia 29th May|Over 2.5",
+  "2026-12-03T17:13:47+00:00|Ham-Kam — Sandefjord|Under 3",
   "2026-12-03T17:16:32+00:00|Al Ahli Doha — Al Sadd Doha|Over 4.5"
  ]
 }
