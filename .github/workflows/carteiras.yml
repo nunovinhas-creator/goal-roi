@@ -1,20 +1,56 @@
 name: Carteiras Polymarket (estudo)
+# Estudo separado do resto do Goal-ROI. Só lê APIs públicas da Polymarket.
+# Resultados vão para o ramo `carteiras-dados` (não toca em main nem em data/).
 on:
   push:
     branches: [carteiras-polymarket]
     paths: ['scripts/carteiras_*.py', '.github/workflows/carteiras.yml']
   workflow_dispatch:
+  schedule:
+    - cron: '37 4 * * 1'   # segundas 04:37 UTC
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: carteiras
   cancel-in-progress: false
 jobs:
-  probe:
+  estudo:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          persist-credentials: false
-      - run: python3 -u scripts/carteiras_probe.py
+          persist-credentials: true
+      - name: Cache da recolha
+        uses: actions/cache@v4
+        with:
+          path: .cache/carteiras
+          key: carteiras-${{ github.run_id }}
+          restore-keys: carteiras-
+      - name: Dependências
+        run: pip install --quiet numpy pandas
+      - name: Recolha (ensaio curto em push)
+        if: github.event_name == 'push'
+        run: python3 -u scripts/carteiras_collect.py --cache .cache/carteiras-ensaio --start 2026-10-25 --end 2026-10-26
+      - name: Recolha completa
+        if: github.event_name != 'push'
+        run: python3 -u scripts/carteiras_collect.py --cache .cache/carteiras --start 2026-08-01
+      - name: Análise
+        run: |
+          dir=.cache/carteiras
+          if [ "${{ github.event_name }}" = push ]; then dir=.cache/carteiras-ensaio; fi
+          python3 -u scripts/carteiras_analyse.py --cache "$dir" --out "$RUNNER_TEMP/carteiras.json"
+      - name: Publicar no ramo carteiras-dados
+        if: github.event_name != 'push'
+        run: |
+          set -e
+          cp "$RUNNER_TEMP/carteiras.json" /tmp/carteiras.json
+          git config user.name "goal-roi-carteiras"
+          git config user.email "goal-roi-carteiras@users.noreply.github.com"
+          git checkout --orphan carteiras-dados-tmp
+          git rm -rq --cached .
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .cache -exec rm -rf {} +
+          cp /tmp/carteiras.json carteiras.json
+          git add carteiras.json
+          git commit -qm "carteiras: resultados $(date -u +%FT%TZ)"
+          git push -f origin HEAD:refs/heads/carteiras-dados

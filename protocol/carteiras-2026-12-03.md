@@ -29,6 +29,12 @@ Carteiras com ≥ 15 mercados e ≥ 30 trades. Estatística t do CLV médio por 
 2. CLV das carteiras escolhidas > CLV das restantes carteiras na mesma janela.
 Se falhar: a hipótese fica rejeitada e não se reajusta a seleção para salvar o resultado.
 
+## Emenda 1 (03/12/2026, antes de recolher dados do estudo; só a sonda das APIs foi corrida)
+- Recolha: só eventos com volume ≥ 5 000 USDC; mercados `moneyline` e `totals` resolvidos; trades até 14 dias antes do início.
+- O IC passa a ser agrupado por jogo (evento), não por mercado: os 3 mercados `moneyline` do mesmo jogo estão correlacionados (mais conservador).
+- A decisão usa o CLV do seguidor **líquido**: direção × (fecho − p0(t+L)) − |p0 executado − p0 do histórico em t|, ou seja, desconta meio spread estimado no próprio trade. O CLV bruto também é publicado.
+- Linha de base adicional: 200 sorteios de 50 carteiras elegíveis ao acaso; publica-se o percentil das escolhidas.
+
 ## Limites conhecidos
 - Mede informação no preço da Polymarket, não lucro numa casa portuguesa (a Polymarket está bloqueada em Portugal e não é onde se aposta). Se passar, o passo seguinte é medir a mesma direção contra as odds das casas (BSD).
 - Resultado económico (ganho/perda real) é reportado só como informação; a decisão é pelo CLV.
