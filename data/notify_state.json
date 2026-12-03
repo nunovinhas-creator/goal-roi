@@ -7217,6 +7217,19 @@
    "sha256": "0f516bcbafc9c82e30932e54d8fff4c3b4e8ddbf8867e9f2ac0fa1faf26108ca",
    "state": "delivered"
   },
+  "game|id:coria-vs-malaga-20261203|310846fc5f2f": {
+   "attempt_id": "7199a971d0294fbf98db7fd42f61d99f",
+   "attempt_utc": "2026-12-03T19:34:21+00:00",
+   "chars": 198,
+   "created_utc": "2026-12-03T19:34:21+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "b481d02f8f903708d49834f5c5c1614a1b938e39bbb4edff2388945085ab998f",
+   "state": "in_flight"
+  },
   "game|id:coria-vs-malaga-20261203|5d3f09244805": {
    "attempt_id": "b897979a88dc47a099f38d6e50861ae2",
    "attempt_utc": "2026-12-03T19:00:57+00:00",
@@ -15832,6 +15845,14 @@
    "sha256": "d5070380ec84071409061461ef25e81d055ac1ff2c1dd429632a22d9b52227a4",
    "state": "delivered"
   },
+  "game|id:real-avila-vs-getafe-20261203|13ad4e1ab0d8": {
+   "created_utc": "2026-12-03T19:34:21+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:real-betis-vs-rayo-vallecano-20261128|1041ae70aac5": {
    "attempt_id": "ae75fbab4fe84201ab3e418cb10f8209",
    "attempt_utc": "2026-11-26T22:31:50+00:00",
@@ -20405,13 +20426,13 @@
  "health": {
   "reference": {
    "bsd_results": 206,
-   "eligible": 4083,
+   "eligible": 4085,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 396,
    "hypotheses": 21294,
-   "settled_bets": 3161,
+   "settled_bets": 3163,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 823,
+   "statuses": 822,
    "validation_state": "not_activated"
   }
  },
@@ -21346,7 +21367,8 @@
   "2026-12-03T18:55:39+00:00|Coria — Malaga|Malaga (0)": true,
   "2026-12-03T19:07:12+00:00|Tottenham — Fulham|Draw": true,
   "2026-12-03T19:17:15+00:00|Varberg — Orgryte|Over 3": true,
-  "2026-12-03T19:21:43+00:00|Hapoel Tel Aviv — Maccabi Netanya|Over 4": true
+  "2026-12-03T19:21:43+00:00|Hapoel Tel Aviv — Maccabi Netanya|Over 4": true,
+  "2026-12-03T19:27:34+00:00|Coria — Malaga|2": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -21521,8 +21543,8 @@
   "Betfair | Dia = dia de semana & Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não": 16,
   "Betfair | Dia = dia de semana & Quota de mercado = menos de 80 % & Volume na seleção = menos de 10 mil $": 13,
   "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": 30,
-  "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = sim": 25,
-  "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = sim & Tamanho do mercado = 10 mil $ ou mais": 18,
+  "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = sim": 28,
+  "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = sim & Tamanho do mercado = 10 mil $ ou mais": 21,
   "Betfair | Dia = dia de semana & Tamanho do mercado = 10 mil $ ou mais": 43,
   "Betfair | Dia = dia de semana & Tamanho do mercado = menos de 10 mil $": 11,
   "Betfair | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 16,
@@ -23011,6 +23033,9 @@
   },
   "item|id:cong-an-ha-noi-vs-kobe-20261124|Asian Total|Over 5": {
    "at_utc": "2026-11-24T13:41:45+00:00"
+  },
+  "item|id:coria-vs-malaga-20261203|1X2|2": {
+   "at_utc": "2026-12-03T19:34:21+00:00"
   },
   "item|id:coria-vs-malaga-20261203|Asian Handicap|Malaga (0)": {
    "at_utc": "2026-12-03T19:00:57+00:00"
@@ -26501,7 +26526,6 @@
   "Stake | Dia = dia de semana & Número de apostas = uma & Valor da aposta = menos de 10 mil $": "promissora",
   "Stake | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
-  "Stake | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
   "Stake | Dia = dia de semana & Valor da aposta = menos de 10 mil $": "promissora",
   "Stake | Dia = fim de semana": "abandonada",
   "Stake | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00": "abandonada",
@@ -28101,6 +28125,7 @@
   "2026-12-03T18:55:39+00:00|Coria — Malaga|Malaga (0)",
   "2026-12-03T19:07:12+00:00|Tottenham — Fulham|Draw",
   "2026-12-03T19:17:15+00:00|Varberg — Orgryte|Over 3",
-  "2026-12-03T19:21:43+00:00|Hapoel Tel Aviv — Maccabi Netanya|Over 4"
+  "2026-12-03T19:21:43+00:00|Hapoel Tel Aviv — Maccabi Netanya|Over 4",
+  "2026-12-03T19:27:34+00:00|Coria — Malaga|2"
  ]
 }
