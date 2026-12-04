@@ -14166,6 +14166,14 @@
    "sha256": "cf00f9c89f7d3e512544b73fc9a8f58534df1818144af2a93b92ad3e11434ee5",
    "state": "delivered"
   },
+  "game|id:neom-sc-vs-al-kholood-20261204|1d079e338096": {
+   "created_utc": "2026-12-04T14:07:46+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:neom-sc-vs-al-kholood-20261204|bf8b64f75890": {
    "attempt_id": "83690697f7bb41d09e952fc080574980",
    "attempt_utc": "2026-12-04T12:59:51+00:00",
@@ -19518,6 +19526,19 @@
    "sha256": "46b5912c399b4b181cd285e5d54c89941e5af013027df1612efde690f1620b72",
    "state": "delivered"
   },
+  "game|id:toulouse-vs-paris-saint-germain-20261204|21365166207e": {
+   "attempt_id": "3261ed406ed04fcfb0f7a00dd1d7f622",
+   "attempt_utc": "2026-12-04T14:07:47+00:00",
+   "chars": 237,
+   "created_utc": "2026-12-04T14:07:46+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "28f86a6f0bf38434a4142d6118c0b2c947cfafa0cf8eb42ee0752d20dd4d1133",
+   "state": "in_flight"
+  },
   "game|id:trabzonspor-vs-eyupspor-20261122|1d7962611224": {
    "attempt_utc": "2026-11-22T15:28:33+00:00",
    "chars": 192,
@@ -21172,13 +21193,13 @@
  "health": {
   "reference": {
    "bsd_results": 207,
-   "eligible": 4148,
+   "eligible": 4151,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 403,
    "hypotheses": 21434,
-   "settled_bets": 3219,
+   "settled_bets": 3221,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 842,
+   "statuses": 839,
    "validation_state": "not_activated"
   }
  },
@@ -22153,7 +22174,8 @@
   "2026-12-04T12:50:00+00:00|Neom SC — Al Kholood|Over 2.5": true,
   "2026-12-04T13:22:48+00:00|Rayong — Sukhothai FC|Over 5": true,
   "2026-12-04T13:29:40+00:00|Al Khaleej Saihat — Al Ittihad (ksa)|Al Khaleej": true,
-  "2026-12-04T13:31:59+00:00|Energie Cottbus — Osnabruck|Energie Cottbus (0)": true
+  "2026-12-04T13:31:59+00:00|Energie Cottbus — Osnabruck|Energie Cottbus (0)": true,
+  "2026-12-04T13:56:13+00:00|Toulouse — Paris Saint Germain|Paris Saint Germain (-2.5)": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -26543,6 +26565,9 @@
   "item|id:tottenham-vs-ipswich-20261121|Half Time Total Goals|Over 1.5": {
    "at_utc": "2026-11-21T15:35:46+00:00"
   },
+  "item|id:toulouse-vs-paris-saint-germain-20261204|Asian Handicap|Paris Saint Germain (-2.5)": {
+   "at_utc": "2026-12-04T14:07:46+00:00"
+  },
   "item|id:trabzonspor-vs-eyupspor-20261122|Asian Total|Over 3.5": {
    "at_utc": "2026-11-22T15:28:33+00:00"
   },
@@ -26975,9 +27000,7 @@
   "Jogo aberto | Competição = liga & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Competição = liga & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Jogo aberto | Competição = liga & Ritmo indicado pelo bot = menos de 90 & Sinal anterior de outro tipo no mesmo jogo = sim": "promissora",
-  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = diferença de 2 ou mais golos": "promissora",
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos": "promissora",
-  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Minuto = 61 em diante": "promissora",
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte": "promissora",
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
@@ -27093,7 +27116,6 @@
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Parte do jogo = 2.ª parte & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
-  "Jogo aberto | Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos & Minuto = 61 em diante": "promissora",
   "Jogo aberto | Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
   "Jogo aberto | Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte": "promissora",
   "Jogo aberto | Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
@@ -29106,6 +29128,7 @@
   "2026-12-04T12:50:00+00:00|Neom SC — Al Kholood|Over 2.5",
   "2026-12-04T13:22:48+00:00|Rayong — Sukhothai FC|Over 5",
   "2026-12-04T13:29:40+00:00|Al Khaleej Saihat — Al Ittihad (ksa)|Al Khaleej",
-  "2026-12-04T13:31:59+00:00|Energie Cottbus — Osnabruck|Energie Cottbus (0)"
+  "2026-12-04T13:31:59+00:00|Energie Cottbus — Osnabruck|Energie Cottbus (0)",
+  "2026-12-04T13:56:13+00:00|Toulouse — Paris Saint Germain|Paris Saint Germain (-2.5)"
  ]
 }
