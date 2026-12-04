@@ -122,6 +122,7 @@ jobs:
         continue-on-error: true
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+          HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}   # reserva para os jogos que a BSD não tem (04/12/2026)
         run: python -u -m scangoal.drop_results
       - name: Report (fixed rules)
         if: ${{ !cancelled() }}
