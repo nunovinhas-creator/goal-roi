@@ -2991,12 +2991,17 @@
    "state": "delivered"
   },
   "game|id:al-khaleej-saihat-vs-al-ittihad-ksa-20261204|17fa51edf6d8": {
+   "attempt_id": "f605a2eda38f4ed0a9b2228359f79729",
+   "attempt_utc": "2026-12-04T13:39:37+00:00",
+   "chars": 220,
    "created_utc": "2026-12-04T13:39:35+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "07f115effee3767be9eef730a1feac7fe800b177c9af5bfdbbb7c893212b021b",
+   "state": "in_flight"
   },
   "game|id:al-muharraq-vs-fc-arkadag-20261125|bb284a3ba41e": {
    "attempt_id": "f9ede3f385654cc396fc5844d82dadf0",
@@ -8595,13 +8600,15 @@
    "attempt_utc": "2026-12-04T13:39:35+00:00",
    "chars": 223,
    "created_utc": "2026-12-04T13:39:35+00:00",
+   "done_utc": "2026-12-04T13:39:35+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "da94beaeed52e19501c6a20a48dd4d2a3aba6346ea2096c55bbca31e2345749e",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:england-u19-vs-austria-u19-20261117|b88c9a8ebde6": {
    "attempt_utc": "2026-11-17T13:47:02+00:00",
@@ -21155,7 +21162,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1333,
+  "delivered": 1334,
   "expired": 1,
   "uncertain": 8
  },
@@ -22143,6 +22150,7 @@
   "2026-12-04T12:44:04+00:00|Odisha FC — Bengaluru FC|Over 4": true,
   "2026-12-04T12:50:00+00:00|Neom SC — Al Kholood|Over 2.5": true,
   "2026-12-04T13:22:48+00:00|Rayong — Sukhothai FC|Over 5": true,
+  "2026-12-04T13:29:40+00:00|Al Khaleej Saihat — Al Ittihad (ksa)|Al Khaleej": true,
   "2026-12-04T13:31:59+00:00|Energie Cottbus — Osnabruck|Energie Cottbus (0)": true
  },
  "migrations": {
@@ -22842,6 +22850,9 @@
   },
   "item|id:al-khaleej-khor-fakkan-vs-al-jazira-uae-20261121|Asian Total|Over 3.5": {
    "at_utc": "2026-11-21T04:09:54+00:00"
+  },
+  "item|id:al-khaleej-saihat-vs-al-ittihad-ksa-20261204|1st Half - 1x2|Al Khaleej": {
+   "at_utc": "2026-12-04T13:39:35+00:00"
   },
   "item|id:al-muharraq-vs-fc-arkadag-20261125|Asian Total|Over 5": {
    "at_utc": "2026-11-25T17:24:06+00:00"
@@ -26775,7 +26786,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1645,
+ "sent_total": 1646,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -29092,6 +29103,7 @@
   "2026-12-04T12:44:04+00:00|Odisha FC — Bengaluru FC|Over 4",
   "2026-12-04T12:50:00+00:00|Neom SC — Al Kholood|Over 2.5",
   "2026-12-04T13:22:48+00:00|Rayong — Sukhothai FC|Over 5",
+  "2026-12-04T13:29:40+00:00|Al Khaleej Saihat — Al Ittihad (ksa)|Al Khaleej",
   "2026-12-04T13:31:59+00:00|Energie Cottbus — Osnabruck|Energie Cottbus (0)"
  ]
 }
