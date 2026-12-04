@@ -33,6 +33,19 @@ VARIANTS = {
     'V4': 'Antecedência: ≥ 6 h antes do início',
     'V5': 'Totais: só mercados de golos',
 }
+# Cortes exploratórios (descritivos, pedidos a 04/12): não entram nas decisões nem na correção de N_VAR.
+# Ver protocol/carteiras-cortes-2026-12-04.md. Nos mercados de golos, o resultado 0 da Polymarket é "Over".
+CUTS = {
+    'C1': 'Ao entrar a 1.ª carteira escolhida (mercado + direção)',
+    'C2': 'Ao entrar a 2.ª carteira escolhida diferente',
+    'C3': 'Ao entrar a 3.ª carteira escolhida diferente (sem limite de tempo)',
+    'O1': 'Golos: Over, 1.ª carteira',
+    'U1': 'Golos: Under, 1.ª carteira',
+    'O2': 'Golos: Over, 2.ª carteira',
+    'U2': 'Golos: Under, 2.ª carteira',
+    'M1': '1X2 (moneyline), 1.ª carteira',
+    'M2': '1X2 (moneyline), 2.ª carteira',
+}
 rng = np.random.default_rng(20261204)
 
 
@@ -61,6 +74,38 @@ def consensus(x):
     return pd.DataFrame(out) if out else x.iloc[0:0]
 
 
+def kth_wallet(x, k):
+    """Entrada da k-ésima carteira distinta por (mercado, direção) — o momento em que um seguidor a veria."""
+    u = x.sort_values('t').drop_duplicates(['c', 'd', 'w'])
+    return u.groupby(['c', 'd'], as_index=False).nth(k - 1)
+
+
+def score(sig):
+    for k, s in sig.items():
+        s = s[s.m10.notna() & s.m0.notna()].copy()
+        s['res'] = s.d * (s.cl - s.m10) - (s.p - s.m0).abs()
+        s['res_bruto'] = s.d * (s.cl - s.m10)
+        q = np.where(s.d > 0, s.m10, 1 - s.m10) + (s.p - s.m0).abs()
+        ok = (q > 0.02) & (q < 0.98)
+        win = np.where(s.d > 0, s.r0 == 1, s.r0 == 0)
+        s['roi'] = np.where(ok, np.where(win, 1 / np.clip(q, 0.02, 1) - 1, -1.0), np.nan)
+        s['acerto'] = np.where(ok, win.astype(float), np.nan)
+        s['var'] = k
+        sig[k] = s
+    return pd.concat(sig.values(), ignore_index=True)
+
+
+def cuts(day_trades):
+    x = day_trades
+    tot, ml = x[x.mt == 'totals'], x[x.mt == 'moneyline']
+    return score({
+        'C1': kth_wallet(x, 1), 'C2': kth_wallet(x, 2), 'C3': kth_wallet(x, 3),
+        'O1': kth_wallet(tot[tot.d > 0], 1), 'U1': kth_wallet(tot[tot.d < 0], 1),
+        'O2': kth_wallet(tot[tot.d > 0], 2), 'U2': kth_wallet(tot[tot.d < 0], 2),
+        'M1': kth_wallet(ml, 1), 'M2': kth_wallet(ml, 2),
+    })
+
+
 def signals(day_trades):
     x = day_trades
     sig = {
@@ -71,17 +116,7 @@ def signals(day_trades):
         'V4': first_per_md(x[(x.st - x.t) >= 6 * 3600]),
         'V5': first_per_md(x[x.mt == 'totals']),
     }
-    for k, s in sig.items():
-        s = s[s.m10.notna() & s.m0.notna()].copy()
-        s['res'] = s.d * (s.cl - s.m10) - (s.p - s.m0).abs()
-        s['res_bruto'] = s.d * (s.cl - s.m10)
-        q = np.where(s.d > 0, s.m10, 1 - s.m10) + (s.p - s.m0).abs()
-        ok = (q > 0.02) & (q < 0.98)
-        win = np.where(s.d > 0, s.r0 == 1, s.r0 == 0)
-        s['roi'] = np.where(ok, np.where(win, 1 / np.clip(q, 0.02, 1) - 1, -1.0), np.nan)
-        s['var'] = k
-        sig[k] = s
-    return pd.concat(sig.values(), ignore_index=True)
+    return score(sig)
 
 
 def stats(s, col='res', lo_q=Q):
@@ -182,7 +217,7 @@ def main():
     a = ap.parse_args()
     d = load(a.cache)
     days = sorted(x for x in d.day.unique() if x >= RETRO_START)
-    allsig, daily_sel = [], {}
+    allsig, allcut, daily_sel = [], [], {}
     for D in days:
         lo = (dt.date.fromisoformat(D) - dt.timedelta(days=FORM_DAYS)).isoformat()
         form = d[(d.day >= lo) & (d.day < D)]
@@ -193,6 +228,9 @@ def main():
             s = signals(x)
             s['dia'] = D
             allsig.append(s)
+            c = cuts(x)
+            c['dia'] = D
+            allcut.append(c)
     S = pd.concat(allsig, ignore_index=True) if allsig else pd.DataFrame(columns=['var', 'dia', 'ev', 'res'])
     out = {'gerado_em': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
            'protocolo_sha256': hashlib.sha256(Path(a.protocol).read_bytes()).hexdigest(),
@@ -215,6 +253,16 @@ def main():
             'historico_roi_info': stats(retro, 'roi'),
             'serie': serie[-120:],
         })
+    C = pd.concat(allcut, ignore_index=True) if allcut else pd.DataFrame(columns=['var', 'dia', 'ev', 'res'])
+    out['cortes_exploratorios'] = []
+    for k, desc in CUTS.items():
+        ck = C[C['var'] == k]
+        out['cortes_exploratorios'].append({
+            'id': k, 'descricao': desc,
+            'liquido': stats(ck, lo_q=2.5), 'bruto': stats(ck, 'res_bruto', lo_q=2.5),
+            'roi': stats(ck, 'roi', lo_q=2.5), 'acerto': stats(ck, 'acerto', lo_q=2.5),
+            'preco_medio': round(float(np.where(ck.d > 0, ck.m10, 1 - ck.m10).mean()), 3) if len(ck) else None,
+        })
     last_day = (dt.date.today()).isoformat()
     lo = (dt.date.today() - dt.timedelta(days=FORM_DAYS)).isoformat()
     sel_now = select(d[(d.day >= lo) & (d.day < last_day)])
@@ -223,6 +271,8 @@ def main():
     Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print(json.dumps([{k: v[k] for k in ('id', 'estado', 'prospetivo', 'historico_exploratorio', 'historico_bruto')}
                       for v in out['variantes']], ensure_ascii=False, indent=1))
+    for c in out['cortes_exploratorios']:
+        print(c['id'], c['descricao'], '| roi', c['roi'], '| acerto', c['acerto'].get('media_pp'), '| preço', c['preco_medio'])
     print('hoje:', len(out['hoje']), 'escolhidas hoje:', out['carteiras_escolhidas_hoje'])
 
 

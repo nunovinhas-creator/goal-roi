@@ -29,6 +29,9 @@
 <p class="muted">Todos os dias as carteiras são escolhidas só com os 75 dias anteriores e julgadas nos jogos desse dia. Cada variante simula entrar 10 min depois da carteira, a pagar meio spread. Decide só com jogos a partir de 04/12/2026: <b>passa</b> com 300 jogos e intervalo (corrigido para 6 testes) acima de zero; <b>rejeitada</b> aos 300 jogos sem passar, ou antes se aos 100 jogos estiver abaixo de −0,5 pp.</p>
 <div class="banner" id="dbanner">A carregar…</div>
 <div class="scroll"><table id="var"><thead><tr><th>Variante</th><th>Estado</th><th>Jogos (desde 04/12)</th><th>Resultado líquido</th><th>IC 99,2 %</th><th>Histórico 16/10–03/12 (exploratório): líquido · bruto</th></tr></thead><tbody></tbody></table></div>
+<h3>O que acerta mais? (cortes exploratórios)</h3>
+<p class="muted">Desde 16/10, mesmas regras do seguidor (entra 10 min depois e paga meio spread). Só descritivo: não decide nada. "2.ª carteira" = o momento em que uma segunda carteira escolhida diferente entra no mesmo lado do mesmo mercado. Acerto = % de apostas ganhas; com preço médio ~0,50 é preciso acertar mais de ~51 % para dar lucro.</p>
+<div class="scroll"><table id="cortes"><thead><tr><th>Corte</th><th>Apostas</th><th>Jogos</th><th>Acerto</th><th>Preço médio</th><th>ROI</th><th>IC 95 % do ROI</th><th>Líquido vs fecho</th></tr></thead><tbody></tbody></table></div>
 <h3>Jogos por começar com entradas das carteiras escolhidas</h3>
 <p class="muted">Só observação: nenhuma variante passou. Últimas 36 h, ordenado pelo número de carteiras no mesmo lado.</p>
 <div class="scroll"><table id="hoje"><thead><tr><th>Início (UTC)</th><th>Jogo</th><th>Mercado</th><th>Lado</th><th>Carteiras</th><th>USDC</th><th>Preço médio</th></tr></thead><tbody></tbody></table></div>
@@ -73,6 +76,13 @@ fetch(SRC_D + '?t=' + Date.now()).then(r => { if (!r.ok) throw new Error(r.statu
     `<td class="${EST[v.estado] || ''}">${esc(v.estado)}</td><td>${v.prospetivo.jogos} / 300</td><td>${f(v.prospetivo)}</td>` +
     `<td>${v.prospetivo.ic_pp ? '[' + v.prospetivo.ic_pp[0].toFixed(2) + '; ' + v.prospetivo.ic_pp[1].toFixed(2) + ']' : '—'}</td>` +
     `<td>${f(v.historico_exploratorio)} · ${f(v.historico_bruto)} <span class="muted">(${v.historico_exploratorio.jogos} jogos)</span></td></tr>`).join('');
+  const C = R.cortes_exploratorios || [];
+  const pc = v => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(1) + ' %';
+  document.querySelector('#cortes tbody').innerHTML = C.length ? C.map(c => `<tr><td><b>${c.id}</b> ${esc(c.descricao)}</td>` +
+    `<td>${c.roi.sinais || 0}</td><td>${c.roi.jogos || 0}</td><td>${c.acerto.media_pp != null ? c.acerto.media_pp.toFixed(1) + ' %' : '—'}</td>` +
+    `<td>${c.preco_medio != null ? c.preco_medio.toFixed(3) : '—'}</td><td class="${cls(c.roi.media_pp)}">${pc(c.roi.media_pp)}</td>` +
+    `<td>${c.roi.ic_pp ? '[' + c.roi.ic_pp[0].toFixed(1) + '; ' + c.roi.ic_pp[1].toFixed(1) + ']' : '—'}</td><td>${f(c.liquido)}</td></tr>`).join('')
+    : '<tr><td colspan="8" class="muted">ainda sem cortes publicados</td></tr>';
   const H = R.hoje || [];
   document.querySelector('#hoje tbody').innerHTML = H.length ? H.map(h => `<tr><td>${esc(h.inicio.replace('T', ' ').replace('Z', ''))}</td><td>${esc(h.jogo)}</td>` +
     `<td>${esc(h.mercado)}</td><td>${esc(h.lado)}</td><td>${h.carteiras}</td><td>${Math.round(h.usd).toLocaleString('pt-PT')}</td><td>${h.preco_medio.toFixed(3)}</td></tr>`).join('')
