@@ -2990,6 +2990,14 @@
    "sha256": "ce6c89a04b100d0d7ec9adaa073232cf078bec7df43d09094bb0ad59d7400850",
    "state": "delivered"
   },
+  "game|id:al-khaleej-saihat-vs-al-ittihad-ksa-20261204|17fa51edf6d8": {
+   "created_utc": "2026-12-04T13:39:35+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:al-muharraq-vs-fc-arkadag-20261125|bb284a3ba41e": {
    "attempt_id": "f9ede3f385654cc396fc5844d82dadf0",
    "attempt_utc": "2026-11-25T17:24:07+00:00",
@@ -8581,6 +8589,19 @@
    "kind": "hint",
    "sha256": "07c1e23b81e76b86b61a7789a3f98dc39e4abe3fcc1fa1834f512fed21f53688",
    "state": "delivered"
+  },
+  "game|id:energie-cottbus-vs-osnabruck-20261204|ee34315fe518": {
+   "attempt_id": "b5f06cd3dff04013aba91e579283721e",
+   "attempt_utc": "2026-12-04T13:39:35+00:00",
+   "chars": 223,
+   "created_utc": "2026-12-04T13:39:35+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "da94beaeed52e19501c6a20a48dd4d2a3aba6346ea2096c55bbca31e2345749e",
+   "state": "in_flight"
   },
   "game|id:england-u19-vs-austria-u19-20261117|b88c9a8ebde6": {
    "attempt_utc": "2026-11-17T13:47:02+00:00",
@@ -21142,13 +21163,13 @@
  "health": {
   "reference": {
    "bsd_results": 207,
-   "eligible": 4143,
+   "eligible": 4147,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 403,
    "hypotheses": 21423,
-   "settled_bets": 3218,
+   "settled_bets": 3219,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 843,
+   "statuses": 842,
    "validation_state": "not_activated"
   }
  },
@@ -22121,7 +22142,8 @@
   "2026-12-04T12:33:02+00:00|Dewa United FC — Madura United FC|Over 0.5": true,
   "2026-12-04T12:44:04+00:00|Odisha FC — Bengaluru FC|Over 4": true,
   "2026-12-04T12:50:00+00:00|Neom SC — Al Kholood|Over 2.5": true,
-  "2026-12-04T13:22:48+00:00|Rayong — Sukhothai FC|Over 5": true
+  "2026-12-04T13:22:48+00:00|Rayong — Sukhothai FC|Over 5": true,
+  "2026-12-04T13:31:59+00:00|Energie Cottbus — Osnabruck|Energie Cottbus (0)": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -22534,7 +22556,7 @@
   "Stake | Competição = liga & Dia = dia de semana & Hora (UTC) = tarde": 46,
   "Stake | Competição = liga & Dia = dia de semana & Mercado = golos (total asiático)": 45,
   "Stake | Competição = liga & Dia = dia de semana & Mercado = outros mercados": 72,
-  "Stake | Competição = liga & Dia = dia de semana & Momento do aviso = antes do início": 72,
+  "Stake | Competição = liga & Dia = dia de semana & Momento do aviso = antes do início": 73,
   "Stake | Competição = liga & Dia = dia de semana & Número de apostas = uma": 83,
   "Stake | Competição = liga & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": 52,
   "Stake | Competição = liga & Dia = dia de semana & Valor da aposta = menos de 10 mil $": 65,
@@ -22581,8 +22603,8 @@
   "Stake | Dia = dia de semana & Mercado = outros mercados & Momento do aviso = mais de 45 min depois do início": 24,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Número de apostas = uma": 77,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 59,
-  "Stake | Dia = dia de semana & Momento do aviso = antes do início": 86,
-  "Stake | Dia = dia de semana & Momento do aviso = antes do início & Número de apostas = uma": 74,
+  "Stake | Dia = dia de semana & Momento do aviso = antes do início": 87,
+  "Stake | Dia = dia de semana & Momento do aviso = antes do início & Número de apostas = uma": 75,
   "Stake | Dia = dia de semana & Momento do aviso = antes do início & Valor da aposta = menos de 10 mil $": 39,
   "Stake | Dia = dia de semana & Número de apostas = uma": 99,
   "Stake | Dia = dia de semana & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não": 63,
@@ -24071,6 +24093,9 @@
   },
   "item|id:eldense-vs-girona-20261128|Asian Total|Over 5": {
    "at_utc": "2026-11-28T16:49:51+00:00"
+  },
+  "item|id:energie-cottbus-vs-osnabruck-20261204|Asian Handicap|Energie Cottbus (0)": {
+   "at_utc": "2026-12-04T13:39:35+00:00"
   },
   "item|id:england-u19-vs-austria-u19-20261117|1X2|1": {
    "at_utc": "2026-11-17T13:47:02+00:00"
@@ -26934,6 +26959,7 @@
   "Jogo aberto | Competição = liga & Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Ritmo indicado pelo bot = menos de 90": "promissora",
+  "Jogo aberto | Competição = liga & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Competição = liga & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Jogo aberto | Competição = liga & Ritmo indicado pelo bot = menos de 90 & Sinal anterior de outro tipo no mesmo jogo = sim": "promissora",
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = diferença de 2 ou mais golos": "promissora",
@@ -26980,8 +27006,6 @@
   "Jogo aberto | Dia = dia de semana & Faixa de odd = odd 1,50 a 2,00 & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Dia = dia de semana & Faixa de odd = odd até 1,50": "abandonada",
   "Jogo aberto | Dia = dia de semana & Golos em falta para ganhar = até 1 golo & Minuto = 61 em diante": "abandonada",
-  "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
-  "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
   "Jogo aberto | Dia = dia de semana & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Dia = dia de semana & Minuto = 61 em diante & Ritmo indicado pelo bot = menos de 90": "abandonada",
   "Jogo aberto | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
@@ -29067,6 +29091,7 @@
   "2026-12-04T12:33:02+00:00|Dewa United FC — Madura United FC|Over 0.5",
   "2026-12-04T12:44:04+00:00|Odisha FC — Bengaluru FC|Over 4",
   "2026-12-04T12:50:00+00:00|Neom SC — Al Kholood|Over 2.5",
-  "2026-12-04T13:22:48+00:00|Rayong — Sukhothai FC|Over 5"
+  "2026-12-04T13:22:48+00:00|Rayong — Sukhothai FC|Over 5",
+  "2026-12-04T13:31:59+00:00|Energie Cottbus — Osnabruck|Energie Cottbus (0)"
  ]
 }
