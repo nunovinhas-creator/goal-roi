@@ -18391,13 +18391,15 @@
    "attempt_utc": "2026-12-04T19:41:24+00:00",
    "chars": 200,
    "created_utc": "2026-12-04T19:41:24+00:00",
+   "done_utc": "2026-12-04T19:41:24+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "f28b9abd76201a28db72d53ffda4b6058e1060f298f42339f3720a07a543de44",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:scr-altach-vs-salzburg-20261204|d1b732699ae8": {
    "attempt_id": "d51a5f897c594427b8e644fac2b5e7d2",
@@ -19982,12 +19984,17 @@
    "state": "delivered"
   },
   "game|id:toulouse-vs-paris-saint-germain-20261204|a48d2b5d9520": {
+   "attempt_id": "7f1f6435f3524dc4b0e33c220fb6b22e",
+   "attempt_utc": "2026-12-04T19:41:26+00:00",
+   "chars": 241,
    "created_utc": "2026-12-04T19:41:24+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "a34cbf2e406466f989c9cf1adf3c9950e4a44caa75ecfd53408a4fdea4b60d12",
+   "state": "in_flight"
   },
   "game|id:toulouse-vs-paris-saint-germain-20261204|eee482a658a3": {
    "attempt_id": "6d9f32c8b4c845de803bbf6197dfb60d",
@@ -21680,7 +21687,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1367,
+  "delivered": 1368,
   "expired": 1,
   "uncertain": 9
  },
@@ -22708,6 +22715,7 @@
   "2026-12-04T18:58:32+00:00|Bologna — Roma|Under 2.5": true,
   "2026-12-04T19:05:04+00:00|Sheff United — West Ham|Under 2.5": true,
   "2026-12-04T19:08:12+00:00|Alaves — Rcd Espanyol|AH1(-0.5)": true,
+  "2026-12-04T19:34:58+00:00|Toulouse — Paris Saint Germain|Over 1.5": true,
   "2026-12-04T19:38:29+00:00|SCR Altach — Salzburg|Over 6.5": true
  },
  "migrations": {
@@ -23121,7 +23129,7 @@
   "Stake | Competição = liga & Dia = dia de semana & Hora (UTC) = tarde": 46,
   "Stake | Competição = liga & Dia = dia de semana & Mercado = golos (total asiático)": 45,
   "Stake | Competição = liga & Dia = dia de semana & Mercado = outros mercados": 73,
-  "Stake | Competição = liga & Dia = dia de semana & Momento do aviso = antes do início": 74,
+  "Stake | Competição = liga & Dia = dia de semana & Momento do aviso = antes do início": 75,
   "Stake | Competição = liga & Dia = dia de semana & Número de apostas = uma": 83,
   "Stake | Competição = liga & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": 52,
   "Stake | Competição = liga & Dia = dia de semana & Valor da aposta = menos de 10 mil $": 67,
@@ -23165,12 +23173,12 @@
   "Stake | Dia = dia de semana & Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não": 34,
   "Stake | Dia = dia de semana & Mercado = golos (total asiático) & Valor da aposta = menos de 10 mil $": 36,
   "Stake | Dia = dia de semana & Mercado = outros mercados": 87,
-  "Stake | Dia = dia de semana & Mercado = outros mercados & Momento do aviso = antes do início": 61,
+  "Stake | Dia = dia de semana & Mercado = outros mercados & Momento do aviso = antes do início": 62,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Momento do aviso = mais de 45 min depois do início": 24,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Número de apostas = uma": 77,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 60,
-  "Stake | Dia = dia de semana & Momento do aviso = antes do início": 88,
-  "Stake | Dia = dia de semana & Momento do aviso = antes do início & Número de apostas = uma": 76,
+  "Stake | Dia = dia de semana & Momento do aviso = antes do início": 89,
+  "Stake | Dia = dia de semana & Momento do aviso = antes do início & Número de apostas = uma": 77,
   "Stake | Dia = dia de semana & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = sim": 38,
   "Stake | Dia = dia de semana & Momento do aviso = antes do início & Valor da aposta = menos de 10 mil $": 41,
   "Stake | Dia = dia de semana & Número de apostas = uma": 99,
@@ -27202,6 +27210,9 @@
   "item|id:tottenham-vs-ipswich-20261121|Half Time Total Goals|Over 1.5": {
    "at_utc": "2026-11-21T15:35:46+00:00"
   },
+  "item|id:toulouse-vs-paris-saint-germain-20261204|1st Half - Asian Total|Over 1.5": {
+   "at_utc": "2026-12-04T19:41:24+00:00"
+  },
   "item|id:toulouse-vs-paris-saint-germain-20261204|Asian Handicap|Paris Saint Germain (-2.5)": {
    "at_utc": "2026-12-04T14:07:46+00:00"
   },
@@ -27462,7 +27473,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1679,
+ "sent_total": 1680,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -29823,6 +29834,7 @@
   "2026-12-04T18:58:32+00:00|Bologna — Roma|Under 2.5",
   "2026-12-04T19:05:04+00:00|Sheff United — West Ham|Under 2.5",
   "2026-12-04T19:08:12+00:00|Alaves — Rcd Espanyol|AH1(-0.5)",
+  "2026-12-04T19:34:58+00:00|Toulouse — Paris Saint Germain|Over 1.5",
   "2026-12-04T19:38:29+00:00|SCR Altach — Salzburg|Over 6.5"
  ]
 }
