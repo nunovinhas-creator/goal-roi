@@ -4921,13 +4921,15 @@
    "attempt_utc": "2026-12-04T20:27:23+00:00",
    "chars": 229,
    "created_utc": "2026-12-04T20:27:23+00:00",
+   "done_utc": "2026-12-04T20:27:23+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "d71b1b13dcf8c0fa82abbac5f8a29c4dc3eb0cbdee1bb6351185387b61b016c3",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:bayswater-city-vs-sydney-united-20261128|83fe149d58e0": {
    "attempt_id": "99d5b13003c94d5da117648d1e731303",
@@ -10362,12 +10364,17 @@
    "state": "delivered"
   },
   "game|id:grenoble-vs-guingamp-20261204|a020a873a255": {
+   "attempt_id": "70c9cdc38e544cfe9fc691a655705f02",
+   "attempt_utc": "2026-12-04T20:27:24+00:00",
+   "chars": 187,
    "created_utc": "2026-12-04T20:27:23+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "8c3f93eb304e0df543fb47d238c65297c97f6b984c82474f8ca8ea527d1fc955",
+   "state": "in_flight"
   },
   "game|id:groningen-vs-sc-heerenveen-20261121|4daaac9a0c99": {
    "attempt_utc": "2026-11-21T07:10:59+00:00",
@@ -21830,7 +21837,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1377,
+  "delivered": 1378,
   "expired": 1,
   "uncertain": 9
  },
@@ -22868,6 +22875,7 @@
   "2026-12-04T20:14:54+00:00|Annecy — Laval|Over 4": true,
   "2026-12-04T20:18:05+00:00|Montpellier — Nantes|Over 2.75": true,
   "2026-12-04T20:18:53+00:00|MVV Maastricht — Dordrecht|Over 3": true,
+  "2026-12-04T20:19:32+00:00|Grenoble — Guingamp|Over 4": true,
   "2026-12-04T20:21:41+00:00|Bayern Munchen — Paderborn|Over 0.5": true
  },
  "migrations": {
@@ -25241,6 +25249,9 @@
   },
   "item|id:gremio-vs-mirassol-20261203|Asian Total|Over 2.75": {
    "at_utc": "2026-12-02T14:06:06+00:00"
+  },
+  "item|id:grenoble-vs-guingamp-20261204|Asian Total|Over 4": {
+   "at_utc": "2026-12-04T20:27:23+00:00"
   },
   "item|id:groningen-vs-sc-heerenveen-20261121|Asian Total|Over 3": {
    "at_utc": "2026-11-21T07:10:59+00:00"
@@ -27653,7 +27664,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1689,
+ "sent_total": 1690,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -30028,6 +30039,7 @@
   "2026-12-04T20:14:54+00:00|Annecy — Laval|Over 4",
   "2026-12-04T20:18:05+00:00|Montpellier — Nantes|Over 2.75",
   "2026-12-04T20:18:53+00:00|MVV Maastricht — Dordrecht|Over 3",
+  "2026-12-04T20:19:32+00:00|Grenoble — Guingamp|Over 4",
   "2026-12-04T20:21:41+00:00|Bayern Munchen — Paderborn|Over 0.5"
  ]
 }
