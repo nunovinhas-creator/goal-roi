@@ -8,7 +8,7 @@ Teste histórico (`claude/overs-condicoes-2026-12-03.md` no projeto): 354 condi�
 ## Regra (fixa)
 - Ligas domésticas cobertas pela BSD e pelos ratings Elo (lista em `scripts/overs_favorito.py`).
 - |Elo casa − Elo fora| > 150 (Elo do clubelo a 01/09/2026, atualizado com resultados BSD pela fórmula do clubelo: K = 20, margem de golos, vantagem de casa 65).
-- Odd de consenso BSD do Over 2,5 entre 1,70 e 1,90 no momento em que o jogo entra na lista (até 48 h antes).
+- Odd de consenso BSD do Over 2,5 entre 1,70 e 1,90 no momento em que o jogo entra na lista (até 96 h antes; janela alargada de 48 h a 03/12/2026 15:30, antes de qualquer jogo liquidado).
 - Um registo por jogo, com a odd do momento em que entra; a odd de fecho é guardada para o CLV.
 
 ## Medida e decisão

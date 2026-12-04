@@ -27,6 +27,7 @@ ELO_URL = 'https://raw.githubusercontent.com/xgabora/Club-Football-Match-Data-20
 SEED_DATE = '2026-09-01'
 ELO_MIN_DIFF = 150
 ODD_LO, ODD_HI = 1.70, 1.90
+HORIZON_H = 96      # janela de jogos mostrados (horas)
 ODD_MIN = 1.74          # 1 / 0,576 (acerto no teste histórico)
 HIST_HIT = 57.6
 K, HFA = 20.0, 65.0
@@ -108,6 +109,7 @@ SUFFIX = {'united', 'hotspur', 'county', 'city', 'albion', 'town', 'athletic', '
 RESERVE = {'b', 'ii', 'u19', 'u21', 'u23', '2', 'reserves', 'women', 'w', 'castilla', 'fortuna', 'jong', 'promesas',
            'mestalla', 'madrileno', 'atletic', 'primavera'}
 UNMATCHED = {}
+CUPS = []
 DESIG = {'fc', 'cf', 'sc', 'ac', 'afc', 'fk', 'sv', 'sk', 'cd', 'ud', 'sd', 'rc', 'ss', 'as', 'us', 'vfl', 'vfb', 'tsg',
          'bk', 'if', 'ik', 'aik', 'kv', 'krc', 'rsc', 'cs', 'ca', 'cp', 'rcd', 'club', 'de', 'calcio', '1', 'f', 'c'}
 
@@ -311,18 +313,21 @@ def main():
         day += dt.timedelta(days=1)
     state['ate'] = now.date().isoformat()
     elo = state['elo']
-    # 2) jogos das próximas 48 h nas ligas cobertas
-    upcoming = bsd.events(date_from=now.date().isoformat(), date_to=(now + dt.timedelta(days=2)).date().isoformat())
+    # 2) jogos das próximas HORIZON_H horas nas ligas cobertas
+    upcoming = bsd.events(date_from=now.date().isoformat(), date_to=(now + dt.timedelta(hours=HORIZON_H)).date().isoformat())
     lista, sem_elo, candidatos = [], 0, 0
     reg = {r['event_id']: r for r in state['registo']}
     for e in upcoming:
         if e.get('league_id') not in LEAGUES or e.get('status') not in ('notstarted', None):
             continue
+        if str(e.get('stage') or 'regular-season') != 'regular-season':
+            CUPS.append((e.get('league_id'), e.get('stage'), e.get('home_team'), e.get('away_team')))
+            continue
         try:
             ko = dt.datetime.fromisoformat(str(e['event_date']).replace('Z', '+00:00'))
         except Exception:
             continue
-        if ko <= now or ko > now + dt.timedelta(hours=48):
+        if ko <= now or ko > now + dt.timedelta(hours=HORIZON_H):
             continue
         cty, lname = LEAGUES[e['league_id']]
         ch, ca = find(e.get('home_team'), cty), find(e.get('away_team'), cty)
@@ -335,7 +340,7 @@ def main():
         candidatos += 1
         o = over_odds(bsd, e['id'])
         odd = o and o.get('decimal_odds')
-        row = {'event_id': e['id'], 'jogo': f"{e.get('home_team')} — {e.get('away_team')}", 'liga': lname, 'pais': cty,
+        row = {'event_id': e['id'], 'league_id': e.get('league_id'), 'fase': e.get('stage'), 'jogo': f"{e.get('home_team')} — {e.get('away_team')}", 'liga': lname, 'pais': cty,
                'inicio': ko.strftime('%Y-%m-%dT%H:%MZ'), 'elo_casa': round(elo[ch]), 'elo_fora': round(elo[ca]),
                'dif_elo': round(diff), 'favorito': e.get('home_team') if diff > 0 else e.get('away_team'),
                'odd_over25': odd, 'casas': o and o.get('bookmaker_count'), 'movimento': o and o.get('movement'),
@@ -373,12 +378,13 @@ def main():
     out = {'gerado_em': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'condicao': {
         'dif_elo_min': ELO_MIN_DIFF, 'odd_min': ODD_LO, 'odd_max': ODD_HI, 'odd_minima_lucro': ODD_MIN,
         'acerto_historico': HIST_HIT, 'roi_historico_teste': 5.4, 'jogos_historico_teste': 1240},
-        'proximas_48h': lista, 'jogos_sem_elo': sem_elo, 'candidatos_elo': candidatos,
+        'proximas_48h': lista, 'janela_horas': HORIZON_H, 'jogos_sem_elo': sem_elo, 'candidatos_elo': candidatos,
         'registo': state['registo'][-200:], 'resultado': stats(state['registo']), 'pedidos_bsd': bsd.n}
     Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print(json.dumps({k: out[k] for k in ('jogos_sem_elo', 'candidatos_elo', 'resultado', 'pedidos_bsd')}, ensure_ascii=False))
     um = sorted(UNMATCHED.items(), key=lambda x: -x[1])
     out_diag = {'equipas_sem_correspondencia': len(um), 'exemplos': um[:40]}
+    print('fora (não é fase regular):', CUPS[:20])
     print('diagnostico', json.dumps(out_diag, ensure_ascii=False))
     print('cumprem:', [(r['jogo'], r['odd_over25'], r['dif_elo']) for r in lista if r['cumpre']])
     print('outros favoritos fortes:', [(r['jogo'], r['odd_over25']) for r in lista if not r['cumpre']][:15])
