@@ -144,7 +144,68 @@ class Results(unittest.TestCase):
         self.assertIsNone(dr.match(target, [ev, dict(ev, id=9)], {}))
 
     def test_run_without_key_does_nothing(self):
-        self.assertIsNone(dr.run(token=''))
+        self.assertIsNone(dr.run(token='', hl_token=''))
+
+    def _rows(self):
+        # dois jogos P5 (Over 2.5) em dias diferentes, já terminados
+        out = []
+        for i, (teams, day) in enumerate((('Velho FC – Antigo FC', 1), ('Novo FC – Recente FC', 3))):
+            sent = datetime(2026, 12, day, 10, 0, tzinfo=timezone.utc)
+            out.append({'message_id': 900 + i, 'date_utc': sent.isoformat(), 'collected_at_utc': sent.isoformat(),
+                        'text': msg('Total over 2.5 — odds 2.10 → 1.85 (−12%)', teams=teams, wait='1 h')})
+        return out
+
+    def _ev(self, i, home, away, day, h=2, a=1):
+        return {'id': i, 'home_team': {'name': home}, 'away_team': {'name': away}, 'status': 'finished',
+                'event_date': datetime(2026, 12, day, 11, 0, tzinfo=timezone.utc).isoformat(), 'home_score': h, 'away_score': a}
+
+    def test_reads_oldest_day_first_and_resumes_offset(self):
+        import tempfile
+        from unittest import mock
+        now = datetime(2026, 12, 4, 8, 0, tzinfo=timezone.utc)
+        filler = [self._ev(100 + i, 'X%d' % i, 'Y%d' % i, 1) for i in range(3)]
+        pages = {('2026-12-01', 0): (filler, True), ('2026-12-01', 3): ([self._ev(1, 'Velho FC', 'Antigo FC', 1)], False),
+                 ('2026-12-03', 0): ([self._ev(2, 'Novo FC', 'Recente FC', 3, 0, 0)], False)}
+        calls = []
+        def fetch(url, token):
+            from urllib.parse import urlparse, parse_qs
+            q = parse_qs(urlparse(url).query)
+            key = (q['date_from'][0], int(q['offset'][0]))
+            calls.append(key)
+            events, more = pages[key]
+            return {'results': events, 'next': 'x' if more else None}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(dr, 'data_dir', lambda: __import__('pathlib').Path(tmp)), \
+                mock.patch.object(dr, 'MAX_REQUESTS', 1), mock.patch.object(dr.bsd, 'load_aliases', lambda: {}):
+            s1 = dr.run(fetch=fetch, now=now, token='k', hl_token='', rows=self._rows())
+            self.assertEqual(calls, [('2026-12-01', 0)])                  # começa pelo dia mais antigo
+            self.assertEqual(s1['scan']['2026-12-01']['offset'], 3)
+            s2 = dr.run(fetch=fetch, now=now + timedelta(hours=1), token='k', hl_token='', rows=self._rows())
+            self.assertEqual(calls[-1], ('2026-12-01', 3))                # continua onde parou
+            self.assertEqual(len(s2['results']), 1)
+            s3 = dr.run(fetch=fetch, now=now + timedelta(hours=2), token='k', hl_token='', rows=self._rows())
+            self.assertEqual(calls[-1], ('2026-12-03', 0))
+            self.assertEqual(len(s3['results']), 2)
+            self.assertEqual(s3['stats']['still_pending'], 0)
+
+    def test_highlightly_only_after_full_bsd_day(self):
+        import tempfile
+        from unittest import mock
+        now = datetime(2026, 12, 4, 8, 0, tzinfo=timezone.utc)
+        rows = self._rows()[:1]
+        bsd_fetch = lambda url, token: {'results': [], 'next': None}
+        hl_calls = []
+        def hl_fetch(params, token):
+            hl_calls.append(params['date'])
+            m = {'id': 55, 'date': '2026-12-01T11:00:00Z', 'homeTeam': {'name': 'Velho FC'}, 'awayTeam': {'name': 'Antigo FC'},
+                 'state': {'description': 'Finished', 'score': {'current': '1 - 3'}}}
+            return {'data': [m], 'pagination': {'totalCount': 1}}, 90
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(dr, 'data_dir', lambda: __import__('pathlib').Path(tmp)), \
+                mock.patch.object(dr.bsd, 'load_aliases', lambda: {}):
+            s = dr.run(fetch=bsd_fetch, now=now, token='k', hl_token='h', rows=rows, hl_fetch=hl_fetch)
+        self.assertEqual(hl_calls, ['2026-12-01'])
+        res = next(iter(s['results'].values()))
+        self.assertEqual((res['ft'], res['source']), ([1, 3], 'Highlightly'))
+        self.assertEqual(dp.settle({'market': 'total', 'side': 'over', 'line': '2.5', 'odds': '1.85'}, res['ft']), 0.85)
 
 
 if __name__ == '__main__':

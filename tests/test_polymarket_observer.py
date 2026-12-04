@@ -910,12 +910,13 @@ class ProductionIsolation(unittest.TestCase):
     def test_production_workflow_untouched(self):
         self.assertNotIn(self.MARKER, self.original)
         self.assertNotIn('polymarket', self.original.lower())
-        # 30/11/2026 (noite): passo 'Results for dropping odds' (drop_results). Pins anteriores:
+        # 04/12/2026: HIGHLIGHTLY_KEY no passo 'Results for dropping odds' (reserva da BSD). Pins anteriores:
+        # b258cb3bbfca281128941ee7e71ea5089b647aad3a4c9bd6467ba6b573824ff1 (30/11, passo drop_results),
         # 4ef70a8e6095b7dd0a6131ff5901432ecf5ef11ced80814c754f0cfdd32a99f0 (GOAL_ROI_BRAIN_GENERATOR/HINTS),
         # e1a6e5c4e00e6274581fea425e59eb2b14f3b6639e647de589c7bb5fde36287c (PR #116),
         # a91ece0e0090ec858928bb16636a7bdacb9a2bc72535fabd4039d6278d7d957c
         self.assertEqual(hashlib.sha256(self.original.encode()).hexdigest(),
-                         'b258cb3bbfca281128941ee7e71ea5089b647aad3a4c9bd6467ba6b573824ff1')
+                         '9b736edb4a91d25f9b4ea1de0d45ab72309072190ed6520bb513400bcad6e6e7')
 
     def test_patch_only_adds_gated_bounded_non_blocking_steps(self):
         blocks, names = self.blocks(self.patched)
