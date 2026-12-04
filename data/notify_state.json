@@ -5704,12 +5704,17 @@
    "state": "delivered"
   },
   "game|id:boulogne-vs-pau-20261204|ea6778242095": {
+   "attempt_id": "ca297c7321874929994d2408b88b2826",
+   "attempt_utc": "2026-12-04T16:48:07+00:00",
+   "chars": 176,
    "created_utc": "2026-12-04T16:48:00+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "86fd3d98a6ec16a69503d74ea559ee9e3529729a091409de9d6a879cd6d73a84",
+   "state": "in_flight"
   },
   "game|id:bournemouth-vs-brighton-20261202|08888d284971": {
    "attempt_id": "618ef79f0a584910aa683e17dcaec0e5",
@@ -16100,13 +16105,15 @@
    "attempt_utc": "2026-12-04T16:48:00+00:00",
    "chars": 202,
    "created_utc": "2026-12-04T16:48:00+00:00",
+   "done_utc": "2026-12-04T16:48:00+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "5ef536d97a828820d3cef79ee9c5599cae4ed887dce8fa4b85fbd197e1ba8d19",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:plymouth-vs-bromley-20261201|0d20c0b16cc8": {
    "attempt_id": "6b274b7ab1c847b7a187949657ce1f92",
@@ -21425,7 +21432,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1351,
+  "delivered": 1352,
   "expired": 1,
   "uncertain": 8
  },
@@ -22435,6 +22442,7 @@
   "2026-12-04T15:33:29+00:00|SCR Altach — Salzburg|RB Salzburg (-1)": true,
   "2026-12-04T16:27:45+00:00|Zira Fk — Sabah Baku|Draw": true,
   "2026-12-04T16:30:53+00:00|Tottenham — Arsenal|2": true,
+  "2026-12-04T16:38:00+00:00|Boulogne — Pau|Boulogne": true,
   "2026-12-04T16:40:50+00:00|Pisa — Sampdoria|X": true
  },
  "migrations": {
@@ -22842,7 +22850,7 @@
   "Polymarket | Sinal anterior de outro tipo no mesmo jogo = não": 121,
   "Polymarket | Valor da aposta = 10 mil $ ou mais": 94,
   "Stake | Competição = liga & Dia = dia de semana": 104,
-  "Stake | Competição = liga & Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 47,
+  "Stake | Competição = liga & Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 48,
   "Stake | Competição = liga & Dia = dia de semana & Golos até ao sinal = 1 ou 2": 43,
   "Stake | Competição = liga & Dia = dia de semana & Hora (UTC) = manhã": 26,
   "Stake | Competição = liga & Dia = dia de semana & Hora (UTC) = tarde": 46,
@@ -22881,7 +22889,7 @@
   "Stake | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": 85,
   "Stake | Dia = dia de semana": 115,
   "Stake | Dia = dia de semana & Faixa de odd = odd 1,50 a 2,00 & Número de apostas = uma": 40,
-  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 60,
+  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 61,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 42,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 39,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 41,
@@ -23754,6 +23762,9 @@
   },
   "item|id:botafogo-vs-bahia-20261129|Asian Total|Over 3": {
    "at_utc": "2026-11-29T01:42:31+00:00"
+  },
+  "item|id:boulogne-vs-pau-20261204|1x2|Boulogne": {
+   "at_utc": "2026-12-04T16:48:00+00:00"
   },
   "item|id:bournemouth-vs-brighton-20261202|Asian Total|Under 2.5": {
    "at_utc": "2026-12-02T19:49:58+00:00"
@@ -27135,7 +27146,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1663,
+ "sent_total": 1664,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -29474,6 +29485,7 @@
   "2026-12-04T15:33:29+00:00|SCR Altach — Salzburg|RB Salzburg (-1)",
   "2026-12-04T16:27:45+00:00|Zira Fk — Sabah Baku|Draw",
   "2026-12-04T16:30:53+00:00|Tottenham — Arsenal|2",
+  "2026-12-04T16:38:00+00:00|Boulogne — Pau|Boulogne",
   "2026-12-04T16:40:50+00:00|Pisa — Sampdoria|X"
  ]
 }
