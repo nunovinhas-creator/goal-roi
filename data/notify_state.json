@@ -5453,6 +5453,19 @@
    "sha256": "487fd00503603760bb30de92334709cfd5d6edcd3635a3a101f0b5ef55d7ead0",
    "state": "delivered"
   },
+  "game|id:bologna-vs-roma-20261204|14039b95c305": {
+   "attempt_id": "f403a46ccb0c436dbfac8bc21db9c825",
+   "attempt_utc": "2026-12-04T19:02:00+00:00",
+   "chars": 194,
+   "created_utc": "2026-12-04T19:02:00+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "3371485151d84e2fcf16d5cf42d30d8e9ac6262f0ac2f049530136a1f8e2ff1e",
+   "state": "in_flight"
+  },
   "game|id:bologna-vs-roma-20261204|2325306e0b3d": {
    "attempt_id": "08e07c50b3244d148733a49a864b16b0",
    "attempt_utc": "2026-12-04T17:01:23+00:00",
@@ -16192,6 +16205,14 @@
    "sha256": "5348df4f29da2b9ba8065cff5979eb0e7cd2710a14651d719bf206a21ca9347d",
    "state": "delivered"
   },
+  "game|id:pisa-vs-sampdoria-20261204|38966b50fbde": {
+   "created_utc": "2026-12-04T19:02:00+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:pisa-vs-sampdoria-20261204|9502299785a5": {
    "attempt_id": "16e2ab9381354e5baba32ecf904dd325",
    "attempt_utc": "2026-12-04T09:06:06+00:00",
@@ -18340,6 +18361,14 @@
    "kind": "hint",
    "sha256": "68db3b8abe58655fea3e3c4a22010bd55e1535fd3f296041dde6f43b5fec2133",
    "state": "delivered"
+  },
+  "game|id:scr-altach-vs-salzburg-20261204|d1b732699ae8": {
+   "created_utc": "2026-12-04T19:02:00+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:seattle-sounders-vs-salt-lake-20261120|0b540b418451": {
    "attempt_utc": "2026-11-20T02:58:18+00:00",
@@ -21592,13 +21621,13 @@
  "health": {
   "reference": {
    "bsd_results": 208,
-   "eligible": 4222,
+   "eligible": 4229,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 403,
    "hypotheses": 21589,
-   "settled_bets": 3247,
+   "settled_bets": 3249,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 844,
+   "statuses": 842,
    "validation_state": "not_activated"
   }
  },
@@ -22606,7 +22635,8 @@
   "2026-12-04T18:14:32+00:00|Toulouse — Paris Saint Germain|Over 3.5": true,
   "2026-12-04T18:27:41+00:00|Oss — Almere|2": true,
   "2026-12-04T18:43:11+00:00|Galatasaray — Caykur Rizespor|Over 5.5": true,
-  "2026-12-04T18:52:03+00:00|Galatasaray — Caykur Rizespor|Under 5.5": true
+  "2026-12-04T18:52:03+00:00|Galatasaray — Caykur Rizespor|Under 5.5": true,
+  "2026-12-04T18:58:32+00:00|Bologna — Roma|Under 2.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -23883,6 +23913,9 @@
   },
   "item|id:bologna-vs-roma-20261204|Asian Handicap|Bologna (0)": {
    "at_utc": "2026-12-04T15:31:57+00:00"
+  },
+  "item|id:bologna-vs-roma-20261204|Asian Total|Under 2.5": {
+   "at_utc": "2026-12-04T19:02:00+00:00"
   },
   "item|id:bologna-vs-roma-20261204|Polymarket|AH2(-0.5)": {
    "at_utc": "2026-12-04T15:12:12+00:00"
@@ -27880,10 +27913,8 @@
   "Polymarket | Mercado = golos (mais/menos) & Quota de mercado = 80 % ou mais & Valor da aposta = menos de 10 mil $": "abandonada",
   "Polymarket | Mercado = golos (mais/menos) & Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Mercado = golos (mais/menos) & Quota de mercado = menos de 80 % & Valor da aposta = menos de 10 mil $": "promissora",
-  "Polymarket | Mercado = outro mercado & Momento = antes do jogo": "abandonada",
   "Polymarket | Mercado = outro mercado & Momento = antes do jogo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Polymarket | Mercado = outro mercado & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
-  "Polymarket | Mercado = outro mercado & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Mercado = outro mercado & Número de apostas = uma & Quota de mercado = menos de 80 %": "abandonada",
   "Polymarket | Mercado = outro mercado & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Mercado = outro mercado & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -29695,6 +29726,7 @@
   "2026-12-04T18:14:32+00:00|Toulouse — Paris Saint Germain|Over 3.5",
   "2026-12-04T18:27:41+00:00|Oss — Almere|2",
   "2026-12-04T18:43:11+00:00|Galatasaray — Caykur Rizespor|Over 5.5",
-  "2026-12-04T18:52:03+00:00|Galatasaray — Caykur Rizespor|Under 5.5"
+  "2026-12-04T18:52:03+00:00|Galatasaray — Caykur Rizespor|Under 5.5",
+  "2026-12-04T18:58:32+00:00|Bologna — Roma|Under 2.5"
  ]
 }
