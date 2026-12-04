@@ -7406,6 +7406,19 @@
    "sha256": "9703d3da7d352bd5b174ee152ccf96b25a6a3813f3a6f7b4b2ffea4f6054a489",
    "state": "delivered"
   },
+  "game|id:club-brugge-vs-sk-beveren-20261204|26c5f505e583": {
+   "attempt_id": "f4c5ac9cf5df442e9f46de636b7dc7ed",
+   "attempt_utc": "2026-12-04T21:02:58+00:00",
+   "chars": 189,
+   "created_utc": "2026-12-04T21:02:57+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "a33ea0d1f4f57b5a6c7bbe910c864448511edc0839b3e83814e7a52245c80450",
+   "state": "in_flight"
+  },
   "game|id:club-nacional-asuncion-vs-rubio-nu-20261127|dceb53c6853a": {
    "attempt_id": "e068ed0bf2cb48f3a3f91e15fadaacdd",
    "attempt_utc": "2026-11-27T21:47:44+00:00",
@@ -21907,13 +21920,13 @@
  "health": {
   "reference": {
    "bsd_results": 211,
-   "eligible": 4264,
+   "eligible": 4265,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 403,
    "hypotheses": 21678,
-   "settled_bets": 3270,
+   "settled_bets": 3278,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 844,
+   "statuses": 842,
    "validation_state": "not_activated"
   }
  },
@@ -22941,7 +22954,8 @@
   "2026-12-04T20:21:41+00:00|Bayern Munchen — Paderborn|Over 0.5": true,
   "2026-12-04T20:33:06+00:00|Bayern Munchen — Paderborn|Over 2.5": true,
   "2026-12-04T20:37:49+00:00|Sheff United — West Ham|West Ham": true,
-  "2026-12-04T20:50:29+00:00|Bologna — Roma|AS Roma": true
+  "2026-12-04T20:50:29+00:00|Bologna — Roma|AS Roma": true,
+  "2026-12-04T20:52:31+00:00|Club Brugge — SK Beveren|Club Brugge": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -23387,8 +23401,8 @@
   "Stake | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": 85,
   "Stake | Dia = dia de semana": 115,
   "Stake | Dia = dia de semana & Faixa de odd = odd 1,50 a 2,00 & Número de apostas = uma": 40,
-  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 62,
-  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 46,
+  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": 63,
+  "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 47,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 39,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 41,
   "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = sim": 30,
@@ -23444,7 +23458,7 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = tarde & Momento do aviso = antes do início": 24,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 71,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Momento do aviso = antes do início": 30,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 66,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 67,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": 31,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 56,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 28,
@@ -24642,6 +24656,9 @@
   },
   "item|id:club-brugge-vs-liverpool-20261125|Polymarket|AH2(-0.5)": {
    "at_utc": "2026-11-25T14:04:41+00:00"
+  },
+  "item|id:club-brugge-vs-sk-beveren-20261204|1x2|Club Brugge": {
+   "at_utc": "2026-12-04T21:02:57+00:00"
   },
   "item|id:club-nacional-asuncion-vs-rubio-nu-20261127|Asian Total|Over 4": {
    "at_utc": "2026-11-27T21:47:44+00:00"
@@ -27722,7 +27739,7 @@
  "operational_regime": {
   "BETFAIR/live": "poucos dados",
   "BETFAIR/pre": "melhorou",
-  "OPEN_GAME": "piorou",
+  "OPEN_GAME": "estável",
   "POLYMARKET": "estável",
   "STAKE_LOAD": "estável",
   "TOTALS_FORM": "estável",
@@ -27769,6 +27786,7 @@
   "Betfair | Competição = liga & Faixa de odd = odd acima de 3,00 & Quota de mercado = menos de 80 %": "abandonada",
   "Betfair | Competição = liga & Momento = antes do jogo & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Competição = liga & Odd depois do sinal = subiu & Quota de mercado = 80 % ou mais": "abandonada",
+  "Betfair | Competição = liga & Quota depois do sinal = desceu & Seleção = equipa de fora": "abandonada",
   "Betfair | Competição = liga & Quota depois do sinal = desceu & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Dia = dia de semana & Hora (UTC) = noite & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -27800,9 +27818,6 @@
   "Betfair | Faixa de odd = odd acima de 3,00 & Quota de mercado = menos de 80 %": "abandonada",
   "Betfair | Faixa de odd = odd acima de 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Faixa de odd = odd acima de 3,00 & Volume na seleção = menos de 10 mil $": "abandonada",
-  "Betfair | Hora (UTC) = noite & Momento = antes do jogo & Quota de mercado = menos de 80 %": "abandonada",
-  "Betfair | Hora (UTC) = noite & Momento = antes do jogo & Volume na seleção = menos de 10 mil $": "abandonada",
-  "Betfair | Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Momento = antes do jogo & Odd depois do sinal = subiu & Quota de mercado = 80 % ou mais": "abandonada",
@@ -30111,6 +30126,7 @@
   "2026-12-04T20:21:41+00:00|Bayern Munchen — Paderborn|Over 0.5",
   "2026-12-04T20:33:06+00:00|Bayern Munchen — Paderborn|Over 2.5",
   "2026-12-04T20:37:49+00:00|Sheff United — West Ham|West Ham",
-  "2026-12-04T20:50:29+00:00|Bologna — Roma|AS Roma"
+  "2026-12-04T20:50:29+00:00|Bologna — Roma|AS Roma",
+  "2026-12-04T20:52:31+00:00|Club Brugge — SK Beveren|Club Brugge"
  ]
 }
