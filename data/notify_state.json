@@ -3143,13 +3143,15 @@
    "attempt_utc": "2026-12-04T19:15:37+00:00",
    "chars": 190,
    "created_utc": "2026-12-04T19:15:36+00:00",
+   "done_utc": "2026-12-04T19:15:36+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "4e2d9ae39079ac4c3d806eadb1c6fa185046a8b5df0157123568d6d53b516956",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:albacete-vs-tenerife-20261128|59f4fefde0be": {
    "attempt_id": "e5d01300d6404922830258ede1054c10",
@@ -18597,12 +18599,17 @@
    "state": "delivered"
   },
   "game|id:sheff-united-vs-west-ham-20261204|da9e16a1c3a4": {
+   "attempt_id": "fb59f373349d4c60bbc48bbdee460528",
+   "attempt_utc": "2026-12-04T19:15:39+00:00",
+   "chars": 202,
    "created_utc": "2026-12-04T19:15:36+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "0bc4129520b923eb7aff2fae07848a4bd2dfcae5248b62e6447f1d49c4f52c5a",
+   "state": "in_flight"
   },
   "game|id:sheff-wed-vs-reading-20261128|958ca279e29d": {
    "attempt_id": "9f504b76be3844a49505af9660d5f05b",
@@ -21643,7 +21650,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1364,
+  "delivered": 1365,
   "expired": 1,
   "uncertain": 9
  },
@@ -22668,6 +22675,7 @@
   "2026-12-04T18:52:03+00:00|Galatasaray — Caykur Rizespor|Under 5.5": true,
   "2026-12-04T18:54:03+00:00|Pisa — Sampdoria|Over 2.5": true,
   "2026-12-04T18:58:32+00:00|Bologna — Roma|Under 2.5": true,
+  "2026-12-04T19:05:04+00:00|Sheff United — West Ham|Under 2.5": true,
   "2026-12-04T19:08:12+00:00|Alaves — Rcd Espanyol|AH1(-0.5)": true
  },
  "migrations": {
@@ -23081,7 +23089,7 @@
   "Stake | Competição = liga & Dia = dia de semana & Hora (UTC) = tarde": 46,
   "Stake | Competição = liga & Dia = dia de semana & Mercado = golos (total asiático)": 45,
   "Stake | Competição = liga & Dia = dia de semana & Mercado = outros mercados": 73,
-  "Stake | Competição = liga & Dia = dia de semana & Momento do aviso = antes do início": 73,
+  "Stake | Competição = liga & Dia = dia de semana & Momento do aviso = antes do início": 74,
   "Stake | Competição = liga & Dia = dia de semana & Número de apostas = uma": 83,
   "Stake | Competição = liga & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": 52,
   "Stake | Competição = liga & Dia = dia de semana & Valor da aposta = menos de 10 mil $": 67,
@@ -23129,10 +23137,10 @@
   "Stake | Dia = dia de semana & Mercado = outros mercados & Momento do aviso = mais de 45 min depois do início": 24,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Número de apostas = uma": 77,
   "Stake | Dia = dia de semana & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 60,
-  "Stake | Dia = dia de semana & Momento do aviso = antes do início": 87,
-  "Stake | Dia = dia de semana & Momento do aviso = antes do início & Número de apostas = uma": 75,
+  "Stake | Dia = dia de semana & Momento do aviso = antes do início": 88,
+  "Stake | Dia = dia de semana & Momento do aviso = antes do início & Número de apostas = uma": 76,
   "Stake | Dia = dia de semana & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = sim": 38,
-  "Stake | Dia = dia de semana & Momento do aviso = antes do início & Valor da aposta = menos de 10 mil $": 39,
+  "Stake | Dia = dia de semana & Momento do aviso = antes do início & Valor da aposta = menos de 10 mil $": 41,
   "Stake | Dia = dia de semana & Número de apostas = uma": 99,
   "Stake | Dia = dia de semana & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não": 63,
   "Stake | Dia = dia de semana & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 74,
@@ -26859,6 +26867,9 @@
   "item|id:sheff-united-vs-southampton-20261124|Asian Total|Under 2.5": {
    "at_utc": "2026-11-24T18:38:30+00:00"
   },
+  "item|id:sheff-united-vs-west-ham-20261204|Asian Total|Under 2.5": {
+   "at_utc": "2026-12-04T19:15:36+00:00"
+  },
   "item|id:sheff-wed-vs-reading-20261128|Draw No Bet|Sheffield Wednesday": {
    "at_utc": "2026-11-28T14:27:21+00:00"
   },
@@ -27413,7 +27424,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1676,
+ "sent_total": 1677,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -29768,6 +29779,7 @@
   "2026-12-04T18:52:03+00:00|Galatasaray — Caykur Rizespor|Under 5.5",
   "2026-12-04T18:54:03+00:00|Pisa — Sampdoria|Over 2.5",
   "2026-12-04T18:58:32+00:00|Bologna — Roma|Under 2.5",
+  "2026-12-04T19:05:04+00:00|Sheff United — West Ham|Under 2.5",
   "2026-12-04T19:08:12+00:00|Alaves — Rcd Espanyol|AH1(-0.5)"
  ]
 }
