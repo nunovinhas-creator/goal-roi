@@ -5458,13 +5458,15 @@
    "attempt_utc": "2026-12-04T17:01:23+00:00",
    "chars": 192,
    "created_utc": "2026-12-04T17:01:21+00:00",
+   "done_utc": "2026-12-04T17:01:21+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "f1f474a82610fcd9e0e271bd5d243256ee48afc161ec778f2a1705e51174c898",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:bologna-vs-roma-20261204|4007bc3c1ece": {
    "attempt_id": "e11c68a735c74899bdc57622cc010210",
@@ -20867,12 +20869,17 @@
    "state": "delivered"
   },
   "game|id:zira-fk-vs-sabah-baku-20261204|8b53800fe366": {
+   "attempt_id": "4805ec5ab6d743e5becfd271e3255d8b",
+   "attempt_utc": "2026-12-04T17:01:25+00:00",
+   "chars": 201,
    "created_utc": "2026-12-04T17:01:21+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "d9caa0143f8d3b96948ce13cc6a5e9963da02f189b963867e7075fb9fd1a108f",
+   "state": "in_flight"
   },
   "game|id:zira-fk-vs-sabah-baku-20261204|af3c5bc53c43": {
    "attempt_id": "e226f6bcfba74590a8b2dc39cf1e9073",
@@ -21470,7 +21477,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1354,
+  "delivered": 1355,
   "expired": 1,
   "uncertain": 8
  },
@@ -22482,6 +22489,7 @@
   "2026-12-04T16:30:53+00:00|Tottenham — Arsenal|2": true,
   "2026-12-04T16:38:00+00:00|Boulogne — Pau|Boulogne": true,
   "2026-12-04T16:40:50+00:00|Pisa — Sampdoria|X": true,
+  "2026-12-04T16:42:46+00:00|Zira Fk — Sabah Baku|Over 0.5": true,
   "2026-12-04T16:47:52+00:00|Bologna — Roma|Roma": true,
   "2026-12-04T16:49:36+00:00|Energie Cottbus — Osnabruck|1": true,
   "2026-12-04T16:54:31+00:00|Energie Cottbus — Osnabruck|2": true
@@ -27175,6 +27183,9 @@
   },
   "item|id:zira-fk-vs-sabah-baku-20261204|Match Result|Draw": {
    "at_utc": "2026-12-04T16:32:51+00:00"
+  },
+  "item|id:zira-fk-vs-sabah-baku-20261204|Total Goals|Over 0.5": {
+   "at_utc": "2026-12-04T17:01:21+00:00"
   }
  },
  "operational_regime": {
@@ -27196,7 +27207,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1666,
+ "sent_total": 1667,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -29537,6 +29548,7 @@
   "2026-12-04T16:30:53+00:00|Tottenham — Arsenal|2",
   "2026-12-04T16:38:00+00:00|Boulogne — Pau|Boulogne",
   "2026-12-04T16:40:50+00:00|Pisa — Sampdoria|X",
+  "2026-12-04T16:42:46+00:00|Zira Fk — Sabah Baku|Over 0.5",
   "2026-12-04T16:47:52+00:00|Bologna — Roma|Roma",
   "2026-12-04T16:49:36+00:00|Energie Cottbus — Osnabruck|1",
   "2026-12-04T16:54:31+00:00|Energie Cottbus — Osnabruck|2"
