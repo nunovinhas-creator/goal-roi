@@ -21258,6 +21258,19 @@
    "sha256": "f47eb5b1b4b27f06730f525973677d2ea2b98ec32b82a5545f19e91b2219d289",
    "state": "delivered"
   },
+  "regime|BETFAIR/pre|estável>melhorou|2026-12-04": {
+   "attempt_id": "3d436ea52f554b55b4738910259f7439",
+   "attempt_utc": "2026-12-04T20:35:27+00:00",
+   "chars": 183,
+   "created_utc": "2026-12-04T20:35:27+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "regime",
+   "sha256": "abef14bb575b65aa1fccccb3a0979e3a451388fbe2632c1af1fe1af838316199",
+   "state": "in_flight"
+  },
   "regime|OPEN_GAME|estável>melhorou|2026-12-02": {
    "attempt_id": "f44c7eed15aa4146922d90d30c33026c",
    "attempt_utc": "2026-12-02T14:13:36+00:00",
@@ -21846,14 +21859,14 @@
  "format_last_run_utc": "2026-12-04T20:27:23+00:00",
  "health": {
   "reference": {
-   "bsd_results": 209,
+   "bsd_results": 211,
    "eligible": 4258,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 403,
    "hypotheses": 21662,
-   "settled_bets": 3265,
+   "settled_bets": 3270,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 850,
+   "statuses": 844,
    "validation_state": "not_activated"
   }
  },
@@ -27649,7 +27662,7 @@
  },
  "operational_regime": {
   "BETFAIR/live": "poucos dados",
-  "BETFAIR/pre": "estável",
+  "BETFAIR/pre": "melhorou",
   "OPEN_GAME": "piorou",
   "POLYMARKET": "estável",
   "STAKE_LOAD": "estável",
@@ -27674,6 +27687,7 @@
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Odd depois do sinal = subiu": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -27698,12 +27712,10 @@
   "Betfair | Competição = liga & Odd depois do sinal = subiu & Quota de mercado = 80 % ou mais": "abandonada",
   "Betfair | Competição = liga & Quota depois do sinal = desceu & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
-  "Betfair | Dia = dia de semana & Hora (UTC) = noite & Momento = antes do jogo": "abandonada",
   "Betfair | Dia = dia de semana & Hora (UTC) = noite & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Dia = dia de semana & Momento = antes do jogo & Odd depois do sinal = subiu": "abandonada",
   "Betfair | Dia = dia de semana & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Dia = dia de semana & Momento = antes do jogo & Tamanho do mercado = menos de 10 mil $": "abandonada",
-  "Betfair | Dia = dia de semana & Momento = antes do jogo & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Dia = dia de semana & Odd depois do sinal = subiu & Seleção = equipa de fora": "abandonada",
   "Betfair | Dia = dia de semana & Odd depois do sinal = subiu & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Dia = dia de semana & Odd depois do sinal = subiu & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -27712,7 +27724,6 @@
   "Betfair | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Dia = dia de semana & Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Dia = dia de semana & Quota de mercado = menos de 80 % & Volume na seleção = menos de 10 mil $": "abandonada",
-  "Betfair | Dia = dia de semana & Reforço = sem reforço & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Dia = dia de semana & Seleção = equipa de fora & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -27721,7 +27732,6 @@
   "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = sim": "promissora",
   "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = sim & Tamanho do mercado = 10 mil $ ou mais": "promissora",
   "Betfair | Dia = dia de semana & Tamanho do mercado = menos de 10 mil $": "abandonada",
-  "Betfair | Dia = dia de semana & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Faixa de odd = odd 2,00 a 3,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota depois do sinal = subiu": "promissora",
   "Betfair | Faixa de odd = odd 2,00 a 3,00 & Quota depois do sinal = subiu & Tamanho do mercado = 10 mil $ ou mais": "promissora",
   "Betfair | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -27736,7 +27746,6 @@
   "Betfair | Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
-  "Betfair | Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Momento = antes do jogo & Odd depois do sinal = subiu & Quota de mercado = 80 % ou mais": "abandonada",
   "Betfair | Momento = antes do jogo & Odd depois do sinal = subiu & Seleção = equipa de fora": "abandonada",
   "Betfair | Momento = antes do jogo & Odd depois do sinal = subiu & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -27746,7 +27755,6 @@
   "Betfair | Momento = antes do jogo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Momento = antes do jogo & Quota depois do sinal = desceu & Seleção = equipa de fora": "abandonada",
   "Betfair | Momento = antes do jogo & Reforço = reforço ×2 & Seleção = equipa de fora": "abandonada",
-  "Betfair | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Momento = antes do jogo & Tamanho do mercado = menos de 10 mil $": "abandonada",
@@ -27772,7 +27780,6 @@
   "Betfair | Quota depois do sinal = desceu & Seleção = equipa de fora": "abandonada",
   "Betfair | Quota depois do sinal = desceu & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Reforço = reforço ×4 ou mais & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
-  "Betfair | Seleção = equipa de fora & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
