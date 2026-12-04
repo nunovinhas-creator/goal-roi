@@ -5573,6 +5573,19 @@
    "sha256": "7ce888e777242a27d856fa3da0be2380b7cd2d5f39781795e872b37694f294a0",
    "state": "delivered"
   },
+  "game|id:bologna-vs-roma-20261204|d010175c4726": {
+   "attempt_id": "24a9795bddf74486b4a0d7d941dc0b7a",
+   "attempt_utc": "2026-12-04T20:08:23+00:00",
+   "chars": 188,
+   "created_utc": "2026-12-04T20:08:22+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "b18685c821c96d2f5e1fa81a3e6bba3042245b3514faadd268c8f66f06cf55a8",
+   "state": "in_flight"
+  },
   "game|id:bologna-vs-udinese-20261122|0b50d0d7c724": {
    "attempt_utc": "2026-11-22T13:21:54+00:00",
    "chars": 264,
@@ -21227,6 +21240,14 @@
    "sha256": "f1637e293947c63ef406a1a4adac425d4e9398f1f2ba6ef5760d7832fab54ded",
    "state": "delivered"
   },
+  "regime|OPEN_GAME|estável>piorou|2026-12-04": {
+   "created_utc": "2026-12-04T20:08:22+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "regime",
+   "state": "pending"
+  },
   "regime|POLYMARKET|estável>piorou|2026-11-24": {
    "attempt_id": "103cb82004804be69a3aeb3a9022a236",
    "attempt_utc": "2026-11-24T20:01:12+00:00",
@@ -21742,13 +21763,13 @@
  "health": {
   "reference": {
    "bsd_results": 209,
-   "eligible": 4248,
+   "eligible": 4249,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 403,
    "hypotheses": 21653,
-   "settled_bets": 3264,
+   "settled_bets": 3265,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 846,
+   "statuses": 850,
    "validation_state": "not_activated"
   }
  },
@@ -22767,7 +22788,8 @@
   "2026-12-04T19:43:33+00:00|Bayern Munchen — Paderborn|Bayern Munich": true,
   "2026-12-04T19:51:00+00:00|SCR Altach — Salzburg|Over 7": true,
   "2026-12-04T19:53:47+00:00|Bologna — Roma|Bologna or Draw": true,
-  "2026-12-04T19:56:13+00:00|Bologna — Roma|AS Roma": true
+  "2026-12-04T19:56:13+00:00|Bologna — Roma|AS Roma": true,
+  "2026-12-04T20:03:36+00:00|Bologna — Roma|Bologna": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -23280,7 +23302,8 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": 49,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 36,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": 59,
-  "Stake | Faixa de odd = odd acima de 3,00 & Hora (UTC) = noite & Mercado = outros mercados": 16,
+  "Stake | Faixa de odd = odd acima de 3,00 & Hora (UTC) = noite & Mercado = outros mercados": 17,
+  "Stake | Faixa de odd = odd acima de 3,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": 17,
   "Stake | Golos até ao sinal = nenhum & Momento do aviso = até 45 min depois do início": 32,
   "Stake | Golos até ao sinal = nenhum & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 33,
   "Stake | Hora (UTC) = noite & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 53,
@@ -23292,7 +23315,7 @@
   "Stake | Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 103,
   "Stake | Marcador no momento = empatado & Momento do aviso = até 45 min depois do início": 33,
   "Stake | Marcador no momento = empatado & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 50,
-  "Stake | Marcador no momento = empatado & Valor da aposta = menos de 10 mil $": 66,
+  "Stake | Marcador no momento = empatado & Valor da aposta = menos de 10 mil $": 67,
   "Stake | Mercado = golos (total asiático) & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não": 55,
   "Stake | Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 26,
   "Stake | Mercado = outros mercados": 108,
@@ -24059,6 +24082,9 @@
   },
   "item|id:bologna-vs-roma-20261204|Match Result|AS Roma": {
    "at_utc": "2026-12-04T20:00:07+00:00"
+  },
+  "item|id:bologna-vs-roma-20261204|Match Result|Bologna": {
+   "at_utc": "2026-12-04T20:08:22+00:00"
   },
   "item|id:bologna-vs-roma-20261204|Polymarket|AH2(-0.5)": {
    "at_utc": "2026-12-04T15:12:12+00:00"
@@ -27767,6 +27793,7 @@
   "Jogo aberto | Dia = dia de semana & Faixa de odd = odd 1,50 a 2,00 & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Dia = dia de semana & Faixa de odd = odd até 1,50": "abandonada",
   "Jogo aberto | Dia = dia de semana & Faixa de odd = odd até 1,50 & Parte do jogo = 2.ª parte": "abandonada",
+  "Jogo aberto | Dia = dia de semana & Faixa de odd = odd até 1,50 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Dia = dia de semana & Golos em falta para ganhar = até 1 golo & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Dia = dia de semana & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Dia = dia de semana & Minuto = 61 em diante & Ritmo indicado pelo bot = menos de 90": "abandonada",
@@ -27820,7 +27847,9 @@
   "Jogo aberto | Faixa de odd = odd até 1,50 & Hora (UTC) = noite": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Hora (UTC) = tarde": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Minuto = 31 a 60": "abandonada",
+  "Jogo aberto | Faixa de odd = odd até 1,50 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Parte do jogo = 2.ª parte": "abandonada",
+  "Jogo aberto | Faixa de odd = odd até 1,50 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo": "abandonada",
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": "abandonada",
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
@@ -27875,6 +27904,7 @@
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Jogo aberto | Marcador no momento = empatado": "abandonada",
+  "Jogo aberto | Marcador no momento = empatado & Minuto = 31 a 60 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Marcador no momento = empatado & Minuto = 31 a 60 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Marcador no momento = empatado & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Marcador no momento = empatado & Minuto = 61 em diante": "abandonada",
@@ -29902,6 +29932,7 @@
   "2026-12-04T19:43:33+00:00|Bayern Munchen — Paderborn|Bayern Munich",
   "2026-12-04T19:51:00+00:00|SCR Altach — Salzburg|Over 7",
   "2026-12-04T19:53:47+00:00|Bologna — Roma|Bologna or Draw",
-  "2026-12-04T19:56:13+00:00|Bologna — Roma|AS Roma"
+  "2026-12-04T19:56:13+00:00|Bologna — Roma|AS Roma",
+  "2026-12-04T20:03:36+00:00|Bologna — Roma|Bologna"
  ]
 }
