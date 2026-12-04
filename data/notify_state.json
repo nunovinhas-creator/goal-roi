@@ -4932,12 +4932,17 @@
    "state": "delivered"
   },
   "game|id:bayern-munchen-vs-paderborn-20261204|b671cc4e0e57": {
+   "attempt_id": "0094086dceee44cba87a3892b2d7b16d",
+   "attempt_utc": "2026-12-04T20:42:47+00:00",
+   "chars": 210,
    "created_utc": "2026-12-04T20:42:45+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "b87d673501c473b4f5986200ca2a010026ead9e289ba256d5a1727ae6d119a62",
+   "state": "in_flight"
   },
   "game|id:bayswater-city-vs-sydney-united-20261128|83fe149d58e0": {
    "attempt_id": "99d5b13003c94d5da117648d1e731303",
@@ -18768,13 +18773,15 @@
    "attempt_utc": "2026-12-04T20:42:45+00:00",
    "chars": 210,
    "created_utc": "2026-12-04T20:42:45+00:00",
+   "done_utc": "2026-12-04T20:42:45+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "e28c15a5ebc8e17042c189be4c929726346bc1670f3c0c8d22085f04da7ccb5b",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:sheff-united-vs-west-ham-20261204|da9e16a1c3a4": {
    "attempt_id": "fb59f373349d4c60bbc48bbdee460528",
@@ -21875,7 +21882,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1380,
+  "delivered": 1381,
   "expired": 1,
   "uncertain": 9
  },
@@ -22915,6 +22922,7 @@
   "2026-12-04T20:18:53+00:00|MVV Maastricht — Dordrecht|Over 3": true,
   "2026-12-04T20:19:32+00:00|Grenoble — Guingamp|Over 4": true,
   "2026-12-04T20:21:41+00:00|Bayern Munchen — Paderborn|Over 0.5": true,
+  "2026-12-04T20:33:06+00:00|Bayern Munchen — Paderborn|Over 2.5": true,
   "2026-12-04T20:37:49+00:00|Sheff United — West Ham|West Ham": true
  },
  "migrations": {
@@ -24064,6 +24072,9 @@
   },
   "item|id:bayern-munchen-vs-paderborn-20261204|2nd Half - 1x2|Bayern Munich": {
    "at_utc": "2026-12-04T19:48:28+00:00"
+  },
+  "item|id:bayern-munchen-vs-paderborn-20261204|Asian Total|Over 2.5": {
+   "at_utc": "2026-12-04T20:42:45+00:00"
   },
   "item|id:bayern-munchen-vs-paderborn-20261204|Bayern Munich Total Bookings|Over 0.5": {
    "at_utc": "2026-12-04T20:27:23+00:00"
@@ -27706,7 +27717,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1692,
+ "sent_total": 1693,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -30077,6 +30088,7 @@
   "2026-12-04T20:18:53+00:00|MVV Maastricht — Dordrecht|Over 3",
   "2026-12-04T20:19:32+00:00|Grenoble — Guingamp|Over 4",
   "2026-12-04T20:21:41+00:00|Bayern Munchen — Paderborn|Over 0.5",
+  "2026-12-04T20:33:06+00:00|Bayern Munchen — Paderborn|Over 2.5",
   "2026-12-04T20:37:49+00:00|Sheff United — West Ham|West Ham"
  ]
 }
