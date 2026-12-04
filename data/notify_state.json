@@ -5458,13 +5458,15 @@
    "attempt_utc": "2026-12-04T19:02:00+00:00",
    "chars": 194,
    "created_utc": "2026-12-04T19:02:00+00:00",
+   "done_utc": "2026-12-04T19:02:00+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "3371485151d84e2fcf16d5cf42d30d8e9ac6262f0ac2f049530136a1f8e2ff1e",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:bologna-vs-roma-20261204|2325306e0b3d": {
    "attempt_id": "08e07c50b3244d148733a49a864b16b0",
@@ -16206,12 +16208,17 @@
    "state": "delivered"
   },
   "game|id:pisa-vs-sampdoria-20261204|38966b50fbde": {
+   "attempt_id": "d447ea26cfef40a195f694e71d5d3e95",
+   "attempt_utc": "2026-12-04T19:02:05+00:00",
+   "chars": 195,
    "created_utc": "2026-12-04T19:02:00+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "02238509fa472ad90b7006ff776bf00327fca243d15b0231a95ae1240f107bc8",
+   "state": "in_flight"
   },
   "game|id:pisa-vs-sampdoria-20261204|9502299785a5": {
    "attempt_id": "16e2ab9381354e5baba32ecf904dd325",
@@ -21613,7 +21620,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1363,
+  "delivered": 1364,
   "expired": 1,
   "uncertain": 8
  },
@@ -22636,6 +22643,7 @@
   "2026-12-04T18:27:41+00:00|Oss — Almere|2": true,
   "2026-12-04T18:43:11+00:00|Galatasaray — Caykur Rizespor|Over 5.5": true,
   "2026-12-04T18:52:03+00:00|Galatasaray — Caykur Rizespor|Under 5.5": true,
+  "2026-12-04T18:54:03+00:00|Pisa — Sampdoria|Over 2.5": true,
   "2026-12-04T18:58:32+00:00|Bologna — Roma|Under 2.5": true
  },
  "migrations": {
@@ -26305,6 +26313,9 @@
   "item|id:pisa-vs-sampdoria-20261204|Asian Handicap|Sampdoria (0.5)": {
    "at_utc": "2026-12-04T09:06:06+00:00"
   },
+  "item|id:pisa-vs-sampdoria-20261204|Asian Total|Over 2.5": {
+   "at_utc": "2026-12-04T19:02:00+00:00"
+  },
   "item|id:plymouth-vs-bromley-20261201|Asian Total|Over 2.75": {
    "at_utc": "2026-12-01T12:24:16+00:00"
   },
@@ -27375,7 +27386,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1675,
+ "sent_total": 1676,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -29727,6 +29738,7 @@
   "2026-12-04T18:27:41+00:00|Oss — Almere|2",
   "2026-12-04T18:43:11+00:00|Galatasaray — Caykur Rizespor|Over 5.5",
   "2026-12-04T18:52:03+00:00|Galatasaray — Caykur Rizespor|Under 5.5",
+  "2026-12-04T18:54:03+00:00|Pisa — Sampdoria|Over 2.5",
   "2026-12-04T18:58:32+00:00|Bologna — Roma|Under 2.5"
  ]
 }
