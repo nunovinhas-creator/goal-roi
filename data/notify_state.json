@@ -3983,6 +3983,14 @@
    "sha256": "2b49b8a734ad710ce2b201bd82b31db429b58e7fde5ad463e275bcfefa2b976d",
    "state": "delivered"
   },
+  "game|id:aston-villa-vs-crystal-palace-20261205|553b38dee1c6": {
+   "created_utc": "2026-12-05T16:56:57+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:aston-villa-vs-crystal-palace-20261205|554d0ced18b1": {
    "attempt_id": "78c3f4437f9049919512aadbc6546208",
    "attempt_utc": "2026-12-05T14:54:31+00:00",
@@ -19252,6 +19260,19 @@
    "sha256": "8260774a6d23c35008193cf3163d639a1a7aee16cf0eefe249455386d5c2902f",
    "state": "delivered"
   },
+  "game|id:santa-clara-vs-porto-20261205|9829cb569f95": {
+   "attempt_id": "b7aebc3209164be98a2a22c28a72d6b6",
+   "attempt_utc": "2026-12-05T16:56:57+00:00",
+   "chars": 264,
+   "created_utc": "2026-12-05T16:56:57+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "1b8bf72e7bc445f7570299a7fbb88d9ff267ccab575e6220b0d9258d601debe0",
+   "state": "in_flight"
+  },
   "game|id:santiago-wanderers-vs-deportes-recoleta-20261127|642b6e374b04": {
    "attempt_id": "bdb60ccb6326479889a8cebf2dad5820",
    "attempt_utc": "2026-11-26T23:30:38+00:00",
@@ -23127,13 +23148,13 @@
  "health": {
   "reference": {
    "bsd_results": 230,
-   "eligible": 4510,
+   "eligible": 4516,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 426,
    "hypotheses": 22202,
-   "settled_bets": 3443,
+   "settled_bets": 3447,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 916,
+   "statuses": 914,
    "validation_state": "not_activated"
   }
  },
@@ -24238,7 +24259,9 @@
   "2026-12-05T16:23:44+00:00|Aston Villa — Crystal Palace|Over 4": true,
   "2026-12-05T16:24:26+00:00|Nottingham Forest — Brighton|Draw": true,
   "2026-12-05T16:32:37+00:00|Villarreal — Real Sociedad|AH1(-0.5)": true,
-  "2026-12-05T16:45:25+00:00|Willem II — Feyenoord|Feyenoord": true
+  "2026-12-05T16:45:25+00:00|Willem II — Feyenoord|Feyenoord": true,
+  "2026-12-05T16:53:18+00:00|Santa Clara — Porto|Over 2.5": true,
+  "2026-12-05T16:53:18+00:00|Santa Clara — Porto|Under 2.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -24520,7 +24543,7 @@
   "Jogo aberto | Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": 137,
   "Jogo aberto | Ritmo indicado pelo bot = menos de 90": 86,
   "Polymarket | Competição = liga & Dia = dia de semana & Momento = antes do jogo": 79,
-  "Polymarket | Competição = liga & Dia = fim de semana & Número de apostas = várias": 104,
+  "Polymarket | Competição = liga & Dia = fim de semana & Número de apostas = várias": 107,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": 93,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": 172,
   "Polymarket | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado": 94,
@@ -28575,6 +28598,12 @@
   "item|id:sanremese-vs-gsd-lascaris-20261129|Asian Total|Over 3.5": {
    "at_utc": "2026-11-29T15:26:32+00:00"
   },
+  "item|id:santa-clara-vs-porto-20261205|Asian Total|Over 2.5": {
+   "at_utc": "2026-12-05T16:56:57+00:00"
+  },
+  "item|id:santa-clara-vs-porto-20261205|Asian Total|Under 2.5": {
+   "at_utc": "2026-12-05T16:56:57+00:00"
+  },
   "item|id:santiago-wanderers-vs-deportes-recoleta-20261127|Asian Total|Over 3": {
    "at_utc": "2026-11-26T23:30:38+00:00"
   },
@@ -30146,7 +30175,6 @@
   "Stake | Hora (UTC) = tarde & Momento do aviso = mais de 45 min depois do início & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Hora (UTC) = tarde & Momento do aviso = mais de 45 min depois do início & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Hora (UTC) = tarde & Momento do aviso = mais de 45 min depois do início & Valor da aposta = 10 mil $ ou mais": "abandonada",
-  "Stake | Hora (UTC) = tarde & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Hora (UTC) = tarde & Número de apostas = várias": "abandonada",
   "Stake | Hora (UTC) = tarde & Número de apostas = várias & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Hora (UTC) = tarde & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
@@ -30186,7 +30214,6 @@
   "Stake | Momento do aviso = mais de 45 min depois do início & Número de apostas = várias": "abandonada",
   "Stake | Momento do aviso = mais de 45 min depois do início & Número de apostas = várias & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Momento do aviso = mais de 45 min depois do início & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
-  "Stake | Momento do aviso = mais de 45 min depois do início & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Momento do aviso = mais de 45 min depois do início & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Momento do aviso = mais de 45 min depois do início & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Momento do aviso = mais de 45 min depois do início & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
@@ -31810,6 +31837,8 @@
   "2026-12-05T16:23:44+00:00|Aston Villa — Crystal Palace|Over 4",
   "2026-12-05T16:24:26+00:00|Nottingham Forest — Brighton|Draw",
   "2026-12-05T16:32:37+00:00|Villarreal — Real Sociedad|AH1(-0.5)",
-  "2026-12-05T16:45:25+00:00|Willem II — Feyenoord|Feyenoord"
+  "2026-12-05T16:45:25+00:00|Willem II — Feyenoord|Feyenoord",
+  "2026-12-05T16:53:18+00:00|Santa Clara — Porto|Over 2.5",
+  "2026-12-05T16:53:18+00:00|Santa Clara — Porto|Under 2.5"
  ]
 }
