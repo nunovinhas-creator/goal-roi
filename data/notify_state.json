@@ -7191,12 +7191,17 @@
    "state": "delivered"
   },
   "game|id:cesena-vs-carrarese-20261205|ec59b24a5cf4": {
+   "attempt_id": "15187aab1e4c47c8b79c809c1bc558dd",
+   "attempt_utc": "2026-12-05T15:29:21+00:00",
+   "chars": 195,
    "created_utc": "2026-12-05T15:29:13+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "22282c4b73285cc0d8c89a614933bbba9298d16d5b35cbf36af8b501772a9baa",
+   "state": "in_flight"
   },
   "game|id:cfr-cluj-vs-otelul-galati-20261121|e81b52a7c765": {
    "attempt_utc": "2026-11-21T16:53:33+00:00",
@@ -19612,13 +19617,15 @@
    "attempt_utc": "2026-12-05T15:29:19+00:00",
    "chars": 207,
    "created_utc": "2026-12-05T15:29:13+00:00",
+   "done_utc": "2026-12-05T15:29:13+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "35d737dcb8a4c5f424be3d78d1efb6455528b96cf9638237053d86fbd301512e",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:silkeborg-vs-agf-aarhus-20261129|0fe25f405a5b": {
    "attempt_id": "57ebbdba7e0443d3b767414d573d2419",
@@ -22825,7 +22832,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1437,
+  "delivered": 1438,
   "expired": 1,
   "uncertain": 10
  },
@@ -23919,6 +23926,7 @@
   "2026-12-05T14:44:06+00:00|Leipzig — Mainz|AH2(-0.5)": true,
   "2026-12-05T14:46:51+00:00|Aston Villa — Crystal Palace|Under 2.75": true,
   "2026-12-05T14:50:53+00:00|Union Berlin — Hamburg|AH2(-0.5)": true,
+  "2026-12-05T15:21:05+00:00|Cesena — Carrarese|Over 3": true,
   "2026-12-05T15:23:00+00:00|Sigma Olomouc — SK Artis Brno|Over 3": true,
   "2026-12-05T15:23:34+00:00|Mantova — Ascoli|Over 5": true,
   "2026-12-05T15:25:21+00:00|Bournemouth — Hull|Over 0.5": true,
@@ -24153,6 +24161,7 @@
   "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": 75,
   "Jogo aberto | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": 26,
   "Jogo aberto | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": 29,
+  "Jogo aberto | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = sim": 38,
   "Jogo aberto | Dia = fim de semana & Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo": 136,
   "Jogo aberto | Dia = fim de semana & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": 84,
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde": 161,
@@ -25572,6 +25581,9 @@
   },
   "item|id:cesena-vs-ascoli-20261124|Polymarket|AH2(+0.5)": {
    "at_utc": "2026-11-24T18:26:30+00:00"
+  },
+  "item|id:cesena-vs-carrarese-20261205|Asian Total|Over 3": {
+   "at_utc": "2026-12-05T15:29:13+00:00"
   },
   "item|id:cfr-cluj-vs-otelul-galati-20261121|Asian Total|Over 5": {
    "at_utc": "2026-11-21T16:53:33+00:00"
@@ -28908,7 +28920,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1749,
+ "sent_total": 1750,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -31371,6 +31383,7 @@
   "2026-12-05T14:44:06+00:00|Leipzig — Mainz|AH2(-0.5)",
   "2026-12-05T14:46:51+00:00|Aston Villa — Crystal Palace|Under 2.75",
   "2026-12-05T14:50:53+00:00|Union Berlin — Hamburg|AH2(-0.5)",
+  "2026-12-05T15:21:05+00:00|Cesena — Carrarese|Over 3",
   "2026-12-05T15:23:00+00:00|Sigma Olomouc — SK Artis Brno|Over 3",
   "2026-12-05T15:23:34+00:00|Mantova — Ascoli|Over 5",
   "2026-12-05T15:25:21+00:00|Bournemouth — Hull|Over 0.5",
