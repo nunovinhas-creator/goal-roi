@@ -2495,6 +2495,19 @@
    "sha256": "c24a18620f0bbea047ca84e08c9fe41020aa7592283af4475620d9f58f1ac496",
    "state": "delivered"
   },
+  "drop|43109": {
+   "attempt_id": "6ed1113ad0ba4cb587143621b09e2f72",
+   "attempt_utc": "2026-12-05T22:47:17+00:00",
+   "chars": 293,
+   "created_utc": "2026-12-05T22:47:17+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "drop",
+   "sha256": "f83f8f1e3a7a0245d18fcf0b07f09885d61ebb15bc5e6dc0ec365c94c3a99224",
+   "state": "in_flight"
+  },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
    "attempt_utc": "2026-12-02T10:06:14+00:00",
@@ -24038,13 +24051,13 @@
  "health": {
   "reference": {
    "bsd_results": 254,
-   "eligible": 4640,
+   "eligible": 4641,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 426,
    "hypotheses": 22415,
-   "settled_bets": 3591,
+   "settled_bets": 3595,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 1084,
+   "statuses": 1087,
    "validation_state": "not_activated"
   }
  },
@@ -31283,6 +31296,7 @@
   "Stake | Competição = liga & Faixa de odd = odd acima de 3,00": "promissora",
   "Stake | Competição = liga & Faixa de odd = odd acima de 3,00 & Hora (UTC) = noite": "promissora",
   "Stake | Competição = liga & Faixa de odd = odd acima de 3,00 & Mercado = outros mercados": "promissora",
+  "Stake | Competição = liga & Faixa de odd = odd acima de 3,00 & Momento do aviso = mais de 45 min depois do início": "promissora",
   "Stake | Competição = liga & Faixa de odd = odd acima de 3,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
   "Stake | Competição = liga & Faixa de odd = odd acima de 3,00 & Sinal anterior de outro tipo no mesmo jogo = sim": "promissora",
   "Stake | Competição = liga & Faixa de odd = odd até 1,50": "abandonada",
@@ -31496,8 +31510,10 @@
   "Stake | Marcador no momento = empatado & Valor da aposta = menos de 10 mil $": "promissora",
   "Stake | Mercado = golos (total asiático) & Momento do aviso = mais de 45 min depois do início & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Mercado = golos (total asiático) & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
+  "Stake | Mercado = outros mercados & Momento do aviso = mais de 45 min depois do início & Número de apostas = várias": "abandonada",
   "Stake | Mercado = outros mercados & Momento do aviso = mais de 45 min depois do início & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Mercado = outros mercados & Número de apostas = uma & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
+  "Stake | Mercado = outros mercados & Número de apostas = várias": "abandonada",
   "Stake | Mercado = outros mercados & Número de apostas = várias & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Mercado = outros mercados & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Mercado = outros mercados & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
