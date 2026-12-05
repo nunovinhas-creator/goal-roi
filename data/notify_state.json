@@ -2841,13 +2841,15 @@
    "attempt_utc": "2026-12-05T20:25:21+00:00",
    "chars": 212,
    "created_utc": "2026-12-05T20:25:15+00:00",
+   "done_utc": "2026-12-05T20:25:15+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "1ea9e1f40e771b2640621b58843bee9b79a4a8ec6d7ff162920beaca1e9764ff",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:al-ahli-vs-al-nasr-riyadh-20261120|be3c9eb6f973": {
    "attempt_utc": "2026-11-20T15:50:30+00:00",
@@ -4895,12 +4897,17 @@
    "state": "delivered"
   },
   "game|id:barcelona-vs-celta-vigo-20261205|43acff4384bb": {
+   "attempt_id": "c2ae88ce7f684f1f99c25831f9445d30",
+   "attempt_utc": "2026-12-05T20:25:23+00:00",
+   "chars": 218,
    "created_utc": "2026-12-05T20:25:15+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "8be1039f2865a173d543f5afc634ec54c4b5c0f0c37326a861178739182cfa4d",
+   "state": "in_flight"
   },
   "game|id:barcelona-vs-celta-vigo-20261205|5c79d4655b5d": {
    "attempt_id": "c0b001437f514d41abd0df930cc19eb0",
@@ -23755,7 +23762,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1499,
+  "delivered": 1500,
   "expired": 1,
   "uncertain": 10
  },
@@ -24915,6 +24922,7 @@
   "2026-12-05T20:04:47+00:00|Rapid Vienna — LASK Linz|Rapid Wien (0.5)": true,
   "2026-12-05T20:08:05+00:00|Brentford — Manchester City|Manchester City": true,
   "2026-12-05T20:13:39+00:00|Barcelona — Celta Vigo|Over 1.5": true,
+  "2026-12-05T20:16:25+00:00|Barcelona — Celta Vigo|Under 2.5": true,
   "2026-12-05T20:18:55+00:00|AL Ahli Tripoli — FAR Rabat|Over 3": true,
   "2026-12-05T20:19:46+00:00|Napoli — Lecce|AH1(-0.5)": true,
   "2026-12-05T20:22:27+00:00|Monaco — Angers|Over 2.5": true
@@ -26060,6 +26068,9 @@
   },
   "item|id:barcelona-vs-celta-vigo-20261205|Asian Total|Under 4": {
    "at_utc": "2026-12-04T15:12:12+00:00"
+  },
+  "item|id:barcelona-vs-celta-vigo-20261205|FC Barcelona Total Goals|Under 2.5": {
+   "at_utc": "2026-12-05T20:25:15+00:00"
   },
   "item|id:barcelona-vs-celta-vigo-20261205|Half Time Total Goals|Over 1.5": {
    "at_utc": "2026-12-05T20:17:46+00:00"
@@ -30101,7 +30112,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1811,
+ "sent_total": 1812,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
@@ -32781,6 +32792,7 @@
   "2026-12-05T20:04:47+00:00|Rapid Vienna — LASK Linz|Rapid Wien (0.5)",
   "2026-12-05T20:08:05+00:00|Brentford — Manchester City|Manchester City",
   "2026-12-05T20:13:39+00:00|Barcelona — Celta Vigo|Over 1.5",
+  "2026-12-05T20:16:25+00:00|Barcelona — Celta Vigo|Under 2.5",
   "2026-12-05T20:18:55+00:00|AL Ahli Tripoli — FAR Rabat|Over 3",
   "2026-12-05T20:19:46+00:00|Napoli — Lecce|AH1(-0.5)",
   "2026-12-05T20:22:27+00:00|Monaco — Angers|Over 2.5"
