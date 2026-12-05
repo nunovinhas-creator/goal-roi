@@ -4826,13 +4826,15 @@
    "attempt_utc": "2026-12-05T17:21:53+00:00",
    "chars": 209,
    "created_utc": "2026-12-05T17:21:50+00:00",
+   "done_utc": "2026-12-05T17:21:50+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "0bef6b6b78ac2371d22653955f6e45e0b70aaf66e29682a38d4636799ef4248a",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:barcelona-vs-celta-vigo-20261205|8a3164395e58": {
    "attempt_id": "abf3400b7c6a4308857a0cfcfe35228f",
@@ -22391,12 +22393,17 @@
    "state": "delivered"
   },
   "game|id:willem-ii-vs-feyenoord-20261205|6a74f1c29413": {
+   "attempt_id": "93dd1b4f8f884a2cb97b052415807c42",
+   "attempt_utc": "2026-12-05T17:21:55+00:00",
+   "chars": 199,
    "created_utc": "2026-12-05T17:21:50+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "6316d3ac2d85704378f958dcba9e3b5630cd5a100c2ada38990cc698f4a0e446",
+   "state": "in_flight"
   },
   "game|id:willem-ii-vs-feyenoord-20261205|c82accefcd42": {
    "attempt_id": "2ff95e7d65fc4765831a808d6b4fca35",
@@ -23245,7 +23252,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1465,
+  "delivered": 1466,
   "expired": 1,
   "uncertain": 10
  },
@@ -24373,6 +24380,7 @@
   "2026-12-05T16:55:39+00:00|Manta — Mushuc Runa|Mushuc Runa SC": true,
   "2026-12-05T16:57:54+00:00|Santa Clara — Porto|AH1(+1.5)": true,
   "2026-12-05T16:57:54+00:00|Santa Clara — Porto|AH2(-0.5)": true,
+  "2026-12-05T17:07:20+00:00|Willem II — Feyenoord|Draw": true,
   "2026-12-05T17:07:50+00:00|Barcelona — Celta Vigo|AH1(-1.5)": true,
   "2026-12-05T17:16:37+00:00|Nottingham Forest — Brighton|AH2(-0.5)": true
  },
@@ -24896,11 +24904,11 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = sim": 27,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 71,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Momento do aviso = antes do início": 40,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 73,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 74,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": 31,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 56,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 28,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 38,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 39,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 85,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim": 55,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": 49,
@@ -29394,6 +29402,9 @@
   "item|id:wigan-vs-barnsley-20261205|Asian Total|Over 3.5": {
    "at_utc": "2026-12-05T10:26:11+00:00"
   },
+  "item|id:willem-ii-vs-feyenoord-20261205|Match Result|Draw": {
+   "at_utc": "2026-12-05T17:21:50+00:00"
+  },
   "item|id:willem-ii-vs-feyenoord-20261205|Match Result|Feyenoord": {
    "at_utc": "2026-12-05T16:49:35+00:00"
   },
@@ -29456,7 +29467,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1777,
+ "sent_total": 1778,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -32026,6 +32037,7 @@
   "2026-12-05T16:55:39+00:00|Manta — Mushuc Runa|Mushuc Runa SC",
   "2026-12-05T16:57:54+00:00|Santa Clara — Porto|AH1(+1.5)",
   "2026-12-05T16:57:54+00:00|Santa Clara — Porto|AH2(-0.5)",
+  "2026-12-05T17:07:20+00:00|Willem II — Feyenoord|Draw",
   "2026-12-05T17:07:50+00:00|Barcelona — Celta Vigo|AH1(-1.5)",
   "2026-12-05T17:16:37+00:00|Nottingham Forest — Brighton|AH2(-0.5)"
  ]
