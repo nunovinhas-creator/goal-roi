@@ -3440,6 +3440,19 @@
    "sha256": "93eb4512890d819e9082eaead6c9e2ad42f12b1e793d5d6bfc0adc84cca0b566",
    "state": "delivered"
   },
+  "game|id:amedspor-vs-alanyaspor-20261205|4499f383c1c0": {
+   "attempt_id": "9e5e40918def4749ae0e19d7d604c4d7",
+   "attempt_utc": "2026-12-05T13:21:57+00:00",
+   "chars": 202,
+   "created_utc": "2026-12-05T13:21:57+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "b75091bdac9122c21ba2a6c19ee295908dfaf385e4fef6f12f064eb133896183",
+   "state": "in_flight"
+  },
   "game|id:amedspor-vs-caykur-rizespor-20261121|2c7927ca6e3e": {
    "attempt_utc": "2026-11-21T14:19:23+00:00",
    "chars": 214,
@@ -22467,13 +22480,13 @@
  "health": {
   "reference": {
    "bsd_results": 220,
-   "eligible": 4384,
+   "eligible": 4387,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 426,
    "hypotheses": 21964,
-   "settled_bets": 3362,
+   "settled_bets": 3363,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 876,
+   "statuses": 880,
    "validation_state": "not_activated"
   }
  },
@@ -23532,7 +23545,8 @@
   "2026-12-05T12:29:26+00:00|Al Fayha Fc — AL Fateh SC|Yes": true,
   "2026-12-05T12:29:28+00:00|Nurnberg — Bochum|Nurnberg": true,
   "2026-12-05T12:49:05+00:00|Sisaket United — Lamphun Warrior|Over 4": true,
-  "2026-12-05T13:04:53+00:00|Manchester United — Coventry|Over 1.5": true
+  "2026-12-05T13:04:53+00:00|Manchester United — Coventry|Over 1.5": true,
+  "2026-12-05T13:07:39+00:00|Amedspor — Alanyaspor|Amed Sportif Faaliyetler": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -24328,6 +24342,9 @@
   },
   "item|id:always-ready-vs-real-potosi-20261119|Asian Total|Over 4": {
    "at_utc": "2026-11-19T00:58:14+00:00"
+  },
+  "item|id:amedspor-vs-alanyaspor-20261205|Match Result|Amed Sportif Faaliyetler": {
+   "at_utc": "2026-12-05T13:21:57+00:00"
   },
   "item|id:amedspor-vs-caykur-rizespor-20261121|Asian Total|Over 3": {
    "at_utc": "2026-11-21T14:19:23+00:00"
@@ -28736,7 +28753,9 @@
   "Jogo aberto | Faixa de odd = odd até 1,50 & Hora (UTC) = tarde": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Minuto = 31 a 60": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
+  "Jogo aberto | Faixa de odd = odd até 1,50 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Parte do jogo = 2.ª parte": "abandonada",
+  "Jogo aberto | Faixa de odd = odd até 1,50 & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo": "abandonada",
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": "abandonada",
@@ -28800,6 +28819,7 @@
   "Jogo aberto | Marcador no momento = empatado & Minuto = 31 a 60 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Marcador no momento = empatado & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Marcador no momento = empatado & Minuto = 61 em diante": "abandonada",
+  "Jogo aberto | Marcador no momento = empatado & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Marcador no momento = empatado & Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": "abandonada",
@@ -28807,6 +28827,7 @@
   "Jogo aberto | Marcador no momento = empatado & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Marcador no momento = empatado & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Marcador no momento = empatado & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Jogo aberto | Marcador no momento = empatado & Ritmo indicado pelo bot = menos de 90 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Minuto = 31 a 60 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
@@ -30877,6 +30898,7 @@
   "2026-12-05T12:29:26+00:00|Al Fayha Fc — AL Fateh SC|Yes",
   "2026-12-05T12:29:28+00:00|Nurnberg — Bochum|Nurnberg",
   "2026-12-05T12:49:05+00:00|Sisaket United — Lamphun Warrior|Over 4",
-  "2026-12-05T13:04:53+00:00|Manchester United — Coventry|Over 1.5"
+  "2026-12-05T13:04:53+00:00|Manchester United — Coventry|Over 1.5",
+  "2026-12-05T13:07:39+00:00|Amedspor — Alanyaspor|Amed Sportif Faaliyetler"
  ]
 }
