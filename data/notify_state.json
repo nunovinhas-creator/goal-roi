@@ -2909,12 +2909,17 @@
    "state": "delivered"
   },
   "game|id:al-fayha-fc-vs-al-fateh-sc-20261205|8aebd61e924a": {
+   "attempt_id": "9ca1b33194e84d10a2c265e5b1c5205d",
+   "attempt_utc": "2026-12-05T12:40:30+00:00",
+   "chars": 209,
    "created_utc": "2026-12-05T12:40:27+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "d5be58992728df24b835461ccb67ca6f34703bf3b2fb503ae1604c1161dbadf1",
+   "state": "in_flight"
   },
   "game|id:al-gharafa-vs-al-arabi-doha-20261120|234fd747042f": {
    "attempt_utc": "2026-11-20T15:37:50+00:00",
@@ -15640,13 +15645,15 @@
    "attempt_utc": "2026-12-05T12:40:27+00:00",
    "chars": 181,
    "created_utc": "2026-12-05T12:40:27+00:00",
+   "done_utc": "2026-12-05T12:40:27+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "269822787b9a634113e0192809c5b9b2616fe1d554a6ab88067f5668fa0356ff",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:nurnberg-vs-eintracht-braunschweig-20261121|cb03e0614fac": {
    "attempt_utc": "2026-11-21T11:45:27+00:00",
@@ -22420,7 +22427,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1411,
+  "delivered": 1412,
   "expired": 1,
   "uncertain": 9
  },
@@ -23490,6 +23497,7 @@
   "2026-12-05T11:56:11+00:00|AL Dhafra — Baniyas SC|Over 3.5": true,
   "2026-12-05T12:10:32+00:00|Kaiserslautern — Greuther Furth|Kaiserslautern": true,
   "2026-12-05T12:24:35+00:00|Chelsea — Liverpool|AH1(+0.5)": true,
+  "2026-12-05T12:29:26+00:00|Al Fayha Fc — AL Fateh SC|Yes": true,
   "2026-12-05T12:29:28+00:00|Nurnberg — Bochum|Nurnberg": true
  },
  "migrations": {
@@ -24178,6 +24186,9 @@
   },
   "item|id:al-faisaly-ksa-vs-al-draih-20261126|Asian Total|Over 3": {
    "at_utc": "2026-11-26T18:50:45+00:00"
+  },
+  "item|id:al-fayha-fc-vs-al-fateh-sc-20261205|1st Half - Both Teams to Score|Yes": {
+   "at_utc": "2026-12-05T12:40:27+00:00"
   },
   "item|id:al-gharafa-vs-al-arabi-doha-20261120|Asian Total|Over 3.25": {
    "at_utc": "2026-11-20T15:37:50+00:00"
@@ -28390,7 +28401,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1723,
+ "sent_total": 1724,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -30821,6 +30832,7 @@
   "2026-12-05T11:56:11+00:00|AL Dhafra — Baniyas SC|Over 3.5",
   "2026-12-05T12:10:32+00:00|Kaiserslautern — Greuther Furth|Kaiserslautern",
   "2026-12-05T12:24:35+00:00|Chelsea — Liverpool|AH1(+0.5)",
+  "2026-12-05T12:29:26+00:00|Al Fayha Fc — AL Fateh SC|Yes",
   "2026-12-05T12:29:28+00:00|Nurnberg — Bochum|Nurnberg"
  ]
 }
