@@ -4380,13 +4380,15 @@
    "attempt_utc": "2026-12-05T06:10:37+00:00",
    "chars": 184,
    "created_utc": "2026-12-05T06:10:37+00:00",
+   "done_utc": "2026-12-05T06:10:37+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "11dcef84913a713eaeca61543ac69cef8dbc44810e03f762a899d53c4dcae427",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:augsburg-vs-mainz-20261122|40925001e978": {
    "attempt_utc": "2026-11-22T11:32:40+00:00",
@@ -13898,12 +13900,17 @@
    "state": "delivered"
   },
   "game|id:manchester-united-vs-coventry-20261205|a210d0e01518": {
+   "attempt_id": "abd067bf0ebe495dbd6d875787e4ee2a",
+   "attempt_utc": "2026-12-05T06:10:39+00:00",
+   "chars": 219,
    "created_utc": "2026-12-05T06:10:37+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "3828117ac42109338e9a5af2cb64d263a98b3440ca8c98391e23da9184d1edb3",
+   "state": "in_flight"
   },
   "game|id:manila-digger-fc-vs-mendiola-20261202|2bb63e04eb56": {
    "attempt_id": "21bf6defd8e54d1c871f7c2516b6c0d5",
@@ -22158,7 +22165,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1393,
+  "delivered": 1394,
   "expired": 1,
   "uncertain": 9
  },
@@ -23210,6 +23217,7 @@
   "2026-12-05T04:26:55+00:00|Jeju — Bucheon FC 1995|Over 2.5": true,
   "2026-12-05T05:19:06+00:00|JEF United Chiba — Kashima|Over 4": true,
   "2026-12-05T05:54:39+00:00|Strasbourg — Lorient|AH2(+0.5)": true,
+  "2026-12-05T06:02:17+00:00|Manchester United — Coventry|AH1(-0.5)": true,
   "2026-12-05T06:04:16+00:00|Augsburg — Cologne|AH1(-0.5)": true
  },
  "migrations": {
@@ -26352,6 +26360,9 @@
   "item|id:manchester-united-vs-coventry-20261205|Asian Handicap|Manchester United (-0.75)": {
    "at_utc": "2026-12-04T09:26:24+00:00"
   },
+  "item|id:manchester-united-vs-coventry-20261205|Polymarket|AH1(-0.5)": {
+   "at_utc": "2026-12-05T06:10:37+00:00"
+  },
   "item|id:manila-digger-fc-vs-mendiola-20261202|Asian Total|Under 6.5": {
    "at_utc": "2026-12-02T08:18:33+00:00"
   },
@@ -28052,7 +28063,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1705,
+ "sent_total": 1706,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -30463,6 +30474,7 @@
   "2026-12-05T04:26:55+00:00|Jeju — Bucheon FC 1995|Over 2.5",
   "2026-12-05T05:19:06+00:00|JEF United Chiba — Kashima|Over 4",
   "2026-12-05T05:54:39+00:00|Strasbourg — Lorient|AH2(+0.5)",
+  "2026-12-05T06:02:17+00:00|Manchester United — Coventry|AH1(-0.5)",
   "2026-12-05T06:04:16+00:00|Augsburg — Cologne|AH1(-0.5)"
  ]
 }
