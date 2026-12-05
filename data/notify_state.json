@@ -22103,6 +22103,19 @@
    "sha256": "abef14bb575b65aa1fccccb3a0979e3a451388fbe2632c1af1fe1af838316199",
    "state": "delivered"
   },
+  "regime|BETFAIR/pre|estável>melhorou|2026-12-05": {
+   "attempt_id": "c0689972cb4342e187cd1a1e009559f7",
+   "attempt_utc": "2026-12-05T14:42:00+00:00",
+   "chars": 183,
+   "created_utc": "2026-12-05T14:42:00+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "regime",
+   "sha256": "f5b886886168bedf59cc4017acaee92e9cdbd7062888f428d07847a6e5dceb5b",
+   "state": "in_flight"
+  },
   "regime|OPEN_GAME|estável>melhorou|2026-12-02": {
    "attempt_id": "f44c7eed15aa4146922d90d30c33026c",
    "attempt_utc": "2026-12-02T14:13:36+00:00",
@@ -22707,13 +22720,13 @@
  "health": {
   "reference": {
    "bsd_results": 224,
-   "eligible": 4436,
+   "eligible": 4440,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 426,
    "hypotheses": 22061,
-   "settled_bets": 3378,
+   "settled_bets": 3391,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 875,
+   "statuses": 881,
    "validation_state": "not_activated"
   }
  },
@@ -28732,7 +28745,7 @@
  },
  "operational_regime": {
   "BETFAIR/live": "poucos dados",
-  "BETFAIR/pre": "estável",
+  "BETFAIR/pre": "melhorou",
   "OPEN_GAME": "estável",
   "POLYMARKET": "estável",
   "STAKE_LOAD": "estável",
@@ -28774,7 +28787,6 @@
   "Betfair | Antecedência = mais de 60 min & Quota depois do sinal = desceu & Seleção = equipa de fora": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Quota depois do sinal = desceu & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Reforço = reforço ×4 ou mais & Volume na seleção = menos de 10 mil $": "abandonada",
-  "Betfair | Antecedência = mais de 60 min & Seleção = equipa de fora & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -28806,7 +28818,9 @@
   "Betfair | Dia = dia de semana & Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Dia = dia de semana & Quota de mercado = menos de 80 % & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Dia = dia de semana & Reforço = reforço ×4 ou mais & Seleção = equipa de fora": "abandonada",
+  "Betfair | Dia = dia de semana & Reforço = reforço ×4 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Dia = dia de semana & Seleção = equipa de fora & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Betfair | Dia = dia de semana & Seleção = equipa de fora & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
   "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = menos de 10 mil $": "abandonada",
@@ -29406,6 +29420,7 @@
   "Stake | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
+  "Stake | Competição = liga & Faixa de odd = odd acima de 3,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
   "Stake | Competição = liga & Faixa de odd = odd acima de 3,00 & Sinal anterior de outro tipo no mesmo jogo = sim": "promissora",
   "Stake | Competição = liga & Faixa de odd = odd até 1,50": "abandonada",
   "Stake | Competição = liga & Golos até ao sinal = 1 ou 2 & Marcador no momento = diferença de 1 golo": "abandonada",
@@ -29456,6 +29471,7 @@
   "Stake | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Dia = fim de semana & Golos até ao sinal = 1 ou 2": "abandonada",
+  "Stake | Dia = fim de semana & Golos até ao sinal = 1 ou 2 & Marcador no momento = diferença de 1 golo": "abandonada",
   "Stake | Dia = fim de semana & Golos até ao sinal = 1 ou 2 & Mercado = outros mercados": "abandonada",
   "Stake | Dia = fim de semana & Golos até ao sinal = 1 ou 2 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Dia = fim de semana & Golos até ao sinal = 1 ou 2 & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
@@ -29527,6 +29543,7 @@
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Número de apostas = várias": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Número de apostas = várias & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
+  "Stake | Faixa de odd = odd 1,50 a 2,00 & Número de apostas = várias & Valor da aposta = menos de 10 mil $": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
@@ -29564,6 +29581,7 @@
   "Stake | Hora (UTC) = tarde & Mercado = outros mercados & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Hora (UTC) = tarde & Mercado = outros mercados & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Hora (UTC) = tarde & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": "abandonada",
+  "Stake | Hora (UTC) = tarde & Momento do aviso = até 45 min depois do início & Valor da aposta = menos de 10 mil $": "abandonada",
   "Stake | Hora (UTC) = tarde & Momento do aviso = mais de 45 min depois do início": "abandonada",
   "Stake | Hora (UTC) = tarde & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": "abandonada",
   "Stake | Hora (UTC) = tarde & Momento do aviso = mais de 45 min depois do início & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
@@ -29616,6 +29634,7 @@
   "Stake | Número de apostas = uma & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": "abandonada",
+  "Stake | Número de apostas = várias": "abandonada",
   "Stake | Número de apostas = várias & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Número de apostas = várias & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = menos de 10 mil $": "abandonada",
   "Stake | Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
