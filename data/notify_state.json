@@ -11779,12 +11779,17 @@
    "state": "delivered"
   },
   "game|id:jeju-vs-bucheon-fc-1995-20261205|833982778739": {
+   "attempt_id": "d85e30c4a28d4f61a47b31ddde6b1506",
+   "attempt_utc": "2026-12-05T06:10:41+00:00",
+   "chars": 212,
    "created_utc": "2026-12-05T06:10:37+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "f7a76c2a0dedbbff5b821a1629b5779ce95c8395e4ab69a31ec08fc01b52d187",
+   "state": "in_flight"
   },
   "game|id:jeju-vs-bucheon-fc-1995-20261205|932606abb7bd": {
    "attempt_id": "5967d0422e1843e388090e7645cf4a7b",
@@ -13904,13 +13909,15 @@
    "attempt_utc": "2026-12-05T06:10:39+00:00",
    "chars": 219,
    "created_utc": "2026-12-05T06:10:37+00:00",
+   "done_utc": "2026-12-05T06:10:37+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "3828117ac42109338e9a5af2cb64d263a98b3440ca8c98391e23da9184d1edb3",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:manila-digger-fc-vs-mendiola-20261202|2bb63e04eb56": {
    "attempt_id": "21bf6defd8e54d1c871f7c2516b6c0d5",
@@ -22165,7 +22172,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1394,
+  "delivered": 1395,
   "expired": 1,
   "uncertain": 9
  },
@@ -23217,6 +23224,7 @@
   "2026-12-05T04:26:55+00:00|Jeju — Bucheon FC 1995|Over 2.5": true,
   "2026-12-05T05:19:06+00:00|JEF United Chiba — Kashima|Over 4": true,
   "2026-12-05T05:54:39+00:00|Strasbourg — Lorient|AH2(+0.5)": true,
+  "2026-12-05T05:58:18+00:00|Jeju — Bucheon FC 1995|Jeju United FC": true,
   "2026-12-05T06:02:17+00:00|Manchester United — Coventry|AH1(-0.5)": true,
   "2026-12-05T06:04:16+00:00|Augsburg — Cologne|AH1(-0.5)": true
  },
@@ -23731,13 +23739,16 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": 23,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Valor da aposta = menos de 10 mil $": 20,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = tarde & Momento do aviso = antes do início": 24,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado": 35,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Número de apostas = uma": 29,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = sim": 27,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 71,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Momento do aviso = antes do início": 30,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 67,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 68,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": 31,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 56,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 28,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 35,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 36,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 85,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim": 55,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": 49,
@@ -23746,7 +23757,7 @@
   "Stake | Faixa de odd = odd acima de 3,00 & Hora (UTC) = noite & Mercado = outros mercados": 17,
   "Stake | Faixa de odd = odd acima de 3,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": 17,
   "Stake | Golos até ao sinal = nenhum & Momento do aviso = até 45 min depois do início": 32,
-  "Stake | Golos até ao sinal = nenhum & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 33,
+  "Stake | Golos até ao sinal = nenhum & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 38,
   "Stake | Hora (UTC) = noite & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 54,
   "Stake | Hora (UTC) = noite & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 22,
   "Stake | Hora (UTC) = noite & Número de apostas = uma": 35,
@@ -23755,8 +23766,8 @@
   "Stake | Hora (UTC) = tarde & Mercado = outros mercados": 97,
   "Stake | Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 103,
   "Stake | Marcador no momento = empatado & Momento do aviso = até 45 min depois do início": 33,
-  "Stake | Marcador no momento = empatado & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 50,
-  "Stake | Marcador no momento = empatado & Valor da aposta = menos de 10 mil $": 67,
+  "Stake | Marcador no momento = empatado & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 51,
+  "Stake | Marcador no momento = empatado & Valor da aposta = menos de 10 mil $": 68,
   "Stake | Mercado = golos (total asiático) & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não": 55,
   "Stake | Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 26,
   "Stake | Mercado = outros mercados": 108,
@@ -25897,6 +25908,9 @@
   },
   "item|id:jef-united-chiba-vs-kashima-20261205|Asian Total|Over 4": {
    "at_utc": "2026-12-05T05:23:49+00:00"
+  },
+  "item|id:jeju-vs-bucheon-fc-1995-20261205|1x2|Jeju United FC": {
+   "at_utc": "2026-12-05T06:10:37+00:00"
   },
   "item|id:jeju-vs-bucheon-fc-1995-20261205|Asian Total|Over 2.5": {
    "at_utc": "2026-12-05T04:37:41+00:00"
@@ -28063,7 +28077,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1706,
+ "sent_total": 1707,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -30474,6 +30488,7 @@
   "2026-12-05T04:26:55+00:00|Jeju — Bucheon FC 1995|Over 2.5",
   "2026-12-05T05:19:06+00:00|JEF United Chiba — Kashima|Over 4",
   "2026-12-05T05:54:39+00:00|Strasbourg — Lorient|AH2(+0.5)",
+  "2026-12-05T05:58:18+00:00|Jeju — Bucheon FC 1995|Jeju United FC",
   "2026-12-05T06:02:17+00:00|Manchester United — Coventry|AH1(-0.5)",
   "2026-12-05T06:04:16+00:00|Augsburg — Cologne|AH1(-0.5)"
  ]
