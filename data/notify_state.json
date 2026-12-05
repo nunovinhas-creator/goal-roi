@@ -2399,13 +2399,15 @@
    "attempt_utc": "2026-12-05T19:11:13+00:00",
    "chars": 391,
    "created_utc": "2026-12-05T19:11:13+00:00",
+   "done_utc": "2026-12-05T19:11:13+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "drop",
    "sha256": "6609c4662eeb3b2d344ee591c905903b49bfd38a5c51c1aea67ca2323e0bbcc0",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
@@ -18105,12 +18107,17 @@
    "state": "delivered"
   },
   "game|id:rapid-vienna-vs-lask-linz-20261205|27c2297057f6": {
+   "attempt_id": "8c3d0c743599453890876e01bec00b10",
+   "attempt_utc": "2026-12-05T19:11:16+00:00",
+   "chars": 203,
    "created_utc": "2026-12-05T19:11:13+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "a3b4efaf111368d3b4d441b065d234fcd15afac8a6381fa17619ecb2efc1d5c1",
+   "state": "in_flight"
   },
   "game|id:rapperswil-jona-vs-aarau-20261120|57d9c6b2d75c": {
    "attempt_utc": "2026-11-20T19:53:03+00:00",
@@ -23478,7 +23485,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1480,
+  "delivered": 1481,
   "expired": 1,
   "uncertain": 10
  },
@@ -24621,7 +24628,8 @@
   "2026-12-05T18:42:22+00:00|Nottingham Forest — Brighton|Over 1.5": true,
   "2026-12-05T18:47:45+00:00|Brentford — Manchester City|Over 1.5": true,
   "2026-12-05T18:47:45+00:00|Nottingham Forest — Brighton|Over 0.5": true,
-  "2026-12-05T18:52:41+00:00|Hannover — Hertha Berlin|Hertha BSC": true
+  "2026-12-05T18:52:41+00:00|Hannover — Hertha Berlin|Hertha BSC": true,
+  "2026-12-05T18:57:15+00:00|Rapid Vienna — LASK Linz|Rapid Wien": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -25069,7 +25077,7 @@
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 56,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 44,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 72,
-  "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 47,
+  "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": 48,
   "Stake | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = 10 mil $ ou mais": 40,
   "Stake | Competição = liga & Faixa de odd = odd acima de 3,00 & Sinal anterior de outro tipo no mesmo jogo = sim": 30,
   "Stake | Competição = liga & Hora (UTC) = tarde & Mercado = outros mercados": 93,
@@ -28688,6 +28696,9 @@
   "item|id:rapid-bucharest-vs-fc-botosani-20261129|Asian Total|Over 6": {
    "at_utc": "2026-11-29T19:24:23+00:00"
   },
+  "item|id:rapid-vienna-vs-lask-linz-20261205|1st Half - 2nd Goal|Rapid Wien": {
+   "at_utc": "2026-12-05T19:11:13+00:00"
+  },
   "item|id:rapperswil-jona-vs-aarau-20261120|Asian Total|Over 3": {
    "at_utc": "2026-11-20T19:53:03+00:00"
   },
@@ -29746,7 +29757,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1792,
+ "sent_total": 1793,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -32387,6 +32398,7 @@
   "2026-12-05T18:42:22+00:00|Nottingham Forest — Brighton|Over 1.5",
   "2026-12-05T18:47:45+00:00|Brentford — Manchester City|Over 1.5",
   "2026-12-05T18:47:45+00:00|Nottingham Forest — Brighton|Over 0.5",
-  "2026-12-05T18:52:41+00:00|Hannover — Hertha Berlin|Hertha BSC"
+  "2026-12-05T18:52:41+00:00|Hannover — Hertha Berlin|Hertha BSC",
+  "2026-12-05T18:57:15+00:00|Rapid Vienna — LASK Linz|Rapid Wien"
  ]
 }
