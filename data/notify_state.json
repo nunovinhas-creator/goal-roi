@@ -6558,6 +6558,19 @@
    "sha256": "264c3b3db6ad9800b0bfa374aa268c05da6eb6c50d5ca6efb120236c4b5da679",
    "state": "delivered"
   },
+  "game|id:brentford-vs-manchester-city-20261205|ef95481efcf6": {
+   "attempt_id": "1a2dcfa9066043ea95158d9dfd5fed8c",
+   "attempt_utc": "2026-12-05T19:37:01+00:00",
+   "chars": 218,
+   "created_utc": "2026-12-05T19:37:01+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "4fb302efed3180c93bb6b6876804d010d389dd5631afe28a5ee450beb10aa394",
+   "state": "in_flight"
+  },
   "game|id:brest-vs-paris-f-c-20261127|12151426bec2": {
    "attempt_id": "2fc3874562b14f678836a839738d9f0a",
    "attempt_utc": "2026-11-27T20:06:23+00:00",
@@ -23562,13 +23575,13 @@
  "health": {
   "reference": {
    "bsd_results": 239,
-   "eligible": 4588,
+   "eligible": 4590,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 426,
    "hypotheses": 22321,
-   "settled_bets": 3507,
+   "settled_bets": 3523,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 1011,
+   "statuses": 1020,
    "validation_state": "not_activated"
   }
  },
@@ -24703,7 +24716,8 @@
   "2026-12-05T19:10:32+00:00|Villarreal — Real Sociedad|Real Sociedad": true,
   "2026-12-05T19:22:31+00:00|Nyiregyhaza — MTK Budapest|Over 3": true,
   "2026-12-05T19:23:17+00:00|Brentford — Manchester City|AH2(-0.5)": true,
-  "2026-12-05T19:25:26+00:00|AZ Alkmaar — PSV Eindhoven|AZ Alkmaar": true
+  "2026-12-05T19:25:26+00:00|AZ Alkmaar — PSV Eindhoven|AZ Alkmaar": true,
+  "2026-12-05T19:30:43+00:00|Brentford — Manchester City|Under 3.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -24985,7 +24999,7 @@
   "Jogo aberto | Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": 137,
   "Jogo aberto | Ritmo indicado pelo bot = menos de 90": 86,
   "Polymarket | Competição = liga & Dia = dia de semana & Momento = antes do jogo": 79,
-  "Polymarket | Competição = liga & Dia = fim de semana & Número de apostas = várias": 108,
+  "Polymarket | Competição = liga & Dia = fim de semana & Número de apostas = várias": 110,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": 93,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": 172,
   "Polymarket | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado": 94,
@@ -26198,6 +26212,9 @@
   },
   "item|id:brentford-vs-manchester-city-20261205|1st Half - Asian Total|Over 1.5": {
    "at_utc": "2026-12-05T18:56:53+00:00"
+  },
+  "item|id:brentford-vs-manchester-city-20261205|Asian Total|Under 3.5": {
+   "at_utc": "2026-12-05T19:37:01+00:00"
   },
   "item|id:brentford-vs-manchester-city-20261205|Polymarket|AH1(+0.5)": {
    "at_utc": "2026-12-05T18:28:48+00:00"
@@ -29862,6 +29879,7 @@
   "Betfair | Antecedência = mais de 60 min & Faixa de odd = odd 1,50 a 2,00 & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
+  "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde & Quota de mercado = 80 % ou mais": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde & Seleção = equipa da casa": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Odd depois do sinal = subiu": "abandonada",
@@ -29879,8 +29897,10 @@
   "Betfair | Antecedência = mais de 60 min & Quota de mercado = 80 % ou mais & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Quota depois do sinal = desceu & Seleção = equipa de fora": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Quota depois do sinal = desceu & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Betfair | Antecedência = mais de 60 min & Reforço = reforço ×4 ou mais & Seleção = equipa de fora": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Reforço = reforço ×4 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Reforço = reforço ×4 ou mais & Volume na seleção = menos de 10 mil $": "abandonada",
+  "Betfair | Antecedência = mais de 60 min & Seleção = equipa de fora & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
@@ -29943,7 +29963,6 @@
   "Betfair | Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Faixa de odd = odd 1,50 a 2,00 & Tamanho do mercado = 10 mil $ ou mais & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Faixa de odd = odd 1,50 a 2,00 & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
-  "Betfair | Faixa de odd = odd 2,00 a 3,00 & Quota depois do sinal = subiu & Tamanho do mercado = 10 mil $ ou mais": "promissora",
   "Betfair | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Faixa de odd = odd acima de 3,00": "abandonada",
   "Betfair | Faixa de odd = odd acima de 3,00 & Momento = antes do jogo": "abandonada",
@@ -29960,6 +29979,7 @@
   "Betfair | Hora (UTC) = tarde & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Hora (UTC) = tarde & Seleção = equipa da casa & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Betfair | Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Momento = antes do jogo & Odd depois do sinal = subiu": "abandonada",
   "Betfair | Momento = antes do jogo & Odd depois do sinal = subiu & Quota de mercado = 80 % ou mais": "abandonada",
@@ -29974,6 +29994,7 @@
   "Betfair | Momento = antes do jogo & Quota de mercado = 80 % ou mais & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Momento = antes do jogo & Quota depois do sinal = desceu & Seleção = equipa de fora": "abandonada",
   "Betfair | Momento = antes do jogo & Reforço = reforço ×2 & Seleção = equipa de fora": "abandonada",
+  "Betfair | Momento = antes do jogo & Reforço = reforço ×4 ou mais & Seleção = equipa de fora": "abandonada",
   "Betfair | Momento = antes do jogo & Reforço = reforço ×4 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Momento = antes do jogo & Seleção = equipa de fora & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -29997,6 +30018,7 @@
   "Betfair | Odd depois do sinal = subiu & Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Odd depois do sinal = subiu & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = 80 % ou mais & Quota depois do sinal = desceu": "abandonada",
+  "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = 80 % ou mais & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota depois do sinal = desceu": "abandonada",
   "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota depois do sinal = desceu & Seleção = equipa de fora": "abandonada",
   "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota depois do sinal = desceu & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -30025,6 +30047,7 @@
   "Betfair | Seleção = empate": "abandonada",
   "Betfair | Seleção = equipa de fora & Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Seleção = equipa de fora & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
+  "Betfair | Seleção = equipa de fora & Velocidade do reforço = ×4 em mais de 30 min & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -30040,6 +30063,7 @@
   "Forma de golos | Competição = liga & Dia = fim de semana & Marcador no momento = empatado": "abandonada",
   "Forma de golos | Competição = liga & Dia = fim de semana & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Forma de golos | Competição = liga & Dia = fim de semana & Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Competição = liga & Dia = fim de semana & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Forma de golos | Competição = liga & Faixa de odd = odd 1,50 a 2,00": "abandonada",
   "Forma de golos | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = nenhum": "abandonada",
   "Forma de golos | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Golos em falta para ganhar = até 1 golo": "abandonada",
@@ -30058,6 +30082,7 @@
   "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": "abandonada",
   "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado": "abandonada",
   "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo & Minuto = 31 a 60": "abandonada",
+  "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Forma de golos | Competição = liga & Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
@@ -30076,6 +30101,7 @@
   "Forma de golos | Competição = liga & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Competição = liga & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Competição = liga & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Forma de golos | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Forma de golos | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = nenhum": "abandonada",
   "Forma de golos | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde": "abandonada",
   "Forma de golos | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado": "abandonada",
@@ -30086,11 +30112,15 @@
   "Forma de golos | Dia = fim de semana & Hora (UTC) = tarde & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Dia = fim de semana & Marcador no momento = empatado": "abandonada",
   "Forma de golos | Dia = fim de semana & Marcador no momento = empatado & Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = nenhum & Golos em falta para ganhar = até 1 golo": "abandonada",
   "Forma de golos | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = nenhum & Hora (UTC) = tarde": "abandonada",
+  "Forma de golos | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = nenhum & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Faixa de odd = odd 1,50 a 2,00 & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": "abandonada",
+  "Forma de golos | Faixa de odd = odd 1,50 a 2,00 & Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado": "abandonada",
   "Forma de golos | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde": "abandonada",
   "Forma de golos | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
   "Forma de golos | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Faixa de odd = odd até 1,50 & Minuto = 31 a 60": "abandonada",
   "Forma de golos | Faixa de odd = odd até 1,50 & Minuto = 31 a 60 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Forma de golos | Faixa de odd = odd até 1,50 & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -30363,9 +30393,7 @@
   "Polymarket | Competição = liga & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Polymarket | Competição = liga & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Competição = liga & Número de apostas = várias & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
-  "Polymarket | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Competição = liga & Quota de mercado = 80 % ou mais & Valor da aposta = menos de 10 mil $": "abandonada",
-  "Polymarket | Competição = liga & Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Dia = dia de semana": "abandonada",
   "Polymarket | Dia = dia de semana & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos) & Valor da aposta = 10 mil $ ou mais": "abandonada",
@@ -30471,6 +30499,7 @@
   "Polymarket | Golos até ao sinal = 3 ou mais": "promissora",
   "Polymarket | Hora (UTC) = madrugada & Mercado = golos (mais/menos)": "abandonada",
   "Polymarket | Hora (UTC) = madrugada & Mercado = golos (mais/menos) & Momento = antes do jogo": "abandonada",
+  "Polymarket | Hora (UTC) = madrugada & Momento = antes do jogo & Número de apostas = várias": "promissora",
   "Polymarket | Hora (UTC) = madrugada & Número de apostas = uma": "abandonada",
   "Polymarket | Hora (UTC) = manhã & Mercado = outro mercado & Momento = antes do jogo": "abandonada",
   "Polymarket | Hora (UTC) = manhã & Mercado = outro mercado & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
@@ -30579,7 +30608,6 @@
   "Polymarket | Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Polymarket | Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = 10 mil $ ou mais": "abandonada",
-  "Polymarket | Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Competição = liga & Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00": "promissora",
   "Stake | Competição = liga & Dia = dia de semana & Hora (UTC) = manhã": "promissora",
   "Stake | Competição = liga & Dia = dia de semana & Momento do aviso = antes do início": "promissora",
@@ -30616,7 +30644,6 @@
   "Stake | Competição = liga & Faixa de odd = odd até 1,50": "abandonada",
   "Stake | Competição = liga & Golos até ao sinal = 1 ou 2 & Marcador no momento = diferença de 1 golo": "abandonada",
   "Stake | Competição = liga & Hora (UTC) = tarde & Momento do aviso = mais de 45 min depois do início": "abandonada",
-  "Stake | Competição = liga & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Competição = liga & Marcador no momento = diferença de 1 golo": "abandonada",
   "Stake | Competição = liga & Marcador no momento = diferença de 1 golo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Competição = liga & Marcador no momento = diferença de 1 golo & Valor da aposta = menos de 10 mil $": "abandonada",
@@ -30802,7 +30829,6 @@
   "Stake | Hora (UTC) = tarde & Número de apostas = várias": "abandonada",
   "Stake | Hora (UTC) = tarde & Número de apostas = várias & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Hora (UTC) = tarde & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
-  "Stake | Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": "abandonada",
   "Stake | Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
@@ -32493,6 +32519,7 @@
   "2026-12-05T19:10:32+00:00|Villarreal — Real Sociedad|Real Sociedad",
   "2026-12-05T19:22:31+00:00|Nyiregyhaza — MTK Budapest|Over 3",
   "2026-12-05T19:23:17+00:00|Brentford — Manchester City|AH2(-0.5)",
-  "2026-12-05T19:25:26+00:00|AZ Alkmaar — PSV Eindhoven|AZ Alkmaar"
+  "2026-12-05T19:25:26+00:00|AZ Alkmaar — PSV Eindhoven|AZ Alkmaar",
+  "2026-12-05T19:30:43+00:00|Brentford — Manchester City|Under 3.5"
  ]
 }
