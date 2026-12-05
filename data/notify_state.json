@@ -9951,13 +9951,15 @@
    "attempt_utc": "2026-12-05T13:34:55+00:00",
    "chars": 190,
    "created_utc": "2026-12-05T13:34:52+00:00",
+   "done_utc": "2026-12-05T13:34:52+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "5c6240b00903a3b7749c26ea415a873cb3d82d7834a354b18830ff79325197e3",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:freiburg-vs-leipzig-20261129|d8d776b4efb6": {
    "attempt_id": "e5ce1d4894e247ca8f0157a6dd8a37ee",
@@ -14644,12 +14646,17 @@
    "state": "delivered"
   },
   "game|id:monza-vs-como-20261205|fffff3fb9a5c": {
+   "attempt_id": "f6d2be5cdef047098a6032fa618e0a4e",
+   "attempt_utc": "2026-12-05T13:34:57+00:00",
+   "chars": 172,
    "created_utc": "2026-12-05T13:34:52+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "a8d054c31c9203fbfe7718eebfb250d26b3abb4ef37bfe23e1d7c7a6ea2439eb",
+   "state": "in_flight"
   },
   "game|id:monza-vs-fiorentina-20261123|3de1913c962a": {
    "attempt_id": "0d0940bc7cd64168adaa3fec87008530",
@@ -22510,7 +22517,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1417,
+  "delivered": 1418,
   "expired": 1,
   "uncertain": 9
  },
@@ -23585,6 +23592,7 @@
   "2026-12-05T12:49:05+00:00|Sisaket United — Lamphun Warrior|Over 4": true,
   "2026-12-05T13:04:53+00:00|Manchester United — Coventry|Over 1.5": true,
   "2026-12-05T13:07:39+00:00|Amedspor — Alanyaspor|Amed Sportif Faaliyetler": true,
+  "2026-12-05T13:21:07+00:00|Monza — Como|AH1(+1.5)": true,
   "2026-12-05T13:21:08+00:00|Freiburg — Hoffenheim|AH1(-0.5)": true,
   "2026-12-05T13:29:56+00:00|Charlton — Birmingham|Over 1.5": true
  },
@@ -26900,6 +26908,9 @@
   "item|id:monza-u20-vs-virtus-entella-u19-20261201|Asian Total|Over 3": {
    "at_utc": "2026-12-01T14:24:50+00:00"
   },
+  "item|id:monza-vs-como-20261205|Polymarket|AH1(+1.5)": {
+   "at_utc": "2026-12-05T13:34:52+00:00"
+  },
   "item|id:monza-vs-fiorentina-20261123|1st Half - Asian Total|Over 1": {
    "at_utc": "2026-11-23T06:21:09+00:00"
   },
@@ -28504,7 +28515,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1729,
+ "sent_total": 1730,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -30946,6 +30957,7 @@
   "2026-12-05T12:49:05+00:00|Sisaket United — Lamphun Warrior|Over 4",
   "2026-12-05T13:04:53+00:00|Manchester United — Coventry|Over 1.5",
   "2026-12-05T13:07:39+00:00|Amedspor — Alanyaspor|Amed Sportif Faaliyetler",
+  "2026-12-05T13:21:07+00:00|Monza — Como|AH1(+1.5)",
   "2026-12-05T13:21:08+00:00|Freiburg — Hoffenheim|AH1(-0.5)",
   "2026-12-05T13:29:56+00:00|Charlton — Birmingham|Over 1.5"
  ]
