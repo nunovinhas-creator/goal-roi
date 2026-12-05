@@ -6544,12 +6544,17 @@
    "state": "delivered"
   },
   "game|id:brentford-vs-manchester-city-20261205|4561f9530b73": {
+   "attempt_id": "618fc2718bc444ca9ac618c35e75ccea",
+   "attempt_utc": "2026-12-05T19:56:19+00:00",
+   "chars": 202,
    "created_utc": "2026-12-05T19:56:16+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "08d7a3d2cfb872dad734dc5fb78bd42e63eca510ecc7f79cd1bf34223cab8067",
+   "state": "in_flight"
   },
   "game|id:brentford-vs-manchester-city-20261205|af53ddf6cc7e": {
    "attempt_id": "fa1deefdd15543c89dfbbe26bfb78a2a",
@@ -19700,13 +19705,15 @@
    "attempt_utc": "2026-12-05T19:56:17+00:00",
    "chars": 198,
    "created_utc": "2026-12-05T19:56:16+00:00",
+   "done_utc": "2026-12-05T19:56:16+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "d261b006e4867f756cc44517ef1a57a23a2fba7023b8bd6191c33c724841968d",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:santa-clara-vs-porto-20261205|9829cb569f95": {
    "attempt_id": "b7aebc3209164be98a2a22c28a72d6b6",
@@ -23650,7 +23657,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1492,
+  "delivered": 1493,
   "expired": 1,
   "uncertain": 10
  },
@@ -24805,6 +24812,7 @@
   "2026-12-05T19:38:22+00:00|Brentford — Manchester City|Brentford": true,
   "2026-12-05T19:38:22+00:00|Hannover — Hertha Berlin|Hertha BSC": true,
   "2026-12-05T19:45:39+00:00|AZ Alkmaar — PSV Eindhoven|Over 1.5": true,
+  "2026-12-05T19:48:03+00:00|Brentford — Manchester City|Draw": true,
   "2026-12-05T19:48:04+00:00|Santa Clara — Porto|Over 2.5": true
  },
  "migrations": {
@@ -26306,6 +26314,9 @@
   },
   "item|id:brentford-vs-manchester-city-20261205|1x2|Brentford": {
    "at_utc": "2026-12-05T19:43:57+00:00"
+  },
+  "item|id:brentford-vs-manchester-city-20261205|1x2|Draw": {
+   "at_utc": "2026-12-05T19:56:16+00:00"
   },
   "item|id:brentford-vs-manchester-city-20261205|Asian Total|Under 3.5": {
    "at_utc": "2026-12-05T19:37:01+00:00"
@@ -29966,7 +29977,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1804,
+ "sent_total": 1805,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
@@ -32636,6 +32647,7 @@
   "2026-12-05T19:38:22+00:00|Brentford — Manchester City|Brentford",
   "2026-12-05T19:38:22+00:00|Hannover — Hertha Berlin|Hertha BSC",
   "2026-12-05T19:45:39+00:00|AZ Alkmaar — PSV Eindhoven|Over 1.5",
+  "2026-12-05T19:48:03+00:00|Brentford — Manchester City|Draw",
   "2026-12-05T19:48:04+00:00|Santa Clara — Porto|Over 2.5"
  ]
 }
