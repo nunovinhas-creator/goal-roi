@@ -6578,13 +6578,15 @@
    "attempt_utc": "2026-12-05T19:43:57+00:00",
    "chars": 207,
    "created_utc": "2026-12-05T19:43:57+00:00",
+   "done_utc": "2026-12-05T19:43:57+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "abe5012dc6513eba2da8fc0fb2b067c3f480a0e630b1211c3edad8e227657167",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:brest-vs-paris-f-c-20261127|12151426bec2": {
    "attempt_id": "2fc3874562b14f678836a839738d9f0a",
@@ -11429,12 +11431,17 @@
    "state": "delivered"
   },
   "game|id:hannover-vs-hertha-berlin-20261205|c2bbc88d8c2d": {
+   "attempt_id": "c9b9fd45596b4ca38bea2a4181bda42c",
+   "attempt_utc": "2026-12-05T19:44:02+00:00",
+   "chars": 223,
    "created_utc": "2026-12-05T19:43:57+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "4723a6a57814469a759822f1d66ac7e639a58d99de308a057efb47a3c5c9f1bd",
+   "state": "in_flight"
   },
   "game|id:hapoel-jerusalem-vs-hapoel-haifa-20261201|1124bb96ed0d": {
    "attempt_id": "9dcaf93e492542b8815abfd34d94ef80",
@@ -23598,7 +23605,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1488,
+  "delivered": 1489,
   "expired": 1,
   "uncertain": 10
  },
@@ -24749,7 +24756,8 @@
   "2026-12-05T19:23:17+00:00|Brentford — Manchester City|AH2(-0.5)": true,
   "2026-12-05T19:25:26+00:00|AZ Alkmaar — PSV Eindhoven|AZ Alkmaar": true,
   "2026-12-05T19:30:43+00:00|Brentford — Manchester City|Under 3.5": true,
-  "2026-12-05T19:38:22+00:00|Brentford — Manchester City|Brentford": true
+  "2026-12-05T19:38:22+00:00|Brentford — Manchester City|Brentford": true,
+  "2026-12-05T19:38:22+00:00|Hannover — Hertha Berlin|Hertha BSC": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -25263,16 +25271,16 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite": 44,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Mercado = outros mercados": 32,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Momento do aviso = mais de 45 min depois do início": 20,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Número de apostas = uma": 36,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Número de apostas = uma": 37,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": 23,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Valor da aposta = menos de 10 mil $": 20,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = tarde & Momento do aviso = antes do início": 32,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado": 37,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Número de apostas = uma": 31,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = sim": 27,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado": 38,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Número de apostas = uma": 32,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = sim": 28,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 71,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Momento do aviso = antes do início": 40,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 76,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 77,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": 31,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 56,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 28,
@@ -25285,7 +25293,7 @@
   "Stake | Faixa de odd = odd acima de 3,00 & Hora (UTC) = noite & Mercado = outros mercados": 18,
   "Stake | Faixa de odd = odd acima de 3,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": 18,
   "Stake | Golos até ao sinal = nenhum & Momento do aviso = até 45 min depois do início": 32,
-  "Stake | Golos até ao sinal = nenhum & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 38,
+  "Stake | Golos até ao sinal = nenhum & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 39,
   "Stake | Hora (UTC) = manhã & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 27,
   "Stake | Hora (UTC) = manhã & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 20,
   "Stake | Hora (UTC) = noite & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 54,
@@ -25296,8 +25304,8 @@
   "Stake | Hora (UTC) = tarde & Mercado = outros mercados": 97,
   "Stake | Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 103,
   "Stake | Marcador no momento = empatado & Momento do aviso = até 45 min depois do início": 33,
-  "Stake | Marcador no momento = empatado & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 51,
-  "Stake | Marcador no momento = empatado & Valor da aposta = menos de 10 mil $": 69,
+  "Stake | Marcador no momento = empatado & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 52,
+  "Stake | Marcador no momento = empatado & Valor da aposta = menos de 10 mil $": 70,
   "Stake | Mercado = golos (total asiático) & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não": 55,
   "Stake | Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 26,
   "Stake | Mercado = outros mercados": 108,
@@ -27345,6 +27353,9 @@
   },
   "item|id:hammarby-vs-ifk-goteborg-20261123|Asian Total|Under 3.5": {
    "at_utc": "2026-11-23T17:16:03+00:00"
+  },
+  "item|id:hannover-vs-hertha-berlin-20261205|1st Half - 1x2|Hertha BSC": {
+   "at_utc": "2026-12-05T19:43:57+00:00"
   },
   "item|id:hannover-vs-hertha-berlin-20261205|1x2|Hertha BSC": {
    "at_utc": "2026-12-05T18:56:53+00:00"
@@ -29898,7 +29909,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1800,
+ "sent_total": 1801,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -32556,6 +32567,7 @@
   "2026-12-05T19:23:17+00:00|Brentford — Manchester City|AH2(-0.5)",
   "2026-12-05T19:25:26+00:00|AZ Alkmaar — PSV Eindhoven|AZ Alkmaar",
   "2026-12-05T19:30:43+00:00|Brentford — Manchester City|Under 3.5",
-  "2026-12-05T19:38:22+00:00|Brentford — Manchester City|Brentford"
+  "2026-12-05T19:38:22+00:00|Brentford — Manchester City|Brentford",
+  "2026-12-05T19:38:22+00:00|Hannover — Hertha Berlin|Hertha BSC"
  ]
 }
