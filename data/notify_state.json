@@ -15311,13 +15311,15 @@
    "attempt_utc": "2026-12-05T20:25:15+00:00",
    "chars": 195,
    "created_utc": "2026-12-05T20:25:15+00:00",
+   "done_utc": "2026-12-05T20:25:15+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "c73bd9c31c628e06522ebaefec725ee117e830a43d08f15bbdd752061b60482b",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:montenegro-women-vs-moldova-women-20261202|bc28930f7a07": {
    "attempt_id": "5ea73303ae63484b9621536a2290ce66",
@@ -15722,12 +15724,17 @@
    "state": "delivered"
   },
   "game|id:napoli-vs-lecce-20261205|6a239af571cf": {
+   "attempt_id": "1faeb54f4a28421696e899539a5c9c34",
+   "attempt_utc": "2026-12-05T20:25:17+00:00",
+   "chars": 188,
    "created_utc": "2026-12-05T20:25:15+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "403f83a7abb96e29dd16d313599fe68f5a97d5b70ec58fae1f332eacae2a98d4",
+   "state": "in_flight"
   },
   "game|id:napoli-vs-torino-20261121|0ad6e9c2e258": {
    "attempt_utc": "2026-11-21T19:11:08+00:00",
@@ -23741,7 +23748,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1497,
+  "delivered": 1498,
   "expired": 1,
   "uncertain": 10
  },
@@ -24901,6 +24908,7 @@
   "2026-12-05T20:04:47+00:00|Rapid Vienna — LASK Linz|Rapid Wien (0.5)": true,
   "2026-12-05T20:08:05+00:00|Brentford — Manchester City|Manchester City": true,
   "2026-12-05T20:13:39+00:00|Barcelona — Celta Vigo|Over 1.5": true,
+  "2026-12-05T20:19:46+00:00|Napoli — Lecce|AH1(-0.5)": true,
   "2026-12-05T20:22:27+00:00|Monaco — Angers|Over 2.5": true
  },
  "migrations": {
@@ -25183,11 +25191,12 @@
   "Jogo aberto | Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": 137,
   "Jogo aberto | Ritmo indicado pelo bot = menos de 90": 86,
   "Polymarket | Competição = liga & Dia = dia de semana & Momento = antes do jogo": 79,
-  "Polymarket | Competição = liga & Dia = fim de semana & Número de apostas = várias": 110,
+  "Polymarket | Competição = liga & Dia = fim de semana & Momento = durante o jogo": 58,
+  "Polymarket | Competição = liga & Dia = fim de semana & Número de apostas = várias": 111,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": 93,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": 172,
   "Polymarket | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado": 94,
-  "Polymarket | Competição = liga & Golos até ao sinal = 1 ou 2 & Número de apostas = várias": 47,
+  "Polymarket | Competição = liga & Golos até ao sinal = 1 ou 2 & Número de apostas = várias": 50,
   "Polymarket | Competição = liga & Marcador no momento = empatado & Número de apostas = várias": 36,
   "Polymarket | Competição = liga & Mercado = golos (mais/menos) & Momento = antes do jogo": 122,
   "Polymarket | Competição = liga & Mercado = golos (mais/menos) & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 127,
@@ -25200,8 +25209,8 @@
   "Polymarket | Competição = liga & Momento = antes do jogo & Quota de mercado = 80 % ou mais": 117,
   "Polymarket | Competição = liga & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 94,
   "Polymarket | Competição = liga & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 76,
-  "Polymarket | Competição = liga & Momento = durante o jogo": 113,
-  "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 88,
+  "Polymarket | Competição = liga & Momento = durante o jogo": 114,
+  "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 91,
   "Polymarket | Competição = liga & Número de apostas = uma": 85,
   "Polymarket | Competição = liga & Número de apostas = várias & Quota de mercado = menos de 80 %": 74,
   "Polymarket | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": 80,
@@ -25220,7 +25229,8 @@
   "Polymarket | Dia = dia de semana & Valor da aposta = 10 mil $ ou mais": 89,
   "Polymarket | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos)": 46,
   "Polymarket | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00 & Quota de mercado = 80 % ou mais": 29,
-  "Polymarket | Dia = fim de semana & Momento = durante o jogo & Número de apostas = várias": 47,
+  "Polymarket | Dia = fim de semana & Momento = durante o jogo": 67,
+  "Polymarket | Dia = fim de semana & Momento = durante o jogo & Número de apostas = várias": 50,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00": 117,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 28,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Valor da aposta = menos de 10 mil $": 46,
@@ -25307,8 +25317,8 @@
   "Polymarket | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 106,
   "Polymarket | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 98,
   "Polymarket | Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 77,
-  "Polymarket | Momento = durante o jogo & Número de apostas = várias": 108,
-  "Polymarket | Momento = durante o jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": 54,
+  "Polymarket | Momento = durante o jogo & Número de apostas = várias": 111,
+  "Polymarket | Momento = durante o jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": 57,
   "Polymarket | Número de apostas = uma": 98,
   "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = 80 % ou mais": 136,
   "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais": 74,
@@ -28440,6 +28450,9 @@
   "item|id:mwembe-makumbi-city-vs-polisi-sc-20261126|Asian Total|Over 3": {
    "at_utc": "2026-11-26T13:49:24+00:00"
   },
+  "item|id:napoli-vs-lecce-20261205|Polymarket|AH1(-0.5)": {
+   "at_utc": "2026-12-05T20:25:15+00:00"
+  },
   "item|id:napoli-vs-torino-20261121|Asian Total|Over 2.5": {
    "at_utc": "2026-11-21T19:11:08+00:00"
   },
@@ -30077,7 +30090,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1809,
+ "sent_total": 1810,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
@@ -32757,6 +32770,7 @@
   "2026-12-05T20:04:47+00:00|Rapid Vienna — LASK Linz|Rapid Wien (0.5)",
   "2026-12-05T20:08:05+00:00|Brentford — Manchester City|Manchester City",
   "2026-12-05T20:13:39+00:00|Barcelona — Celta Vigo|Over 1.5",
+  "2026-12-05T20:19:46+00:00|Napoli — Lecce|AH1(-0.5)",
   "2026-12-05T20:22:27+00:00|Monaco — Angers|Over 2.5"
  ]
 }
