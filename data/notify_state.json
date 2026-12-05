@@ -7421,12 +7421,17 @@
    "state": "delivered"
   },
   "game|id:chelsea-vs-liverpool-20261205|7e5caafe5437": {
+   "attempt_id": "890764e4211e49fd8889aabc80615fd7",
+   "attempt_utc": "2026-12-05T14:23:01+00:00",
+   "chars": 198,
    "created_utc": "2026-12-05T14:22:58+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "0b6671f0991f36c28562b7602947a457635e7edc36b459ea0103936dedd92be3",
+   "state": "in_flight"
   },
   "game|id:chelsea-vs-liverpool-20261205|7feb112b18ce": {
    "attempt_id": "714fe716dd964156829cd4d6c403edac",
@@ -14249,13 +14254,15 @@
    "attempt_utc": "2026-12-05T14:22:58+00:00",
    "chars": 202,
    "created_utc": "2026-12-05T14:22:58+00:00",
+   "done_utc": "2026-12-05T14:22:58+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "bf83444b21662637962eafb3fd57aa6b75828feb15989591c438dea4f6867048",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:manchester-united-vs-coventry-20261205|a210d0e01518": {
    "attempt_id": "abd067bf0ebe495dbd6d875787e4ee2a",
@@ -22645,7 +22652,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1426,
+  "delivered": 1427,
   "expired": 1,
   "uncertain": 9
  },
@@ -23730,6 +23737,7 @@
   "2026-12-05T13:54:35+00:00|Chelsea — Liverpool|Chelsea": true,
   "2026-12-05T14:07:43+00:00|Augsburg — Cologne|AH2(+0.5)": true,
   "2026-12-05T14:10:25+00:00|Gulf Heroes FC — Al Thaid|Over 5": true,
+  "2026-12-05T14:12:27+00:00|Chelsea — Liverpool|Over 1.5": true,
   "2026-12-05T14:12:29+00:00|Manchester United — Coventry|Draw": true
  },
  "migrations": {
@@ -24249,7 +24257,7 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = sim": 27,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 71,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Momento do aviso = antes do início": 40,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 68,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 70,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": 31,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 56,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 28,
@@ -25438,6 +25446,9 @@
   },
   "item|id:chelsea-vs-liverpool-20261205|Polymarket|AH1(+0.5)": {
    "at_utc": "2026-12-05T12:28:07+00:00"
+  },
+  "item|id:chelsea-vs-liverpool-20261205|Total Goals|Over 1.5": {
+   "at_utc": "2026-12-05T14:22:58+00:00"
   },
   "item|id:cheltenham-vs-bristol-rovers-20261121|Asian Total|Over 4": {
    "at_utc": "2026-11-21T16:18:07+00:00"
@@ -28675,7 +28686,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1738,
+ "sent_total": 1739,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -31124,6 +31135,7 @@
   "2026-12-05T13:54:35+00:00|Chelsea — Liverpool|Chelsea",
   "2026-12-05T14:07:43+00:00|Augsburg — Cologne|AH2(+0.5)",
   "2026-12-05T14:10:25+00:00|Gulf Heroes FC — Al Thaid|Over 5",
+  "2026-12-05T14:12:27+00:00|Chelsea — Liverpool|Over 1.5",
   "2026-12-05T14:12:29+00:00|Manchester United — Coventry|Draw"
  ]
 }
