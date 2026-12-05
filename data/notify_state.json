@@ -2379,6 +2379,19 @@
    "sha256": "9f25caea68acf315e1f548926fd4f2ca91ebbda8f63806fabe1f35c80bf80489",
    "state": "delivered"
   },
+  "drop|42851": {
+   "attempt_id": "7799735615cb4df4a3e47249274bbc4b",
+   "attempt_utc": "2026-12-05T18:56:53+00:00",
+   "chars": 335,
+   "created_utc": "2026-12-05T18:56:53+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "drop",
+   "sha256": "14d6fa906dea1525f3df111a2733f39a1e590277c6167ffb02ae34109b60d938",
+   "state": "in_flight"
+  },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
    "attempt_utc": "2026-12-02T10:06:14+00:00",
@@ -6467,6 +6480,14 @@
    "kind": "hint",
    "sha256": "1a94e230969c9f4af73eaec6f41c3be8507ebf4b21ef47dca9414b3652e85bda",
    "state": "delivered"
+  },
+  "game|id:brentford-vs-manchester-city-20261205|099d4376e807": {
+   "created_utc": "2026-12-05T18:56:53+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:brentford-vs-manchester-city-20261205|af53ddf6cc7e": {
    "attempt_id": "fa1deefdd15543c89dfbbe26bfb78a2a",
@@ -11309,6 +11330,14 @@
    "kind": "hint",
    "sha256": "5670217f33243a46004fceaa25833550c42b2afa25701ad5f55e171c8b9a74a2",
    "state": "delivered"
+  },
+  "game|id:hannover-vs-hertha-berlin-20261205|6b1b60dc598a": {
+   "created_utc": "2026-12-05T18:56:53+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:hapoel-jerusalem-vs-hapoel-haifa-20261201|1124bb96ed0d": {
    "attempt_id": "9dcaf93e492542b8815abfd34d94ef80",
@@ -16196,6 +16225,14 @@
    "kind": "hint",
    "sha256": "1c2075e16dd7355be98d0b6e9c37b4479d56da979dd4055269b97624b92cdb1c",
    "state": "delivered"
+  },
+  "game|id:nottingham-forest-vs-brighton-20261205|826057e791ea": {
+   "created_utc": "2026-12-05T18:56:53+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:nottingham-forest-vs-brighton-20261205|890cec53b1d1": {
    "attempt_id": "040181f36a014a97beaf3087f6436d79",
@@ -23396,14 +23433,14 @@
  "format_last_run_utc": "2026-12-05T18:44:16+00:00",
  "health": {
   "reference": {
-   "bsd_results": 237,
-   "eligible": 4567,
+   "bsd_results": 239,
+   "eligible": 4574,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 426,
    "hypotheses": 22288,
-   "settled_bets": 3497,
+   "settled_bets": 3500,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 974,
+   "statuses": 980,
    "validation_state": "not_activated"
   }
  },
@@ -29745,6 +29782,7 @@
   "Betfair | Faixa de odd = odd acima de 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Faixa de odd = odd acima de 3,00 & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
+  "Betfair | Hora (UTC) = tarde & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Hora (UTC) = tarde & Seleção = equipa da casa & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Momento = antes do jogo & Odd depois do sinal = subiu & Quota de mercado = 80 % ou mais": "abandonada",
@@ -29799,6 +29837,7 @@
   "Betfair | Quota depois do sinal = desceu & Seleção = equipa de fora & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Quota depois do sinal = desceu & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Reforço = reforço ×4 ou mais & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
+  "Betfair | Reforço = sem reforço & Seleção = equipa da casa & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Seleção = empate": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -30091,6 +30130,7 @@
   "Jogo aberto | Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Polymarket | Competição = liga & Dia = dia de semana & Mercado = golos (mais/menos)": "abandonada",
   "Polymarket | Competição = liga & Dia = dia de semana & Momento = antes do jogo": "abandonada",
+  "Polymarket | Competição = liga & Dia = fim de semana & Momento = durante o jogo": "promissora",
   "Polymarket | Competição = liga & Dia = fim de semana & Número de apostas = uma": "abandonada",
   "Polymarket | Competição = liga & Dia = fim de semana & Número de apostas = várias": "promissora",
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": "abandonada",
@@ -30172,8 +30212,10 @@
   "Polymarket | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00 & Quota de mercado = 80 % ou mais": "promissora",
   "Polymarket | Dia = fim de semana & Hora (UTC) = tarde & Número de apostas = uma": "abandonada",
   "Polymarket | Dia = fim de semana & Mercado = outro mercado & Momento = durante o jogo": "promissora",
+  "Polymarket | Dia = fim de semana & Minuto = 61 em diante": "promissora",
   "Polymarket | Dia = fim de semana & Momento = durante o jogo": "promissora",
   "Polymarket | Dia = fim de semana & Momento = durante o jogo & Número de apostas = várias": "promissora",
+  "Polymarket | Dia = fim de semana & Momento = durante o jogo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
   "Polymarket | Dia = fim de semana & Número de apostas = uma": "abandonada",
   "Polymarket | Dia = fim de semana & Número de apostas = uma & Quota de mercado = menos de 80 %": "abandonada",
   "Polymarket | Dia = fim de semana & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": "abandonada",
@@ -30308,6 +30350,7 @@
   "Polymarket | Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Polymarket | Momento = durante o jogo & Número de apostas = várias": "promissora",
   "Polymarket | Momento = durante o jogo & Número de apostas = várias & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
+  "Polymarket | Momento = durante o jogo & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": "promissora",
   "Polymarket | Momento = durante o jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": "promissora",
   "Polymarket | Número de apostas = uma": "abandonada",
   "Polymarket | Número de apostas = uma & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
