@@ -6163,13 +6163,15 @@
    "attempt_utc": "2026-12-05T15:29:15+00:00",
    "chars": 189,
    "created_utc": "2026-12-05T15:29:13+00:00",
+   "done_utc": "2026-12-05T15:29:13+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "e3d47618433bc4c51091cdb32819dbe86c5967d714436cdd0431948d09b5ced3",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:bournemouth-vs-nottingham-forest-20261121|3b3aeb37c3eb": {
    "attempt_utc": "2026-11-21T16:26:15+00:00",
@@ -14436,12 +14438,17 @@
    "state": "delivered"
   },
   "game|id:mantova-vs-ascoli-20261205|83f2c87b7927": {
+   "attempt_id": "209612b8b0184a40a5398fad6e2e31d1",
+   "attempt_utc": "2026-12-05T15:29:17+00:00",
+   "chars": 179,
    "created_utc": "2026-12-05T15:29:13+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "9788aef56003781008035c9b47e760a0cfb3ed7c7c78b5cfa40e705f7186e1aa",
+   "state": "in_flight"
   },
   "game|id:maritimo-vs-nacional-20261127|a34fffab1ffb": {
    "attempt_id": "49704091efcb4a50a56c4afa233001cb",
@@ -22811,7 +22818,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1435,
+  "delivered": 1436,
   "expired": 1,
   "uncertain": 10
  },
@@ -23905,6 +23912,7 @@
   "2026-12-05T14:44:06+00:00|Leipzig — Mainz|AH2(-0.5)": true,
   "2026-12-05T14:46:51+00:00|Aston Villa — Crystal Palace|Under 2.75": true,
   "2026-12-05T14:50:53+00:00|Union Berlin — Hamburg|AH2(-0.5)": true,
+  "2026-12-05T15:23:34+00:00|Mantova — Ascoli|Over 5": true,
   "2026-12-05T15:25:21+00:00|Bournemouth — Hull|Over 0.5": true,
   "2026-12-05T15:25:22+00:00|Istanbul Basaksehir — Fenerbahce|Over 3.5": true,
   "2026-12-05T15:25:23+00:00|Istanbul Basaksehir — Fenerbahce|Over 4.5": true
@@ -24143,6 +24151,7 @@
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": 139,
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Parte do jogo = 2.ª parte": 139,
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não": 143,
+  "Jogo aberto | Dia = fim de semana & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = sim": 44,
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos": 74,
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = 3 ou mais & Ritmo indicado pelo bot = 90 ou mais": 68,
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = noite & Marcador no momento = diferença de 2 ou mais golos": 45,
@@ -27167,6 +27176,9 @@
   "item|id:manta-vs-delfin-20261122|Asian Total|Under 2.5": {
    "at_utc": "2026-11-22T16:44:10+00:00"
   },
+  "item|id:mantova-vs-ascoli-20261205|Asian Total|Over 5": {
+   "at_utc": "2026-12-05T15:29:13+00:00"
+  },
   "item|id:maritimo-vs-nacional-20261127|Asian Total|Over 2.25": {
    "at_utc": "2026-11-27T13:14:52+00:00"
   },
@@ -28885,7 +28897,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1747,
+ "sent_total": 1748,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -31348,6 +31360,7 @@
   "2026-12-05T14:44:06+00:00|Leipzig — Mainz|AH2(-0.5)",
   "2026-12-05T14:46:51+00:00|Aston Villa — Crystal Palace|Under 2.75",
   "2026-12-05T14:50:53+00:00|Union Berlin — Hamburg|AH2(-0.5)",
+  "2026-12-05T15:23:34+00:00|Mantova — Ascoli|Over 5",
   "2026-12-05T15:25:21+00:00|Bournemouth — Hull|Over 0.5",
   "2026-12-05T15:25:22+00:00|Istanbul Basaksehir — Fenerbahce|Over 3.5",
   "2026-12-05T15:25:23+00:00|Istanbul Basaksehir — Fenerbahce|Over 4.5"
