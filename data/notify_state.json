@@ -18111,13 +18111,15 @@
    "attempt_utc": "2026-12-05T19:11:16+00:00",
    "chars": 203,
    "created_utc": "2026-12-05T19:11:13+00:00",
+   "done_utc": "2026-12-05T19:11:13+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "a3b4efaf111368d3b4d441b065d234fcd15afac8a6381fa17619ecb2efc1d5c1",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:rapperswil-jona-vs-aarau-20261120|57d9c6b2d75c": {
    "attempt_utc": "2026-11-20T19:53:03+00:00",
@@ -22320,12 +22322,17 @@
    "state": "delivered"
   },
   "game|id:villarreal-vs-real-sociedad-20261205|548851324ddc": {
+   "attempt_id": "d9a8a042b84045de8e453db6cef3e9cf",
+   "attempt_utc": "2026-12-05T19:11:18+00:00",
+   "chars": 212,
    "created_utc": "2026-12-05T19:11:13+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "dcc133891e944fbd2998699e36de1b88545d1e3d05da8d0a97756fa1b495adcd",
+   "state": "in_flight"
   },
   "game|id:villarreal-vs-real-sociedad-20261205|5f6db44a6452": {
    "attempt_id": "b9f30763a56e4d2d91a491d36d5c6956",
@@ -23485,7 +23492,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1481,
+  "delivered": 1482,
   "expired": 1,
   "uncertain": 10
  },
@@ -24629,6 +24636,7 @@
   "2026-12-05T18:47:45+00:00|Brentford — Manchester City|Over 1.5": true,
   "2026-12-05T18:47:45+00:00|Nottingham Forest — Brighton|Over 0.5": true,
   "2026-12-05T18:52:41+00:00|Hannover — Hertha Berlin|Hertha BSC": true,
+  "2026-12-05T18:54:56+00:00|Villarreal — Real Sociedad|Over 2.5": true,
   "2026-12-05T18:57:15+00:00|Rapid Vienna — LASK Linz|Rapid Wien": true
  },
  "migrations": {
@@ -29635,6 +29643,9 @@
   "item|id:villarreal-vs-real-sociedad-20261205|Polymarket|AH2(+0.5)": {
    "at_utc": "2026-12-05T08:04:13+00:00"
   },
+  "item|id:villarreal-vs-real-sociedad-20261205|Total Goals|Over 2.5": {
+   "at_utc": "2026-12-05T19:11:13+00:00"
+  },
   "item|id:virtus-entella-vs-verona-20261124|Asian Total|Over 2.5": {
    "at_utc": "2026-11-24T18:15:37+00:00"
   },
@@ -29757,7 +29768,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1793,
+ "sent_total": 1794,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -32399,6 +32410,7 @@
   "2026-12-05T18:47:45+00:00|Brentford — Manchester City|Over 1.5",
   "2026-12-05T18:47:45+00:00|Nottingham Forest — Brighton|Over 0.5",
   "2026-12-05T18:52:41+00:00|Hannover — Hertha Berlin|Hertha BSC",
+  "2026-12-05T18:54:56+00:00|Villarreal — Real Sociedad|Over 2.5",
   "2026-12-05T18:57:15+00:00|Rapid Vienna — LASK Linz|Rapid Wien"
  ]
 }
