@@ -10157,12 +10157,17 @@
    "state": "delivered"
   },
   "game|id:freiburg-vs-hoffenheim-20261205|99de552dc7ea": {
+   "attempt_id": "50e514987d0f456f861514949817ee1c",
+   "attempt_utc": "2026-12-05T16:01:25+00:00",
+   "chars": 215,
    "created_utc": "2026-12-05T16:01:21+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "c0158f3fed0421b85d9895b6003da821542538ab7f11fc7674d5faba09c6f968",
+   "state": "in_flight"
   },
   "game|id:freiburg-vs-hoffenheim-20261205|a70294683dd7": {
    "attempt_id": "3f72f6d82aae4b89b4611e77650716a4",
@@ -13036,13 +13041,15 @@
    "attempt_utc": "2026-12-05T16:01:23+00:00",
    "chars": 203,
    "created_utc": "2026-12-05T16:01:21+00:00",
+   "done_utc": "2026-12-05T16:01:21+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "67c7191d3708f7d4c5277a188f063b217e6b716a8114aa65dd189f2daaf7851b",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:leipzig-vs-mainz-20261205|fb8272fe2852": {
    "attempt_id": "648a19a1b147411fa695030d4f5d3085",
@@ -22915,7 +22922,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1443,
+  "delivered": 1444,
   "expired": 1,
   "uncertain": 10
  },
@@ -24018,6 +24025,7 @@
   "2026-12-05T15:31:22+00:00|Monza — Como|Como (1.5)": true,
   "2026-12-05T15:40:32+00:00|Eintracht Frankfurt — Werder Bremen|Eintracht Frankfurt": true,
   "2026-12-05T15:46:16+00:00|Union Berlin — Hamburg|Over 3": true,
+  "2026-12-05T15:53:56+00:00|Freiburg — Hoffenheim|Over 3": true,
   "2026-12-05T15:54:44+00:00|Leipzig — Mainz|Over 3": true,
   "2026-12-05T15:55:33+00:00|Aston Villa — Crystal Palace|Crystal Palace (-2.5)": true,
   "2026-12-05T15:56:07+00:00|Aston Villa — Crystal Palace|Over 4.5": true
@@ -26336,6 +26344,9 @@
   },
   "item|id:fredericia-vs-hillerod-20261119|Asian Total|Over 5": {
    "at_utc": "2026-11-19T19:24:39+00:00"
+  },
+  "item|id:freiburg-vs-hoffenheim-20261205|Asian Total|Over 3": {
+   "at_utc": "2026-12-05T16:01:21+00:00"
   },
   "item|id:freiburg-vs-hoffenheim-20261205|Polymarket|AH1(-0.5)": {
    "at_utc": "2026-12-05T13:34:52+00:00"
@@ -29027,7 +29038,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1755,
+ "sent_total": 1756,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -31499,6 +31510,7 @@
   "2026-12-05T15:31:22+00:00|Monza — Como|Como (1.5)",
   "2026-12-05T15:40:32+00:00|Eintracht Frankfurt — Werder Bremen|Eintracht Frankfurt",
   "2026-12-05T15:46:16+00:00|Union Berlin — Hamburg|Over 3",
+  "2026-12-05T15:53:56+00:00|Freiburg — Hoffenheim|Over 3",
   "2026-12-05T15:54:44+00:00|Leipzig — Mainz|Over 3",
   "2026-12-05T15:55:33+00:00|Aston Villa — Crystal Palace|Crystal Palace (-2.5)",
   "2026-12-05T15:56:07+00:00|Aston Villa — Crystal Palace|Over 4.5"
