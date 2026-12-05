@@ -6469,12 +6469,17 @@
    "state": "delivered"
   },
   "game|id:brentford-vs-manchester-city-20261205|af53ddf6cc7e": {
+   "attempt_id": "fa1deefdd15543c89dfbbe26bfb78a2a",
+   "attempt_utc": "2026-12-05T18:28:51+00:00",
+   "chars": 204,
    "created_utc": "2026-12-05T18:28:48+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "e7d4f3a57391e49c951e0190ac1a952145e05bd0b121b22279f0e6b42b5b43e9",
+   "state": "in_flight"
   },
   "game|id:brest-vs-paris-f-c-20261127|12151426bec2": {
    "attempt_id": "2fc3874562b14f678836a839738d9f0a",
@@ -19430,13 +19435,15 @@
    "attempt_utc": "2026-12-05T18:28:48+00:00",
    "chars": 208,
    "created_utc": "2026-12-05T18:28:48+00:00",
+   "done_utc": "2026-12-05T18:28:48+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "3dc50ceaeeee0322cd6deb8cc3483282df2d1a5ab11c7681f54756890f9bf3a9",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:santa-clara-vs-porto-20261205|720120af5a40": {
    "attempt_id": "ad69e516fc354fa787807fc2273d9d2f",
@@ -23350,7 +23357,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1472,
+  "delivered": 1473,
   "expired": 1,
   "uncertain": 10
  },
@@ -24486,6 +24493,7 @@
   "2026-12-05T17:51:45+00:00|Lille — AJ Auxerre|Lille OSC": true,
   "2026-12-05T18:12:20+00:00|Juve Stabia — Benevento|AH1(+0.5)": true,
   "2026-12-05T18:15:50+00:00|Juve Stabia — Benevento|AH2(-0.5)": true,
+  "2026-12-05T18:22:24+00:00|Brentford — Manchester City|AH1(+0.5)": true,
   "2026-12-05T18:25:37+00:00|Santa Clara — Porto|Over 0.5": true
  },
  "migrations": {
@@ -25974,6 +25982,9 @@
   },
   "item|id:brentford-vs-everton-20261123|Polymarket|AH2(+0.5)": {
    "at_utc": "2026-11-23T16:32:51+00:00"
+  },
+  "item|id:brentford-vs-manchester-city-20261205|Polymarket|AH1(+0.5)": {
+   "at_utc": "2026-12-05T18:28:48+00:00"
   },
   "item|id:brest-vs-paris-f-c-20261127|1X2|2": {
    "at_utc": "2026-11-27T07:29:25+00:00"
@@ -29589,7 +29600,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1784,
+ "sent_total": 1785,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -32186,6 +32197,7 @@
   "2026-12-05T17:51:45+00:00|Lille — AJ Auxerre|Lille OSC",
   "2026-12-05T18:12:20+00:00|Juve Stabia — Benevento|AH1(+0.5)",
   "2026-12-05T18:15:50+00:00|Juve Stabia — Benevento|AH2(-0.5)",
+  "2026-12-05T18:22:24+00:00|Brentford — Manchester City|AH1(+0.5)",
   "2026-12-05T18:25:37+00:00|Santa Clara — Porto|Over 0.5"
  ]
 }
