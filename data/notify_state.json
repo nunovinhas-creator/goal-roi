@@ -10381,6 +10381,19 @@
    "sha256": "99bb6980ce0f61d0212ba0b5823c06480ebadb650e17a4d3a66170202ecdd9ab",
    "state": "delivered"
   },
+  "game|id:frosinone-vs-inter-milan-20261205|2a1a0004c54a": {
+   "attempt_id": "8bf01904f12048d682827b58b26cb216",
+   "attempt_utc": "2026-12-05T17:49:23+00:00",
+   "chars": 219,
+   "created_utc": "2026-12-05T17:49:23+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "c1fa01937bcc1c82b3dfe7fc965bf5f779fdfdf83654f419c0e3d03777abdbe5",
+   "state": "in_flight"
+  },
   "game|id:frosinone-vs-inter-milan-20261205|2b2e31cc96ad": {
    "attempt_id": "794bfeff21fe4c8697b4874634bc9f52",
    "attempt_utc": "2026-12-05T16:28:41+00:00",
@@ -23277,13 +23290,13 @@
  "health": {
   "reference": {
    "bsd_results": 237,
-   "eligible": 4543,
+   "eligible": 4546,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 426,
    "hypotheses": 22236,
-   "settled_bets": 3484,
+   "settled_bets": 3485,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 956,
+   "statuses": 965,
    "validation_state": "not_activated"
   }
  },
@@ -24400,7 +24413,8 @@
   "2026-12-05T17:07:20+00:00|Willem II — Feyenoord|Draw": true,
   "2026-12-05T17:07:50+00:00|Barcelona — Celta Vigo|AH1(-1.5)": true,
   "2026-12-05T17:16:37+00:00|Nottingham Forest — Brighton|AH2(-0.5)": true,
-  "2026-12-05T17:21:10+00:00|Manta — Mushuc Runa|AH2(-0.5)": true
+  "2026-12-05T17:21:10+00:00|Manta — Mushuc Runa|AH2(-0.5)": true,
+  "2026-12-05T17:38:41+00:00|Frosinone — Inter Milan|Internazionale (0.5)": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -24922,7 +24936,7 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = sim": 27,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 71,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Momento do aviso = antes do início": 40,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 74,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 75,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": 31,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 56,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 28,
@@ -26764,6 +26778,9 @@
   },
   "item|id:freiburg-vs-twente-20261126|Draw No Bet|Twente": {
    "at_utc": "2026-11-26T20:15:41+00:00"
+  },
+  "item|id:frosinone-vs-inter-milan-20261205|Asian Handicap|Internazionale (0.5)": {
+   "at_utc": "2026-12-05T17:49:23+00:00"
   },
   "item|id:frosinone-vs-inter-milan-20261205|Total Corners|Under 10.5": {
    "at_utc": "2026-12-05T16:28:34+00:00"
@@ -29669,6 +29686,7 @@
   "Forma de golos | Competição = liga & Golos até ao sinal = nenhum & Golos em falta para ganhar = até 1 golo": "abandonada",
   "Forma de golos | Competição = liga & Golos até ao sinal = nenhum & Hora (UTC) = tarde": "abandonada",
   "Forma de golos | Competição = liga & Golos até ao sinal = nenhum & Minuto = 31 a 60": "abandonada",
+  "Forma de golos | Competição = liga & Golos até ao sinal = nenhum & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Forma de golos | Competição = liga & Golos até ao sinal = nenhum & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo": "abandonada",
   "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": "abandonada",
@@ -29680,14 +29698,18 @@
   "Forma de golos | Competição = liga & Hora (UTC) = tarde & Minuto = 31 a 60": "abandonada",
   "Forma de golos | Competição = liga & Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Forma de golos | Competição = liga & Hora (UTC) = tarde & Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Competição = liga & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Forma de golos | Competição = liga & Marcador no momento = empatado": "abandonada",
   "Forma de golos | Competição = liga & Marcador no momento = empatado & Minuto = 31 a 60": "abandonada",
+  "Forma de golos | Competição = liga & Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Forma de golos | Competição = liga & Marcador no momento = empatado & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Competição = liga & Minuto = 31 a 60": "abandonada",
   "Forma de golos | Competição = liga & Minuto = 31 a 60 & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Competição = liga & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Competição = liga & Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Competição = liga & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Forma de golos | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde": "abandonada",
+  "Forma de golos | Dia = fim de semana & Hora (UTC) = tarde & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = nenhum & Hora (UTC) = tarde": "abandonada",
   "Forma de golos | Faixa de odd = odd 1,50 a 2,00 & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": "abandonada",
   "Forma de golos | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde": "abandonada",
@@ -29696,6 +29718,7 @@
   "Forma de golos | Faixa de odd = odd até 1,50 & Minuto = 31 a 60": "abandonada",
   "Forma de golos | Faixa de odd = odd até 1,50 & Minuto = 31 a 60 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Forma de golos | Faixa de odd = odd até 1,50 & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Forma de golos | Golos até ao sinal = nenhum": "abandonada",
   "Forma de golos | Golos até ao sinal = nenhum & Golos em falta para ganhar = até 1 golo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Forma de golos | Golos até ao sinal = nenhum & Golos em falta para ganhar = até 1 golo & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Golos até ao sinal = nenhum & Hora (UTC) = tarde & Parte do jogo = 2.ª parte": "abandonada",
@@ -29711,9 +29734,11 @@
   "Forma de golos | Golos em falta para ganhar = até 1 golo & Minuto = 31 a 60 & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Golos em falta para ganhar = até 1 golo & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Forma de golos | Golos em falta para ganhar = até 1 golo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
+  "Forma de golos | Golos em falta para ganhar = até 1 golo & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Golos em falta para ganhar = até 1 golo & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Forma de golos | Hora (UTC) = tarde & Marcador no momento = empatado & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Hora (UTC) = tarde & Minuto = 31 a 60 & Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Marcador no momento = empatado": "abandonada",
   "Forma de golos | Marcador no momento = empatado & Minuto = 31 a 60": "abandonada",
   "Forma de golos | Marcador no momento = empatado & Minuto = 31 a 60 & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
@@ -29724,6 +29749,7 @@
   "Forma de golos | Minuto = 31 a 60 & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Forma de golos | Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Forma de golos | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Jogo aberto | Competição = liga & Confiança indicada pelo bot = 95 % ou mais & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Competição = liga & Confiança indicada pelo bot = menos de 95 % & Faixa de odd = odd até 1,50": "abandonada",
@@ -32062,6 +32088,7 @@
   "2026-12-05T17:07:20+00:00|Willem II — Feyenoord|Draw",
   "2026-12-05T17:07:50+00:00|Barcelona — Celta Vigo|AH1(-1.5)",
   "2026-12-05T17:16:37+00:00|Nottingham Forest — Brighton|AH2(-0.5)",
-  "2026-12-05T17:21:10+00:00|Manta — Mushuc Runa|AH2(-0.5)"
+  "2026-12-05T17:21:10+00:00|Manta — Mushuc Runa|AH2(-0.5)",
+  "2026-12-05T17:38:41+00:00|Frosinone — Inter Milan|Internazionale (0.5)"
  ]
 }
