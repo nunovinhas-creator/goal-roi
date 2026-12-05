@@ -3954,12 +3954,17 @@
    "state": "delivered"
   },
   "game|id:aston-villa-vs-crystal-palace-20261205|554d0ced18b1": {
+   "attempt_id": "78c3f4437f9049919512aadbc6546208",
+   "attempt_utc": "2026-12-05T14:54:31+00:00",
+   "chars": 216,
    "created_utc": "2026-12-05T14:54:29+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "b32979af5728ce7a9a5576e905477b5a21847f9ca95e5ff93adf3b998715a567",
+   "state": "in_flight"
   },
   "game|id:aston-villa-vs-crystal-palace-20261205|7ecabb9a0eca": {
    "attempt_id": "f48eb4eb6501441894a1ba9187331f05",
@@ -21147,13 +21152,15 @@
    "attempt_utc": "2026-12-05T14:54:29+00:00",
    "chars": 194,
    "created_utc": "2026-12-05T14:54:29+00:00",
+   "done_utc": "2026-12-05T14:54:29+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "6f18f6d11d04187e7e90f8a5745ddf5ac4bf2bf0334d48cd69f8817dee8f07b5",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:union-berlin-vs-leipzig-20261121|924c36b2f3b9": {
    "attempt_utc": "2026-11-21T14:52:32+00:00",
@@ -22750,7 +22757,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1432,
+  "delivered": 1433,
   "expired": 1,
   "uncertain": 10
  },
@@ -23842,6 +23849,7 @@
   "2026-12-05T14:22:22+00:00|Monza — Como|Over 0.5": true,
   "2026-12-05T14:28:59+00:00|Aston Villa — Crystal Palace|AH1(-0.5)": true,
   "2026-12-05T14:44:06+00:00|Leipzig — Mainz|AH2(-0.5)": true,
+  "2026-12-05T14:46:51+00:00|Aston Villa — Crystal Palace|Under 2.75": true,
   "2026-12-05T14:50:53+00:00|Union Berlin — Hamburg|AH2(-0.5)": true
  },
  "migrations": {
@@ -24752,6 +24760,9 @@
   },
   "item|id:aston-villa-vs-crystal-palace-20261205|1x2|Aston Villa": {
    "at_utc": "2026-12-04T14:38:15+00:00"
+  },
+  "item|id:aston-villa-vs-crystal-palace-20261205|Asian Total|Under 2.75": {
+   "at_utc": "2026-12-05T14:54:29+00:00"
   },
   "item|id:aston-villa-vs-crystal-palace-20261205|Polymarket|AH1(-0.5)": {
    "at_utc": "2026-12-05T14:33:59+00:00"
@@ -28808,7 +28819,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1744,
+ "sent_total": 1745,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -31268,6 +31279,7 @@
   "2026-12-05T14:22:22+00:00|Monza — Como|Over 0.5",
   "2026-12-05T14:28:59+00:00|Aston Villa — Crystal Palace|AH1(-0.5)",
   "2026-12-05T14:44:06+00:00|Leipzig — Mainz|AH2(-0.5)",
+  "2026-12-05T14:46:51+00:00|Aston Villa — Crystal Palace|Under 2.75",
   "2026-12-05T14:50:53+00:00|Union Berlin — Hamburg|AH2(-0.5)"
  ]
 }
