@@ -2837,12 +2837,17 @@
    "state": "delivered"
   },
   "game|id:al-ahli-tripoli-vs-far-rabat-20261205|fa3d99532eb9": {
+   "attempt_id": "5baaccb73b904a33bea967bd1f2de37a",
+   "attempt_utc": "2026-12-05T20:25:21+00:00",
+   "chars": 212,
    "created_utc": "2026-12-05T20:25:15+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "1ea9e1f40e771b2640621b58843bee9b79a4a8ec6d7ff162920beaca1e9764ff",
+   "state": "in_flight"
   },
   "game|id:al-ahli-vs-al-nasr-riyadh-20261120|be3c9eb6f973": {
    "attempt_utc": "2026-11-20T15:50:30+00:00",
@@ -15728,13 +15733,15 @@
    "attempt_utc": "2026-12-05T20:25:17+00:00",
    "chars": 188,
    "created_utc": "2026-12-05T20:25:15+00:00",
+   "done_utc": "2026-12-05T20:25:15+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "403f83a7abb96e29dd16d313599fe68f5a97d5b70ec58fae1f332eacae2a98d4",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:napoli-vs-torino-20261121|0ad6e9c2e258": {
    "attempt_utc": "2026-11-21T19:11:08+00:00",
@@ -23748,7 +23755,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1498,
+  "delivered": 1499,
   "expired": 1,
   "uncertain": 10
  },
@@ -24908,6 +24915,7 @@
   "2026-12-05T20:04:47+00:00|Rapid Vienna — LASK Linz|Rapid Wien (0.5)": true,
   "2026-12-05T20:08:05+00:00|Brentford — Manchester City|Manchester City": true,
   "2026-12-05T20:13:39+00:00|Barcelona — Celta Vigo|Over 1.5": true,
+  "2026-12-05T20:18:55+00:00|AL Ahli Tripoli — FAR Rabat|Over 3": true,
   "2026-12-05T20:19:46+00:00|Napoli — Lecce|AH1(-0.5)": true,
   "2026-12-05T20:22:27+00:00|Monaco — Angers|Over 2.5": true
  },
@@ -25139,14 +25147,14 @@
   "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": 75,
   "Jogo aberto | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": 26,
   "Jogo aberto | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": 29,
-  "Jogo aberto | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = sim": 39,
+  "Jogo aberto | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = sim": 43,
   "Jogo aberto | Dia = fim de semana & Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo": 136,
   "Jogo aberto | Dia = fim de semana & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": 84,
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde": 161,
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": 139,
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Parte do jogo = 2.ª parte": 139,
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não": 143,
-  "Jogo aberto | Dia = fim de semana & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = sim": 46,
+  "Jogo aberto | Dia = fim de semana & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = sim": 50,
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos": 74,
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = 3 ou mais & Ritmo indicado pelo bot = 90 ou mais": 68,
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = noite & Marcador no momento = diferença de 2 ou mais golos": 45,
@@ -25584,6 +25592,9 @@
   },
   "item|id:al-ahli-doha-vs-al-sadd-doha-20261203|Asian Total|Over 4.5": {
    "at_utc": "2026-12-03T17:19:05+00:00"
+  },
+  "item|id:al-ahli-tripoli-vs-far-rabat-20261205|Asian Total|Over 3": {
+   "at_utc": "2026-12-05T20:25:15+00:00"
   },
   "item|id:al-ahli-vs-al-nasr-riyadh-20261120|Al Nassr Total|Over 1.5": {
    "at_utc": "2026-11-20T15:50:30+00:00"
@@ -30090,7 +30101,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1810,
+ "sent_total": 1811,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
@@ -32770,6 +32781,7 @@
   "2026-12-05T20:04:47+00:00|Rapid Vienna — LASK Linz|Rapid Wien (0.5)",
   "2026-12-05T20:08:05+00:00|Brentford — Manchester City|Manchester City",
   "2026-12-05T20:13:39+00:00|Barcelona — Celta Vigo|Over 1.5",
+  "2026-12-05T20:18:55+00:00|AL Ahli Tripoli — FAR Rabat|Over 3",
   "2026-12-05T20:19:46+00:00|Napoli — Lecce|AH1(-0.5)",
   "2026-12-05T20:22:27+00:00|Monaco — Angers|Over 2.5"
  ]
