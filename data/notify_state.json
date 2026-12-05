@@ -7337,12 +7337,17 @@
    "state": "delivered"
   },
   "game|id:charlton-vs-birmingham-20261205|2babed9b5dc5": {
+   "attempt_id": "31e696d383344b68aefe07767b9f95db",
+   "attempt_utc": "2026-12-05T16:35:09+00:00",
+   "chars": 216,
    "created_utc": "2026-12-05T16:35:08+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "ee6b96d3ce45ba62ba6c1e7ec5b33fbd4423b2b0a4711d3b6ff83d0a6b881da1",
+   "state": "in_flight"
   },
   "game|id:charlton-vs-birmingham-20261205|c124a25b6651": {
    "attempt_id": "ed49dd223cc8416897e1723a68511fbf",
@@ -21989,13 +21994,15 @@
    "attempt_utc": "2026-12-05T16:35:08+00:00",
    "chars": 215,
    "created_utc": "2026-12-05T16:35:08+00:00",
+   "done_utc": "2026-12-05T16:35:08+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "33aac2c63fdb14fee85003158878c68000c9028322d51251b8dbf634131ce2b9",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:virtus-entella-vs-verona-20261124|74fb93356eb1": {
    "attempt_id": "e084b9403502405ea7384968420578fb",
@@ -23095,7 +23102,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1455,
+  "delivered": 1456,
   "expired": 1,
   "uncertain": 10
  },
@@ -24207,6 +24214,7 @@
   "2026-12-05T15:56:07+00:00|Aston Villa — Crystal Palace|Over 4.5": true,
   "2026-12-05T16:05:10+00:00|Bayer 04 Leverkusen — Borussia Monchengladbach|Over 1.5": true,
   "2026-12-05T16:08:28+00:00|Al Riyadh — Al Hazm|Over 7": true,
+  "2026-12-05T16:15:45+00:00|Charlton — Birmingham|Over 4": true,
   "2026-12-05T16:17:42+00:00|Frosinone — Inter Milan|Under 10.5": true,
   "2026-12-05T16:22:23+00:00|Cardiff City — Lincoln|Over 4": true,
   "2026-12-05T16:23:05+00:00|Wolverhampton — Southampton|Over 5": true,
@@ -25899,6 +25907,9 @@
   },
   "item|id:charlton-vs-birmingham-20261205|1st Half - Asian Total|Over 1.5": {
    "at_utc": "2026-12-05T13:34:52+00:00"
+  },
+  "item|id:charlton-vs-birmingham-20261205|Asian Total|Over 4": {
+   "at_utc": "2026-12-05T16:35:08+00:00"
   },
   "item|id:charlton-vs-lincoln-20261124|Asian Total|Over 4": {
    "at_utc": "2026-11-24T20:58:59+00:00"
@@ -29256,7 +29267,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1767,
+ "sent_total": 1768,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -31747,6 +31758,7 @@
   "2026-12-05T15:56:07+00:00|Aston Villa — Crystal Palace|Over 4.5",
   "2026-12-05T16:05:10+00:00|Bayer 04 Leverkusen — Borussia Monchengladbach|Over 1.5",
   "2026-12-05T16:08:28+00:00|Al Riyadh — Al Hazm|Over 7",
+  "2026-12-05T16:15:45+00:00|Charlton — Birmingham|Over 4",
   "2026-12-05T16:17:42+00:00|Frosinone — Inter Milan|Under 10.5",
   "2026-12-05T16:22:23+00:00|Cardiff City — Lincoln|Over 4",
   "2026-12-05T16:23:05+00:00|Wolverhampton — Southampton|Over 5",
