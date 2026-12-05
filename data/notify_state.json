@@ -7116,13 +7116,15 @@
    "attempt_utc": "2026-12-05T13:34:52+00:00",
    "chars": 198,
    "created_utc": "2026-12-05T13:34:52+00:00",
+   "done_utc": "2026-12-05T13:34:52+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "c65b61f2c418dbdf5b3943353ddad7013e027813fdf5b5b6a59f8f911641b9da",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:charlton-vs-lincoln-20261124|742ca6d7a6d1": {
    "attempt_id": "3dacbd32997d4f71ab0aa73e4fc4c3b6",
@@ -9945,12 +9947,17 @@
    "state": "delivered"
   },
   "game|id:freiburg-vs-hoffenheim-20261205|a70294683dd7": {
+   "attempt_id": "3f72f6d82aae4b89b4611e77650716a4",
+   "attempt_utc": "2026-12-05T13:34:55+00:00",
+   "chars": 190,
    "created_utc": "2026-12-05T13:34:52+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "5c6240b00903a3b7749c26ea415a873cb3d82d7834a354b18830ff79325197e3",
+   "state": "in_flight"
   },
   "game|id:freiburg-vs-leipzig-20261129|d8d776b4efb6": {
    "attempt_id": "e5ce1d4894e247ca8f0157a6dd8a37ee",
@@ -22503,7 +22510,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1416,
+  "delivered": 1417,
   "expired": 1,
   "uncertain": 9
  },
@@ -23578,6 +23585,7 @@
   "2026-12-05T12:49:05+00:00|Sisaket United — Lamphun Warrior|Over 4": true,
   "2026-12-05T13:04:53+00:00|Manchester United — Coventry|Over 1.5": true,
   "2026-12-05T13:07:39+00:00|Amedspor — Alanyaspor|Amed Sportif Faaliyetler": true,
+  "2026-12-05T13:21:08+00:00|Freiburg — Hoffenheim|AH1(-0.5)": true,
   "2026-12-05T13:29:56+00:00|Charlton — Birmingham|Over 1.5": true
  },
  "migrations": {
@@ -25847,6 +25855,9 @@
   },
   "item|id:fredericia-vs-hillerod-20261119|Asian Total|Over 5": {
    "at_utc": "2026-11-19T19:24:39+00:00"
+  },
+  "item|id:freiburg-vs-hoffenheim-20261205|Polymarket|AH1(-0.5)": {
+   "at_utc": "2026-12-05T13:34:52+00:00"
   },
   "item|id:freiburg-vs-leipzig-20261129|1X2|2": {
    "at_utc": "2026-11-27T14:35:28+00:00"
@@ -28493,7 +28504,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1728,
+ "sent_total": 1729,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -30935,6 +30946,7 @@
   "2026-12-05T12:49:05+00:00|Sisaket United — Lamphun Warrior|Over 4",
   "2026-12-05T13:04:53+00:00|Manchester United — Coventry|Over 1.5",
   "2026-12-05T13:07:39+00:00|Amedspor — Alanyaspor|Amed Sportif Faaliyetler",
+  "2026-12-05T13:21:08+00:00|Freiburg — Hoffenheim|AH1(-0.5)",
   "2026-12-05T13:29:56+00:00|Charlton — Birmingham|Over 1.5"
  ]
 }
