@@ -2414,13 +2414,15 @@
    "attempt_utc": "2026-12-05T21:38:44+00:00",
    "chars": 381,
    "created_utc": "2026-12-05T21:38:44+00:00",
+   "done_utc": "2026-12-05T21:38:44+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "drop",
    "sha256": "c24a18620f0bbea047ca84e08c9fe41020aa7592283af4475620d9f58f1ac496",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
@@ -4910,12 +4912,17 @@
    "state": "delivered"
   },
   "game|id:barcelona-vs-celta-vigo-20261205|26578f125294": {
+   "attempt_id": "e908ad116b26493b8e31675ad1c24f5a",
+   "attempt_utc": "2026-12-05T21:38:47+00:00",
+   "chars": 218,
    "created_utc": "2026-12-05T21:38:44+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "6012e6672a843cde0fdc684c57e6417fb18f9df9e3a20687f32e5725f611d875",
+   "state": "in_flight"
   },
   "game|id:barcelona-vs-celta-vigo-20261205|38be43b5802d": {
    "attempt_id": "f5b0b9f8a319434885e9bc319c005be1",
@@ -23875,7 +23882,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1507,
+  "delivered": 1508,
   "expired": 1,
   "uncertain": 10
  },
@@ -25045,7 +25052,8 @@
   "2026-12-05T20:58:51+00:00|Napoli — Lecce|Napoli (-0.5)": true,
   "2026-12-05T20:58:56+00:00|Napoli — Lecce|AH2(+0.5)": true,
   "2026-12-05T21:04:59+00:00|Beerschot Wilrijk — Genk|Over 5": true,
-  "2026-12-05T21:07:26+00:00|RAAL La Louviere — Standard Liege|Over 3": true
+  "2026-12-05T21:07:26+00:00|RAAL La Louviere — Standard Liege|Over 3": true,
+  "2026-12-05T21:30:26+00:00|Barcelona — Celta Vigo|Over 3": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -26180,6 +26188,9 @@
   },
   "item|id:barcelona-vs-celta-vigo-20261205|Asian Handicap|Celta Vigo (2.5)": {
    "at_utc": "2026-12-04T15:05:18+00:00"
+  },
+  "item|id:barcelona-vs-celta-vigo-20261205|Asian Total|Over 3": {
+   "at_utc": "2026-12-05T21:38:44+00:00"
   },
   "item|id:barcelona-vs-celta-vigo-20261205|Asian Total|Under 3.5": {
    "at_utc": "2026-12-04T15:12:12+00:00"
@@ -30254,7 +30265,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1819,
+ "sent_total": 1820,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -32955,6 +32966,7 @@
   "2026-12-05T20:58:51+00:00|Napoli — Lecce|Napoli (-0.5)",
   "2026-12-05T20:58:56+00:00|Napoli — Lecce|AH2(+0.5)",
   "2026-12-05T21:04:59+00:00|Beerschot Wilrijk — Genk|Over 5",
-  "2026-12-05T21:07:26+00:00|RAAL La Louviere — Standard Liege|Over 3"
+  "2026-12-05T21:07:26+00:00|RAAL La Louviere — Standard Liege|Over 3",
+  "2026-12-05T21:30:26+00:00|Barcelona — Celta Vigo|Over 3"
  ]
 }
