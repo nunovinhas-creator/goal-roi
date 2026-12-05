@@ -14056,6 +14056,19 @@
    "sha256": "b77324e8e4eae2c048cc9d32ab348ebb8fd9b07aa442fe6cfbd0b69c706d7c31",
    "state": "delivered"
   },
+  "game|id:manchester-united-vs-coventry-20261205|12757861824e": {
+   "attempt_id": "a612763db8624a3b99f797a466b22761",
+   "attempt_utc": "2026-12-05T13:08:53+00:00",
+   "chars": 227,
+   "created_utc": "2026-12-05T13:08:53+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "30602803a8ced4a531c3e6e6fda074f7ffb2dee25af1b43017f68fbb2edfc08f",
+   "state": "in_flight"
+  },
   "game|id:manchester-united-vs-coventry-20261205|4ae838ffc0c1": {
    "attempt_id": "a14b681e2d2548edaafeca59ff213e56",
    "attempt_utc": "2026-12-04T09:26:24+00:00",
@@ -22452,13 +22465,13 @@
  "health": {
   "reference": {
    "bsd_results": 220,
-   "eligible": 4382,
+   "eligible": 4384,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 426,
    "hypotheses": 21964,
-   "settled_bets": 3359,
+   "settled_bets": 3362,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 874,
+   "statuses": 876,
    "validation_state": "not_activated"
   }
  },
@@ -23516,7 +23529,8 @@
   "2026-12-05T12:24:35+00:00|Chelsea — Liverpool|AH1(+0.5)": true,
   "2026-12-05T12:29:26+00:00|Al Fayha Fc — AL Fateh SC|Yes": true,
   "2026-12-05T12:29:28+00:00|Nurnberg — Bochum|Nurnberg": true,
-  "2026-12-05T12:49:05+00:00|Sisaket United — Lamphun Warrior|Over 4": true
+  "2026-12-05T12:49:05+00:00|Sisaket United — Lamphun Warrior|Over 4": true,
+  "2026-12-05T13:04:53+00:00|Manchester United — Coventry|Over 1.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -24029,7 +24043,7 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Número de apostas = uma": 34,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": 23,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Valor da aposta = menos de 10 mil $": 20,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = tarde & Momento do aviso = antes do início": 24,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = tarde & Momento do aviso = antes do início": 32,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado": 35,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Número de apostas = uma": 29,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = sim": 27,
@@ -26695,6 +26709,9 @@
   "item|id:manchester-united-vs-brentford-20261128|Total Goals|Over 3.5": {
    "at_utc": "2026-11-28T15:18:08+00:00"
   },
+  "item|id:manchester-united-vs-coventry-20261205|1st Half - Asian Total|Over 1.5": {
+   "at_utc": "2026-12-05T13:08:53+00:00"
+  },
   "item|id:manchester-united-vs-coventry-20261205|Asian Handicap|Manchester United (-0.75)": {
    "at_utc": "2026-12-04T09:26:24+00:00"
   },
@@ -28580,8 +28597,10 @@
   "Forma de golos | Golos em falta para ganhar = até 1 golo & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Forma de golos | Golos em falta para ganhar = até 1 golo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Forma de golos | Hora (UTC) = tarde & Minuto = 31 a 60 & Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Marcador no momento = empatado & Minuto = 31 a 60": "abandonada",
   "Forma de golos | Marcador no momento = empatado & Minuto = 31 a 60 & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
+  "Forma de golos | Minuto = 31 a 60": "abandonada",
   "Forma de golos | Minuto = 31 a 60 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Minuto = 31 a 60 & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Minuto = 31 a 60 & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -30855,6 +30874,7 @@
   "2026-12-05T12:24:35+00:00|Chelsea — Liverpool|AH1(+0.5)",
   "2026-12-05T12:29:26+00:00|Al Fayha Fc — AL Fateh SC|Yes",
   "2026-12-05T12:29:28+00:00|Nurnberg — Bochum|Nurnberg",
-  "2026-12-05T12:49:05+00:00|Sisaket United — Lamphun Warrior|Over 4"
+  "2026-12-05T12:49:05+00:00|Sisaket United — Lamphun Warrior|Over 4",
+  "2026-12-05T13:04:53+00:00|Manchester United — Coventry|Over 1.5"
  ]
 }
