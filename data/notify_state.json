@@ -4887,6 +4887,14 @@
    "sha256": "143f3937ab94ec7eee417294d9fb9580e2d4f3584f2db558933b018e3f863153",
    "state": "delivered"
   },
+  "game|id:bayer-04-leverkusen-vs-borussia-monchengladbach-20261205|5e6a7f364eaa": {
+   "created_utc": "2026-12-05T14:27:48+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:bayer-04-leverkusen-vs-borussia-monchengladbach-20261205|e626c3220c47": {
    "attempt_id": "9dbf1381787543d495c66f6e0c946cea",
    "attempt_utc": "2026-12-05T13:49:13+00:00",
@@ -14780,6 +14788,19 @@
    "sha256": "c3bdb8877022248dca6dfeca4906ad3554abec4c24cf1a980140e62ad74aff79",
    "state": "delivered"
   },
+  "game|id:monza-vs-como-20261205|bf2b30080b7e": {
+   "attempt_id": "981e421c9393469c85ebece12382e6b9",
+   "attempt_utc": "2026-12-05T14:27:48+00:00",
+   "chars": 271,
+   "created_utc": "2026-12-05T14:27:48+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "5c4da02b17c0640d431aaed67e55eea3f24def771f2c6adbaa32abfd282e812f",
+   "state": "in_flight"
+  },
   "game|id:monza-vs-como-20261205|fffff3fb9a5c": {
    "attempt_id": "f6d2be5cdef047098a6032fa618e0a4e",
    "attempt_utc": "2026-12-05T13:34:57+00:00",
@@ -22661,14 +22682,14 @@
  "format_last_run_utc": "2026-12-05T14:22:58+00:00",
  "health": {
   "reference": {
-   "bsd_results": 220,
-   "eligible": 4426,
+   "bsd_results": 224,
+   "eligible": 4432,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 426,
    "hypotheses": 22059,
-   "settled_bets": 3374,
+   "settled_bets": 3378,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 877,
+   "statuses": 875,
    "validation_state": "not_activated"
   }
  },
@@ -23740,7 +23761,9 @@
   "2026-12-05T14:07:43+00:00|Augsburg — Cologne|AH2(+0.5)": true,
   "2026-12-05T14:10:25+00:00|Gulf Heroes FC — Al Thaid|Over 5": true,
   "2026-12-05T14:12:27+00:00|Chelsea — Liverpool|Over 1.5": true,
-  "2026-12-05T14:12:29+00:00|Manchester United — Coventry|Draw": true
+  "2026-12-05T14:12:29+00:00|Manchester United — Coventry|Draw": true,
+  "2026-12-05T14:22:22+00:00|Monza — Como|Como": true,
+  "2026-12-05T14:22:22+00:00|Monza — Como|Over 0.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -27081,6 +27104,12 @@
   "item|id:monza-u20-vs-virtus-entella-u19-20261201|Asian Total|Over 3": {
    "at_utc": "2026-12-01T14:24:50+00:00"
   },
+  "item|id:monza-vs-como-20261205|Half Time Como Total Goals|Over 0.5": {
+   "at_utc": "2026-12-05T14:27:48+00:00"
+  },
+  "item|id:monza-vs-como-20261205|Match Result|Como": {
+   "at_utc": "2026-12-05T14:27:48+00:00"
+  },
   "item|id:monza-vs-como-20261205|Polymarket|AH1(+1.5)": {
    "at_utc": "2026-12-05T13:34:52+00:00"
   },
@@ -28807,6 +28836,7 @@
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Forma de golos | Competição = liga": "abandonada",
+  "Forma de golos | Competição = liga & Dia = fim de semana & Hora (UTC) = tarde": "abandonada",
   "Forma de golos | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde": "abandonada",
   "Forma de golos | Competição = liga & Faixa de odd = odd até 1,50": "abandonada",
   "Forma de golos | Competição = liga & Faixa de odd = odd até 1,50 & Parte do jogo = 2.ª parte": "abandonada",
@@ -28829,6 +28859,7 @@
   "Forma de golos | Competição = liga & Minuto = 31 a 60": "abandonada",
   "Forma de golos | Competição = liga & Minuto = 31 a 60 & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Competição = liga & Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde": "abandonada",
   "Forma de golos | Faixa de odd = odd até 1,50": "abandonada",
   "Forma de golos | Faixa de odd = odd até 1,50 & Golos até ao sinal = nenhum": "abandonada",
   "Forma de golos | Faixa de odd = odd até 1,50 & Marcador no momento = empatado": "abandonada",
@@ -28860,9 +28891,7 @@
   "Jogo aberto | Competição = liga & Confiança indicada pelo bot = menos de 95 % & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Competição = liga & Dia = dia de semana & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Competição = liga & Dia = fim de semana & Faixa de odd = odd até 1,50": "abandonada",
-  "Jogo aberto | Competição = liga & Dia = fim de semana & Hora (UTC) = tarde": "abandonada",
   "Jogo aberto | Competição = liga & Dia = fim de semana & Marcador no momento = empatado": "abandonada",
-  "Jogo aberto | Competição = liga & Dia = fim de semana & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado": "abandonada",
   "Jogo aberto | Competição = liga & Faixa de odd = odd até 1,50": "abandonada",
   "Jogo aberto | Competição = liga & Faixa de odd = odd até 1,50 & Golos até ao sinal = 1 ou 2": "abandonada",
@@ -28950,7 +28979,6 @@
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
-  "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Parte do jogo = 2.ª parte": "abandonada",
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Dia = fim de semana & Marcador no momento = empatado": "abandonada",
   "Jogo aberto | Dia = fim de semana & Marcador no momento = empatado & Minuto = 31 a 60": "abandonada",
@@ -28959,6 +28987,7 @@
   "Jogo aberto | Dia = fim de semana & Marcador no momento = empatado & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Dia = fim de semana & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Dia = fim de semana & Minuto = 31 a 60 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
+  "Jogo aberto | Dia = fim de semana & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = sim": "promissora",
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = 1 ou 2 & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado": "abandonada",
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
@@ -29027,7 +29056,6 @@
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Jogo aberto | Hora (UTC) = noite & Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte & Ritmo indicado pelo bot = menos de 90": "abandonada",
   "Jogo aberto | Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
-  "Jogo aberto | Hora (UTC) = tarde & Marcador no momento = empatado & Minuto = 31 a 60": "abandonada",
   "Jogo aberto | Hora (UTC) = tarde & Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Hora (UTC) = tarde & Marcador no momento = empatado & Parte do jogo = 2.ª parte": "abandonada",
   "Jogo aberto | Hora (UTC) = tarde & Marcador no momento = empatado & Ritmo indicado pelo bot = menos de 90": "abandonada",
@@ -29066,7 +29094,6 @@
   "Jogo aberto | Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Parte do jogo = 2.ª parte & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
-  "Jogo aberto | Parte do jogo = 2.ª parte & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Jogo aberto | Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Polymarket | Competição = liga & Dia = dia de semana & Mercado = golos (mais/menos)": "abandonada",
   "Polymarket | Competição = liga & Dia = dia de semana & Momento = antes do jogo": "abandonada",
@@ -31138,6 +31165,8 @@
   "2026-12-05T14:07:43+00:00|Augsburg — Cologne|AH2(+0.5)",
   "2026-12-05T14:10:25+00:00|Gulf Heroes FC — Al Thaid|Over 5",
   "2026-12-05T14:12:27+00:00|Chelsea — Liverpool|Over 1.5",
-  "2026-12-05T14:12:29+00:00|Manchester United — Coventry|Draw"
+  "2026-12-05T14:12:29+00:00|Manchester United — Coventry|Draw",
+  "2026-12-05T14:22:22+00:00|Monza — Como|Como",
+  "2026-12-05T14:22:22+00:00|Monza — Como|Over 0.5"
  ]
 }
