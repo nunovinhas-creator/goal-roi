@@ -5421,13 +5421,15 @@
    "attempt_utc": "2026-12-05T21:12:59+00:00",
    "chars": 207,
    "created_utc": "2026-12-05T21:12:56+00:00",
+   "done_utc": "2026-12-05T21:12:56+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "2c2b745cbdc5078e2500297f8b4be3a5e76552944981b032253abf27889f669e",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:beijing-guoan-vs-ratchaburi-fc-20261201|3991fbb356b0": {
    "attempt_id": "61aacb3a742c4e26a3c5422b87977b17",
@@ -15766,12 +15768,17 @@
    "state": "delivered"
   },
   "game|id:napoli-vs-lecce-20261205|1aaeb3e622f1": {
+   "attempt_id": "9500e6b0f51141d8aa6fe0d41c06a59e",
+   "attempt_utc": "2026-12-05T21:13:01+00:00",
+   "chars": 407,
    "created_utc": "2026-12-05T21:12:56+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "c27898164cca05ff132cc0c99f25e03a7fdd5a1d7b734ef71adf1f2873b07b8d",
+   "state": "in_flight"
   },
   "game|id:napoli-vs-lecce-20261205|6a239af571cf": {
    "attempt_id": "1faeb54f4a28421696e899539a5c9c34",
@@ -23845,7 +23852,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1505,
+  "delivered": 1506,
   "expired": 1,
   "uncertain": 10
  },
@@ -25011,6 +25018,9 @@
   "2026-12-05T20:22:27+00:00|Monaco — Angers|Over 2.5": true,
   "2026-12-05T20:29:31+00:00|Barcelona — Celta Vigo|FC Barcelona": true,
   "2026-12-05T20:52:08+00:00|Tenerife — Eldense|Over 3": true,
+  "2026-12-05T20:56:24+00:00|Napoli — Lecce|Under 2.5": true,
+  "2026-12-05T20:58:51+00:00|Napoli — Lecce|Napoli (-0.5)": true,
+  "2026-12-05T20:58:56+00:00|Napoli — Lecce|AH2(+0.5)": true,
   "2026-12-05T21:04:59+00:00|Beerschot Wilrijk — Genk|Over 5": true,
   "2026-12-05T21:07:26+00:00|RAAL La Louviere — Standard Liege|Over 3": true
  },
@@ -25344,7 +25354,7 @@
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Momento = durante o jogo": 39,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Quota de mercado = menos de 80 %": 55,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = não": 68,
-  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = sim": 96,
+  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = sim": 97,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Valor da aposta = menos de 10 mil $": 48,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": 42,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo & Número de apostas = várias": 148,
@@ -25366,8 +25376,8 @@
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = não": 23,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 24,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Valor da aposta = menos de 10 mil $": 83,
-  "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos) & Número de apostas = várias": 76,
-  "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos) & Quota de mercado = menos de 80 %": 66,
+  "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos) & Número de apostas = várias": 77,
+  "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos) & Quota de mercado = menos de 80 %": 67,
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado": 87,
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado & Momento = antes do jogo": 72,
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado & Número de apostas = várias": 84,
@@ -25421,6 +25431,7 @@
   "Polymarket | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 98,
   "Polymarket | Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 77,
   "Polymarket | Momento = durante o jogo & Número de apostas = várias": 111,
+  "Polymarket | Momento = durante o jogo & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": 93,
   "Polymarket | Momento = durante o jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": 57,
   "Polymarket | Número de apostas = uma": 98,
   "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = 80 % ou mais": 136,
@@ -28565,8 +28576,17 @@
   "item|id:mwembe-makumbi-city-vs-polisi-sc-20261126|Asian Total|Over 3": {
    "at_utc": "2026-11-26T13:49:24+00:00"
   },
+  "item|id:napoli-vs-lecce-20261205|Asian Handicap|Napoli (-0.5)": {
+   "at_utc": "2026-12-05T21:12:56+00:00"
+  },
+  "item|id:napoli-vs-lecce-20261205|Asian Total|Under 2.5": {
+   "at_utc": "2026-12-05T21:12:56+00:00"
+  },
   "item|id:napoli-vs-lecce-20261205|Polymarket|AH1(-0.5)": {
    "at_utc": "2026-12-05T20:25:15+00:00"
+  },
+  "item|id:napoli-vs-lecce-20261205|Polymarket|AH2(+0.5)": {
+   "at_utc": "2026-12-05T21:12:56+00:00"
   },
   "item|id:napoli-vs-torino-20261121|Asian Total|Over 2.5": {
    "at_utc": "2026-11-21T19:11:08+00:00"
@@ -30211,7 +30231,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1817,
+ "sent_total": 1818,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
@@ -32902,6 +32922,9 @@
   "2026-12-05T20:22:27+00:00|Monaco — Angers|Over 2.5",
   "2026-12-05T20:29:31+00:00|Barcelona — Celta Vigo|FC Barcelona",
   "2026-12-05T20:52:08+00:00|Tenerife — Eldense|Over 3",
+  "2026-12-05T20:56:24+00:00|Napoli — Lecce|Under 2.5",
+  "2026-12-05T20:58:51+00:00|Napoli — Lecce|Napoli (-0.5)",
+  "2026-12-05T20:58:56+00:00|Napoli — Lecce|AH2(+0.5)",
   "2026-12-05T21:04:59+00:00|Beerschot Wilrijk — Genk|Over 5",
   "2026-12-05T21:07:26+00:00|RAAL La Louviere — Standard Liege|Over 3"
  ]
