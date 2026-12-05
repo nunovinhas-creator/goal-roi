@@ -13404,13 +13404,15 @@
    "attempt_utc": "2026-12-05T22:04:28+00:00",
    "chars": 223,
    "created_utc": "2026-12-05T22:04:28+00:00",
+   "done_utc": "2026-12-05T22:04:28+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "4598b812bb898f4cc702f77aa91f94c4109afc9884854bd718d4fc4dab85deca",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:le-havre-vs-strasbourg-20261128|1f4bb5970686": {
    "attempt_id": "1149801c1bf44f7ba9633b22b5c022f7",
@@ -21699,12 +21701,17 @@
    "state": "delivered"
   },
   "game|id:tottenham-vs-arsenal-20261206|2edae325ee2f": {
+   "attempt_id": "29df1859a3bd49cfa106192bff3a8449",
+   "attempt_utc": "2026-12-05T22:04:31+00:00",
+   "chars": 201,
    "created_utc": "2026-12-05T22:04:28+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "29955a8b48f9d0963abe01712a84fdc17166c7dc2b34d178c46666f7c4471cc2",
+   "state": "in_flight"
   },
   "game|id:tottenham-vs-arsenal-20261206|b79ac1a1fd4c": {
    "attempt_id": "e74627837dad49b4a689ca2022325bf9",
@@ -23928,7 +23935,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1510,
+  "delivered": 1511,
   "expired": 1,
   "uncertain": 10
  },
@@ -24882,6 +24889,7 @@
   "2026-12-03T19:27:34+00:00|Coria — Malaga|2": true,
   "2026-12-03T20:18:00+00:00|Tottenham — Fulham|Tottenham Hotspur": true,
   "2026-12-03T20:26:37+00:00|Tottenham — Fulham|Fulham": true,
+  "2026-12-03T20:28:37+00:00|Tottenham — Arsenal|AH2(-0.5)": true,
   "2026-12-03T20:35:23+00:00|Juventus — Sassuolo|Over 1.5": true,
   "2026-12-03T20:37:18+00:00|Tottenham — Fulham|AH2(-0.5)": true,
   "2026-12-03T20:52:14+00:00|Neuchatel Xamax — Servette|Over 3.75": true,
@@ -25386,6 +25394,7 @@
   "Polymarket | Competição = liga & Dia = fim de semana & Momento = durante o jogo": 58,
   "Polymarket | Competição = liga & Dia = fim de semana & Número de apostas = várias": 111,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": 93,
+  "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado": 140,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": 172,
   "Polymarket | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado": 94,
   "Polymarket | Competição = liga & Golos até ao sinal = 1 ou 2 & Número de apostas = várias": 50,
@@ -29972,6 +29981,9 @@
   "item|id:tottenham-vs-arsenal-20261206|1X2|2": {
    "at_utc": "2026-12-04T16:39:27+00:00"
   },
+  "item|id:tottenham-vs-arsenal-20261206|Polymarket|AH2(-0.5)": {
+   "at_utc": "2026-12-05T22:04:28+00:00"
+  },
   "item|id:tottenham-vs-fulham-20261203|1x2|Draw": {
    "at_utc": "2026-12-03T19:13:17+00:00"
   },
@@ -30319,7 +30331,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1822,
+ "sent_total": 1823,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -32838,6 +32850,7 @@
   "2026-12-03T19:27:34+00:00|Coria — Malaga|2",
   "2026-12-03T20:18:00+00:00|Tottenham — Fulham|Tottenham Hotspur",
   "2026-12-03T20:26:37+00:00|Tottenham — Fulham|Fulham",
+  "2026-12-03T20:28:37+00:00|Tottenham — Arsenal|AH2(-0.5)",
   "2026-12-03T20:35:23+00:00|Juventus — Sassuolo|Over 1.5",
   "2026-12-03T20:37:18+00:00|Tottenham — Fulham|AH2(-0.5)",
   "2026-12-03T20:52:14+00:00|Neuchatel Xamax — Servette|Over 3.75",
