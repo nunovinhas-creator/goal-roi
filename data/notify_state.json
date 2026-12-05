@@ -4677,13 +4677,15 @@
    "attempt_utc": "2026-12-05T19:30:04+00:00",
    "chars": 216,
    "created_utc": "2026-12-05T19:30:04+00:00",
+   "done_utc": "2026-12-05T19:30:04+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "b3fa24d8043ac26b5ee8a030f252e8407bd10d2f245ba347c7894c740328156a",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:azam-vs-al-ahli-tripoli-20261127|696d29307753": {
    "attempt_id": "edfea1a45e8447d5af3f6a7c462bdd6a",
@@ -6542,12 +6544,17 @@
    "state": "delivered"
   },
   "game|id:brentford-vs-manchester-city-20261205|b5e2805004fb": {
+   "attempt_id": "a0c99d96eb424b3d9cb3fd72cb626c22",
+   "attempt_utc": "2026-12-05T19:30:06+00:00",
+   "chars": 217,
    "created_utc": "2026-12-05T19:30:04+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "264c3b3db6ad9800b0bfa374aa268c05da6eb6c50d5ca6efb120236c4b5da679",
+   "state": "in_flight"
   },
   "game|id:brest-vs-paris-f-c-20261127|12151426bec2": {
    "attempt_id": "2fc3874562b14f678836a839738d9f0a",
@@ -23538,7 +23545,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1484,
+  "delivered": 1485,
   "expired": 1,
   "uncertain": 10
  },
@@ -24685,6 +24692,7 @@
   "2026-12-05T18:54:56+00:00|Villarreal — Real Sociedad|Over 2.5": true,
   "2026-12-05T18:57:15+00:00|Rapid Vienna — LASK Linz|Rapid Wien": true,
   "2026-12-05T19:10:32+00:00|Villarreal — Real Sociedad|Real Sociedad": true,
+  "2026-12-05T19:23:17+00:00|Brentford — Manchester City|AH2(-0.5)": true,
   "2026-12-05T19:25:26+00:00|AZ Alkmaar — PSV Eindhoven|AZ Alkmaar": true
  },
  "migrations": {
@@ -26183,6 +26191,9 @@
   },
   "item|id:brentford-vs-manchester-city-20261205|Polymarket|AH1(+0.5)": {
    "at_utc": "2026-12-05T18:28:48+00:00"
+  },
+  "item|id:brentford-vs-manchester-city-20261205|Polymarket|AH2(-0.5)": {
+   "at_utc": "2026-12-05T19:30:04+00:00"
   },
   "item|id:brest-vs-paris-f-c-20261127|1X2|2": {
    "at_utc": "2026-11-27T07:29:25+00:00"
@@ -29822,7 +29833,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1796,
+ "sent_total": 1797,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -32467,6 +32478,7 @@
   "2026-12-05T18:54:56+00:00|Villarreal — Real Sociedad|Over 2.5",
   "2026-12-05T18:57:15+00:00|Rapid Vienna — LASK Linz|Rapid Wien",
   "2026-12-05T19:10:32+00:00|Villarreal — Real Sociedad|Real Sociedad",
+  "2026-12-05T19:23:17+00:00|Brentford — Manchester City|AH2(-0.5)",
   "2026-12-05T19:25:26+00:00|AZ Alkmaar — PSV Eindhoven|AZ Alkmaar"
  ]
 }
