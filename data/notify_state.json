@@ -3456,12 +3456,17 @@
    "state": "delivered"
   },
   "game|id:amedspor-vs-alanyaspor-20261205|be9197cb34b7": {
+   "attempt_id": "4152db531a2e4b86aed70705e0e54062",
+   "attempt_utc": "2026-12-05T14:01:06+00:00",
+   "chars": 207,
    "created_utc": "2026-12-05T14:01:04+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "40766bcf20bc265d17b5be2316342d8c3c85a0d1502bb40de5e8436e5fced8f9",
+   "state": "in_flight"
   },
   "game|id:amedspor-vs-caykur-rizespor-20261121|2c7927ca6e3e": {
    "attempt_utc": "2026-11-21T14:19:23+00:00",
@@ -7396,13 +7401,15 @@
    "attempt_utc": "2026-12-05T14:01:04+00:00",
    "chars": 203,
    "created_utc": "2026-12-05T14:01:04+00:00",
+   "done_utc": "2026-12-05T14:01:04+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "a24c2d64092d0822841fafeb473fb54ca0a4869f2b46aaa1f333d2f9c3e4499b",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:chelsea-vs-liverpool-20261205|ee54e19776af": {
    "attempt_id": "3627564eea8a440995817f3f79982468",
@@ -22578,7 +22585,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1421,
+  "delivered": 1422,
   "expired": 1,
   "uncertain": 9
  },
@@ -23658,6 +23665,7 @@
   "2026-12-05T13:29:56+00:00|Charlton — Birmingham|Over 1.5": true,
   "2026-12-05T13:40:25+00:00|Bristol City — Swansea|Over 5": true,
   "2026-12-05T13:41:10+00:00|Bayer 04 Leverkusen — Borussia Monchengladbach|AH1(-1.5)": true,
+  "2026-12-05T13:51:35+00:00|Amedspor — Alanyaspor|AH1(+0.5)": true,
   "2026-12-05T13:54:35+00:00|Chelsea — Liverpool|Chelsea": true
  },
  "migrations": {
@@ -23941,7 +23949,7 @@
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": 93,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": 172,
   "Polymarket | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado": 94,
-  "Polymarket | Competição = liga & Golos até ao sinal = 1 ou 2 & Número de apostas = várias": 46,
+  "Polymarket | Competição = liga & Golos até ao sinal = 1 ou 2 & Número de apostas = várias": 47,
   "Polymarket | Competição = liga & Marcador no momento = empatado & Número de apostas = várias": 35,
   "Polymarket | Competição = liga & Mercado = golos (mais/menos) & Momento = antes do jogo": 122,
   "Polymarket | Competição = liga & Mercado = golos (mais/menos) & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 127,
@@ -23954,8 +23962,8 @@
   "Polymarket | Competição = liga & Momento = antes do jogo & Quota de mercado = 80 % ou mais": 117,
   "Polymarket | Competição = liga & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 94,
   "Polymarket | Competição = liga & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 76,
-  "Polymarket | Competição = liga & Momento = durante o jogo": 109,
-  "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 87,
+  "Polymarket | Competição = liga & Momento = durante o jogo": 110,
+  "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 88,
   "Polymarket | Competição = liga & Número de apostas = uma": 85,
   "Polymarket | Competição = liga & Número de apostas = várias & Quota de mercado = menos de 80 %": 74,
   "Polymarket | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": 80,
@@ -23974,7 +23982,7 @@
   "Polymarket | Dia = dia de semana & Valor da aposta = 10 mil $ ou mais": 89,
   "Polymarket | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos)": 46,
   "Polymarket | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00 & Quota de mercado = 80 % ou mais": 29,
-  "Polymarket | Dia = fim de semana & Momento = durante o jogo & Número de apostas = várias": 45,
+  "Polymarket | Dia = fim de semana & Momento = durante o jogo & Número de apostas = várias": 47,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00": 117,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 28,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Valor da aposta = menos de 10 mil $": 46,
@@ -23995,7 +24003,7 @@
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 14,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo & Valor da aposta = menos de 10 mil $": 31,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = durante o jogo": 44,
-  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = durante o jogo & Número de apostas = várias": 52,
+  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = durante o jogo & Número de apostas = várias": 53,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Número de apostas = várias & Valor da aposta = menos de 10 mil $": 53,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 86,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = menos de 80 %": 59,
@@ -24061,8 +24069,8 @@
   "Polymarket | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 106,
   "Polymarket | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 98,
   "Polymarket | Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 77,
-  "Polymarket | Momento = durante o jogo & Número de apostas = várias": 107,
-  "Polymarket | Momento = durante o jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": 53,
+  "Polymarket | Momento = durante o jogo & Número de apostas = várias": 108,
+  "Polymarket | Momento = durante o jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": 54,
   "Polymarket | Número de apostas = uma": 98,
   "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = 80 % ou mais": 136,
   "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais": 74,
@@ -24457,6 +24465,9 @@
   },
   "item|id:amedspor-vs-alanyaspor-20261205|Match Result|Amed Sportif Faaliyetler": {
    "at_utc": "2026-12-05T13:21:57+00:00"
+  },
+  "item|id:amedspor-vs-alanyaspor-20261205|Polymarket|AH1(+0.5)": {
+   "at_utc": "2026-12-05T14:01:04+00:00"
   },
   "item|id:amedspor-vs-caykur-rizespor-20261121|Asian Total|Over 3": {
    "at_utc": "2026-11-21T14:19:23+00:00"
@@ -28588,7 +28599,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1733,
+ "sent_total": 1734,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -31036,6 +31047,7 @@
   "2026-12-05T13:29:56+00:00|Charlton — Birmingham|Over 1.5",
   "2026-12-05T13:40:25+00:00|Bristol City — Swansea|Over 5",
   "2026-12-05T13:41:10+00:00|Bayer 04 Leverkusen — Borussia Monchengladbach|AH1(-1.5)",
+  "2026-12-05T13:51:35+00:00|Amedspor — Alanyaspor|AH1(+0.5)",
   "2026-12-05T13:54:35+00:00|Chelsea — Liverpool|Chelsea"
  ]
 }
