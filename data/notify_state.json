@@ -4862,13 +4862,15 @@
    "attempt_utc": "2026-12-05T13:49:13+00:00",
    "chars": 240,
    "created_utc": "2026-12-05T13:49:13+00:00",
+   "done_utc": "2026-12-05T13:49:13+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "b4755306de0444e00605564a95315bb7b443fd07d8f0cbb6aeb0e90294f54f76",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:bayer-04-leverkusen-vs-paderborn-20261121|6f54472c93ed": {
    "attempt_utc": "2026-11-21T14:15:23+00:00",
@@ -6461,12 +6463,17 @@
    "state": "delivered"
   },
   "game|id:bristol-city-vs-swansea-20261205|6a1685ee324e": {
+   "attempt_id": "04bd97c93adf4610af378b3f10b5282c",
+   "attempt_utc": "2026-12-05T13:49:15+00:00",
+   "chars": 202,
    "created_utc": "2026-12-05T13:49:13+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "c6bae541a35908b8f5af5995bda472af9345b10e31bd73081be7e44f2a36038c",
+   "state": "in_flight"
   },
   "game|id:bristol-city-vs-wrexham-20261124|5409ea8c33e2": {
    "attempt_id": "e5bad2bad1c1452b8b60b921c8d2b8a7",
@@ -22540,7 +22547,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1419,
+  "delivered": 1420,
   "expired": 1,
   "uncertain": 9
  },
@@ -23618,6 +23625,7 @@
   "2026-12-05T13:21:07+00:00|Monza — Como|AH1(+1.5)": true,
   "2026-12-05T13:21:08+00:00|Freiburg — Hoffenheim|AH1(-0.5)": true,
   "2026-12-05T13:29:56+00:00|Charlton — Birmingham|Over 1.5": true,
+  "2026-12-05T13:40:25+00:00|Bristol City — Swansea|Over 5": true,
   "2026-12-05T13:41:10+00:00|Bayer 04 Leverkusen — Borussia Monchengladbach|AH1(-1.5)": true
  },
  "migrations": {
@@ -25104,6 +25112,9 @@
   },
   "item|id:brisbane-roar-women-vs-melbourne-city-women-20261121|Asian Total|Over 1.5": {
    "at_utc": "2026-11-21T06:35:28+00:00"
+  },
+  "item|id:bristol-city-vs-swansea-20261205|Asian Total|Over 5": {
+   "at_utc": "2026-12-05T13:49:13+00:00"
   },
   "item|id:bristol-city-vs-wrexham-20261124|Polymarket|AH1(-0.5)": {
    "at_utc": "2026-11-24T18:55:33+00:00"
@@ -28542,7 +28553,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1731,
+ "sent_total": 1732,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -30986,6 +30997,7 @@
   "2026-12-05T13:21:07+00:00|Monza — Como|AH1(+1.5)",
   "2026-12-05T13:21:08+00:00|Freiburg — Hoffenheim|AH1(-0.5)",
   "2026-12-05T13:29:56+00:00|Charlton — Birmingham|Over 1.5",
+  "2026-12-05T13:40:25+00:00|Bristol City — Swansea|Over 5",
   "2026-12-05T13:41:10+00:00|Bayer 04 Leverkusen — Borussia Monchengladbach|AH1(-1.5)"
  ]
 }
