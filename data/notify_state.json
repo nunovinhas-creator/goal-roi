@@ -4911,6 +4911,19 @@
    "sha256": "710975da44bbddd78b59775e229423d5f817dc2833b3a7895a62ca48068d32eb",
    "state": "delivered"
   },
+  "game|id:barcelona-vs-celta-vigo-20261205|c0561237d3fa": {
+   "attempt_id": "da70d9de20de467cb0f63a70b570ea63",
+   "attempt_utc": "2026-12-05T20:17:46+00:00",
+   "chars": 224,
+   "created_utc": "2026-12-05T20:17:46+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "1c047c60dc0d61197c71be18f94f353bb8f867a604821075a274b4501ce3948d",
+   "state": "in_flight"
+  },
   "game|id:barcelona-vs-villarreal-20261122|0a22fb9498d3": {
    "attempt_utc": "2026-11-22T13:14:08+00:00",
    "chars": 207,
@@ -6542,6 +6555,14 @@
    "kind": "hint",
    "sha256": "fced12a91fe5b7786902911652a17635d2442f8dacc89abb94361d0b575c529f",
    "state": "delivered"
+  },
+  "game|id:brentford-vs-manchester-city-20261205|4151a106a5e8": {
+   "created_utc": "2026-12-05T20:17:46+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:brentford-vs-manchester-city-20261205|4561f9530b73": {
    "attempt_id": "618fc2718bc444ca9ac618c35e75ccea",
@@ -23682,13 +23703,13 @@
  "health": {
   "reference": {
    "bsd_results": 245,
-   "eligible": 4601,
+   "eligible": 4603,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 426,
    "hypotheses": 22332,
-   "settled_bets": 3531,
+   "settled_bets": 3541,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 1030,
+   "statuses": 1033,
    "validation_state": "not_activated"
   }
  },
@@ -24831,7 +24852,8 @@
   "2026-12-05T19:45:39+00:00|AZ Alkmaar — PSV Eindhoven|Over 1.5": true,
   "2026-12-05T19:48:03+00:00|Brentford — Manchester City|Draw": true,
   "2026-12-05T19:48:04+00:00|Santa Clara — Porto|Over 2.5": true,
-  "2026-12-05T20:04:47+00:00|Rapid Vienna — LASK Linz|Rapid Wien (0.5)": true
+  "2026-12-05T20:04:47+00:00|Rapid Vienna — LASK Linz|Rapid Wien (0.5)": true,
+  "2026-12-05T20:13:39+00:00|Barcelona — Celta Vigo|Over 1.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -25969,6 +25991,9 @@
   },
   "item|id:barcelona-vs-celta-vigo-20261205|Asian Total|Under 4": {
    "at_utc": "2026-12-04T15:12:12+00:00"
+  },
+  "item|id:barcelona-vs-celta-vigo-20261205|Half Time Total Goals|Over 1.5": {
+   "at_utc": "2026-12-05T20:17:46+00:00"
   },
   "item|id:barcelona-vs-celta-vigo-20261205|Polymarket|AH1(-1.5)": {
    "at_utc": "2026-12-05T17:21:50+00:00"
@@ -30026,6 +30051,7 @@
   "Betfair | Antecedência = mais de 60 min & Odd depois do sinal = subiu & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Odd depois do sinal = subiu & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = 80 % ou mais": "abandonada",
+  "Betfair | Antecedência = mais de 60 min & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Seleção = equipa de fora": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -30060,6 +30086,7 @@
   "Betfair | Competição = liga & Quota de mercado = 80 % ou mais & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Competição = liga & Quota depois do sinal = desceu & Seleção = equipa de fora": "abandonada",
   "Betfair | Competição = liga & Quota depois do sinal = desceu & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Betfair | Competição = liga & Seleção = equipa de fora & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Dia = dia de semana & Faixa de odd = odd 1,50 a 2,00 & Reforço = reforço ×4 ou mais": "abandonada",
   "Betfair | Dia = dia de semana & Faixa de odd = odd 1,50 a 2,00 & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
@@ -30459,6 +30486,7 @@
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Jogo aberto | Hora (UTC) = noite & Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte & Ritmo indicado pelo bot = menos de 90": "abandonada",
+  "Jogo aberto | Hora (UTC) = noite & Parte do jogo = 2.ª parte & Ritmo indicado pelo bot = menos de 90 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
   "Jogo aberto | Hora (UTC) = tarde & Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Hora (UTC) = tarde & Marcador no momento = empatado & Parte do jogo = 2.ª parte": "abandonada",
@@ -32672,6 +32700,7 @@
   "2026-12-05T19:45:39+00:00|AZ Alkmaar — PSV Eindhoven|Over 1.5",
   "2026-12-05T19:48:03+00:00|Brentford — Manchester City|Draw",
   "2026-12-05T19:48:04+00:00|Santa Clara — Porto|Over 2.5",
-  "2026-12-05T20:04:47+00:00|Rapid Vienna — LASK Linz|Rapid Wien (0.5)"
+  "2026-12-05T20:04:47+00:00|Rapid Vienna — LASK Linz|Rapid Wien (0.5)",
+  "2026-12-05T20:13:39+00:00|Barcelona — Celta Vigo|Over 1.5"
  ]
 }
