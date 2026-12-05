@@ -2384,13 +2384,15 @@
    "attempt_utc": "2026-12-05T18:56:53+00:00",
    "chars": 335,
    "created_utc": "2026-12-05T18:56:53+00:00",
+   "done_utc": "2026-12-05T18:56:53+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "drop",
    "sha256": "14d6fa906dea1525f3df111a2733f39a1e590277c6167ffb02ae34109b60d938",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
@@ -11332,12 +11334,17 @@
    "state": "delivered"
   },
   "game|id:hannover-vs-hertha-berlin-20261205|6b1b60dc598a": {
+   "attempt_id": "51394583f4884f16bdf8e11bdcfdcaa9",
+   "attempt_utc": "2026-12-05T18:56:55+00:00",
+   "chars": 187,
    "created_utc": "2026-12-05T18:56:53+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "2c0288008f0e1af9274de0d689da1ec18a1c418598b8f9ac2c8938cb22de63d3",
+   "state": "in_flight"
   },
   "game|id:hapoel-jerusalem-vs-hapoel-haifa-20261201|1124bb96ed0d": {
    "attempt_id": "9dcaf93e492542b8815abfd34d94ef80",
@@ -23426,7 +23433,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1476,
+  "delivered": 1477,
   "expired": 1,
   "uncertain": 10
  },
@@ -24565,7 +24572,8 @@
   "2026-12-05T18:22:24+00:00|Brentford — Manchester City|AH1(+0.5)": true,
   "2026-12-05T18:25:37+00:00|Santa Clara — Porto|Over 0.5": true,
   "2026-12-05T18:32:58+00:00|Frosinone — Inter Milan|Over 6.5": true,
-  "2026-12-05T18:32:58+00:00|Santa Clara — Porto|FC Porto": true
+  "2026-12-05T18:32:58+00:00|Santa Clara — Porto|FC Porto": true,
+  "2026-12-05T18:52:41+00:00|Hannover — Hertha Berlin|Hertha BSC": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -27147,6 +27155,9 @@
   "item|id:hammarby-vs-ifk-goteborg-20261123|Asian Total|Under 3.5": {
    "at_utc": "2026-11-23T17:16:03+00:00"
   },
+  "item|id:hannover-vs-hertha-berlin-20261205|1x2|Hertha BSC": {
+   "at_utc": "2026-12-05T18:56:53+00:00"
+  },
   "item|id:hapoel-jerusalem-vs-hapoel-haifa-20261201|Match Result|Hapoel Haifa": {
    "at_utc": "2026-12-01T19:32:03+00:00"
   },
@@ -29678,7 +29689,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1788,
+ "sent_total": 1789,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -32284,6 +32295,7 @@
   "2026-12-05T18:22:24+00:00|Brentford — Manchester City|AH1(+0.5)",
   "2026-12-05T18:25:37+00:00|Santa Clara — Porto|Over 0.5",
   "2026-12-05T18:32:58+00:00|Frosinone — Inter Milan|Over 6.5",
-  "2026-12-05T18:32:58+00:00|Santa Clara — Porto|FC Porto"
+  "2026-12-05T18:32:58+00:00|Santa Clara — Porto|FC Porto",
+  "2026-12-05T18:52:41+00:00|Hannover — Hertha Berlin|Hertha BSC"
  ]
 }
