@@ -3455,6 +3455,14 @@
    "sha256": "b75091bdac9122c21ba2a6c19ee295908dfaf385e4fef6f12f064eb133896183",
    "state": "delivered"
   },
+  "game|id:amedspor-vs-alanyaspor-20261205|be9197cb34b7": {
+   "created_utc": "2026-12-05T14:01:04+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:amedspor-vs-caykur-rizespor-20261121|2c7927ca6e3e": {
    "attempt_utc": "2026-11-21T14:19:23+00:00",
    "chars": 214,
@@ -5846,6 +5854,14 @@
    "sha256": "6e9549f8d9b7c012f1e6967a635b305a58c9a83d4b3378fe5e217f35e7977314",
    "state": "delivered"
   },
+  "game|id:bolton-vs-blackburn-20261205|90af6c96d066": {
+   "created_utc": "2026-12-05T14:01:04+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:borac-banja-luka-vs-atalanta-20261126|0269d835bf97": {
    "attempt_id": "89cc00514eec4d45a3b31ffcd80b1ee9",
    "attempt_utc": "2026-11-26T14:31:52+00:00",
@@ -7374,6 +7390,19 @@
    "kind": "hint",
    "sha256": "5ef51c0eb9d8c508ebf09c5f41f2908359cbfa16d4037659de03bb8028c99e46",
    "state": "delivered"
+  },
+  "game|id:chelsea-vs-liverpool-20261205|7feb112b18ce": {
+   "attempt_id": "714fe716dd964156829cd4d6c403edac",
+   "attempt_utc": "2026-12-05T14:01:04+00:00",
+   "chars": 203,
+   "created_utc": "2026-12-05T14:01:04+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "a24c2d64092d0822841fafeb473fb54ca0a4869f2b46aaa1f333d2f9c3e4499b",
+   "state": "in_flight"
   },
   "game|id:chelsea-vs-liverpool-20261205|ee54e19776af": {
    "attempt_id": "3627564eea8a440995817f3f79982468",
@@ -22557,13 +22586,13 @@
  "health": {
   "reference": {
    "bsd_results": 220,
-   "eligible": 4406,
+   "eligible": 4412,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 426,
    "hypotheses": 21997,
-   "settled_bets": 3365,
+   "settled_bets": 3366,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 879,
+   "statuses": 881,
    "validation_state": "not_activated"
   }
  },
@@ -23628,7 +23657,8 @@
   "2026-12-05T13:21:08+00:00|Freiburg — Hoffenheim|AH1(-0.5)": true,
   "2026-12-05T13:29:56+00:00|Charlton — Birmingham|Over 1.5": true,
   "2026-12-05T13:40:25+00:00|Bristol City — Swansea|Over 5": true,
-  "2026-12-05T13:41:10+00:00|Bayer 04 Leverkusen — Borussia Monchengladbach|AH1(-1.5)": true
+  "2026-12-05T13:41:10+00:00|Bayer 04 Leverkusen — Borussia Monchengladbach|AH1(-1.5)": true,
+  "2026-12-05T13:54:35+00:00|Chelsea — Liverpool|Chelsea": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -25321,6 +25351,9 @@
   },
   "item|id:chelsea-vs-liverpool-20261205|1x2|Draw": {
    "at_utc": "2026-12-05T08:38:34+00:00"
+  },
+  "item|id:chelsea-vs-liverpool-20261205|2nd Team to Score|Chelsea": {
+   "at_utc": "2026-12-05T14:01:04+00:00"
   },
   "item|id:chelsea-vs-liverpool-20261205|Polymarket|AH1(+0.5)": {
    "at_utc": "2026-12-05T12:28:07+00:00"
@@ -28735,6 +28768,7 @@
   "Jogo aberto | Competição = liga & Faixa de odd = odd até 1,50 & Golos até ao sinal = 1 ou 2": "abandonada",
   "Jogo aberto | Competição = liga & Faixa de odd = odd até 1,50 & Minuto = 31 a 60": "abandonada",
   "Jogo aberto | Competição = liga & Faixa de odd = odd até 1,50 & Parte do jogo = 2.ª parte": "abandonada",
+  "Jogo aberto | Competição = liga & Faixa de odd = odd até 1,50 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Competição = liga & Golos até ao sinal = 1 ou 2 & Hora (UTC) = tarde": "abandonada",
   "Jogo aberto | Competição = liga & Golos até ao sinal = 1 ou 2 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Competição = liga & Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado": "abandonada",
@@ -28848,6 +28882,7 @@
   "Jogo aberto | Faixa de odd = odd até 1,50 & Hora (UTC) = noite": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Hora (UTC) = tarde": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Minuto = 31 a 60": "abandonada",
+  "Jogo aberto | Faixa de odd = odd até 1,50 & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Parte do jogo = 2.ª parte": "abandonada",
@@ -31000,6 +31035,7 @@
   "2026-12-05T13:21:08+00:00|Freiburg — Hoffenheim|AH1(-0.5)",
   "2026-12-05T13:29:56+00:00|Charlton — Birmingham|Over 1.5",
   "2026-12-05T13:40:25+00:00|Bristol City — Swansea|Over 5",
-  "2026-12-05T13:41:10+00:00|Bayer 04 Leverkusen — Borussia Monchengladbach|AH1(-1.5)"
+  "2026-12-05T13:41:10+00:00|Bayer 04 Leverkusen — Borussia Monchengladbach|AH1(-1.5)",
+  "2026-12-05T13:54:35+00:00|Chelsea — Liverpool|Chelsea"
  ]
 }
