@@ -3165,13 +3165,15 @@
    "attempt_utc": "2026-12-05T16:15:49+00:00",
    "chars": 197,
    "created_utc": "2026-12-05T16:15:49+00:00",
+   "done_utc": "2026-12-05T16:15:49+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "3165f0feee10ebbb1295b6df998225edd97ffffeb16dfdb2f7fcd4cf5273cd93",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:al-salt-vs-al-yarmouk-amman-20261119|68e5f1ba955a": {
    "attempt_utc": "2026-11-19T14:23:39+00:00",
@@ -20076,12 +20078,17 @@
    "state": "delivered"
   },
   "game|id:sparta-rotterdam-vs-nec-nijmegen-20261205|c3aa8f696c3b": {
+   "attempt_id": "a9cfb58e20184607bd9cdd5e8c3be10f",
+   "attempt_utc": "2026-12-05T16:15:51+00:00",
+   "chars": 225,
    "created_utc": "2026-12-05T16:15:49+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "e72b75d5d9bac48150ac058b655df2c8a855ce10b7c90e4c0ea8206411de03f4",
+   "state": "in_flight"
   },
   "game|id:sport-huancayo-vs-universitario-de-deportes-20261129|5724e7a20c5f": {
    "attempt_id": "edcc733e9ba04ad5bec3f67f5a4be0f9",
@@ -22976,7 +22983,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1446,
+  "delivered": 1447,
   "expired": 1,
   "uncertain": 10
  },
@@ -24038,6 +24045,7 @@
   "2026-12-05T08:35:13+00:00|Chelsea — Liverpool|Draw": true,
   "2026-12-05T09:04:23+00:00|Chelsea — Liverpool|Chelsea": true,
   "2026-12-05T09:54:02+00:00|Sparta Rotterdam — NEC Nijmegen|NEC Nijmegen": true,
+  "2026-12-05T10:02:34+00:00|Sparta Rotterdam — NEC Nijmegen|AH2(-0.5)": true,
   "2026-12-05T10:16:25+00:00|Wigan — Barnsley|Over 3.5": true,
   "2026-12-05T10:48:14+00:00|Konyaspor — Gazisehir Gaziantep|2-3": true,
   "2026-12-05T11:28:48+00:00|FC Andorra — Oviedo|Under 2.5": true,
@@ -24366,6 +24374,7 @@
   "Jogo aberto | Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": 137,
   "Jogo aberto | Ritmo indicado pelo bot = menos de 90": 86,
   "Polymarket | Competição = liga & Dia = dia de semana & Momento = antes do jogo": 79,
+  "Polymarket | Competição = liga & Dia = fim de semana & Número de apostas = várias": 103,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": 93,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": 172,
   "Polymarket | Competição = liga & Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado": 94,
@@ -28588,6 +28597,9 @@
   "item|id:sparta-rotterdam-vs-nec-nijmegen-20261205|1x2|NEC Nijmegen": {
    "at_utc": "2026-12-05T09:58:43+00:00"
   },
+  "item|id:sparta-rotterdam-vs-nec-nijmegen-20261205|Polymarket|AH2(-0.5)": {
+   "at_utc": "2026-12-05T16:15:49+00:00"
+  },
   "item|id:sport-huancayo-vs-universitario-de-deportes-20261129|1x2|Sport Huancayo": {
    "at_utc": "2026-11-29T14:36:15+00:00"
   },
@@ -29100,7 +29112,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1758,
+ "sent_total": 1759,
  "statuses": {
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -31541,6 +31553,7 @@
   "2026-12-05T08:35:13+00:00|Chelsea — Liverpool|Draw",
   "2026-12-05T09:04:23+00:00|Chelsea — Liverpool|Chelsea",
   "2026-12-05T09:54:02+00:00|Sparta Rotterdam — NEC Nijmegen|NEC Nijmegen",
+  "2026-12-05T10:02:34+00:00|Sparta Rotterdam — NEC Nijmegen|AH2(-0.5)",
   "2026-12-05T10:16:25+00:00|Wigan — Barnsley|Over 3.5",
   "2026-12-05T10:48:14+00:00|Konyaspor — Gazisehir Gaziantep|2-3",
   "2026-12-05T11:28:48+00:00|FC Andorra — Oviedo|Under 2.5",
