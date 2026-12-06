@@ -2585,6 +2585,27 @@
    "sha256": "62cb4800f0ed29d67bb28066d33c0baa7080b92a49e9630695dbad564cc43260",
    "state": "delivered"
   },
+  "drop|43682": {
+   "attempt_id": "715436c50cd94353abcfdb59631d13fb",
+   "attempt_utc": "2026-12-06T13:47:07+00:00",
+   "chars": 363,
+   "created_utc": "2026-12-06T13:47:07+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "drop",
+   "sha256": "b1cf69d4ba24def0960569f45db32270bbbf00d93d48163b140267d998deeedd",
+   "state": "in_flight"
+  },
+  "drop|43684": {
+   "created_utc": "2026-12-06T13:47:07+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "drop",
+   "state": "pending"
+  },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
    "attempt_utc": "2026-12-02T10:06:14+00:00",
@@ -24622,14 +24643,14 @@
  "format_last_run_utc": "2026-12-06T13:41:38+00:00",
  "health": {
   "reference": {
-   "bsd_results": 257,
-   "eligible": 4750,
+   "bsd_results": 259,
+   "eligible": 4752,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 501,
    "hypotheses": 22716,
-   "settled_bets": 3654,
+   "settled_bets": 3657,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 1163,
+   "statuses": 1167,
    "validation_state": "not_activated"
   }
  },
@@ -31242,6 +31263,7 @@
   "Betfair | Competição = liga & Faixa de odd = odd acima de 3,00 & Quota de mercado = menos de 80 %": "abandonada",
   "Betfair | Competição = liga & Faixa de odd = odd acima de 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Competição = liga & Faixa de odd = odd acima de 3,00 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
+  "Betfair | Competição = liga & Faixa de odd = odd acima de 3,00 & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Competição = liga & Momento = antes do jogo & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Competição = liga & Odd depois do sinal = subiu & Quota de mercado = 80 % ou mais": "abandonada",
   "Betfair | Competição = liga & Odd depois do sinal = subiu & Quota depois do sinal = desceu": "abandonada",
@@ -31251,6 +31273,7 @@
   "Betfair | Competição = liga & Quota de mercado = 80 % ou mais & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Competição = liga & Quota de mercado = 80 % ou mais & Volume na seleção = 10 mil $ ou mais": "abandonada",
   "Betfair | Competição = liga & Quota depois do sinal = desceu & Seleção = equipa de fora": "abandonada",
+  "Betfair | Competição = liga & Reforço = reforço ×4 ou mais": "abandonada",
   "Betfair | Competição = liga & Reforço = reforço ×4 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Competição = liga & Reforço = reforço ×4 ou mais & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
   "Betfair | Competição = liga & Seleção = equipa de fora & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
@@ -31320,11 +31343,13 @@
   "Betfair | Faixa de odd = odd acima de 3,00 & Momento = antes do jogo & Quota de mercado = menos de 80 %": "abandonada",
   "Betfair | Faixa de odd = odd acima de 3,00 & Momento = antes do jogo & Seleção = empate": "abandonada",
   "Betfair | Faixa de odd = odd acima de 3,00 & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Betfair | Faixa de odd = odd acima de 3,00 & Momento = antes do jogo & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Faixa de odd = odd acima de 3,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Faixa de odd = odd acima de 3,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = menos de 80 %": "abandonada",
   "Betfair | Faixa de odd = odd acima de 3,00 & Quota de mercado = menos de 80 %": "abandonada",
   "Betfair | Faixa de odd = odd acima de 3,00 & Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Faixa de odd = odd acima de 3,00 & Quota de mercado = menos de 80 % & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
+  "Betfair | Faixa de odd = odd acima de 3,00 & Quota de mercado = menos de 80 % & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Faixa de odd = odd acima de 3,00 & Seleção = empate": "abandonada",
   "Betfair | Faixa de odd = odd acima de 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Faixa de odd = odd acima de 3,00 & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -31372,6 +31397,7 @@
   "Betfair | Momento = antes do jogo & Seleção = empate": "abandonada",
   "Betfair | Momento = antes do jogo & Seleção = equipa de fora & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Betfair | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
   "Betfair | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -31446,6 +31472,7 @@
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Tamanho do mercado = 10 mil $ ou mais & Velocidade do reforço = ×4 em mais de 30 min & Volume na seleção = menos de 10 mil $": "abandonada",
+  "Betfair | Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Velocidade do reforço = ×4 em mais de 30 min & Volume na seleção = menos de 10 mil $": "abandonada",
   "Forma de golos | Competição = liga": "abandonada",
   "Forma de golos | Competição = liga & Dia = fim de semana": "abandonada",
@@ -31673,10 +31700,8 @@
   "Jogo aberto | Dia = fim de semana & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Dia = fim de semana & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Dia = fim de semana & Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
-  "Jogo aberto | Dia = fim de semana & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = sim": "promissora",
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = 1 ou 2 & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
-  "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado & Minuto = 31 a 60": "abandonada",
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
