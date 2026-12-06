@@ -10365,12 +10365,17 @@
    "state": "delivered"
   },
   "game|id:everton-vs-fulham-20261206|0ec9142a378e": {
+   "attempt_id": "d9b24326ebae4172ad5d0c332696d5c2",
+   "attempt_utc": "2026-12-06T15:02:32+00:00",
+   "chars": 179,
    "created_utc": "2026-12-06T15:02:28+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "d5a9d606a09a83f89436ca503cb66cff336c7529142e2b655bd07733cffdd888",
+   "state": "in_flight"
   },
   "game|id:everton-vs-liverpool-20261129|179cfed7aef5": {
    "attempt_id": "09ed53e659ca47a5a9485315c8cb27f9",
@@ -13918,13 +13923,15 @@
    "attempt_utc": "2026-12-06T15:02:30+00:00",
    "chars": 208,
    "created_utc": "2026-12-06T15:02:28+00:00",
+   "done_utc": "2026-12-06T15:02:28+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "9d64e78269246f60997d783f3f86cd6a311d1e29c0cb6b75deff2f2bdf11d2d9",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:lazio-vs-atalanta-20261206|585e515ef0e6": {
    "attempt_id": "8c00554f571041e5bb9a4fb577f25824",
@@ -24951,7 +24958,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1574,
+  "delivered": 1575,
   "expired": 1,
   "uncertain": 10
  },
@@ -26172,6 +26179,7 @@
   "2026-12-06T14:41:25+00:00|Schalke — Dortmund|Schalke 04": true,
   "2026-12-06T14:44:22+00:00|Tottenham — Arsenal|2:2": true,
   "2026-12-06T14:50:36+00:00|Lentigione Calcio — USD Casatese|Over 3.5": true,
+  "2026-12-06T14:55:00+00:00|Everton — Fulham|Over 3": true,
   "2026-12-06T14:56:30+00:00|Lazio — Atalanta|Over 4.5": true,
   "2026-12-06T14:59:43+00:00|Dedza Dynamos — Mafco|Over 4": true
  },
@@ -26415,7 +26423,7 @@
   "Jogo aberto | Dia = dia de semana & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": 75,
   "Jogo aberto | Dia = dia de semana & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": 26,
   "Jogo aberto | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não": 29,
-  "Jogo aberto | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = sim": 49,
+  "Jogo aberto | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = sim": 50,
   "Jogo aberto | Dia = fim de semana & Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo": 155,
   "Jogo aberto | Dia = fim de semana & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": 84,
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde": 190,
@@ -28471,6 +28479,9 @@
   },
   "item|id:etoile-carouge-fc-vs-stade-lausanne-ouchy-20261127|Asian Total|Over 3": {
    "at_utc": "2026-11-27T20:41:42+00:00"
+  },
+  "item|id:everton-vs-fulham-20261206|Asian Total|Over 3": {
+   "at_utc": "2026-12-06T15:02:28+00:00"
   },
   "item|id:everton-vs-liverpool-20261129|1X2|2": {
    "at_utc": "2026-11-27T12:04:49+00:00"
@@ -31558,7 +31569,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1886,
+ "sent_total": 1887,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -34454,6 +34465,7 @@
   "2026-12-06T14:41:25+00:00|Schalke — Dortmund|Schalke 04",
   "2026-12-06T14:44:22+00:00|Tottenham — Arsenal|2:2",
   "2026-12-06T14:50:36+00:00|Lentigione Calcio — USD Casatese|Over 3.5",
+  "2026-12-06T14:55:00+00:00|Everton — Fulham|Over 3",
   "2026-12-06T14:56:30+00:00|Lazio — Atalanta|Over 4.5",
   "2026-12-06T14:59:43+00:00|Dedza Dynamos — Mafco|Over 4"
  ]
