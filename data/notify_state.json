@@ -2650,13 +2650,15 @@
    "attempt_utc": "2026-12-06T14:42:16+00:00",
    "chars": 332,
    "created_utc": "2026-12-06T14:42:16+00:00",
+   "done_utc": "2026-12-06T14:42:16+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "drop",
    "sha256": "efd13c95ee27f8591933d22b2887c96b188de632507cc25188e14d15e3d6f8be",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
@@ -13837,12 +13839,17 @@
    "state": "delivered"
   },
   "game|id:lazio-vs-atalanta-20261206|585e515ef0e6": {
+   "attempt_id": "8c00554f571041e5bb9a4fb577f25824",
+   "attempt_utc": "2026-12-06T14:42:19+00:00",
+   "chars": 199,
    "created_utc": "2026-12-06T14:42:16+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "e956fc1a71eb3348e1db18d0d5bf068a8b81930e220719bfd670ac3232f18b68",
+   "state": "in_flight"
   },
   "game|id:lazio-vs-atalanta-20261206|c4a0e832c8fd": {
    "attempt_id": "5922675fe86a42deb54011895ba68fbe",
@@ -24795,7 +24802,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1562,
+  "delivered": 1563,
   "expired": 1,
   "uncertain": 10
  },
@@ -26008,7 +26015,8 @@
   "2026-12-06T14:03:22+00:00|Newcastle United — Sunderland|Newcastle": true,
   "2026-12-06T14:03:22+00:00|Nordsjaelland — Lyngby|Over 2.5": true,
   "2026-12-06T14:03:35+00:00|Schalke — Dortmund|AH2(-0.5)": true,
-  "2026-12-06T14:20:55+00:00|Osasuna — Elche|Over 3": true
+  "2026-12-06T14:20:55+00:00|Osasuna — Elche|Over 3": true,
+  "2026-12-06T14:29:55+00:00|Lazio — Atalanta|Over 2.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -26576,6 +26584,7 @@
   "Stake | Hora (UTC) = tarde": 143,
   "Stake | Hora (UTC) = tarde & Mercado = outros mercados": 97,
   "Stake | Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 126,
+  "Stake | Marcador no momento = diferença de 2 ou mais golos & Número de apostas = uma": 25,
   "Stake | Marcador no momento = empatado & Momento do aviso = até 45 min depois do início": 33,
   "Stake | Marcador no momento = empatado & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 52,
   "Stake | Marcador no momento = empatado & Valor da aposta = menos de 10 mil $": 70,
@@ -29086,6 +29095,9 @@
   "item|id:latina-calcio-vs-grosseto-20261130|Asian Total|Over 5": {
    "at_utc": "2026-11-30T20:54:56+00:00"
   },
+  "item|id:lazio-vs-atalanta-20261206|Atalanta Total Goals|Over 2.5": {
+   "at_utc": "2026-12-06T14:42:16+00:00"
+  },
   "item|id:lazio-vs-atalanta-20261206|Polymarket|AH1(-0.5)": {
    "at_utc": "2026-12-06T07:18:47+00:00"
   },
@@ -31365,7 +31377,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1874,
+ "sent_total": 1875,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -34253,6 +34265,7 @@
   "2026-12-06T14:03:22+00:00|Newcastle United — Sunderland|Newcastle",
   "2026-12-06T14:03:22+00:00|Nordsjaelland — Lyngby|Over 2.5",
   "2026-12-06T14:03:35+00:00|Schalke — Dortmund|AH2(-0.5)",
-  "2026-12-06T14:20:55+00:00|Osasuna — Elche|Over 3"
+  "2026-12-06T14:20:55+00:00|Osasuna — Elche|Over 3",
+  "2026-12-06T14:29:55+00:00|Lazio — Atalanta|Over 2.5"
  ]
 }
