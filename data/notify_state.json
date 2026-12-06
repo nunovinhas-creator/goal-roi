@@ -11825,12 +11825,17 @@
    "state": "delivered"
   },
   "game|id:getafe-vs-valencia-20261206|91363affca61": {
+   "attempt_id": "77ae8ff7ced3474d8e22b2fd7485bfd0",
+   "attempt_utc": "2026-12-06T19:27:01+00:00",
+   "chars": 194,
    "created_utc": "2026-12-06T19:26:58+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "9b20388f9b6c85992bb7deffab7fd5430c3d5011d24b105595512312a389d549",
+   "state": "in_flight"
   },
   "game|id:gimnasia-la-plata-vs-newells-20261123|be1554a4632c": {
    "attempt_id": "efb9d9f08c0b41bba502dd9947fbdf37",
@@ -20363,13 +20368,15 @@
    "attempt_utc": "2026-12-06T19:26:58+00:00",
    "chars": 224,
    "created_utc": "2026-12-06T19:26:58+00:00",
+   "done_utc": "2026-12-06T19:26:58+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "a133d3f95d7ffabc2fb74aaecb309aab15084470da486f3c2f6f29ec7f5a3ebf",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:river-plate-arg-vs-lanus-20261123|6059e88aa40b": {
    "attempt_utc": "2026-11-22T22:20:13+00:00",
@@ -25371,7 +25378,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1601,
+  "delivered": 1602,
   "expired": 1,
   "uncertain": 11
  },
@@ -26621,6 +26628,7 @@
   "2026-12-06T18:41:24+00:00|Getafe — Valencia|Draw": true,
   "2026-12-06T18:56:38+00:00|Getafe — Valencia|AH2(-0.5)": true,
   "2026-12-06T19:01:15+00:00|Sporting Gijon — Granada|Granada CF": true,
+  "2026-12-06T19:10:15+00:00|Getafe — Valencia|Over 3.5": true,
   "2026-12-06T19:15:32+00:00|River Plate Arg — Ca Independiente|Over 1.5": true
  },
  "migrations": {
@@ -27193,6 +27201,7 @@
   "Stake | Hora (UTC) = tarde": 143,
   "Stake | Hora (UTC) = tarde & Mercado = outros mercados": 97,
   "Stake | Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 126,
+  "Stake | Marcador no momento = diferença de 2 ou mais golos": 38,
   "Stake | Marcador no momento = diferença de 2 ou mais golos & Número de apostas = uma": 25,
   "Stake | Marcador no momento = empatado & Momento do aviso = até 45 min depois do início": 33,
   "Stake | Marcador no momento = empatado & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 54,
@@ -29244,6 +29253,9 @@
   },
   "item|id:getafe-vs-valencia-20261206|Polymarket|AH2(-0.5)": {
    "at_utc": "2026-12-06T19:12:20+00:00"
+  },
+  "item|id:getafe-vs-valencia-20261206|Total Goals|Over 3.5": {
+   "at_utc": "2026-12-06T19:26:58+00:00"
   },
   "item|id:gimnasia-la-plata-vs-newells-20261123|Asian Total|Over 2.5": {
    "at_utc": "2026-11-23T21:24:31+00:00"
@@ -32094,7 +32106,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1913,
+ "sent_total": 1914,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -35162,6 +35174,7 @@
   "2026-12-06T18:41:24+00:00|Getafe — Valencia|Draw",
   "2026-12-06T18:56:38+00:00|Getafe — Valencia|AH2(-0.5)",
   "2026-12-06T19:01:15+00:00|Sporting Gijon — Granada|Granada CF",
+  "2026-12-06T19:10:15+00:00|Getafe — Valencia|Over 3.5",
   "2026-12-06T19:15:32+00:00|River Plate Arg — Ca Independiente|Over 1.5"
  ]
 }
