@@ -1,10 +1,10 @@
 {
- "generated_at_utc": "2026-12-06T00:31:19.812528+00:00",
- "messages": 13795,
+ "generated_at_utc": "2026-12-06T00:44:29.242781+00:00",
+ "messages": 13800,
  "types": {
   "SERVICE": 11,
-  "GOAL_BREWING": 177,
-  "BETFAIR": 3505,
+  "GOAL_BREWING": 178,
+  "BETFAIR": 3506,
   "STAKE_LOAD": 2379,
   "OPEN_GAME": 840,
   "TOTALS_FORM": 307,
@@ -12,31 +12,31 @@
   "OPEN_GAME_NO_ODDS": 27,
   "FULL_TIME_NOTE": 147,
   "POLYMARKET": 2258,
-  "None": 3695,
-  "TOTALS_FORM_NO_ODDS": 372
+  "None": 3697,
+  "TOTALS_FORM_NO_ODDS": 373
  },
- "unparsed": 5931,
+ "unparsed": 5934,
  "unparsed_samples": [
-  "📉 Odds drop",
-  "📉 Odds drop",
-  "💷 🟨 Betfair · LIVE",
   "💷💷 🟨 Betfair ×2 · LIVE",
   "📉 Odds drop: Somaspor",
   "📊 🟩 Kalshi · LIVE 8' 0:0",
   "🏁 Signal result",
   "💷 🟨 Betfair · LIVE",
   "📉 Odds drop",
-  "💷 🟨 Betfair · LIVE"
+  "💷 🟨 Betfair · LIVE",
+  "📉 Odds drop: PSPS Pekanbaru",
+  "💷 🟨 Betfair · LIVE",
+  "📊 🟩 Kalshi · 6 dec 2026 06:00"
  ],
  "excluded_first_seen_with_result": 76,
  "excluded_edited_before_seen": 1,
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 19365,
+  "versions": 19370,
   "edits_changing_signal": 8,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-06T00:31:18.447480+00:00",
+  "last_collected_at_utc": "2026-12-06T00:44:28.092163+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 426,
   "hl_vs_bot_disagreements": 2,
@@ -50,7 +50,7 @@
   "goal_minutes_inconsistent": 13,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-06T00:31:18.447480+00:00",
+  "collector_last_run_utc": "2026-12-06T00:44:28.092163+00:00",
   "name_review": [
    {
     "bot": [
@@ -3471,7 +3471,7 @@
    "prob_above_cut": 0.1628
   },
   "GOAL_BREWING": {
-   "signals": 177,
+   "signals": 178,
    "with_result": 6,
    "hits": 4,
    "misses": 2,
@@ -3497,7 +3497,7 @@
    "by_bot_mark": 0,
    "per_day": 0.2,
    "days_to_hint": 99,
-   "days_to_conclusion": 1201,
+   "days_to_conclusion": 1202,
    "prudent_rate": 0.5021,
    "prob_above": 0.784,
    "edge": 0.0988,
@@ -3571,7 +3571,7 @@
    "by_bot_mark": 0,
    "per_day": 0.9,
    "days_to_hint": 9,
-   "days_to_conclusion": 306,
+   "days_to_conclusion": 307,
    "prudent_rate": 0.7544,
    "prob_above": 0.718,
    "edge": 0.0402,
@@ -3693,7 +3693,7 @@
    "prob_above_cut": 0.0459
   },
   "TOTALS_FORM_NO_ODDS": {
-   "signals": 372,
+   "signals": 373,
    "with_result": 360,
    "hits": 286,
    "misses": 74,
@@ -3918,7 +3918,7 @@
   "segments": [
    {
     "n": 501,
-    "signals": 522,
+    "signals": 523,
     "hits": 362,
     "misses": 139,
     "hit_rate": 0.7043,
@@ -3945,7 +3945,7 @@
    },
    {
     "n": 226,
-    "signals": 228,
+    "signals": 229,
     "hits": 190,
     "misses": 36,
     "hit_rate": 0.8371,
@@ -3972,7 +3972,7 @@
    },
    {
     "n": 421,
-    "signals": 435,
+    "signals": 436,
     "hits": 298,
     "misses": 123,
     "hit_rate": 0.6902,
@@ -4053,7 +4053,7 @@
    },
    {
     "n": 478,
-    "signals": 495,
+    "signals": 496,
     "hits": 329,
     "misses": 149,
     "hit_rate": 0.6711,
@@ -5242,13 +5242,13 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 5327,
+   "total": 5329,
    "eligible": 4645,
-   "excluded": 682,
+   "excluded": 684,
    "reasons": {
-    "no_valid_odds": 574,
-    "no_market": 574,
-    "no_selection": 574,
+    "no_valid_odds": 576,
+    "no_market": 576,
+    "no_selection": 576,
     "burst": 16,
     "provenance_not_verified": 98,
     "had_ft_at_first_sight": 81,
@@ -10325,19 +10325,19 @@
        "prob_above": 0.0063,
        "roi": -0.1886,
        "economics": {
-        "admitted": 110,
+        "admitted": 111,
         "results_confirmed": 110,
         "wins": 42,
         "losses": 51,
         "voids": 17,
         "imputed_losses": 0,
-        "pending": 0,
+        "pending": 1,
         "quarantined": 0,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
-         "live": 110
+         "live": 111
         },
         "decision_days": 20,
         "largest_day_share": 0.1364,
@@ -10378,19 +10378,19 @@
        "prob_above": 0.0246,
        "roi": -0.1483,
        "economics": {
-        "admitted": 117,
+        "admitted": 118,
         "results_confirmed": 112,
         "wins": 42,
         "losses": 47,
         "voids": 23,
         "imputed_losses": 4,
-        "pending": 1,
+        "pending": 2,
         "quarantined": 0,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
-         "live": 117
+         "live": 118
         },
         "decision_days": 20,
         "largest_day_share": 0.1207,
@@ -11349,7 +11349,7 @@
     "contraditório": 0,
     "evitar": 8
    },
-   "generated_utc": "2026-12-06T00:31:19+00:00",
+   "generated_utc": "2026-12-06T00:44:29+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -11530,19 +11530,19 @@
      "games": 188,
      "roi": -0.0586,
      "economics": {
-      "admitted": 276,
+      "admitted": 277,
       "results_confirmed": 267,
       "wins": 106,
       "losses": 82,
       "voids": 79,
       "imputed_losses": 8,
-      "pending": 1,
+      "pending": 2,
       "quarantined": 0,
       "scope": "prospective_exploratory",
       "status": "nonpositive_exploratory",
       "stake_per_game": 1,
       "phases": {
-       "live": 276
+       "live": 277
       },
       "decision_days": 23,
       "largest_day_share": 0.1309,
@@ -11736,19 +11736,19 @@
      "games": 115,
      "roi": -0.1032,
      "economics": {
-      "admitted": 163,
+      "admitted": 164,
       "results_confirmed": 156,
       "wins": 61,
       "losses": 54,
       "voids": 41,
       "imputed_losses": 4,
-      "pending": 3,
+      "pending": 4,
       "quarantined": 0,
       "scope": "prospective_exploratory",
       "status": "nonpositive_exploratory",
       "stake_per_game": 1,
       "phases": {
-       "live": 163
+       "live": 164
       },
       "decision_days": 19,
       "largest_day_share": 0.1187,
@@ -296813,7 +296813,7 @@
     "roi_announced_odds": -0.007,
     "seen_late": 0,
     "by_bot_mark": 301,
-    "per_day": 44.6,
+    "per_day": 44.5,
     "days_to_hint": 0,
     "days_to_conclusion": 0
    },
@@ -296842,7 +296842,7 @@
     "roi_announced_odds": -0.0741,
     "seen_late": 0,
     "by_bot_mark": 0,
-    "per_day": 12.3,
+    "per_day": 12.2,
     "days_to_hint": 0,
     "days_to_conclusion": 1
    },
@@ -296988,9 +296988,9 @@
  },
  "polymarket_over25": [],
  "drop_patterns": {
-  "as_of_utc": "2026-12-06T00:31:19.812528+00:00",
-  "drops": 2061,
-  "with_bet": 296,
+  "as_of_utc": "2026-12-06T00:44:29.242781+00:00",
+  "drops": 2062,
+  "with_bet": 297,
   "with_bet_archive": 72,
   "conflicts": 12,
   "settled": 64,
@@ -297019,7 +297019,7 @@
    "P3": {
     "description": "Queda de 10–15 % no visitante",
     "action": "contra",
-    "bets": 104,
+    "bets": 105,
     "settled": 19,
     "units": -4.77,
     "wins": 7,
