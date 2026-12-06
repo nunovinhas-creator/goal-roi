@@ -2765,6 +2765,19 @@
    "sha256": "8b83dc143d7a2affdc24aedfe8fd1cfc6f729dffab9f541df5df797236b51a51",
    "state": "delivered"
   },
+  "drop|44239": {
+   "attempt_id": "db6f4c708055428bb8b4488c3c71b184",
+   "attempt_utc": "2026-12-06T20:06:14+00:00",
+   "chars": 342,
+   "created_utc": "2026-12-06T20:06:14+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "drop",
+   "sha256": "b8e267b4d8ebf842e7528095e4031bf41db595546785d518f17fa257b637bb36",
+   "state": "in_flight"
+  },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
    "attempt_utc": "2026-12-02T10:06:14+00:00",
@@ -16131,6 +16144,14 @@
    "sha256": "c7e28a6028d1ada0b28c75e111937163dbba27dc7bda3684c2fe6467e18ca771",
    "state": "delivered"
   },
+  "game|id:marseille-vs-nice-20261206|c74e4fa9de22": {
+   "created_utc": "2026-12-06T20:06:14+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:mauritania-vs-burkina-faso-20261117|b3f0b9a1d477": {
    "attempt_utc": "2026-11-17T19:52:09+00:00",
    "chars": 226,
@@ -25462,14 +25483,14 @@
  "format_last_run_utc": "2026-12-06T19:53:15+00:00",
  "health": {
   "reference": {
-   "bsd_results": 272,
-   "eligible": 4882,
+   "bsd_results": 274,
+   "eligible": 4887,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 501,
    "hypotheses": 22896,
-   "settled_bets": 3794,
+   "settled_bets": 3795,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 1343,
+   "statuses": 1344,
    "validation_state": "not_activated"
   }
  },
@@ -33348,6 +33369,7 @@
   "Stake | Dia = fim de semana & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Dia = fim de semana & Momento do aviso = até 45 min depois do início & Valor da aposta = menos de 10 mil $": "abandonada",
   "Stake | Dia = fim de semana & Momento do aviso = mais de 45 min depois do início": "abandonada",
+  "Stake | Dia = fim de semana & Momento do aviso = mais de 45 min depois do início & Número de apostas = várias": "abandonada",
   "Stake | Dia = fim de semana & Momento do aviso = mais de 45 min depois do início & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Dia = fim de semana & Número de apostas = uma": "abandonada",
   "Stake | Dia = fim de semana & Número de apostas = uma & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
