@@ -4439,13 +4439,15 @@
    "attempt_utc": "2026-12-06T08:24:10+00:00",
    "chars": 223,
    "created_utc": "2026-12-06T08:24:10+00:00",
+   "done_utc": "2026-12-06T08:24:10+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "ea2ecc50b8a864a54e999d6a71b970907441300a8c5f9fbeda9c46402fcbea46",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:athletic-bilbao-vs-real-madrid-20261206|8b32c5ce776e": {
    "attempt_id": "888e4cbe1b4c4653a8d1bdc45129c967",
@@ -4537,12 +4539,17 @@
    "state": "delivered"
   },
   "game|id:atletico-de-madrid-vs-real-betis-20261206|ddffd2ef639f": {
+   "attempt_id": "70a8f9a87ff1431ea8e1c0b1e075b85e",
+   "attempt_utc": "2026-12-06T08:24:13+00:00",
+   "chars": 227,
    "created_utc": "2026-12-06T08:24:10+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "d45763e385aff659d12d62635147fb280c09f7403edfc55dfcb7fd850e87a099",
+   "state": "in_flight"
   },
   "game|id:atletico-de-madrid-vs-real-betis-20261206|fdd28287d074": {
    "attempt_id": "0c83dd8924104ba4bcdf5c204d7d3d85",
@@ -24291,7 +24298,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1530,
+  "delivered": 1531,
   "expired": 1,
   "uncertain": 10
  },
@@ -25481,6 +25488,7 @@
   "2026-12-06T06:26:15+00:00|Sendai — Shonan Bellmare|Over 4": true,
   "2026-12-06T07:09:21+00:00|Lazio — Atalanta|AH1(-0.5)": true,
   "2026-12-06T07:14:49+00:00|Ajax — Utrecht|Utrecht (1.75)": true,
+  "2026-12-06T08:09:42+00:00|Atletico de Madrid — Real Betis|AH1(-0.5)": true,
   "2026-12-06T08:18:46+00:00|Athletic Bilbao — Real Madrid|AH2(-0.5)": true
  },
  "migrations": {
@@ -26507,6 +26515,9 @@
   },
   "item|id:atletico-de-madrid-vs-real-betis-20261206|Asian Total|Under 3.5": {
    "at_utc": "2026-12-06T05:03:23+00:00"
+  },
+  "item|id:atletico-de-madrid-vs-real-betis-20261206|Polymarket|AH1(-0.5)": {
+   "at_utc": "2026-12-06T08:24:10+00:00"
   },
   "item|id:atletico-de-madrid-vs-viking-20261125|1st Half - Atletico Madrid Exact Corners|4+": {
    "at_utc": "2026-11-25T15:59:01+00:00"
@@ -30767,7 +30778,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1842,
+ "sent_total": 1843,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -33590,6 +33601,7 @@
   "2026-12-06T06:26:15+00:00|Sendai — Shonan Bellmare|Over 4",
   "2026-12-06T07:09:21+00:00|Lazio — Atalanta|AH1(-0.5)",
   "2026-12-06T07:14:49+00:00|Ajax — Utrecht|Utrecht (1.75)",
+  "2026-12-06T08:09:42+00:00|Atletico de Madrid — Real Betis|AH1(-0.5)",
   "2026-12-06T08:18:46+00:00|Athletic Bilbao — Real Madrid|AH2(-0.5)"
  ]
 }
