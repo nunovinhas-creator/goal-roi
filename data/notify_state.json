@@ -16908,13 +16908,15 @@
    "attempt_utc": "2026-12-06T14:16:26+00:00",
    "chars": 196,
    "created_utc": "2026-12-06T14:16:21+00:00",
+   "done_utc": "2026-12-06T14:16:21+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "3ca191dc5d581f37a9c2c1b3fb545153a1a2c9236ba51a85911143da84cba3a5",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:newells-old-boys-reserves-vs-ferro-carril-oeste-reserves-20261118|1aa321aa9c26": {
    "attempt_utc": "2026-11-18T19:26:22+00:00",
@@ -17018,12 +17020,17 @@
    "state": "delivered"
   },
   "game|id:nordsjaelland-vs-lyngby-20261206|0ad10b75ceff": {
+   "attempt_id": "99d23fb51b774ddfb5a6866f514bf55a",
+   "attempt_utc": "2026-12-06T14:16:29+00:00",
+   "chars": 199,
    "created_utc": "2026-12-06T14:16:21+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "c10afc9ff246e8cf81a352508eb9596864e5c1fe005072d194fdf81e0e978f89",
+   "state": "in_flight"
   },
   "game|id:northern-ireland-women-vs-greece-women-20261201|071f3b5b9ad1": {
    "attempt_id": "4325f7a36beb4a2fa59df552f470fa89",
@@ -24726,7 +24733,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1559,
+  "delivered": 1560,
   "expired": 1,
   "uncertain": 10
  },
@@ -25937,6 +25944,7 @@
   "2026-12-06T13:31:48+00:00|Burnley — Preston|Under 1.5": true,
   "2026-12-06T13:47:50+00:00|Tottenham — Arsenal|Tottenham": true,
   "2026-12-06T14:03:22+00:00|Newcastle United — Sunderland|Newcastle": true,
+  "2026-12-06T14:03:22+00:00|Nordsjaelland — Lyngby|Over 2.5": true,
   "2026-12-06T14:03:35+00:00|Schalke — Dortmund|AH2(-0.5)": true
  },
  "migrations": {
@@ -26477,8 +26485,8 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": 23,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Valor da aposta = menos de 10 mil $": 20,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = tarde & Momento do aviso = antes do início": 32,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado": 39,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Número de apostas = uma": 33,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado": 40,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Número de apostas = uma": 34,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = sim": 29,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 71,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Momento do aviso = antes do início": 43,
@@ -26486,7 +26494,7 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": 31,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 56,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 28,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 43,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 44,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 85,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim": 55,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": 49,
@@ -29729,6 +29737,9 @@
   "item|id:nk-croatia-zmijavci-vs-nk-jadran-luka-ploce-20261129|Asian Total|Over 3": {
    "at_utc": "2026-11-29T13:49:46+00:00"
   },
+  "item|id:nordsjaelland-vs-lyngby-20261206|Total Goals|Over 2.5": {
+   "at_utc": "2026-12-06T14:16:21+00:00"
+  },
   "item|id:northern-ireland-women-vs-greece-women-20261201|1st Half - Asian Total|Over 2.5": {
    "at_utc": "2026-12-01T16:30:35+00:00"
   },
@@ -31288,7 +31299,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1871,
+ "sent_total": 1872,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -34168,6 +34179,7 @@
   "2026-12-06T13:31:48+00:00|Burnley — Preston|Under 1.5",
   "2026-12-06T13:47:50+00:00|Tottenham — Arsenal|Tottenham",
   "2026-12-06T14:03:22+00:00|Newcastle United — Sunderland|Newcastle",
+  "2026-12-06T14:03:22+00:00|Nordsjaelland — Lyngby|Over 2.5",
   "2026-12-06T14:03:35+00:00|Schalke — Dortmund|AH2(-0.5)"
  ]
 }
