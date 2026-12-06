@@ -2735,6 +2735,19 @@
    "sha256": "9a6bb09bdfe89215f166d9b7ef6cd379eb2bdb53e2c5ce1571e09ae2b01c0d40",
    "state": "delivered"
   },
+  "drop|44127": {
+   "attempt_id": "2b59ca025cf2443b8ecee11e8ac0f3ff",
+   "attempt_utc": "2026-12-06T18:05:55+00:00",
+   "chars": 345,
+   "created_utc": "2026-12-06T18:05:54+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "drop",
+   "sha256": "e1fd24a5c60462cb8780738de2275e169db67d64d7d3ba353b28a8059f8da62b",
+   "state": "in_flight"
+  },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
    "attempt_utc": "2026-12-02T10:06:14+00:00",
@@ -10337,6 +10350,14 @@
    "kind": "hint",
    "sha256": "07c1e23b81e76b86b61a7789a3f98dc39e4abe3fcc1fa1834f512fed21f53688",
    "state": "delivered"
+  },
+  "game|id:elversberg-vs-stuttgart-20261206|b449a6dd32be": {
+   "created_utc": "2026-12-06T18:05:54+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:energie-cottbus-vs-osnabruck-20261204|645d85d7a7ab": {
    "attempt_id": "38e51f924ac94b5ab10ba872c59b36b5",
@@ -25238,13 +25259,13 @@
  "health": {
   "reference": {
    "bsd_results": 269,
-   "eligible": 4854,
+   "eligible": 4856,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 501,
    "hypotheses": 22871,
-   "settled_bets": 3753,
+   "settled_bets": 3757,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 1295,
+   "statuses": 1298,
    "validation_state": "not_activated"
   }
  },
@@ -32958,6 +32979,7 @@
   "Stake | Competição = liga & Número de apostas = várias & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Competição = liga & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Competição = liga & Número de apostas = várias & Valor da aposta = menos de 10 mil $": "abandonada",
+  "Stake | Competição = liga & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Stake | Competição = liga & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Dia = dia de semana & Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = noite": "abandonada",
@@ -33021,6 +33043,7 @@
   "Stake | Dia = fim de semana & Mercado = outros mercados & Momento do aviso = antes do início": "abandonada",
   "Stake | Dia = fim de semana & Mercado = outros mercados & Número de apostas = uma": "abandonada",
   "Stake | Dia = fim de semana & Mercado = outros mercados & Número de apostas = várias": "abandonada",
+  "Stake | Dia = fim de semana & Mercado = outros mercados & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Stake | Dia = fim de semana & Mercado = outros mercados & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Dia = fim de semana & Mercado = outros mercados & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Dia = fim de semana & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": "abandonada",
@@ -33188,6 +33211,7 @@
   "Stake | Mercado = outros mercados & Número de apostas = várias": "abandonada",
   "Stake | Mercado = outros mercados & Número de apostas = várias & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Mercado = outros mercados & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
+  "Stake | Mercado = outros mercados & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Stake | Mercado = outros mercados & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Momento do aviso = até 45 min depois do início & Número de apostas = várias": "abandonada",
