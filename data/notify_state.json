@@ -12684,6 +12684,14 @@
    "sha256": "c90b7a7043d8d583adb03fb3608b68d81597ecdda8826343a9497e2a09fbca3b",
    "state": "delivered"
   },
+  "game|id:honved-vs-ferencvaros-20261206|e8b0f5db582a": {
+   "created_utc": "2026-12-06T19:40:41+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:hue-vs-pvf-cand-20261201|bc0fa981cdff": {
    "attempt_id": "701107ea6c0e4fe7af47d8062610da19",
    "attempt_utc": "2026-12-01T09:50:47+00:00",
@@ -16070,6 +16078,19 @@
    "kind": "hint",
    "sha256": "b7ec44d94a5d357c4c146ee78f981451badfb5edb586851ca47fde7e4703461b",
    "state": "delivered"
+  },
+  "game|id:marseille-vs-nice-20261206|6ddecbeae8b4": {
+   "attempt_id": "48d8ad5f9ca144ff93ff9d5a06b9a1a8",
+   "attempt_utc": "2026-12-06T19:40:41+00:00",
+   "chars": 173,
+   "created_utc": "2026-12-06T19:40:41+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "c7e28a6028d1ada0b28c75e111937163dbba27dc7bda3684c2fe6467e18ca771",
+   "state": "in_flight"
   },
   "game|id:mauritania-vs-burkina-faso-20261117|b3f0b9a1d477": {
    "attempt_utc": "2026-11-17T19:52:09+00:00",
@@ -20498,6 +20519,14 @@
    "kind": "hint",
    "sha256": "8e0b1272fdda10516b2d9fd14f2362a5aefaf6443e240816d3f80893e3337607",
    "state": "delivered"
+  },
+  "game|id:rosario-vs-boca-juniors-20261207|db261d981c45": {
+   "created_utc": "2026-12-06T19:40:41+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:rostov-vs-kryliya-sovetov-20261120|d06703b301a3": {
    "attempt_utc": "2026-11-20T16:19:30+00:00",
@@ -25388,13 +25417,13 @@
  "health": {
   "reference": {
    "bsd_results": 272,
-   "eligible": 4872,
+   "eligible": 4877,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 501,
    "hypotheses": 22896,
-   "settled_bets": 3783,
+   "settled_bets": 3793,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 1331,
+   "statuses": 1339,
    "validation_state": "not_activated"
   }
  },
@@ -26631,7 +26660,8 @@
   "2026-12-06T18:56:38+00:00|Getafe — Valencia|AH2(-0.5)": true,
   "2026-12-06T19:01:15+00:00|Sporting Gijon — Granada|Granada CF": true,
   "2026-12-06T19:10:15+00:00|Getafe — Valencia|Over 3.5": true,
-  "2026-12-06T19:15:32+00:00|River Plate Arg — Ca Independiente|Over 1.5": true
+  "2026-12-06T19:15:32+00:00|River Plate Arg — Ca Independiente|Over 1.5": true,
+  "2026-12-06T19:31:09+00:00|Marseille — Nice|Nice": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -27170,7 +27200,7 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite": 44,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Mercado = outros mercados": 32,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Momento do aviso = mais de 45 min depois do início": 23,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Número de apostas = uma": 39,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Número de apostas = uma": 40,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": 23,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Valor da aposta = menos de 10 mil $": 20,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = tarde & Momento do aviso = antes do início": 35,
@@ -30195,6 +30225,9 @@
   "item|id:marseille-vs-levski-sofia-20261126|Asian Total|Under 3": {
    "at_utc": "2026-11-26T17:25:32+00:00"
   },
+  "item|id:marseille-vs-nice-20261206|Draw No Bet|Nice": {
+   "at_utc": "2026-12-06T19:40:41+00:00"
+  },
   "item|id:mauritania-vs-burkina-faso-20261117|Asian Total|Over 3": {
    "at_utc": "2026-11-17T19:52:09+00:00"
   },
@@ -32205,6 +32238,7 @@
   "Betfair | Competição = liga & Faixa de odd = odd acima de 3,00 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
   "Betfair | Competição = liga & Faixa de odd = odd acima de 3,00 & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Competição = liga & Hora (UTC) = tarde & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
+  "Betfair | Competição = liga & Momento = antes do jogo": "abandonada",
   "Betfair | Competição = liga & Momento = antes do jogo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Competição = liga & Momento = antes do jogo & Reforço = reforço ×4 ou mais": "abandonada",
   "Betfair | Competição = liga & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -32226,7 +32260,9 @@
   "Betfair | Competição = liga & Reforço = reforço ×4 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Competição = liga & Reforço = reforço ×4 ou mais & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
   "Betfair | Competição = liga & Reforço = reforço ×4 ou mais & Volume na seleção = 10 mil $ ou mais": "abandonada",
+  "Betfair | Competição = liga & Seleção = empate": "abandonada",
   "Betfair | Competição = liga & Seleção = equipa de fora & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
+  "Betfair | Competição = liga & Seleção = equipa de fora & Volume na seleção = 10 mil $ ou mais": "abandonada",
   "Betfair | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
   "Betfair | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
@@ -32384,6 +32420,7 @@
   "Betfair | Momento = antes do jogo & Seleção = empate": "abandonada",
   "Betfair | Momento = antes do jogo & Seleção = equipa de fora": "abandonada",
   "Betfair | Momento = antes do jogo & Seleção = equipa de fora & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
+  "Betfair | Momento = antes do jogo & Seleção = equipa de fora & Volume na seleção = 10 mil $ ou mais": "abandonada",
   "Betfair | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
   "Betfair | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = menos de 10 mil $": "abandonada",
@@ -32452,8 +32489,10 @@
   "Betfair | Quota de mercado = 80 % ou mais & Volume na seleção = 10 mil $ ou mais": "abandonada",
   "Betfair | Quota de mercado = menos de 80 % & Reforço = sem reforço & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Quota de mercado = menos de 80 % & Reforço = sem reforço & Volume na seleção = menos de 10 mil $": "abandonada",
+  "Betfair | Quota de mercado = menos de 80 % & Seleção = empate": "abandonada",
   "Betfair | Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
+  "Betfair | Quota de mercado = menos de 80 % & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Quota depois do sinal = desceu & Seleção = equipa de fora": "abandonada",
   "Betfair | Quota depois do sinal = desceu & Seleção = equipa de fora & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Quota depois do sinal = subiu & Reforço = reforço ×4 ou mais & Seleção = equipa de fora": "abandonada",
@@ -32476,6 +32515,7 @@
   "Betfair | Seleção = equipa de fora & Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Seleção = equipa de fora & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Seleção = equipa de fora & Velocidade do reforço = ×4 em mais de 30 min & Volume na seleção = menos de 10 mil $": "abandonada",
+  "Betfair | Seleção = equipa de fora & Volume na seleção = 10 mil $ ou mais": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = 10 mil $ ou mais & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
@@ -32645,6 +32685,7 @@
   "Forma de golos | Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Forma de golos | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Forma de golos | Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Jogo aberto | Competição = liga & Confiança indicada pelo bot = 95 % ou mais & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Competição = liga & Confiança indicada pelo bot = menos de 95 % & Faixa de odd = odd até 1,50": "abandonada",
@@ -35177,6 +35218,7 @@
   "2026-12-06T18:56:38+00:00|Getafe — Valencia|AH2(-0.5)",
   "2026-12-06T19:01:15+00:00|Sporting Gijon — Granada|Granada CF",
   "2026-12-06T19:10:15+00:00|Getafe — Valencia|Over 3.5",
-  "2026-12-06T19:15:32+00:00|River Plate Arg — Ca Independiente|Over 1.5"
+  "2026-12-06T19:15:32+00:00|River Plate Arg — Ca Independiente|Over 1.5",
+  "2026-12-06T19:31:09+00:00|Marseille — Nice|Nice"
  ]
 }
