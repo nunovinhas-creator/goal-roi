@@ -1,24 +1,22 @@
 {
- "generated_at_utc": "2026-12-06T03:18:29.803892+00:00",
- "messages": 13870,
+ "generated_at_utc": "2026-12-06T03:26:08.528969+00:00",
+ "messages": 13873,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 178,
   "BETFAIR": 3521,
   "STAKE_LOAD": 2388,
-  "OPEN_GAME": 844,
+  "OPEN_GAME": 845,
   "TOTALS_FORM": 307,
   "WEAKENED_LINEUP": 77,
   "OPEN_GAME_NO_ODDS": 27,
   "FULL_TIME_NOTE": 147,
   "POLYMARKET": 2260,
-  "None": 3737,
+  "None": 3739,
   "TOTALS_FORM_NO_ODDS": 373
  },
- "unparsed": 5983,
+ "unparsed": 5985,
  "unparsed_samples": [
-  "📉 Odds drop: San Nicolo Notaresco",
-  "📉 Odds drop: Chisola",
   "📉 Odds drop: Gavorrano",
   "📉 Odds drop: Chievo",
   "📊 🟩 Kalshi · LIVE 4' 0:0",
@@ -26,17 +24,19 @@
   "📉 Odds drop",
   "📉 Odds drop",
   "📊 🟩 Kalshi · LIVE 8' 0:0",
-  "💷💷 🟨 Betfair ×8 · LIVE"
+  "💷💷 🟨 Betfair ×8 · LIVE",
+  "📉 Odds drop: Gozzano",
+  "📉 Odds drop"
  ],
  "excluded_first_seen_with_result": 76,
  "excluded_edited_before_seen": 1,
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 19452,
+  "versions": 19455,
   "edits_changing_signal": 8,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-06T03:18:29.601563+00:00",
+  "last_collected_at_utc": "2026-12-06T03:26:07.256909+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 499,
   "hl_vs_bot_disagreements": 3,
@@ -50,7 +50,7 @@
   "goal_minutes_inconsistent": 14,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-06T03:18:29.601563+00:00",
+  "collector_last_run_utc": "2026-12-06T03:26:07.256909+00:00",
   "name_review": [
    {
     "bot": [
@@ -488,7 +488,7 @@
   "goal_lists": 2632,
   "goal_lists_consistent": 1023
  },
- "unique_bets": 4679,
+ "unique_bets": 4680,
  "settled_bets": 3614,
  "unsettled_market": 768,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -1054,7 +1054,7 @@
    "note": "ok"
   },
   "OPEN_GAME": {
-   "bets": 806,
+   "bets": 807,
    "settled": 788,
    "matches": 788,
    "wins": 333,
@@ -3518,7 +3518,7 @@
    "prob_above_cut": 0.764
   },
   "OPEN_GAME": {
-   "signals": 843,
+   "signals": 844,
    "with_result": 799,
    "hits": 339,
    "misses": 247,
@@ -4630,7 +4630,7 @@
    },
    {
     "n": 372,
-    "signals": 511,
+    "signals": 512,
     "hits": 219,
     "misses": 153,
     "hit_rate": 0.583,
@@ -5148,7 +5148,7 @@
    },
    {
     "n": 1951,
-    "signals": 2733,
+    "signals": 2734,
     "hits": 1104,
     "misses": 847,
     "hit_rate": 0.5568,
@@ -5252,8 +5252,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 5346,
-   "eligible": 4662,
+   "total": 5347,
+   "eligible": 4663,
    "excluded": 684,
    "reasons": {
     "no_valid_odds": 576,
@@ -8583,6 +8583,252 @@
      "bad_total": 16
     },
     {
+     "match_id": "cd-fas-vs-isidro-metapan-20261206",
+     "match": "CD FAS — Isidro Metapan",
+     "league": "Salvador Apertura",
+     "family": "Jogo aberto",
+     "type": "OPEN_GAME",
+     "phase": "live",
+     "when": "a decorrer",
+     "kickoff_utc": null,
+     "date_utc": "2026-12-06T03:25:26+00:00",
+     "minute": 59,
+     "score_at_signal": [
+      2,
+      0
+     ],
+     "market": "Asian Total",
+     "selection": "Over 2.75",
+     "odds": 1.66,
+     "odds_last": 1.66,
+     "max_mult": 1,
+     "share": null,
+     "share_last": null,
+     "verdict": "misto",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 418,
+     "good": [
+      {
+       "id": "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não",
+       "conditions": [
+        [
+         "Marcador no momento",
+         "diferença de 2 ou mais golos"
+        ],
+        [
+         "Minuto",
+         "31 a 60"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
+        ]
+       ],
+       "n": 99,
+       "games": 99,
+       "hits": 66,
+       "break_even": 0.5949,
+       "prob_above": 0.8978,
+       "roi": 0.1019,
+       "economics": {
+        "admitted": 130,
+        "results_confirmed": 130,
+        "wins": 62,
+        "losses": 33,
+        "voids": 35,
+        "imputed_losses": 0,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 130
+        },
+        "decision_days": 22,
+        "largest_day_share": 0.1462,
+        "se_day_clustered_odds_minus_2pct": 0.0476,
+        "mean_advertised_odds": 1.7321,
+        "resolved_stake_units": 130,
+        "profit_advertised": 10.955,
+        "profit_odds_minus_2pct": 8.8759,
+        "roi_advertised": 0.0843,
+        "roi_odds_minus_2pct": 0.0683,
+        "confirmed_hit_rate": 0.6526,
+        "expected_profit": null
+       },
+       "edge": 0.0589,
+       "status": "em observação",
+       "source": "gerador"
+      },
+      {
+       "id": "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90",
+       "conditions": [
+        [
+         "Marcador no momento",
+         "diferença de 2 ou mais golos"
+        ],
+        [
+         "Minuto",
+         "31 a 60"
+        ],
+        [
+         "Ritmo indicado pelo bot",
+         "menos de 90"
+        ]
+       ],
+       "n": 75,
+       "games": 75,
+       "hits": 48,
+       "break_even": 0.5863,
+       "prob_above": 0.8188,
+       "roi": 0.094,
+       "economics": {
+        "admitted": 99,
+        "results_confirmed": 97,
+        "wins": 44,
+        "losses": 26,
+        "voids": 27,
+        "imputed_losses": 1,
+        "pending": 1,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 99
+        },
+        "decision_days": 20,
+        "largest_day_share": 0.1224,
+        "se_day_clustered_odds_minus_2pct": 0.0841,
+        "mean_advertised_odds": 1.7445,
+        "resolved_stake_units": 98,
+        "profit_advertised": 6.46,
+        "profit_odds_minus_2pct": 4.9108,
+        "roi_advertised": 0.0659,
+        "roi_odds_minus_2pct": 0.0501,
+        "confirmed_hit_rate": 0.6286,
+        "expected_profit": null
+       },
+       "edge": 0.0474,
+       "status": "em observação",
+       "source": "gerador"
+      }
+     ],
+     "good_total": 2,
+     "bad": [
+      {
+       "id": "Jogo aberto | Golos em falta para ganhar = até 1 golo & Ritmo indicado pelo bot = menos de 90 & Sinal anterior de outro tipo no mesmo jogo = não",
+       "conditions": [
+        [
+         "Golos em falta para ganhar",
+         "até 1 golo"
+        ],
+        [
+         "Ritmo indicado pelo bot",
+         "menos de 90"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
+        ]
+       ],
+       "n": 236,
+       "games": 236,
+       "hits": 132,
+       "break_even": 0.5953,
+       "prob_above": 0.1015,
+       "roi": -0.0552,
+       "economics": {
+        "admitted": 298,
+        "results_confirmed": 298,
+        "wins": 127,
+        "losses": 103,
+        "voids": 68,
+        "imputed_losses": 0,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 298
+        },
+        "decision_days": 23,
+        "largest_day_share": 0.1107,
+        "se_day_clustered_odds_minus_2pct": 0.043,
+        "mean_advertised_odds": 1.7213,
+        "resolved_stake_units": 298,
+        "profit_advertised": -19.22,
+        "profit_odds_minus_2pct": -23.3456,
+        "roi_advertised": -0.0645,
+        "roi_odds_minus_2pct": -0.0783,
+        "confirmed_hit_rate": 0.5522,
+        "expected_profit": null
+       },
+       "edge": -0.0406,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Golos em falta para ganhar = até 1 golo & Sinal anterior de outro tipo no mesmo jogo = não",
+       "conditions": [
+        [
+         "Confiança indicada pelo bot",
+         "menos de 95 %"
+        ],
+        [
+         "Golos em falta para ganhar",
+         "até 1 golo"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
+        ]
+       ],
+       "n": 208,
+       "games": 208,
+       "hits": 117,
+       "break_even": 0.5983,
+       "prob_above": 0.119,
+       "roi": -0.0528,
+       "economics": {
+        "admitted": 261,
+        "results_confirmed": 260,
+        "wins": 112,
+        "losses": 91,
+        "voids": 57,
+        "imputed_losses": 1,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 261
+        },
+        "decision_days": 23,
+        "largest_day_share": 0.1341,
+        "se_day_clustered_odds_minus_2pct": 0.0372,
+        "mean_advertised_odds": 1.7142,
+        "resolved_stake_units": 261,
+        "profit_advertised": -18.195,
+        "profit_odds_minus_2pct": -21.8311,
+        "roi_advertised": -0.0697,
+        "roi_odds_minus_2pct": -0.0836,
+        "confirmed_hit_rate": 0.5517,
+        "expected_profit": null
+       },
+       "edge": -0.04,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 25
+    },
+    {
      "match_id": "athletic-bilbao-vs-real-madrid-20261206",
      "match": "Athletic Bilbao — Real Madrid",
      "league": "Spanish La Liga Primera",
@@ -11547,12 +11793,12 @@
    ],
    "counts": {
     "favorável": 0,
-    "misto": 15,
+    "misto": 16,
     "sem evidência": 0,
     "contraditório": 0,
     "evitar": 7
    },
-   "generated_utc": "2026-12-06T03:18:29+00:00",
+   "generated_utc": "2026-12-06T03:26:08+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -12007,7 +12253,7 @@
   },
   "walk_forward": {
    "followed": {
-    "bets": 1227,
+    "bets": 1228,
     "settled": 1039,
     "games": 1039,
     "wins": 483,
@@ -30126,7 +30372,7 @@
    },
    {
     "n": 82,
-    "signals": 110,
+    "signals": 111,
     "hits": 43,
     "misses": 39,
     "hit_rate": 0.5185,
@@ -30175,7 +30421,7 @@
     "mode": "refinar",
     "experimental": false,
     "tradable": false,
-    "open": 0,
+    "open": 1,
     "born_verified": true,
     "game_set": "607f8975ff29c153",
     "prospective": null,
@@ -30201,7 +30447,7 @@
    },
    {
     "n": 51,
-    "signals": 77,
+    "signals": 78,
     "hits": 30,
     "misses": 21,
     "hit_rate": 0.5882,
@@ -30250,7 +30496,7 @@
     "mode": "refinar",
     "experimental": false,
     "tradable": true,
-    "open": 2,
+    "open": 3,
     "born_verified": true,
     "game_set": "e11e0b1493891ea9",
     "prospective": {
@@ -30309,7 +30555,7 @@
    },
    {
     "n": 111,
-    "signals": 171,
+    "signals": 172,
     "hits": 71,
     "misses": 40,
     "hit_rate": 0.6347,
@@ -30358,7 +30604,7 @@
     "mode": "refinar",
     "experimental": false,
     "tradable": false,
-    "open": 0,
+    "open": 1,
     "born_verified": true,
     "game_set": "d6cce63f22f9b267",
     "prospective": null,
@@ -30779,7 +31025,7 @@
    },
    {
     "n": 37,
-    "signals": 55,
+    "signals": 56,
     "hits": 22,
     "misses": 15,
     "hit_rate": 0.5775,
@@ -30828,7 +31074,7 @@
     "mode": "refinar",
     "experimental": false,
     "tradable": true,
-    "open": 2,
+    "open": 3,
     "born_verified": true,
     "game_set": "96d8af28da89d95c",
     "prospective": {
@@ -271284,10 +271530,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 4679,
+  "total_bets": 4680,
   "settled_bets": 3614,
-  "committed_games": 1957,
-  "bets_with_fixture": 4662,
+  "committed_games": 1958,
+  "bets_with_fixture": 4663,
   "max_units_per_game": 35,
   "games_with_multiple_units": 695,
   "timed_settlements": 3613,
@@ -304047,6 +304293,13 @@
     "w": null,
     "o": 1.82,
     "t": "OPEN_GAME"
+   },
+   {
+    "d": "2026-12-06T03:26:07.256909+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.66,
+    "t": "OPEN_GAME"
    }
   ]
  },
@@ -304112,7 +304365,7 @@
     "days_to_conclusion": 0
    },
    "OPEN_GAME": {
-    "signals": 797,
+    "signals": 798,
     "with_result": 788,
     "hits": 333,
     "misses": 246,
@@ -304369,8 +304622,8 @@
  },
  "polymarket_over25": [],
  "drop_patterns": {
-  "as_of_utc": "2026-12-06T03:18:29.803892+00:00",
-  "drops": 2091,
+  "as_of_utc": "2026-12-06T03:26:08.528969+00:00",
+  "drops": 2093,
   "with_bet": 305,
   "with_bet_archive": 72,
   "conflicts": 12,
@@ -312758,7 +313011,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q6 Open game: sinal do minuto 46 em diante": {
-   "bets": 709,
+   "bets": 710,
    "settled": 698,
    "matches": 698,
    "wins": 291,
@@ -312792,7 +313045,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 4679,
+   "bets": 4680,
    "settled": 3614,
    "matches": 1670,
    "wins": 1734,
@@ -312827,7 +313080,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 3877,
+  "bets": 3878,
   "settled": 3077,
   "matches": 1576,
   "wins": 1493,
@@ -312902,6 +313155,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-06T03:25:26+00:00",
+   "match_id": "cd-fas-vs-isidro-metapan-20261206",
+   "group": "OPEN_GAME",
+   "match": "CD FAS — Isidro Metapan",
+   "selection": "Over 2.75",
+   "odds": 1.66,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-06T03:16:07+00:00",
    "match_id": "wellington-phoenix-aus-vs-adelaide-united-20261206",
@@ -313793,22 +314059,6 @@
    "w": null,
    "settled_by": null,
    "n_signals": 2,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-05T20:13:39+00:00",
-   "match_id": "barcelona-vs-celta-vigo-20261205",
-   "group": "STAKE_LOAD/live",
-   "match": "Barcelona — Celta Vigo",
-   "selection": "Half Time Total Goals: Over 1.5",
-   "odds": 2.28,
-   "ft": [
-    4,
-    1
-   ],
-   "w": null,
-   "settled_by": null,
-   "n_signals": 1,
    "max_mult": 1
   }
  ],
@@ -316335,6 +316585,32 @@
      "k": "BETFAIR",
      "phase": "live",
      "mult": 8
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
+  },
+  "cd-fas-vs-isidro-metapan-20261206": {
+   "teams": [
+    "CD FAS",
+    "Isidro Metapan"
+   ],
+   "events": [
+    {
+     "d": "2026-12-06T03:25:26+00:00",
+     "k": "OPEN_GAME",
+     "phase": "live",
+     "selection": "Over 2.75",
+     "odds": 1.66,
+     "minute": 59,
+     "score_at_signal": [
+      2,
+      0
+     ],
+     "rhythm": 84,
+     "bot_over_pct": 73,
+     "market": "Asian Total"
     }
    ],
    "goals": null,
@@ -322521,7 +322797,7 @@
    "day": "2026-12-05"
   },
   {
-   "bets": 18,
+   "bets": 19,
    "settled": 7,
    "wins": 5,
    "units": 0.72,
