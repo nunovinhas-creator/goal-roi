@@ -13742,12 +13742,17 @@
    "state": "delivered"
   },
   "game|id:kristiansund-vs-lillestrom-20261206|987d387c1d4f": {
+   "attempt_id": "99ade5a0b4934df0bd33057ec727ecf6",
+   "attempt_utc": "2026-12-06T14:42:22+00:00",
+   "chars": 189,
    "created_utc": "2026-12-06T14:42:16+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "74ed6951dcbbf273f1694ae1f39d79af9dbf1113b91ecffb3c678b4b8506e0e2",
+   "state": "in_flight"
   },
   "game|id:kruger-united-vs-mamelodi-sundowns-20261128|ee662add5acc": {
    "attempt_id": "4ff3ba417724437b8257c7aa9b55cfe1",
@@ -13843,13 +13848,15 @@
    "attempt_utc": "2026-12-06T14:42:19+00:00",
    "chars": 199,
    "created_utc": "2026-12-06T14:42:16+00:00",
+   "done_utc": "2026-12-06T14:42:16+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "e956fc1a71eb3348e1db18d0d5bf068a8b81930e220719bfd670ac3232f18b68",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:lazio-vs-atalanta-20261206|c4a0e832c8fd": {
    "attempt_id": "5922675fe86a42deb54011895ba68fbe",
@@ -24802,7 +24809,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1563,
+  "delivered": 1564,
   "expired": 1,
   "uncertain": 10
  },
@@ -26016,6 +26023,7 @@
   "2026-12-06T14:03:22+00:00|Nordsjaelland — Lyngby|Over 2.5": true,
   "2026-12-06T14:03:35+00:00|Schalke — Dortmund|AH2(-0.5)": true,
   "2026-12-06T14:20:55+00:00|Osasuna — Elche|Over 3": true,
+  "2026-12-06T14:27:16+00:00|Kristiansund — Lillestrom|Lillestrom": true,
   "2026-12-06T14:29:55+00:00|Lazio — Atalanta|Over 2.5": true
  },
  "migrations": {
@@ -26555,7 +26563,7 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Número de apostas = uma": 39,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": 23,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Valor da aposta = menos de 10 mil $": 20,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = tarde & Momento do aviso = antes do início": 32,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = tarde & Momento do aviso = antes do início": 35,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado": 40,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Número de apostas = uma": 34,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = sim": 29,
@@ -29080,6 +29088,9 @@
   "item|id:koper-vs-aluminij-20261123|FC Koper Total|Over 2.5": {
    "at_utc": "2026-11-23T18:01:55+00:00"
   },
+  "item|id:kristiansund-vs-lillestrom-20261206|1x2|Lillestrom": {
+   "at_utc": "2026-12-06T14:42:16+00:00"
+  },
   "item|id:kruger-united-vs-mamelodi-sundowns-20261128|Asian Total|Over 3": {
    "at_utc": "2026-11-28T17:35:43+00:00"
   },
@@ -31377,7 +31388,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1875,
+ "sent_total": 1876,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -34266,6 +34277,7 @@
   "2026-12-06T14:03:22+00:00|Nordsjaelland — Lyngby|Over 2.5",
   "2026-12-06T14:03:35+00:00|Schalke — Dortmund|AH2(-0.5)",
   "2026-12-06T14:20:55+00:00|Osasuna — Elche|Over 3",
+  "2026-12-06T14:27:16+00:00|Kristiansund — Lillestrom|Lillestrom",
   "2026-12-06T14:29:55+00:00|Lazio — Atalanta|Over 2.5"
  ]
 }
