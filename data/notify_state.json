@@ -2740,13 +2740,15 @@
    "attempt_utc": "2026-12-06T18:05:55+00:00",
    "chars": 345,
    "created_utc": "2026-12-06T18:05:54+00:00",
+   "done_utc": "2026-12-06T18:05:54+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "drop",
    "sha256": "e1fd24a5c60462cb8780738de2275e169db67d64d7d3ba353b28a8059f8da62b",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
@@ -10352,12 +10354,17 @@
    "state": "delivered"
   },
   "game|id:elversberg-vs-stuttgart-20261206|b449a6dd32be": {
+   "attempt_id": "a5c18dce3a474e479a590e60c24965f8",
+   "attempt_utc": "2026-12-06T18:05:57+00:00",
+   "chars": 191,
    "created_utc": "2026-12-06T18:05:54+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "d42063a0fcebde135f1a95e3ce82465abbf7535b1c0963fcbcc3efa0b1eac857",
+   "state": "in_flight"
   },
   "game|id:energie-cottbus-vs-osnabruck-20261204|645d85d7a7ab": {
    "attempt_id": "38e51f924ac94b5ab10ba872c59b36b5",
@@ -25251,7 +25258,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1593,
+  "delivered": 1594,
   "expired": 1,
   "uncertain": 11
  },
@@ -26494,7 +26501,8 @@
   "2026-12-06T16:41:29+00:00|Tottenham — Arsenal|Over 2.5": true,
   "2026-12-06T16:57:11+00:00|Athletic Bilbao — Real Madrid|X": true,
   "2026-12-06T17:34:53+00:00|Tottenham — Arsenal|Arsenal": true,
-  "2026-12-06T17:38:56+00:00|Tottenham — Arsenal|AH2(+0.5)": true
+  "2026-12-06T17:38:56+00:00|Tottenham — Arsenal|AH2(+0.5)": true,
+  "2026-12-06T17:54:23+00:00|Elversberg — Stuttgart|Over 4": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -28779,6 +28787,9 @@
   },
   "item|id:eldense-vs-girona-20261128|Asian Total|Over 5": {
    "at_utc": "2026-11-28T16:49:51+00:00"
+  },
+  "item|id:elversberg-vs-stuttgart-20261206|Asian Total|Over 4": {
+   "at_utc": "2026-12-06T18:05:54+00:00"
   },
   "item|id:energie-cottbus-vs-osnabruck-20261204|1X2|1": {
    "at_utc": "2026-12-04T17:01:21+00:00"
@@ -31944,7 +31955,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1905,
+ "sent_total": 1906,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -34972,6 +34983,7 @@
   "2026-12-06T16:41:29+00:00|Tottenham — Arsenal|Over 2.5",
   "2026-12-06T16:57:11+00:00|Athletic Bilbao — Real Madrid|X",
   "2026-12-06T17:34:53+00:00|Tottenham — Arsenal|Arsenal",
-  "2026-12-06T17:38:56+00:00|Tottenham — Arsenal|AH2(+0.5)"
+  "2026-12-06T17:38:56+00:00|Tottenham — Arsenal|AH2(+0.5)",
+  "2026-12-06T17:54:23+00:00|Elversberg — Stuttgart|Over 4"
  ]
 }
