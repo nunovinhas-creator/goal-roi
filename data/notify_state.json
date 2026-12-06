@@ -4674,6 +4674,19 @@
    "sha256": "5f7e5ac15b88c040a2792328f5987b4bd9bfc3373bb025c3f17e13bb90ec98f7",
    "state": "delivered"
   },
+  "game|id:athletic-bilbao-vs-real-madrid-20261206|32c81435ca45": {
+   "attempt_id": "7dce89007628474fa67dfeb6176a97a4",
+   "attempt_utc": "2026-12-06T16:31:34+00:00",
+   "chars": 228,
+   "created_utc": "2026-12-06T16:31:34+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "5de7f1df29854534d54bb920681240a2d5261c1488bca3b75585521ba452770f",
+   "state": "in_flight"
+  },
   "game|id:athletic-bilbao-vs-real-madrid-20261206|63f0fd86db53": {
    "attempt_id": "0ca002f8a4584c19b9898538db2c11cc",
    "attempt_utc": "2026-12-06T08:24:10+00:00",
@@ -13495,6 +13508,14 @@
    "kind": "hint",
    "sha256": "786ff35f9520849a6b6695253ee7b51b6255d3cd25bc76f77558938fe32e95c6",
    "state": "delivered"
+  },
+  "game|id:juventus-vs-udinese-20261206|081ca9f7f8a4": {
+   "created_utc": "2026-12-06T16:31:34+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:juventus-vs-venezia-20261122|f1bd3961b539": {
    "attempt_utc": "2026-11-22T13:14:08+00:00",
@@ -25132,14 +25153,14 @@
  "format_last_run_utc": "2026-12-06T16:17:49+00:00",
  "health": {
   "reference": {
-   "bsd_results": 263,
-   "eligible": 4820,
+   "bsd_results": 267,
+   "eligible": 4828,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 501,
    "hypotheses": 22815,
-   "settled_bets": 3719,
+   "settled_bets": 3728,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 1257,
+   "statuses": 1265,
    "validation_state": "not_activated"
   }
  },
@@ -26358,7 +26379,8 @@
   "2026-12-06T15:29:20+00:00|Viktoria Plzen — Teplice|Over 4": true,
   "2026-12-06T15:52:59+00:00|Newcastle United — Sunderland|Newcastle United": true,
   "2026-12-06T15:53:00+00:00|Athletic Bilbao — Real Madrid|Athletic Bilbao": true,
-  "2026-12-06T15:56:39+00:00|Fylde — Luton|Over 7": true
+  "2026-12-06T15:56:39+00:00|Fylde — Luton|Over 7": true,
+  "2026-12-06T16:21:55+00:00|Athletic Bilbao — Real Madrid|Over 1.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -26904,11 +26926,11 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = sim": 30,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 71,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Momento do aviso = antes do início": 43,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 83,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Número de apostas = uma": 84,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": 31,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 56,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 28,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 45,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 46,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 85,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim": 55,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": 49,
@@ -27385,6 +27407,9 @@
   },
   "item|id:athletic-bilbao-vs-real-madrid-20261206|Polymarket|AH2(-0.5)": {
    "at_utc": "2026-12-06T08:24:10+00:00"
+  },
+  "item|id:athletic-bilbao-vs-real-madrid-20261206|Total Goals|Over 1.5": {
+   "at_utc": "2026-12-06T16:31:34+00:00"
   },
   "item|id:atlas-vs-toluca-20261129|Asian Total|Over 3": {
    "at_utc": "2026-11-29T02:35:19+00:00"
@@ -31764,7 +31789,7 @@
   "OPEN_GAME": "estável",
   "POLYMARKET": "estável",
   "STAKE_LOAD": "estável",
-  "TOTALS_FORM": "piorou",
+  "TOTALS_FORM": "estável",
   "WEAKENED_LINEUP": "poucos dados"
  },
  "oscillations": [],
@@ -32122,6 +32147,7 @@
   "Forma de golos | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Golos em falta para ganhar = até 1 golo": "abandonada",
   "Forma de golos | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde": "abandonada",
   "Forma de golos | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado": "abandonada",
+  "Forma de golos | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Minuto = 61 em diante": "abandonada",
   "Forma de golos | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Forma de golos | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -32174,6 +32200,7 @@
   "Forma de golos | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Golos em falta para ganhar = até 1 golo": "abandonada",
   "Forma de golos | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde": "abandonada",
   "Forma de golos | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado": "abandonada",
+  "Forma de golos | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Dia = fim de semana & Golos até ao sinal = nenhum": "abandonada",
   "Forma de golos | Dia = fim de semana & Golos até ao sinal = nenhum & Golos em falta para ganhar = até 1 golo": "abandonada",
   "Forma de golos | Dia = fim de semana & Golos até ao sinal = nenhum & Hora (UTC) = tarde": "abandonada",
@@ -32217,9 +32244,11 @@
   "Forma de golos | Golos até ao sinal = nenhum & Marcador no momento = empatado & Minuto = 31 a 60": "abandonada",
   "Forma de golos | Golos até ao sinal = nenhum & Minuto = 31 a 60": "abandonada",
   "Forma de golos | Golos até ao sinal = nenhum & Minuto = 31 a 60 & Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Golos até ao sinal = nenhum & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Golos até ao sinal = nenhum & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Forma de golos | Golos até ao sinal = nenhum & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Golos até ao sinal = nenhum & Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Golos até ao sinal = nenhum & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Forma de golos | Golos até ao sinal = nenhum & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Forma de golos | Golos em falta para ganhar = até 1 golo": "abandonada",
   "Forma de golos | Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": "abandonada",
@@ -32239,13 +32268,17 @@
   "Forma de golos | Golos em falta para ganhar = até 1 golo & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Forma de golos | Hora (UTC) = tarde & Marcador no momento = empatado & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Hora (UTC) = tarde & Minuto = 31 a 60 & Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Hora (UTC) = tarde & Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Hora (UTC) = tarde & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Forma de golos | Marcador no momento = empatado": "abandonada",
   "Forma de golos | Marcador no momento = empatado & Minuto = 31 a 60": "abandonada",
   "Forma de golos | Marcador no momento = empatado & Minuto = 31 a 60 & Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Forma de golos | Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Marcador no momento = empatado & Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Marcador no momento = empatado & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Forma de golos | Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Forma de golos | Minuto = 31 a 60": "abandonada",
   "Forma de golos | Minuto = 31 a 60 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": "abandonada",
@@ -34754,6 +34787,7 @@
   "2026-12-06T15:29:20+00:00|Viktoria Plzen — Teplice|Over 4",
   "2026-12-06T15:52:59+00:00|Newcastle United — Sunderland|Newcastle United",
   "2026-12-06T15:53:00+00:00|Athletic Bilbao — Real Madrid|Athletic Bilbao",
-  "2026-12-06T15:56:39+00:00|Fylde — Luton|Over 7"
+  "2026-12-06T15:56:39+00:00|Fylde — Luton|Over 7",
+  "2026-12-06T16:21:55+00:00|Athletic Bilbao — Real Madrid|Over 1.5"
  ]
 }
