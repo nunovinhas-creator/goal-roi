@@ -22747,12 +22747,17 @@
    "state": "delivered"
   },
   "game|id:tottenham-vs-arsenal-20261206|85bc974e5da0": {
+   "attempt_id": "0f790e8446384b089ec89d35d8db0b74",
+   "attempt_utc": "2026-12-06T15:37:50+00:00",
+   "chars": 279,
    "created_utc": "2026-12-06T15:37:48+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "a9ac3c8f91bca1df34da85832ae4083f1440dd0c83dd10f29a8f6dc98ddba99f",
+   "state": "in_flight"
   },
   "game|id:tottenham-vs-arsenal-20261206|b79ac1a1fd4c": {
    "attempt_id": "e74627837dad49b4a689ca2022325bf9",
@@ -23757,13 +23762,15 @@
    "attempt_utc": "2026-12-06T15:37:48+00:00",
    "chars": 195,
    "created_utc": "2026-12-06T15:37:48+00:00",
+   "done_utc": "2026-12-06T15:37:48+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "6f577a7fc41487e2242fa521cdde9152f3028199982e41a33aea656731a2b400",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:villa-dalmine-vs-deportivo-camioneros-20261114|3a56f5247090": {
    "attempt_utc": "2026-11-17T13:07:16+00:00",
@@ -25071,7 +25078,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1581,
+  "delivered": 1582,
   "expired": 1,
   "uncertain": 11
  },
@@ -26299,6 +26306,8 @@
   "2026-12-06T15:09:31+00:00|Newcastle United — Sunderland|Over 2.5": true,
   "2026-12-06T15:14:44+00:00|SK Sturm Graz — Austria Vienna|AH1(-0.5)": true,
   "2026-12-06T15:18:45+00:00|Asteras Tripolis — Kifisias|Over 5": true,
+  "2026-12-06T15:21:29+00:00|Tottenham — Arsenal|Over 2.5": true,
+  "2026-12-06T15:25:58+00:00|Tottenham — Arsenal|Under 2.5": true,
   "2026-12-06T15:29:20+00:00|Viktoria Plzen — Teplice|Over 4": true
  },
  "migrations": {
@@ -26596,7 +26605,7 @@
   "Jogo aberto | Ritmo indicado pelo bot = menos de 90": 86,
   "Polymarket | Competição = liga & Dia = dia de semana & Momento = antes do jogo": 79,
   "Polymarket | Competição = liga & Dia = fim de semana & Momento = durante o jogo": 60,
-  "Polymarket | Competição = liga & Dia = fim de semana & Número de apostas = várias": 116,
+  "Polymarket | Competição = liga & Dia = fim de semana & Número de apostas = várias": 117,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": 93,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado": 144,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo": 172,
@@ -26632,7 +26641,7 @@
   "Polymarket | Dia = dia de semana & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 72,
   "Polymarket | Dia = dia de semana & Quota de mercado = 80 % ou mais": 88,
   "Polymarket | Dia = dia de semana & Valor da aposta = 10 mil $ ou mais": 89,
-  "Polymarket | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos)": 50,
+  "Polymarket | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos)": 51,
   "Polymarket | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00 & Quota de mercado = 80 % ou mais": 31,
   "Polymarket | Dia = fim de semana & Momento = durante o jogo": 69,
   "Polymarket | Dia = fim de semana & Momento = durante o jogo & Número de apostas = várias": 52,
@@ -26669,8 +26678,8 @@
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = não": 23,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 24,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Valor da aposta = menos de 10 mil $": 83,
-  "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos) & Número de apostas = várias": 79,
-  "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos) & Quota de mercado = menos de 80 %": 69,
+  "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos) & Número de apostas = várias": 80,
+  "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos) & Quota de mercado = menos de 80 %": 70,
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado": 87,
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado & Momento = antes do jogo": 72,
   "Polymarket | Faixa de odd = odd 2,00 a 3,00 & Mercado = outro mercado & Número de apostas = várias": 84,
@@ -31337,6 +31346,12 @@
   "item|id:tottenham-vs-arsenal-20261206|Arsenal Total Corners|Under 5.5": {
    "at_utc": "2026-12-06T11:08:03+00:00"
   },
+  "item|id:tottenham-vs-arsenal-20261206|Asian Total|Over 2.5": {
+   "at_utc": "2026-12-06T15:37:48+00:00"
+  },
+  "item|id:tottenham-vs-arsenal-20261206|Asian Total|Under 2.5": {
+   "at_utc": "2026-12-06T15:37:48+00:00"
+  },
   "item|id:tottenham-vs-arsenal-20261206|Polymarket|AH2(-0.5)": {
    "at_utc": "2026-12-05T22:04:28+00:00"
   },
@@ -31702,7 +31717,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1893,
+ "sent_total": 1894,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -34627,6 +34642,8 @@
   "2026-12-06T15:09:31+00:00|Newcastle United — Sunderland|Over 2.5",
   "2026-12-06T15:14:44+00:00|SK Sturm Graz — Austria Vienna|AH1(-0.5)",
   "2026-12-06T15:18:45+00:00|Asteras Tripolis — Kifisias|Over 5",
+  "2026-12-06T15:21:29+00:00|Tottenham — Arsenal|Over 2.5",
+  "2026-12-06T15:25:58+00:00|Tottenham — Arsenal|Under 2.5",
   "2026-12-06T15:29:20+00:00|Viktoria Plzen — Teplice|Over 4"
  ]
 }
