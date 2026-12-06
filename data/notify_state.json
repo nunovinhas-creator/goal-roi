@@ -2750,6 +2750,19 @@
    "sha256": "e1fd24a5c60462cb8780738de2275e169db67d64d7d3ba353b28a8059f8da62b",
    "state": "delivered"
   },
+  "drop|44225": {
+   "attempt_id": "78800a7b29344a6187c998fcd668161d",
+   "attempt_utc": "2026-12-06T19:53:15+00:00",
+   "chars": 361,
+   "created_utc": "2026-12-06T19:53:15+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "drop",
+   "sha256": "8b83dc143d7a2affdc24aedfe8fd1cfc6f729dffab9f541df5df797236b51a51",
+   "state": "in_flight"
+  },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
    "attempt_utc": "2026-12-02T10:06:14+00:00",
@@ -4852,6 +4865,14 @@
    "kind": "hint",
    "sha256": "c3ccc79c4d755fbfce1a1bcc3f06a844e91836cb424c2ee8eaece6633b21f02c",
    "state": "delivered"
+  },
+  "game|id:atletico-de-madrid-vs-real-betis-20261206|a5fcee6a4a93": {
+   "created_utc": "2026-12-06T19:53:15+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:atletico-de-madrid-vs-real-betis-20261206|ddffd2ef639f": {
    "attempt_id": "70a8f9a87ff1431ea8e1c0b1e075b85e",
@@ -25433,13 +25454,13 @@
  "health": {
   "reference": {
    "bsd_results": 272,
-   "eligible": 4877,
+   "eligible": 4882,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 501,
    "hypotheses": 22896,
-   "settled_bets": 3793,
+   "settled_bets": 3794,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 1339,
+   "statuses": 1343,
    "validation_state": "not_activated"
   }
  },
@@ -32270,6 +32291,7 @@
   "Betfair | Competição = liga & Odd depois do sinal = subiu & Quota de mercado = 80 % ou mais": "abandonada",
   "Betfair | Competição = liga & Odd depois do sinal = subiu & Quota depois do sinal = desceu": "abandonada",
   "Betfair | Competição = liga & Odd depois do sinal = subiu & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Betfair | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = 80 % ou mais": "abandonada",
   "Betfair | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Reforço = reforço ×4 ou mais": "abandonada",
   "Betfair | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -32589,6 +32611,7 @@
   "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo & Minuto = 31 a 60": "abandonada",
   "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo & Minuto = 61 em diante": "abandonada",
   "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
+  "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Forma de golos | Competição = liga & Golos em falta para ganhar = até 1 golo & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
@@ -32611,6 +32634,7 @@
   "Forma de golos | Competição = liga & Minuto = 61 em diante": "abandonada",
   "Forma de golos | Competição = liga & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Forma de golos | Competição = liga & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Forma de golos | Competição = liga & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Competição = liga & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Forma de golos | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -33003,6 +33027,7 @@
   "Polymarket | Dia = fim de semana & Hora (UTC) = tarde & Número de apostas = uma": "abandonada",
   "Polymarket | Dia = fim de semana & Mercado = outro mercado & Momento = durante o jogo": "promissora",
   "Polymarket | Dia = fim de semana & Minuto = 61 em diante": "promissora",
+  "Polymarket | Dia = fim de semana & Minuto = 61 em diante & Quota de mercado = menos de 80 %": "promissora",
   "Polymarket | Dia = fim de semana & Momento = durante o jogo": "promissora",
   "Polymarket | Dia = fim de semana & Momento = durante o jogo & Número de apostas = várias": "promissora",
   "Polymarket | Dia = fim de semana & Momento = durante o jogo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "promissora",
