@@ -2645,6 +2645,19 @@
    "sha256": "7bc3c68f0bb1f77a1c9049b54a333a9b72094f60313e7d4b8b3b8237aaebcd22",
    "state": "delivered"
   },
+  "drop|43786": {
+   "attempt_id": "d9ae270465bb400fbfe0d77e00f04a29",
+   "attempt_utc": "2026-12-06T14:42:16+00:00",
+   "chars": 332,
+   "created_utc": "2026-12-06T14:42:16+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "drop",
+   "sha256": "efd13c95ee27f8591933d22b2887c96b188de632507cc25188e14d15e3d6f8be",
+   "state": "in_flight"
+  },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
    "attempt_utc": "2026-12-02T10:06:14+00:00",
@@ -13726,6 +13739,14 @@
    "sha256": "f49e734b51baaaa22acce228bbc9965f0231945db89b10efdf5bbb736e272359",
    "state": "delivered"
   },
+  "game|id:kristiansund-vs-lillestrom-20261206|987d387c1d4f": {
+   "created_utc": "2026-12-06T14:42:16+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:kruger-united-vs-mamelodi-sundowns-20261128|ee662add5acc": {
    "attempt_id": "4ff3ba417724437b8257c7aa9b55cfe1",
    "attempt_utc": "2026-11-28T17:35:43+00:00",
@@ -13814,6 +13835,14 @@
    "kind": "hint",
    "sha256": "d1b35812ba7c74c4cdd77a9a31c362249440be04be60dc8a06251dd53a1ab2c2",
    "state": "delivered"
+  },
+  "game|id:lazio-vs-atalanta-20261206|585e515ef0e6": {
+   "created_utc": "2026-12-06T14:42:16+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:lazio-vs-atalanta-20261206|c4a0e832c8fd": {
    "attempt_id": "5922675fe86a42deb54011895ba68fbe",
@@ -16903,6 +16932,14 @@
    "sha256": "b4b335e727c785c25616c53ba4a0de51072b173e3bb896c7d39b441f379a26d9",
    "state": "delivered"
   },
+  "game|id:newcastle-united-vs-sunderland-20261206|20c14ff4c294": {
+   "created_utc": "2026-12-06T14:42:16+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:newcastle-united-vs-sunderland-20261206|f9e96902b552": {
    "attempt_id": "274f9b377c3e497fa798f37bbd56168e",
    "attempt_utc": "2026-12-06T14:16:26+00:00",
@@ -18090,6 +18127,14 @@
    "kind": "hint",
    "sha256": "d4e5893def99261c776fe3b2a53cda3dfa8f15f4a9fc0cfb478f1068f99f1bc6",
    "state": "delivered"
+  },
+  "game|id:panserraikos-vs-paok-salonika-b-20261206|69a5d3366bcd": {
+   "created_utc": "2026-12-06T14:42:16+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:pardubice-vs-slavia-praha-20261204|22b0c16faa0e": {
    "attempt_id": "404e5daa45e24360b890977cdf89448f",
@@ -24758,13 +24803,13 @@
  "health": {
   "reference": {
    "bsd_results": 259,
-   "eligible": 4769,
+   "eligible": 4776,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 501,
    "hypotheses": 22716,
-   "settled_bets": 3669,
+   "settled_bets": 3675,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 1185,
+   "statuses": 1188,
    "validation_state": "not_activated"
   }
  },
@@ -31404,6 +31449,7 @@
   "Betfair | Competição = liga & Momento = antes do jogo & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Competição = liga & Odd depois do sinal = subiu & Quota de mercado = 80 % ou mais": "abandonada",
   "Betfair | Competição = liga & Odd depois do sinal = subiu & Quota depois do sinal = desceu": "abandonada",
+  "Betfair | Competição = liga & Odd depois do sinal = subiu & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = 80 % ou mais": "abandonada",
   "Betfair | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Competição = liga & Quota de mercado = 80 % ou mais & Reforço = reforço ×4 ou mais": "abandonada",
@@ -31669,6 +31715,7 @@
   "Forma de golos | Competição = liga & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Forma de golos | Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Forma de golos | Dia = fim de semana": "abandonada",
+  "Forma de golos | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00": "abandonada",
   "Forma de golos | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = nenhum": "abandonada",
   "Forma de golos | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde": "abandonada",
   "Forma de golos | Dia = fim de semana & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado": "abandonada",
@@ -32363,6 +32410,7 @@
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = noite & Número de apostas = várias": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = noite & Valor da aposta = 10 mil $ ou mais": "abandonada",
+  "Stake | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Mercado = outros mercados": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Número de apostas = uma": "abandonada",
   "Stake | Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = empatado": "abandonada",
