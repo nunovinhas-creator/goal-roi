@@ -17855,6 +17855,19 @@
    "sha256": "2d89d25729613043d772a07949f3d29e7d346465f6a10698d913a395073721bc",
    "state": "delivered"
   },
+  "game|id:osasuna-vs-elche-20261206|db12a85b369e": {
+   "attempt_id": "ab7382db1cd24f6bbd42d391f284f8d8",
+   "attempt_utc": "2026-12-06T14:28:51+00:00",
+   "chars": 192,
+   "created_utc": "2026-12-06T14:28:51+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "fd6978eef001cbf08b815c4470babb96d0cf1d37ded0fdd7a207f498a39fba2d",
+   "state": "in_flight"
+  },
   "game|id:oss-vs-almere-20261204|348729e73516": {
    "attempt_id": "677418be037245eba87bbc718cf7e77f",
    "attempt_utc": "2026-12-04T18:34:56+00:00",
@@ -24743,13 +24756,13 @@
  "health": {
   "reference": {
    "bsd_results": 259,
-   "eligible": 4765,
+   "eligible": 4769,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 501,
    "hypotheses": 22716,
-   "settled_bets": 3666,
+   "settled_bets": 3669,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 1182,
+   "statuses": 1185,
    "validation_state": "not_activated"
   }
  },
@@ -25947,7 +25960,8 @@
   "2026-12-06T13:47:50+00:00|Tottenham — Arsenal|Tottenham": true,
   "2026-12-06T14:03:22+00:00|Newcastle United — Sunderland|Newcastle": true,
   "2026-12-06T14:03:22+00:00|Nordsjaelland — Lyngby|Over 2.5": true,
-  "2026-12-06T14:03:35+00:00|Schalke — Dortmund|AH2(-0.5)": true
+  "2026-12-06T14:03:35+00:00|Schalke — Dortmund|AH2(-0.5)": true,
+  "2026-12-06T14:20:55+00:00|Osasuna — Elche|Over 3": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -26171,7 +26185,7 @@
   "Jogo aberto | Competição = liga & Minuto = 31 a 60 & Ritmo indicado pelo bot = menos de 90": 131,
   "Jogo aberto | Competição = liga & Minuto = 61 em diante": 130,
   "Jogo aberto | Competição = liga & Ritmo indicado pelo bot = 90 ou mais": 189,
-  "Jogo aberto | Competição = liga & Ritmo indicado pelo bot = menos de 90 & Sinal anterior de outro tipo no mesmo jogo = sim": 44,
+  "Jogo aberto | Competição = liga & Ritmo indicado pelo bot = menos de 90 & Sinal anterior de outro tipo no mesmo jogo = sim": 45,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = diferença de 2 ou mais golos": 76,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Faixa de odd = odd 1,50 a 2,00 & Ritmo indicado pelo bot = 90 ou mais": 69,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Golos em falta para ganhar = até 1 golo & Marcador no momento = diferença de 2 ou mais golos": 84,
@@ -29928,6 +29942,9 @@
   "item|id:orlando-pirates-rsa-vs-golden-arrows-20261124|Polymarket|AH1(-0.5)": {
    "at_utc": "2026-11-24T17:46:36+00:00"
   },
+  "item|id:osasuna-vs-elche-20261206|Asian Total|Over 3": {
+   "at_utc": "2026-12-06T14:28:51+00:00"
+  },
   "item|id:osasuna-vs-elche-20261206|Polymarket|AH1(-0.5)": {
    "at_utc": "2026-12-06T09:31:15+00:00"
   },
@@ -31659,11 +31676,13 @@
   "Forma de golos | Dia = fim de semana & Golos até ao sinal = nenhum & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Dia = fim de semana & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": "abandonada",
   "Forma de golos | Dia = fim de semana & Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado": "abandonada",
+  "Forma de golos | Dia = fim de semana & Golos em falta para ganhar = até 1 golo & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Dia = fim de semana & Hora (UTC) = tarde": "abandonada",
   "Forma de golos | Dia = fim de semana & Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
   "Forma de golos | Dia = fim de semana & Hora (UTC) = tarde & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Dia = fim de semana & Marcador no momento = empatado": "abandonada",
   "Forma de golos | Dia = fim de semana & Marcador no momento = empatado & Parte do jogo = 2.ª parte": "abandonada",
+  "Forma de golos | Dia = fim de semana & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = nenhum & Golos em falta para ganhar = até 1 golo": "abandonada",
   "Forma de golos | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = nenhum & Hora (UTC) = tarde": "abandonada",
   "Forma de golos | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = nenhum & Parte do jogo = 2.ª parte": "abandonada",
@@ -31694,6 +31713,7 @@
   "Forma de golos | Golos até ao sinal = nenhum & Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Golos até ao sinal = nenhum & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Forma de golos | Golos em falta para ganhar = até 1 golo": "abandonada",
+  "Forma de golos | Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": "abandonada",
   "Forma de golos | Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
   "Forma de golos | Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde & Minuto = 31 a 60": "abandonada",
   "Forma de golos | Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde & Parte do jogo = 2.ª parte": "abandonada",
@@ -34182,6 +34202,7 @@
   "2026-12-06T13:47:50+00:00|Tottenham — Arsenal|Tottenham",
   "2026-12-06T14:03:22+00:00|Newcastle United — Sunderland|Newcastle",
   "2026-12-06T14:03:22+00:00|Nordsjaelland — Lyngby|Over 2.5",
-  "2026-12-06T14:03:35+00:00|Schalke — Dortmund|AH2(-0.5)"
+  "2026-12-06T14:03:35+00:00|Schalke — Dortmund|AH2(-0.5)",
+  "2026-12-06T14:20:55+00:00|Osasuna — Elche|Over 3"
  ]
 }
