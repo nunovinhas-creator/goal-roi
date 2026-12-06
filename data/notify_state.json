@@ -11794,6 +11794,19 @@
    "sha256": "0781049551d373c9b1bde9eebf763e6e6c2a9132b2f9c4ab80e38ca3d5df54b0",
    "state": "delivered"
   },
+  "game|id:getafe-vs-valencia-20261206|8a4958191c87": {
+   "attempt_id": "dbb7f285282f4678899d74780250517b",
+   "attempt_utc": "2026-12-06T18:45:16+00:00",
+   "chars": 186,
+   "created_utc": "2026-12-06T18:45:16+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "8aeb51c0cc84fb7305ad6b460d223d781c5ad2daf0575431b00b139ed38e9979",
+   "state": "in_flight"
+  },
   "game|id:gimnasia-la-plata-vs-newells-20261123|be1554a4632c": {
    "attempt_id": "efb9d9f08c0b41bba502dd9947fbdf37",
    "attempt_utc": "2026-11-23T21:24:31+00:00",
@@ -25313,11 +25326,11 @@
  "health": {
   "reference": {
    "bsd_results": 270,
-   "eligible": 4860,
+   "eligible": 4863,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 501,
    "hypotheses": 22896,
-   "settled_bets": 3773,
+   "settled_bets": 3776,
    "status_rules": "chronological_eprocess_v3",
    "statuses": 1322,
    "validation_state": "not_activated"
@@ -26551,7 +26564,8 @@
   "2026-12-06T17:38:56+00:00|Tottenham — Arsenal|AH2(+0.5)": true,
   "2026-12-06T17:54:23+00:00|Elversberg — Stuttgart|Over 4": true,
   "2026-12-06T18:06:22+00:00|Tottenham — Arsenal|Tottenham Hotspur": true,
-  "2026-12-06T18:16:22+00:00|Elversberg — Stuttgart|Under 7.5": true
+  "2026-12-06T18:16:22+00:00|Elversberg — Stuttgart|Under 7.5": true,
+  "2026-12-06T18:41:24+00:00|Getafe — Valencia|Draw": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -27094,8 +27108,8 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": 23,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = noite & Valor da aposta = menos de 10 mil $": 20,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Hora (UTC) = tarde & Momento do aviso = antes do início": 35,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado": 41,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Número de apostas = uma": 35,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado": 42,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Número de apostas = uma": 36,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = sim": 30,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados": 71,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Momento do aviso = antes do início": 43,
@@ -27103,7 +27117,7 @@
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Valor da aposta = 10 mil $ ou mais": 31,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início": 56,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = não": 28,
-  "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 46,
+  "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma": 47,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma": 85,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim": 55,
   "Stake | Faixa de odd = odd 2,00 a 3,00 & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais": 49,
@@ -29168,6 +29182,9 @@
   },
   "item|id:getafe-vs-atletico-de-madrid-20261122|Polymarket|AH2(-0.5)": {
    "at_utc": "2026-11-22T03:45:56+00:00"
+  },
+  "item|id:getafe-vs-valencia-20261206|Match Result|Draw": {
+   "at_utc": "2026-12-06T18:45:16+00:00"
   },
   "item|id:gimnasia-la-plata-vs-newells-20261123|Asian Total|Over 2.5": {
    "at_utc": "2026-11-23T21:24:31+00:00"
@@ -31998,7 +32015,7 @@
   "BETFAIR/pre": "estável",
   "OPEN_GAME": "estável",
   "POLYMARKET": "estável",
-  "STAKE_LOAD": "piorou",
+  "STAKE_LOAD": "estável",
   "TOTALS_FORM": "estável",
   "WEAKENED_LINEUP": "poucos dados"
  },
@@ -35067,6 +35084,7 @@
   "2026-12-06T17:38:56+00:00|Tottenham — Arsenal|AH2(+0.5)",
   "2026-12-06T17:54:23+00:00|Elversberg — Stuttgart|Over 4",
   "2026-12-06T18:06:22+00:00|Tottenham — Arsenal|Tottenham Hotspur",
-  "2026-12-06T18:16:22+00:00|Elversberg — Stuttgart|Under 7.5"
+  "2026-12-06T18:16:22+00:00|Elversberg — Stuttgart|Under 7.5",
+  "2026-12-06T18:41:24+00:00|Getafe — Valencia|Draw"
  ]
 }
