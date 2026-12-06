@@ -2630,6 +2630,19 @@
    "sha256": "e156425c8e369b410093f9956f30226bea020756e85f43cfa9f15a5394bed95d",
    "state": "delivered"
   },
+  "drop|43726": {
+   "attempt_id": "18a35d19347b48f7a4e42abf414d6c5e",
+   "attempt_utc": "2026-12-06T14:16:21+00:00",
+   "chars": 389,
+   "created_utc": "2026-12-06T14:16:21+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "drop",
+   "sha256": "7bc3c68f0bb1f77a1c9049b54a333a9b72094f60313e7d4b8b3b8237aaebcd22",
+   "state": "in_flight"
+  },
   "game|id:1461-trabzon-fk-vs-sariyer-20261202|02f9ed4223f7": {
    "attempt_id": "b70dcf611fce4028b7498513b0ca93c8",
    "attempt_utc": "2026-12-02T10:06:14+00:00",
@@ -16888,6 +16901,14 @@
    "sha256": "b4b335e727c785c25616c53ba4a0de51072b173e3bb896c7d39b441f379a26d9",
    "state": "delivered"
   },
+  "game|id:newcastle-united-vs-sunderland-20261206|f9e96902b552": {
+   "created_utc": "2026-12-06T14:16:21+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:newells-old-boys-reserves-vs-ferro-carril-oeste-reserves-20261118|1aa321aa9c26": {
    "attempt_utc": "2026-11-18T19:26:22+00:00",
    "chars": 409,
@@ -16988,6 +17009,14 @@
    "kind": "hint",
    "sha256": "6ef7b6989075279ea64d0d53a66d1a9b6e56f9d29b3652191b1a28683ba8bb0a",
    "state": "delivered"
+  },
+  "game|id:nordsjaelland-vs-lyngby-20261206|0ad10b75ceff": {
+   "created_utc": "2026-12-06T14:16:21+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:northern-ireland-women-vs-greece-women-20261201|071f3b5b9ad1": {
    "attempt_id": "4325f7a36beb4a2fa59df552f470fa89",
@@ -20757,6 +20786,14 @@
    "kind": "hint",
    "sha256": "fc4d7b5e05c9d4f900f9278107cb1f21407e2ae8fbdc02e6ed2d6cc396459b7f",
    "state": "delivered"
+  },
+  "game|id:schalke-vs-dortmund-20261206|2c98194f1afa": {
+   "created_utc": "2026-12-06T14:16:21+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:schalke-vs-stuttgart-20261121|546bdb00dfd8": {
    "attempt_utc": "2026-11-21T19:11:08+00:00",
@@ -24683,13 +24720,13 @@
  "health": {
   "reference": {
    "bsd_results": 259,
-   "eligible": 4756,
+   "eligible": 4765,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 501,
    "hypotheses": 22716,
-   "settled_bets": 3658,
+   "settled_bets": 3666,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 1169,
+   "statuses": 1182,
    "validation_state": "not_activated"
   }
  },
@@ -31237,6 +31274,7 @@
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Odd depois do sinal = subiu": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
+  "Betfair | Antecedência = mais de 60 min & Competição = liga & Quota de mercado = 80 % ou mais": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Reforço = sem reforço": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Competição = liga & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -31255,6 +31293,7 @@
   "Betfair | Antecedência = mais de 60 min & Faixa de odd = odd 1,50 a 2,00 & Odd depois do sinal = subiu": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Faixa de odd = odd 1,50 a 2,00 & Reforço = reforço ×4 ou mais": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Faixa de odd = odd 1,50 a 2,00 & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
+  "Betfair | Antecedência = mais de 60 min & Faixa de odd = odd 1,50 a 2,00 & Volume na seleção = 10 mil $ ou mais": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde & Quota de mercado = 80 % ou mais": "abandonada",
@@ -31278,6 +31317,7 @@
   "Betfair | Antecedência = mais de 60 min & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Quota de mercado = 80 % ou mais & Reforço = reforço ×4 ou mais": "abandonada",
+  "Betfair | Antecedência = mais de 60 min & Quota de mercado = 80 % ou mais & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Quota de mercado = 80 % ou mais & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Quota de mercado = 80 % ou mais & Volume na seleção = 10 mil $ ou mais": "abandonada",
   "Betfair | Antecedência = mais de 60 min & Quota de mercado = menos de 80 % & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -31373,7 +31413,10 @@
   "Betfair | Faixa de odd = odd 1,50 a 2,00 & Odd depois do sinal = subiu & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Reforço = reforço ×4 ou mais": "abandonada",
   "Betfair | Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
+  "Betfair | Faixa de odd = odd 1,50 a 2,00 & Quota de mercado = 80 % ou mais & Reforço = reforço ×4 ou mais": "abandonada",
+  "Betfair | Faixa de odd = odd 1,50 a 2,00 & Quota de mercado = 80 % ou mais & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Faixa de odd = odd 1,50 a 2,00 & Reforço = reforço ×4 ou mais": "abandonada",
+  "Betfair | Faixa de odd = odd 1,50 a 2,00 & Reforço = reforço ×4 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Faixa de odd = odd 1,50 a 2,00 & Reforço = reforço ×4 ou mais & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
   "Betfair | Faixa de odd = odd 1,50 a 2,00 & Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Faixa de odd = odd 1,50 a 2,00 & Tamanho do mercado = 10 mil $ ou mais & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
@@ -31481,6 +31524,7 @@
   "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Velocidade do reforço = ×4 em mais de 30 min & Volume na seleção = menos de 10 mil $": "abandonada",
+  "Betfair | Quota de mercado = 80 % ou mais & Quota depois do sinal = desceu & Volume na seleção = 10 mil $ ou mais": "abandonada",
   "Betfair | Quota de mercado = 80 % ou mais & Reforço = reforço ×4 ou mais": "abandonada",
   "Betfair | Quota de mercado = 80 % ou mais & Reforço = reforço ×4 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Quota de mercado = 80 % ou mais & Reforço = reforço ×4 ou mais & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -31704,6 +31748,7 @@
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Marcador no momento = diferença de 2 ou mais golos & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Marcador no momento = empatado & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
+  "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Minuto = 31 a 60 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
@@ -31739,6 +31784,7 @@
   "Jogo aberto | Dia = fim de semana & Marcador no momento = empatado": "abandonada",
   "Jogo aberto | Dia = fim de semana & Marcador no momento = empatado & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Dia = fim de semana & Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
+  "Jogo aberto | Dia = fim de semana & Marcador no momento = empatado & Parte do jogo = 2.ª parte": "abandonada",
   "Jogo aberto | Dia = fim de semana & Marcador no momento = empatado & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Dia = fim de semana & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Dia = fim de semana & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
@@ -31769,6 +31815,7 @@
   "Jogo aberto | Faixa de odd = odd até 1,50 & Parte do jogo = 2.ª parte": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
+  "Jogo aberto | Faixa de odd = odd até 1,50 & Ritmo indicado pelo bot = 90 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo": "abandonada",
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde": "abandonada",
@@ -31780,6 +31827,7 @@
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Marcador no momento = diferença de 2 ou mais golos & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Marcador no momento = empatado & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
+  "Jogo aberto | Golos até ao sinal = 1 ou 2 & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Minuto = 31 a 60 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Golos até ao sinal = 1 ou 2 & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
@@ -31800,6 +31848,7 @@
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado & Parte do jogo = 2.ª parte": "abandonada",
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
+  "Jogo aberto | Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado & Ritmo indicado pelo bot = menos de 90": "abandonada",
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
@@ -32002,6 +32051,7 @@
   "Polymarket | Hora (UTC) = madrugada & Mercado = golos (mais/menos) & Momento = antes do jogo": "abandonada",
   "Polymarket | Hora (UTC) = madrugada & Momento = antes do jogo & Número de apostas = várias": "promissora",
   "Polymarket | Hora (UTC) = madrugada & Número de apostas = uma": "abandonada",
+  "Polymarket | Hora (UTC) = manhã & Mercado = outro mercado": "abandonada",
   "Polymarket | Hora (UTC) = manhã & Mercado = outro mercado & Momento = antes do jogo": "abandonada",
   "Polymarket | Hora (UTC) = manhã & Mercado = outro mercado & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Polymarket | Hora (UTC) = manhã & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = menos de 80 %": "abandonada",
