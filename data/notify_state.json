@@ -14163,13 +14163,15 @@
    "attempt_utc": "2026-12-06T14:55:27+00:00",
    "chars": 213,
    "created_utc": "2026-12-06T14:55:20+00:00",
+   "done_utc": "2026-12-06T14:55:20+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "38addc0f9d4b86bad8ed669e1785e6509e80ac7ca23ffe0a03c59bbf90153f90",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:leon-vs-cruz-azul-20261127|9a668e66ddc0": {
    "attempt_id": "50f025acdec348c8bdd58299613fadda",
@@ -22558,12 +22560,17 @@
    "state": "delivered"
   },
   "game|id:tottenham-vs-arsenal-20261206|3a24e75eca9d": {
+   "attempt_id": "424e5af85df543519ae96e6f030cbc22",
+   "attempt_utc": "2026-12-06T14:55:29+00:00",
+   "chars": 217,
    "created_utc": "2026-12-06T14:55:20+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "9892fabd7e6a385df3fcabe10cb67c8a3b769dd1740d13c7f4332bf1e1b9aa0a",
+   "state": "in_flight"
   },
   "game|id:tottenham-vs-arsenal-20261206|43715e45e0f8": {
    "attempt_id": "435d4e2250b64ae8974e8712e6c777d1",
@@ -24899,7 +24906,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1570,
+  "delivered": 1571,
   "expired": 1,
   "uncertain": 10
  },
@@ -26117,6 +26124,7 @@
   "2026-12-06T14:27:15+00:00|Newcastle United — Sunderland|Over 0.5": true,
   "2026-12-06T14:27:16+00:00|Kristiansund — Lillestrom|Lillestrom": true,
   "2026-12-06T14:29:55+00:00|Lazio — Atalanta|Over 2.5": true,
+  "2026-12-06T14:44:22+00:00|Tottenham — Arsenal|2:2": true,
   "2026-12-06T14:50:36+00:00|Lentigione Calcio — USD Casatese|Over 3.5": true
  },
  "migrations": {
@@ -31119,6 +31127,9 @@
   "item|id:tottenham-vs-arsenal-20261206|1X2|2": {
    "at_utc": "2026-12-04T16:39:27+00:00"
   },
+  "item|id:tottenham-vs-arsenal-20261206|1st Half - Correct Score|2:2": {
+   "at_utc": "2026-12-06T14:55:20+00:00"
+  },
   "item|id:tottenham-vs-arsenal-20261206|1x2|Draw": {
    "at_utc": "2026-12-06T10:54:07+00:00"
   },
@@ -31490,7 +31501,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1882,
+ "sent_total": 1883,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -34383,6 +34394,7 @@
   "2026-12-06T14:27:15+00:00|Newcastle United — Sunderland|Over 0.5",
   "2026-12-06T14:27:16+00:00|Kristiansund — Lillestrom|Lillestrom",
   "2026-12-06T14:29:55+00:00|Lazio — Atalanta|Over 2.5",
+  "2026-12-06T14:44:22+00:00|Tottenham — Arsenal|2:2",
   "2026-12-06T14:50:36+00:00|Lentigione Calcio — USD Casatese|Over 3.5"
  ]
 }
