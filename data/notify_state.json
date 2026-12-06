@@ -20794,6 +20794,19 @@
    "kind": "hint",
    "state": "expired"
   },
+  "game|id:river-plate-arg-vs-ca-independiente-20261207|734252f24b57": {
+   "attempt_id": "a614e43d16734489a0fbc686fac74663",
+   "attempt_utc": "2026-12-06T22:19:47+00:00",
+   "chars": 230,
+   "created_utc": "2026-12-06T22:19:47+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "777c7d799487ea21f56fc5d105422be4ac5275539bd06bdf448211b90859671f",
+   "state": "in_flight"
+  },
   "game|id:river-plate-arg-vs-ca-independiente-20261207|b1028afdd4d7": {
    "attempt_id": "d44ac13533544ba1a64f17355c0c4968",
    "attempt_utc": "2026-12-06T19:26:58+00:00",
@@ -25847,13 +25860,13 @@
  "health": {
   "reference": {
    "bsd_results": 277,
-   "eligible": 4904,
+   "eligible": 4906,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 501,
    "hypotheses": 22979,
-   "settled_bets": 3810,
+   "settled_bets": 3818,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 1351,
+   "statuses": 1354,
    "validation_state": "not_activated"
   }
  },
@@ -27100,7 +27113,8 @@
   "2026-12-06T20:25:03+00:00|Gremio — Palmeiras|Over 3": true,
   "2026-12-06T20:32:58+00:00|AC Milan — Parma|AC Milan": true,
   "2026-12-06T20:50:42+00:00|AC Milan — Parma|AH1(-0.5)": true,
-  "2026-12-06T21:25:50+00:00|Atletico de Madrid — Real Betis|Over 7": true
+  "2026-12-06T21:25:50+00:00|Atletico de Madrid — Real Betis|Over 7": true,
+  "2026-12-06T22:08:04+00:00|River Plate Arg — Ca Independiente|Over 8.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -27705,7 +27719,7 @@
   "Stake | Faixa de odd = odd acima de 3,00 & Hora (UTC) = noite & Mercado = outros mercados": 19,
   "Stake | Faixa de odd = odd acima de 3,00 & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = sim": 19,
   "Stake | Golos até ao sinal = nenhum & Momento do aviso = até 45 min depois do início": 32,
-  "Stake | Golos até ao sinal = nenhum & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 42,
+  "Stake | Golos até ao sinal = nenhum & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 43,
   "Stake | Hora (UTC) = manhã & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 28,
   "Stake | Hora (UTC) = manhã & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 21,
   "Stake | Hora (UTC) = noite & Mercado = outros mercados & Valor da aposta = menos de 10 mil $": 54,
@@ -27719,7 +27733,7 @@
   "Stake | Marcador no momento = diferença de 2 ou mais golos": 38,
   "Stake | Marcador no momento = diferença de 2 ou mais golos & Número de apostas = uma": 25,
   "Stake | Marcador no momento = empatado & Momento do aviso = até 45 min depois do início": 33,
-  "Stake | Marcador no momento = empatado & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 55,
+  "Stake | Marcador no momento = empatado & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 56,
   "Stake | Marcador no momento = empatado & Valor da aposta = menos de 10 mil $": 72,
   "Stake | Mercado = golos (total asiático) & Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = não": 55,
   "Stake | Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 26,
@@ -31692,6 +31706,9 @@
   "item|id:river-plate-arg-vs-ca-independiente-20261207|1st Half - Asian Total|Over 1.5": {
    "at_utc": "2026-12-06T19:26:58+00:00"
   },
+  "item|id:river-plate-arg-vs-ca-independiente-20261207|Total Corners|Over 8.5": {
+   "at_utc": "2026-12-06T22:19:47+00:00"
+  },
   "item|id:river-plate-arg-vs-lanus-20261123|Match Result|River Plate": {
    "at_utc": "2026-11-22T22:20:13+00:00"
   },
@@ -32747,6 +32764,7 @@
   "Betfair | Competição = liga & Faixa de odd = odd acima de 3,00 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Competição = liga & Faixa de odd = odd acima de 3,00 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
   "Betfair | Competição = liga & Faixa de odd = odd acima de 3,00 & Volume na seleção = menos de 10 mil $": "abandonada",
+  "Betfair | Competição = liga & Hora (UTC) = tarde & Reforço = reforço ×4 ou mais": "abandonada",
   "Betfair | Competição = liga & Hora (UTC) = tarde & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Competição = liga & Momento = antes do jogo": "abandonada",
   "Betfair | Competição = liga & Momento = antes do jogo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
@@ -32835,6 +32853,7 @@
   "Betfair | Dia = dia de semana & Tamanho do mercado = 10 mil $ ou mais & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Dia = dia de semana & Tamanho do mercado = menos de 10 mil $": "abandonada",
   "Betfair | Dia = dia de semana & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
+  "Betfair | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Reforço = reforço ×4 ou mais": "abandonada",
   "Betfair | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo & Odd depois do sinal = subiu": "abandonada",
   "Betfair | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo & Reforço = reforço ×4 ou mais": "abandonada",
   "Betfair | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
@@ -33791,6 +33810,7 @@
   "Stake | Dia = fim de semana & Hora (UTC) = tarde & Valor da aposta = menos de 10 mil $": "abandonada",
   "Stake | Dia = fim de semana & Marcador no momento = diferença de 1 golo": "abandonada",
   "Stake | Dia = fim de semana & Marcador no momento = diferença de 1 golo & Mercado = outros mercados": "abandonada",
+  "Stake | Dia = fim de semana & Marcador no momento = diferença de 1 golo & Número de apostas = uma": "abandonada",
   "Stake | Dia = fim de semana & Marcador no momento = diferença de 1 golo & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Dia = fim de semana & Marcador no momento = diferença de 1 golo & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Dia = fim de semana & Mercado = golos (total asiático) & Valor da aposta = menos de 10 mil $": "abandonada",
@@ -35750,6 +35770,7 @@
   "2026-12-06T20:25:03+00:00|Gremio — Palmeiras|Over 3",
   "2026-12-06T20:32:58+00:00|AC Milan — Parma|AC Milan",
   "2026-12-06T20:50:42+00:00|AC Milan — Parma|AH1(-0.5)",
-  "2026-12-06T21:25:50+00:00|Atletico de Madrid — Real Betis|Over 7"
+  "2026-12-06T21:25:50+00:00|Atletico de Madrid — Real Betis|Over 7",
+  "2026-12-06T22:08:04+00:00|River Plate Arg — Ca Independiente|Over 8.5"
  ]
 }
