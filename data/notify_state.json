@@ -9616,13 +9616,15 @@
    "attempt_utc": "2026-12-06T15:02:28+00:00",
    "chars": 189,
    "created_utc": "2026-12-06T15:02:28+00:00",
+   "done_utc": "2026-12-06T15:02:28+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "1bf03dfc7e0469486f98b1dd2a4556edbfc7088fc8dadbe06fb60cd0ea6be8da",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:delfines-de-abasolo-vs-aguacateros-cdu-20261130|c3cdde22b8cf": {
    "attempt_id": "b3f80b617ed24facaf2e22cdfce99cba",
@@ -13912,12 +13914,17 @@
    "state": "delivered"
   },
   "game|id:lazio-vs-atalanta-20261206|31188a370e6e": {
+   "attempt_id": "6c6e38d004874b2b893378d2336e8c5e",
+   "attempt_utc": "2026-12-06T15:02:30+00:00",
+   "chars": 208,
    "created_utc": "2026-12-06T15:02:28+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "9d64e78269246f60997d783f3f86cd6a311d1e29c0cb6b75deff2f2bdf11d2d9",
+   "state": "in_flight"
   },
   "game|id:lazio-vs-atalanta-20261206|585e515ef0e6": {
    "attempt_id": "8c00554f571041e5bb9a4fb577f25824",
@@ -24944,7 +24951,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1573,
+  "delivered": 1574,
   "expired": 1,
   "uncertain": 10
  },
@@ -26165,6 +26172,7 @@
   "2026-12-06T14:41:25+00:00|Schalke — Dortmund|Schalke 04": true,
   "2026-12-06T14:44:22+00:00|Tottenham — Arsenal|2:2": true,
   "2026-12-06T14:50:36+00:00|Lentigione Calcio — USD Casatese|Over 3.5": true,
+  "2026-12-06T14:56:30+00:00|Lazio — Atalanta|Over 4.5": true,
   "2026-12-06T14:59:43+00:00|Dedza Dynamos — Mafco|Over 4": true
  },
  "migrations": {
@@ -26461,7 +26469,7 @@
   "Jogo aberto | Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": 137,
   "Jogo aberto | Ritmo indicado pelo bot = menos de 90": 86,
   "Polymarket | Competição = liga & Dia = dia de semana & Momento = antes do jogo": 79,
-  "Polymarket | Competição = liga & Dia = fim de semana & Momento = durante o jogo": 59,
+  "Polymarket | Competição = liga & Dia = fim de semana & Momento = durante o jogo": 60,
   "Polymarket | Competição = liga & Dia = fim de semana & Número de apostas = várias": 116,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = golos (mais/menos)": 93,
   "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado": 144,
@@ -26480,8 +26488,8 @@
   "Polymarket | Competição = liga & Momento = antes do jogo & Quota de mercado = 80 % ou mais": 117,
   "Polymarket | Competição = liga & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 94,
   "Polymarket | Competição = liga & Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 76,
-  "Polymarket | Competição = liga & Momento = durante o jogo": 115,
-  "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 92,
+  "Polymarket | Competição = liga & Momento = durante o jogo": 116,
+  "Polymarket | Competição = liga & Momento = durante o jogo & Número de apostas = várias": 93,
   "Polymarket | Competição = liga & Número de apostas = uma": 85,
   "Polymarket | Competição = liga & Número de apostas = várias & Quota de mercado = menos de 80 %": 74,
   "Polymarket | Competição = liga & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": 156,
@@ -26500,8 +26508,8 @@
   "Polymarket | Dia = dia de semana & Valor da aposta = 10 mil $ ou mais": 89,
   "Polymarket | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00 & Mercado = golos (mais/menos)": 50,
   "Polymarket | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00 & Quota de mercado = 80 % ou mais": 31,
-  "Polymarket | Dia = fim de semana & Momento = durante o jogo": 68,
-  "Polymarket | Dia = fim de semana & Momento = durante o jogo & Número de apostas = várias": 50,
+  "Polymarket | Dia = fim de semana & Momento = durante o jogo": 69,
+  "Polymarket | Dia = fim de semana & Momento = durante o jogo & Número de apostas = várias": 52,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00": 117,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 28,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Valor da aposta = menos de 10 mil $": 46,
@@ -26523,7 +26531,7 @@
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 14,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = antes do jogo & Valor da aposta = menos de 10 mil $": 31,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = durante o jogo": 44,
-  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = durante o jogo & Número de apostas = várias": 53,
+  "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = durante o jogo & Número de apostas = várias": 57,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Número de apostas = várias & Valor da aposta = menos de 10 mil $": 53,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 86,
   "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = menos de 80 %": 59,
@@ -26590,9 +26598,9 @@
   "Polymarket | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não": 106,
   "Polymarket | Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $": 98,
   "Polymarket | Momento = antes do jogo & Valor da aposta = 10 mil $ ou mais": 77,
-  "Polymarket | Momento = durante o jogo & Número de apostas = várias": 112,
-  "Polymarket | Momento = durante o jogo & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": 94,
-  "Polymarket | Momento = durante o jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": 57,
+  "Polymarket | Momento = durante o jogo & Número de apostas = várias": 113,
+  "Polymarket | Momento = durante o jogo & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": 95,
+  "Polymarket | Momento = durante o jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": 59,
   "Polymarket | Número de apostas = uma": 98,
   "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = 80 % ou mais": 136,
   "Polymarket | Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais": 74,
@@ -29250,6 +29258,9 @@
   "item|id:latina-calcio-vs-grosseto-20261130|Asian Total|Over 5": {
    "at_utc": "2026-11-30T20:54:56+00:00"
   },
+  "item|id:lazio-vs-atalanta-20261206|Asian Total|Over 4.5": {
+   "at_utc": "2026-12-06T15:02:28+00:00"
+  },
   "item|id:lazio-vs-atalanta-20261206|Atalanta Total Goals|Over 2.5": {
    "at_utc": "2026-12-06T14:42:16+00:00"
   },
@@ -31547,7 +31558,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1885,
+ "sent_total": 1886,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -34443,6 +34454,7 @@
   "2026-12-06T14:41:25+00:00|Schalke — Dortmund|Schalke 04",
   "2026-12-06T14:44:22+00:00|Tottenham — Arsenal|2:2",
   "2026-12-06T14:50:36+00:00|Lentigione Calcio — USD Casatese|Over 3.5",
+  "2026-12-06T14:56:30+00:00|Lazio — Atalanta|Over 4.5",
   "2026-12-06T14:59:43+00:00|Dedza Dynamos — Mafco|Over 4"
  ]
 }
