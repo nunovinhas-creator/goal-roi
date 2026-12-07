@@ -358,7 +358,10 @@ def fetch_day(client, state, start):
                 times.append(str(f.get('startTime')))
             t = utc(f.get('startTime'))
             finished = f.get('statusId') == 2 or str(f.get('statusName') or '').lower() in ('finished', 'ended')
-            if t and start <= t < end and finished and f.get('hasOdds') is not False:
+            odds = 'hasOdds=%s' % f.get('hasOdds')
+            status[odds] = status.get(odds, 0) + 1
+            # hasOdds refere-se às odds atuais (jogos terminados vêm com False): quem decide é o histórico da Pinnacle
+            if t and start <= t < end and finished:
                 out.append(f)
         state['fixtures_debug'] = {'day': start.date().isoformat(), 'variant': name, 'raw': len(rows), 'kept': len(out),
                                    'status': status, 'first_start': min(times) if times else None,
