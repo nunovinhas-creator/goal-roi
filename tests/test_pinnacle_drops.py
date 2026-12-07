@@ -3,6 +3,7 @@ import importlib.util
 import io
 import json
 import unittest
+import urllib.error
 import urllib.parse
 from pathlib import Path
 
@@ -90,8 +91,8 @@ class Analysis(unittest.TestCase):
 
 
 class FakeApi:
-    def __init__(self, count=0):
-        self.calls, self.count = [], count
+    def __init__(self, count=0, fixtures_404_for_dates=False):
+        self.calls, self.count, self.fixtures_404_for_dates = [], count, fixtures_404_for_dates
 
     def __call__(self, req, timeout=None):
         u = urllib.parse.urlparse(req.full_url)
@@ -105,8 +106,12 @@ class FakeApi:
         elif path == 'markets':
             body = CATALOG_RAW
         elif path == 'fixtures':
-            body = [{'fixtureId': 'idA', 'startTime': KICK.isoformat(), 'participant1Name': 'A', 'participant2Name': 'B', 'tournamentName': 'L'},
-                    {'fixtureId': 'idB', 'startTime': KICK.isoformat(), 'participant1Name': 'C', 'participant2Name': 'D', 'tournamentName': 'L'}]
+            if self.fixtures_404_for_dates and 'T' not in q['from']:
+                raise urllib.error.HTTPError(req.full_url, 404, 'nf', {}, io.BytesIO(b'{"error":{"code":"FIXTURE_NOT_FOUND"}}'))
+            body = [{'fixtureId': 'idA', 'startTime': KICK.isoformat(), 'statusId': 2, 'hasOdds': True, 'participant1Name': 'A', 'participant2Name': 'B', 'tournamentName': 'L'},
+                    {'fixtureId': 'idB', 'startTime': KICK.isoformat(), 'statusId': 2, 'hasOdds': True, 'participant1Name': 'C', 'participant2Name': 'D', 'tournamentName': 'L'},
+                    {'fixtureId': 'idC', 'startTime': KICK.isoformat(), 'statusId': 0, 'participant1Name': 'E', 'participant2Name': 'F'},
+                    {'fixtureId': 'idD', 'startTime': (KICK + dt.timedelta(days=1)).isoformat(), 'statusId': 2, 'participant1Name': 'G', 'participant2Name': 'H'}]
         elif path == 'historical-odds':
             if q['fixtureId'] == 'idA':
                 body = history({'1010': {'outcomes': {'1010': rows((30, 2.1), (1, 2.1)), '1011': rows((30, 1.8), (1, 1.6))}}})
@@ -143,6 +148,16 @@ class Run(unittest.TestCase):
         self.assertEqual(out['rules']['B0']['bets'], expected)
         self.assertEqual(out['counts']['control_settled'], expected)
         json.dumps(out)
+
+    def test_fixtures_fall_back_to_iso_dates_on_404_and_remember(self):
+        api = FakeApi(fixtures_404_for_dates=True)
+        state = pd.load_state('/nonexistent')
+        client = pd.Client('k', state, opener=api, sleep=lambda s: None)
+        pd.run(state, client, dt.datetime(2026, 12, 8, 8, tzinfo=dt.timezone.utc), limit=250, reserve=10,
+               backfill_from=dt.date(2026, 12, 6), max_days=2, max_fixtures=50, deadline=float('inf'), log=lambda *a: None)
+        self.assertEqual(state['fixtures_variant'], 'iso')
+        self.assertEqual(api.calls.count('fixtures'), 3)          # dia 7: datas (404) + iso; dia 6: só iso
+        self.assertEqual(sorted(state['games']), ['idA', 'idB', 'idD'])   # idC (não terminado) fica de fora; idD conta no dia 7
 
     def test_no_billable_calls_once_quota_reserve_is_reached(self):
         api = FakeApi()
