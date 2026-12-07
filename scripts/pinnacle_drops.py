@@ -320,6 +320,37 @@ def account_quota(account):
     return (int(lim) if isinstance(lim, (int, float)) else None, int(used) if isinstance(used, (int, float)) else None)
 
 
+FIXTURE_VARIANTS = (
+    ('datas', lambda start: {'from': start.date().isoformat(), 'to': (start + dt.timedelta(days=1)).date().isoformat()}),
+    ('iso', lambda start: {'from': iso(start), 'to': iso(start + dt.timedelta(days=1) - dt.timedelta(seconds=1))}),
+)
+
+
+def fetch_day(client, state, start):
+    """Jogos de futebol terminados, com odds, que começaram nesse dia (UTC). Filtra do nosso lado; se a API recusar
+    o formato das datas (404), tenta o outro formato uma vez e lembra-se do que funcionou."""
+    order = sorted(FIXTURE_VARIANTS, key=lambda v: v[0] != state.get('fixtures_variant'))
+    last = None
+    for name, params in order:
+        try:
+            rows = client.get('fixtures', sportId=SPORT, **params(start))
+        except ApiError as e:
+            if e.status != 404:
+                raise
+            last = e
+            continue
+        state['fixtures_variant'] = name
+        end = start + dt.timedelta(days=1)
+        out = []
+        for f in rows or []:
+            t = utc(f.get('startTime'))
+            finished = f.get('statusId') == 2 or str(f.get('statusName') or '').lower() in ('finished', 'ended')
+            if t and start <= t < end and finished and f.get('hasOdds') is not False:
+                out.append(f)
+        return out
+    raise last
+
+
 def in_sample(fixture_id):
     """Amostra fixa de controlo (por hash do id, independente das odds e do resultado)."""
     return int(hkey(fixture_id)[:8], 16) / 0xFFFFFFFF < BASELINE_SHARE
@@ -355,8 +386,12 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
         if room() <= 0 or time.monotonic() > deadline:
             break
         start = dt.datetime.combine(day, dt.time(), dt.timezone.utc)
-        fixtures = client.get('fixtures', sportId=SPORT, statusId=2, hasOdds='true', bookmakers='pinnacle',
-                              **{'from': iso(start), 'to': iso(start + dt.timedelta(days=1))})
+        try:
+            fixtures = fetch_day(client, state, start)
+        except ApiError as e:
+            state.setdefault('errors', []).append({'at': iso(now), 'error': 'fixtures %s: %s' % (day, e)})
+            log('fixtures %s: %s' % (day, e))
+            break
         todo = sorted((f for f in fixtures or [] if str(f.get('fixtureId')) not in state['games']), key=lambda f: hkey(f['fixtureId']))
         log('%s: %d jogos terminados com odds Pinnacle' % (day, len(fixtures or [])))
         complete = True
