@@ -265,6 +265,12 @@ def buckets(games):
     return out
 
 
+def safe_account(acc):
+    """Só o limite e a contagem de pedidos: a resposta de /v4/account traz a chave e o email e nunca é publicada."""
+    acc = acc if isinstance(acc, dict) else {}
+    return {'request_limit': acc.get('request_limit'), 'request_count': acc.get('request_count')}
+
+
 def public(state, now):
     games = state['games']
     analysed = {k: g for k, g in games.items() if g.get('status') == 'ok'}
@@ -275,7 +281,7 @@ def public(state, now):
     return {
         'generated_at_utc': iso(now), 'rules_version': RULES_VERSION, 'window_h': WINDOW_H,
         'quota': {'month': state['usage'].get('month'), 'used': state['usage'].get('used', 0),
-                  'limit': state['usage'].get('limit'), 'account': state.get('account')},
+                  'limit': state['usage'].get('limit'), 'account': safe_account(state.get('account'))},
         'counts': {'fixtures_seen': len(games), 'with_pinnacle_totals': len(analysed), 'settled': len(settled),
                    'pending_scores': sum(1 for g in analysed.values() if g.get('goals') is None and g.get('score_wanted')),
                    'days_done': len(state['days_done']), 'control_settled': len(control),
@@ -297,9 +303,21 @@ def load_state(path):
         s = json.loads(Path(path).read_text(encoding='utf-8'))
     except (OSError, ValueError):
         s = {}
+    s['account'] = safe_account(s.get('account')) if s else None   # estados antigos podiam ter a resposta completa
     if s.get('version') != STATE_VERSION:
         s = {'version': STATE_VERSION, 'catalog': None, 'games': {}, 'days_done': [], 'usage': {}, 'errors': []}
     return s
+
+
+def account_quota(account):
+    """/v4/account -> (limite, pedidos usados) da subscrição ativa, ou (None, None)."""
+    subs = (account or {}).get('subscriptions') or []
+    cur = (account or {}).get('current_subscription_id')
+    sub = next((x for x in subs if x.get('subscription_id') == cur), None) or next((x for x in subs if x.get('is_active')), None)
+    if not sub:
+        return None, None
+    lim, used = sub.get('request_limit'), sub.get('request_count')
+    return (int(lim) if isinstance(lim, (int, float)) else None, int(used) if isinstance(used, (int, float)) else None)
 
 
 def in_sample(fixture_id):
@@ -318,9 +336,13 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
     state['usage']['limit'] = limit
     room = lambda: limit - reserve - state['usage']['used']
     try:
-        state['account'] = client.get('account')
+        lim, used = account_quota(client.get('account'))
     except (ApiError, urllib.error.URLError, ValueError):
-        state['account'] = None
+        lim, used = None, None
+    if lim:                       # a conta é a fonte certa: limite do plano e pedidos já gastos (inclui os de fora)
+        limit = state['usage']['limit'] = lim
+        state['usage']['used'] = max(state['usage']['used'], used or 0)
+    state['account'] = {'request_limit': lim, 'request_count': used}
     if not state.get('catalog') and room() > 0:
         state['catalog'] = totals_catalog(client.get('markets', sportId=SPORT))
         log('catálogo: %d mercados de totais' % len(state['catalog']))
