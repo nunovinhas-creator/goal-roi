@@ -31,7 +31,7 @@ from pathlib import Path
 
 BASE = 'https://api.oddspapi.io/v4'
 SPORT = 10
-STATE_VERSION = 1
+STATE_VERSION = 2   # 2: repõe os dias marcados como feitos com 0 jogos na 1.ª versão da lista
 RULES_VERSION = 'pinnacle_drops_v1_2026-12-07'
 WINDOW_H = 24
 MIN_DROP = 4.0          # queda mínima para contar como sinal (como no oddsalerter)
@@ -290,6 +290,7 @@ def public(state, now):
         'buckets': buckets(analysed),
         'games': show,
         'errors': state.get('errors', [])[-15:],
+        'fixtures_debug': state.get('fixtures_debug'),
         'note': ('Regras de um só fim de semana (06/12/2026). Menos de 300 apostas liquidadas numa regra = sem conclusão. '
                  'Odds de fecho da Pinnacle; o preço real pode ser pior. Resultados só para jogos com regra e para uma '
                  'amostra fixa dos restantes.'),
@@ -340,13 +341,29 @@ def fetch_day(client, state, start):
             last = e
             continue
         state['fixtures_variant'] = name
+        if isinstance(rows, dict):          # resposta embrulhada num objeto
+            rows = next((v for k, v in rows.items() if isinstance(v, list)), None) or \
+                   [v for v in rows.values() if isinstance(v, dict) and v.get('fixtureId')]
+        rows = rows if isinstance(rows, list) else []
         end = start + dt.timedelta(days=1)
         out = []
-        for f in rows or []:
+        status = {}
+        times = []
+        for f in rows:
+            if not isinstance(f, dict):
+                continue
+            key = '%s/%s' % (f.get('statusId'), f.get('statusName'))
+            status[key] = status.get(key, 0) + 1
+            if f.get('startTime'):
+                times.append(str(f.get('startTime')))
             t = utc(f.get('startTime'))
             finished = f.get('statusId') == 2 or str(f.get('statusName') or '').lower() in ('finished', 'ended')
             if t and start <= t < end and finished and f.get('hasOdds') is not False:
                 out.append(f)
+        state['fixtures_debug'] = {'day': start.date().isoformat(), 'variant': name, 'raw': len(rows), 'kept': len(out),
+                                   'status': status, 'first_start': min(times) if times else None,
+                                   'last_start': max(times) if times else None,
+                                   'keys': sorted(rows[0])[:40] if rows and isinstance(rows[0], dict) else None}
         return out
     raise last
 
@@ -393,7 +410,7 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
             log('fixtures %s: %s' % (day, e))
             break
         todo = sorted((f for f in fixtures or [] if str(f.get('fixtureId')) not in state['games']), key=lambda f: hkey(f['fixtureId']))
-        log('%s: %d jogos terminados com odds Pinnacle' % (day, len(fixtures or [])))
+        log('%s: %d jogos terminados com odds Pinnacle | %s' % (day, len(fixtures or []), json.dumps(state.get('fixtures_debug'), ensure_ascii=False)))
         complete = True
         for i, f in enumerate(todo):
             if i >= max_fixtures or time.monotonic() > deadline:
@@ -419,7 +436,7 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
             g = dict(base, status='ok', lines=a['lines'], rules=fired, signals=signals, goals=None)
             g['score_wanted'] = wanted(g)
             state['games'][fid] = g
-        if complete:
+        if complete and fixtures:          # um dia sem jogos aceites volta a ser tentado (pode ser formato inesperado)
             state['days_done'].append(day.isoformat())
 
     # 2) resultados: primeiro jogos com regra, depois a amostra de controlo; nunca acima da quota
