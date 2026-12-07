@@ -159,6 +159,36 @@ class Run(unittest.TestCase):
         self.assertEqual(api.calls.count('fixtures'), 3)          # dia 7: datas (404) + iso; dia 6: só iso
         self.assertEqual(sorted(state['games']), ['idA', 'idB', 'idD'])   # idC (não terminado) fica de fora; idD conta no dia 7
 
+    def test_wrapped_fixture_list_and_debug(self):
+        api = FakeApi()
+        orig = api.__call__
+        def wrapped(req, timeout=None):
+            r = orig(req, timeout)
+            if '/fixtures?' in req.full_url:
+                body = json.loads(r.read())
+                r = io.BytesIO(json.dumps({'fixtures': body}).encode()); r.__enter__ = lambda *a: r; r.__exit__ = lambda *a: None
+            return r
+        state = pd.load_state('/nonexistent')
+        client = pd.Client('k', state, opener=wrapped, sleep=lambda s: None)
+        pd.run(state, client, dt.datetime(2026, 12, 7, 8, tzinfo=dt.timezone.utc), limit=250, reserve=10,
+               backfill_from=dt.date(2026, 12, 6), max_days=1, max_fixtures=50, deadline=float('inf'), log=lambda *a: None)
+        self.assertIn('idA', state['games'])
+        self.assertEqual(state['fixtures_debug']['raw'], 4)
+        self.assertEqual(state['fixtures_debug']['kept'], 2)
+
+    def test_day_with_no_accepted_games_is_not_marked_done(self):
+        state = pd.load_state('/nonexistent')
+        class Empty(FakeApi):
+            def __call__(self, req, timeout=None):
+                if '/fixtures?' in req.full_url:
+                    r = io.BytesIO(b'[]'); r.__enter__ = lambda *a: r; r.__exit__ = lambda *a: None
+                    return r
+                return super().__call__(req, timeout)
+        client = pd.Client('k', state, opener=Empty(), sleep=lambda s: None)
+        pd.run(state, client, dt.datetime(2026, 12, 7, 8, tzinfo=dt.timezone.utc), limit=250, reserve=10,
+               backfill_from=dt.date(2026, 12, 6), max_days=1, max_fixtures=50, deadline=float('inf'), log=lambda *a: None)
+        self.assertEqual(state['days_done'], [])
+
     def test_no_billable_calls_once_quota_reserve_is_reached(self):
         api = FakeApi()
         state = pd.load_state('/nonexistent')
