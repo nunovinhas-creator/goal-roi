@@ -293,7 +293,8 @@ def public(state, now):
     return {
         'generated_at_utc': iso(now), 'rules_version': RULES_VERSION, 'window_h': WINDOW_H,
         'quota': {'month': state['usage'].get('month'), 'used': state['usage'].get('used', 0),
-                  'limit': state['usage'].get('limit'), 'account': safe_account(state.get('account'))},
+                  'limit': state['usage'].get('limit'), 'account': safe_account(state.get('account')),
+                  'day_allow': state['usage'].get('day_allow')},
         'counts': {'fixtures_seen': len(games), 'with_pinnacle_totals': len(analysed), 'settled': len(settled),
                    'pending_scores': sum(1 for g in analysed.values() if g.get('goals') is None and g.get('score_wanted')),
                    'days_done': len(state['days_done']), 'control_settled': len(control),
@@ -508,6 +509,13 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
         limit = state['usage']['limit'] = lim
         state['usage']['used'] = max(state['usage']['used'], used or 0)
     state['account'] = {'request_limit': lim, 'request_count': used}
+    # quota diária = o que sobra no mês a dividir pelos dias que faltam (todos os pedidos pagos de hoje contam)
+    u = state['usage']
+    today = now.date().isoformat()
+    if u.get('day') != today:
+        days_left = (dt.date(now.year + (now.month == 12), now.month % 12 + 1, 1) - now.date()).days
+        u.update(day=today, day_start=u['used'], day_allow=max(0, room() // max(1, days_left)))
+    day_room = lambda: min(room(), u['day_allow'] - (u['used'] - u['day_start']))
     if not state.get('catalog') and room() > 0:
         state['catalog'] = totals_catalog(client.get('markets', sportId=SPORT))
         log('catálogo: %d mercados de totais' % len(state['catalog']))
@@ -570,11 +578,12 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
     if bsd is not None:
         settle_bsd(state, bsd, now, deadline, log)
 
-    # 3) resultados pela OddsPapi (quota): primeiro jogos com regra, depois a amostra de controlo
+    # 3) resultados pela OddsPapi (quota): primeiro jogos com regra, depois a amostra de controlo.
+    #    A quota que sobra é repartida pelos dias que faltam no mês, para não a gastar toda de uma vez.
     pending = [g for g in state['games'].values() if g.get('status') == 'ok' and g.get('goals') is None and g.get('score_wanted')]
     pending.sort(key=lambda g: (not any(r != 'B0' for r in g.get('rules') or {}), g['kickoff']))
     for g in pending:
-        if room() <= 0 or time.monotonic() > deadline:
+        if day_room() <= 0 or time.monotonic() > deadline:
             break
         try:
             res = final_goals(client.get('scores', fixtureId=g['fixtureId']))
