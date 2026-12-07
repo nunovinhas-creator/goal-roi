@@ -250,6 +250,17 @@ class Run(unittest.TestCase):
         self.assertEqual((a['goals'], a['ft_source']), (3, 'bsd'))
         self.assertNotIn('scores', api.calls)                                      # não gastou quota com resultados
 
+    def test_scores_spread_over_remaining_days_of_month(self):
+        api = FakeApi()
+        state = pd.load_state('/nonexistent')
+        state['usage'] = {'month': '2026-12', 'used': 200}
+        client = pd.Client('k', state, opener=api, sleep=lambda s: None)
+        # 250 - 10 - 200 = 40 por gastar; faltam 25 dias -> 1 por dia; a lista de jogos e o catálogo já gastam 2
+        pd.run(state, client, dt.datetime(2026, 12, 7, 8, tzinfo=dt.timezone.utc), limit=250, reserve=10,
+               backfill_from=dt.date(2026, 12, 6), max_days=1, max_fixtures=50, deadline=float('inf'), log=lambda *a: None)
+        self.assertEqual(state['usage']['day_allow'], 1)
+        self.assertNotIn('scores', api.calls)
+
     def test_no_billable_calls_once_quota_reserve_is_reached(self):
         api = FakeApi()
         state = pd.load_state('/nonexistent')
