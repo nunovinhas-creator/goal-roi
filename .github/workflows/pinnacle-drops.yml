@@ -1,5 +1,6 @@
 name: Drops Pinnacle — teste das regras de quedas
-# Separado do resto do Goal-ROI. Só lê a OddsPapi (histórico de odds da Pinnacle, grátis; fixtures e resultados com quota).
+# Separado do resto do Goal-ROI. Só lê a OddsPapi (histórico de odds da Pinnacle, grátis; fixtures e resultados com quota)
+# e a BSD (resultados, grátis).
 # Estado e relatório vão para o ramo `pinnacle-dados` (não toca em main nem em data/).
 on:
   workflow_dispatch:
@@ -27,6 +28,7 @@ jobs:
       - name: Histórico Pinnacle e resultados
         env:
           ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
           ODDSPAPI_MONTHLY_LIMIT: ${{ vars.ODDSPAPI_MONTHLY_LIMIT }}
           PINNACLE_BACKFILL_FROM: ${{ vars.PINNACLE_BACKFILL_FROM }}
         run: python3 -u scripts/pinnacle_drops.py --state "$RUNNER_TEMP/pinnacle/pinnacle_estado.json" --out "$RUNNER_TEMP/pinnacle/pinnacle.json"

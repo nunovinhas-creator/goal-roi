@@ -98,7 +98,8 @@
     <li><b>R1</b> uma linha Under cai 8 % ou mais → Over 2.5. <b>R2</b> um Over e um Under caem 4 % ou mais → Over 2.5. <b>R3</b> o Over 2.5 ou o Over 3.5 cai entre 5 e 8 % → esse Over. <b>RC</b> R1 ou R3, excluindo os jogos com queda no Over 3 ou com um Over a cair mais de 10 % → Over 2.5. <b>B0</b> amostra de controlo → Over 2.5 (referência).</li>
     <li>Queda = 1 − odd de fecho / odd 24 h antes do início. É uma aproximação aos alertas do oddsalerter, que medem quedas em janelas mais curtas.</li>
     <li>Fonte: OddsPapi. O histórico de odds é grátis; a lista de jogos e os resultados gastam quota (no plano grátis, cerca de 250 pedidos por mês).</li>
-    <li>Os resultados são pedidos para todos os jogos onde alguma regra dispara e para uma amostra fixa de 25 % dos outros jogos, escolhida por hash do id do jogo, sem olhar ao resultado.</li>
+    <li>Por dia é analisada uma amostra fixa de até 150 jogos, por ordem de hash do id (sem olhar a odds nem resultado).</li>
+    <li>Resultados primeiro pela BSD (grátis; só com nomes iguais, hora compatível e um único candidato). O que faltar vem da OddsPapi, dentro da quota, para os jogos com regra e para a amostra de controlo (25 % dos jogos, sorteio fixo).</li>
     <li>Golos do tempo regulamentar. Linhas .25/.75 liquidadas a meio. O ROI −2 % simula uma odd 2 % pior do que a de fecho.</li>
   </ul>
 </details>
@@ -153,7 +154,8 @@
   function result(g) {
     if (g.goals == null) return '<span class="muted">' + (g.score_wanted ? 'por liquidar' : 'fora da amostra') + '</span>';
     var over = g.goals >= 3;
-    return '<b>' + g.ft[0] + '–' + g.ft[1] + '</b> <span class="chip ' + (over ? 'o' : 'u') + '">' + (over ? 'Over' : 'Under') + ' 2.5</span>';
+    return '<b>' + g.ft[0] + '–' + g.ft[1] + '</b> <span class="chip ' + (over ? 'o' : 'u') + '">' + (over ? 'Over' : 'Under') + ' 2.5</span>' +
+      (g.ft_source ? '<br><span class="muted" style="font-size:.75rem">' + esc(g.ft_source === 'bsd' ? 'BSD' : 'OddsPapi') + '</span>' : '');
   }
 
   fetch(SRC + '?t=' + Date.now(), {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (R) {
