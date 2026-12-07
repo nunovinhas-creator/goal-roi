@@ -12,8 +12,9 @@ Aposta à odd de fecho da Pinnacle (e com -2 %). Só totais de golos do tempo re
 Pedidos à OddsPapi:
   /v4/historical-odds  grátis (não gasta quota), 5 s entre chamadas, só jogos terminados
   /v4/fixtures         1 pedido por dia de jogos;  /v4/scores 1 por jogo;  /v4/markets 1 (catálogo, uma vez)
-Os resultados só são pedidos para jogos onde alguma regra dispara e para uma amostra fixa (por hash) dos restantes,
-dentro de uma quota mensal com reserva. A escolha dos jogos nunca depende do resultado. A chave nunca é impressa.
+Por dia analisa uma amostra fixa de jogos (os primeiros por hash). Resultados: primeiro pela BSD (grátis, nomes iguais e
+hora compatível, um só candidato); o que faltar, pela OddsPapi /scores dentro da quota mensal com reserva, só para
+jogos com regra e para a amostra de controlo (25 %, por hash com sal). A escolha dos jogos nunca depende do resultado. A chave nunca é impressa.
 
     python3 scripts/pinnacle_drops.py --state estado.json --out pinnacle.json
 """
@@ -22,8 +23,10 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -48,9 +51,9 @@ BUCKETS = [('< 4 %', 0, 4), ('4–6 %', 4, 6), ('6–8 %', 6, 8), ('8–10 %', 8
 
 
 class ApiError(RuntimeError):
-    def __init__(self, status, code, message=''):
+    def __init__(self, status, code, message='', retry_ms=None):
         super().__init__('%s %s' % (status, code))
-        self.status, self.code, self.message = status, code, message
+        self.status, self.code, self.message, self.retry_ms = status, code, message, retry_ms
 
 
 def utc(s):
@@ -74,6 +77,15 @@ class Client:
         self.last = {}
 
     def get(self, path, **params):
+        for attempt in range(4):
+            try:
+                return self._get(path, **params)
+            except ApiError as e:
+                if e.status != 429 or attempt == 3:
+                    raise
+                self.sleep(min(30.0, max((e.retry_ms or 0) / 1000.0, WAIT.get(path, 1.1)) + 0.5 * (attempt + 1)))
+
+    def _get(self, path, **params):
         wait = WAIT.get(path, 1.1) - (self.clock() - self.last.get(path, -1e9))
         if wait > 0:
             self.sleep(wait)
@@ -89,7 +101,7 @@ class Client:
                 err = json.loads(e.read().decode('utf-8')).get('error') or {}
             except (ValueError, AttributeError):
                 err = {}
-            raise ApiError(e.code, err.get('code') or 'HTTP_%s' % e.code, err.get('message') or '') from None
+            raise ApiError(e.code, err.get('code') or 'HTTP_%s' % e.code, err.get('message') or '', err.get('retryMs')) from None
         finally:
             if path not in ('historical-odds', 'account'):
                 usage = self.state.setdefault('usage', {})
@@ -321,6 +333,108 @@ def account_quota(account):
     return (int(lim) if isinstance(lim, (int, float)) else None, int(used) if isinstance(used, (int, float)) else None)
 
 
+# --------------------------------------------------------------------------------------------- resultados BSD
+BSD_ROOT = 'https://sports.bzzoiro.com/api/v2/'
+DESIG = {'fc', 'cf', 'sc', 'ac', 'afc', 'fk', 'sv', 'sk', 'cd', 'ud', 'sd', 'rc', 'ss', 'as', 'us', 'vfl', 'vfb', 'tsg',
+         'bk', 'if', 'ik', 'aik', 'kv', 'krc', 'rsc', 'cs', 'ca', 'cp', 'rcd', 'club', 'de', 'calcio', '1', 'f', 'c'}
+BSD_MAX_DAYS_PER_RUN = 8
+BSD_TOLERANCE = dt.timedelta(hours=3)
+
+
+def norm(s):
+    s = str(s or '')
+    for a, b in (('ø', 'o'), ('Ø', 'O'), ('æ', 'ae'), ('ß', 'ss'), ('ı', 'i'), ('ł', 'l'), ('Ł', 'L'), ('đ', 'd')):
+        s = s.replace(a, b)
+    s = unicodedata.normalize('NFKD', s)
+    s = ''.join(c for c in s if not unicodedata.combining(c)).casefold().replace('&', 'and')
+    return ' '.join(re.findall(r'[a-z0-9]+', s))
+
+
+def core(s):
+    w = [x for x in norm(s).split() if x not in DESIG]
+    return ' '.join(w) or norm(s)
+
+
+class BSD:
+    """Só leitura. A chave nunca é impressa."""
+    def __init__(self, token, opener=urllib.request.urlopen, sleep=time.sleep):
+        self.token, self.opener, self.sleep = token, opener, sleep
+
+    def get(self, url):
+        if not url.startswith(BSD_ROOT):
+            raise ValueError('URL BSD inesperado')
+        req = urllib.request.Request(url, headers={'Authorization': 'Token ' + self.token, 'Accept': 'application/json',
+                                                   'User-Agent': 'goal-roi-pinnacle/1.0'})
+        for k in range(4):
+            try:
+                with self.opener(req, timeout=40) as r:
+                    return json.loads(r.read().decode('utf-8'))
+            except urllib.error.HTTPError as e:
+                if e.code in (429, 500, 502, 503, 504) and k < 3:
+                    self.sleep(3 * (k + 1))
+                    continue
+                raise
+            except (urllib.error.URLError, TimeoutError):
+                if k < 3:
+                    self.sleep(3 * (k + 1))
+                    continue
+                raise
+
+    def finished(self, day):
+        out, page = [], self.get(BSD_ROOT + 'events/?' + urllib.parse.urlencode(
+            {'limit': 200, 'date_from': day.isoformat(), 'date_to': day.isoformat(), 'status': 'finished'}))
+        while page:
+            out += page.get('results') or []
+            nxt = page.get('next')
+            page = self.get(nxt) if nxt else None
+        return out
+
+
+def match_bsd(game, events):
+    """Um único jogo BSD com os mesmos nomes (normalizados) e início a menos de 3 h -> (golos, (casa, fora))."""
+    kick = utc(game.get('kickoff'))
+    h, a = core(game.get('home')), core(game.get('away'))
+    found = []
+    for e in events:
+        if core(e.get('home_team')) != h or core(e.get('away_team')) != a:
+            continue
+        t = utc(e.get('event_date'))
+        hs, as_ = e.get('home_score'), e.get('away_score')
+        if t and kick and abs(t - kick) <= BSD_TOLERANCE and isinstance(hs, int) and isinstance(as_, int):
+            found.append((hs + as_, (hs, as_)))
+    return found[0] if len(found) == 1 else None
+
+
+def settle_bsd(state, bsd, now, deadline, log=print):
+    pending = [g for g in state['games'].values() if g.get('status') == 'ok' and g.get('goals') is None and g.get('score_wanted')]
+    tried = state.setdefault('bsd_tried', {})
+    days = sorted({g['kickoff'][:10] for g in pending if g.get('kickoff')}, reverse=True)
+    days = [d for d in days if tried.get(d, 0) < 3][:BSD_MAX_DAYS_PER_RUN]   # cada dia no máximo 3 vezes
+    cache, matched = {}, 0
+    for d in days:
+        if time.monotonic() > deadline:
+            break
+        day = dt.date.fromisoformat(d)
+        events = []
+        for x in (day - dt.timedelta(days=1), day, day + dt.timedelta(days=1)):
+            if x not in cache:
+                try:
+                    cache[x] = bsd.finished(x)
+                except (urllib.error.URLError, ValueError, TimeoutError) as e:
+                    state.setdefault('errors', []).append({'at': iso(now), 'error': 'BSD %s: %s' % (x, type(e).__name__)})
+                    cache[x] = []
+            events += cache[x]
+        tried[d] = tried.get(d, 0) + 1
+        for g in pending:
+            if g.get('kickoff', '')[:10] == d and g.get('goals') is None:
+                res = match_bsd(g, events)
+                if res:
+                    g['goals'], g['ft'], g['ft_source'] = res[0], res[1], 'bsd'
+                    matched += 1
+    log('BSD: %d resultados em %d dias' % (matched, len(days)))
+    return matched
+
+
 FIXTURE_VARIANTS = (
     ('datas', lambda start: {'from': start.date().isoformat(), 'to': (start + dt.timedelta(days=1)).date().isoformat()}),
     ('iso', lambda start: {'from': iso(start), 'to': iso(start + dt.timedelta(days=1) - dt.timedelta(seconds=1))}),
@@ -373,14 +487,14 @@ def fetch_day(client, state, start):
 
 def in_sample(fixture_id):
     """Amostra fixa de controlo (por hash do id, independente das odds e do resultado)."""
-    return int(hkey(fixture_id)[:8], 16) / 0xFFFFFFFF < BASELINE_SHARE
+    return int(hkey('controlo|%s' % fixture_id)[:8], 16) / 0xFFFFFFFF < BASELINE_SHARE
 
 
 def wanted(g):
     return any(r != 'B0' for r in g.get('rules') or {}) or in_sample(g['fixtureId'])
 
 
-def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixtures, deadline, log=print):
+def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixtures, deadline, log=print, bsd=None):
     month = now.strftime('%Y-%m')
     if state['usage'].get('month') != month:
         state['usage'] = {'month': month, 'used': 0}
@@ -413,15 +527,21 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
             log('fixtures %s: %s' % (day, e))
             break
         todo = sorted((f for f in fixtures or [] if str(f.get('fixtureId')) not in state['games']), key=lambda f: hkey(f['fixtureId']))
-        log('%s: %d jogos terminados com odds Pinnacle | %s' % (day, len(fixtures or []), json.dumps(state.get('fixtures_debug'), ensure_ascii=False)))
+        target = min(max_fixtures, len(fixtures or []))      # amostra por dia: os primeiros por hash (ordem aleatória fixa)
+        done = len(fixtures or []) - len(todo)
+        log('%s: %d jogos terminados, %d já vistos, alvo %d | %s' % (day, len(fixtures or []), done, target,
+                                                                     json.dumps(state.get('fixtures_debug'), ensure_ascii=False)))
         complete = True
-        for i, f in enumerate(todo):
-            if i >= max_fixtures or time.monotonic() > deadline:
+        for f in todo:
+            if done >= target:
+                break
+            if time.monotonic() > deadline:
                 complete = False
                 break
+            done += 1
             fid = str(f['fixtureId'])
             kickoff = utc(f.get('trueStartTime')) or utc(f.get('startTime'))
-            base = {'fixtureId': fid, 'kickoff': iso(kickoff) if kickoff else None, 'home': f.get('participant1Name'),
+            base = {'fixtureId': fid, 'day': day.isoformat(), 'kickoff': iso(kickoff) if kickoff else None, 'home': f.get('participant1Name'),
                     'away': f.get('participant2Name'), 'league': f.get('tournamentName'), 'country': f.get('categoryName')}
             try:
                 hist = client.get('historical-odds', fixtureId=fid, bookmakers='pinnacle')
@@ -429,7 +549,7 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
                 if e.status == 429:
                     complete = False
                     break
-                state['games'][fid] = dict(base, status='erro', error=e.code)
+                state['games'][fid] = dict(base, status='sem_odds' if e.status == 404 else 'erro', error=e.code)
                 continue
             a = analyse(hist, catalog, kickoff) if kickoff else {'lines': []}
             if not a['lines']:
@@ -442,7 +562,15 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
         if complete and fixtures:          # um dia sem jogos aceites volta a ser tentado (pode ser formato inesperado)
             state['days_done'].append(day.isoformat())
 
-    # 2) resultados: primeiro jogos com regra, depois a amostra de controlo; nunca acima da quota
+    for g in state['games'].values():     # a amostra de controlo pode ter mudado de versão: recalcular o que falta liquidar
+        if g.get('status') == 'ok' and g.get('goals') is None and g.get('score_error') != 'formato_desconhecido':
+            g['score_wanted'] = wanted(g)
+
+    # 2) resultados pela BSD (grátis), por correspondência exata de nomes e hora
+    if bsd is not None:
+        settle_bsd(state, bsd, now, deadline, log)
+
+    # 3) resultados pela OddsPapi (quota): primeiro jogos com regra, depois a amostra de controlo
     pending = [g for g in state['games'].values() if g.get('status') == 'ok' and g.get('goals') is None and g.get('score_wanted')]
     pending.sort(key=lambda g: (not any(r != 'B0' for r in g.get('rules') or {}), g['kickoff']))
     for g in pending:
@@ -459,7 +587,7 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
             g['score_error'] = 'formato_desconhecido'
             g['score_wanted'] = False
             continue
-        g['goals'], g['ft'] = res
+        g['goals'], g['ft'], g['ft_source'] = res[0], res[1], 'oddspapi'
     return state
 
 
@@ -474,13 +602,14 @@ def main():
     env = lambda k, d: os.environ.get(k) or d
     if key:
         client = Client(key, state)
+        token = os.environ.get('BSD_API_KEY', '').strip()
         try:
-            run(state, client, now, limit=int(env('ODDSPAPI_MONTHLY_LIMIT', 250)), reserve=int(env('ODDSPAPI_RESERVE', 10)),
+            run(state, client, now, bsd=BSD(token) if token else None, limit=int(env('ODDSPAPI_MONTHLY_LIMIT', 250)), reserve=int(env('ODDSPAPI_RESERVE', 10)),
                 backfill_from=dt.date.fromisoformat(env('PINNACLE_BACKFILL_FROM', '2026-11-01')),
-                max_days=int(env('PINNACLE_MAX_DAYS', 2)), max_fixtures=int(env('PINNACLE_MAX_FIXTURES', 180)),
+                max_days=int(env('PINNACLE_MAX_DAYS', 2)), max_fixtures=int(env('PINNACLE_MAX_FIXTURES', 150)),
                 deadline=time.monotonic() + 60 * float(env('PINNACLE_MINUTES', 40)))
         except (ApiError, urllib.error.URLError, ValueError) as e:
-            state.setdefault('errors', []).append({'at': iso(now), 'error': str(e)[:200]})
+            state.setdefault('errors', []).append({'at': iso(now), 'error': ('%s' % e)[:200].replace(key, '***')})
             print('erro: %s' % str(e)[:200])
     else:
         state.setdefault('errors', []).append({'at': iso(now), 'error': 'ODDSPAPI_API_KEY em falta'})

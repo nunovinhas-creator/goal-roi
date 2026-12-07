@@ -189,6 +189,67 @@ class Run(unittest.TestCase):
                backfill_from=dt.date(2026, 12, 6), max_days=1, max_fixtures=50, deadline=float('inf'), log=lambda *a: None)
         self.assertEqual(state['days_done'], [])
 
+    def test_429_waits_and_retries(self):
+        api = FakeApi()
+        hits = {'n': 0}
+        def flaky(req, timeout=None):
+            if '/scores?' in req.full_url and hits['n'] < 2:
+                hits['n'] += 1
+                raise urllib.error.HTTPError(req.full_url, 429, 'rl', {}, io.BytesIO(b'{"error":{"code":"RATE_LIMITED","retryMs":420}}'))
+            return api(req, timeout)
+        slept = []
+        state = pd.load_state('/nonexistent')
+        client = pd.Client('k', state, opener=flaky, sleep=slept.append)
+        pd.run(state, client, dt.datetime(2026, 12, 7, 8, tzinfo=dt.timezone.utc), limit=250, reserve=10,
+               backfill_from=dt.date(2026, 12, 6), max_days=1, max_fixtures=50, deadline=float('inf'), log=lambda *a: None)
+        self.assertEqual(state['games']['idA']['goals'], 4)
+        self.assertTrue(any(s >= 0.42 for s in slept))
+
+    def test_day_sample_is_capped_and_marked_done(self):
+        api = FakeApi()
+        state = pd.load_state('/nonexistent')
+        client = pd.Client('k', state, opener=api, sleep=lambda s: None)
+        pd.run(state, client, dt.datetime(2026, 12, 7, 8, tzinfo=dt.timezone.utc), limit=250, reserve=10,
+               backfill_from=dt.date(2026, 12, 6), max_days=1, max_fixtures=1, deadline=float('inf'), log=lambda *a: None)
+        self.assertEqual(len(state['games']), 1)
+        self.assertEqual(state['days_done'], ['2026-12-06'])
+
+    def test_bsd_results_first_and_strict_matching(self):
+        events = [
+            {'home_team': 'FC Alpha', 'away_team': 'Beta SC', 'event_date': '2026-12-06T15:30:00Z', 'home_score': 2, 'away_score': 1},
+            {'home_team': 'Gamma', 'away_team': 'Delta', 'event_date': '2026-12-06T15:00:00Z', 'home_score': 0, 'away_score': 0},
+            {'home_team': 'Gamma', 'away_team': 'Delta', 'event_date': '2026-12-06T16:00:00Z', 'home_score': 1, 'away_score': 0},
+            {'home_team': 'Epsilon', 'away_team': 'Zeta', 'event_date': '2026-12-06T22:00:00Z', 'home_score': 3, 'away_score': 0},
+        ]
+        g = lambda h, a: {'home': h, 'away': a, 'kickoff': KICK.isoformat()}
+        self.assertEqual(pd.match_bsd(g('Alpha', 'Beta'), events), (3, (2, 1)))     # designações FC/SC ignoradas
+        self.assertIsNone(pd.match_bsd(g('Gamma', 'Delta'), events))                  # dois candidatos: nada
+        self.assertIsNone(pd.match_bsd(g('Epsilon', 'Zeta'), events))                 # hora a mais de 3 h
+        self.assertIsNone(pd.match_bsd(g('Alpha United', 'Beta'), events))           # nunca por semelhança
+
+        class FakeBSD:
+            def __init__(self): self.days = []
+            def finished(self, day):
+                self.days.append(day)
+                return events if day == KICK.date() else []
+        api, bsd = FakeApi(), FakeBSD()
+        state = pd.load_state('/nonexistent')
+        client = pd.Client('k', state, opener=api, sleep=lambda s: None)
+        orig = api.__call__
+        def renamed(req, timeout=None):
+            r = orig(req, timeout)
+            if '/fixtures?' in req.full_url:
+                rows = json.loads(r.read())
+                rows[0].update(participant1Name='Alpha', participant2Name='Beta')
+                r = io.BytesIO(json.dumps(rows).encode()); r.__enter__ = lambda *a: r; r.__exit__ = lambda *a: None
+            return r
+        client.opener = renamed
+        pd.run(state, client, dt.datetime(2026, 12, 7, 8, tzinfo=dt.timezone.utc), limit=250, reserve=10,
+               backfill_from=dt.date(2026, 12, 6), max_days=1, max_fixtures=50, deadline=float('inf'), log=lambda *a: None, bsd=bsd)
+        a = state['games']['idA']
+        self.assertEqual((a['goals'], a['ft_source']), (3, 'bsd'))
+        self.assertNotIn('scores', api.calls)                                      # não gastou quota com resultados
+
     def test_no_billable_calls_once_quota_reserve_is_reached(self):
         api = FakeApi()
         state = pd.load_state('/nonexistent')
