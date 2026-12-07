@@ -302,6 +302,17 @@ def load_state(path):
     return s
 
 
+def account_quota(account):
+    """/v4/account -> (limite, pedidos usados) da subscrição ativa, ou (None, None)."""
+    subs = (account or {}).get('subscriptions') or []
+    cur = (account or {}).get('current_subscription_id')
+    sub = next((x for x in subs if x.get('subscription_id') == cur), None) or next((x for x in subs if x.get('is_active')), None)
+    if not sub:
+        return None, None
+    lim, used = sub.get('request_limit'), sub.get('request_count')
+    return (int(lim) if isinstance(lim, (int, float)) else None, int(used) if isinstance(used, (int, float)) else None)
+
+
 def in_sample(fixture_id):
     """Amostra fixa de controlo (por hash do id, independente das odds e do resultado)."""
     return int(hkey(fixture_id)[:8], 16) / 0xFFFFFFFF < BASELINE_SHARE
@@ -318,9 +329,13 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
     state['usage']['limit'] = limit
     room = lambda: limit - reserve - state['usage']['used']
     try:
-        state['account'] = client.get('account')
+        lim, used = account_quota(client.get('account'))
     except (ApiError, urllib.error.URLError, ValueError):
-        state['account'] = None
+        lim, used = None, None
+    if lim:                       # a conta é a fonte certa: limite do plano e pedidos já gastos (inclui os de fora)
+        limit = state['usage']['limit'] = lim
+        state['usage']['used'] = max(state['usage']['used'], used or 0)
+    state['account'] = {'request_limit': lim, 'request_count': used}
     if not state.get('catalog') and room() > 0:
         state['catalog'] = totals_catalog(client.get('markets', sportId=SPORT))
         log('catálogo: %d mercados de totais' % len(state['catalog']))

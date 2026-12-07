@@ -164,7 +164,7 @@
       kpi('Jogos com totais Pinnacle', c.with_pinnacle_totals, (c.fixtures_seen || 0) + ' jogos vistos') +
       kpi('Com resultado', c.settled, (c.pending_scores || 0) + ' à espera') +
       kpi('Over 2.5 (controlo)', pct(c.over25_rate), (c.control_settled || 0) + ' jogos da amostra', c.over25_rate) +
-      kpi('Quota do mês', (q.used || 0) + ' / ' + (q.limit || '—'), 'reserva de 10 pedidos', q.limit ? q.used / q.limit : null);
+      kpi('Quota do mês', (q.used || 0) + ' / ' + (q.limit || '—'), (q.account && q.account.request_count != null ? 'conta: ' + q.account.request_count + ' gastos' : 'reserva de 10 pedidos'), q.limit ? q.used / q.limit : null);
     var rules = R.rules || {};
     document.getElementById('rules').innerHTML = ['R1', 'R2', 'R3', 'RC', 'B0'].filter(function (k) { return rules[k]; }).map(function (k) { return ruleCard(k, rules[k]); }).join('');
     var B = R.buckets || {};

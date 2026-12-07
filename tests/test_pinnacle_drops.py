@@ -90,8 +90,8 @@ class Analysis(unittest.TestCase):
 
 
 class FakeApi:
-    def __init__(self):
-        self.calls = []
+    def __init__(self, count=0):
+        self.calls, self.count = [], count
 
     def __call__(self, req, timeout=None):
         u = urllib.parse.urlparse(req.full_url)
@@ -99,7 +99,9 @@ class FakeApi:
         self.calls.append(path)
         assert q['apiKey'] == 'k'
         if path == 'account':
-            body = {'requestLimit': 250}
+            body = {'current_subscription_id': 's1', 'subscriptions': [
+                {'subscription_id': 's1', 'is_active': True, 'plan': 'free', 'request_limit': 250, 'request_count': self.count,
+                 'bookmakers': {'pinnacle': {'has_live_odds': False}}}]}
         elif path == 'markets':
             body = CATALOG_RAW
         elif path == 'fixtures':
@@ -150,6 +152,16 @@ class Run(unittest.TestCase):
         pd.run(state, client, dt.datetime(2026, 12, 7, tzinfo=dt.timezone.utc), limit=250, reserve=10,
                backfill_from=dt.date(2026, 12, 6), max_days=2, max_fixtures=50, deadline=float('inf'), log=lambda *a: None)
         self.assertEqual(api.calls, ['account'])
+
+    def test_account_quota_overrides_local_counter(self):
+        api = FakeApi(count=245)
+        state = pd.load_state('/nonexistent')
+        client = pd.Client('k', state, opener=api, sleep=lambda s: None)
+        pd.run(state, client, dt.datetime(2026, 12, 7, tzinfo=dt.timezone.utc), limit=999, reserve=10,
+               backfill_from=dt.date(2026, 12, 6), max_days=2, max_fixtures=50, deadline=float('inf'), log=lambda *a: None)
+        self.assertEqual(api.calls, ['account'])
+        self.assertEqual(state['usage']['limit'], 250)
+        self.assertEqual(state['account'], {'request_limit': 250, 'request_count': 245})
 
 
 if __name__ == '__main__':
