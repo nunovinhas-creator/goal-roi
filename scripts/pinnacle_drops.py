@@ -1,0 +1,418 @@
+"""Drops Pinnacle — testa as regras de quedas de totais com o histórico de odds da Pinnacle (OddsPapi).
+
+Regras fixadas a 07/12/2026 (análise de 42 jogos do oddsalerter, 06/12/2026; hipóteses de um só fim de semana):
+  R1  Uma linha Under cai >= 8 %                                   -> Over 2.5
+  R2  Quedas nos dois sentidos (um Over e um Under caem >= 4 %)    -> Over 2.5
+  R3  Over 2.5 ou Over 3.5 cai entre 5 e 8 %                       -> esse Over
+  RC  Combinada: R1 ou R3, sem queda no Over 3 nem queda > 10 % num Over -> Over 2.5
+  B0  Controlo: amostra fixa de 25 % dos jogos (por hash)          -> Over 2.5
+Queda = 1 - odd de fecho / odd de abertura, nas 24 h antes do início (abertura = preço em vigor 24 h antes).
+Aposta à odd de fecho da Pinnacle (e com -2 %). Só totais de golos do tempo regulamentar.
+
+Pedidos à OddsPapi:
+  /v4/historical-odds  grátis (não gasta quota), 5 s entre chamadas, só jogos terminados
+  /v4/fixtures         1 pedido por dia de jogos;  /v4/scores 1 por jogo;  /v4/markets 1 (catálogo, uma vez)
+Os resultados só são pedidos para jogos onde alguma regra dispara e para uma amostra fixa (por hash) dos restantes,
+dentro de uma quota mensal com reserva. A escolha dos jogos nunca depende do resultado. A chave nunca é impressa.
+
+    python3 scripts/pinnacle_drops.py --state estado.json --out pinnacle.json
+"""
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+BASE = 'https://api.oddspapi.io/v4'
+SPORT = 10
+STATE_VERSION = 1
+RULES_VERSION = 'pinnacle_drops_v1_2026-12-07'
+WINDOW_H = 24
+MIN_DROP = 4.0          # queda mínima para contar como sinal (como no oddsalerter)
+BASELINE_SHARE = 0.25   # fração dos jogos sem regra a liquidar (amostra fixa por hash)
+WAIT = {'historical-odds': 5.2, 'fixtures': 2.2, 'scores': 1.1, 'markets': 1.1, 'account': 1.1}
+RULES = {
+    'R1': ('Under cai ≥ 8 %', 'Uma linha Under cai 8 % ou mais', 'Over 2.5'),
+    'R2': ('Quedas nos dois sentidos', 'Um Over e um Under caem 4 % ou mais', 'Over 2.5'),
+    'R3': ('Over 2.5/3.5 cai 5–8 %', 'Queda moderada no Over 2.5 ou 3.5', 'esse Over'),
+    'RC': ('Regra combinada', 'R1 ou R3, sem queda no Over 3 nem Over a cair > 10 %', 'Over 2.5'),
+    'B0': ('Controlo: amostra de jogos', 'Sem filtro, 25 % dos jogos escolhidos por sorteio fixo', 'Over 2.5'),
+}
+BUCKETS = [('< 4 %', 0, 4), ('4–6 %', 4, 6), ('6–8 %', 6, 8), ('8–10 %', 8, 10), ('≥ 10 %', 10, 1e9)]
+
+
+class ApiError(RuntimeError):
+    def __init__(self, status, code, message=''):
+        super().__init__('%s %s' % (status, code))
+        self.status, self.code, self.message = status, code, message
+
+
+def utc(s):
+    if not s:
+        return None
+    d = dt.datetime.fromisoformat(str(s).replace('Z', '+00:00'))
+    return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
+
+
+def iso(d):
+    return d.astimezone(dt.timezone.utc).isoformat().replace('+00:00', 'Z')
+
+
+def hkey(fixture_id):
+    return hashlib.sha256(str(fixture_id).encode()).hexdigest()
+
+
+class Client:
+    def __init__(self, key, state, opener=urllib.request.urlopen, sleep=time.sleep, clock=time.monotonic):
+        self.key, self.state, self.opener, self.sleep, self.clock = key, state, opener, sleep, clock
+        self.last = {}
+
+    def get(self, path, **params):
+        wait = WAIT.get(path, 1.1) - (self.clock() - self.last.get(path, -1e9))
+        if wait > 0:
+            self.sleep(wait)
+        params['apiKey'] = self.key
+        url = '%s/%s?%s' % (BASE, path, urllib.parse.urlencode(params))
+        req = urllib.request.Request(url, headers={'Accept': 'application/json', 'User-Agent': 'goal-roi-pinnacle-drops'})
+        try:
+            self.last[path] = self.clock()
+            with self.opener(req, timeout=60) as r:
+                body = json.loads(r.read().decode('utf-8'))
+        except urllib.error.HTTPError as e:
+            try:
+                err = json.loads(e.read().decode('utf-8')).get('error') or {}
+            except (ValueError, AttributeError):
+                err = {}
+            raise ApiError(e.code, err.get('code') or 'HTTP_%s' % e.code, err.get('message') or '') from None
+        finally:
+            if path not in ('historical-odds', 'account'):
+                usage = self.state.setdefault('usage', {})
+                usage['used'] = usage.get('used', 0) + 1
+        return body
+
+
+# --------------------------------------------------------------------------------------------- análise
+
+def totals_catalog(markets):
+    """Catálogo /v4/markets -> {marketId: {'line', 'over', 'under'}} para totais de golos do tempo regulamentar."""
+    out = {}
+    for m in markets or []:
+        if m.get('sportId') not in (None, SPORT) or m.get('playerProp'):
+            continue
+        if str(m.get('marketType') or '').lower() != 'totals' or str(m.get('period') or '').lower() != 'fulltime':
+            continue
+        name = str(m.get('marketName') or '').lower()
+        if any(w in name for w in ('corner', 'card', 'booking', 'team', 'home', 'away', 'half', 'asian handicap')):
+            continue
+        outs = {str(o.get('outcomeName') or '').strip().lower(): o.get('outcomeId') for o in m.get('outcomes') or []}
+        if 'over' in outs and 'under' in outs and m.get('handicap') is not None:
+            out[str(m['marketId'])] = {'line': float(m['handicap']), 'over': str(outs['over']), 'under': str(outs['under'])}
+    return out
+
+
+def pinnacle_markets(history):
+    books = (history or {}).get('bookmakers') or {}
+    for slug in sorted(books):
+        if slug == 'pinnacle' or slug.startswith('pinnacle'):
+            return books[slug].get('markets') or {}
+    return {}
+
+
+def series(outcome):
+    rows = []
+    for rows_ in ((outcome or {}).get('players') or {}).values():
+        for r in rows_ or []:
+            t, p = utc(r.get('createdAt')), r.get('price')
+            if t and p and r.get('active', True) is not False and float(p) > 1:
+                rows.append((t, float(p)))
+    return sorted(rows)
+
+
+def open_close(rows, kickoff, window_h=WINDOW_H):
+    """(abertura, fecho) nas window_h horas antes do início; None se não houver preço antes do início."""
+    before = [r for r in rows if r[0] < kickoff]
+    if not before:
+        return None
+    start = kickoff - dt.timedelta(hours=window_h)
+    prior = [r for r in before if r[0] <= start]
+    opening = prior[-1] if prior else before[0]
+    return opening[1], before[-1][1]
+
+
+def drop_pct(o, c):
+    return round((1 - c / o) * 100, 2) if o and c and c < o else 0.0
+
+
+def analyse(history, catalog, kickoff):
+    """-> {'lines': [{line, side, open, close, drop}], 'close_o25': odd, 'close_o35': odd} só com a Pinnacle."""
+    lines = []
+    for mid, market in pinnacle_markets(history).items():
+        meta = catalog.get(str(mid))
+        if not meta:
+            continue
+        outcomes = market.get('outcomes') or {}
+        for side in ('over', 'under'):
+            oc = open_close(series(outcomes.get(meta[side])), kickoff)
+            if oc:
+                lines.append({'line': meta['line'], 'side': side, 'open': oc[0], 'close': oc[1], 'drop': drop_pct(*oc)})
+    lines.sort(key=lambda x: (x['line'], x['side']))
+    close = lambda L: next((x['close'] for x in lines if x['side'] == 'over' and x['line'] == L), None)
+    return {'lines': lines, 'close_o25': close(2.5), 'close_o35': close(3.5)}
+
+
+def rules(a):
+    """Regras que disparam -> {regra: {'line', 'odds'}} (aposta Over à odd de fecho da Pinnacle)."""
+    lines = a['lines']
+    over = [x for x in lines if x['side'] == 'over']
+    under = [x for x in lines if x['side'] == 'under']
+    max_u = max([x['drop'] for x in under] or [0])
+    max_o = max([x['drop'] for x in over] or [0])
+    out = {}
+    o25 = {'line': 2.5, 'odds': a['close_o25']} if a['close_o25'] else None
+    r1 = max_u >= 8
+    r2 = max_u >= MIN_DROP and max_o >= MIN_DROP
+    r3 = next(({'line': x['line'], 'odds': x['close']} for x in sorted(over, key=lambda x: x['line'])
+               if x['line'] in (2.5, 3.5) and 5 <= x['drop'] <= 8), None)
+    avoid = any(x['line'] == 3.0 and x['drop'] >= MIN_DROP for x in over) or max_o > 10
+    if r1 and o25:
+        out['R1'] = o25
+    if r2 and o25:
+        out['R2'] = o25
+    if r3:
+        out['R3'] = r3
+    if (r1 or r3) and not avoid and o25:
+        out['RC'] = o25
+    if o25:
+        out['B0'] = o25
+    return out, {'max_under': max_u, 'max_over': max_o, 'avoid': avoid}
+
+
+def settle(line, odds, goals):
+    """Over `line` à odd `odds` com `goals` golos -> unidades por 1 apostado (linhas .25/.75 divididas)."""
+    parts = [line - 0.25, line + 0.25] if abs(line * 4) % 2 == 1 else [line]
+    res = [(odds - 1) if goals > p else 0.0 if goals == p else -1.0 for p in parts]
+    return round(sum(res) / len(res), 4)
+
+
+def final_goals(scores):
+    """/v4/scores -> golos no tempo regulamentar, ou None se o formato não for claro."""
+    per = (scores or {}).get('scores') or {}
+    per = per.get('periods', per) if isinstance(per, dict) else {}
+    for k in ('fulltime', 'result'):
+        if isinstance(per.get(k), dict):
+            p = per[k]
+            if p.get('participant1Score') is not None and p.get('participant2Score') is not None:
+                return int(p['participant1Score']) + int(p['participant2Score']), (int(p['participant1Score']), int(p['participant2Score']))
+    keys = sorted(per)
+    if keys == ['1', '2'] and all(isinstance(per[k], dict) for k in keys):
+        h = sum(int(per[k].get('participant1Score') or 0) for k in keys)
+        a = sum(int(per[k].get('participant2Score') or 0) for k in keys)
+        return h + a, (h, a)
+    return None
+
+
+# --------------------------------------------------------------------------------------------- relatório
+# B0, a taxa de referência e o mapa das quedas usam só a amostra de controlo: os jogos com regra têm sempre resultado
+# e enviesariam estas contas.
+
+def summary(games):
+    def blank(r):
+        return {'label': RULES[r][0], 'description': RULES[r][1], 'bet': RULES[r][2], 'bets': 0, 'settled': 0, 'wins': 0,
+                'pushes': 0, 'units': 0.0, 'units_2': 0.0, 'inv_odds': 0.0}
+    by = {r: blank(r) for r in RULES}
+    for g in games.values():
+        for r, bet in (g.get('rules') or {}).items():
+            if r not in by or (r == 'B0' and not in_sample(g['fixtureId'])):
+                continue
+            s = by[r]
+            s['bets'] += 1
+            if g.get('goals') is None or not bet.get('odds'):
+                continue
+            u = settle(bet['line'], bet['odds'], g['goals'])
+            u2 = settle(bet['line'], 1 + (bet['odds'] - 1) * 0.98, g['goals'])
+            s['settled'] += 1
+            s['wins'] += 1 if u > 0 else 0
+            s['pushes'] += 1 if u == 0 else 0
+            s['units'] = round(s['units'] + u, 4)
+            s['units_2'] = round(s['units_2'] + u2, 4)
+            s['inv_odds'] += 1 / bet['odds']
+    for s in by.values():
+        n = s.pop('inv_odds')
+        s['roi'] = round(s['units'] / s['settled'], 4) if s['settled'] else None
+        s['roi_2'] = round(s['units_2'] / s['settled'], 4) if s['settled'] else None
+        s['hit'] = round(s['wins'] / s['settled'], 4) if s['settled'] else None
+        s['need'] = round(n / s['settled'], 4) if s['settled'] else None
+    return by
+
+
+def buckets(games):
+    out = {}
+    for side, key in (('under', 'max_under'), ('over', 'max_over')):
+        rows = []
+        for label, lo, hi in BUCKETS:
+            sel = [g for g in games.values() if g.get('goals') is not None and in_sample(g['fixtureId'])
+                   and lo <= (g.get('signals') or {}).get(key, 0) < hi]
+            n = len(sel)
+            rows.append({'label': label, 'games': n, 'over25': sum(1 for g in sel if g['goals'] >= 3),
+                         'rate': round(sum(1 for g in sel if g['goals'] >= 3) / n, 4) if n else None})
+        out[side] = rows
+    return out
+
+
+def public(state, now):
+    games = state['games']
+    analysed = {k: g for k, g in games.items() if g.get('status') == 'ok'}
+    settled = [g for g in analysed.values() if g.get('goals') is not None]
+    control = [g for g in settled if in_sample(g['fixtureId'])]
+    recent = sorted(analysed.values(), key=lambda g: g['kickoff'], reverse=True)
+    show = [g for g in recent if any(r != 'B0' for r in g.get('rules') or {})][:150]
+    return {
+        'generated_at_utc': iso(now), 'rules_version': RULES_VERSION, 'window_h': WINDOW_H,
+        'quota': {'month': state['usage'].get('month'), 'used': state['usage'].get('used', 0),
+                  'limit': state['usage'].get('limit'), 'account': state.get('account')},
+        'counts': {'fixtures_seen': len(games), 'with_pinnacle_totals': len(analysed), 'settled': len(settled),
+                   'pending_scores': sum(1 for g in analysed.values() if g.get('goals') is None and g.get('score_wanted')),
+                   'days_done': len(state['days_done']), 'control_settled': len(control),
+                   'over25_rate': round(sum(1 for g in control if g['goals'] >= 3) / len(control), 4) if control else None},
+        'rules': summary(analysed),
+        'buckets': buckets(analysed),
+        'games': show,
+        'errors': state.get('errors', [])[-15:],
+        'note': ('Regras de um só fim de semana (06/12/2026). Menos de 300 apostas liquidadas numa regra = sem conclusão. '
+                 'Odds de fecho da Pinnacle; o preço real pode ser pior. Resultados só para jogos com regra e para uma '
+                 'amostra fixa dos restantes.'),
+    }
+
+
+# --------------------------------------------------------------------------------------------- execução
+
+def load_state(path):
+    try:
+        s = json.loads(Path(path).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        s = {}
+    if s.get('version') != STATE_VERSION:
+        s = {'version': STATE_VERSION, 'catalog': None, 'games': {}, 'days_done': [], 'usage': {}, 'errors': []}
+    return s
+
+
+def in_sample(fixture_id):
+    """Amostra fixa de controlo (por hash do id, independente das odds e do resultado)."""
+    return int(hkey(fixture_id)[:8], 16) / 0xFFFFFFFF < BASELINE_SHARE
+
+
+def wanted(g):
+    return any(r != 'B0' for r in g.get('rules') or {}) or in_sample(g['fixtureId'])
+
+
+def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixtures, deadline, log=print):
+    month = now.strftime('%Y-%m')
+    if state['usage'].get('month') != month:
+        state['usage'] = {'month': month, 'used': 0}
+    state['usage']['limit'] = limit
+    room = lambda: limit - reserve - state['usage']['used']
+    try:
+        state['account'] = client.get('account')
+    except (ApiError, urllib.error.URLError, ValueError):
+        state['account'] = None
+    if not state.get('catalog') and room() > 0:
+        state['catalog'] = totals_catalog(client.get('markets', sportId=SPORT))
+        log('catálogo: %d mercados de totais' % len(state['catalog']))
+    catalog = state['catalog'] or {}
+
+    # 1) dias novos primeiro (ontem para trás), depois o arquivo até backfill_from
+    yesterday = (now - dt.timedelta(days=1)).date()
+    days = [yesterday - dt.timedelta(days=i) for i in range((yesterday - backfill_from).days + 1)]
+    for day in [d for d in days if d.isoformat() not in state['days_done']][:max_days]:
+        if room() <= 0 or time.monotonic() > deadline:
+            break
+        start = dt.datetime.combine(day, dt.time(), dt.timezone.utc)
+        fixtures = client.get('fixtures', sportId=SPORT, statusId=2, hasOdds='true', bookmakers='pinnacle',
+                              **{'from': iso(start), 'to': iso(start + dt.timedelta(days=1))})
+        todo = sorted((f for f in fixtures or [] if str(f.get('fixtureId')) not in state['games']), key=lambda f: hkey(f['fixtureId']))
+        log('%s: %d jogos terminados com odds Pinnacle' % (day, len(fixtures or [])))
+        complete = True
+        for i, f in enumerate(todo):
+            if i >= max_fixtures or time.monotonic() > deadline:
+                complete = False
+                break
+            fid = str(f['fixtureId'])
+            kickoff = utc(f.get('trueStartTime')) or utc(f.get('startTime'))
+            base = {'fixtureId': fid, 'kickoff': iso(kickoff) if kickoff else None, 'home': f.get('participant1Name'),
+                    'away': f.get('participant2Name'), 'league': f.get('tournamentName'), 'country': f.get('categoryName')}
+            try:
+                hist = client.get('historical-odds', fixtureId=fid, bookmakers='pinnacle')
+            except ApiError as e:
+                if e.status == 429:
+                    complete = False
+                    break
+                state['games'][fid] = dict(base, status='erro', error=e.code)
+                continue
+            a = analyse(hist, catalog, kickoff) if kickoff else {'lines': []}
+            if not a['lines']:
+                state['games'][fid] = dict(base, status='sem_totais')
+                continue
+            fired, signals = rules(a)
+            g = dict(base, status='ok', lines=a['lines'], rules=fired, signals=signals, goals=None)
+            g['score_wanted'] = wanted(g)
+            state['games'][fid] = g
+        if complete:
+            state['days_done'].append(day.isoformat())
+
+    # 2) resultados: primeiro jogos com regra, depois a amostra de controlo; nunca acima da quota
+    pending = [g for g in state['games'].values() if g.get('status') == 'ok' and g.get('goals') is None and g.get('score_wanted')]
+    pending.sort(key=lambda g: (not any(r != 'B0' for r in g.get('rules') or {}), g['kickoff']))
+    for g in pending:
+        if room() <= 0 or time.monotonic() > deadline:
+            break
+        try:
+            res = final_goals(client.get('scores', fixtureId=g['fixtureId']))
+        except ApiError as e:
+            if e.status == 429:
+                break
+            g['score_error'] = e.code
+            continue
+        if res is None:
+            g['score_error'] = 'formato_desconhecido'
+            g['score_wanted'] = False
+            continue
+        g['goals'], g['ft'] = res
+    return state
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    cli.add_argument('--state', required=True)
+    cli.add_argument('--out', required=True)
+    a = cli.parse_args()
+    key = os.environ.get('ODDSPAPI_API_KEY', '').strip()
+    state = load_state(a.state)
+    now = dt.datetime.now(dt.timezone.utc)
+    env = lambda k, d: os.environ.get(k) or d
+    if key:
+        client = Client(key, state)
+        try:
+            run(state, client, now, limit=int(env('ODDSPAPI_MONTHLY_LIMIT', 250)), reserve=int(env('ODDSPAPI_RESERVE', 10)),
+                backfill_from=dt.date.fromisoformat(env('PINNACLE_BACKFILL_FROM', '2026-11-01')),
+                max_days=int(env('PINNACLE_MAX_DAYS', 2)), max_fixtures=int(env('PINNACLE_MAX_FIXTURES', 180)),
+                deadline=time.monotonic() + 60 * float(env('PINNACLE_MINUTES', 40)))
+        except (ApiError, urllib.error.URLError, ValueError) as e:
+            state.setdefault('errors', []).append({'at': iso(now), 'error': str(e)[:200]})
+            print('erro: %s' % str(e)[:200])
+    else:
+        state.setdefault('errors', []).append({'at': iso(now), 'error': 'ODDSPAPI_API_KEY em falta'})
+        print('ODDSPAPI_API_KEY em falta: só republica o estado')
+    state['errors'] = state.get('errors', [])[-50:]
+    Path(a.state).write_text(json.dumps(state, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    Path(a.out).write_text(json.dumps(public(state, now), ensure_ascii=False, indent=1), encoding='utf-8')
+    print(json.dumps(public(state, now)['counts']))
+
+
+if __name__ == '__main__':
+    sys.exit(main())

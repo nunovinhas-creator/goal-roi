@@ -1,0 +1,156 @@
+import datetime as dt
+import importlib.util
+import io
+import json
+import unittest
+import urllib.parse
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location('pinnacle_drops', ROOT/'scripts/pinnacle_drops.py')
+pd = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pd)
+
+KICK = dt.datetime(2026, 12, 6, 15, 0, tzinfo=dt.timezone.utc)
+CATALOG_RAW = [
+    {'marketId': 1010, 'marketName': 'Over Under Full Time', 'marketType': 'totals', 'period': 'fulltime', 'handicap': 2.5,
+     'sportId': 10, 'playerProp': False, 'outcomes': [{'outcomeId': 1010, 'outcomeName': 'Over'}, {'outcomeId': 1011, 'outcomeName': 'Under'}]},
+    {'marketId': 1012, 'marketName': 'Over Under Full Time', 'marketType': 'totals', 'period': 'fulltime', 'handicap': 3.5,
+     'sportId': 10, 'playerProp': False, 'outcomes': [{'outcomeId': 1012, 'outcomeName': 'Over'}, {'outcomeId': 1013, 'outcomeName': 'Under'}]},
+    {'marketId': 1014, 'marketName': 'Over Under Full Time', 'marketType': 'totals', 'period': 'fulltime', 'handicap': 3.0,
+     'sportId': 10, 'playerProp': False, 'outcomes': [{'outcomeId': 1014, 'outcomeName': 'Over'}, {'outcomeId': 1015, 'outcomeName': 'Under'}]},
+    {'marketId': 2010, 'marketName': 'Over Under 1st Half', 'marketType': 'totals', 'period': 'p1', 'handicap': 1.5,
+     'sportId': 10, 'outcomes': [{'outcomeId': 2010, 'outcomeName': 'Over'}, {'outcomeId': 2011, 'outcomeName': 'Under'}]},
+    {'marketId': 3010, 'marketName': 'Corners Over Under', 'marketType': 'totals', 'period': 'fulltime', 'handicap': 9.5,
+     'sportId': 10, 'outcomes': [{'outcomeId': 3010, 'outcomeName': 'Over'}, {'outcomeId': 3011, 'outcomeName': 'Under'}]},
+]
+
+
+def rows(*points, active=True):
+    """(horas antes do início, odd) -> linhas no formato /historical-odds (mais recentes primeiro, como a API)."""
+    out = [{'createdAt': (KICK - dt.timedelta(hours=h)).isoformat(), 'price': p, 'active': active, 'exchangeMeta': None} for h, p in points]
+    return {'players': {'0': out[::-1]}}
+
+
+def history(markets, slug='pinnacle'):
+    return {'fixtureId': 'id1', 'bookmakers': {slug: {'markets': markets}}}
+
+
+class Analysis(unittest.TestCase):
+    def setUp(self):
+        self.cat = pd.totals_catalog(CATALOG_RAW)
+
+    def test_catalog_keeps_only_fulltime_goal_totals(self):
+        self.assertEqual(sorted(self.cat), ['1010', '1012', '1014'])
+        self.assertEqual(self.cat['1012'], {'line': 3.5, 'over': '1012', 'under': '1013'})
+
+    def test_open_is_price_in_force_24h_before_and_close_is_last_before_kickoff(self):
+        s = pd.series(rows((30, 2.00), (20, 1.95), (2, 1.80), (-1, 1.50)))
+        self.assertEqual(pd.open_close(s, KICK), (2.00, 1.80))
+        self.assertEqual(pd.drop_pct(2.00, 1.80), 10.0)
+        self.assertEqual(pd.drop_pct(1.80, 2.00), 0.0)
+
+    def test_inactive_rows_ignored_and_slug_variants_accepted(self):
+        h = history({'1010': {'outcomes': {'1010': rows((30, 2.0), (1, 1.9)), '1011': rows((5, 1.0), active=False)}}}, slug='pinnacle+30')
+        a = pd.analyse(h, self.cat, KICK)
+        self.assertEqual([(x['side'], x['drop']) for x in a['lines']], [('over', 5.0)])
+        self.assertEqual(a['close_o25'], 1.9)
+
+    def test_rules(self):
+        h = history({
+            '1010': {'outcomes': {'1010': rows((30, 2.10), (1, 2.10)), '1011': rows((30, 1.80), (1, 1.62))}},   # Under 2.5 -10 %
+            '1012': {'outcomes': {'1012': rows((30, 3.00), (1, 2.79))}},                                       # Over 3.5 -7 %
+        })
+        fired, sig = pd.rules(pd.analyse(h, self.cat, KICK))
+        self.assertEqual(sorted(fired), ['B0', 'R1', 'R2', 'R3', 'RC'])
+        self.assertEqual(fired['R3'], {'line': 3.5, 'odds': 2.79})
+        self.assertEqual(fired['R1'], {'line': 2.5, 'odds': 2.10})
+        self.assertEqual(sig['max_under'], 10.0)
+
+    def test_combined_rule_avoids_over3_drop(self):
+        h = history({
+            '1010': {'outcomes': {'1010': rows((30, 2.0), (1, 2.0)), '1011': rows((30, 1.8), (1, 1.6))}},
+            '1014': {'outcomes': {'1014': rows((30, 2.4), (1, 2.25))}},
+        })
+        fired, sig = pd.rules(pd.analyse(h, self.cat, KICK))
+        self.assertIn('R1', fired)
+        self.assertNotIn('RC', fired)
+        self.assertTrue(sig['avoid'])
+
+    def test_settle_and_scores(self):
+        self.assertEqual(pd.settle(2.5, 2.0, 3), 1.0)
+        self.assertEqual(pd.settle(2.5, 2.0, 2), -1.0)
+        self.assertEqual(pd.settle(3.0, 2.0, 3), 0.0)
+        self.assertEqual(pd.settle(2.75, 2.0, 3), 0.5)
+        self.assertEqual(pd.final_goals({'scores': {'periods': {'fulltime': {'participant1Score': 2, 'participant2Score': 1},
+                                                                'result': {'participant1Score': 3, 'participant2Score': 1}}}}), (3, (2, 1)))
+        self.assertEqual(pd.final_goals({'scores': {'1': {'participant1Score': 1, 'participant2Score': 0},
+                                                    '2': {'participant1Score': 1, 'participant2Score': 2}}}), (4, (2, 2)))
+        self.assertIsNone(pd.final_goals({'scores': {'0': {}, '1': {}, '2': {}, '3': {}}}))
+
+
+class FakeApi:
+    def __init__(self):
+        self.calls = []
+
+    def __call__(self, req, timeout=None):
+        u = urllib.parse.urlparse(req.full_url)
+        path, q = u.path.rsplit('/', 1)[-1], dict(urllib.parse.parse_qsl(u.query))
+        self.calls.append(path)
+        assert q['apiKey'] == 'k'
+        if path == 'account':
+            body = {'requestLimit': 250}
+        elif path == 'markets':
+            body = CATALOG_RAW
+        elif path == 'fixtures':
+            body = [{'fixtureId': 'idA', 'startTime': KICK.isoformat(), 'participant1Name': 'A', 'participant2Name': 'B', 'tournamentName': 'L'},
+                    {'fixtureId': 'idB', 'startTime': KICK.isoformat(), 'participant1Name': 'C', 'participant2Name': 'D', 'tournamentName': 'L'}]
+        elif path == 'historical-odds':
+            if q['fixtureId'] == 'idA':
+                body = history({'1010': {'outcomes': {'1010': rows((30, 2.1), (1, 2.1)), '1011': rows((30, 1.8), (1, 1.6))}}})
+            else:
+                body = history({})
+        elif path == 'scores':
+            body = {'fixtureId': q['fixtureId'], 'scores': {'periods': {'fulltime': {'participant1Score': 2, 'participant2Score': 2}}}}
+        r = io.BytesIO(json.dumps(body).encode())
+        r.__enter__ = lambda *a: r
+        r.__exit__ = lambda *a: None
+        return r
+
+
+class Run(unittest.TestCase):
+    def test_end_to_end_respects_quota_and_never_bills_history(self):
+        api = FakeApi()
+        state = pd.load_state('/nonexistent')
+        client = pd.Client('k', state, opener=api, sleep=lambda s: None)
+        now = dt.datetime(2026, 12, 7, 8, 0, tzinfo=dt.timezone.utc)
+        pd.run(state, client, now, limit=250, reserve=10, backfill_from=dt.date(2026, 12, 6), max_days=2, max_fixtures=50,
+               deadline=float('inf'), log=lambda *a: None)
+        self.assertEqual(state['days_done'], ['2026-12-06'])
+        self.assertEqual(state['games']['idB']['status'], 'sem_totais')
+        g = state['games']['idA']
+        self.assertEqual(g['goals'], 4)
+        self.assertIn('R1', g['rules'])
+        # markets + fixtures + scores; account and historical-odds are free
+        self.assertEqual(state['usage']['used'], 3)
+        out = pd.public(state, now)
+        self.assertEqual(out['rules']['R1']['settled'], 1)
+        self.assertAlmostEqual(out['rules']['R1']['units'], 1.1)
+        self.assertEqual(out['counts']['settled'], 1)
+        expected = 1 if pd.in_sample('idA') else 0          # o controlo B0 só conta a amostra fixa
+        self.assertEqual(out['rules']['B0']['bets'], expected)
+        self.assertEqual(out['counts']['control_settled'], expected)
+        json.dumps(out)
+
+    def test_no_billable_calls_once_quota_reserve_is_reached(self):
+        api = FakeApi()
+        state = pd.load_state('/nonexistent')
+        state['usage'] = {'month': '2026-12', 'used': 240}
+        client = pd.Client('k', state, opener=api, sleep=lambda s: None)
+        pd.run(state, client, dt.datetime(2026, 12, 7, tzinfo=dt.timezone.utc), limit=250, reserve=10,
+               backfill_from=dt.date(2026, 12, 6), max_days=2, max_fixtures=50, deadline=float('inf'), log=lambda *a: None)
+        self.assertEqual(api.calls, ['account'])
+
+
+if __name__ == '__main__':
+    unittest.main()
