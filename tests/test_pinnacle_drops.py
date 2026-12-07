@@ -109,7 +109,7 @@ class FakeApi:
             if self.fixtures_404_for_dates and 'T' not in q['from']:
                 raise urllib.error.HTTPError(req.full_url, 404, 'nf', {}, io.BytesIO(b'{"error":{"code":"FIXTURE_NOT_FOUND"}}'))
             body = [{'fixtureId': 'idA', 'startTime': KICK.isoformat(), 'statusId': 2, 'hasOdds': True, 'participant1Name': 'A', 'participant2Name': 'B', 'tournamentName': 'L'},
-                    {'fixtureId': 'idB', 'startTime': KICK.isoformat(), 'statusId': 2, 'hasOdds': True, 'participant1Name': 'C', 'participant2Name': 'D', 'tournamentName': 'L'},
+                    {'fixtureId': 'idB', 'startTime': KICK.isoformat(), 'statusId': 2, 'hasOdds': False, 'participant1Name': 'C', 'participant2Name': 'D', 'tournamentName': 'L'},
                     {'fixtureId': 'idC', 'startTime': KICK.isoformat(), 'statusId': 0, 'participant1Name': 'E', 'participant2Name': 'F'},
                     {'fixtureId': 'idD', 'startTime': (KICK + dt.timedelta(days=1)).isoformat(), 'statusId': 2, 'participant1Name': 'G', 'participant2Name': 'H'}]
         elif path == 'historical-odds':
