@@ -78,6 +78,42 @@ class Analysis(unittest.TestCase):
         self.assertNotIn('RC', fired)
         self.assertTrue(sig['avoid'])
 
+    def test_windows_6h_and_2h(self):
+        h = history({'1010': {'outcomes': {'1011': rows((30, 2.00), (5, 1.90), (1, 1.71))}}})
+        x = pd.analyse(h, self.cat, KICK)['lines'][0]
+        self.assertEqual((x['drop'], x['d6'], x['d2']), (14.5, 14.5, 10.0))
+        self.assertEqual((x['p6'], x['p2']), (2.0, 1.9))
+
+    def test_under_settlement(self):
+        self.assertEqual(pd.settle_side('under', 2.5, 1.8, 2), 0.8)
+        self.assertEqual(pd.settle_side('under', 2.5, 1.8, 3), -1.0)
+        self.assertEqual(pd.settle_side('under', 3.0, 1.8, 3), 0.0)
+
+    def test_sweep_splits_exploratory_and_prospective(self):
+        line = lambda d: [{'line': 2.5, 'side': 'under', 'open': 2.0, 'close': 1.8, 'drop': d, 'd6': d, 'd2': 0.0}]
+        games = {
+            'a': {'fixtureId': 'a', 'status': 'ok', 'day': '2026-12-06', 'goals': 1, 'lines': line(9.0)},
+            'b': {'fixtureId': 'b', 'status': 'ok', 'day': '2026-12-08', 'goals': 4, 'lines': line(9.0)},
+            'c': {'fixtureId': 'c', 'status': 'ok', 'day': '2026-12-08', 'goals': None, 'lines': line(9.0)},
+        }
+        sw = pd.sweep(games)
+        cell = next(c for c in sw['cells'] if c['line'] == 2.5 and c['side'] == 'under' and c['window'] == '24h' and c['band'] == [8, 12])
+        self.assertEqual((cell['exploratory']['n'], cell['exploratory']['units']), (1, 0.8))
+        self.assertEqual((cell['prospective']['n'], cell['prospective']['units']), (1, -1.0))
+        self.assertEqual(sw['cells_tested'], 72)
+        two_h = next(c for c in sw['cells'] if c['line'] == 2.5 and c['side'] == 'under' and c['window'] == '2h' and c['band'] == [8, 12])
+        self.assertEqual(two_h['prospective'], {'n': 0})
+
+    def test_calibration_uses_control_sample_only(self):
+        mk = lambda fid, goals: {'fixtureId': fid, 'status': 'ok', 'goals': goals, 'lines': [
+            {'line': 2.5, 'side': 'over', 'close': 2.0}, {'line': 2.5, 'side': 'under', 'close': 2.0}]}
+        ids = ['id%d' % i for i in range(400)]
+        games = {i: mk(i, 3 if n % 2 else 1) for n, i in enumerate(ids)}
+        cal = pd.calibration(games)
+        self.assertEqual(cal['games'], sum(pd.in_sample(i) for i in ids))
+        b = next(b for b in cal['bins'] if b['bin'] == [0.5, 0.6])
+        self.assertEqual(b['implied'], 0.5)
+
     def test_settle_and_scores(self):
         self.assertEqual(pd.settle(2.5, 2.0, 3), 1.0)
         self.assertEqual(pd.settle(2.5, 2.0, 2), -1.0)
@@ -260,6 +296,20 @@ class Run(unittest.TestCase):
                backfill_from=dt.date(2026, 12, 6), max_days=1, max_fixtures=50, deadline=float('inf'), log=lambda *a: None)
         self.assertEqual(state['usage']['day_allow'], 1)
         self.assertNotIn('scores', api.calls)
+
+    def test_old_games_are_reanalysed_for_short_windows_for_free(self):
+        api = FakeApi()
+        state = pd.load_state('/nonexistent')
+        state['catalog'] = pd.totals_catalog(CATALOG_RAW)
+        state['usage'] = {'month': '2026-12', 'used': 240}           # sem quota: só pedidos grátis
+        state['games']['idA'] = {'fixtureId': 'idA', 'status': 'ok', 'kickoff': KICK.isoformat(), 'goals': 3, 'ft': (2, 1),
+                                 'lines': [{'line': 2.5, 'side': 'over', 'open': 2.1, 'close': 2.1, 'drop': 0.0}], 'rules': {}}
+        client = pd.Client('k', state, opener=api, sleep=lambda s: None)
+        pd.run(state, client, dt.datetime(2026, 12, 7, 8, tzinfo=dt.timezone.utc), limit=250, reserve=10,
+               backfill_from=dt.date(2026, 12, 6), max_days=1, max_fixtures=50, deadline=float('inf'), log=lambda *a: None)
+        self.assertIn('d6', state['games']['idA']['lines'][0])
+        self.assertIn('R1', state['games']['idA']['rules'])
+        self.assertEqual(api.calls, ['account', 'historical-odds'])
 
     def test_no_billable_calls_once_quota_reserve_is_reached(self):
         api = FakeApi()

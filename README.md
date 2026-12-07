@@ -95,6 +95,7 @@ Os sinais Betfair não recebem resultado do bot. `scangoal/results_bsd.py` vai b
 - Regras fixadas a 07/12/2026: R1 Under cai ≥ 8 % → Over 2.5; R2 um Over e um Under caem ≥ 4 % → Over 2.5; R3 Over 2.5/3.5 cai 5–8 % → esse Over; RC = R1 ou R3 sem queda no Over 3 nem Over a cair > 10 %; B0 controlo.
 - Queda = 1 − odd de fecho / odd em vigor 24 h antes do início. Aposta à odd de fecho da Pinnacle (e com −2 %). Golos do tempo regulamentar.
 - `/v4/historical-odds` é grátis; `/v4/fixtures`, `/v4/scores` e `/v4/markets` gastam quota (limite lido de `/v4/account`, reserva de 10). Por dia analisa até 150 jogos (ordem de hash). Resultados primeiro pela BSD (grátis, correspondência exata de nomes e hora, um candidato); o resto pela OddsPapi, só para jogos com regra e para a amostra de controlo de 25 % (hash com sal), que é a única usada no controlo B0, na taxa de referência e no mapa das quedas.
+- Varrimento (registado a 07/12/2026): linha 1.5/2.5/3.5 × Over/Under × queda nas 24 h, 6 h e 2 h antes do início × faixas 3–5, 5–8, 8–12 e ≥ 12 %, apostando no lado que caiu à odd de fecho. Só os jogos desde 08/12/2026 são teste; os anteriores são exploratórios. Bonferroni sobre 72 células; "promissora" exige ≥ 100 jogos. Calibração do fecho da Pinnacle no Over 2.5 com a amostra de controlo.
 - Secrets: `ODDSPAPI_API_KEY`, `BSD_API_KEY`. Estado e relatório no ramo `pinnacle-dados` (não toca em `main` nem em `data/`). Menos de 300 apostas liquidadas numa regra = sem conclusão.
 
 ## Quadro de estratégias (issue #56, 23/11/2026)

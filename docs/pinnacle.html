@@ -59,6 +59,23 @@
   details ul { margin: 8px 0 0; padding-left: 18px; color: var(--mut); font-size: .86rem; }
   .empty { padding: 18px; color: var(--mut); }
   .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: .8rem; color: var(--mut); margin: 4px 0 10px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+  .tabs button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 5px 12px; font-size: .82rem; }
+  .tabs button[aria-pressed="true"] { background: var(--mark); color: #fff; border-color: var(--mark); }
+  .grid { display: grid; grid-template-columns: 96px repeat(4, minmax(0, 1fr)); gap: 6px; min-width: 520px; }
+  .grid .h { font-size: .74rem; color: var(--mut); font-weight: 650; text-transform: uppercase; letter-spacing: .04em; padding: 4px 2px; }
+  .grid .rl2 { font-weight: 700; font-size: .86rem; display: flex; align-items: center; }
+  .cell { border-radius: 10px; padding: 8px 9px; background: var(--none-bg); font-size: .76rem; color: var(--mut); min-height: 58px; }
+  .cell b { display: block; font-size: 1.05rem; color: var(--ink); }
+  .cell.pos { background: var(--good-bg); } .cell.pos b { color: var(--good); }
+  .cell.neg { background: var(--bad-bg); } .cell.neg b { color: var(--bad); }
+  .cell.flag { outline: 2px solid var(--mark); }
+  .cell.thin { opacity: .55; }
+  .cal { display: grid; gap: 10px; }
+  .crow { display: grid; grid-template-columns: 84px 1fr 120px; gap: 10px; align-items: center; font-size: .84rem; }
+  .cbars { display: grid; gap: 3px; }
+  .cbars i { display: block; height: 9px; border-radius: 5px; }
+  .cbars i.imp { background: var(--band); } .cbars i.obs { background: var(--mark); }
 </style>
 </head>
 <body>
@@ -84,6 +101,21 @@
   <h2>Mapa das quedas</h2>
   <p class="sub">Percentagem de jogos com 3 ou mais golos, consoante a maior queda num Under ou num Over. Só a amostra de controlo, para não enviesar; a linha vertical marca a média dessa amostra.</p>
   <div class="maps" id="maps"></div>
+</section>
+
+<section>
+  <h2>Varrimento de quedas</h2>
+  <p class="sub">Apostar no lado que caiu, à odd de fecho, em cada linha e faixa de queda. Registado a 07/12: só os jogos desde 08/12 contam como teste; os de 5–6/12 (que deram origem às regras) são exploratórios. Com 72 células testadas, só uma com pelo menos 100 jogos e p abaixo do limite corrigido fica marcada como promissora.</p>
+  <div class="tabs" id="sw-win"></div>
+  <div class="tabs" id="sw-set"></div>
+  <div class="panel" style="padding:12px"><div class="grid" id="sweep"></div></div>
+  <p class="sub" style="margin-top:8px">Cada célula: ROI, número de jogos, acerto contra o necessário. Células com menos de 30 jogos aparecem esbatidas.</p>
+</section>
+
+<section>
+  <h2>Calibração da Pinnacle (Over 2.5)</h2>
+  <p class="sub">Amostra de controlo: probabilidade de Over 2.5 que a odd de fecho indica (sem margem) contra a frequência real. Se as barras coincidem, o fecho da Pinnacle já está certo e só sobra vantagem onde ele falha.</p>
+  <div class="map"><div class="cal" id="cal"></div><p class="sub" id="cal-note" style="margin-top:10px"></p></div>
 </section>
 
 <section>
@@ -158,6 +190,52 @@
       (g.ft_source ? '<br><span class="muted" style="font-size:.75rem">' + esc(g.ft_source === 'bsd' ? 'BSD' : 'OddsPapi') + '</span>' : '');
   }
 
+
+  function sweepView(S, win, set) {
+    var bands = [[3, 5], [5, 8], [8, 12], [12, 100]];
+    var lab = function (b) { return b[1] >= 100 ? '≥ ' + b[0] + ' %' : b[0] + '–' + b[1] + ' %'; };
+    var html = '<div class="h"></div>' + bands.map(function (b) { return '<div class="h">' + lab(b) + '</div>'; }).join('');
+    [1.5, 2.5, 3.5].forEach(function (L) {
+      ['over', 'under'].forEach(function (side) {
+        html += '<div class="rl2">' + (side === 'over' ? 'Over ' : 'Under ') + line(L) + '</div>';
+        bands.forEach(function (b) {
+          var c = (S.cells || []).filter(function (c) { return c.line === L && c.side === side && c.window === win && c.band[0] === b[0]; })[0];
+          var st = c && c[set] || {n: 0};
+          if (!st.n) { html += '<div class="cell">—</div>'; return; }
+          var k = 'cell ' + (st.roi > 0 ? 'pos' : st.roi < 0 ? 'neg' : '') + (st.n < 30 ? ' thin' : '') + (st.flag ? ' flag' : '');
+          html += '<div class="' + k + '" title="p = ' + st.p + '"><b>' + spct(st.roi) + '</b>' + st.n + ' jogos · ' + pct(st.hit, 0) + ' vs ' + pct(st.need, 0) + (st.flag ? '<br><b style="font-size:.75rem">promissora</b>' : '') + '</div>';
+        });
+      });
+    });
+    document.getElementById('sweep').innerHTML = html;
+  }
+
+  function sweepSetup(S) {
+    var state = {win: '24h', set: 'prospective'};
+    var mk = function (id, opts, key) {
+      var el = document.getElementById(id);
+      el.innerHTML = opts.map(function (o) { return '<button type="button" data-v="' + o[0] + '" aria-pressed="' + (state[key] === o[0]) + '">' + esc(o[1]) + '</button>'; }).join('');
+      el.onclick = function (e) {
+        var v = e.target.getAttribute('data-v'); if (!v) return;
+        state[key] = v;
+        Array.prototype.forEach.call(el.children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); });
+        sweepView(S, state.win, state.set);
+      };
+    };
+    mk('sw-win', [['24h', 'Queda nas 24 h'], ['6h', 'Nas últimas 6 h'], ['2h', 'Nas últimas 2 h']], 'win');
+    mk('sw-set', [['prospective', 'Desde ' + (S.from || '').split('-').reverse().join('/') + ' (teste)'], ['exploratory', 'Antes (exploratório)']], 'set');
+    sweepView(S, state.win, state.set);
+  }
+
+  function calView(C) {
+    document.getElementById('cal').innerHTML = (C.bins || []).map(function (b) {
+      return '<div class="crow"><span>' + Math.round(b.bin[0] * 100) + '–' + Math.round(b.bin[1] * 100) + ' %</span><div class="cbars">' +
+        '<i class="imp" style="width:' + ((b.implied || 0) * 100).toFixed(1) + '%"></i><i class="obs" style="width:' + ((b.observed || 0) * 100).toFixed(1) + '%"></i></div>' +
+        '<span>' + pct(b.implied, 0) + ' → <b>' + pct(b.observed, 0) + '</b> <span class="muted">(' + b.games + ')</span></span></div>';
+    }).join('');
+    document.getElementById('cal-note').innerHTML = '<span class="chip">claro</span> implícita no fecho · <span class="chip r">escuro</span> real · ' + (C.games || 0) + ' jogos' + (C.brier != null ? ' · Brier ' + num(C.brier, 3) : '');
+  }
+
   fetch(SRC + '?t=' + Date.now(), {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (R) {
     var c = R.counts || {}, q = R.quota || {};
     document.getElementById('status').innerHTML = 'Atualizado <b>' + when(R.generated_at_utc) + '</b><span>' + c.days_done + ' dias processados</span><span>Quota ' +
@@ -177,6 +255,8 @@
       return '<tr><td>' + when(g.kickoff) + '</td><td><b>' + esc(g.home) + '</b> – <b>' + esc(g.away) + '</b><br><span class="muted">' + esc([g.country, g.league].filter(Boolean).join(' · ')) +
         '</span></td><td>' + drops(g.lines) + '</td><td>' + rs + '</td><td>' + o25 + '</td><td>' + result(g) + '</td></tr>';
     }).join('') || '<tr><td colspan="6" class="empty">Ainda sem jogos com regra.</td></tr>';
+    if (R.sweep) sweepSetup(R.sweep);
+    if (R.calibration) calView(R.calibration);
     var errs = R.errors || [];
     if (errs.length) {
       document.getElementById('errbox').hidden = false;
