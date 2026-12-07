@@ -163,6 +163,21 @@ class Run(unittest.TestCase):
         self.assertEqual(state['usage']['limit'], 250)
         self.assertEqual(state['account'], {'request_limit': 250, 'request_count': 245})
 
+    def test_account_secrets_never_reach_state_or_report(self):
+        import tempfile, os
+        leak = {'api_key': 'SECRET-KEY', 'email': 'x@y.z', 'request_limit': 250, 'request_count': 3}
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 's.json')
+            st = pd.load_state('/nonexistent')
+            st['account'] = leak
+            open(path, 'w').write(json.dumps(st))
+            st2 = pd.load_state(path)
+        out = json.dumps(pd.public(st2, dt.datetime(2026, 12, 7, tzinfo=dt.timezone.utc))) + json.dumps(st2)
+        self.assertNotIn('SECRET-KEY', out)
+        self.assertNotIn('x@y.z', out)
+        st2['account'] = leak                      # mesmo que algo volte a pôr a resposta completa no estado
+        self.assertNotIn('SECRET-KEY', json.dumps(pd.public(st2, dt.datetime(2026, 12, 7, tzinfo=dt.timezone.utc))))
+
 
 if __name__ == '__main__':
     unittest.main()

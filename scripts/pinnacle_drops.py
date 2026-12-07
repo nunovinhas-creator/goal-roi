@@ -265,6 +265,12 @@ def buckets(games):
     return out
 
 
+def safe_account(acc):
+    """Só o limite e a contagem de pedidos: a resposta de /v4/account traz a chave e o email e nunca é publicada."""
+    acc = acc if isinstance(acc, dict) else {}
+    return {'request_limit': acc.get('request_limit'), 'request_count': acc.get('request_count')}
+
+
 def public(state, now):
     games = state['games']
     analysed = {k: g for k, g in games.items() if g.get('status') == 'ok'}
@@ -275,7 +281,7 @@ def public(state, now):
     return {
         'generated_at_utc': iso(now), 'rules_version': RULES_VERSION, 'window_h': WINDOW_H,
         'quota': {'month': state['usage'].get('month'), 'used': state['usage'].get('used', 0),
-                  'limit': state['usage'].get('limit'), 'account': state.get('account')},
+                  'limit': state['usage'].get('limit'), 'account': safe_account(state.get('account'))},
         'counts': {'fixtures_seen': len(games), 'with_pinnacle_totals': len(analysed), 'settled': len(settled),
                    'pending_scores': sum(1 for g in analysed.values() if g.get('goals') is None and g.get('score_wanted')),
                    'days_done': len(state['days_done']), 'control_settled': len(control),
@@ -297,6 +303,7 @@ def load_state(path):
         s = json.loads(Path(path).read_text(encoding='utf-8'))
     except (OSError, ValueError):
         s = {}
+    s['account'] = safe_account(s.get('account')) if s else None   # estados antigos podiam ter a resposta completa
     if s.get('version') != STATE_VERSION:
         s = {'version': STATE_VERSION, 'catalog': None, 'games': {}, 'days_done': [], 'usage': {}, 'errors': []}
     return s
