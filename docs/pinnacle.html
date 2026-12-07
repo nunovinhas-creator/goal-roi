@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drops Pinnacle — teste das regras de quedas</title>
+<link rel="stylesheet" href="dashboard.css">
+<script>try { var t = localStorage.getItem('goal-roi-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<style>
+  body { max-width: 1180px; margin: 0 auto; padding: clamp(14px, 3vw, 32px); }
+  .back { display: inline-block; margin-bottom: 14px; font-size: .9rem; }
+  .head { background: var(--hero); color: #fff; border-radius: 22px; padding: clamp(20px, 3.5vw, 38px); position: relative; overflow: hidden; }
+  .head h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.05em; }
+  .head h1 span { color: #a6baff; }
+  .head p { color: #dfe7ff; margin-top: 10px; max-width: 62ch; }
+  .head .status { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: .82rem; color: #c9d5f5; }
+  .head .status b { color: #fff; }
+  .head svg { position: absolute; right: -20px; bottom: -10px; width: 260px; opacity: .18; stroke: #a6baff; fill: none; stroke-width: 2; }
+  section { margin-top: 26px; }
+  section > h2 { margin-bottom: 4px; }
+  section > p.sub { color: var(--mut); font-size: .88rem; margin-bottom: 12px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 18px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+  .kpi small { color: var(--mut); display: block; font-size: .78rem; }
+  .kpi strong { display: block; font-size: 1.6rem; margin-top: 2px; letter-spacing: -.03em; }
+  .bar { height: 7px; border-radius: 99px; background: var(--track); margin-top: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--mark); border-radius: 99px; }
+  .rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .rule { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line); border-radius: 16px; padding: 14px 16px; display: grid; gap: 8px; }
+  .rule.good { border-left-color: var(--good); } .rule.bad { border-left-color: var(--bad); } .rule.wait { border-left-color: var(--wait); }
+  .rule .id { font-size: .72rem; font-weight: 700; color: var(--mut); letter-spacing: .06em; }
+  .rule h3 { font-size: 1.02rem; }
+  .rule .desc { color: var(--mut); font-size: .83rem; }
+  .rule .roi { font-size: 2rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+  .rule .rl { display: flex; justify-content: space-between; font-size: .82rem; color: var(--mut); }
+  .chip { display: inline-block; font-size: .74rem; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); background: var(--none-bg); margin: 1px 2px 1px 0; white-space: nowrap; }
+  .chip.u { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
+  .chip.o { background: var(--good-bg); color: var(--good); border-color: transparent; }
+  .chip.r { background: var(--accent-bg); color: var(--mark); border-color: transparent; font-weight: 650; }
+  .pos { color: var(--good); } .neg { color: var(--bad); } .muted { color: var(--mut); }
+  .hitbar { position: relative; height: 10px; border-radius: 99px; background: var(--track); }
+  .hitbar i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: var(--mark); }
+  .hitbar b { position: absolute; top: -4px; width: 2px; height: 18px; background: var(--ink); }
+  .maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .map { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .map h3 { margin-bottom: 10px; }
+  .mrow { display: grid; grid-template-columns: 70px 1fr 92px; gap: 10px; align-items: center; font-size: .85rem; margin: 7px 0; }
+  .mrow .track { position: relative; height: 18px; background: var(--track); border-radius: 6px; }
+  .mrow .track i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--band); }
+  .mrow .track b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); opacity: .55; }
+  .mrow span:last-child { text-align: right; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--mut); font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+  tr:last-child td { border-bottom: 0; }
+  details { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+  summary { cursor: pointer; font-weight: 650; }
+  details ul { margin: 8px 0 0; padding-left: 18px; color: var(--mut); font-size: .86rem; }
+  .empty { padding: 18px; color: var(--mut); }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: .8rem; color: var(--mut); margin: 4px 0 10px; }
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← Dashboard</a>
+
+<header class="head">
+  <h1>Drops <span>Pinnacle</span></h1>
+  <p>Testa as regras de quedas nos totais de golos com o histórico de odds da Pinnacle: a queda é medida nas 24 h antes do início e a aposta é feita à odd de fecho.</p>
+  <div class="status" id="status">A carregar…</div>
+  <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M5 20 L55 45 L85 35 L130 80 L195 110"/><path d="M160 110 H195 V75"/></svg>
+</header>
+
+<div class="kpis" id="kpis"></div>
+
+<section>
+  <h2>Regras em teste</h2>
+  <p class="sub">Fixadas a 07/12/2026 a partir de um só fim de semana. Com menos de 300 apostas liquidadas, uma regra não permite conclusões.</p>
+  <div class="legend"><span><span class="chip">linha vertical</span> = acerto necessário para não perder (média de 1/odd)</span></div>
+  <div class="rules" id="rules"></div>
+</section>
+
+<section>
+  <h2>Mapa das quedas</h2>
+  <p class="sub">Percentagem de jogos com 3 ou mais golos, consoante a maior queda num Under ou num Over. Só a amostra de controlo, para não enviesar; a linha vertical marca a média dessa amostra.</p>
+  <div class="maps" id="maps"></div>
+</section>
+
+<section>
+  <h2>Jogos com regra</h2>
+  <p class="sub">Os 150 mais recentes. Quedas de 4 % ou mais: <span class="chip u">U</span> Under, <span class="chip o">O</span> Over.</p>
+  <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Quedas (24 h)</th><th>Regras</th><th>Over 2.5 fecho</th><th>Resultado</th></tr></thead><tbody id="games"></tbody></table></div>
+</section>
+
+<details>
+  <summary>Como funciona</summary>
+  <ul>
+    <li><b>R1</b> uma linha Under cai 8 % ou mais → Over 2.5. <b>R2</b> um Over e um Under caem 4 % ou mais → Over 2.5. <b>R3</b> o Over 2.5 ou o Over 3.5 cai entre 5 e 8 % → esse Over. <b>RC</b> R1 ou R3, excluindo os jogos com queda no Over 3 ou com um Over a cair mais de 10 % → Over 2.5. <b>B0</b> amostra de controlo → Over 2.5 (referência).</li>
+    <li>Queda = 1 − odd de fecho / odd 24 h antes do início. É uma aproximação aos alertas do oddsalerter, que medem quedas em janelas mais curtas.</li>
+    <li>Fonte: OddsPapi. O histórico de odds é grátis; a lista de jogos e os resultados gastam quota (no plano grátis, cerca de 250 pedidos por mês).</li>
+    <li>Os resultados são pedidos para todos os jogos onde alguma regra dispara e para uma amostra fixa de 25 % dos outros jogos, escolhida por hash do id do jogo, sem olhar ao resultado.</li>
+    <li>Golos do tempo regulamentar. Linhas .25/.75 liquidadas a meio. O ROI −2 % simula uma odd 2 % pior do que a de fecho.</li>
+  </ul>
+</details>
+<details id="errbox" hidden><summary>Avisos da recolha</summary><ul id="errors"></ul></details>
+
+<script>
+(function () {
+  var SRC = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/pinnacle-dados/pinnacle.json';
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
+  var pct = function (x, d) { return x == null ? '—' : (x * 100).toFixed(d == null ? 1 : d).replace('.', ',') + ' %'; };
+  var spct = function (x) { return x == null ? '—' : (x >= 0 ? '+' : '') + pct(x); };
+  var num = function (x, d) { return x == null ? '—' : Number(x).toFixed(d == null ? 2 : d).replace('.', ','); };
+  var cls = function (x) { return x == null ? 'muted' : x > 0 ? 'pos' : x < 0 ? 'neg' : ''; };
+  var when = function (iso) { var d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleString('pt-PT', {timeZone: 'Europe/Lisbon', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}); };
+  var line = function (l) { return String(l).replace('.', ','); };
+
+  function kpi(t, v, sub, bar) {
+    return '<div class="kpi"><small>' + esc(t) + '</small><strong>' + v + '</strong>' + (sub ? '<small>' + sub + '</small>' : '') +
+           (bar != null ? '<div class="bar"><i style="width:' + Math.min(100, Math.max(0, bar * 100)).toFixed(1) + '%"></i></div>' : '') + '</div>';
+  }
+
+  function ruleCard(id, r) {
+    var state = r.settled < 30 ? 'wait' : r.roi > 0 ? 'good' : 'bad';
+    var badge = r.settled < 30 ? 'poucos dados' : r.settled < 300 ? 'em teste' : 'amostra suficiente';
+    var hit = r.hit == null ? 0 : r.hit, need = r.need == null ? null : r.need;
+    return '<article class="rule ' + state + '"><div class="id">' + esc(id) + ' · ' + esc(badge) + '</div>' +
+      '<h3>' + esc(r.label) + '</h3><div class="desc">' + esc(r.description) + ' → <b>' + esc(r.bet) + '</b></div>' +
+      '<div class="roi ' + cls(r.roi) + '">' + spct(r.roi) + '</div>' +
+      '<div class="rl"><span>ROI com odd −2 %</span><span class="' + cls(r.roi_2) + '">' + spct(r.roi_2) + '</span></div>' +
+      '<div class="rl"><span>Acerto ' + pct(r.hit, 0) + '</span><span>necessário ' + pct(need, 0) + '</span></div>' +
+      '<div class="hitbar"><i style="width:' + (hit * 100).toFixed(1) + '%"></i>' + (need != null ? '<b style="left:' + (need * 100).toFixed(1) + '%"></b>' : '') + '</div>' +
+      '<div class="rl"><span>' + r.settled + ' liquidadas de ' + r.bets + '</span><span>' + num(r.units) + ' u</span></div>' +
+      '<div class="bar" title="progresso até 300 apostas"><i style="width:' + Math.min(100, r.settled / 3).toFixed(1) + '%"></i></div></article>';
+  }
+
+  function map(title, rows, base) {
+    var max = 1;
+    return '<div class="map"><h3>' + esc(title) + '</h3>' + rows.map(function (b) {
+      var w = b.rate == null ? 0 : b.rate / max * 100;
+      return '<div class="mrow"><span>' + esc(b.label) + '</span><div class="track"><i style="width:' + w.toFixed(1) + '%"></i>' +
+        (base != null ? '<b style="left:' + (base * 100).toFixed(1) + '%"></b>' : '') + '</div><span><b>' + pct(b.rate, 0) + '</b> <span class="muted">(' + b.games + ')</span></span></div>';
+    }).join('') + '</div>';
+  }
+
+  function drops(lines) {
+    return (lines || []).filter(function (x) { return x.drop >= 4; }).sort(function (a, b) { return b.drop - a.drop; }).map(function (x) {
+      return '<span class="chip ' + (x.side === 'under' ? 'u' : 'o') + '" title="' + num(x.open) + ' → ' + num(x.close) + '">' +
+        (x.side === 'under' ? 'U' : 'O') + line(x.line) + ' −' + num(x.drop, 1) + '%</span>';
+    }).join('') || '<span class="muted">—</span>';
+  }
+
+  function result(g) {
+    if (g.goals == null) return '<span class="muted">' + (g.score_wanted ? 'por liquidar' : 'fora da amostra') + '</span>';
+    var over = g.goals >= 3;
+    return '<b>' + g.ft[0] + '–' + g.ft[1] + '</b> <span class="chip ' + (over ? 'o' : 'u') + '">' + (over ? 'Over' : 'Under') + ' 2.5</span>';
+  }
+
+  fetch(SRC + '?t=' + Date.now(), {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (R) {
+    var c = R.counts || {}, q = R.quota || {};
+    document.getElementById('status').innerHTML = 'Atualizado <b>' + when(R.generated_at_utc) + '</b><span>' + c.days_done + ' dias processados</span><span>Quota ' +
+      esc(q.month || '') + ': <b>' + (q.used || 0) + '</b> de ' + (q.limit || '—') + ' pedidos</span>';
+    document.getElementById('kpis').innerHTML =
+      kpi('Jogos com totais Pinnacle', c.with_pinnacle_totals, (c.fixtures_seen || 0) + ' jogos vistos') +
+      kpi('Com resultado', c.settled, (c.pending_scores || 0) + ' à espera') +
+      kpi('Over 2.5 (controlo)', pct(c.over25_rate), (c.control_settled || 0) + ' jogos da amostra', c.over25_rate) +
+      kpi('Quota do mês', (q.used || 0) + ' / ' + (q.limit || '—'), 'reserva de 10 pedidos', q.limit ? q.used / q.limit : null);
+    var rules = R.rules || {};
+    document.getElementById('rules').innerHTML = ['R1', 'R2', 'R3', 'RC', 'B0'].filter(function (k) { return rules[k]; }).map(function (k) { return ruleCard(k, rules[k]); }).join('');
+    var B = R.buckets || {};
+    document.getElementById('maps').innerHTML = (B.under ? map('Maior queda num Under', B.under, c.over25_rate) : '') + (B.over ? map('Maior queda num Over', B.over, c.over25_rate) : '');
+    document.getElementById('games').innerHTML = (R.games || []).map(function (g) {
+      var rs = Object.keys(g.rules || {}).filter(function (k) { return k !== 'B0'; }).map(function (k) { return '<span class="chip r">' + esc(k) + '</span>'; }).join('');
+      var o25 = (g.rules && g.rules.B0) ? num(g.rules.B0.odds) : '—';
+      return '<tr><td>' + when(g.kickoff) + '</td><td><b>' + esc(g.home) + '</b> – <b>' + esc(g.away) + '</b><br><span class="muted">' + esc([g.country, g.league].filter(Boolean).join(' · ')) +
+        '</span></td><td>' + drops(g.lines) + '</td><td>' + rs + '</td><td>' + o25 + '</td><td>' + result(g) + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" class="empty">Ainda sem jogos com regra.</td></tr>';
+    var errs = R.errors || [];
+    if (errs.length) {
+      document.getElementById('errbox').hidden = false;
+      document.getElementById('errors').innerHTML = errs.slice().reverse().map(function (e) { return '<li>' + when(e.at) + ' — ' + esc(e.error) + '</li>'; }).join('');
+    }
+  }).catch(function () {
+    document.getElementById('status').textContent = 'Ainda sem dados publicados. A primeira recolha corre depois de configurada a chave ODDSPAPI_API_KEY.';
+    document.getElementById('games').innerHTML = '<tr><td colspan="6" class="empty">Sem dados.</td></tr>';
+  });
+})();
+</script>
+</body>
+</html>
