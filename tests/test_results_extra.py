@@ -129,3 +129,14 @@ class Identity(unittest.TestCase):
         seen = []
         n = rx.settle_llm(st, rx.LLM('A', 'K', self.opener_for(['Beta'], seen)), NOW, log=lambda *a: None)
         self.assertEqual((n, g['goals'], len(seen)), (0, None, 2))
+
+
+class TwoSources(unittest.TestCase):
+    def test_same_match_from_both_sources_settles(self):
+        g = game('Bayern Munich', 'Slavia Prague', kick='2026-12-08T20:00:00Z')
+        g['near_ev'] = {'bsd': [{'home': 'FC Bayern München', 'away': 'SK Slavia Praha', 'date': g['kickoff'], 'hs': 3, 'as': 0}],
+                        'highlightly': [{'home': 'Bayern Munich', 'away': 'Slavia Praha', 'date': g['kickoff'], 'hs': 3, 'as': 0}]}
+        st = {'games': {'1': g}}
+        seen = []
+        n = rx.settle_llm(st, rx.LLM('A', 'K', Identity().opener_for(['Slavia Praha'], seen)), NOW, log=lambda *a: None)
+        self.assertEqual((n, g['goals']), (1, 3))
