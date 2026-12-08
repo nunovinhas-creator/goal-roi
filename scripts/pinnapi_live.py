@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pinnacle_drops as pd  # noqa: E402
 import drops_thinker as th  # noqa: E402
 import markets as mkt  # noqa: E402
+import results_extra as rx  # noqa: E402
 
 BASE = 'https://pinnapi.com'
 STATE_VERSION = 1
@@ -175,18 +176,34 @@ def backfill_obs(state):
         g['obs_done'] = True
 
 
-def settle_now(state, bsd, now, log=print):
-    """Resultados pela BSD a cada ~1 h enquanto houver jogos fechados (3 h depois do início) sem resultado."""
-    if bsd is None:
-        return 0
-    if not any(g.get('goals') is None and g.get('score_wanted') for g in state['games'].values()):
-        return 0
+def settle_now(state, bsd, now, hl=None, log=print):
+    """Resultados: BSD a cada ~1 h (estrita, depois aproximada) e Highlightly como reserva para o que faltar."""
+    aliases = rx.load_aliases()
+    n = 0
+    games = [g for g in state['games'].values() if g.get('goals') is None and g.get('score_wanted')]
     last = pd.utc(state.get('bsd_last'))
-    if last and now - last < dt.timedelta(minutes=BSD_EVERY_MIN):
-        return 0
-    state['bsd_last'] = pd.iso(now)
-    return pd.settle_bsd(state, bsd, now, time.monotonic() + 300, log, max_tries=BSD_MAX_TRIES_DAY,
-                         tried_key='bsd_tried_live')
+    if bsd is not None and games and not (last and now - last < dt.timedelta(minutes=BSD_EVERY_MIN)):
+        state['bsd_last'] = pd.iso(now)
+        tried = state.setdefault('bsd_tried_live', {})
+        days = sorted({g['kickoff'][:10] for g in games if g.get('kickoff')}, reverse=True)
+        days = [d for d in days if tried.get(d, 0) < BSD_MAX_TRIES_DAY][:pd.BSD_MAX_DAYS_PER_RUN]
+        cache = {}
+        for d in days:
+            day = dt.date.fromisoformat(d)
+            events = []
+            for x in (day - dt.timedelta(days=1), day, day + dt.timedelta(days=1)):
+                if x not in cache:
+                    try:
+                        cache[x] = bsd.finished(x)
+                    except (urllib.error.URLError, ValueError, TimeoutError, OSError) as e:
+                        state.setdefault('errors', []).append({'at': pd.iso(now), 'error': 'BSD %s: %s' % (x, type(e).__name__)})
+                        cache[x] = []
+                events += cache[x]
+            tried[d] = tried.get(d, 0) + 1
+            n += rx.settle_with(state, [g for g in games if g['kickoff'][:10] == d], events, 'bsd', aliases, log)
+        log('BSD: %d resultados em %d dias' % (n, len(days)))
+    n += rx.settle_hl(state, hl, now, aliases, log)
+    return n
 
 
 def live_signals(state, now):
@@ -305,7 +322,7 @@ def public(state, now):
     }
 
 
-def run(state, api, now, *, bsd=None, history=(), log=print):
+def run(state, api, now, *, bsd=None, hl=None, history=(), log=print):
     day = now.date().isoformat()
     if state['quota'].get('day') != day:
         state['quota'] = {'day': day, 'used': 0}
@@ -324,7 +341,7 @@ def run(state, api, now, *, bsd=None, history=(), log=print):
     closed = close_finished(state, now)
     log('fichas fechadas: %d' % closed)
     backfill_obs(state)
-    settle_now(state, bsd, now, log)
+    settle_now(state, bsd, now, hl=hl, log=log)
     th.step(state, now, history, lines_of, log=log)            # pensador: aprende, decide, liquida (sem enviar)
     return state
 
@@ -347,7 +364,9 @@ def main():
     if key:
         token = os.environ.get('BSD_API_KEY', '').strip()
         try:
-            run(state, Api(key, state), now, bsd=pd.BSD(token) if token else None, history=history)
+            hl_key = os.environ.get('HIGHLIGHTLY_KEY', '').strip()
+            run(state, Api(key, state), now, bsd=pd.BSD(token) if token else None,
+                hl=rx.HL(hl_key) if hl_key else None, history=history)
         except (RuntimeError, urllib.error.URLError, ValueError, TimeoutError) as e:
             state['errors'].append({'at': pd.iso(now), 'error': str(e)[:200].replace(key, '***')})
             print('erro: %s' % str(e)[:200].replace(key, '***'))
