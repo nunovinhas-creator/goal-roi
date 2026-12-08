@@ -244,7 +244,7 @@ class LLM:
 
 def settle_llm(state, llm, now, log=print):
     """Jogos por liquidar com candidatos parecidos e terminados: o modelo diz se é o mesmo jogo.
-    Só liquida com um único candidato confirmado; a decisão fica gravada para não perguntar duas vezes."""
+    Só liquida se os candidatos confirmados (um por fonte, no máximo) tiverem o mesmo resultado; a decisão fica gravada para não perguntar duas vezes."""
     if llm is None:
         return 0
     day = now.date().isoformat()
@@ -277,7 +277,7 @@ def settle_llm(state, llm, now, log=print):
                     asked[key] = verdict
                 if asked[key] is True:
                     yes.append((src, e))
-        if len(yes) == 1:
+        if yes and len({(e['hs'], e['as']) for _, e in yes}) == 1:   # o mesmo jogo pode vir das duas fontes
             src, e = yes[0]
             g['goals'], g['ft'], g['ft_source'], g['ft_match'] = e['hs'] + e['as'], (e['hs'], e['as']), src, 'llm'
             g.pop('near_ev', None)
