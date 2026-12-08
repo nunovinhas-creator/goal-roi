@@ -90,6 +90,15 @@
 
 <div class="kpis" id="kpis"></div>
 
+<section id="live">
+  <h2>Ao vivo — próximas 24 h</h2>
+  <p class="sub">Odds pré-jogo da Pinnacle (pinnapi), fotografadas de 20 em 20 minutos. Jogos com uma linha de golos a cair 4 % ou mais desde há 24 h ou nas últimas 2 h, e as regras que já disparariam com o preço atual.</p>
+  <div class="kpis" id="live-kpis" style="margin-top:0"></div>
+  <div class="panel" style="margin-top:12px"><table><thead><tr><th>Início</th><th>Jogo</th><th>Quedas</th><th>Regras agora</th></tr></thead><tbody id="live-rows"></tbody></table></div>
+  <h3 style="margin:18px 0 8px">Regras na recolha ao vivo (jogos já terminados)</h3>
+  <div class="rules" id="live-rules"></div>
+</section>
+
 <section>
   <h2>Regras em teste</h2>
   <p class="sub">Fixadas a 07/12/2026 a partir de um só fim de semana. Com menos de 300 apostas liquidadas, uma regra não permite conclusões.</p>
@@ -235,6 +244,27 @@
     }).join('');
     document.getElementById('cal-note').innerHTML = '<span class="chip">claro</span> implícita no fecho · <span class="chip r">escuro</span> real · ' + (C.games || 0) + ' jogos' + (C.brier != null ? ' · Brier ' + num(C.brier, 3) : '');
   }
+
+
+  var LIVE = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/pinnapi-dados/pinnapi.json';
+  fetch(LIVE + '?t=' + Date.now(), {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (L) {
+    var c = L.counts || {}, q = L.quota || {};
+    document.getElementById('live-kpis').innerHTML =
+      kpi('Atualizado', when(L.generated_at_utc), (c.runs || 0) + ' fotografias') +
+      kpi('Jogos acompanhados', c.tracking || 0, 'começam nas próximas 26 h') +
+      kpi('Com queda agora', (L.live || []).length, 'linha de golos ≥ 4 %') +
+      kpi('Pedidos hoje', (q.used || 0) + ' / ' + (q.cap || 95), 'plano grátis: 100 por dia', q.cap ? q.used / q.cap : null);
+    document.getElementById('live-rows').innerHTML = (L.live || []).map(function (g) {
+      var rs = (g.rules || []).map(function (k) { return '<span class="chip r">' + esc(k) + '</span>'; }).join('') || '<span class="muted">—</span>';
+      var cov = g.coverage_h < 20 ? ' <span class="muted" title="acompanhado há menos de 24 h">(' + Math.round(g.coverage_h) + ' h)</span>' : '';
+      return '<tr><td>' + when(g.kickoff) + '</td><td><b>' + esc(g.home) + '</b> – <b>' + esc(g.away) + '</b><br><span class="muted">' + esc(g.league) + '</span></td><td>' +
+        drops(g.lines) + cov + '</td><td>' + rs + '</td></tr>';
+    }).join('') || '<tr><td colspan="4" class="empty">Sem quedas relevantes neste momento.</td></tr>';
+    var R = L.rules || {};
+    document.getElementById('live-rules').innerHTML = ['R1', 'R2', 'R3', 'RC'].filter(function (k) { return R[k]; }).map(function (k) { return ruleCard(k, R[k]); }).join('');
+  }).catch(function () {
+    document.getElementById('live-rows').innerHTML = '<tr><td colspan="4" class="empty">A recolha ao vivo ainda não publicou dados (precisa do secret PINNAPI_KEY).</td></tr>';
+  });
 
   fetch(SRC + '?t=' + Date.now(), {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (R) {
     var c = R.counts || {}, q = R.quota || {};

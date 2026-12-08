@@ -120,7 +120,7 @@ class WorkflowInstall(unittest.TestCase):
         initializer = 'initialize-workers-ai-budget.yml'
         self.assertEqual(sorted(p.name for p in workflows.iterdir()),
                          ['carteiras.yml', 'collect.yml', 'continuity.yml', 'dropping-odds.yml', initializer, 'overs.yml',
-                          'pinnacle-drops.yml', 'pinnapi-probe.yml', 'polymarket-rehearsal.yml', 'tests.yml'])
+                          'pinnacle-drops.yml', 'pinnapi-live.yml', 'pinnapi-probe.yml', 'polymarket-rehearsal.yml', 'tests.yml'])
         rehearsal = (workflows/'polymarket-rehearsal.yml').read_text(encoding='utf-8')
         self.assertIn('permissions:\n  contents: read\njobs:', rehearsal)
         self.assertIn('persist-credentials: false', rehearsal)
@@ -144,6 +144,13 @@ class WorkflowInstall(unittest.TestCase):
         self.assertNotIn('pull_request_target', text)
         self.assertIn('  group: overs\n', text)
         self.assertEqual(re.findall(r'git push[^\n]*', text), ['git push -f origin HEAD:refs/heads/overs-dados'])
+
+    def test_pinnapi_live_workflow_is_isolated(self):
+        text = (ROOT/'.github/workflows/pinnapi-live.yml').read_text(encoding='utf-8')
+        self.assertEqual(re.findall(r'secrets\.[A-Z_]+', text), ['secrets.PINNAPI_KEY', 'secrets.BSD_API_KEY'])
+        self.assertIn('  group: pinnapi-live\n', text)
+        self.assertNotIn('pull_request_target', text)
+        self.assertEqual(re.findall(r'git push[^\n]*', text), ['git push -f origin HEAD:refs/heads/pinnapi-dados'])
 
     def test_pinnapi_probe_is_manual_read_only(self):
         text = (ROOT/'.github/workflows/pinnapi-probe.yml').read_text(encoding='utf-8')

@@ -1,0 +1,247 @@
+"""Pinnacle pré-jogo ao vivo (pinnapi) — guarda as odds de golos do futebol de 20 em 20 minutos e mede as quedas.
+
+Cada execução (workflow de 20 em 20 min):
+  1. /kit/v1/markets?sport_id=1&event_type=prematch  (1 pedido): todas as linhas de golos do jogo inteiro (num_0) dos
+     jogos que começam nas próximas HORIZON_H horas; guarda só as mudanças de preço.
+  2. uma vez por hora, /api/drops (1 pedido): as quedas que a própria pinnapi calcula, para comparação.
+  3. jogos que já começaram: fecha a ficha com abertura (24 h), 6 h, 2 h e fecho, aplica as regras e o varrimento de
+     scripts/pinnacle_drops.py e passa a esperar resultado.
+  4. uma vez por dia (madrugada), resultados pela BSD (grátis, correspondência estrita).
+Limite: DAILY_CAP pedidos por dia (o plano grátis dá 100). A chave nunca é impressa nem guardada.
+
+    PINNAPI_KEY=... BSD_API_KEY=... python3 scripts/pinnapi_live.py --state estado.json --out pinnapi.json
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pinnacle_drops as pd  # noqa: E402
+
+BASE = 'https://pinnapi.com'
+STATE_VERSION = 1
+HORIZON_H = 26            # acompanha jogos que começam nas próximas 26 h (janela de 24 h + folga)
+KEEP_AFTER_START_H = 3    # ficha fechada 3 h depois do início (atrasos do GitHub)
+DAILY_CAP = 95
+LINE_RANGE = (1.5, 4.5)
+SKIP_LEAGUE_WORDS = ('corners', 'bookings', 'cards', 'specials')
+MIN_COVERAGE_H = {'drop': 20, 'd6': 6, 'd2': 2}   # só conta uma janela se a vimos desde o início dela
+
+
+class Api:
+    def __init__(self, key, state, opener=urllib.request.urlopen):
+        self.key, self.state, self.opener = key, state, opener
+
+    def get(self, path, **params):
+        q = self.state['quota']
+        if q['used'] >= DAILY_CAP:
+            raise RuntimeError('limite diário atingido')
+        req = urllib.request.Request(BASE + path + '?' + urllib.parse.urlencode(params),
+                                     headers={'x-portal-apikey': self.key, 'Accept': 'application/json',
+                                              'User-Agent': 'goal-roi-pinnapi/1.0'})
+        q['used'] += 1
+        try:
+            with self.opener(req, timeout=60) as r:
+                return json.loads(r.read().decode('utf-8'))
+        except urllib.error.HTTPError as e:
+            raise RuntimeError('HTTP %s em %s' % (e.code, path)) from None
+
+
+def load_state(path):
+    try:
+        s = json.loads(Path(path).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        s = {}
+    if s.get('version') != STATE_VERSION:
+        s = {'version': STATE_VERSION, 'events': {}, 'games': {}, 'quota': {}, 'drops_api': None, 'errors': [], 'runs': 0}
+    return s
+
+
+def tracked(e, now):
+    if e.get('parent_id') or any(w in str(e.get('league_name') or '').lower() for w in SKIP_LEAGUE_WORDS):
+        return False
+    t = pd.utc(e.get('starts'))
+    return bool(t and now < t <= now + dt.timedelta(hours=HORIZON_H))
+
+
+def record(state, events, now):
+    """Guarda as mudanças de preço das linhas de golos (jogo inteiro) dos jogos acompanhados."""
+    ts = pd.iso(now)
+    n = 0
+    for e in events or []:
+        if not tracked(e, now):
+            continue
+        totals = ((e.get('periods') or {}).get('num_0') or {}).get('totals') or {}
+        if not totals:
+            continue
+        eid = str(e['event_id'])
+        ev = state['events'].setdefault(eid, {'event_id': eid, 'home': e.get('home'), 'away': e.get('away'),
+                                              'league': e.get('league_name'), 'first_seen': ts, 'lines': {}})
+        ev['starts'] = e.get('starts')              # a hora pode mudar
+        for t in totals.values():
+            try:
+                L, o, u = float(t['points']), float(t['over']), float(t['under'])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if not (LINE_RANGE[0] <= L <= LINE_RANGE[1]) or o <= 1 or u <= 1:
+                continue
+            rows = ev['lines'].setdefault(repr(L), [])
+            if not rows or rows[-1][1] != o or rows[-1][2] != u:
+                rows.append([ts, o, u])
+        n += 1
+    return n
+
+
+def lines_of(ev, kickoff):
+    """Ficha no formato de pinnacle_drops: abertura (24 h), 6 h, 2 h e fecho por linha e lado."""
+    out = []
+    for L, rows in ev['lines'].items():
+        for side, k in (('over', 1), ('under', 2)):
+            ser = sorted((pd.utc(r[0]), r[k]) for r in rows)
+            oc = pd.open_close(ser, kickoff)
+            if not oc:
+                continue
+            x = {'line': float(L), 'side': side, 'open': oc[0], 'close': oc[1], 'drop': pd.drop_pct(*oc)}
+            for h, key in ((6, 'd6'), (2, 'd2')):
+                o = pd.open_close(ser, kickoff, h)
+                x['p%d' % h], x[key] = o[0], pd.drop_pct(*o)
+            out.append(x)
+    return sorted(out, key=lambda x: (x['line'], x['side']))
+
+
+def coverage_h(ev, kickoff):
+    first = pd.utc(ev.get('first_seen'))
+    return round((kickoff - first).total_seconds() / 3600, 1) if first else 0.0
+
+
+def trim_windows(lines, cov):
+    """Janelas que não vimos desde o início ficam sem queda (None), para não entrarem no varrimento."""
+    for x in lines:
+        for key, need in MIN_COVERAGE_H.items():
+            if cov < need:
+                x[key] = None
+    return lines
+
+
+def close_finished(state, now):
+    """Jogos que já começaram há KEEP_AFTER_START_H: ficha fechada e passa a esperar resultado."""
+    closed = 0
+    for eid in list(state['events']):
+        ev = state['events'][eid]
+        kickoff = pd.utc(ev.get('starts'))
+        if not kickoff or now < kickoff + dt.timedelta(hours=KEEP_AFTER_START_H):
+            continue
+        state['events'].pop(eid)
+        cov = coverage_h(ev, kickoff)
+        lines = lines_of(ev, kickoff)
+        if not lines:
+            continue
+        a = {'lines': lines,
+             'close_o25': next((x['close'] for x in lines if x['side'] == 'over' and x['line'] == 2.5), None),
+             'close_o35': next((x['close'] for x in lines if x['side'] == 'over' and x['line'] == 3.5), None)}
+        fired, signals = pd.rules(a) if cov >= MIN_COVERAGE_H['drop'] else ({}, {})
+        state['games'][eid] = {'fixtureId': 'pinnapi-' + eid, 'source': 'pinnapi', 'status': 'ok',
+                               'day': kickoff.date().isoformat(), 'kickoff': pd.iso(kickoff), 'home': ev['home'],
+                               'away': ev['away'], 'league': ev['league'], 'coverage_h': cov,
+                               'lines': trim_windows(lines, cov), 'rules': fired, 'signals': signals,
+                               'goals': None, 'score_wanted': True}
+        closed += 1
+    return closed
+
+
+def live_signals(state, now):
+    """Jogos ainda por começar com quedas >= 4 % numa linha de golos (até agora) e regras que já disparariam."""
+    out = []
+    for ev in state['events'].values():
+        kickoff = pd.utc(ev.get('starts'))
+        if not kickoff or kickoff <= now:
+            continue
+        lines = lines_of(ev, now + dt.timedelta(seconds=1))      # "fecho" = preço atual
+        moved = [x for x in lines if x['drop'] >= pd.MIN_DROP or (x.get('d2') or 0) >= pd.MIN_DROP]
+        if not moved:
+            continue
+        a = {'lines': lines,
+             'close_o25': next((x['close'] for x in lines if x['side'] == 'over' and x['line'] == 2.5), None),
+             'close_o35': None}
+        fired, _ = pd.rules(a)
+        cov = coverage_h(ev, kickoff)
+        out.append({'event_id': ev['event_id'], 'home': ev['home'], 'away': ev['away'], 'league': ev['league'],
+                    'kickoff': pd.iso(kickoff), 'coverage_h': cov,
+                    'lines': [{k: x[k] for k in ('line', 'side', 'open', 'close', 'drop')} for x in moved],
+                    'rules': sorted(r for r in fired if r != 'B0')})
+    return sorted(out, key=lambda s: s['kickoff'])
+
+
+def public(state, now):
+    games = state['games']
+    ok = {k: g for k, g in games.items() if g.get('status') == 'ok'}
+    settled = [g for g in ok.values() if g.get('goals') is not None]
+    return {
+        'generated_at_utc': pd.iso(now), 'rules_version': pd.RULES_VERSION,
+        'quota': {'day': state['quota'].get('day'), 'used': state['quota'].get('used', 0), 'cap': DAILY_CAP},
+        'counts': {'tracking': len(state['events']), 'closed': len(ok), 'settled': len(settled),
+                   'full_coverage': sum(1 for g in ok.values() if g.get('coverage_h', 0) >= MIN_COVERAGE_H['drop']),
+                   'runs': state.get('runs', 0)},
+        'live': live_signals(state, now)[:120],
+        'rules': pd.summary(ok),
+        'sweep': pd.sweep(ok),
+        'drops_api': state.get('drops_api'),
+        'games': sorted(ok.values(), key=lambda g: g['kickoff'], reverse=True)[:120],
+        'errors': state.get('errors', [])[-15:],
+        'note': 'Recolha ao vivo desde %s. Quedas medidas por nós a partir de fotografias de 20 em 20 minutos; '
+                'uma janela só conta se a acompanhámos desde o início.' % (state.get('started') or '—'),
+    }
+
+
+def run(state, api, now, *, bsd=None, log=print):
+    day = now.date().isoformat()
+    if state['quota'].get('day') != day:
+        state['quota'] = {'day': day, 'used': 0}
+    state.setdefault('started', pd.iso(now))
+    state['runs'] = state.get('runs', 0) + 1
+    m = api.get('/kit/v1/markets', sport_id=1, event_type='prematch')
+    n = record(state, (m or {}).get('events') if isinstance(m, dict) else m, now)
+    log('jogos acompanhados nesta fotografia: %d (no estado: %d)' % (n, len(state['events'])))
+    if now.minute < 20:                                    # uma vez por hora: quedas calculadas pela pinnapi
+        d = api.get('/api/drops', mode='prematch', sport_id=1, markets='total', periods='0', min_drop_pct=4, limit=200)
+        rows = (d or {}).get('drops') or []
+        state['drops_api'] = {'at': pd.iso(now), 'total': (d or {}).get('total'), 'sample': rows[:60]}
+    closed = close_finished(state, now)
+    log('fichas fechadas: %d' % closed)
+    if bsd is not None and now.hour == 5 and now.minute < 20:   # resultados uma vez por dia
+        pd.settle_bsd(state, bsd, now, time.monotonic() + 600, log)
+    return state
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    cli.add_argument('--state', required=True)
+    cli.add_argument('--out', required=True)
+    a = cli.parse_args()
+    key = os.environ.get('PINNAPI_KEY', '').strip()
+    state = load_state(a.state)
+    now = dt.datetime.now(dt.timezone.utc)
+    if key:
+        token = os.environ.get('BSD_API_KEY', '').strip()
+        try:
+            run(state, Api(key, state), now, bsd=pd.BSD(token) if token else None)
+        except (RuntimeError, urllib.error.URLError, ValueError, TimeoutError) as e:
+            state['errors'].append({'at': pd.iso(now), 'error': str(e)[:200].replace(key, '***')})
+            print('erro: %s' % str(e)[:200].replace(key, '***'))
+    else:
+        state['errors'].append({'at': pd.iso(now), 'error': 'PINNAPI_KEY em falta'})
+    state['errors'] = state['errors'][-50:]
+    Path(a.state).write_text(json.dumps(state, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    Path(a.out).write_text(json.dumps(public(state, now), ensure_ascii=False, indent=1), encoding='utf-8')
+    print(json.dumps(public(state, now)['counts']))
+
+
+if __name__ == '__main__':
+    sys.exit(main())
