@@ -25,6 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pinnacle_drops as pd  # noqa: E402
 import drops_thinker as th  # noqa: E402
+import markets as mkt  # noqa: E402
 
 BASE = 'https://pinnapi.com'
 STATE_VERSION = 1
@@ -96,6 +97,7 @@ def record(state, events, now):
             rows = ev['lines'].setdefault(repr(L), [])
             if not rows or rows[-1][1] != o or rows[-1][2] != u:
                 rows.append([ts, o, u])
+        mkt.record(ev, mkt.snapshot(e), ts)          # todos os mercados do jogo inteiro (1X2, handicap, totais, equipas)
         n += 1
     return n
 
@@ -152,6 +154,7 @@ def close_finished(state, now):
                                'day': kickoff.date().isoformat(), 'kickoff': pd.iso(kickoff), 'home': ev['home'],
                                'away': ev['away'], 'league': ev['league'], 'coverage_h': cov,
                                'lines': trim_windows(lines, cov), 'rules': fired, 'signals': signals,
+                               'mk': mkt.close_card(ev, kickoff, cov, MIN_COVERAGE_H),
                                'goals': None, 'score_wanted': True}
         closed += 1
     return closed
@@ -197,6 +200,9 @@ def public(state, now):
         'games': sorted(ok.values(), key=lambda g: g['kickoff'], reverse=True)[:120],
         'errors': state.get('errors', [])[-15:],
         'thinker': th.public(state),
+        'markets': {'closed_with_cards': sum(1 for g in ok.values() if g.get('mk')),
+                    'keys_per_game': round(sum(len(g.get('mk') or {}) for g in ok.values()) / max(1, len(ok)), 1),
+                    'ah_sign_check': mkt.check_ah_sign([g['mk'] for g in ok.values() if g.get('mk')])},
         'note': 'Recolha ao vivo desde %s. Quedas medidas por nós a partir de fotografias de 20 em 20 minutos; '
                 'uma janela só conta se a acompanhámos desde o início.' % (state.get('started') or '—'),
     }
