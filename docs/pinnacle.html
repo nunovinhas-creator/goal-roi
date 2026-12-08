@@ -151,6 +151,8 @@
       <button data-v="max" aria-pressed="true">Qualquer</button><button data-v="drop">24 h</button><button data-v="d6">6 h</button><button data-v="d2">2 h</button></div>
     <div class="frow" data-f="soon"><span>Começa em</span>
       <button data-v="2">2 h</button><button data-v="6">6 h</button><button data-v="12">12 h</button><button data-v="99" aria-pressed="true">24 h</button></div>
+    <div class="frow" data-f="src"><span>Fonte</span>
+      <button data-v="all" aria-pressed="true">Ambas</button><button data-v="own">As nossas fotografias</button><button data-v="pinnapi">Quedas pinnapi</button></div>
     <div class="frow" data-f="sort"><span>Ordenar</span>
       <button data-v="time" aria-pressed="true">Hora</button><button data-v="drop">Maior queda</button>
       <input id="q" type="search" placeholder="Procurar equipa ou liga"></div>
@@ -338,8 +340,41 @@
   show(location.hash.slice(1));
 
   // ---------------------------------------------------------------- próximos jogos
-  var F = {market: 'all', min: '5', win: 'max', soon: '99', sort: 'time', q: ''};
-  var UP = [];
+  var F = {market: 'all', min: '5', win: 'max', soon: '99', sort: 'time', q: '', src: 'all'};
+  var UP = [], PD = [], PDAT = null;
+  // quedas calculadas pela pinnapi: nomes de campos lidos de forma tolerante
+  var pick = function (r, names) { for (var i = 0; i < names.length; i++) { if (r[names[i]] != null && r[names[i]] !== '') return r[names[i]]; } return null; };
+  function pdMove(r) {
+    var market = String(pick(r, ['market', 'market_type', 'bet_type', 'type', 'mkt']) || '').toLowerCase();
+    var side = String(pick(r, ['side', 'outcome', 'selection', 'designation', 'pick']) || '').toLowerCase();
+    var team = String(pick(r, ['team']) || '').toLowerCase();
+    var ln = pick(r, ['points', 'line', 'hdp', 'handicap']);
+    var o = Number(pick(r, ['from', 'price_from', 'odds_from', 'open', 'old_price', 'prev_price', 'previous', 'start_price', 'was']));
+    var c = Number(pick(r, ['to', 'price_to', 'odds_to', 'price', 'current', 'new_price', 'now', 'odds']));
+    var d = Number(pick(r, ['drop_pct', 'pct', 'drop', 'change_pct']));
+    var t = market.indexOf('team') >= 0 ? 'tt' : market.indexOf('money') >= 0 || market === 'ml' || market === '1x2' ? 'ml' :
+            market.indexOf('spread') >= 0 || market.indexOf('handicap') >= 0 ? 'ah' : market.indexOf('total') >= 0 ? 'tot' : '?';
+    var lbl;
+    if (t === 'ml') lbl = {home: 'Vitória casa', draw: 'Empate', away: 'Vitória fora'}[side] || ('1X2 ' + side);
+    else if (t === 'ah') lbl = 'Handicap ' + (side === 'home' ? 'casa ' : side === 'away' ? 'fora ' : side + ' ') + (ln != null ? fmtLine(ln) : '');
+    else if (t === 'tot') lbl = (side.indexOf('over') >= 0 ? 'Over ' : side.indexOf('under') >= 0 ? 'Under ' : side + ' ') + (ln != null ? line(ln) : '');
+    else if (t === 'tt') lbl = ((team || side).indexOf('home') >= 0 ? 'Casa ' : 'Fora ') + (side.indexOf('over') >= 0 ? 'Over ' : side.indexOf('under') >= 0 ? 'Under ' : '') + (ln != null ? line(ln) : '');
+    else lbl = [market, side, ln].filter(function (x) { return x != null && x !== ''; }).join(' ');
+    if (!d && o && c && c < o) d = (1 - c / o) * 100;
+    return {k: t + '|pinnapi', label: lbl, o: o || null, c: c || null, drop: null, d6: null, d2: null, max: Math.round((d || 0) * 100) / 100, src: 'pinnapi'};
+  }
+  function pdGames(rows) {
+    var by = {};
+    rows.forEach(function (r) {
+      var id = String(pick(r, ['event_id', 'eventId']));
+      var g = by[id] || (by[id] = {event_id: id, home: pick(r, ['home']), away: pick(r, ['away']), league: pick(r, ['league', 'league_name']),
+        kickoff: pick(r, ['starts', 'start_ts']), moves: [], ml: {}, total: null, picks: [], watched_h: 99, src: 'pinnapi'});
+      var m = pdMove(r);
+      var dup = g.moves.filter(function (x) { return x.label === m.label; })[0];
+      if (!dup) g.moves.push(m); else if (m.max > dup.max) g.moves[g.moves.indexOf(dup)] = m;
+    });
+    return Object.keys(by).map(function (k) { var g = by[k]; g.moves.sort(function (a, b) { return b.max - a.max; }); g.max = g.moves.length ? g.moves[0].max : 0; return g; });
+  }
   var fmtLine = function (x) { var n = Number(x); return (n > 0 ? '+' : n < 0 ? '−' : '') + String(Math.abs(n)).replace('.', ','); };
   function label(k) {
     var p = k.split('|');
@@ -358,8 +393,11 @@
   }
   function renderUp() {
     var min = Number(F.min), hz = Number(F.soon) * 3600000, q = F.q.toLowerCase();
-    var rows = UP.map(function (g) {
-      var mv = g.moves.filter(function (m) { return (F.market === 'all' || m.k.indexOf(F.market + '|') === 0) && val(m) >= min; });
+    var own = F.src === 'pinnapi' ? [] : UP, ownIds = {};
+    own.forEach(function (g) { ownIds[String(g.event_id)] = 1; });
+    var extra = F.src === 'own' ? [] : PD.filter(function (g) { return F.src === 'pinnapi' || !ownIds[g.event_id]; });
+    var rows = own.concat(extra).map(function (g) {
+      var mv = g.moves.filter(function (m) { return (F.market === 'all' || m.k.indexOf(F.market + '|') === 0) && (m.src === 'pinnapi' ? m.max : val(m)) >= min; });
       return {g: g, mv: mv, top: mv.reduce(function (a, m) { return Math.max(a, val(m)); }, 0)};
     }).filter(function (r) {
       return r.mv.length && (new Date(r.g.kickoff) - Date.now()) <= hz &&
@@ -367,23 +405,24 @@
     });
     rows.sort(F.sort === 'drop' ? function (a, b) { return b.top - a.top; } : function (a, b) { return a.g.kickoff < b.g.kickoff ? -1 : 1; });
     var n = rows.reduce(function (a, r) { return a + r.mv.length; }, 0);
-    document.getElementById('count').textContent = rows.length + ' jogos · ' + n + ' quedas' + (UP.length ? '' : ' — ainda sem dados ao vivo');
+    document.getElementById('count').textContent = rows.length + ' jogos · ' + n + ' quedas' + (UP.length ? '' : ' — as nossas fotografias ainda não chegam para medir quedas; a mostrar as quedas da pinnapi') +
+      (PDAT ? ' · pinnapi às ' + when(PDAT).split(', ')[1] : '');
     document.getElementById('games-up').innerHTML = rows.slice(0, 200).map(function (r) {
       var g = r.g, ml = g.ml || {}, t = g.total;
       var ctx = [];
       if (ml.home) ctx.push('1X2 <b>' + num(ml.home) + '</b> · <b>' + num(ml.draw) + '</b> · <b>' + num(ml.away) + '</b>');
       if (t && t.line) ctx.push('Golos ' + line(t.line) + ' <b>' + num(t.over) + '</b> / <b>' + num(t.under) + '</b>');
-      if (g.watched_h < 20) ctx.push('acompanhado há ' + Math.round(g.watched_h) + ' h');
+      if (g.src !== 'pinnapi' && g.watched_h < 20) ctx.push('acompanhado há ' + Math.round(g.watched_h) + ' h');
       var picks = (g.picks || []).map(function (p) {
         return '<span class="badge' + (p.level === 'aposta' ? '' : ' hint') + '">' + (p.level === 'aposta' ? 'APOSTA ' : 'indício ') +
           (p.side === 'over' ? 'Over ' : 'Under ') + line(p.line) + ' @ ' + num(p.odds) + '</span>';
       }).join(' ');
       var mv = r.mv.slice(0, 6).map(function (m) {
-        var d = val(m);
+        var d = m.src === 'pinnapi' ? m.max : val(m);
         var w = F.win === 'max' ? [['24 h', m.drop], ['6 h', m.d6], ['2 h', m.d2]].filter(function (x) { return x[1] != null; }).map(function (x) { return x[0] + ' −' + num(x[1], 1) + '%'; }).join(' · ') : '';
-        return '<span class="lbl" title="' + esc(w) + '">' + esc(label(m.k)) + '</span><span class="px">' + num(m.o) + ' → <b>' + num(m.c) + '</b></span><span class="dp ' + lvlOf(d) + '">−' + num(d, 1) + '%</span>';
+        return '<span class="lbl" title="' + esc(w) + '">' + esc(m.label || label(m.k)) + '</span><span class="px">' + num(m.o) + ' → <b>' + num(m.c) + '</b></span><span class="dp ' + lvlOf(d) + '">−' + num(d, 1) + '%</span>';
       }).join('');
-      return '<article class="game' + (picks ? ' picked' : '') + '"><div class="gtop"><span><span class="soon">' + soon(g.kickoff) + '</span> · ' + when(g.kickoff) + '</span><span>' + esc(g.league) + '</span></div>' +
+      return '<article class="game' + (picks ? ' picked' : '') + '"><div class="gtop"><span><span class="soon">' + soon(g.kickoff) + '</span> · ' + when(g.kickoff) + '</span><span>' + esc(g.league) + (g.src === 'pinnapi' ? ' · <span class="chip">quedas pinnapi</span>' : '') + '</span></div>' +
         '<div class="teams">' + esc(g.home) + ' – ' + esc(g.away) + '</div>' + (picks ? '<div>' + picks + '</div>' : '') +
         '<div class="ctx">' + ctx.join('<span>·</span>') + '</div><div class="mv">' + mv + '</div>' +
         (r.mv.length > 6 ? '<div class="more">+ ' + (r.mv.length - 6) + ' quedas</div>' : '') + '</article>';
@@ -414,6 +453,8 @@
   fetch(LIVE + '?t=' + Date.now(), {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (L) {
     var c = L.counts || {}, q = L.quota || {};
     UP = L.upcoming || [];
+    PD = pdGames(((L.drops_api || {}).rows) || []);
+    PDAT = (L.drops_api || {}).at;
     renderUp();
     statusParts.live = '<span>Ao vivo: <b>' + when(L.generated_at_utc) + '</b></span><span>' + (c.tracking || 0) + ' jogos acompanhados</span><span>pinnapi ' + (q.used || 0) + '/' + (q.cap || 95) + ' hoje</span>';
     status();

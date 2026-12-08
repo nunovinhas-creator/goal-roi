@@ -223,6 +223,17 @@ def upcoming(state, now):
     return out[:UPCOMING_MAX_EVENTS]
 
 
+def pinnapi_drops(state, now):
+    """Quedas calculadas pela própria pinnapi (última consulta), só de jogos por começar."""
+    d = state.get('drops_api') or {}
+    rows = []
+    for r in d.get('rows') or d.get('sample') or []:
+        t = pd.utc(r.get('starts'))
+        if t and t > now and not r.get('is_live'):
+            rows.append(r)
+    return {'at': d.get('at'), 'total': d.get('total'), 'keys': d.get('keys'), 'rows': rows}
+
+
 def public(state, now):
     games = state['games']
     ok = {k: g for k, g in games.items() if g.get('status') == 'ok'}
@@ -237,7 +248,7 @@ def public(state, now):
         'upcoming': upcoming(state, now),
         'rules': pd.summary(ok),
         'sweep': pd.sweep(ok),
-        'drops_api': state.get('drops_api'),
+        'drops_api': pinnapi_drops(state, now),
         'games': sorted(ok.values(), key=lambda g: g['kickoff'], reverse=True)[:120],
         'errors': state.get('errors', [])[-15:],
         'thinker': th.public(state),
@@ -259,9 +270,11 @@ def run(state, api, now, *, bsd=None, history=(), log=print):
     n = record(state, (m or {}).get('events') if isinstance(m, dict) else m, now)
     log('jogos acompanhados nesta fotografia: %d (no estado: %d)' % (n, len(state['events'])))
     if now.minute < 20:                                    # uma vez por hora: quedas calculadas pela pinnapi
-        d = api.get('/api/drops', mode='prematch', sport_id=1, markets='total', periods='0', min_drop_pct=4, limit=200)
-        rows = (d or {}).get('drops') or []
-        state['drops_api'] = {'at': pd.iso(now), 'total': (d or {}).get('total'), 'sample': rows[:60]}
+        d = api.get('/api/drops', mode='prematch', sport_id=1, markets='moneyline,spread,total,team_total', periods='0',
+                    min_drop_pct=3, limit=500)
+        rows = [r for r in (d or {}).get('drops') or [] if isinstance(r, dict)]
+        keys = sorted({k for r in rows for k in r})
+        state['drops_api'] = {'at': pd.iso(now), 'total': (d or {}).get('total'), 'keys': keys, 'rows': rows[:500]}
     closed = close_finished(state, now)
     log('fichas fechadas: %d' % closed)
     if bsd is not None and now.hour == 5 and now.minute < 20:   # resultados uma vez por dia

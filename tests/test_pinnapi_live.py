@@ -36,7 +36,8 @@ class FakeApi:
         self.calls.append(path)
         if path == '/kit/v1/markets':
             return {'events': self.events}
-        return {'total': 2, 'drops': [{'event_id': 1, 'drop_pct': 6.1}]}
+        return {'total': 2, 'drops': [{'event_id': 1, 'drop_pct': 6.1, 'starts': '2030-01-01T00:00:00Z', 'market': 'total'},
+                                      {'event_id': 2, 'drop_pct': 4.0, 'starts': '2020-01-01T00:00:00Z'}]}
 
 
 class Live(unittest.TestCase):
@@ -94,6 +95,8 @@ class Live(unittest.TestCase):
         self.snap(st, api, 10, 2.0, 1.9, minute=25)
         self.assertEqual(api.calls.count('/api/drops'), 1)
         self.assertEqual(st['drops_api']['total'], 2)
+        self.assertIn('market', st['drops_api']['keys'])
+        self.assertEqual([r['event_id'] for r in pl.pinnapi_drops(st, KICK)['rows']], [1])   # jogo passado fica de fora
         st['quota']['used'] = pl.DAILY_CAP
         with self.assertRaises(RuntimeError):
             self.snap(st, api, 10, 2.0, 1.9, minute=45)
