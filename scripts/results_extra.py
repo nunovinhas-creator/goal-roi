@@ -31,7 +31,10 @@ GENERIC = {'united', 'city', 'town', 'athletic', 'athletico', 'atletico', 'rover
            'sports', 'football', 'saint', 'st', 'new', 'north', 'south', 'east', 'west', 'al', 'el', 'la', 'le', 'los',
            'and', 'women', 'ladies', 'w', 'reserves', 'youth', 'academy', 'fc'}
 CATS = {'u17', 'u18', 'u19', 'u20', 'u21', 'u22', 'u23', 'b', 'women'}
-HL_MAX_PER_RUN, HL_EVERY_MIN, HL_MIN_REMAINING, HL_TRIES = 12, 60, 10, 3
+HL_MAX_PER_RUN, HL_EVERY_MIN, HL_MIN_REMAINING, HL_TRIES = 20, 60, 5, 3   # a quota é toda nossa desde que o ScanGoal parou
+LLM_URL = 'https://api.cloudflare.com/client/v4/accounts/%s/ai/v1/chat/completions'
+LLM_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
+LLM_MAX_PER_RUN, LLM_MAX_PER_DAY = 25, 200
 
 
 def load_aliases(path=ROOT / 'data' / 'team_aliases.json'):
@@ -86,8 +89,8 @@ def match_loose(game, events, aliases=None):
     return found[0] if len(found) == 1 else None
 
 
-def near(game, events, aliases=None):
-    """Jogos do fornecedor à mesma hora com pelo menos uma equipa parecida (só nomes, para diagnóstico)."""
+def near_events(game, events, aliases=None):
+    """Jogos do fornecedor à mesma hora com pelo menos uma equipa parecida."""
     kick = pd.utc(game.get('kickoff'))
     out = []
     for e in events:
@@ -95,8 +98,14 @@ def near(game, events, aliases=None):
         if not (t and kick and abs(t - kick) <= LOOSE_TOL):
             continue
         if same_team(game.get('home'), e.get('home_team'), aliases) or same_team(game.get('away'), e.get('away_team'), aliases):
-            out.append('%s – %s (%s)' % (e.get('home_team'), e.get('away_team'), e.get('status') or '?'))
+            out.append(e)
     return out[:3]
+
+
+def near(game, events, aliases=None):
+    """Só nomes, para diagnóstico."""
+    return ['%s – %s (%s)' % (e.get('home_team'), e.get('away_team'), e.get('status') or '?')
+            for e in near_events(game, events, aliases)]
 
 
 def settle_with(state, games, events, source, aliases, log=print):
@@ -111,11 +120,15 @@ def settle_with(state, games, events, source, aliases, log=print):
         if res:
             g['goals'], g['ft'], g['ft_source'], g['ft_match'] = res[0], res[1], source, how
             g.pop('near', None)
+            g.pop('near_ev', None)
             n += 1
         else:
-            cands = near(g, events, aliases)
-            if cands:
-                g.setdefault('near', {})[source] = cands
+            evs = near_events(g, events, aliases)
+            if evs:
+                g.setdefault('near', {})[source] = near(g, evs, aliases)
+                g.setdefault('near_ev', {})[source] = [
+                    {'home': e.get('home_team'), 'away': e.get('away_team'), 'date': e.get('event_date'),
+                     'hs': e.get('home_score'), 'as': e.get('away_score'), 'status': e.get('status')} for e in evs]
     return n
 
 
@@ -195,4 +208,79 @@ def settle_hl(state, hl, now, aliases, log=print):
                 break
         n += settle_with(state, [g], events, 'highlightly', aliases, log)
     log('Highlightly: %d resultados com %d pedidos' % (n, used))
+    return n
+
+
+# ------------------------------------------------------------------------- identificação pelo LLM (Workers AI)
+
+class LLM:
+    """Cloudflare Workers AI (segredos CLOUDFLARE_ACCOUNT_ID e MASTER_BRAIN_LLM_API_KEY; nunca impressos).
+    Só responde se dois jogos são o mesmo; o resultado vem sempre do fornecedor, nunca do modelo."""
+    def __init__(self, account, key, opener=urllib.request.urlopen):
+        self.account, self.key, self.opener = account, key, opener
+
+    def same(self, a, b):
+        prompt = ('Fixture A (bookmaker): "%s" vs "%s", kickoff %s UTC, competition "%s".\n'
+                  'Fixture B (results provider): "%s" vs "%s", kickoff %s UTC.\n'
+                  'Are A and B the same football match: the same two clubs, home and away in the same order, and the '
+                  'same team category (senior, U21/U23/U19, B team, women)? Different spellings or languages of a '
+                  'club name count as the same club. Reply only with JSON {"same": true} or {"same": false}.'
+                  % (a['home'], a['away'], a['kickoff'], a.get('league') or '?', b['home'], b['away'], b['date']))
+        body = json.dumps({'model': LLM_MODEL, 'temperature': 0, 'max_tokens': 20, 'messages': [
+            {'role': 'system', 'content': 'You identify football fixtures. Answer only with the requested JSON.'},
+            {'role': 'user', 'content': prompt}]}).encode('utf-8')
+        req = urllib.request.Request(LLM_URL % self.account, data=body, headers={
+            'Authorization': 'Bearer ' + self.key, 'Content-Type': 'application/json', 'User-Agent': 'goal-roi-pinnacle/1.0'})
+        try:
+            with self.opener(req, timeout=60) as r:
+                text = json.loads(r.read(200_000).decode('utf-8'))['choices'][0]['message']['content']
+        except urllib.error.HTTPError as e:
+            raise RuntimeError('LLM HTTP %d' % e.code) from None
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError):
+            raise RuntimeError('LLM indisponível') from None
+        m = re.search(r'"same"\s*:\s*(true|false)', str(text))
+        return None if not m else m.group(1) == 'true'
+
+
+def settle_llm(state, llm, now, log=print):
+    """Jogos por liquidar com candidatos parecidos e terminados: o modelo diz se é o mesmo jogo.
+    Só liquida com um único candidato confirmado; a decisão fica gravada para não perguntar duas vezes."""
+    if llm is None:
+        return 0
+    day = now.date().isoformat()
+    q = state.setdefault('llm_quota', {})
+    if q.get('day') != day:
+        q.clear()
+        q.update(day=day, used=0)
+    asked = state.setdefault('llm_pairs', {})
+    n = used = 0
+    for g in state['games'].values():
+        if g.get('goals') is not None or not g.get('score_wanted') or not g.get('near_ev'):
+            continue
+        yes = []
+        for src, evs in g['near_ev'].items():
+            for e in evs:
+                if not (isinstance(e.get('hs'), int) and isinstance(e.get('as'), int)):
+                    continue
+                key = '%s|%s|%s|%s|%s' % (g.get('home'), g.get('away'), e['home'], e['away'], (g.get('kickoff') or '')[:10])
+                if key not in asked:
+                    if used >= LLM_MAX_PER_RUN or q['used'] >= LLM_MAX_PER_DAY:
+                        continue
+                    try:
+                        verdict = llm.same({'home': g['home'], 'away': g['away'], 'kickoff': g['kickoff'], 'league': g.get('league')}, e)
+                    except RuntimeError as err:
+                        state.setdefault('errors', []).append({'at': pd.iso(now), 'error': str(err)})
+                        log('LLM: %d resultados (%d perguntas)' % (n, used))
+                        return n
+                    used += 1
+                    q['used'] += 1
+                    asked[key] = verdict
+                if asked[key] is True:
+                    yes.append((src, e))
+        if len(yes) == 1:
+            src, e = yes[0]
+            g['goals'], g['ft'], g['ft_source'], g['ft_match'] = e['hs'] + e['as'], (e['hs'], e['as']), src, 'llm'
+            g.pop('near_ev', None)
+            n += 1
+    log('LLM: %d resultados (%d perguntas)' % (n, used))
     return n

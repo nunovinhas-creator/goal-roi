@@ -89,3 +89,43 @@ class Highlightly(unittest.TestCase):
         m = {'id': 2, 'date': '2026-12-08T19:00:00Z', 'homeTeam': {'name': 'A'}, 'awayTeam': {'name': 'B'},
              'state': {'description': 'Finished after extra time', 'score': {'current': '2 - 2'}}}
         self.assertIsNone(rx.to_event(m)['home_score'])
+
+
+class Identity(unittest.TestCase):
+    def opener_for(self, answers, seen):
+        def opener(req, timeout):
+            seen.append(req)
+            body = json.loads(req.data)
+            text = body['messages'][1]['content']
+            same = any(a in text for a in answers)
+            return FakeResp({'choices': [{'message': {'content': '{"same": %s}' % ('true' if same else 'false')}}]})
+        return opener
+
+    def test_llm_confirms_single_candidate_and_never_repeats(self):
+        st = {'games': {}}
+        g = game('Bayern Munich', 'Slavia Prague', kick='2026-12-08T20:00:00Z')
+        st['games']['1'] = g
+        rx.settle_with(st, [g], [ev('Bayern Munich', 'Slavia Praha', 3, 0, t='2026-12-08T20:00:00Z'),
+                                 ev('Bayern Munich II', 'Unterhaching', 1, 1, t='2026-12-08T20:00:00Z')], 'highlightly', {})
+        self.assertIsNone(g['goals'])
+        seen = []
+        llm = rx.LLM('ACC', 'CHAVE', self.opener_for(['Slavia Praha'], seen))
+        self.assertEqual(rx.settle_llm(st, llm, NOW, log=lambda *a: None), 1)
+        self.assertEqual((g['goals'], g['ft_match'], g['ft_source']), (3, 'llm', 'highlightly'))
+        self.assertTrue(all('CHAVE' not in r.full_url and r.get_header('Authorization') == 'Bearer CHAVE' for r in seen))
+        asked = len(seen)
+        g['goals'] = None
+        g['near_ev'] = {'highlightly': [{'home': 'Bayern Munich', 'away': 'Slavia Praha', 'date': g['kickoff'], 'hs': 3, 'as': 0}]}
+        rx.settle_llm(st, llm, NOW, log=lambda *a: None)
+        self.assertEqual(len(seen), asked)                     # o mesmo par não é perguntado duas vezes
+
+    def test_two_confirmed_candidates_or_unfinished_do_not_settle(self):
+        st = {'games': {}}
+        g = game('Alpha', 'Beta')
+        g['near_ev'] = {'bsd': [{'home': 'Alpha', 'away': 'Beta Town', 'date': g['kickoff'], 'hs': 1, 'as': 0},
+                                {'home': 'Alpha', 'away': 'Beta City', 'date': g['kickoff'], 'hs': 2, 'as': 2}],
+                        'highlightly': [{'home': 'Alpha', 'away': 'Beta X', 'date': g['kickoff'], 'hs': None, 'as': None}]}
+        st['games']['1'] = g
+        seen = []
+        n = rx.settle_llm(st, rx.LLM('A', 'K', self.opener_for(['Beta'], seen)), NOW, log=lambda *a: None)
+        self.assertEqual((n, g['goals'], len(seen)), (0, None, 2))

@@ -176,7 +176,7 @@ def backfill_obs(state):
         g['obs_done'] = True
 
 
-def settle_now(state, bsd, now, hl=None, log=print):
+def settle_now(state, bsd, now, hl=None, llm=None, log=print):
     """Resultados: BSD a cada ~1 h (estrita, depois aproximada) e Highlightly como reserva para o que faltar."""
     aliases = rx.load_aliases()
     n = 0
@@ -203,6 +203,7 @@ def settle_now(state, bsd, now, hl=None, log=print):
             n += rx.settle_with(state, [g for g in games if g['kickoff'][:10] == d], events, 'bsd', aliases, log)
         log('BSD: %d resultados em %d dias' % (n, len(days)))
     n += rx.settle_hl(state, hl, now, aliases, log)
+    n += rx.settle_llm(state, llm, now, log)
     return n
 
 
@@ -322,7 +323,7 @@ def public(state, now):
     }
 
 
-def run(state, api, now, *, bsd=None, hl=None, history=(), log=print):
+def run(state, api, now, *, bsd=None, hl=None, llm=None, history=(), log=print):
     day = now.date().isoformat()
     if state['quota'].get('day') != day:
         state['quota'] = {'day': day, 'used': 0}
@@ -341,9 +342,15 @@ def run(state, api, now, *, bsd=None, hl=None, history=(), log=print):
     closed = close_finished(state, now)
     log('fichas fechadas: %d' % closed)
     backfill_obs(state)
-    settle_now(state, bsd, now, hl=hl, log=log)
+    settle_now(state, bsd, now, hl=hl, llm=llm, log=log)
     th.step(state, now, history, lines_of, log=log)            # pensador: aprende, decide, liquida (sem enviar)
     return state
+
+
+def llm_client():
+    acc = os.environ.get('CLOUDFLARE_ACCOUNT_ID', '').strip()
+    key = os.environ.get('MASTER_BRAIN_LLM_API_KEY', '').strip()
+    return rx.LLM(acc, key) if acc and key else None
 
 
 def main():
@@ -366,7 +373,7 @@ def main():
         try:
             hl_key = os.environ.get('HIGHLIGHTLY_KEY', '').strip()
             run(state, Api(key, state), now, bsd=pd.BSD(token) if token else None,
-                hl=rx.HL(hl_key) if hl_key else None, history=history)
+                hl=rx.HL(hl_key) if hl_key else None, llm=llm_client(), history=history)
         except (RuntimeError, urllib.error.URLError, ValueError, TimeoutError) as e:
             state['errors'].append({'at': pd.iso(now), 'error': str(e)[:200].replace(key, '***')})
             print('erro: %s' % str(e)[:200].replace(key, '***'))
