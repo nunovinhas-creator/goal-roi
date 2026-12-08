@@ -33,6 +33,8 @@ jobs:
           PINNAPI_KEY: ${{ secrets.PINNAPI_KEY }}
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
           HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          MASTER_BRAIN_LLM_API_KEY: ${{ secrets.MASTER_BRAIN_LLM_API_KEY }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: python3 -u scripts/pinnapi_live.py --state "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" --out "$RUNNER_TEMP/pinnapi/pinnapi.json" --history "$RUNNER_TEMP/pinnapi/historico.json"

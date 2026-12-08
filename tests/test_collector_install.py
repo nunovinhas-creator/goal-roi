@@ -148,7 +148,8 @@ class WorkflowInstall(unittest.TestCase):
     def test_pinnapi_live_workflow_is_isolated(self):
         text = (ROOT/'.github/workflows/pinnapi-live.yml').read_text(encoding='utf-8')
         self.assertEqual(re.findall(r'secrets\.[A-Z_]+', text), ['secrets.PINNAPI_KEY', 'secrets.BSD_API_KEY',
-                                                                      'secrets.HIGHLIGHTLY_KEY', 'secrets.TG_BOT_TOKEN', 'secrets.TG_CHAT_ID'])
+                                                                      'secrets.HIGHLIGHTLY_KEY', 'secrets.CLOUDFLARE_ACCOUNT_ID',
+                                                                      'secrets.MASTER_BRAIN_LLM_API_KEY', 'secrets.TG_BOT_TOKEN', 'secrets.TG_CHAT_ID'])
         self.assertIn('  group: pinnapi-live\n', text)
         self.assertIn('gh workflow run pinnapi-live.yml --ref main', text)      # cadeia de execuções
         self.assertIn("github.ref == 'refs/heads/main'", text)
