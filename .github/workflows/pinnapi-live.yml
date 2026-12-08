@@ -1,0 +1,44 @@
+name: Pinnacle ao vivo (pinnapi) — odds pré-jogo de 20 em 20 min
+# Separado do resto do Goal-ROI. Lê a pinnapi (odds pré-jogo de futebol, no máximo 95 pedidos por dia) e a BSD
+# (resultados, uma vez por dia). Estado e relatório vão para o ramo `pinnapi-dados` (não toca em main nem em data/).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/20 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: pinnapi-live
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: true
+      - name: Estado anterior
+        run: |
+          mkdir -p "$RUNNER_TEMP/pinnapi"
+          if git fetch -q --depth 1 origin pinnapi-dados 2>/dev/null; then
+            git show FETCH_HEAD:pinnapi_estado.json > "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" || true
+          fi
+      - name: Fotografia das odds
+        env:
+          PINNAPI_KEY: ${{ secrets.PINNAPI_KEY }}
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+        run: python3 -u scripts/pinnapi_live.py --state "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" --out "$RUNNER_TEMP/pinnapi/pinnapi.json"
+      - name: Publicar no ramo pinnapi-dados
+        run: |
+          set -e
+          cp "$RUNNER_TEMP/pinnapi/pinnapi.json" "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" /tmp/
+          git config user.name "goal-roi-pinnapi"
+          git config user.email "goal-roi-pinnapi@users.noreply.github.com"
+          git checkout --orphan pinnapi-dados-tmp
+          git rm -rq --cached .
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/pinnapi.json /tmp/pinnapi_estado.json .
+          git add pinnapi.json pinnapi_estado.json
+          git commit -qm "pinnapi: $(date -u +%FT%TZ)"
+          git push -f origin HEAD:refs/heads/pinnapi-dados

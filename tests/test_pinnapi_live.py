@@ -1,0 +1,113 @@
+import datetime as dt
+import importlib.util
+import io
+import json
+import sys
+import unittest
+import urllib.parse
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'scripts'))
+spec = importlib.util.spec_from_file_location('pinnapi_live', ROOT/'scripts/pinnapi_live.py')
+pl = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pl)
+
+KICK = dt.datetime(2026, 12, 10, 20, 0, tzinfo=dt.timezone.utc)
+
+
+def event(eid, o25, u25, o35=3.2, u35=1.33, league='England - Championship', parent=None, starts=KICK):
+    return {'event_id': eid, 'home': 'Alpha', 'away': 'Beta', 'league_name': league, 'parent_id': parent,
+            'starts': starts.isoformat().replace('+00:00', 'Z'),
+            'periods': {'num_0': {'totals': {'2.5': {'points': 2.5, 'over': o25, 'under': u25, 'max': 500},
+                                             '3.5': {'points': 3.5, 'over': o35, 'under': u35, 'max': 500},
+                                             '9.5': {'points': 9.5, 'over': 1.9, 'under': 1.9}}}}}
+
+
+class FakeApi:
+    def __init__(self, state):
+        self.state, self.calls, self.events = state, [], []
+
+    def get(self, path, **params):
+        q = self.state['quota']
+        if q['used'] >= pl.DAILY_CAP:
+            raise RuntimeError('limite diário atingido')
+        q['used'] += 1
+        self.calls.append(path)
+        if path == '/kit/v1/markets':
+            return {'events': self.events}
+        return {'total': 2, 'drops': [{'event_id': 1, 'drop_pct': 6.1}]}
+
+
+class Live(unittest.TestCase):
+    def snap(self, st, api, hours_before, o25, u25, minute=40):
+        api.events = [event(1, o25, u25), event(2, 1.9, 1.9, league='England - Championship Corners'),
+                      event(3, 1.9, 1.9, parent=99)]
+        now = KICK - dt.timedelta(hours=hours_before)
+        now = now.replace(minute=minute)
+        pl.run(st, api, now, log=lambda *a: None)
+        return now
+
+    def test_full_cycle(self):
+        st = pl.load_state('/nonexistent')
+        api = FakeApi(st)
+        self.snap(st, api, 25, 2.00, 1.90)       # abertura
+        self.snap(st, api, 5, 2.00, 1.80)
+        self.snap(st, api, 2, 2.00, 1.70)        # Under 2.5 cai 10,5 % em 24 h
+        self.assertEqual(list(st['events']), ['1'])          # cantos e especiais ignorados; linha 9.5 fora do intervalo
+        self.assertEqual(sorted(st['events']['1']['lines']), ['2.5', '3.5'])
+        live = pl.live_signals(st, KICK - dt.timedelta(hours=1))
+        self.assertEqual(live[0]['rules'], ['R1', 'RC'])
+        self.snap(st, api, -4, 2.00, 1.70)       # 4 h depois do início: ficha fechada
+        g = st['games']['1']
+        u = next(x for x in g['lines'] if x['line'] == 2.5 and x['side'] == 'under')
+        self.assertEqual((u['open'], u['close'], u['drop'], u['d6']), (1.9, 1.7, 10.53, 10.53))   # às 14:00 (6 h antes) ainda estava a 1,90
+        self.assertIn('R1', g['rules'])
+        self.assertEqual(st['events'], {})
+        out = pl.public(st, KICK)
+        self.assertEqual(out['counts']['closed'], 1)
+        self.assertEqual(out['counts']['full_coverage'], 1)
+        json.dumps(out)
+
+    def test_partial_coverage_does_not_count_24h_window(self):
+        st = pl.load_state('/nonexistent')
+        api = FakeApi(st)
+        self.snap(st, api, 3, 2.0, 1.9)
+        self.snap(st, api, 1, 2.0, 1.6)
+        self.snap(st, api, -4, 2.0, 1.6)
+        g = st['games']['1']
+        u = next(x for x in g['lines'] if x['line'] == 2.5 and x['side'] == 'under')
+        self.assertIsNone(u['drop'])
+        self.assertIsNone(u['d6'])
+        self.assertIsNotNone(u['d2'])
+        self.assertEqual(g['rules'], {})
+
+    def test_drops_endpoint_once_per_hour_and_daily_cap(self):
+        st = pl.load_state('/nonexistent')
+        api = FakeApi(st)
+        self.snap(st, api, 10, 2.0, 1.9, minute=5)
+        self.snap(st, api, 10, 2.0, 1.9, minute=25)
+        self.assertEqual(api.calls.count('/api/drops'), 1)
+        self.assertEqual(st['drops_api']['total'], 2)
+        st['quota']['used'] = pl.DAILY_CAP
+        with self.assertRaises(RuntimeError):
+            self.snap(st, api, 10, 2.0, 1.9, minute=45)
+
+    def test_api_header_and_no_key_in_outputs(self):
+        st = pl.load_state('/nonexistent')
+        st['quota'] = {'day': '2026-12-10', 'used': 0}
+        seen = {}
+        def opener(req, timeout=None):
+            seen['hdr'] = req.get_header('X-portal-apikey')
+            seen['url'] = req.full_url
+            r = io.BytesIO(b'{"events": []}'); r.__enter__ = lambda *a: r; r.__exit__ = lambda *a: None
+            return r
+        api = pl.Api('SECRET', st, opener=opener)
+        api.get('/kit/v1/markets', sport_id=1, event_type='prematch')
+        self.assertEqual(seen['hdr'], 'SECRET')
+        self.assertNotIn('SECRET', seen['url'])
+        self.assertNotIn('SECRET', json.dumps(st) + json.dumps(pl.public(st, KICK)))
+
+
+if __name__ == '__main__':
+    unittest.main()
