@@ -144,7 +144,7 @@
 <div class="view" id="v-proximos">
   <div class="filters" id="filters">
     <div class="frow" data-f="market"><span>Mercado</span>
-      <button data-v="all" aria-pressed="true">Todos</button><button data-v="ml">1X2</button><button data-v="ah">Handicap</button><button data-v="tot">Golos</button><button data-v="tt">Golos por equipa</button></div>
+      <button data-v="all" aria-pressed="true">Todos</button><button data-v="ml">1X2</button><button data-v="ah">Handicap</button><button data-v="tot">Golos</button><button data-v="tt">Golos por equipa</button><button data-v="cards">Cartões</button><button data-v="corners">Cantos</button></div>
     <div class="frow" data-f="min"><span>Queda mínima</span>
       <button data-v="3">3 %</button><button data-v="5" aria-pressed="true">5 %</button><button data-v="8">8 %</button><button data-v="12">12 %</button></div>
     <div class="frow" data-f="win"><span>Janela</span>
@@ -354,8 +354,16 @@
     var d = Number(pick(r, ['drop_pct', 'pct', 'drop', 'change_pct']));
     var t = market.indexOf('team') >= 0 ? 'tt' : market.indexOf('money') >= 0 || market === 'ml' || market === '1x2' ? 'ml' :
             market.indexOf('spread') >= 0 || market.indexOf('handicap') >= 0 ? 'ah' : market.indexOf('total') >= 0 ? 'tot' : '?';
+    var cat = r.category === 'cartoes' ? 'cards' : r.category === 'cantos' ? 'corners' : null;
     var lbl;
-    if (t === 'ml') lbl = {home: 'Vitória casa', draw: 'Empate', away: 'Vitória fora'}[side] || ('1X2 ' + side);
+    if (cat) {
+      var nm = cat === 'cards' ? 'Cartões ' : 'Cantos ';
+      if (t === 'tot') lbl = nm + (side.indexOf('over') >= 0 ? 'Over ' : 'Under ') + (ln != null ? line(ln) : '');
+      else if (t === 'ah') lbl = nm + 'handicap ' + (side === 'home' ? 'casa ' : 'fora ') + (ln != null ? fmtLine(ln) : '');
+      else if (t === 'tt') lbl = nm + (team.indexOf('away') >= 0 ? 'fora ' : 'casa ') + (side.indexOf('over') >= 0 ? 'Over ' : 'Under ') + (ln != null ? line(ln) : '');
+      else lbl = nm + ({home: 'mais casa', draw: 'iguais', away: 'mais fora'}[side] || side);
+      t = cat;
+    } else if (t === 'ml') lbl = {home: 'Vitória casa', draw: 'Empate', away: 'Vitória fora'}[side] || ('1X2 ' + side);
     else if (t === 'ah') lbl = 'Handicap ' + (side === 'home' ? 'casa ' : side === 'away' ? 'fora ' : side + ' ') + (ln != null ? fmtLine(ln) : '');
     else if (t === 'tot') lbl = (side.indexOf('over') >= 0 ? 'Over ' : side.indexOf('under') >= 0 ? 'Under ' : side + ' ') + (ln != null ? line(ln) : '');
     else if (t === 'tt') lbl = (team.indexOf('away') >= 0 || team === String(r.away || '').toLowerCase() ? 'Fora ' : 'Casa ') + (side.indexOf('over') >= 0 ? 'Over ' : side.indexOf('under') >= 0 ? 'Under ' : '') + (ln != null ? line(ln) : '');
@@ -366,8 +374,10 @@
   function pdGames(rows) {
     var by = {};
     rows.forEach(function (r) {
-      var id = String(pick(r, ['event_id', 'eventId']));
-      var g = by[id] || (by[id] = {event_id: id, home: pick(r, ['home']), away: pick(r, ['away']), league: pick(r, ['league', 'league_name']),
+      var id = String(pick(r, ['parent_id']) || pick(r, ['event_id', 'eventId']));    // cartões e cantos juntam-se ao jogo principal
+      var clean = function (x) { return String(x || '').replace(/\s*\((bookings|corners|cards)\)\s*$/i, ''); };
+      var lg = String(pick(r, ['league', 'league_name']) || '').replace(/\s+(bookings|corners|cards)$/i, '');
+      var g = by[id] || (by[id] = {event_id: id, home: clean(pick(r, ['home'])), away: clean(pick(r, ['away'])), league: lg,
         kickoff: pick(r, ['starts', 'start_ts']), moves: [], ml: {}, total: null, picks: [], watched_h: 99, src: 'pinnapi'});
       var m = pdMove(r);
       var dup = g.moves.filter(function (x) { return x.label === m.label; })[0];
@@ -393,7 +403,13 @@
   }
   function renderUp() {
     var min = Number(F.min), hz = Number(F.soon) * 3600000, q = F.q.toLowerCase();
-    var own = F.src === 'pinnapi' ? [] : UP, ownIds = {};
+    var pdBy = {};
+    PD.forEach(function (g) { pdBy[g.event_id] = g; });
+    var own = F.src === 'pinnapi' ? [] : UP.map(function (g) {           // cartões e cantos da pinnapi juntam-se ao nosso cartão
+      var p = pdBy[String(g.event_id)];
+      var extra = p && F.src !== 'own' ? p.moves.filter(function (m) { return m.k.indexOf('cards|') === 0 || m.k.indexOf('corners|') === 0; }) : [];
+      return extra.length ? Object.assign({}, g, {moves: g.moves.concat(extra)}) : g;
+    }), ownIds = {};
     own.forEach(function (g) { ownIds[String(g.event_id)] = 1; });
     var extra = F.src === 'own' ? [] : PD.filter(function (g) { return F.src === 'pinnapi' || !ownIds[g.event_id]; });
     var rows = own.concat(extra).map(function (g) {

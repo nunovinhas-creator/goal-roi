@@ -223,14 +223,28 @@ def upcoming(state, now):
     return out[:UPCOMING_MAX_EVENTS]
 
 
+def drop_category(r):
+    """'golos' (jogo principal), 'cartoes', 'cantos' ou None (outros eventos-filho e especiais)."""
+    text = ('%s %s %s' % (r.get('league'), r.get('home'), r.get('away'))).lower()
+    if 'booking' in text or 'cards' in text:
+        return 'cartoes'
+    if 'corner' in text:
+        return 'cantos'
+    if r.get('parent_id') or 'special' in text:
+        return None
+    return 'golos'
+
+
 def pinnapi_drops(state, now):
     """Quedas calculadas pela própria pinnapi (última consulta), só de jogos por começar."""
     d = state.get('drops_api') or {}
     rows = []
     for r in d.get('rows') or d.get('sample') or []:
         t = pd.utc(r.get('starts'))
-        if r.get('parent_id') or any(w in str(r.get('league') or '').lower() for w in SKIP_LEAGUE_WORDS):
-            continue                                       # cantos, cartões e especiais são eventos-filho
+        cat = drop_category(r)
+        if cat is None:
+            continue                                       # especiais e outros eventos-filho ficam de fora
+        r = dict(r, category=cat)                          # cartões e cantos: só para ver, o pensador não os usa
         if t and t > now and not r.get('is_live'):
             rows.append(r)
     return {'at': d.get('at'), 'total': d.get('total'), 'keys': d.get('keys'), 'rows': rows}
