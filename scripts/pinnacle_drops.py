@@ -138,6 +138,22 @@ def totals_catalog(markets):
     return out
 
 
+def catalog_types(markets):
+    """Resumo do catálogo de futebol por (marketType, period): quantos, nomes, linhas e resultados de exemplo."""
+    out = {}
+    for m in markets or []:
+        if m.get('sportId') not in (None, SPORT) or m.get('playerProp'):
+            continue
+        k = '%s|%s' % (m.get('marketType'), m.get('period'))
+        d = out.setdefault(k, {'count': 0, 'names': [], 'handicaps': [], 'outcomes': [], 'ids': []})
+        d['count'] += 1
+        for f, v in (('names', m.get('marketName')), ('handicaps', m.get('handicap')), ('ids', m.get('marketId')),
+                     ('outcomes', '/'.join(str(o.get('outcomeName')) for o in m.get('outcomes') or []))):
+            if v not in d[f] and len(d[f]) < 8:
+                d[f].append(v)
+    return out
+
+
 def pinnacle_markets(history):
     books = (history or {}).get('bookmakers') or {}
     for slug in sorted(books):
@@ -389,6 +405,7 @@ def public(state, now):
         'rules': summary(analysed),
         'buckets': buckets(analysed),
         'sweep': sweep(analysed),
+        'catalog_types': state.get('catalog_types'),
         'calibration': calibration(analysed),
         'games': show,
         'errors': state.get('errors', [])[-15:],
@@ -605,9 +622,11 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
         days_left = (dt.date(now.year + (now.month == 12), now.month % 12 + 1, 1) - now.date()).days
         u.update(day=today, day_start=u['used'], day_allow=max(0, room() // max(1, days_left)))
     day_room = lambda: min(room(), u['day_allow'] - (u['used'] - u['day_start']))
-    if not state.get('catalog') and room() > 0:
-        state['catalog'] = totals_catalog(client.get('markets', sportId=SPORT))
-        log('catálogo: %d mercados de totais' % len(state['catalog']))
+    if (not state.get('catalog') or not state.get('catalog_types')) and room() > 0:   # um só pedido para os dois
+        raw = client.get('markets', sportId=SPORT)
+        state['catalog'] = state.get('catalog') or totals_catalog(raw)
+        state['catalog_types'] = catalog_types(raw)        # resumo para mapear 1X2, handicap, golos por equipa
+        log('catálogo: %d mercados de totais, %d tipos' % (len(state['catalog']), len(state['catalog_types'])))
     catalog = state['catalog'] or {}
 
     # 1) dias novos primeiro (ontem para trás), depois o arquivo até backfill_from
