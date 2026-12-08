@@ -512,11 +512,11 @@ def match_bsd(game, events):
     return found[0] if len(found) == 1 else None
 
 
-def settle_bsd(state, bsd, now, deadline, log=print):
+def settle_bsd(state, bsd, now, deadline, log=print, max_tries=3, tried_key='bsd_tried'):
     pending = [g for g in state['games'].values() if g.get('status') == 'ok' and g.get('goals') is None and g.get('score_wanted')]
-    tried = state.setdefault('bsd_tried', {})
+    tried = state.setdefault(tried_key, {})
     days = sorted({g['kickoff'][:10] for g in pending if g.get('kickoff')}, reverse=True)
-    days = [d for d in days if tried.get(d, 0) < 3][:BSD_MAX_DAYS_PER_RUN]   # cada dia no máximo 3 vezes
+    days = [d for d in days if tried.get(d, 0) < max_tries][:BSD_MAX_DAYS_PER_RUN]   # cada dia no máximo max_tries vezes
     cache, matched = {}, 0
     for d in days:
         if time.monotonic() > deadline:

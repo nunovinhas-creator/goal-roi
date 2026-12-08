@@ -26,7 +26,8 @@ import pinnacle_drops as pd
 
 LISBON = ZoneInfo('Europe/Lisbon')
 LINES = (1.5, 2.5, 3.5)
-WINDOWS = (('24h', 'drop', 24), ('6h', 'd6', 6), ('2h', 'd2', 2))
+WINDOWS = (('24h', 'drop', 24), ('6h', 'd6', 6), ('2h', 'd2', 2), ('obs', 'dobs', 1.5))
+EXPLORATORY = {'obs'}                    # janela desde a 1.ª fotografia: no máximo chega a indício
 BANDS = ((3, 5), (5, 8), (8, 12), (12, 100))
 DIRECTIONS = ('seguir', 'contra')
 N_BET, N_HINT = 100, 50
@@ -46,6 +47,7 @@ def describe(c):
     lado = 'Over' if side == 'over' else 'Under'
     faixa = '≥ %d %%' % band[0] if band[1] >= 100 else '%d–%d %%' % tuple(band)
     bet_side = side if direction == 'seguir' else ('under' if side == 'over' else 'over')
+    win = 'desde a 1.ª fotografia, exploratório' if win == 'obs' else win
     return '%s %s cai %s (%s) → %s %s' % (lado, str(L).replace('.', ','), faixa, win,
                                           'Over' if bet_side == 'over' else 'Under', str(L).replace('.', ','))
 
@@ -66,9 +68,10 @@ def bet_of(lines, L, side, key, band, direction):
     return bet_side, y['close']
 
 
-def learn(games, today):
-    """Estatística de cada padrão com os jogos liquidados que começaram antes de `today` (AAAA-MM-DD)."""
-    past = [g for g in games if g.get('goals') is not None and (g.get('kickoff') or '')[:10] < today]
+def learn(games, today, cutoff=None):
+    """Estatística de cada padrão com os jogos liquidados que começaram antes de `cutoff` (ISO; por omissão `today`)."""
+    cutoff = cutoff or today
+    past = [g for g in games if g.get('goals') is not None and (g.get('kickoff') or '') < cutoff]
     cells = []
     for L in LINES:
         for side in ('over', 'under'):
@@ -90,7 +93,7 @@ def learn(games, today):
                             c.update(roi=round(mean, 4), low90=round(mean - Z90 * sd / math.sqrt(n), 4),
                                      hit=round(sum(1 for u in units if u > 0) / n, 4),
                                      need=round(sum(1 / o for o in odds) / n, 4))
-                            c['level'] = ('aposta' if n >= N_BET and c['low90'] > 0 else
+                            c['level'] = ('aposta' if n >= N_BET and c['low90'] > 0 and win not in EXPLORATORY else
                                           'indicio' if n >= N_HINT and mean > 0 else None)
                         cells.append(c)
     return {'day': today, 'games': len(past), 'cells': cells,
@@ -110,7 +113,9 @@ def decide(state, now, chosen, lines_of, log=print):
         seen = pd.utc(ev.get('first_seen'))
         for c in chosen:
             need_h = next(h for w, _, h in WINDOWS if w == c['window'])
-            if not seen or (now - seen).total_seconds() / 3600 < need_h * 0.8:
+            if c['window'] not in EXPLORATORY:
+                need_h *= 0.8
+            if not seen or (now - seen).total_seconds() / 3600 < need_h:
                 continue                                       # não acompanhámos a janela inteira
             key = next(k for w, k, _ in WINDOWS if w == c['window'])
             b = bet_of(lines, c['line'], c['side'], key, c['band'], c['direction'])
@@ -258,15 +263,18 @@ def step(state, now, history_games, lines_of, token=None, chat=None, opener=urll
     """Um passo completo do pensador numa execução da recolha ao vivo."""
     th = state.setdefault('thinker', {})
     today = now.date().isoformat()
-    if (th.get('learned') or {}).get('day') != today:
-        live_games = [g for g in state.get('games', {}).values() if g.get('status') == 'ok']
+    live_games = [g for g in state.get('games', {}).values() if g.get('status') == 'ok']
+    settled = sum(1 for g in live_games if g.get('goals') is not None)
+    learned = th.get('learned') or {}
+    if learned.get('day') != today or learned.get('live_settled') != settled:   # reaprende quando chegam resultados
         seen, merged = set(), []
         for g in live_games + [g for g in history_games if g.get('status') == 'ok']:   # o mesmo jogo nas duas fontes conta uma vez
             k = (pd.core(g.get('home')), pd.core(g.get('away')), (g.get('kickoff') or '')[:10])
             if k not in seen:
                 seen.add(k)
                 merged.append(g)
-        th['learned'] = learn(merged, today)
+        th['learned'] = learn(merged, today, cutoff=pd.iso(now))
+        th['learned']['live_settled'] = settled
         log('pensador: aprendeu com %d jogos; %d padrões escolhidos' % (th['learned']['games'], len(th['learned']['chosen'])))
     decide(state, now, th['learned']['chosen'], lines_of, log)
     settle_picks(state)

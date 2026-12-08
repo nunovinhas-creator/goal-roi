@@ -124,3 +124,42 @@ class Live(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class SettleNow(unittest.TestCase):
+    class FakeBSD:
+        def __init__(self):
+            self.calls = []
+
+        def finished(self, day):
+            self.calls.append(day)
+            if day != dt.date(2026, 12, 8):
+                return []
+            return [{'home_team': 'Alpha FC', 'away_team': 'Beta', 'event_date': '2026-12-08T19:00:00Z',
+                     'home_score': 2, 'away_score': 1}]
+
+    def state(self):
+        st = pl.load_state('/x')
+        st['games']['9'] = {'fixtureId': 'pinnapi-9', 'source': 'pinnapi', 'status': 'ok', 'kickoff': '2026-12-08T19:00:00Z',
+                            'home': 'Alpha', 'away': 'Beta', 'coverage_h': 1.9, 'goals': None, 'score_wanted': True,
+                            'lines': [{'line': 2.5, 'side': 'over', 'open': 2.0, 'close': 1.8, 'drop': None,
+                                       'd6': None, 'd2': None}]}
+        return st
+
+    def test_settles_tonight_and_throttles(self):
+        st, bsd = self.state(), self.FakeBSD()
+        now = dt.datetime(2026, 12, 8, 22, 10, tzinfo=dt.timezone.utc)
+        self.assertEqual(pl.settle_now(st, bsd, now, log=lambda *a: None), 1)
+        self.assertEqual(st['games']['9']['goals'], 3)
+        st['games']['9']['goals'] = None
+        self.assertEqual(pl.settle_now(st, bsd, now + dt.timedelta(minutes=20), log=lambda *a: None), 0)   # ainda não passou 1 h
+        self.assertEqual(pl.settle_now(st, bsd, now + dt.timedelta(minutes=60), log=lambda *a: None), 1)
+
+    def test_backfill_exploratory_window(self):
+        st = self.state()
+        pl.backfill_obs(st)
+        self.assertEqual(st['games']['9']['lines'][0]['dobs'], 10.0)
+        st2 = self.state()
+        st2['games']['9']['coverage_h'] = 1.0
+        pl.backfill_obs(st2)
+        self.assertIsNone(st2['games']['9']['lines'][0]['dobs'])
