@@ -58,6 +58,11 @@ class Live(unittest.TestCase):
         self.assertEqual(sorted(st['events']['1']['lines']), ['2.5', '3.5'])
         live = pl.live_signals(st, KICK - dt.timedelta(hours=1))
         self.assertEqual(live[0]['rules'], ['R1', 'RC'])
+        up = pl.upcoming(st, KICK - dt.timedelta(hours=1))
+        self.assertEqual(len(up), 1)
+        mv = {m['k']: m for m in up[0]['moves']}
+        self.assertEqual(mv['tot|2.5|under']['drop'], 10.53)
+        self.assertEqual(up[0]['total'], {'line': '2.5', 'over': 2.0, 'under': 1.7})
         self.snap(st, api, -4, 2.00, 1.70)       # 4 h depois do início: ficha fechada
         g = st['games']['1']
         u = next(x for x in g['lines'] if x['line'] == 2.5 and x['side'] == 'under')

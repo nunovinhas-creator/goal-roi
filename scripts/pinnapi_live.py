@@ -183,6 +183,46 @@ def live_signals(state, now):
     return sorted(out, key=lambda s: s['kickoff'])
 
 
+UPCOMING_MIN_DROP = 3.0
+UPCOMING_MAX_EVENTS = 300
+UPCOMING_MAX_MOVES = 14
+
+
+def upcoming(state, now):
+    """Jogos por começar com alguma seleção (qualquer mercado) a cair >= 3 % em 24 h, 6 h ou 2 h até agora."""
+    picks = {}
+    for p in (state.get('thinker') or {}).get('picks', {}).values():
+        picks.setdefault(str(p['event_id']), []).append({'k': p.get('cell'), 'level': p['level'], 'line': p['line'],
+                                                          'side': p['side'], 'odds': p['odds']})
+    out = []
+    for ev in state['events'].values():
+        kickoff = pd.utc(ev.get('starts'))
+        if not kickoff or kickoff <= now:
+            continue
+        seen = pd.utc(ev.get('first_seen'))
+        cov = round((now - seen).total_seconds() / 3600, 1) if seen else 0.0
+        card = mkt.close_card(ev, now + dt.timedelta(seconds=1), cov, MIN_COVERAGE_H)
+        moves = []
+        for k, c in card.items():
+            best = max((c.get(w) or 0) for w in ('drop', 'd6', 'd2'))
+            if best >= UPCOMING_MIN_DROP:
+                moves.append({'k': k, 'o': c['o'], 'c': c['c'], 'drop': c.get('drop'), 'd6': c.get('d6'), 'd2': c.get('d2'),
+                              'max': round(best, 2)})
+        if not moves:
+            continue
+        moves.sort(key=lambda m: -m['max'])
+        ml = {s: (card.get('ml|' + s) or {}).get('c') for s in ('home', 'draw', 'away')}
+        tl = mkt.main_line(card, 'tot', ('over', 'under'))
+        out.append({'event_id': ev['event_id'], 'home': ev['home'], 'away': ev['away'], 'league': ev['league'],
+                    'kickoff': pd.iso(kickoff), 'watched_h': cov, 'max': moves[0]['max'], 'n_moves': len(moves),
+                    'moves': moves[:UPCOMING_MAX_MOVES], 'ml': ml,
+                    'total': {'line': tl, 'over': (card.get('tot|%s|over' % tl) or {}).get('c'),
+                              'under': (card.get('tot|%s|under' % tl) or {}).get('c')} if tl else None,
+                    'picks': picks.get(str(ev['event_id']), [])})
+    out.sort(key=lambda e: e['kickoff'])
+    return out[:UPCOMING_MAX_EVENTS]
+
+
 def public(state, now):
     games = state['games']
     ok = {k: g for k, g in games.items() if g.get('status') == 'ok'}
@@ -194,6 +234,7 @@ def public(state, now):
                    'full_coverage': sum(1 for g in ok.values() if g.get('coverage_h', 0) >= MIN_COVERAGE_H['drop']),
                    'runs': state.get('runs', 0)},
         'live': live_signals(state, now)[:120],
+        'upcoming': upcoming(state, now),
         'rules': pd.summary(ok),
         'sweep': pd.sweep(ok),
         'drops_api': state.get('drops_api'),
