@@ -3,7 +3,7 @@
 Cada execução (workflow de 20 em 20 min):
   1. /kit/v1/markets?sport_id=1&event_type=prematch  (1 pedido): todas as linhas de golos do jogo inteiro (num_0) dos
      jogos que começam nas próximas HORIZON_H horas; guarda só as mudanças de preço.
-  2. uma vez por hora, /api/drops (1 pedido): as quedas que a própria pinnapi calcula, para comparação.
+  2. a cada 85 min, /api/drops (1 pedido): as quedas que a própria pinnapi calcula, para comparação.
   3. jogos que já começaram: fecha a ficha com abertura (24 h), 6 h, 2 h e fecho, aplica as regras e o varrimento de
      scripts/pinnacle_drops.py e passa a esperar resultado.
   4. uma vez por dia (madrugada), resultados pela BSD (grátis, correspondência estrita).
@@ -229,6 +229,8 @@ def pinnapi_drops(state, now):
     rows = []
     for r in d.get('rows') or d.get('sample') or []:
         t = pd.utc(r.get('starts'))
+        if r.get('parent_id') or any(w in str(r.get('league') or '').lower() for w in SKIP_LEAGUE_WORDS):
+            continue                                       # cantos, cartões e especiais são eventos-filho
         if t and t > now and not r.get('is_live'):
             rows.append(r)
     return {'at': d.get('at'), 'total': d.get('total'), 'keys': d.get('keys'), 'rows': rows}
@@ -269,7 +271,8 @@ def run(state, api, now, *, bsd=None, history=(), log=print):
     m = api.get('/kit/v1/markets', sport_id=1, event_type='prematch')
     n = record(state, (m or {}).get('events') if isinstance(m, dict) else m, now)
     log('jogos acompanhados nesta fotografia: %d (no estado: %d)' % (n, len(state['events'])))
-    if now.minute < 20:                                    # uma vez por hora: quedas calculadas pela pinnapi
+    last = pd.utc((state.get('drops_api') or {}).get('at'))
+    if not last or now - last >= dt.timedelta(minutes=85):    # a cada 85 min: quedas calculadas pela pinnapi
         d = api.get('/api/drops', mode='prematch', sport_id=1, markets='moneyline,spread,total,team_total', periods='0',
                     min_drop_pct=3, limit=500)
         rows = [r for r in (d or {}).get('drops') or [] if isinstance(r, dict)]

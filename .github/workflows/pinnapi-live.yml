@@ -4,16 +4,17 @@ name: Pinnacle ao vivo (pinnapi) — odds pré-jogo de 20 em 20 min
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/20 * * * *'
+    - cron: '9,29,49 * * * *'   # reserva: o agendamento do GitHub falha muito neste repositório; a cadeia abaixo é o motor
 permissions:
   contents: write
+  actions: write      # só para a cadeia: no fim, cada execução pede a seguinte
 concurrency:
   group: pinnapi-live
   cancel-in-progress: false
 jobs:
   live:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -47,3 +48,12 @@ jobs:
           git add pinnapi.json pinnapi_estado.json
           git commit -qm "pinnapi: $(date -u +%FT%TZ)"
           git push -f origin HEAD:refs/heads/pinnapi-dados
+      # Cadeia (como na recolha do ScanGoal): espera e pede a execução seguinte. Uma execução nova que chegue entretanto
+      # fica à espera no mesmo grupo de concorrência; nunca há duas a correr ao mesmo tempo.
+      - name: Pedir a próxima fotografia
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 1140   # ~20 min entre fotografias (72/dia) + quedas pinnapi a cada 85 min (17/dia) < 95
+          gh workflow run pinnapi-live.yml --ref main --repo "$GITHUB_REPOSITORY"
