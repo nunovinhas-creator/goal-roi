@@ -346,8 +346,8 @@
   var pick = function (r, names) { for (var i = 0; i < names.length; i++) { if (r[names[i]] != null && r[names[i]] !== '') return r[names[i]]; } return null; };
   function pdMove(r) {
     var market = String(pick(r, ['market', 'market_type', 'bet_type', 'type', 'mkt']) || '').toLowerCase();
-    var side = String(pick(r, ['side', 'outcome', 'selection', 'designation', 'pick']) || '').toLowerCase();
-    var team = String(pick(r, ['team']) || '').toLowerCase();
+    var side = String(pick(r, ['designation', 'outcome', 'selection', 'pick', 'side']) || '').toLowerCase();   // over/under/home/draw/away
+    var team = String(pick(r, ['side', 'team', 'participant_name']) || '').toLowerCase();                       // equipa nos golos por equipa
     var ln = pick(r, ['points', 'line', 'hdp', 'handicap']);
     var o = Number(pick(r, ['from', 'price_from', 'odds_from', 'open', 'old_price', 'prev_price', 'previous', 'start_price', 'was']));
     var c = Number(pick(r, ['to', 'price_to', 'odds_to', 'price', 'current', 'new_price', 'now', 'odds']));
@@ -358,7 +358,7 @@
     if (t === 'ml') lbl = {home: 'Vitória casa', draw: 'Empate', away: 'Vitória fora'}[side] || ('1X2 ' + side);
     else if (t === 'ah') lbl = 'Handicap ' + (side === 'home' ? 'casa ' : side === 'away' ? 'fora ' : side + ' ') + (ln != null ? fmtLine(ln) : '');
     else if (t === 'tot') lbl = (side.indexOf('over') >= 0 ? 'Over ' : side.indexOf('under') >= 0 ? 'Under ' : side + ' ') + (ln != null ? line(ln) : '');
-    else if (t === 'tt') lbl = ((team || side).indexOf('home') >= 0 ? 'Casa ' : 'Fora ') + (side.indexOf('over') >= 0 ? 'Over ' : side.indexOf('under') >= 0 ? 'Under ' : '') + (ln != null ? line(ln) : '');
+    else if (t === 'tt') lbl = (team.indexOf('away') >= 0 || team === String(r.away || '').toLowerCase() ? 'Fora ' : 'Casa ') + (side.indexOf('over') >= 0 ? 'Over ' : side.indexOf('under') >= 0 ? 'Under ' : '') + (ln != null ? line(ln) : '');
     else lbl = [market, side, ln].filter(function (x) { return x != null && x !== ''; }).join(' ');
     if (!d && o && c && c < o) d = (1 - c / o) * 100;
     return {k: t + '|pinnapi', label: lbl, o: o || null, c: c || null, drop: null, d6: null, d2: null, max: Math.round((d || 0) * 100) / 100, src: 'pinnapi'};

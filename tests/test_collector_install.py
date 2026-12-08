@@ -150,6 +150,8 @@ class WorkflowInstall(unittest.TestCase):
         self.assertEqual(re.findall(r'secrets\.[A-Z_]+', text), ['secrets.PINNAPI_KEY', 'secrets.BSD_API_KEY',
                                                                       'secrets.TG_BOT_TOKEN', 'secrets.TG_CHAT_ID'])
         self.assertIn('  group: pinnapi-live\n', text)
+        self.assertIn('gh workflow run pinnapi-live.yml --ref main', text)      # cadeia de execuções
+        self.assertIn("github.ref == 'refs/heads/main'", text)
         self.assertNotIn('pull_request_target', text)
         self.assertEqual(re.findall(r'git push[^\n]*', text), ['git push -f origin HEAD:refs/heads/pinnapi-dados'])
 
