@@ -100,7 +100,8 @@ class Live(unittest.TestCase):
         self.assertEqual(api.calls.count('/api/drops'), 2)
         self.assertEqual(st['drops_api']['total'], 3)
         self.assertIn('market', st['drops_api']['keys'])
-        self.assertEqual([r['event_id'] for r in pl.pinnapi_drops(st, KICK)['rows']], [1])   # jogo passado fica de fora
+        rows = pl.pinnapi_drops(st, KICK)['rows']                   # jogo passado fica de fora; cartões só para ver
+        self.assertEqual([(r['event_id'], r['category']) for r in rows], [(1, 'golos'), (3, 'cartoes')])
         st['quota']['used'] = pl.DAILY_CAP
         with self.assertRaises(RuntimeError):
             self.snap(st, api, 10, 2.0, 1.9, minute=45)
