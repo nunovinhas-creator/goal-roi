@@ -58,7 +58,8 @@ test('incoerências internas do relatório são detetadas', () => {
 
 test('certificações inválidas no relatório prospetivo nunca passam como decisão', () => {
   const p = clone(prospective);
-  p.H1.status = 'supported_predictive_only';             // com 19 jogos
+  p.H1.status = 'supported_predictive_only';
+  p.H1.games_with_result = 19; p.H1.games_in_population = 40;   // fixo: os dados reais já passaram os 200 jogos
   let v = core.validateProspective(p);
   assert.equal(v.ok, false);
   assert.match(v.certification.join(), /menos de 200/);
