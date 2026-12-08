@@ -99,6 +99,16 @@
   <div class="rules" id="live-rules"></div>
 </section>
 
+<section id="thinker">
+  <h2>Pensador dos drops</h2>
+  <p class="sub">Aprende uma vez por dia com os jogos já terminados (144 padrões: linha × lado que caiu × janela × faixa de queda × seguir ou ir contra). <b>Aposta</b>: 100+ jogos e lucro positivo no cenário pessimista. <b>Indício</b>: 50+ jogos e lucro positivo, não validado. Escolhe nos jogos que começam daqui a 15–90 min, grava a odd da Pinnacle desse momento e envia para o Telegram. Seguir o pensador só conta como prova depois de muitas escolhas liquidadas.</p>
+  <div class="kpis" id="th-kpis" style="margin-top:0"></div>
+  <h3 style="margin:18px 0 8px">Padrões escolhidos hoje</h3>
+  <div class="panel"><table><thead><tr><th>Nível</th><th>Padrão</th><th>Jogos</th><th>ROI</th><th>Pessimista</th><th>Acerto / precisa</th></tr></thead><tbody id="th-chosen"></tbody></table></div>
+  <h3 style="margin:18px 0 8px">Últimas escolhas</h3>
+  <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Aposta</th><th>Padrão</th><th>Telegram</th><th>Resultado</th></tr></thead><tbody id="th-picks"></tbody></table></div>
+</section>
+
 <section>
   <h2>Regras em teste</h2>
   <p class="sub">Fixadas a 07/12/2026 a partir de um só fim de semana. Com menos de 300 apostas liquidadas, uma regra não permite conclusões.</p>
@@ -260,6 +270,28 @@
       return '<tr><td>' + when(g.kickoff) + '</td><td><b>' + esc(g.home) + '</b> – <b>' + esc(g.away) + '</b><br><span class="muted">' + esc(g.league) + '</span></td><td>' +
         drops(g.lines) + cov + '</td><td>' + rs + '</td></tr>';
     }).join('') || '<tr><td colspan="4" class="empty">Sem quedas relevantes neste momento.</td></tr>';
+    var T = L.thinker || {};
+    var f = T.follow || {}, fa = f.aposta || {}, fi = f.indicio || {};
+    var fol = function (x) { return x.settled ? spct(x.roi) : '—'; };
+    document.getElementById('th-kpis').innerHTML =
+      kpi('Aprendeu com', (T.learned_games || 0) + ' jogos', T.learned_day ? 'em ' + T.learned_day.split('-').reverse().join('/') : 'ainda não') +
+      kpi('Padrões ativos', (T.chosen || []).length, (T.chosen || []).filter(function (c) { return c.level === 'aposta'; }).length + ' apostas · ' + (T.chosen || []).filter(function (c) { return c.level === 'indicio'; }).length + ' indícios') +
+      kpi('Seguir: apostas', fol(fa), (fa.settled || 0) + ' liquidadas de ' + (fa.picks || 0) + (fa.need ? ' · precisa ' + pct(fa.need, 0) : '')) +
+      kpi('Seguir: indícios', fol(fi), (fi.settled || 0) + ' liquidadas de ' + (fi.picks || 0));
+    var lvl = function (l) { return l === 'aposta' ? '<span class="chip o">aposta</span>' : '<span class="chip">indício</span>'; };
+    var pat = function (c) {
+      var bet = c.direction === 'seguir' ? c.side : (c.side === 'over' ? 'under' : 'over');
+      return (c.side === 'over' ? 'Over ' : 'Under ') + line(c.line) + ' cai ' + (c.band[1] >= 100 ? '≥ ' + c.band[0] : c.band[0] + '–' + c.band[1]) + ' % (' + c.window + ') → ' + (bet === 'over' ? 'Over ' : 'Under ') + line(c.line);
+    };
+    document.getElementById('th-chosen').innerHTML = (T.chosen || []).map(function (c) {
+      return '<tr><td>' + lvl(c.level) + '</td><td>' + esc(pat(c)) + '</td><td>' + c.n + '</td><td class="' + cls(c.roi) + '">' + spct(c.roi) + '</td><td class="' + cls(c.low90) + '">' + spct(c.low90) + '</td><td>' + pct(c.hit, 0) + ' / ' + pct(c.need, 0) + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" class="empty">Nenhum padrão com amostra suficiente ainda (indício: 50 jogos; aposta: 100). Mais perto: ' +
+      (T.top || []).slice(0, 3).map(function (c) { return esc(pat(c)) + ' (' + c.n + ' jogos, ' + spct(c.roi) + ')'; }).join('; ') + '</td></tr>';
+    document.getElementById('th-picks').innerHTML = (T.picks || []).map(function (p) {
+      var res = p.units == null ? '<span class="muted">por liquidar</span>' : '<b class="' + cls(p.units) + '">' + (p.units > 0 ? '+' : '') + num(p.units) + ' u</b> <span class="muted">(' + p.goals + ' golos)</span>';
+      return '<tr><td>' + when(p.kickoff) + '</td><td><b>' + esc(p.home) + '</b> – <b>' + esc(p.away) + '</b><br><span class="muted">' + esc(p.league) + '</span></td><td>' + lvl(p.level) + ' ' +
+        (p.side === 'over' ? 'Over ' : 'Under ') + line(p.line) + ' @ ' + num(p.odds) + '</td><td class="muted">' + esc(p.pattern) + '</td><td>' + esc(p.telegram) + '</td><td>' + res + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" class="empty">Ainda sem escolhas.</td></tr>';
     var R = L.rules || {};
     document.getElementById('live-rules').innerHTML = ['R1', 'R2', 'R3', 'RC'].filter(function (k) { return R[k]; }).map(function (k) { return ruleCard(k, R[k]); }).join('');
   }).catch(function () {

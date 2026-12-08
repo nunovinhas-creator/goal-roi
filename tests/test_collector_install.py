@@ -147,7 +147,8 @@ class WorkflowInstall(unittest.TestCase):
 
     def test_pinnapi_live_workflow_is_isolated(self):
         text = (ROOT/'.github/workflows/pinnapi-live.yml').read_text(encoding='utf-8')
-        self.assertEqual(re.findall(r'secrets\.[A-Z_]+', text), ['secrets.PINNAPI_KEY', 'secrets.BSD_API_KEY'])
+        self.assertEqual(re.findall(r'secrets\.[A-Z_]+', text), ['secrets.PINNAPI_KEY', 'secrets.BSD_API_KEY',
+                                                                      'secrets.TG_BOT_TOKEN', 'secrets.TG_CHAT_ID'])
         self.assertIn('  group: pinnapi-live\n', text)
         self.assertNotIn('pull_request_target', text)
         self.assertEqual(re.findall(r'git push[^\n]*', text), ['git push -f origin HEAD:refs/heads/pinnapi-dados'])
