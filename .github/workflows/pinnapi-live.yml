@@ -1,6 +1,6 @@
 name: Pinnacle ao vivo (pinnapi) — odds pré-jogo de 20 em 20 min
 # Separado do resto do Goal-ROI. Lê a pinnapi (odds pré-jogo de futebol, no máximo 95 pedidos por dia) e a BSD
-# (resultados, uma vez por dia). Estado e relatório vão para o ramo `pinnapi-dados` (não toca em main nem em data/).
+# (resultados, uma vez por dia). O pensador dos drops envia as escolhas pelo bot do Telegram (TG_BOT_TOKEN, TG_CHAT_ID). Estado e relatório vão para o ramo `pinnapi-dados` (não toca em main nem em data/).
 on:
   workflow_dispatch:
   schedule:
@@ -24,11 +24,16 @@ jobs:
           if git fetch -q --depth 1 origin pinnapi-dados 2>/dev/null; then
             git show FETCH_HEAD:pinnapi_estado.json > "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" || true
           fi
+          if git fetch -q --depth 1 origin pinnacle-dados 2>/dev/null; then   # histórico OddsPapi, só leitura
+            git show FETCH_HEAD:pinnacle_estado.json > "$RUNNER_TEMP/pinnapi/historico.json" || true
+          fi
       - name: Fotografia das odds
         env:
           PINNAPI_KEY: ${{ secrets.PINNAPI_KEY }}
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
-        run: python3 -u scripts/pinnapi_live.py --state "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" --out "$RUNNER_TEMP/pinnapi/pinnapi.json"
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python3 -u scripts/pinnapi_live.py --state "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" --out "$RUNNER_TEMP/pinnapi/pinnapi.json" --history "$RUNNER_TEMP/pinnapi/historico.json"
       - name: Publicar no ramo pinnapi-dados
         run: |
           set -e

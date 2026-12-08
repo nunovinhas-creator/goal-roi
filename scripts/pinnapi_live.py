@@ -24,6 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pinnacle_drops as pd  # noqa: E402
+import drops_thinker as th  # noqa: E402
 
 BASE = 'https://pinnapi.com'
 STATE_VERSION = 1
@@ -195,12 +196,13 @@ def public(state, now):
         'drops_api': state.get('drops_api'),
         'games': sorted(ok.values(), key=lambda g: g['kickoff'], reverse=True)[:120],
         'errors': state.get('errors', [])[-15:],
+        'thinker': th.public(state),
         'note': 'Recolha ao vivo desde %s. Quedas medidas por nós a partir de fotografias de 20 em 20 minutos; '
                 'uma janela só conta se a acompanhámos desde o início.' % (state.get('started') or '—'),
     }
 
 
-def run(state, api, now, *, bsd=None, log=print):
+def run(state, api, now, *, bsd=None, history=(), log=print):
     day = now.date().isoformat()
     if state['quota'].get('day') != day:
         state['quota'] = {'day': day, 'used': 0}
@@ -217,6 +219,7 @@ def run(state, api, now, *, bsd=None, log=print):
     log('fichas fechadas: %d' % closed)
     if bsd is not None and now.hour == 5 and now.minute < 20:   # resultados uma vez por dia
         pd.settle_bsd(state, bsd, now, time.monotonic() + 600, log)
+    th.step(state, now, history, lines_of, log=log)            # pensador: aprende, decide, liquida (sem enviar)
     return state
 
 
@@ -224,21 +227,36 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument('--state', required=True)
     cli.add_argument('--out', required=True)
+    cli.add_argument('--history', help='pinnacle_estado.json do histórico OddsPapi (aprendizagem do pensador)')
     a = cli.parse_args()
+    history = []
+    if a.history:
+        try:
+            history = list(json.loads(Path(a.history).read_text(encoding='utf-8')).get('games', {}).values())
+        except (OSError, ValueError):
+            history = []
     key = os.environ.get('PINNAPI_KEY', '').strip()
     state = load_state(a.state)
     now = dt.datetime.now(dt.timezone.utc)
     if key:
         token = os.environ.get('BSD_API_KEY', '').strip()
         try:
-            run(state, Api(key, state), now, bsd=pd.BSD(token) if token else None)
+            run(state, Api(key, state), now, bsd=pd.BSD(token) if token else None, history=history)
         except (RuntimeError, urllib.error.URLError, ValueError, TimeoutError) as e:
             state['errors'].append({'at': pd.iso(now), 'error': str(e)[:200].replace(key, '***')})
             print('erro: %s' % str(e)[:200].replace(key, '***'))
     else:
         state['errors'].append({'at': pd.iso(now), 'error': 'PINNAPI_KEY em falta'})
     state['errors'] = state['errors'][-50:]
-    Path(a.state).write_text(json.dumps(state, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    save = lambda: Path(a.state).write_text(json.dumps(state, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    save()                                                     # escolhas gravadas antes de qualquer envio
+    tg_token, tg_chat = os.environ.get('TG_BOT_TOKEN', '').strip(), os.environ.get('TG_CHAT_ID', '').strip()
+    if tg_token and tg_chat:
+        try:
+            th.notify(state, now, tg_token, tg_chat)
+        except Exception as e:                                 # um erro no Telegram nunca estraga a recolha
+            state['errors'].append({'at': pd.iso(now), 'error': ('telegram: %s' % type(e).__name__)})
+        save()
     Path(a.out).write_text(json.dumps(public(state, now), ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(public(state, now)['counts']))
 
