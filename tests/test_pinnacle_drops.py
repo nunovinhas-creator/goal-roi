@@ -348,3 +348,56 @@ class Run(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+MK_RAW = CATALOG_RAW + [
+    {'marketId': 101, 'marketName': 'Full Time Result', 'marketType': '1x2', 'period': 'fulltime', 'handicap': 0.0, 'sportId': 10,
+     'outcomes': [{'outcomeId': 101, 'outcomeName': '1'}, {'outcomeId': 102, 'outcomeName': 'X'}, {'outcomeId': 103, 'outcomeName': '2'}]},
+    {'marketId': 1030, 'marketName': 'Asian Handicap', 'marketType': 'spreads', 'period': 'fulltime', 'handicap': -0.75, 'sportId': 10,
+     'outcomes': [{'outcomeId': 1030, 'outcomeName': '1'}, {'outcomeId': 1031, 'outcomeName': '2'}]},
+    {'marketId': 1090, 'marketName': 'Asian Handicap', 'marketType': 'spreads', 'period': 'fulltime', 'handicap': -4.5, 'sportId': 10,
+     'outcomes': [{'outcomeId': 1090, 'outcomeName': '1'}, {'outcomeId': 1091, 'outcomeName': '2'}]},
+    {'marketId': 10226, 'marketName': 'Over Under Team 1', 'marketType': 'teamtotals-team1', 'period': 'fulltime', 'handicap': 1.5,
+     'sportId': 10, 'outcomes': [{'outcomeId': 10226, 'outcomeName': 'Over'}, {'outcomeId': 10227, 'outcomeName': 'Under'}]},
+]
+
+
+class AllMarkets(unittest.TestCase):
+    def test_catalog_maps_markets_to_live_keys(self):
+        c = pd.mk_catalog(MK_RAW)
+        self.assertEqual(c['101']['outcomes'], {'101': 'home', '102': 'draw', '103': 'away'})
+        self.assertEqual(c['1030']['prefix'], 'ah|-0.75')
+        self.assertNotIn('1090', c)                         # handicap fora do intervalo
+        self.assertEqual(c['10226']['prefix'], 'tt|home|1.5')
+        self.assertEqual(c['1010']['prefix'], 'tot|2.5')
+        self.assertNotIn('2010', c)                         # 1.ª parte
+        self.assertNotIn('3010', c)                         # cantos
+
+    def test_card_has_windows_and_flip(self):
+        c = pd.mk_catalog(MK_RAW)
+        h = history({'1030': {'outcomes': {'1030': rows((30, 2.0), (5, 1.9), (1, 1.8)), '1031': rows((30, 1.85), (1, 2.0))}},
+                     '101': {'outcomes': {'101': rows((30, 1.5), (1, 1.45)), '102': rows((30, 4.0)), '103': rows((30, 6.0))}}})
+        card = pd.analyse_mk(h, c, KICK)
+        self.assertEqual(card['ah|-0.75|home'], {'o': 2.0, 'c': 1.8, 'p6': 2.0, 'p2': 1.9})
+        self.assertEqual(card['ml|draw']['c'], 4.0)
+        self.assertIn('ah|0.75|home', pd.analyse_mk(h, c, KICK, ah_flip=True))
+
+    def card(self, home_fav, line):
+        mh, ma = (1.5, 6.0) if home_fav else (6.0, 1.5)
+        return {'ml|home': {'c': mh}, 'ml|away': {'c': ma}, 'ah|%s|home' % pd._num(line): {'c': 1.9},
+                'ah|%s|away' % pd._num(line): {'c': 1.95}}
+
+    def test_orientation_decided_once_with_evidence(self):
+        st = {'games': {str(i): {'mk': self.card(i % 2 == 0, -1.0 if i % 2 == 0 else 1.0)} for i in range(29)}}
+        self.assertFalse(pd.settle_ah_orientation(st, log=lambda *a: None).get('decided'))
+        st['games']['x'] = {'mk': self.card(True, -0.5)}
+        ah = pd.settle_ah_orientation(st, log=lambda *a: None)
+        self.assertEqual((ah['decided'], ah['use'], ah['flip']), (True, True, False))
+        st = {'games': {str(i): {'mk': self.card(True, 1.0)} for i in range(30)}}
+        ah = pd.settle_ah_orientation(st, log=lambda *a: None)
+        self.assertTrue(ah['flip'])
+        self.assertIn('ah|-1|home', st['games']['0']['mk'])
+        st = {'games': {str(i): {'mk': self.card(True, 1.0 if i % 3 else -1.0)} for i in range(30)}}
+        ah = pd.settle_ah_orientation(st, log=lambda *a: None)
+        self.assertFalse(ah['use'])
+        self.assertFalse(any(k.startswith('ah|') for k in st['games']['0']['mk']))

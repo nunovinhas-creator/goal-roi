@@ -56,7 +56,7 @@ SWEEP_WINDOWS = (('24h', 'drop'), ('6h', 'd6'), ('2h', 'd2'))
 SWEEP_BANDS = ((3, 5), (5, 8), (8, 12), (12, 100))
 SWEEP_CELLS = len(SWEEP_LINES) * 2 * len(SWEEP_WINDOWS) * len(SWEEP_BANDS)
 CALIBRATION_BINS = ((0, .4), (.4, .5), (.5, .6), (.6, .7), (.7, 1.01))
-REANALYSE_MAX = 200
+REANALYSE_MAX = 400
 BUCKETS = [('< 4 %', 0, 4), ('4–6 %', 4, 6), ('6–8 %', 6, 8), ('8–10 %', 8, 10), ('≥ 10 %', 10, 1e9)]
 
 
@@ -152,6 +152,121 @@ def catalog_types(markets):
             if v not in d[f] and len(d[f]) < 8:
                 d[f].append(v)
     return out
+
+
+MK_AH_MAX, MK_TOT, MK_TT = 2.0, (0.5, 5.5), (0.5, 3.5)
+
+
+def _num(x):
+    x = float(x) + 0.0
+    return ('%g' % x) if x != 0 else '0'
+
+
+def mk_catalog(markets):
+    """Catálogo /v4/markets -> {marketId: {'prefix', 'outcomes': {outcomeId: lado}}} para o tempo regulamentar:
+    1X2, handicap asiático (handicap da equipa da casa, a confirmar com o 1X2), totais e golos por equipa.
+    Chaves finais iguais às da recolha ao vivo (markets.py)."""
+    out = {}
+    for m in markets or []:
+        if m.get('sportId') not in (None, SPORT) or m.get('playerProp'):
+            continue
+        typ, period = str(m.get('marketType') or ''), str(m.get('period') or '').lower()
+        if period != 'fulltime':
+            continue
+        outs = {str(o.get('outcomeName') or '').strip().lower(): str(o.get('outcomeId')) for o in m.get('outcomes') or []}
+        h = m.get('handicap')
+        try:
+            h = float(h) if h is not None else None
+        except (TypeError, ValueError):
+            continue
+        mid = str(m.get('marketId'))
+        if typ == '1x2' and {'1', 'x', '2'} <= set(outs):
+            out[mid] = {'prefix': 'ml', 'outcomes': {outs['1']: 'home', outs['x']: 'draw', outs['2']: 'away'}}
+        elif typ == 'spreads' and h is not None and abs(h) <= MK_AH_MAX and {'1', '2'} <= set(outs):
+            out[mid] = {'prefix': 'ah|' + _num(h), 'outcomes': {outs['1']: 'home', outs['2']: 'away'}}
+        elif typ == 'totals' and h is not None and MK_TOT[0] <= h <= MK_TOT[1] and {'over', 'under'} <= set(outs):
+            name = str(m.get('marketName') or '').lower()
+            if any(w in name for w in ('corner', 'card', 'booking', 'team', 'half')):
+                continue
+            out[mid] = {'prefix': 'tot|' + _num(h), 'outcomes': {outs['over']: 'over', outs['under']: 'under'}}
+        elif typ in ('teamtotals-team1', 'teamtotals-team2') and h is not None and MK_TT[0] <= h <= MK_TT[1] \
+                and {'over', 'under'} <= set(outs):
+            team = 'home' if typ.endswith('team1') else 'away'
+            out[mid] = {'prefix': 'tt|%s|%s' % (team, _num(h)), 'outcomes': {outs['over']: 'over', outs['under']: 'under'}}
+    return out
+
+
+def analyse_mk(history, catalog, kickoff, ah_flip=False):
+    """Ficha {chave: {'o','p6','p2','c'}} com a série completa da Pinnacle (abertura 24 h, 6 h, 2 h, fecho)."""
+    card = {}
+    for mid, market in pinnacle_markets(history).items():
+        meta = catalog.get(str(mid))
+        if not meta:
+            continue
+        prefix = meta['prefix']
+        if ah_flip and prefix.startswith('ah|'):
+            prefix = 'ah|' + _num(-float(prefix[3:]))
+        for oid, side in meta['outcomes'].items():
+            rows = series((market.get('outcomes') or {}).get(oid))
+            oc = open_close(rows, kickoff)
+            if not oc:
+                continue
+            c = {'o': oc[0], 'c': oc[1]}
+            for hrs in (6, 2):
+                c['p%d' % hrs] = open_close(rows, kickoff, hrs)[0]
+            card[prefix + '|' + side] = c
+    return card
+
+
+def ah_check(cards):
+    """Com a casa claramente favorita no 1X2, a linha de handicap mais equilibrada deve ser negativa (casa dá golos)."""
+    agree = disagree = 0
+    for card in cards:
+        mh, ma = (card.get('ml|home') or {}).get('c'), (card.get('ml|away') or {}).get('c')
+        best, gap = None, 9e9
+        for k, v in card.items():
+            if k.startswith('ah|') and k.endswith('|home'):
+                a = card.get(k[:-4] + 'away')
+                if a and abs(v['c'] - a['c']) < gap:
+                    best, gap = float(k.split('|')[1]), abs(v['c'] - a['c'])
+        if not (mh and ma and best) or abs(mh - ma) < 0.5:
+            continue
+        if (mh < ma) == (best < 0):
+            agree += 1
+        else:
+            disagree += 1
+    return agree, disagree
+
+
+def settle_ah_orientation(state, log=print):
+    """Decide uma vez, com >= 30 jogos, se o handicap da OddsPapi é o da casa (ou o contrário); se a evidência for
+    confusa, o handicap do histórico é posto de parte. Corrige as fichas já feitas."""
+    ah = state.setdefault('ah_orientation', {})
+    if ah.get('decided'):
+        return ah
+    cards = [g['mk'] for g in state['games'].values() if g.get('mk')]
+    agree, disagree = ah_check(cards)
+    ah.update(agree=agree, disagree=disagree)
+    if agree + disagree < 30:
+        return ah
+    ah['decided'] = True
+    if agree >= 0.9 * (agree + disagree):
+        ah['use'], ah['flip'] = True, False
+    elif disagree >= 0.9 * (agree + disagree):
+        ah['use'], ah['flip'] = True, True
+    else:
+        ah['use'], ah['flip'] = False, False
+    for g in state['games'].values():
+        card = g.get('mk')
+        if not card:
+            continue
+        if not ah['use']:
+            g['mk'] = {k: v for k, v in card.items() if not k.startswith('ah|')}
+        elif ah['flip']:
+            g['mk'] = {('ah|%s|%s' % (_num(-float(k.split('|')[1])), k.split('|')[2]) if k.startswith('ah|') else k): v
+                       for k, v in card.items()}
+    log('handicap do histórico: %s (%d a favor, %d contra)' % ('invertido' if ah['flip'] else 'usado' if ah['use'] else 'posto de parte', agree, disagree))
+    return ah
 
 
 def pinnacle_markets(history):
@@ -407,7 +522,9 @@ def public(state, now):
         'sweep': sweep(analysed),
         'catalog_types': state.get('catalog_types'),
         'calibration': calibration(analysed),
-        'games': show,
+        'games': [{k: v for k, v in g.items() if k != 'mk'} for g in show],
+        'mk_games': sum(1 for g in analysed.values() if g.get('mk')),
+        'ah_orientation': state.get('ah_orientation'),
         'errors': state.get('errors', [])[-15:],
         'fixtures_debug': state.get('fixtures_debug'),
         'note': ('Regras de um só fim de semana (06/12/2026). Menos de 300 apostas liquidadas numa regra = sem conclusão. '
@@ -512,8 +629,9 @@ def match_bsd(game, events):
     return found[0] if len(found) == 1 else None
 
 
-def settle_bsd(state, bsd, now, deadline, log=print, max_tries=3, tried_key='bsd_tried'):
-    pending = [g for g in state['games'].values() if g.get('status') == 'ok' and g.get('goals') is None and g.get('score_wanted')]
+def settle_bsd(state, bsd, now, deadline, log=print, max_tries=3, tried_key='bsd_tried', everyone=False):
+    pending = [g for g in state['games'].values() if g.get('status') == 'ok' and g.get('goals') is None
+               and (everyone or g.get('score_wanted'))]
     tried = state.setdefault(tried_key, {})
     days = sorted({g['kickoff'][:10] for g in pending if g.get('kickoff')}, reverse=True)
     days = [d for d in days if tried.get(d, 0) < max_tries][:BSD_MAX_DAYS_PER_RUN]   # cada dia no máximo max_tries vezes
@@ -622,12 +740,18 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
         days_left = (dt.date(now.year + (now.month == 12), now.month % 12 + 1, 1) - now.date()).days
         u.update(day=today, day_start=u['used'], day_allow=max(0, room() // max(1, days_left)))
     day_room = lambda: min(room(), u['day_allow'] - (u['used'] - u['day_start']))
-    if (not state.get('catalog') or not state.get('catalog_types')) and room() > 0:   # um só pedido para os dois
-        raw = client.get('markets', sportId=SPORT)
+    if not (state.get('catalog') and state.get('catalog_types') and state.get('mk_catalog')) and room() > 0:
+        raw = client.get('markets', sportId=SPORT)              # um só pedido para os três
         state['catalog'] = state.get('catalog') or totals_catalog(raw)
-        state['catalog_types'] = catalog_types(raw)        # resumo para mapear 1X2, handicap, golos por equipa
-        log('catálogo: %d mercados de totais, %d tipos' % (len(state['catalog']), len(state['catalog_types'])))
+        state['catalog_types'] = catalog_types(raw)
+        state['mk_catalog'] = mk_catalog(raw)                  # 1X2, handicap, totais e golos por equipa
+        log('catálogo: %d totais, %d tipos, %d mercados para o cérebro' % (len(state['catalog']), len(state['catalog_types']),
+                                                                            len(state['mk_catalog'])))
     catalog = state['catalog'] or {}
+    mkc = state.get('mk_catalog') or {}
+    ah = state.get('ah_orientation') or {}
+    card_of = lambda hist, kickoff: {k: v for k, v in analyse_mk(hist, mkc, kickoff, ah.get('flip', False)).items()
+                                     if not (ah.get('decided') and not ah.get('use') and k.startswith('ah|'))}
 
     # 1) dias novos primeiro (ontem para trás), depois o arquivo até backfill_from
     yesterday = (now - dt.timedelta(days=1)).date()
@@ -665,21 +789,24 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
                 if e.status == 429:
                     complete = False
                     break
-                state['games'][fid] = dict(base, status='sem_odds' if e.status == 404 else 'erro', error=e.code)
+                state['games'][fid] = dict(base, status='sem_odds' if e.status == 404 else 'erro', error=e.code,
+                                           error_msg=str(e.message or '')[:120])
                 continue
             a = analyse(hist, catalog, kickoff) if kickoff else {'lines': []}
             if not a['lines']:
                 state['games'][fid] = dict(base, status='sem_totais')
                 continue
             fired, signals = rules(a)
-            g = dict(base, status='ok', lines=a['lines'], rules=fired, signals=signals, goals=None)
+            g = dict(base, status='ok', lines=a['lines'], rules=fired, signals=signals, goals=None, mk=card_of(hist, kickoff))
             g['score_wanted'] = wanted(g)
             state['games'][fid] = g
         if complete and fixtures:          # um dia sem jogos aceites volta a ser tentado (pode ser formato inesperado)
             state['days_done'].append(day.isoformat())
 
     # 1b) jogos analisados antes das janelas de 6 h e 2 h: voltar a ler o histórico (grátis)
-    old = [g for g in state['games'].values() if g.get('status') == 'ok' and g.get('lines') and 'd6' not in g['lines'][0]]
+    old = [g for g in state['games'].values() if g.get('status') == 'ok' and g.get('lines')
+           and ('d6' not in g['lines'][0] or ('mk' not in g and mkc))]
+    old.sort(key=lambda g: g.get('kickoff') or '', reverse=True)
     for g in old[:REANALYSE_MAX]:
         if time.monotonic() > deadline:
             break
@@ -691,14 +818,17 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
         if a['lines']:
             g['lines'] = a['lines']
             g['rules'], g['signals'] = rules(a)
+        if mkc:
+            g['mk'] = card_of(hist, utc(g['kickoff']))
+    settle_ah_orientation(state, log)
 
     for g in state['games'].values():     # a amostra de controlo pode ter mudado de versão: recalcular o que falta liquidar
         if g.get('status') == 'ok' and g.get('goals') is None and g.get('score_error') != 'formato_desconhecido':
             g['score_wanted'] = wanted(g)
 
     # 2) resultados pela BSD (grátis), por correspondência exata de nomes e hora
-    if bsd is not None:
-        settle_bsd(state, bsd, now, deadline, log)
+    if bsd is not None:                    # todos os jogos (o cérebro aprende com todos), não só a amostra
+        settle_bsd(state, bsd, now, deadline, log, tried_key='bsd_tried_all', everyone=True)
 
     # 3) resultados pela OddsPapi (quota): primeiro jogos com regra, depois a amostra de controlo.
     #    A quota que sobra é repartida pelos dias que faltam no mês, para não a gastar toda de uma vez.
@@ -737,8 +867,8 @@ def main():
         try:
             run(state, client, now, bsd=BSD(token) if token else None, limit=int(env('ODDSPAPI_MONTHLY_LIMIT', 250)), reserve=int(env('ODDSPAPI_RESERVE', 10)),
                 backfill_from=dt.date.fromisoformat(env('PINNACLE_BACKFILL_FROM', '2026-11-01')),
-                max_days=int(env('PINNACLE_MAX_DAYS', 2)), max_fixtures=int(env('PINNACLE_MAX_FIXTURES', 150)),
-                deadline=time.monotonic() + 60 * float(env('PINNACLE_MINUTES', 40)))
+                max_days=int(env('PINNACLE_MAX_DAYS', 2)), max_fixtures=int(env('PINNACLE_MAX_FIXTURES', 250)),
+                deadline=time.monotonic() + 60 * float(env('PINNACLE_MINUTES', 75)))
         except (ApiError, urllib.error.URLError, ValueError) as e:
             state.setdefault('errors', []).append({'at': iso(now), 'error': ('%s' % e)[:200].replace(key, '***')})
             print('erro: %s' % str(e)[:200])

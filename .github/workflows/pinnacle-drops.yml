@@ -5,7 +5,7 @@ name: Drops Pinnacle — teste das regras de quedas
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 6 * * *'   # uma vez por dia (jogos de ontem + arquivo)
+    - cron: '17 6,14 * * *'   # duas vezes por dia (jogos de ontem + reler o arquivo com todos os mercados)
 permissions:
   contents: write
 concurrency:
@@ -14,7 +14,7 @@ concurrency:
 jobs:
   drops:
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
