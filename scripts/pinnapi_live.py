@@ -25,6 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pinnacle_drops as pd  # noqa: E402
 import drops_thinker as th  # noqa: E402
+import drops_brain as br  # noqa: E402
 import markets as mkt  # noqa: E402
 import results_extra as rx  # noqa: E402
 
@@ -315,6 +316,7 @@ def public(state, now):
         'games': sorted(ok.values(), key=lambda g: g['kickoff'], reverse=True)[:120],
         'errors': state.get('errors', [])[-15:],
         'thinker': th.public(state),
+        'brain': br.public(state),
         'markets': {'closed_with_cards': sum(1 for g in ok.values() if g.get('mk')),
                     'keys_per_game': round(sum(len(g.get('mk') or {}) for g in ok.values()) / max(1, len(ok)), 1),
                     'ah_sign_check': mkt.check_ah_sign([g['mk'] for g in ok.values() if g.get('mk')])},
@@ -343,7 +345,8 @@ def run(state, api, now, *, bsd=None, hl=None, llm=None, history=(), log=print):
     log('fichas fechadas: %d' % closed)
     backfill_obs(state)
     settle_now(state, bsd, now, hl=hl, llm=llm, log=log)
-    th.step(state, now, history, lines_of, log=log)            # pensador: aprende, decide, liquida (sem enviar)
+    th.step(state, now, history, lines_of, log=log)            # pensador simples (só para a página; já não envia)
+    br.step(state, now, history, log=log)                      # cérebro: aprende, decide, mede contra o fecho
     return state
 
 
@@ -385,7 +388,7 @@ def main():
     tg_token, tg_chat = os.environ.get('TG_BOT_TOKEN', '').strip(), os.environ.get('TG_CHAT_ID', '').strip()
     if tg_token and tg_chat:
         try:
-            th.notify(state, now, tg_token, tg_chat)
+            br.notify(state, now, lambda text: th.send(tg_token, tg_chat, text))
         except Exception as e:                                 # um erro no Telegram nunca estraga a recolha
             state['errors'].append({'at': pd.iso(now), 'error': ('telegram: %s' % type(e).__name__)})
         save()
