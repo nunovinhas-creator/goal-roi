@@ -1,0 +1,18 @@
+name: Pinnapi — sonda (2 pedidos)
+# Só à mão. Faz 2 pedidos à pinnapi e mostra o formato das respostas no registo. Não escreve nada no repositório.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Sonda
+        env:
+          PINNAPI_KEY: ${{ secrets.PINNAPI_KEY }}
+        run: python3 -u scripts/pinnapi_probe.py
