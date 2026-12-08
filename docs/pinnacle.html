@@ -275,10 +275,15 @@
   }
 
   function result(g) {
-    if (g.goals == null) return '<span class="muted">' + (g.score_wanted ? 'por liquidar' : 'fora da amostra') + '</span>';
+    if (g.goals == null) {
+      var nr = [];
+      Object.keys(g.near || {}).forEach(function (src) { (g.near[src] || []).forEach(function (x) { nr.push(x); }); });
+      return '<span class="muted">' + (g.score_wanted ? 'por liquidar' : 'fora da amostra') + '</span>' +
+        (nr.length ? '<br><span class="muted" style="font-size:.72rem">parecidos: ' + esc(nr.join(' · ')) + '</span>' : '');
+    }
     var over = g.goals >= 3;
     return '<b>' + g.ft[0] + '–' + g.ft[1] + '</b> <span class="chip ' + (over ? 'o' : 'u') + '">' + (over ? 'Over' : 'Under') + ' 2.5</span>' +
-      (g.ft_source ? '<br><span class="muted" style="font-size:.75rem">' + esc(g.ft_source === 'bsd' ? 'BSD' : 'OddsPapi') + '</span>' : '');
+      (g.ft_source ? '<br><span class="muted" style="font-size:.75rem">' + esc((g.ft_source === 'bsd' ? 'BSD' : g.ft_source === 'highlightly' ? 'Highlightly' : 'OddsPapi') + (g.ft_match === 'aproximada' ? ' · nome aproximado' : '')) + '</span>' : '');
   }
 
 
