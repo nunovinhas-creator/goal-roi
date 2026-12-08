@@ -34,7 +34,10 @@ KEEP_AFTER_START_H = 3    # ficha fechada 3 h depois do início (atrasos do GitH
 DAILY_CAP = 95
 LINE_RANGE = (1.5, 4.5)
 SKIP_LEAGUE_WORDS = ('corners', 'bookings', 'cards', 'specials')
-MIN_COVERAGE_H = {'drop': 20, 'd6': 6, 'd2': 2}   # só conta uma janela se a vimos desde o início dela
+MIN_COVERAGE_H = {'drop': 20, 'd6': 6, 'd2': 2, 'dobs': 1.5}   # só conta uma janela se a vimos desde o início dela
+# 'dobs' (exploratória): queda desde a nossa primeira fotografia (no máximo 24 h) até ao fecho, com >= 1,5 h vistas.
+BSD_EVERY_MIN = 55        # resultados: tenta a cada ~1 h enquanto houver jogos fechados sem resultado
+BSD_MAX_TRIES_DAY = 30
 
 
 class Api:
@@ -112,6 +115,7 @@ def lines_of(ev, kickoff):
             if not oc:
                 continue
             x = {'line': float(L), 'side': side, 'open': oc[0], 'close': oc[1], 'drop': pd.drop_pct(*oc)}
+            x['dobs'] = x['drop']
             for h, key in ((6, 'd6'), (2, 'd2')):
                 o = pd.open_close(ser, kickoff, h)
                 x['p%d' % h], x[key] = o[0], pd.drop_pct(*o)
@@ -155,9 +159,34 @@ def close_finished(state, now):
                                'away': ev['away'], 'league': ev['league'], 'coverage_h': cov,
                                'lines': trim_windows(lines, cov), 'rules': fired, 'signals': signals,
                                'mk': mkt.close_card(ev, kickoff, cov, MIN_COVERAGE_H),
-                               'goals': None, 'score_wanted': True}
+                               'goals': None, 'score_wanted': True, 'obs_done': True}
         closed += 1
     return closed
+
+
+def backfill_obs(state):
+    """Fichas fechadas antes de existir a janela exploratória: abertura = primeira fotografia, por isso dá para a calcular."""
+    for g in state['games'].values():
+        if g.get('source') != 'pinnapi' or g.get('obs_done'):
+            continue
+        ok = (g.get('coverage_h') or 0) >= MIN_COVERAGE_H['dobs']
+        for x in g.get('lines') or []:
+            x['dobs'] = pd.drop_pct(x.get('open'), x.get('close')) if ok else None
+        g['obs_done'] = True
+
+
+def settle_now(state, bsd, now, log=print):
+    """Resultados pela BSD a cada ~1 h enquanto houver jogos fechados (3 h depois do início) sem resultado."""
+    if bsd is None:
+        return 0
+    if not any(g.get('goals') is None and g.get('score_wanted') for g in state['games'].values()):
+        return 0
+    last = pd.utc(state.get('bsd_last'))
+    if last and now - last < dt.timedelta(minutes=BSD_EVERY_MIN):
+        return 0
+    state['bsd_last'] = pd.iso(now)
+    return pd.settle_bsd(state, bsd, now, time.monotonic() + 300, log, max_tries=BSD_MAX_TRIES_DAY,
+                         tried_key='bsd_tried_live')
 
 
 def live_signals(state, now):
@@ -294,8 +323,8 @@ def run(state, api, now, *, bsd=None, history=(), log=print):
         state['drops_api'] = {'at': pd.iso(now), 'total': (d or {}).get('total'), 'keys': keys, 'rows': rows[:500]}
     closed = close_finished(state, now)
     log('fichas fechadas: %d' % closed)
-    if bsd is not None and now.hour == 5 and now.minute < 20:   # resultados uma vez por dia
-        pd.settle_bsd(state, bsd, now, time.monotonic() + 600, log)
+    backfill_obs(state)
+    settle_now(state, bsd, now, log)
     th.step(state, now, history, lines_of, log=log)            # pensador: aprende, decide, liquida (sem enviar)
     return state
 

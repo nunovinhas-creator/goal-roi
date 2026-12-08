@@ -32,7 +32,7 @@ class Learn(unittest.TestCase):
         self.assertEqual(contra['level'], 'aposta')                            # apostar Over quando o Under cai
         self.assertIsNone(follow['level'])
         self.assertEqual(th.describe(contra), 'Under 2,5 cai 8–12 % (24h) → Over 2,5')
-        self.assertEqual(len(L['cells']), 144)
+        self.assertEqual(len(L['cells']), 192)
 
     def test_only_games_before_today_and_hint_level(self):
         games = [past_game(i, 3 if i % 5 else 1) for i in range(60)]
@@ -130,3 +130,30 @@ class Telegram(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Exploratory(unittest.TestCase):
+    def test_obs_window_never_reaches_bet_level(self):
+        games = [past_game(i, 3 if i % 5 else 1) for i in range(120)]
+        for g in games:
+            for x in g['lines']:
+                x['dobs'] = x['drop']
+        L = th.learn(games, '2026-12-20')
+        c = next(c for c in L['cells'] if c['id'] == '2.5|under|obs|8-12|contra')
+        self.assertEqual((c['n'], c['level']), (120, 'indicio'))
+        self.assertIn('exploratório', th.describe(c))
+
+    def test_cutoff_lets_same_day_settled_games_count(self):
+        games = [past_game(i, 3) for i in range(10)]
+        games[0]['kickoff'] = '2026-12-20T10:00:00Z'
+        L = th.learn(games, '2026-12-20', cutoff='2026-12-20T18:00:00Z')
+        self.assertEqual(L['games'], 10)
+
+    def test_relearns_when_new_results_arrive(self):
+        st = pl.load_state('/x')
+        st['games']['1'] = dict(past_game(1, 3), goals=None)
+        th.step(st, NOW, [], pl.lines_of, log=lambda *a: None)
+        self.assertEqual(st['thinker']['learned']['games'], 0)
+        st['games']['1']['goals'] = 3
+        th.step(st, NOW, [], pl.lines_of, log=lambda *a: None)
+        self.assertEqual(st['thinker']['learned']['games'], 1)

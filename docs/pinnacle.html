@@ -464,7 +464,7 @@
   var lvl = function (l) { return l === 'aposta' ? '<span class="chip o">aposta</span>' : '<span class="chip">indício</span>'; };
   var pat = function (c) {
     var bet = c.direction === 'seguir' ? c.side : (c.side === 'over' ? 'under' : 'over');
-    return (c.side === 'over' ? 'Over ' : 'Under ') + line(c.line) + ' cai ' + (c.band[1] >= 100 ? '≥ ' + c.band[0] : c.band[0] + '–' + c.band[1]) + ' % (' + c.window + ') → ' + (bet === 'over' ? 'Over ' : 'Under ') + line(c.line);
+    return (c.side === 'over' ? 'Over ' : 'Under ') + line(c.line) + ' cai ' + (c.band[1] >= 100 ? '≥ ' + c.band[0] : c.band[0] + '–' + c.band[1]) + ' % (' + (c.window === 'obs' ? 'desde a 1.ª fotografia, exploratório' : c.window) + ') → ' + (bet === 'over' ? 'Over ' : 'Under ') + line(c.line);
   };
   fetch(LIVE + '?t=' + Date.now(), {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (L) {
     var c = L.counts || {}, q = L.quota || {};
