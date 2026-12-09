@@ -313,3 +313,46 @@ class SpendScores(unittest.TestCase):
         self.assertEqual([f for p, f in calls if p == 'scores'], ['rule', 'rule2', 'old'])
         self.assertEqual(s['games']['rule']['ft_match'], 'scores')
         self.assertTrue(s['games']['rule']['settled_at'])
+
+
+class Espn(unittest.TestCase):
+    BOARD = {'events': [
+        {'date': '2026-12-07T20:15Z', 'competitions': [{'status': {'type': {'completed': True, 'name': 'STATUS_FULL_TIME'}},
+         'competitors': [{'homeAway': 'home', 'score': '1', 'team': {'displayName': 'Alverca'}},
+                         {'homeAway': 'away', 'score': '2', 'team': {'displayName': 'Moreirense'}}]}]},
+        {'date': '2026-12-07T19:00Z', 'competitions': [{'status': {'type': {'completed': True, 'name': 'STATUS_FINAL_AET'}},
+         'competitors': [{'homeAway': 'home', 'score': '3', 'team': {'displayName': 'X'}},
+                         {'homeAway': 'away', 'score': '2', 'team': {'displayName': 'Y'}}]}]},
+        {'date': '2026-12-07T21:00Z', 'competitions': [{'status': {'type': {'completed': False, 'name': 'STATUS_POSTPONED'}},
+         'competitors': []}]}]}
+
+    def opener(self, calls):
+        def op(req, timeout=None):
+            calls.append(req.full_url)
+            body = {'items': [{'$ref': 'http://sports.core.api.espn.com/v2/sports/soccer/leagues/por.1?lang=en'}]} \
+                if 'leagues?' in req.full_url else self.BOARD
+            r = io.BytesIO(json.dumps(body).encode())
+            r.__enter__ = lambda *a: r
+            r.__exit__ = lambda *a: None
+            return r
+        return op
+
+    def test_only_full_time_counts(self):
+        import results_espn as re_
+        evs = re_.parse(self.BOARD, 'por.1')
+        self.assertEqual([(e['home_team'], e['home_score'], e['away_score']) for e in evs], [('Alverca', 1, 2)])
+
+    def test_espn_settles_after_bsd_and_caches_leagues(self):
+        import results_espn as re_
+        calls = []
+        s = state_with(game())
+        now = KICK + dt.timedelta(hours=5)
+        espn = re_.ESPN(s, now, opener=self.opener(calls), sleep=lambda x: None)
+        st.settle_pass(s, now, bsd=FakeBSD([]), espn=espn, log=lambda *x: None)
+        g = s['games']['g1']
+        self.assertEqual((g['goals'], g['ft_source']), (3, 'espn'))
+        self.assertEqual(g['settle_tries'], 1)
+        self.assertEqual(sum('leagues?' in c for c in calls), 1)
+        self.assertEqual(s['espn']['leagues'], ['por.1'])
+        re_.ESPN(s, now + dt.timedelta(days=1), opener=self.opener(calls), sleep=lambda x: None).slugs()
+        self.assertEqual(sum('leagues?' in c for c in calls), 1)    # lista de ligas guardada por uma semana

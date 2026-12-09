@@ -771,7 +771,7 @@ def spend_scores(state, client, now, n, *, reserve=10, log=print):
     return got
 
 
-def liquidar(state, now, *, bsd=None, llm=None, other=None, hl=None, log=print, deadline=None):
+def liquidar(state, now, *, bsd=None, llm=None, other=None, hl=None, espn=None, log=print, deadline=None):
     """Liquidação (grátis): resultados do ao vivo (só leitura), BSD dos jogos devidos pela escada, LLM."""
     import settlement as st
     for g in state['games'].values():   # o LLM só olha para jogos com score_wanted
@@ -783,19 +783,19 @@ def liquidar(state, now, *, bsd=None, llm=None, other=None, hl=None, log=print, 
     # por hora e pára quando restarem HL_HIST_FLOOR pedidos no dia (ficam para o ao vivo).
     hl_only = lambda g: g.get('settle_tries', 0) >= 1
     prio = lambda g: (not st.top_league(g), not any(r != 'B0' for r in g.get('rules') or {}))
-    return st.settle_pass(state, now, bsd=bsd, llm=llm, hl=hl, hl_only=hl_only,
+    return st.settle_pass(state, now, bsd=bsd, espn=espn, llm=llm, hl=hl, hl_only=hl_only,
                           hl_opts={'max_per_run': HL_HIST_PER_RUN, 'min_remaining': HL_HIST_FLOOR, 'priority': prio},
                           other_games=list((other.get('games') or {}).values()),
                           other_label='ao vivo', other_state=other, log=log, deadline=deadline)
 
 
-def settle_only(state, now, *, bsd=None, llm=None, other=None, hl=None, log=print):
+def settle_only(state, now, *, bsd=None, llm=None, other=None, hl=None, espn=None, log=print):
     """Modo de hora a hora: só liquida. Nunca chama a OddsPapi (nem lista de jogos, nem catálogo, nem /scores)."""
-    return liquidar(state, now, bsd=bsd, llm=llm, other=other, hl=hl, log=log)
+    return liquidar(state, now, bsd=bsd, llm=llm, other=other, hl=hl, espn=espn, log=log)
 
 
 def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixtures, deadline, log=print, bsd=None,
-        llm=None, other=None):
+        llm=None, other=None, espn=None):
     month = now.strftime('%Y-%m')
     if state['usage'].get('month') != month:
         state['usage'] = {'month': month, 'used': 0}
@@ -828,7 +828,7 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
             state.setdefault('errors', []).append({'at': iso(now), 'error': 'markets: %s' % str(e)[:120]})
     # 0) liquidar primeiro (grátis e rápido), antes da recolha longa do histórico
     if bsd is not None or llm is not None or other:
-        liquidar(state, now, bsd=bsd, llm=llm, other=other, log=log)
+        liquidar(state, now, bsd=bsd, llm=llm, other=other, espn=espn, log=log)
     catalog = state['catalog'] or {}
     mkc = state.get('mk_catalog') or {}
     ah = state.get('ah_orientation') or {}
@@ -911,7 +911,7 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
 
     # 2) jogos novos desta execução: primeira tentativa já (todos os jogos; o cérebro aprende com todos)
     if bsd is not None or llm is not None or other:
-        liquidar(state, now, bsd=bsd, llm=llm, other=other, log=log)
+        liquidar(state, now, bsd=bsd, llm=llm, other=other, espn=espn, log=log)
 
     # 3) resultados pela OddsPapi (quota), só para o que as fontes grátis não deram em 24 h (ou esgotou a escada):
     #    primeiro jogos com regra, depois a amostra de controlo. A quota é repartida pelos dias que faltam no mês.
@@ -966,6 +966,8 @@ def main():
     if acc and lk:
         import results_extra as rx
         llm = rx.LLM(acc, lk)
+    import results_espn
+    espn = results_espn.ESPN(state, now)               # sem chave
     if a.scores > 0 and key:                 # pedido pontual: só /scores (e /account), nada mais
         try:
             spend_scores(state, Client(key, state), now, a.scores)
@@ -976,14 +978,15 @@ def main():
         try:
             hl_key = os.environ.get('HIGHLIGHTLY_KEY', '').strip()
             import results_extra as rx
-            settle_only(state, now, bsd=BSD(token) if token else None, llm=llm, other=other, hl=rx.HL(hl_key) if hl_key else None)
+            settle_only(state, now, bsd=BSD(token) if token else None, llm=llm, other=other, hl=rx.HL(hl_key) if hl_key else None,
+                        espn=espn)
         except (urllib.error.URLError, ValueError, RuntimeError, TimeoutError, OSError) as e:
             state.setdefault('errors', []).append({'at': iso(now), 'error': ('liquidação: %s' % e)[:200]})
             print('erro na liquidação: %s' % str(e)[:200])
     elif key:
         client = Client(key, state)
         try:
-            run(state, client, now, bsd=BSD(token) if token else None, llm=llm, other=other,
+            run(state, client, now, bsd=BSD(token) if token else None, llm=llm, other=other, espn=espn,
                 limit=int(env('ODDSPAPI_MONTHLY_LIMIT', 250)), reserve=int(env('ODDSPAPI_RESERVE', 10)),
                 backfill_from=dt.date.fromisoformat(env('PINNACLE_BACKFILL_FROM', '2026-11-01')),
                 max_days=int(env('PINNACLE_MAX_DAYS', 2)), max_fixtures=int(env('PINNACLE_MAX_FIXTURES', 250)),

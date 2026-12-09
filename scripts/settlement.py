@@ -123,10 +123,13 @@ def llm_cap(other_state, now):
 
 # ------------------------------------------------------------------------------------------- BSD por dia
 
-def settle_due_bsd(state, bsd, games, now, log=print, deadline=None):
-    """Lê a BSD (dia anterior, o próprio e o seguinte) para os dias com jogos devidos e liquida estrita/aproximada.
-    Devolve (liquidados, jogos cuja tentativa conta)."""
+def settle_due_bsd(state, bsd, games, now, log=print, deadline=None, source='bsd'):
+    """Lê um fornecedor por dia (dia anterior, o próprio e o seguinte) para os dias com jogos devidos e liquida
+    estrita/aproximada. Serve para a BSD e para a ESPN. Devolve (liquidados, jogos cuja tentativa conta)."""
     if bsd is None or not games:
+        return 0, []
+    games = [g for g in games if g.get('goals') is None]
+    if not games:
         return 0, []
     aliases = rx.load_aliases()
     days = sorted({g['kickoff'][:10] for g in games}, reverse=True)[:BSD_MAX_DAYS_PER_RUN]
@@ -141,16 +144,16 @@ def settle_due_bsd(state, bsd, games, now, log=print, deadline=None):
                 try:
                     cache[x] = bsd.finished(x)
                 except (urllib.error.URLError, ValueError, TimeoutError, OSError) as e:
-                    state.setdefault('errors', []).append({'at': pd.iso(now), 'error': 'BSD %s: %s' % (x, type(e).__name__)})
+                    state.setdefault('errors', []).append({'at': pd.iso(now), 'error': '%s %s: %s' % (source.upper(), x, type(e).__name__)})
                     failed.add(x)
             if x in failed:
                 ok = False
             events += cache.get(x, [])
         mine = [g for g in games if g['kickoff'][:10] == d]
-        n += rx.settle_with(state, mine, events, 'bsd', aliases, log)
+        n += rx.settle_with(state, mine, events, source, aliases, log)
         if ok:
             attempted += mine
-    log('BSD: %d resultados em %d dias' % (n, len(days)))
+    log('%s: %d resultados em %d dias' % (source.upper(), n, len(days)))
     return n, attempted
 
 
@@ -214,7 +217,7 @@ def adopt(state, other_games, now, label, log=print):
 
 # ---------------------------------------------------------------------------------------------- passagem
 
-def settle_pass(state, now, *, bsd=None, hl=None, llm=None, other_games=None, other_label='outro', other_state=None,
+def settle_pass(state, now, *, bsd=None, espn=None, hl=None, llm=None, other_games=None, other_label='outro', other_state=None,
                 eligible=None, hl_only=None, hl_opts=None, log=print, deadline=None):
     """Uma passagem: resultados do outro pipeline, BSD dos jogos devidos, Highlightly (se houver), LLM, tentativas."""
     games = list(state['games'].values())
@@ -222,6 +225,10 @@ def settle_pass(state, now, *, bsd=None, hl=None, llm=None, other_games=None, ot
     due = [g for g in games if is_due(g, now) and (eligible is None or eligible(g)) and g.get('kickoff')]
     m, attempted = settle_due_bsd(state, bsd, due, now, log, deadline)
     n += m
+    m, seen = settle_due_bsd(state, espn, due, now, log, deadline, source='espn')   # ESPN para o que a BSD não deu
+    n += m
+    ids = {id(g) for g in attempted}
+    attempted += [g for g in seen if id(g) not in ids]
     if hl is not None:
         n += rx.settle_hl(state, hl, now, rx.load_aliases(), log, only=hl_only, **(hl_opts or {}))
     if llm is not None:
