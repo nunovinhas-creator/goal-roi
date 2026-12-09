@@ -1,5 +1,5 @@
 name: Drops Pinnacle — teste das regras de quedas
-run-name: ${{ inputs.mode == 'settle' && 'Liquidação Pinnacle' || 'Drops Pinnacle — histórico' }}
+run-name: ${{ inputs.mode == 'settle' && 'Liquidação Pinnacle' || inputs.mode == 'scores' && 'Liquidação Pinnacle (OddsPapi /scores)' || 'Drops Pinnacle — histórico' }}
 # Separado do resto do Goal-ROI. Só lê a OddsPapi (histórico de odds da Pinnacle, grátis; fixtures e resultados com quota)
 # e a BSD (resultados, grátis).
 # Estado e relatório vão para o ramo `pinnacle-dados` (não toca em main nem em data/).
@@ -11,8 +11,12 @@ on:
       mode:
         description: 'full = histórico e liquidação; settle = só liquidação'
         type: choice
-        options: [full, settle]
+        options: [full, settle, scores]
         default: full
+      scores:
+        description: 'só no modo scores: quantos pedidos /scores gastar já (quota do mês, reserva de 10)'
+        type: string
+        default: '0'
   schedule:
     - cron: '17 6,14 * * *'   # duas vezes por dia (jogos de ontem + reler o arquivo com todos os mercados)
 permissions:
@@ -47,9 +51,11 @@ jobs:
           ODDSPAPI_MONTHLY_LIMIT: ${{ vars.ODDSPAPI_MONTHLY_LIMIT }}
           PINNACLE_BACKFILL_FROM: ${{ vars.PINNACLE_BACKFILL_FROM }}
           MODE: ${{ inputs.mode || 'full' }}
+          SCORES: ${{ inputs.scores || '0' }}
         run: |
           extra=""
           if [ "$MODE" = "settle" ]; then extra="--settle-only"; fi
+          if [ "$MODE" = "scores" ]; then extra="--scores $(printf '%d' "$SCORES" 2>/dev/null || echo 0)"; fi
           python3 -u scripts/pinnacle_drops.py --state "$RUNNER_TEMP/pinnacle/pinnacle_estado.json" --out "$RUNNER_TEMP/pinnacle/pinnacle.json" --other "$RUNNER_TEMP/pinnacle/ao_vivo.json" $extra
       - name: Publicar no ramo pinnacle-dados
         run: |
