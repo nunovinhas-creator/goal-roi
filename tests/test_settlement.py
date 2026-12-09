@@ -243,3 +243,50 @@ class Dispatch(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class HistoricalHighlightly(unittest.TestCase):
+    def test_hl_only_after_a_bsd_attempt_top_first(self):
+        asked = []
+
+        class HL:
+            remaining = 50
+
+            def by_home(self, day, home):
+                asked.append(home)
+                return [{'home_team': 'Alverca', 'away_team': 'Moreirense', 'event_date': pd.iso(KICK),
+                         'home_score': 1, 'away_score': 2, 'status': 'Finished'}]
+        s = pd.load_state('/nonexistent')
+        s['games']['g1'] = game()
+        s['games']['g2'] = game('g2', home='Alpha', away='Beta', league='Liga Alef', country='Israel')
+        now = KICK + dt.timedelta(hours=26)
+        pd.settle_only(s, now, bsd=FakeBSD([]), hl=HL(), log=lambda *x: None)
+        self.assertEqual(asked, [])                              # primeiro a BSD
+        pd.settle_only(s, now + dt.timedelta(hours=1, minutes=1), bsd=FakeBSD([]), hl=HL(), log=lambda *x: None)
+        self.assertEqual(s['games']['g1']['goals'], 3)
+        self.assertEqual(asked[0], 'FC Alverca SAD')            # ligas principais primeiro
+
+
+class HistoricalHighlightlyPriority(unittest.TestCase):
+    def test_priority_top_then_rules_and_floor_kept_for_live(self):
+        asked = []
+
+        class HL:
+            remaining = 100
+
+            def by_home(self, day, home):
+                asked.append(home)
+                HL.remaining -= 1
+                return []
+        s = pd.load_state('/nonexistent')
+        s['games']['a'] = game('a', home='Alpha', away='Beta', league='Liga Alef', country='Israel', settle_tries=1)
+        s['games']['b'] = game('b', home='Gamma', away='Delta', league='Liga Alef', country='Israel', settle_tries=1,
+                               rules={'R1': {}})
+        s['games']['c'] = game('c', home='Benfica', away='Porto', settle_tries=1)
+        pd.settle_only(s, KICK + dt.timedelta(hours=30), hl=HL(), log=lambda *x: None)
+        self.assertEqual([x for x in asked if x in ('Benfica', 'Gamma', 'Alpha')][:3], ['Benfica', 'Gamma', 'Alpha'])
+        asked.clear()
+        HL.remaining = pd.HL_HIST_FLOOR - 1
+        s['hl_last'] = None
+        pd.settle_only(s, KICK + dt.timedelta(hours=32), hl=HL(), log=lambda *x: None)
+        self.assertEqual(asked, [])

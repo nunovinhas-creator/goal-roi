@@ -728,20 +728,30 @@ def wanted(g):
     return any(r != 'B0' for r in g.get('rules') or {}) or in_sample(g['fixtureId'])
 
 
-def liquidar(state, now, *, bsd=None, llm=None, other=None, log=print, deadline=None):
+HL_HIST_PER_RUN, HL_HIST_FLOOR = 12, 40
+
+
+def liquidar(state, now, *, bsd=None, llm=None, other=None, hl=None, log=print, deadline=None):
     """Liquidação (grátis): resultados do ao vivo (só leitura), BSD dos jogos devidos pela escada, LLM."""
     import settlement as st
     for g in state['games'].values():   # o LLM só olha para jogos com score_wanted
         if g.get('status') == 'ok' and g.get('goals') is None and g.get('near_ev'):
             g['score_wanted'] = g.get('score_wanted') or 'cerebro'
     other = other or {}
-    return st.settle_pass(state, now, bsd=bsd, llm=llm, other_games=list((other.get('games') or {}).values()),
+    # Highlightly (quota diária do fornecedor, partilhada com o ao vivo): só depois de a BSD ter tentado; primeiro as ligas
+    # principais, depois os jogos com regra, depois os restantes com resultado pedido. No máximo HL_HIST_PER_RUN pedidos
+    # por hora e pára quando restarem HL_HIST_FLOOR pedidos no dia (ficam para o ao vivo).
+    hl_only = lambda g: g.get('settle_tries', 0) >= 1
+    prio = lambda g: (not st.top_league(g), not any(r != 'B0' for r in g.get('rules') or {}))
+    return st.settle_pass(state, now, bsd=bsd, llm=llm, hl=hl, hl_only=hl_only,
+                          hl_opts={'max_per_run': HL_HIST_PER_RUN, 'min_remaining': HL_HIST_FLOOR, 'priority': prio},
+                          other_games=list((other.get('games') or {}).values()),
                           other_label='ao vivo', other_state=other, log=log, deadline=deadline)
 
 
-def settle_only(state, now, *, bsd=None, llm=None, other=None, log=print):
+def settle_only(state, now, *, bsd=None, llm=None, other=None, hl=None, log=print):
     """Modo de hora a hora: só liquida. Nunca chama a OddsPapi (nem lista de jogos, nem catálogo, nem /scores)."""
-    return liquidar(state, now, bsd=bsd, llm=llm, other=other, log=log)
+    return liquidar(state, now, bsd=bsd, llm=llm, other=other, hl=hl, log=log)
 
 
 def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixtures, deadline, log=print, bsd=None,
@@ -917,7 +927,9 @@ def main():
         llm = rx.LLM(acc, lk)
     if a.settle_only:
         try:
-            settle_only(state, now, bsd=BSD(token) if token else None, llm=llm, other=other)
+            hl_key = os.environ.get('HIGHLIGHTLY_KEY', '').strip()
+            import results_extra as rx
+            settle_only(state, now, bsd=BSD(token) if token else None, llm=llm, other=other, hl=rx.HL(hl_key) if hl_key else None)
         except (urllib.error.URLError, ValueError, RuntimeError, TimeoutError, OSError) as e:
             state.setdefault('errors', []).append({'at': iso(now), 'error': ('liquidação: %s' % e)[:200]})
             print('erro na liquidação: %s' % str(e)[:200])
