@@ -86,7 +86,7 @@ def match_loose(game, events, aliases=None):
             continue
         if same_team(game.get('home'), e.get('home_team'), aliases) and same_team(game.get('away'), e.get('away_team'), aliases):
             found.append((hs + as_, (hs, as_)))
-    return found[0] if len(found) == 1 else None
+    return found[0] if found and len(set(found)) == 1 else None   # vários candidatos só se todos tiverem o mesmo resultado
 
 
 def near_events(game, events, aliases=None):
@@ -242,7 +242,7 @@ class LLM:
         return None if not m else m.group(1) == 'true'
 
 
-def settle_llm(state, llm, now, log=print):
+def settle_llm(state, llm, now, log=print, cap=None):
     """Jogos por liquidar com candidatos parecidos e terminados: o modelo diz se é o mesmo jogo.
     Só liquida se os candidatos confirmados (um por fonte, no máximo) tiverem o mesmo resultado; a decisão fica gravada para não perguntar duas vezes."""
     if llm is None:
@@ -253,6 +253,7 @@ def settle_llm(state, llm, now, log=print):
         q.clear()
         q.update(day=day, used=0)
     asked = state.setdefault('llm_pairs', {})
+    day_cap = LLM_MAX_PER_DAY if cap is None else min(LLM_MAX_PER_DAY, cap)   # cap: o que sobra do limite único
     n = used = 0
     for g in state['games'].values():
         if g.get('goals') is not None or not g.get('score_wanted') or not g.get('near_ev'):
@@ -264,7 +265,7 @@ def settle_llm(state, llm, now, log=print):
                     continue
                 key = '%s|%s|%s|%s|%s' % (g.get('home'), g.get('away'), e['home'], e['away'], (g.get('kickoff') or '')[:10])
                 if key not in asked:
-                    if used >= LLM_MAX_PER_RUN or q['used'] >= LLM_MAX_PER_DAY:
+                    if used >= LLM_MAX_PER_RUN or q['used'] >= day_cap:
                         continue
                     try:
                         verdict = llm.same({'home': g['home'], 'away': g['away'], 'kickoff': g['kickoff'], 'league': g.get('league')}, e)

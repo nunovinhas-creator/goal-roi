@@ -33,6 +33,9 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+if str(Path(__file__).resolve().parent) not in sys.path:     # settlement / results_extra ao lado deste ficheiro
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 BASE = 'https://api.oddspapi.io/v4'
 SPORT = 10
 STATE_VERSION = 2   # 2: repõe os dias marcados como feitos com 0 jogos na 1.ª versão da lista
@@ -501,6 +504,11 @@ def calibration(games):
             'brier': round(sum((p - y) ** 2 for p, y in rows) / len(rows), 4) if rows else None}
 
 
+def _settlement_summary(games, now):
+    import settlement as st
+    return st.summary(list(games.values()), now)
+
+
 def public(state, now):
     games = state['games']
     analysed = {k: g for k, g in games.items() if g.get('status') == 'ok'}
@@ -527,6 +535,7 @@ def public(state, now):
         'ah_orientation': state.get('ah_orientation'),
         'errors': state.get('errors', [])[-15:],
         'fixtures_debug': state.get('fixtures_debug'),
+        'settlement': _settlement_summary(games, now),
         'note': ('Regras de um só fim de semana (06/12/2026). Menos de 300 apostas liquidadas numa regra = sem conclusão. '
                  'Odds de fecho da Pinnacle; o preço real pode ser pior. Resultados só para jogos com regra e para uma '
                  'amostra fixa dos restantes.'),
@@ -626,7 +635,7 @@ def match_bsd(game, events):
         hs, as_ = e.get('home_score'), e.get('away_score')
         if t and kick and abs(t - kick) <= BSD_TOLERANCE and isinstance(hs, int) and isinstance(as_, int):
             found.append((hs + as_, (hs, as_)))
-    return found[0] if len(found) == 1 else None
+    return found[0] if found and len(set(found)) == 1 else None   # vários candidatos só se todos tiverem o mesmo resultado
 
 
 def settle_bsd(state, bsd, now, deadline, log=print, max_tries=3, tried_key='bsd_tried', everyone=False):
@@ -719,8 +728,24 @@ def wanted(g):
     return any(r != 'B0' for r in g.get('rules') or {}) or in_sample(g['fixtureId'])
 
 
+def liquidar(state, now, *, bsd=None, llm=None, other=None, log=print, deadline=None):
+    """Liquidação (grátis): resultados do ao vivo (só leitura), BSD dos jogos devidos pela escada, LLM."""
+    import settlement as st
+    for g in state['games'].values():   # o LLM só olha para jogos com score_wanted
+        if g.get('status') == 'ok' and g.get('goals') is None and g.get('near_ev'):
+            g['score_wanted'] = g.get('score_wanted') or 'cerebro'
+    other = other or {}
+    return st.settle_pass(state, now, bsd=bsd, llm=llm, other_games=list((other.get('games') or {}).values()),
+                          other_label='ao vivo', other_state=other, log=log, deadline=deadline)
+
+
+def settle_only(state, now, *, bsd=None, llm=None, other=None, log=print):
+    """Modo de hora a hora: só liquida. Nunca chama a OddsPapi (nem lista de jogos, nem catálogo, nem /scores)."""
+    return liquidar(state, now, bsd=bsd, llm=llm, other=other, log=log)
+
+
 def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixtures, deadline, log=print, bsd=None,
-        llm=None):
+        llm=None, other=None):
     month = now.strftime('%Y-%m')
     if state['usage'].get('month') != month:
         state['usage'] = {'month': month, 'used': 0}
@@ -742,12 +767,18 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
         u.update(day=today, day_start=u['used'], day_allow=max(0, room() // max(1, days_left)))
     day_room = lambda: min(room(), u['day_allow'] - (u['used'] - u['day_start']))
     if not (state.get('catalog') and state.get('catalog_types') and state.get('mk_catalog')) and room() > 0:
-        raw = client.get('markets', sportId=SPORT)              # um só pedido para os três
-        state['catalog'] = state.get('catalog') or totals_catalog(raw)
-        state['catalog_types'] = catalog_types(raw)
-        state['mk_catalog'] = mk_catalog(raw)                  # 1X2, handicap, totais e golos por equipa
-        log('catálogo: %d totais, %d tipos, %d mercados para o cérebro' % (len(state['catalog']), len(state['catalog_types']),
-                                                                            len(state['mk_catalog'])))
+        try:
+            raw = client.get('markets', sportId=SPORT)          # um só pedido para os três
+            state['catalog'] = state.get('catalog') or totals_catalog(raw)
+            state['catalog_types'] = catalog_types(raw)
+            state['mk_catalog'] = mk_catalog(raw)              # 1X2, handicap, totais e golos por equipa
+            log('catálogo: %d totais, %d tipos, %d mercados para o cérebro' % (len(state['catalog']), len(state['catalog_types']),
+                                                                                len(state['mk_catalog'])))
+        except (ApiError, urllib.error.URLError, ValueError) as e:
+            state.setdefault('errors', []).append({'at': iso(now), 'error': 'markets: %s' % str(e)[:120]})
+    # 0) liquidar primeiro (grátis e rápido), antes da recolha longa do histórico
+    if bsd is not None or llm is not None or other:
+        liquidar(state, now, bsd=bsd, llm=llm, other=other, log=log)
     catalog = state['catalog'] or {}
     mkc = state.get('mk_catalog') or {}
     ah = state.get('ah_orientation') or {}
@@ -798,7 +829,8 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
                 state['games'][fid] = dict(base, status='sem_totais')
                 continue
             fired, signals = rules(a)
-            g = dict(base, status='ok', lines=a['lines'], rules=fired, signals=signals, goals=None, mk=card_of(hist, kickoff))
+            g = dict(base, status='ok', lines=a['lines'], rules=fired, signals=signals, goals=None, mk=card_of(hist, kickoff),
+                     added_at=iso(now))
             g['score_wanted'] = wanted(g)
             state['games'][fid] = g
         if complete and fixtures:          # um dia sem jogos aceites volta a ser tentado (pode ser formato inesperado)
@@ -827,21 +859,18 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
         if g.get('status') == 'ok' and g.get('goals') is None and g.get('score_error') != 'formato_desconhecido':
             g['score_wanted'] = wanted(g)
 
-    # 2) resultados pela BSD (grátis), por correspondência exata de nomes e hora
-    if bsd is not None or llm is not None:  # todos os jogos (o cérebro aprende com todos), não só a amostra
-        import results_extra as rx           # estrita, aproximada e identificação pelo LLM, como ao vivo
-        pend = [g for g in state['games'].values() if g.get('status') == 'ok' and g.get('goals') is None
-                and g.get('kickoff') and utc(g['kickoff']) < now - dt.timedelta(hours=3)]
-        if bsd is not None and pend:
-            rx.settle_bsd_days(state, bsd, pend, now, 'bsd_tried_all2', 6, log)
-        for g in state['games'].values():   # o LLM só olha para jogos com score_wanted
-            if g.get('status') == 'ok' and g.get('goals') is None and g.get('near_ev'):
-                g['score_wanted'] = g.get('score_wanted') or 'cerebro'
-        rx.settle_llm(state, llm, now, log)
+    # 2) jogos novos desta execução: primeira tentativa já (todos os jogos; o cérebro aprende com todos)
+    if bsd is not None or llm is not None or other:
+        liquidar(state, now, bsd=bsd, llm=llm, other=other, log=log)
 
-    # 3) resultados pela OddsPapi (quota): primeiro jogos com regra, depois a amostra de controlo.
-    #    A quota que sobra é repartida pelos dias que faltam no mês, para não a gastar toda de uma vez.
-    pending = [g for g in state['games'].values() if g.get('status') == 'ok' and g.get('goals') is None and g.get('score_wanted')]
+    # 3) resultados pela OddsPapi (quota), só para o que as fontes grátis não deram em 24 h (ou esgotou a escada):
+    #    primeiro jogos com regra, depois a amostra de controlo. A quota é repartida pelos dias que faltam no mês.
+    def stuck(g):
+        first = utc(g.get('settle_first'))
+        return g.get('settle_state') == 'sem_resultado' or (first is not None and now - first >= dt.timedelta(hours=24)) \
+            or (bsd is None and llm is None and not other)
+    pending = [g for g in state['games'].values() if g.get('status') == 'ok' and g.get('goals') is None and g.get('score_wanted')
+               and not g.get('ft_conflict') and stuck(g)]
     pending.sort(key=lambda g: (not any(r != 'B0' for r in g.get('rules') or {}), g['kickoff']))
     for g in pending:
         if day_room() <= 0 or time.monotonic() > deadline:
@@ -858,6 +887,8 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
             g['score_wanted'] = False
             continue
         g['goals'], g['ft'], g['ft_source'] = res[0], res[1], 'oddspapi'
+    import settlement as st
+    st.stamp_settled(state['games'].values(), now)
     return state
 
 
@@ -865,25 +896,40 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument('--state', required=True)
     cli.add_argument('--out', required=True)
+    cli.add_argument('--other', help='pinnapi_estado.json do ao vivo (só leitura: resultados, conflitos e limite do LLM)')
+    cli.add_argument('--settle-only', action='store_true', help='só liquidar (sem pedidos à OddsPapi)')
     a = cli.parse_args()
     key = os.environ.get('ODDSPAPI_API_KEY', '').strip()
     state = load_state(a.state)
     now = dt.datetime.now(dt.timezone.utc)
     env = lambda k, d: os.environ.get(k) or d
-    if key:
-        client = Client(key, state)
-        token = os.environ.get('BSD_API_KEY', '').strip()
+    other = None
+    if a.other:
         try:
-            acc, lk = os.environ.get('CLOUDFLARE_ACCOUNT_ID', '').strip(), os.environ.get('MASTER_BRAIN_LLM_API_KEY', '').strip()
-            llm = None
-            if acc and lk:
-                import results_extra as rx
-                llm = rx.LLM(acc, lk)
-            run(state, client, now, bsd=BSD(token) if token else None, llm=llm, limit=int(env('ODDSPAPI_MONTHLY_LIMIT', 250)), reserve=int(env('ODDSPAPI_RESERVE', 10)),
+            other = json.loads(Path(a.other).read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            other = None
+    token = os.environ.get('BSD_API_KEY', '').strip()
+    acc, lk = os.environ.get('CLOUDFLARE_ACCOUNT_ID', '').strip(), os.environ.get('MASTER_BRAIN_LLM_API_KEY', '').strip()
+    llm = None
+    if acc and lk:
+        import results_extra as rx
+        llm = rx.LLM(acc, lk)
+    if a.settle_only:
+        try:
+            settle_only(state, now, bsd=BSD(token) if token else None, llm=llm, other=other)
+        except (urllib.error.URLError, ValueError, RuntimeError, TimeoutError, OSError) as e:
+            state.setdefault('errors', []).append({'at': iso(now), 'error': ('liquidação: %s' % e)[:200]})
+            print('erro na liquidação: %s' % str(e)[:200])
+    elif key:
+        client = Client(key, state)
+        try:
+            run(state, client, now, bsd=BSD(token) if token else None, llm=llm, other=other,
+                limit=int(env('ODDSPAPI_MONTHLY_LIMIT', 250)), reserve=int(env('ODDSPAPI_RESERVE', 10)),
                 backfill_from=dt.date.fromisoformat(env('PINNACLE_BACKFILL_FROM', '2026-11-01')),
                 max_days=int(env('PINNACLE_MAX_DAYS', 2)), max_fixtures=int(env('PINNACLE_MAX_FIXTURES', 250)),
                 deadline=time.monotonic() + 60 * float(env('PINNACLE_MINUTES', 75)))
-        except (ApiError, urllib.error.URLError, ValueError) as e:
+        except (ApiError, urllib.error.URLError, ValueError, RuntimeError) as e:
             state.setdefault('errors', []).append({'at': iso(now), 'error': ('%s' % e)[:200].replace(key, '***')})
             print('erro: %s' % str(e)[:200])
     else:
