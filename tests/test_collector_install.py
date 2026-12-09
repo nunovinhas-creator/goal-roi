@@ -165,7 +165,8 @@ class WorkflowInstall(unittest.TestCase):
 
     def test_pinnacle_drops_workflow_is_isolated(self):
         text = (ROOT/'.github/workflows/pinnacle-drops.yml').read_text(encoding='utf-8')
-        self.assertEqual(re.findall(r'secrets\.[A-Z_]+', text), ['secrets.ODDSPAPI_API_KEY', 'secrets.BSD_API_KEY'])
+        self.assertEqual(re.findall(r'secrets\.[A-Z_]+', text), ['secrets.ODDSPAPI_API_KEY', 'secrets.BSD_API_KEY',
+                                                                  'secrets.CLOUDFLARE_ACCOUNT_ID', 'secrets.MASTER_BRAIN_LLM_API_KEY'])
         self.assertNotIn('pull_request_target', text)
         self.assertIn('  group: pinnacle-drops\n', text)
         self.assertEqual(re.findall(r'git push[^\n]*', text), ['git push -f origin HEAD:refs/heads/pinnacle-dados'])

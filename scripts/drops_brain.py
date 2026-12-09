@@ -1,8 +1,10 @@
 """Cérebro dos drops — procura padrões lucrativos nos movimentos de odds da Pinnacle, com disciplina estatística.
 
-Ideia central: a odd de fecho da Pinnacle é a referência mais justa que existe. Apostar ANTES do fecho a um preço melhor
-do que a probabilidade justa do fecho (CLV positiva) é lucro esperado. A CLV mede-se em todos os jogos, sem esperar pelo
-resultado, com muito menos ruído do que o lucro — por isso o cérebro aprende sobretudo com ela e confirma com o lucro.
+Foco (pedido do Nuno, que aposta em múltiplas): ACERTO do resultado num mercado, mesmo que o sinal venha de outro
+mercado. Mas o acerto só conta se for MAIOR do que a probabilidade que a própria Pinnacle dá a essa aposta no momento
+(sem margem): um Over 1,5 que acerta 75 % não vale nada se a Pinnacle já lhe dava 78 %. Por isso cada hipótese é medida
+por acerto real − probabilidade implícita (vantagem), com o teste binomial z = Σ(acerto − p) / √Σ p(1 − p).
+Numa múltipla, cada perna com vantagem multiplica-a; a CLV fica só como informação.
 
 Momentos de decisão: 6 h e 2 h antes do início. Só se usa o que se sabia nesse momento.
   Variáveis (pontos percentuais de probabilidade sem margem): movimento desde a abertura (24 h) e, às 2 h, também entre
@@ -10,14 +12,15 @@ Momentos de decisão: 6 h e 2 h antes do início. Só se usa o que se sabia ness
   e de handicap; nível (força do favorito, probabilidade do Over principal).
   Apostas (11): Over/Under principal, 1/X/2, handicap principal casa/fora, golos de cada equipa Over/Under — ao preço
   da Pinnacle no momento de decisão.
-  Alvo: ev = preço no momento × probabilidade justa no fecho − 1 (CLV); lucro real quando há resultado.
+  Alvo: acertou (1/0; meia vitória conta como acerto, devolução fica de fora) contra a probabilidade implícita no
+  momento; CLV e lucro ao preço do momento ao lado.
 
 Hipótese = condição (uma variável numa cauda, ou duas em conjunto) × aposta × momento. Milhares de hipóteses, por isso:
-  1. Descoberta nos 60 % de jogos mais antigos: ficam as 25 melhores (t da CLV média > 0, n >= 25).
-  2. Confirmação nos 40 % mais recentes, que não serviram para escolher: CLV média > 0, Holm a 5 % entre as 25 e
-     permutação (1000 baralhações do par variáveis/resultado, máximo do t das 25) a 5 %.
-  3. Ao vivo: cada padrão confirmado gera apostas ao preço do momento; depois de 30 apostas, se a CLV média ao vivo
-     não for positiva, é despromovido e não volta. É a única prova que não depende de nada do passado.
+  1. Descoberta nos 60 % de jogos (com resultado) mais antigos: ficam as 25 melhores (z > 0, n >= 25).
+  2. Confirmação nos 40 % mais recentes, que não serviram para escolher: vantagem > 0, Holm a 5 % entre as 25 e
+     permutação (1000 baralhações do par variáveis/resultado, máximo do z das 25) a 5 %.
+  3. Ao vivo: cada padrão confirmado gera apostas; depois de 30 com resultado, se o acerto não ficar acima do
+     implícito (z <= 0), é despromovido e não volta. É a única prova que não depende de nada do passado.
 Telegram: só padrões confirmados e não despromovidos (nível "aposta"). Nada disto garante lucro.
 """
 import datetime as dt
@@ -29,7 +32,8 @@ import pinnacle_drops as pd
 
 DECISIONS = {'6h': {'at': 'p6', 'window_min': (360, 395), 'cov': 6},     # janela logo ANTES da marca: o preço p6/p2
              '2h': {'at': 'p2', 'window_min': (120, 155), 'cov': 2}}     # é então o preço atual
-BETS = ('tot_over', 'tot_under', 'ml_home', 'ml_draw', 'ml_away', 'ah_home', 'ah_away',
+FIXED_TOT = ('1.5', '2.5', '3.5')
+BETS = ('o15_over', 'o15_under', 'o25_over', 'o25_under', 'o35_over', 'o35_under', 'ml_home', 'ml_draw', 'ml_away', 'ah_home', 'ah_away',
         'tth_over', 'tth_under', 'tta_over', 'tta_under')
 SHIFT_FEATURES = ('tot', 'ah', 'ml_home', 'ml_away', 'ml_draw', 'tth', 'tta')
 MIN_GAMES = 60                  # jogos com o momento de decisão disponível antes de começar
@@ -41,7 +45,8 @@ N_PERM = 1000
 FWD_MIN, FWD_DEMOTE = 30, 0.0
 LABEL = {'tot': 'Over principal', 'ah': 'handicap casa', 'ml_home': '1 (casa)', 'ml_away': '2 (fora)',
          'ml_draw': 'X (empate)', 'tth': 'Over golos casa', 'tta': 'Over golos fora'}
-BET_LABEL = {'tot_over': 'Over {L}', 'tot_under': 'Under {L}', 'ml_home': '1 (casa)', 'ml_draw': 'X (empate)',
+BET_LABEL = {'o15_over': 'Over 1,5', 'o15_under': 'Under 1,5', 'o25_over': 'Over 2,5', 'o25_under': 'Under 2,5',
+             'o35_over': 'Over 3,5', 'o35_under': 'Under 3,5', 'tot_over': 'Over {L}', 'tot_under': 'Under {L}', 'ml_home': '1 (casa)', 'ml_draw': 'X (empate)',
              'ml_away': '2 (fora)', 'ah_home': 'Handicap casa {L}', 'ah_away': 'Handicap fora {L}',
              'tth_over': 'Casa Over {L} golos', 'tth_under': 'Casa Under {L} golos',
              'tta_over': 'Fora Over {L} golos', 'tta_under': 'Fora Under {L} golos'}
@@ -114,6 +119,11 @@ def bet_keys(card, when):
     for s in ('home', 'draw', 'away'):
         if price(card, 'ml|' + s, when):
             out['ml_' + s] = 'ml|' + s
+    for L in FIXED_TOT:
+        for side in ('over', 'under'):
+            k = 'tot|%s|%s' % (L, side)
+            if price(card, k, when) and price(card, mkt.opposite(k), when):
+                out['o%s_%s' % (L.replace('.', ''), side)] = k
     return out
 
 
@@ -146,15 +156,18 @@ def features(card, cov, decision):
 
 
 def targets(card, keys, at, ft):
-    """Por aposta: preço no momento, CLV (ev contra o fecho justo) e lucro se houver resultado."""
+    """Por aposta: preço e probabilidade implícita (sem margem) no momento, acerto, CLV e lucro."""
     out = {}
     for bet, key in keys.items():
-        p, q = price(card, key, at), fair(card, key, 'c')
-        if not p or q is None:
+        p, q, pi = price(card, key, at), fair(card, key, 'c'), fair(card, key, at)
+        if not p or pi is None:
             continue
-        t = {'key': key, 'price': p, 'ev': round(p * q - 1, 5)}
+        t = {'key': key, 'price': p, 'p': round(pi, 5), 'ev': round(p * q - 1, 5) if q is not None else None}
         if ft:
-            t['units'] = mkt.settle(key, p, ft[0], ft[1])
+            u = mkt.settle(key, p, ft[0], ft[1])
+            t['units'] = u
+            if u != 0:
+                t['hit'] = 1 if u > 0 else 0
         out[bet] = t
     return out
 
@@ -171,7 +184,7 @@ def dataset(games, decision):
             continue
         f, keys = features(card, cov, decision)
         t = targets(card, keys, DECISIONS[decision]['at'], g.get('ft'))
-        if t:
+        if t and g.get('ft'):                        # aprende só com jogos com resultado
             rows.append({'game': g.get('fixtureId'), 'kickoff': g.get('kickoff'), 'home': g.get('home'),
                          'away': g.get('away'), 'f': f, 't': t})
     rows.sort(key=lambda r: r['kickoff'] or '')
@@ -216,12 +229,15 @@ def holds(cond, f):
 
 
 def stats(vals):
+    """vals = [(acertou, prob. implícita)] -> acerto, implícito, vantagem e z binomial."""
     n = len(vals)
     if n < 2:
         return None
-    m = sum(vals) / n
-    sd = math.sqrt(sum((v - m) ** 2 for v in vals) / (n - 1))
-    return {'n': n, 'mean': m, 't': m / (sd / math.sqrt(n)) if sd > 0 else (99.0 if m > 0 else -99.0)}
+    hit = sum(h for h, _ in vals) / n
+    imp = sum(p for _, p in vals) / n
+    var = sum(p * (1 - p) for _, p in vals)
+    z = sum(h - p for h, p in vals) / math.sqrt(var) if var > 0 else 0.0
+    return {'n': n, 'hit': hit, 'imp': imp, 'mean': hit - imp, 't': z}
 
 
 def norm_sf(t):
@@ -252,8 +268,8 @@ def evaluate(rows, conds, bet, perm=None):
     for i, r in enumerate(rows):
         f = rows[perm[i]]['f'] if perm else r['f']
         t = r['t'].get(bet)
-        if t is not None and all(holds(c, f) for c in conds):
-            vals.append(t['ev'])
+        if t is not None and 'hit' in t and all(holds(c, f) for c in conds):
+            vals.append((t['hit'], t['p']))
     return vals
 
 
@@ -280,7 +296,8 @@ def learn(games, now, rng=None):
                 continue
             masks[key] = m
             for bet in BETS:
-                vals = [r['t'][bet]['ev'] for r, ok in zip(disc, m) if ok and bet in r['t']]
+                vals = [(r['t'][bet]['hit'], r['t'][bet]['p']) for r, ok in zip(disc, m)
+                        if ok and bet in r['t'] and 'hit' in r['t'][bet]]
                 s = stats(vals) if len(vals) >= N_DISC else None
                 if s and s['mean'] > 0:
                     cand.append({'conds': combo, 'bet': bet, 'decision': decision, 'disc': s})
@@ -289,9 +306,13 @@ def learn(games, now, rng=None):
         for h in top:
             h['hold'] = stats(evaluate(hold, h['conds'], h['bet'])) or {'n': len(evaluate(hold, h['conds'], h['bet'])), 'mean': None, 't': None}
             h['p'] = norm_sf(h['hold']['t']) if h['hold'].get('t') is not None and h['hold']['n'] >= N_HOLD else 1.0
-            units = [r['t'][h['bet']]['units'] for r in hold if h['bet'] in r['t'] and 'units' in r['t'][h['bet']]
-                     and all(holds(c, r['f']) for c in h['conds'])]
-            h['hold_units'] = {'n': len(units), 'roi': round(sum(units) / len(units), 4) if units else None}
+            sel = [r['t'][h['bet']] for r in hold if h['bet'] in r['t'] and 'units' in r['t'][h['bet']]
+                   and all(holds(c, r['f']) for c in h['conds'])]
+            units = [t['units'] for t in sel]
+            evs = [t['ev'] for t in sel if t.get('ev') is not None]
+            h['hold_units'] = {'n': len(units), 'roi': round(sum(units) / len(units), 4) if units else None,
+                               'odds': round(sum(t['price'] for t in sel) / len(sel), 3) if sel else None,
+                               'clv': round(sum(evs) / len(evs), 4) if evs else None}
         # Holm entre as TOP_K
         order = sorted(range(len(top)), key=lambda i: top[i]['p'])
         holm_ok, stop = set(), False
@@ -318,13 +339,13 @@ def learn(games, now, rng=None):
             h['id'] = '%s|%s|%s' % (decision, '&'.join(c['id'] for c in h['conds']), h['bet'])
             h['text'] = describe(h)
             for part in ('disc', 'hold'):
-                for k in ('mean', 't'):
+                for k in ('mean', 't', 'hit', 'imp'):
                     if h[part].get(k) is not None:
                         h[part][k] = round(h[part][k], 4)
         info.update(status='a analisar', discovery=len(disc), holdout=len(hold), hypotheses=len(cand),
                     tested=len(masks) * len(BETS), top=top,
-                    baseline={b: round(sum(r['t'][b]['ev'] for r in rows if b in r['t']) /
-                                       max(1, sum(1 for r in rows if b in r['t'])), 4) for b in BETS})
+                    baseline={b: s_ for b in BETS for s_ in [stats([(r['t'][b]['hit'], r['t'][b]['p']) for r in rows
+                                                                    if b in r['t'] and 'hit' in r['t'][b]])] if s_})
     return out
 
 
@@ -373,7 +394,7 @@ def decide(state, now, log=print):
                               'league': ev.get('league'), 'kickoff': pd.iso(kickoff), 'decided_at': pd.iso(now),
                               'decision': decision, 'key': key, 'bet': p['bet'], 'odds': odds, 'pattern': p['id'],
                               'text': p['text'], 'fair_now': round(fair(card, key, cfg['at']) or 0, 4),
-                              'ev_close': None, 'units': None, 'telegram': 'pendente'}
+                              'hold': p.get('hold'), 'ev_close': None, 'units': None, 'hit': None, 'telegram': 'pendente'}
                 new.append(picks[pid])
     if new:
         log('cérebro: %d apostas novas' % len(new))
@@ -395,10 +416,15 @@ def settle_forward(state):
                 p['ev_close'] = round(p['odds'] * q - 1, 5)
         if p['units'] is None and g.get('ft'):
             p['units'] = mkt.settle(p['key'], p['odds'], g['ft'][0], g['ft'][1])
+            p['hit'] = None if p['units'] == 0 else int(p['units'] > 0)
     for r in b.get('registry', {}).values():
-        evs = [p['ev_close'] for p in b.get('picks', {}).values() if p['pattern'] == r['id'] and p['ev_close'] is not None]
-        r['forward'] = {'n': len(evs), 'clv': round(sum(evs) / len(evs), 4) if evs else None}
-        if r['status'] == 'ativo' and len(evs) >= FWD_MIN and sum(evs) / len(evs) <= FWD_DEMOTE:
+        mine = [p for p in b.get('picks', {}).values() if p['pattern'] == r['id']]
+        hv = [(p['hit'], p['fair_now']) for p in mine if p.get('hit') is not None]
+        evs = [p['ev_close'] for p in mine if p['ev_close'] is not None]
+        s_ = stats(hv)
+        r['forward'] = {'n': len(hv), 'hit': round(s_['hit'], 4) if s_ else None, 'imp': round(s_['imp'], 4) if s_ else None,
+                        'z': round(s_['t'], 3) if s_ else None, 'clv': round(sum(evs) / len(evs), 4) if evs else None}
+        if r['status'] == 'ativo' and len(hv) >= FWD_MIN and s_ and s_['t'] <= FWD_DEMOTE:
             r['status'] = 'despromovido'
             r['demoted_at'] = pd.iso(pd.utc(max(p['decided_at'] for p in b['picks'].values() if p['pattern'] == r['id'])))
 
@@ -437,6 +463,8 @@ def message(p):
         '',
         '➡️ <b>%s</b> — Pinnacle agora %s' % (esc(bet), ('%.2f' % p['odds']).replace('.', ',')),
         'Padrão confirmado: %s' % esc(p['text']),
+        'Acerto na confirmação: %s (a Pinnacle dava %s)' % (
+            ('%.0f %%' % (100 * (p.get('hold') or {}).get('hit', 0))), ('%.0f %%' % (100 * (p.get('fair_now') or 0)))),
         '',
         '<i>Só vale com odd igual ou melhor que esta. Medido depois contra o fecho da Pinnacle.</i>'])
 
@@ -463,12 +491,14 @@ def public(state):
     picks = sorted(b.get('picks', {}).values(), key=lambda p: p['kickoff'], reverse=True)
     done = [p for p in picks if p.get('ev_close') is not None]
     settled = [p for p in picks if p.get('units') is not None]
+    hv = stats([(p['hit'], p['fair_now']) for p in picks if p.get('hit') is not None])
     return {'at': learned.get('at'), 'decisions': learned.get('decisions', {}),
             'registry': sorted(b.get('registry', {}).values(), key=lambda r: r['confirmed_at'], reverse=True),
             'picks': picks[:100],
             'follow': {'picks': len(picks), 'clv_n': len(done),
                        'clv': round(sum(p['ev_close'] for p in done) / len(done), 4) if done else None,
                        'settled': len(settled), 'units': round(sum(p['units'] for p in settled), 3),
-                       'roi': round(sum(p['units'] for p in settled) / len(settled), 4) if settled else None},
+                       'roi': round(sum(p['units'] for p in settled) / len(settled), 4) if settled else None,
+                       'hit': round(hv['hit'], 4) if hv else None, 'imp': round(hv['imp'], 4) if hv else None},
             'method': {'min_games': MIN_GAMES, 'disc_share': DISC_SHARE, 'top_k': TOP_K, 'alpha': ALPHA,
                        'n_perm': N_PERM, 'n_disc': N_DISC, 'n_hold': N_HOLD, 'fwd_min': FWD_MIN}}

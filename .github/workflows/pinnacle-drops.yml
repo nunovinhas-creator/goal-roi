@@ -29,6 +29,8 @@ jobs:
         env:
           ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          MASTER_BRAIN_LLM_API_KEY: ${{ secrets.MASTER_BRAIN_LLM_API_KEY }}
           ODDSPAPI_MONTHLY_LIMIT: ${{ vars.ODDSPAPI_MONTHLY_LIMIT }}
           PINNACLE_BACKFILL_FROM: ${{ vars.PINNACLE_BACKFILL_FROM }}
         run: python3 -u scripts/pinnacle_drops.py --state "$RUNNER_TEMP/pinnacle/pinnacle_estado.json" --out "$RUNNER_TEMP/pinnacle/pinnacle.json"

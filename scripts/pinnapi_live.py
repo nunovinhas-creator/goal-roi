@@ -185,24 +185,7 @@ def settle_now(state, bsd, now, hl=None, llm=None, log=print):
     last = pd.utc(state.get('bsd_last'))
     if bsd is not None and games and not (last and now - last < dt.timedelta(minutes=BSD_EVERY_MIN)):
         state['bsd_last'] = pd.iso(now)
-        tried = state.setdefault('bsd_tried_live', {})
-        days = sorted({g['kickoff'][:10] for g in games if g.get('kickoff')}, reverse=True)
-        days = [d for d in days if tried.get(d, 0) < BSD_MAX_TRIES_DAY][:pd.BSD_MAX_DAYS_PER_RUN]
-        cache = {}
-        for d in days:
-            day = dt.date.fromisoformat(d)
-            events = []
-            for x in (day - dt.timedelta(days=1), day, day + dt.timedelta(days=1)):
-                if x not in cache:
-                    try:
-                        cache[x] = bsd.finished(x)
-                    except (urllib.error.URLError, ValueError, TimeoutError, OSError) as e:
-                        state.setdefault('errors', []).append({'at': pd.iso(now), 'error': 'BSD %s: %s' % (x, type(e).__name__)})
-                        cache[x] = []
-                events += cache[x]
-            tried[d] = tried.get(d, 0) + 1
-            n += rx.settle_with(state, [g for g in games if g['kickoff'][:10] == d], events, 'bsd', aliases, log)
-        log('BSD: %d resultados em %d dias' % (n, len(days)))
+        n += rx.settle_bsd_days(state, bsd, games, now, 'bsd_tried_live', BSD_MAX_TRIES_DAY, log)
     n += rx.settle_hl(state, hl, now, aliases, log)
     n += rx.settle_llm(state, llm, now, log)
     return n
