@@ -140,3 +140,25 @@ class AllMarkets(unittest.TestCase):
         p = {'kickoff': '2026-12-20T18:00:00Z', 'home': 'A', 'away': 'B', 'league': 'L', 'bet': 'ah_home',
              'key': 'ah|-1.5|home', 'odds': 2.1, 'text': 'x', 'hold': {'hit': 0.6, 'n': 60, 'base': 0.45}}
         self.assertIn('Handicap casa -1,5', br.message_hit(p))
+
+
+class DailyOverride(unittest.TestCase):
+    def test_override_day_allows_more_registrations(self):
+        rng = random.Random(9)
+        games = [game(i, True, rng) for i in range(800)]
+        day = NOW + dt.timedelta(days=1)
+        old = dict(br.HIT_MAX_NEW_BY_DAY)
+        try:
+            br.HIT_MAX_NEW_BY_DAY.clear()
+            st = {}
+            br.learn(st, games, day)
+            base_n = len(st['brain']['registry_hit'])
+            br.HIT_MAX_NEW_BY_DAY[day.date().isoformat()] = 30
+            st2 = {}
+            br.learn(st2, games, day)
+            self.assertLessEqual(base_n, br.HIT_MAX_NEW_PER_DAY)
+            self.assertLessEqual(len(st2['brain']['registry_hit']), 30)
+            self.assertGreaterEqual(len(st2['brain']['registry_hit']), base_n)
+        finally:
+            br.HIT_MAX_NEW_BY_DAY.clear()
+            br.HIT_MAX_NEW_BY_DAY.update(old)
