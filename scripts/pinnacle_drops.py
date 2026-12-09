@@ -731,6 +731,46 @@ def wanted(g):
 HL_HIST_PER_RUN, HL_HIST_FLOOR = 12, 40
 
 
+def spend_scores(state, client, now, n, *, reserve=10, log=print):
+    """Pedido pontual do Nuno: até `n` pedidos /v4/scores já, sem o limite diário, só dentro da quota do mês (com
+    reserva). Primeiro jogos com regra, depois a amostra de controlo, depois o resto pedido; os mais antigos primeiro."""
+    lim, used = account_quota(client.get('account'))
+    month = now.strftime('%Y-%m')
+    if state['usage'].get('month') != month:
+        state['usage'] = {'month': month, 'used': 0}
+    if lim:
+        state['usage']['limit'] = lim
+        state['usage']['used'] = max(state['usage'].get('used', 0), used or 0)
+    room = (state['usage'].get('limit') or 250) - reserve - state['usage']['used']
+    budget = max(0, min(n, room))
+    pend = [g for g in state['games'].values() if g.get('status') == 'ok' and g.get('goals') is None
+            and not g.get('ft_conflict') and g.get('score_error') != 'formato_desconhecido' and g.get('score_wanted')]
+    pend.sort(key=lambda g: (not any(r != 'B0' for r in g.get('rules') or {}), not in_sample(g['fixtureId']),
+                             g.get('kickoff') or ''))
+    asked = got = 0
+    for g in pend:
+        if asked >= budget:
+            break
+        asked += 1
+        try:
+            res = final_goals(client.get('scores', fixtureId=g['fixtureId']))
+        except ApiError as e:
+            if e.status == 429:
+                break
+            g['score_error'] = e.code
+            continue
+        if res is None:
+            g['score_error'] = 'formato_desconhecido'
+            continue
+        g['goals'], g['ft'], g['ft_source'], g['ft_match'] = res[0], res[1], 'oddspapi', 'scores'
+        got += 1
+    import settlement as st
+    st.stamp_settled(state['games'].values(), now)
+    log('OddsPapi /scores: %d resultados em %d pedidos (quota do mês: %s de %s)' % (got, asked, state['usage']['used'],
+                                                                                    state['usage'].get('limit')))
+    return got
+
+
 def liquidar(state, now, *, bsd=None, llm=None, other=None, hl=None, log=print, deadline=None):
     """Liquidação (grátis): resultados do ao vivo (só leitura), BSD dos jogos devidos pela escada, LLM."""
     import settlement as st
@@ -908,6 +948,7 @@ def main():
     cli.add_argument('--out', required=True)
     cli.add_argument('--other', help='pinnapi_estado.json do ao vivo (só leitura: resultados, conflitos e limite do LLM)')
     cli.add_argument('--settle-only', action='store_true', help='só liquidar (sem pedidos à OddsPapi)')
+    cli.add_argument('--scores', type=int, default=0, help='gastar já até N pedidos /scores da quota do mês')
     a = cli.parse_args()
     key = os.environ.get('ODDSPAPI_API_KEY', '').strip()
     state = load_state(a.state)
@@ -925,7 +966,13 @@ def main():
     if acc and lk:
         import results_extra as rx
         llm = rx.LLM(acc, lk)
-    if a.settle_only:
+    if a.scores > 0 and key:                 # pedido pontual: só /scores (e /account), nada mais
+        try:
+            spend_scores(state, Client(key, state), now, a.scores)
+        except (ApiError, urllib.error.URLError, ValueError) as e:
+            state.setdefault('errors', []).append({'at': iso(now), 'error': ('scores: %s' % e)[:200].replace(key, '***')})
+            print('erro em /scores: %s' % str(e)[:200].replace(key, '***'))
+    elif a.settle_only:
         try:
             hl_key = os.environ.get('HIGHLIGHTLY_KEY', '').strip()
             import results_extra as rx

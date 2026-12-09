@@ -290,3 +290,26 @@ class HistoricalHighlightlyPriority(unittest.TestCase):
         s['hl_last'] = None
         pd.settle_only(s, KICK + dt.timedelta(hours=32), hl=HL(), log=lambda *x: None)
         self.assertEqual(asked, [])
+
+
+class SpendScores(unittest.TestCase):
+    def test_rules_first_within_month_room(self):
+        calls = []
+
+        class C:
+            def get(self, path, **kw):
+                calls.append((path, kw.get('fixtureId')))
+                if path == 'account':
+                    return {'current_subscription_id': 's', 'subscriptions': [
+                        {'subscription_id': 's', 'is_active': True, 'request_limit': 250, 'request_count': 237}]}
+                return {'scores': {'periods': {'fulltime': {'participant1Score': 1, 'participant2Score': 1}}}}
+        s = pd.load_state('/nonexistent')
+        s['games']['old'] = game('old', home='A', away='B', kick=KICK - dt.timedelta(days=3))
+        s['games']['rule'] = game('rule', home='C', away='D', rules={'R1': {}})
+        s['games']['rule2'] = game('rule2', home='E', away='F', rules={'R3': {}})
+        s['games']['done'] = game('done', home='G', away='H', goals=2, ft=[1, 1])
+        got = pd.spend_scores(s, C(), KICK + dt.timedelta(days=1), 70, log=lambda *x: None)
+        self.assertEqual(got, 3)                                 # 250 - 10 - 237 = 3
+        self.assertEqual([f for p, f in calls if p == 'scores'], ['rule', 'rule2', 'old'])
+        self.assertEqual(s['games']['rule']['ft_match'], 'scores')
+        self.assertTrue(s['games']['rule']['settled_at'])
