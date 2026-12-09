@@ -67,6 +67,9 @@ EDGE_ACTIVE = False
 HIT_N_DISC = 30
 HIT_N_CONF = 60
 HIT_MAX_NEW_PER_DAY = 10
+# Exceções por dia (decisão do Nuno): a 09/12 os 10 registos foram gastos nos Overs antes de o modo passar a todos os
+# mercados; nesse dia o limite sobe para que os outros mercados entrem logo.
+HIT_MAX_NEW_BY_DAY = {'2026-12-09': 30}
 HIT_ONLY = ('qu', 'qo', 'qu_alta', 'qu_baixa')          # quedas de preço: só entram no modo acerto
 HIT_DROP = {'qu': 5.0, 'qo': 3.0, 'qu_alta': 5.0, 'qu_baixa': 5.0}   # "cai" = queda >= isto (%) desde a abertura
 HIT_QUIET = 1.0                                        # "não cai" = queda < 1 %
@@ -595,7 +598,7 @@ def learn_hit_decision(b, rows, decision, now, info):
             per_bet.setdefault(h['bet'], []).append(h)
         order = [h for grp in zip(*[v + [None] * (len(cand) - len(v)) for v in per_bet.values()]) for h in grp if h]
         for h in order:
-            if new_today >= HIT_MAX_NEW_PER_DAY:
+            if new_today >= HIT_MAX_NEW_BY_DAY.get(today, HIT_MAX_NEW_PER_DAY):
                 break
             if h['id'] in reg:
                 continue
