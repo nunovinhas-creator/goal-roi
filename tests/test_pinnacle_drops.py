@@ -129,6 +129,7 @@ class Analysis(unittest.TestCase):
 class FakeApi:
     def __init__(self, count=0, fixtures_404_for_dates=False):
         self.calls, self.count, self.fixtures_404_for_dates = [], count, fixtures_404_for_dates
+        self.books = []
 
     def __call__(self, req, timeout=None):
         u = urllib.parse.urlparse(req.full_url)
@@ -149,6 +150,7 @@ class FakeApi:
                     {'fixtureId': 'idC', 'startTime': KICK.isoformat(), 'statusId': 0, 'participant1Name': 'E', 'participant2Name': 'F'},
                     {'fixtureId': 'idD', 'startTime': (KICK + dt.timedelta(days=1)).isoformat(), 'statusId': 2, 'participant1Name': 'G', 'participant2Name': 'H'}]
         elif path == 'historical-odds':
+            self.books.append(q.get('bookmakers'))
             if q['fixtureId'] == 'idA':
                 body = history({'1010': {'outcomes': {'1010': rows((30, 2.1), (1, 2.1)), '1011': rows((30, 1.8), (1, 1.6))}}})
             else:
@@ -311,6 +313,24 @@ class Run(unittest.TestCase):
         self.assertIn('R1', state['games']['idA']['rules'])
         self.assertEqual(api.calls, ['account', 'historical-odds'])
 
+    def test_history_asks_pinnacle_and_soft_book_together_and_backfills_free(self):
+        api = FakeApi()
+        state = pd.load_state('/nonexistent')
+        state['catalog'] = pd.totals_catalog(CATALOG_RAW)
+        state['mk_catalog'] = pd.mk_catalog(MK_RAW)
+        state['usage'] = {'month': '2026-12', 'used': 240}           # sem quota: só pedidos grátis
+        state['games']['idA'] = {'fixtureId': 'idA', 'status': 'ok', 'kickoff': KICK.isoformat(), 'goals': 3, 'ft': (2, 1), 'mk': {},
+                                 'lines': [{'line': 2.5, 'side': 'over', 'open': 2.1, 'close': 2.1, 'drop': 0.0, 'd6': 0.0}], 'rules': {}}
+        client = pd.Client('k', state, opener=api, sleep=lambda s: None)
+        pd.run(state, client, dt.datetime(2026, 12, 7, 8, tzinfo=dt.timezone.utc), limit=250, reserve=10,
+               backfill_from=dt.date(2026, 12, 6), max_days=1, max_fixtures=50, deadline=float('inf'), log=lambda *a: None)
+        self.assertEqual(api.calls, ['account', 'historical-odds'])
+        self.assertEqual(api.books, [pd.HIST_BOOKS])
+        self.assertTrue(state['games']['idA']['x1_tried'])
+        pd.run(state, client, dt.datetime(2026, 12, 7, 9, tzinfo=dt.timezone.utc), limit=250, reserve=10,
+               backfill_from=dt.date(2026, 12, 6), max_days=1, max_fixtures=50, deadline=float('inf'), log=lambda *a: None)
+        self.assertEqual(api.calls.count('historical-odds'), 1)      # já tentado: não volta a pedir
+
     def test_no_billable_calls_once_quota_reserve_is_reached(self):
         api = FakeApi()
         state = pd.load_state('/nonexistent')
@@ -381,6 +401,16 @@ class AllMarkets(unittest.TestCase):
         self.assertEqual(card['ah|-0.75|home'], {'o': 2.0, 'c': 1.8, 'p6': 2.0, 'p2': 1.9})
         self.assertEqual(card['ml|draw']['c'], 4.0)
         self.assertIn('ah|0.75|home', pd.analyse_mk(h, c, KICK, ah_flip=True))
+
+    def test_soft_book_card_read_from_same_history(self):
+        c = pd.mk_catalog(MK_RAW)
+        h = {'fixtureId': 'id1', 'bookmakers': {
+            'pinnacle': {'markets': {'101': {'outcomes': {'101': rows((30, 1.5), (1, 1.45))}}}},
+            '1xbet': {'markets': {'101': {'outcomes': {'101': rows((30, 1.55), (3, 1.52), (1, 1.47))}}}}}}
+        self.assertEqual(pd.analyse_mk(h, c, KICK)['ml|home']['c'], 1.45)
+        x1 = pd.analyse_mk(h, c, KICK, book=pd.SOFT_BOOK)
+        self.assertEqual(x1['ml|home'], {'o': 1.55, 'c': 1.47, 'p6': 1.55, 'p2': 1.52})
+        self.assertEqual(pd.analyse_mk(history({}), c, KICK, book=pd.SOFT_BOOK), {})
 
     def card(self, home_fav, line):
         mh, ma = (1.5, 6.0) if home_fav else (6.0, 1.5)
