@@ -31,6 +31,7 @@ import drops_brain as br  # noqa: E402
 import markets as mkt  # noqa: E402
 import results_extra as rx  # noqa: E402
 import settlement as st  # noqa: E402
+import results_espn  # noqa: E402
 
 BASE = 'https://pinnapi.com'
 STATE_VERSION = 1
@@ -178,10 +179,10 @@ def backfill_obs(state):
         g['obs_done'] = True
 
 
-def settle_now(state, bsd, now, hl=None, llm=None, log=print, other=None):
+def settle_now(state, bsd, now, hl=None, llm=None, log=print, other=None, espn=None):
     """Resultados pela escada de tentativas por jogo (settlement.py); `other` = estado do histórico, só leitura."""
     other = other or {}
-    return st.settle_pass(state, now, bsd=bsd, hl=hl, llm=llm, other_games=list((other.get('games') or {}).values()),
+    return st.settle_pass(state, now, bsd=bsd, espn=espn, hl=hl, llm=llm, other_games=list((other.get('games') or {}).values()),
                           other_label='histórico', other_state=other, eligible=lambda g: bool(g.get('score_wanted')), log=log)
 
 
@@ -323,7 +324,7 @@ def public(state, now):
     }
 
 
-def run(state, api, now, *, bsd=None, hl=None, llm=None, history=(), other=None, log=print):
+def run(state, api, now, *, bsd=None, hl=None, llm=None, history=(), other=None, espn=None, log=print):
     day = now.date().isoformat()
     if state['quota'].get('day') != day:
         state['quota'] = {'day': day, 'used': 0}
@@ -342,7 +343,7 @@ def run(state, api, now, *, bsd=None, hl=None, llm=None, history=(), other=None,
     closed = close_finished(state, now)
     log('fichas fechadas: %d' % closed)
     backfill_obs(state)
-    settle_now(state, bsd, now, hl=hl, llm=llm, log=log, other=other)
+    settle_now(state, bsd, now, hl=hl, llm=llm, log=log, other=other, espn=espn)
     th.step(state, now, history, lines_of, log=log)            # pensador simples (só para a página; já não envia)
     br.step(state, now, history, log=log)                      # cérebro: aprende, decide, mede contra o fecho
     return state
@@ -375,7 +376,8 @@ def main():
         try:
             hl_key = os.environ.get('HIGHLIGHTLY_KEY', '').strip()
             run(state, Api(key, state), now, bsd=pd.BSD(token) if token else None,
-                hl=rx.HL(hl_key) if hl_key else None, llm=llm_client(), history=history, other=other)
+                hl=rx.HL(hl_key) if hl_key else None, llm=llm_client(), history=history, other=other,
+                espn=results_espn.ESPN(state, now))
         except (RuntimeError, urllib.error.URLError, ValueError, TimeoutError) as e:
             state['errors'].append({'at': pd.iso(now), 'error': str(e)[:200].replace(key, '***')})
             print('erro: %s' % str(e)[:200].replace(key, '***'))

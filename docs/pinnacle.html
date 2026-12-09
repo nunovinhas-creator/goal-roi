@@ -268,7 +268,7 @@
     <ul>
       <li><b>Ao vivo (pinnapi):</b> de 20 em 20 minutos fotografa todos os mercados do jogo inteiro (1X2, handicap asiático até ±2, totais 0,5–5,5, golos por equipa) dos jogos das próximas 26 h. Uma queda só conta numa janela que foi acompanhada desde o início.</li>
       <li><b>Histórico (OddsPapi):</b> até 150 jogos por dia já terminados, escolhidos por sorteio fixo. Queda = 1 − odd de fecho / odd em vigor no início da janela.</li>
-      <li><b>Resultados:</b> tentativas por jogo (fim do jogo, +1, 2, 4, 8, 16, 24, 48, 72 h, 7 dias). BSD (nomes iguais ou formas do mesmo nome, hora compatível; vários candidatos só se tiverem todos o mesmo resultado), Highlightly no ao vivo, LLM só para confirmar candidatos; cada lado lê os resultados do outro e, se divergirem, o jogo sai para revisão. OddsPapi /scores só para o que ficar 24 h sem resultado. Histórico liquidado de hora a hora.</li>
+      <li><b>Resultados:</b> tentativas por jogo (fim do jogo, +1, 2, 4, 8, 16, 24, 48, 72 h, 7 dias). BSD e, para o que faltar, ESPN (nomes iguais ou formas do mesmo nome, hora compatível; vários candidatos só se tiverem todos o mesmo resultado), Highlightly no ao vivo, LLM só para confirmar candidatos; cada lado lê os resultados do outro e, se divergirem, o jogo sai para revisão. OddsPapi /scores só para o que ficar 24 h sem resultado. Histórico liquidado de hora a hora.</li>
       <li><b>Regras:</b> R1 Under cai ≥ 8 % → Over 2.5; R2 quedas nos dois sentidos → Over 2.5; R3 Over 2.5/3.5 cai 5–8 % → esse Over; RC combinada; B0 controlo (25 % dos jogos por sorteio).</li>
       <li><b>Cérebro:</b> hipóteses (uma ou duas condições × 15 apostas, incluindo Over/Under 1,5/2,5/3,5 × 6 h/2 h), só em ligas com ≥ 70 % de resultados; probabilidade implícita pelo método de potência; vantagem = acerto − implícito (teste binomial). Registo com data e confirmação só com os 80 jogos seguintes, Holm a 5 % sobre tudo o que foi registado; despromoção ao vivo.</li>
       <li><b>Pensador simples:</b> 144 padrões nas linhas de golos; só aprende com jogos anteriores ao dia; cada escolha fica gravada antes do envio e é liquidada depois.</li>
@@ -334,7 +334,7 @@
     }
     var over = g.goals >= 3;
     return '<b>' + g.ft[0] + '–' + g.ft[1] + '</b> <span class="chip ' + (over ? 'o' : 'u') + '">' + (over ? 'Over' : 'Under') + ' 2.5</span>' +
-      (g.ft_source ? '<br><span class="muted" style="font-size:.75rem">' + esc((g.ft_source === 'bsd' ? 'BSD' : g.ft_source === 'highlightly' ? 'Highlightly' : 'OddsPapi') + (g.ft_match === 'aproximada' ? ' · nome aproximado' : g.ft_match === 'llm' ? ' · confirmado pelo LLM' : String(g.ft_match || '').indexOf('outro:') === 0 ? ' · via ' + g.ft_match.slice(6) : '')) + '</span>' : '');
+      (g.ft_source ? '<br><span class="muted" style="font-size:.75rem">' + esc((g.ft_source === 'bsd' ? 'BSD' : g.ft_source === 'highlightly' ? 'Highlightly' : g.ft_source === 'espn' ? 'ESPN' : 'OddsPapi') + (g.ft_match === 'aproximada' ? ' · nome aproximado' : g.ft_match === 'llm' ? ' · confirmado pelo LLM' : String(g.ft_match || '').indexOf('outro:') === 0 ? ' · via ' + g.ft_match.slice(6) : '')) + '</span>' : '');
   }
 
 
