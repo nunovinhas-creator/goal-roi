@@ -1,31 +1,27 @@
-"""Cérebro dos drops — procura padrões lucrativos nos movimentos de odds da Pinnacle, com disciplina estatística.
+"""Cérebro dos drops — procura padrões de ACERTO nos movimentos de odds da Pinnacle, com confirmação prospetiva.
 
-Foco (pedido do Nuno, que aposta em múltiplas): ACERTO do resultado num mercado, mesmo que o sinal venha de outro
-mercado. Mas o acerto só conta se for MAIOR do que a probabilidade que a própria Pinnacle dá a essa aposta no momento
-(sem margem): um Over 1,5 que acerta 75 % não vale nada se a Pinnacle já lhe dava 78 %. Por isso cada hipótese é medida
-por acerto real − probabilidade implícita (vantagem), com o teste binomial z = Σ(acerto − p) / √Σ p(1 − p).
-Numa múltipla, cada perna com vantagem multiplica-a; a CLV fica só como informação.
+Foco (o Nuno aposta em múltiplas): acerto do resultado num mercado, mesmo que o sinal venha de outro mercado. Um acerto
+só conta se for MAIOR do que a probabilidade que a Pinnacle já dava à aposta no momento (sem margem, pelo método de
+potência, que respeita o enviesamento favorito/azarão): vantagem = acerto − implícito; z = Σ(acerto − p)/√Σp(1−p).
 
-Momentos de decisão: 6 h e 2 h antes do início. Só se usa o que se sabia nesse momento.
-  Variáveis (pontos percentuais de probabilidade sem margem): movimento desde a abertura (24 h) e, às 2 h, também entre
-  as 6 h e as 2 h, nas linhas principais de golos, handicap, 1X2 e golos por equipa; mudança da linha principal de golos
-  e de handicap; nível (força do favorito, probabilidade do Over principal).
-  Apostas (11): Over/Under principal, 1/X/2, handicap principal casa/fora, golos de cada equipa Over/Under — ao preço
-  da Pinnacle no momento de decisão.
-  Alvo: acertou (1/0; meia vitória conta como acerto, devolução fica de fora) contra a probabilidade implícita no
-  momento; CLV e lucro ao preço do momento ao lado.
+Momentos de decisão: 6 h e 2 h antes do início; só se usa o que se sabia nesse momento.
+  Variáveis: variação da probabilidade (pp) nas linhas FIXAS Over 1,5/2,5/3,5 e nas linhas principais (handicap,
+  1X2, golos por equipa) desde a abertura e, às 2 h, entre 6 h e 2 h; tipo de movimento nos golos (só preço, só linha,
+  linha e preço); mudança das linhas principais; níveis (favorito, Over 2,5, margem).
+  Apostas (15): Over/Under 1,5/2,5/3,5, 1/X/2, handicap principal, golos por equipa, ao preço do momento.
 
-Hipótese = condição (uma variável numa cauda, ou duas em conjunto) × aposta × momento. Milhares de hipóteses, por isso:
-  1. Descoberta nos 60 % de jogos (com resultado) mais antigos: ficam as 25 melhores (z > 0, n >= 25).
-  2. Confirmação nos 40 % mais recentes, que não serviram para escolher: vantagem > 0, Holm a 5 % entre as 25 e
-     permutação (1000 baralhações do par variáveis/resultado, máximo do z das 25) a 5 %.
-  3. Ao vivo: cada padrão confirmado gera apostas; depois de 30 com resultado, se o acerto não ficar acima do
-     implícito (z <= 0), é despromovido e não volta. É a única prova que não depende de nada do passado.
-Telegram: só padrões confirmados e não despromovidos (nível "aposta"). Nada disto garante lucro.
+Disciplina (revista a 09/12/2026 depois de duas auditorias externas):
+  1. Só ligas com resultados fiáveis: >= 70 % dos jogos fechados com resultado (mínimo 5 jogos). Aprende e aposta só aí.
+  2. Descoberta com todos os jogos já terminados; as melhores hipóteses (z >= 2, n >= 25) são REGISTADAS com data e
+     limiares congelados — no máximo 10 por dia.
+  3. Confirmação prospetiva: cada registada só é avaliada com jogos que começaram DEPOIS do registo, uma única vez,
+     quando junta 80 jogos com resultado. Holm a 5 % sobre TODAS as registadas (as por avaliar contam com p = 1). Nunca se reutilizam
+     jogos de confirmação na mesma hipótese. Expira ao fim de 45 dias sem chegar aos 40.
+  4. Confirmadas geram apostas ao vivo (Telegram); ao fim de 30 apostas sem acerto acima do implícito, despromovidas.
+Nada disto garante lucro.
 """
 import datetime as dt
 import math
-import random
 
 import markets as mkt
 import pinnacle_drops as pd
@@ -36,14 +32,17 @@ FIXED_TOT = ('1.5', '2.5', '3.5')
 BETS = ('o15_over', 'o15_under', 'o25_over', 'o25_under', 'o35_over', 'o35_under', 'ml_home', 'ml_draw', 'ml_away', 'ah_home', 'ah_away',
         'tth_over', 'tth_under', 'tta_over', 'tta_under')
 SHIFT_FEATURES = ('tot', 'ah', 'ml_home', 'ml_away', 'ml_draw', 'tth', 'tta')
-MIN_GAMES = 60                  # jogos com o momento de decisão disponível antes de começar
-DISC_SHARE = 0.6
-N_DISC, N_HOLD = 25, 15
-TOP_K = 25
+MIN_GAMES = 60                  # jogos com resultado por momento de decisão antes de começar
+N_DISC = 25                     # n mínimo na descoberta
+Z_REG = 2.0                     # z mínimo na descoberta para registar
+MAX_NEW_PER_DAY = 10            # registos novos por dia (limita a família de testes)
+N_CONF = 80                     # jogos de confirmação (todos posteriores ao registo)
+EXPIRE_DAYS = 45
 ALPHA = 0.05
-N_PERM = 1000
+TOP_K = 25                      # mostradas na página
+COVER_MIN, COVER_N = 0.7, 5     # cobertura de resultados por liga
 FWD_MIN, FWD_DEMOTE = 30, 0.0
-LABEL = {'tot': 'Over principal', 'ah': 'handicap casa', 'ml_home': '1 (casa)', 'ml_away': '2 (fora)',
+LABEL = {'o15': 'Over 1,5', 'o25': 'Over 2,5', 'o35': 'Over 3,5', 'tot': 'Over principal', 'ah': 'handicap casa', 'ml_home': '1 (casa)', 'ml_away': '2 (fora)',
          'ml_draw': 'X (empate)', 'tth': 'Over golos casa', 'tta': 'Over golos fora'}
 BET_LABEL = {'o15_over': 'Over 1,5', 'o15_under': 'Under 1,5', 'o25_over': 'Over 2,5', 'o25_under': 'Under 2,5',
              'o35_over': 'Over 3,5', 'o35_under': 'Under 3,5', 'tot_over': 'Over {L}', 'tot_under': 'Under {L}', 'ml_home': '1 (casa)', 'ml_draw': 'X (empate)',
@@ -75,18 +74,36 @@ def price(card, key, when):
     return v if v and v > 1 else None
 
 
+def devig_power(odds):
+    """Método de potência: p_i = (1/o_i)^k com k tal que Σ p_i = 1 (k > 1 quando há margem). Dá mais margem aos
+    azarões do que a normalização simples, como mostra o enviesamento favorito/azarão."""
+    r = [1 / o for o in odds]
+    if sum(r) <= 1:
+        return [x / sum(r) for x in r]
+    lo, hi = 1.0, 10.0
+    for _ in range(60):
+        k = (lo + hi) / 2
+        if sum(x ** k for x in r) > 1:
+            lo = k
+        else:
+            hi = k
+    k = (lo + hi) / 2
+    return [x ** k for x in r]
+
+
 def fair(card, key, when):
-    """Probabilidade sem margem da seleção no instante `when` (par contrário; 1X2 normalizado nos três)."""
+    """Probabilidade sem margem da seleção no instante `when` (par contrário; 1X2 nos três), método de potência."""
     p = price(card, key, when)
     if not p:
         return None
     if key.startswith('ml|'):
-        ps = [price(card, 'ml|' + s, when) for s in ('home', 'draw', 'away')]
+        sides = ('home', 'draw', 'away')
+        ps = [price(card, 'ml|' + s, when) for s in sides]
         if not all(ps):
             return None
-        return (1 / p) / sum(1 / x for x in ps)
+        return devig_power(ps)[sides.index(key.split('|')[1])]
     q = price(card, mkt.opposite(key), when)
-    return (1 / p) / (1 / p + 1 / q) if q else None
+    return devig_power([p, q])[0] if q else None
 
 
 def main_line(card, prefix, sides, when):
@@ -152,6 +169,20 @@ def features(card, cov, decision):
         prefix, sides = FAMILIES[fam]
         L0, L1 = main_line(card, prefix, sides, 'o'), main_line(card, prefix, sides, at)
         f['linha_%s' % fam] = (float(L1) - float(L0)) if cov >= 20 and L0 is not None and L1 is not None else None
+    # linhas fixas: o mesmo contrato ao longo do tempo
+    for L in FIXED_TOT:
+        k = 'tot|%s|over' % L
+        for start, _, need in windows:
+            a_, b_ = (fair(card, k, start), fair(card, k, at)) if cov >= need else (None, None)
+            f['o%s@%s' % (L.replace('.', ''), start)] = round((b_ - a_) * 100, 3) if a_ is not None and b_ is not None else None
+    # tipo de movimento nos golos desde a abertura: 0 nada, 1 só preço, 2 só linha, 3 linha e preço
+    lt, sh = f.get('linha_tot'), f.get('tot@o')
+    if lt is not None and sh is not None:
+        f['tipo_tot'] = (2 if lt != 0 else 0) + (1 if abs(sh) >= 1.0 else 0)
+    else:
+        f['tipo_tot'] = None
+    o25 = fair(card, 'tot|2.5|over', at)
+    f['over'] = round(o25 * 100, 2) if o25 is not None else f['over']
     return f, keys
 
 
@@ -214,6 +245,10 @@ def conditions(rows):
             out += [{'id': name + ':sobe', 'f': name, 'op': '>', 'thr': 0.0},
                     {'id': name + ':desce', 'f': name, 'op': '<', 'thr': 0.0}]
             continue
+        if name == 'tipo_tot':
+            out += [{'id': 'tipo_tot:%d' % v, 'f': name, 'op': '==', 'thr': v} for v in (0, 1, 2, 3)
+                    if sum(1 for x in xs if x == v) >= N_DISC]
+            continue
         lo, hi = (quantile(xs, 1 / 3), quantile(xs, 2 / 3)) if name in ('fav', 'over', 'margem') else (quantile(xs, 0.2), quantile(xs, 0.8))
         if hi is not None and hi > lo:
             out += [{'id': name + ':alto', 'f': name, 'op': '>=', 'thr': round(hi, 3)},
@@ -225,7 +260,8 @@ def holds(cond, f):
     v = f.get(cond['f'])
     if v is None:
         return False
-    return {'>': v > cond['thr'], '<': v < cond['thr'], '>=': v >= cond['thr'], '<=': v <= cond['thr']}[cond['op']]
+    return {'>': v > cond['thr'], '<': v < cond['thr'], '>=': v >= cond['thr'], '<=': v <= cond['thr'],
+            '==': v == cond['thr']}[cond['op']]
 
 
 def stats(vals):
@@ -244,13 +280,19 @@ def norm_sf(t):
     return 0.5 * math.erfc(t / math.sqrt(2))
 
 
+TIPO = {0: 'golos sem movimento', 1: 'golos: só o preço mexeu (mesma linha)', 2: 'golos: só a linha mudou',
+        3: 'golos: linha e preço mudaram'}
+
+
 def describe_cond(c):
+    if c['f'] == 'tipo_tot':
+        return TIPO[int(c['thr'])] + ' desde a abertura'
     if c['f'].startswith('linha_'):
         return 'linha principal de %s %s' % ('golos' if c['f'] == 'linha_tot' else 'handicap', 'sobe' if c['op'] == '>' else 'desce')
     if c['f'] == 'margem':
         return 'margem da Pinnacle nos golos %s %s %%' % ('≥' if c['op'] == '>=' else '≤', ('%.1f' % c['thr']).replace('.', ','))
     if c['f'] in ('fav', 'over'):
-        what = 'favorito com' if c['f'] == 'fav' else 'Over principal com'
+        what = 'favorito com' if c['f'] == 'fav' else 'Over 2,5 com'
         return '%s %s %s %% de probabilidade' % (what, '≥' if c['op'] == '>=' else '≤', ('%.0f' % c['thr']))
     name, start = c['f'].split('@')
     span = 'desde a abertura' if start == 'o' else 'entre 6 h e 2 h'
@@ -262,116 +304,155 @@ def describe(h):
     return '%s, %s → %s' % (h['decision'], ' e '.join(describe_cond(c) for c in h['conds']), BET_LABEL[h['bet']].format(L='(linha principal)').strip())
 
 
-def evaluate(rows, conds, bet, perm=None):
-    """Valores de ev das linhas que cumprem as condições e têm a aposta (perm: baralhação das variáveis)."""
+def evaluate(rows, conds, bet):
     vals = []
-    for i, r in enumerate(rows):
-        f = rows[perm[i]]['f'] if perm else r['f']
+    for r in rows:
         t = r['t'].get(bet)
-        if t is not None and 'hit' in t and all(holds(c, f) for c in conds):
+        if t is not None and 'hit' in t and all(holds(c, r['f']) for c in conds):
             vals.append((t['hit'], t['p']))
     return vals
 
 
-def learn(games, now, rng=None):
-    rng = rng or random.Random(20261208)
-    out = {'at': pd.iso(now), 'decisions': {}}
+def money(rows, conds, bet):
+    sel = [r['t'][bet] for r in rows if bet in r['t'] and 'units' in r['t'][bet] and all(holds(c, r['f']) for c in conds)]
+    units = [t['units'] for t in sel]
+    return {'n': len(units), 'roi': round(sum(units) / len(units), 4) if units else None,
+            'odds': round(sum(t['price'] for t in sel) / len(sel), 3) if sel else None}
+
+
+def rnd(st):
+    return {k: (round(v, 4) if isinstance(v, float) else v) for k, v in (st or {}).items()}
+
+
+def coverage_by_league(games, now):
+    """Cobertura de resultados por liga (jogos com 3 h desde o início)."""
+    cov = {}
+    for g in games:
+        k = pd.utc(g.get('kickoff'))
+        if not k or k > now - dt.timedelta(hours=3) or not g.get('league'):
+            continue
+        c = cov.setdefault(g['league'], [0, 0])
+        c[0] += 1
+        c[1] += 1 if g.get('ft') else 0
+    return {lg: {'n': n, 'res': r, 'ok': n >= COVER_N and r / n >= COVER_MIN} for lg, (n, r) in cov.items()}
+
+
+def discover(rows, decision):
+    """Todas as hipóteses (1 ou 2 condições × aposta) com n >= N_DISC e vantagem > 0, ordenadas por z."""
+    conds = conditions(rows)
+    single = [[c] for c in conds]
+    pairs = [[a, b] for i, a in enumerate(conds) for b in conds[i + 1:] if a['f'] != b['f']]
+    cand, tested = [], 0
+    for combo in single + pairs:
+        m = [all(holds(c, r['f']) for c in combo) for r in rows]
+        if sum(m) < N_DISC:
+            continue
+        for bet in BETS:
+            vals = [(r['t'][bet]['hit'], r['t'][bet]['p']) for r, ok in zip(rows, m)
+                    if ok and bet in r['t'] and 'hit' in r['t'][bet]]
+            if len(vals) < N_DISC:
+                continue
+            tested += 1
+            s_ = stats(vals)
+            if s_ and s_['mean'] > 0:
+                sig = (bet, tuple(i for i, ok in enumerate(m) if ok))        # mesmas apostas = mesma hipótese
+                h = {'conds': combo, 'bet': bet, 'decision': decision, 'disc': rnd(s_), '_sig': sig}
+                h['id'] = '%s|%s|%s' % (decision, '&'.join(c['id'] for c in combo), bet)
+                h['text'] = describe(h)
+                cand.append(h)
+    cand.sort(key=lambda h: (-h['disc']['t'], len(h['conds'])))
+    seen, uniq = set(), []
+    for h in cand:                     # duas formas de descrever os mesmos jogos contam uma vez (fica a mais simples)
+        if h['_sig'] not in seen:
+            seen.add(h['_sig'])
+            uniq.append(h)
+        h.pop('_sig')
+    return uniq, tested
+
+
+def holm(pvals):
+    order = sorted(range(len(pvals)), key=lambda i: pvals[i])
+    ok, stop = set(), False
+    for rank, i in enumerate(order):
+        if stop or pvals[i] > ALPHA / (len(pvals) - rank):
+            stop = True
+            continue
+        ok.add(i)
+    return ok
+
+
+def learn(state, games, now):
+    """Descoberta + registo + confirmação prospetiva. Devolve o resumo para a página."""
+    b = state.setdefault('brain', {})
+    reg = b.setdefault('registry', {})
+    cover = coverage_by_league(games, now)
+    good = [g for g in games if (cover.get(g.get('league')) or {}).get('ok')]
+    out = {'at': pd.iso(now), 'decisions': {},
+           'coverage': {'leagues': len(cover), 'ok': sum(1 for c in cover.values() if c['ok']),
+                        'games': sum(c['n'] for c in cover.values()), 'games_ok': sum(c['n'] for c in cover.values() if c['ok'])}}
+    b['coverage'] = {lg: c['ok'] for lg, c in cover.items()}
+    today = now.date().isoformat()
+    new_today = sum(1 for r in reg.values() if r['registered_at'][:10] == today)
     for decision in DECISIONS:
-        rows = dataset(games, decision)
+        rows = [r for r in dataset(good, decision) if pd.utc(r['kickoff']) < now]
         info = {'games': len(rows), 'status': 'a recolher', 'need': MIN_GAMES}
         out['decisions'][decision] = info
-        if len(rows) < MIN_GAMES:
+        if len(rows) >= MIN_GAMES:
+            cand, tested = discover(rows, decision)
+            info.update(status='a analisar', hypotheses=len(cand), tested=tested, top=cand[:TOP_K],
+                        baseline={b_: rnd(s_) for b_ in BETS for s_ in [stats([(r['t'][b_]['hit'], r['t'][b_]['p'])
+                                  for r in rows if b_ in r['t'] and 'hit' in r['t'][b_]])] if s_})
+            for h in cand:                                         # registo (limiares congelados)
+                if new_today >= MAX_NEW_PER_DAY or h['disc']['t'] < Z_REG:
+                    break
+                if h['id'] in reg:
+                    continue
+                reg[h['id']] = dict(h, registered_at=pd.iso(now), status='em teste')
+                new_today += 1
+        for r in reg.values():                                     # confirmação prospetiva
+            if r['decision'] != decision or r['status'] != 'em teste':
+                continue
+            after = [x for x in rows if pd.utc(x['kickoff']) > pd.utc(r['registered_at'])]
+            vals = evaluate(after, r['conds'], r['bet'])
+            r['progress'] = rnd(stats(vals)) if len(vals) >= 2 else {'n': len(vals)}
+            if len(vals) >= N_CONF:
+                vals = vals[:N_CONF]                               # amostra de tamanho fixo, avaliada uma vez
+                s_ = stats(vals)
+                r['conf'] = dict(rnd(s_), p=norm_sf(s_['t']), at=pd.iso(now))
+                r['conf_money'] = money(after, r['conds'], r['bet'])
+                r['status'] = 'avaliado'
+            elif now - pd.utc(r['registered_at']) > dt.timedelta(days=EXPIRE_DAYS):
+                r['status'] = 'expirado'
+    # Holm sobre TODAS as registadas (as que ainda não foram avaliadas contam com p = 1): a família é tudo o que
+    # alguma vez foi posto à prova, por isso registar mais hipóteses torna a confirmação mais exigente.
+    allr = list(reg.values())
+    passed = holm([r['conf']['p'] if r.get('conf') else 1.0 for r in allr])
+    evaluated = [r for r in allr if r.get('conf')]
+    for i, r in enumerate(allr):
+        if not r.get('conf') or r['status'] == 'despromovido':
             continue
-        cut = int(len(rows) * DISC_SHARE)
-        disc, hold = rows[:cut], rows[cut:]
-        conds = conditions(disc)
-        single = [[c] for c in conds]
-        pairs = [[a, b] for i, a in enumerate(conds) for b in conds[i + 1:] if a['f'] != b['f']]
-        cand = []
-        masks = {}
-        for combo in single + pairs:
-            key = tuple(c['id'] for c in combo)
-            m = [all(holds(c, r['f']) for c in combo) for r in disc]
-            if sum(m) < N_DISC:
-                continue
-            masks[key] = m
-            for bet in BETS:
-                vals = [(r['t'][bet]['hit'], r['t'][bet]['p']) for r, ok in zip(disc, m)
-                        if ok and bet in r['t'] and 'hit' in r['t'][bet]]
-                s = stats(vals) if len(vals) >= N_DISC else None
-                if s and s['mean'] > 0:
-                    cand.append({'conds': combo, 'bet': bet, 'decision': decision, 'disc': s})
-        cand.sort(key=lambda h: -h['disc']['t'])
-        top = cand[:TOP_K]
-        for h in top:
-            h['hold'] = stats(evaluate(hold, h['conds'], h['bet'])) or {'n': len(evaluate(hold, h['conds'], h['bet'])), 'mean': None, 't': None}
-            h['p'] = norm_sf(h['hold']['t']) if h['hold'].get('t') is not None and h['hold']['n'] >= N_HOLD else 1.0
-            sel = [r['t'][h['bet']] for r in hold if h['bet'] in r['t'] and 'units' in r['t'][h['bet']]
-                   and all(holds(c, r['f']) for c in h['conds'])]
-            units = [t['units'] for t in sel]
-            evs = [t['ev'] for t in sel if t.get('ev') is not None]
-            h['hold_units'] = {'n': len(units), 'roi': round(sum(units) / len(units), 4) if units else None,
-                               'odds': round(sum(t['price'] for t in sel) / len(sel), 3) if sel else None,
-                               'clv': round(sum(evs) / len(evs), 4) if evs else None}
-        # Holm entre as TOP_K
-        order = sorted(range(len(top)), key=lambda i: top[i]['p'])
-        holm_ok, stop = set(), False
-        for rank, i in enumerate(order):
-            if stop or top[i]['p'] > ALPHA / (len(top) - rank):
-                stop = True
-                continue
-            holm_ok.add(i)
-        # permutação: máximo do t na confirmação, com as variáveis baralhadas entre jogos
-        obs = [h['hold']['t'] if h['hold'].get('t') is not None and h['hold']['n'] >= N_HOLD else -99 for h in top]
-        max_null = []
-        idx = list(range(len(hold)))
-        for _ in range(N_PERM if top else 0):
-            rng.shuffle(idx)
-            best = -99
-            for h in top:
-                s = stats(evaluate(hold, h['conds'], h['bet'], perm=idx))
-                if s and s['n'] >= N_HOLD:
-                    best = max(best, s['t'])
-            max_null.append(best)
-        for i, h in enumerate(top):
-            h['perm_p'] = round((1 + sum(1 for x in max_null if x >= obs[i])) / (1 + len(max_null)), 4) if max_null else 1.0
-            h['confirmed'] = i in holm_ok and h['perm_p'] < ALPHA and (h['hold'].get('mean') or 0) > 0
-            h['id'] = '%s|%s|%s' % (decision, '&'.join(c['id'] for c in h['conds']), h['bet'])
-            h['text'] = describe(h)
-            for part in ('disc', 'hold'):
-                for k in ('mean', 't', 'hit', 'imp'):
-                    if h[part].get(k) is not None:
-                        h[part][k] = round(h[part][k], 4)
-        info.update(status='a analisar', discovery=len(disc), holdout=len(hold), hypotheses=len(cand),
-                    tested=len(masks) * len(BETS), top=top,
-                    baseline={b: s_ for b in BETS for s_ in [stats([(r['t'][b]['hit'], r['t'][b]['p']) for r in rows
-                                                                    if b in r['t'] and 'hit' in r['t'][b]])] if s_})
+        r['status'] = 'confirmado' if i in passed and r['conf']['mean'] > 0 else 'rejeitado'
+    out['registry'] = {'em_teste': sum(1 for r in reg.values() if r['status'] == 'em teste'), 'avaliados': len(evaluated),
+                       'confirmados': sum(1 for r in reg.values() if r['status'] == 'confirmado')}
     return out
 
 
 # ------------------------------------------------------------------------------------------ ao vivo
 
 def active(state):
-    """Padrões confirmados e não despromovidos (congelados no momento da confirmação)."""
-    b = state.setdefault('brain', {})
-    reg = b.setdefault('registry', {})
-    for d in (b.get('learned') or {}).get('decisions', {}).values():
-        for h in d.get('top') or []:
-            if h.get('confirmed') and h['id'] not in reg:
-                reg[h['id']] = {'id': h['id'], 'decision': h['decision'], 'conds': h['conds'], 'bet': h['bet'],
-                                'text': h['text'], 'confirmed_at': b['learned']['at'], 'hold': h['hold'],
-                                'perm_p': h['perm_p'], 'status': 'ativo'}
-    return [r for r in reg.values() if r['status'] == 'ativo']
+    """Padrões confirmados (prospetivamente) e não despromovidos."""
+    return [r for r in state.setdefault('brain', {}).setdefault('registry', {}).values() if r['status'] == 'confirmado']
 
 
 def decide(state, now, log=print):
     b = state.setdefault('brain', {})
     picks = b.setdefault('picks', {})
     pats = active(state)
+    cover = b.get('coverage') or {}
     new = []
     for ev in state.get('events', {}).values():
         kickoff = pd.utc(ev.get('starts'))
-        if not kickoff:
+        if not kickoff or not pats or not cover.get(ev.get('league')):
             continue
         mins = (kickoff - now).total_seconds() / 60
         first = pd.utc(ev.get('first_seen'))
@@ -394,7 +475,7 @@ def decide(state, now, log=print):
                               'league': ev.get('league'), 'kickoff': pd.iso(kickoff), 'decided_at': pd.iso(now),
                               'decision': decision, 'key': key, 'bet': p['bet'], 'odds': odds, 'pattern': p['id'],
                               'text': p['text'], 'fair_now': round(fair(card, key, cfg['at']) or 0, 4),
-                              'hold': p.get('hold'), 'ev_close': None, 'units': None, 'hit': None, 'telegram': 'pendente'}
+                              'hold': p.get('conf'), 'ev_close': None, 'units': None, 'hit': None, 'telegram': 'pendente'}
                 new.append(picks[pid])
     if new:
         log('cérebro: %d apostas novas' % len(new))
@@ -418,13 +499,15 @@ def settle_forward(state):
             p['units'] = mkt.settle(p['key'], p['odds'], g['ft'][0], g['ft'][1])
             p['hit'] = None if p['units'] == 0 else int(p['units'] > 0)
     for r in b.get('registry', {}).values():
+        if r['status'] not in ('confirmado', 'despromovido'):
+            continue
         mine = [p for p in b.get('picks', {}).values() if p['pattern'] == r['id']]
         hv = [(p['hit'], p['fair_now']) for p in mine if p.get('hit') is not None]
         evs = [p['ev_close'] for p in mine if p['ev_close'] is not None]
         s_ = stats(hv)
         r['forward'] = {'n': len(hv), 'hit': round(s_['hit'], 4) if s_ else None, 'imp': round(s_['imp'], 4) if s_ else None,
                         'z': round(s_['t'], 3) if s_ else None, 'clv': round(sum(evs) / len(evs), 4) if evs else None}
-        if r['status'] == 'ativo' and len(hv) >= FWD_MIN and s_ and s_['t'] <= FWD_DEMOTE:
+        if r['status'] == 'confirmado' and len(hv) >= FWD_MIN and s_ and s_['t'] <= FWD_DEMOTE:
             r['status'] = 'despromovido'
             r['demoted_at'] = pd.iso(pd.utc(max(p['decided_at'] for p in b['picks'].values() if p['pattern'] == r['id'])))
 
@@ -440,7 +523,7 @@ def step(state, now, history_games, log=print, every_min=60):
             if k not in seen:
                 seen.add(k)
                 merged.append(g)
-        b['learned'] = learn(merged, now)
+        b['learned'] = learn(state, merged, now)
         log('cérebro: ' + ', '.join('%s %d jogos (%s)' % (d, x['games'], x['status']) for d, x in b['learned']['decisions'].items()))
     decide(state, now, log)
     settle_forward(state)
@@ -463,7 +546,7 @@ def message(p):
         '',
         '➡️ <b>%s</b> — Pinnacle agora %s' % (esc(bet), ('%.2f' % p['odds']).replace('.', ',')),
         'Padrão confirmado: %s' % esc(p['text']),
-        'Acerto na confirmação: %s (a Pinnacle dava %s)' % (
+        'Acerto na confirmação (jogos depois do registo): %s; a Pinnacle dá agora %s' % (
             ('%.0f %%' % (100 * (p.get('hold') or {}).get('hit', 0))), ('%.0f %%' % (100 * (p.get('fair_now') or 0)))),
         '',
         '<i>Só vale com odd igual ou melhor que esta. Medido depois contra o fecho da Pinnacle.</i>'])
@@ -489,16 +572,15 @@ def public(state):
     b = state.get('brain', {})
     learned = b.get('learned') or {}
     picks = sorted(b.get('picks', {}).values(), key=lambda p: p['kickoff'], reverse=True)
-    done = [p for p in picks if p.get('ev_close') is not None]
     settled = [p for p in picks if p.get('units') is not None]
     hv = stats([(p['hit'], p['fair_now']) for p in picks if p.get('hit') is not None])
-    return {'at': learned.get('at'), 'decisions': learned.get('decisions', {}),
-            'registry': sorted(b.get('registry', {}).values(), key=lambda r: r['confirmed_at'], reverse=True),
+    reg = sorted(b.get('registry', {}).values(), key=lambda r: r['registered_at'], reverse=True)
+    return {'at': learned.get('at'), 'decisions': learned.get('decisions', {}), 'coverage': learned.get('coverage'),
+            'summary': learned.get('registry'), 'registry': reg[:200],
             'picks': picks[:100],
-            'follow': {'picks': len(picks), 'clv_n': len(done),
-                       'clv': round(sum(p['ev_close'] for p in done) / len(done), 4) if done else None,
-                       'settled': len(settled), 'units': round(sum(p['units'] for p in settled), 3),
+            'follow': {'picks': len(picks), 'settled': len(settled), 'units': round(sum(p['units'] for p in settled), 3),
                        'roi': round(sum(p['units'] for p in settled) / len(settled), 4) if settled else None,
                        'hit': round(hv['hit'], 4) if hv else None, 'imp': round(hv['imp'], 4) if hv else None},
-            'method': {'min_games': MIN_GAMES, 'disc_share': DISC_SHARE, 'top_k': TOP_K, 'alpha': ALPHA,
-                       'n_perm': N_PERM, 'n_disc': N_DISC, 'n_hold': N_HOLD, 'fwd_min': FWD_MIN}}
+            'method': {'min_games': MIN_GAMES, 'n_disc': N_DISC, 'z_reg': Z_REG, 'max_new_per_day': MAX_NEW_PER_DAY,
+                       'n_conf': N_CONF, 'alpha': ALPHA, 'cover_min': COVER_MIN, 'fwd_min': FWD_MIN,
+                       'expire_days': EXPIRE_DAYS}}

@@ -165,14 +165,18 @@
 <div class="view" id="v-pensador" hidden>
   <section id="brain">
     <h2>Cérebro dos drops</h2>
-    <p class="sub">Procura padrões nos movimentos da Pinnacle (golos, 1X2, handicap, golos por equipa), vistos 6 h ou 2 h antes do jogo, que <b>acertam mais</b> num mercado — mesmo que o sinal venha de outro. Um acerto só conta se for <b>maior do que a probabilidade que a Pinnacle já dava</b> a essa aposta (sem margem): acertar 75 % num Over 1,5 que a Pinnacle dava a 78 % não é vantagem. Descobre nos jogos mais antigos, confirma nos mais recentes (Holm + permutação, 5 %) e despromove ao vivo depois de 30 apostas sem acerto acima do implícito. Só os confirmados vão para o Telegram.</p>
+    <p class="sub">Procura padrões nos movimentos da Pinnacle (golos, 1X2, handicap, golos por equipa), vistos 6 h ou 2 h antes do jogo, que <b>acertam mais</b> num mercado — mesmo que o sinal venha de outro. Um acerto só conta se for <b>maior do que a probabilidade que a Pinnacle já dava</b> a essa aposta (sem margem): acertar 75 % num Over 1,5 que a Pinnacle dava a 78 % não é vantagem. Só aprende e aposta em ligas com resultados fiáveis (≥ 70 % liquidados). As melhores hipóteses ficam <b>registadas com data</b> e só são confirmadas com os <b>80 jogos seguintes</b> (nunca com jogos que serviram para as escolher), com Holm a 5 % sobre tudo o que já foi registado. Ao vivo, 30 apostas sem acerto acima do implícito = despromovido. Só os confirmados vão para o Telegram.</p>
     <div class="kpis" id="br-kpis" style="margin-top:0"></div>
-    <h3 class="sub2">Padrões confirmados</h3>
-    <div class="panel"><table><thead><tr><th>Estado</th><th>Padrão</th><th>Confirmação</th><th>Permutação</th><th>Ao vivo</th></tr></thead><tbody id="br-reg"></tbody></table></div>
-    <h3 class="sub2">Melhores candidatos agora</h3>
-    <div class="panel"><table><thead><tr><th>Padrão</th><th>Descoberta</th><th>Confirmação</th><th>Holm / perm.</th><th>Odd média · lucro (confirmação)</th></tr></thead><tbody id="br-top"></tbody></table></div>
+    <h3 class="sub2">Confirmados (geram apostas)</h3>
+    <div class="panel"><table><thead><tr><th>Padrão</th><th>Confirmação (jogos depois do registo)</th><th>Ao vivo</th><th>Estado</th></tr></thead><tbody id="br-conf"></tbody></table></div>
+    <h3 class="sub2">Em teste (registados, à espera de 80 jogos novos)</h3>
+    <div class="panel"><table><thead><tr><th>Registo</th><th>Padrão</th><th>Descoberta</th><th>Desde o registo</th></tr></thead><tbody id="br-test"></tbody></table></div>
+    <h3 class="sub2">Melhores na descoberta agora</h3>
+    <div class="panel"><table><thead><tr><th>Padrão</th><th>Descoberta</th><th>z</th></tr></thead><tbody id="br-top"></tbody></table></div>
     <h3 class="sub2">Apostas do cérebro</h3>
     <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Aposta</th><th>Pinnacle dava</th><th>Resultado</th><th>Telegram</th></tr></thead><tbody id="br-picks"></tbody></table></div>
+    <h3 class="sub2">Avaliados e rejeitados</h3>
+    <div class="panel"><table><thead><tr><th>Padrão</th><th>Confirmação</th><th>p</th></tr></thead><tbody id="br-rej"></tbody></table></div>
   </section>
   <section id="thinker">
     <h2>Pensador simples (só linhas de golos, já não envia)</h2>
@@ -232,7 +236,7 @@
       <li><b>Histórico (OddsPapi):</b> até 150 jogos por dia já terminados, escolhidos por sorteio fixo. Queda = 1 − odd de fecho / odd em vigor no início da janela.</li>
       <li><b>Resultados:</b> BSD primeiro (grátis, só com nomes iguais, hora compatível e um único candidato); o que faltar, OddsPapi dentro da quota.</li>
       <li><b>Regras:</b> R1 Under cai ≥ 8 % → Over 2.5; R2 quedas nos dois sentidos → Over 2.5; R3 Over 2.5/3.5 cai 5–8 % → esse Over; RC combinada; B0 controlo (25 % dos jogos por sorteio).</li>
-      <li><b>Cérebro:</b> hipóteses (uma ou duas condições × 15 apostas, incluindo Over/Under 1,5/2,5/3,5 × 6 h/2 h) julgadas pelo acerto acima da probabilidade implícita da Pinnacle (teste binomial); descoberta 60 % / confirmação 40 % por ordem de data, Holm e permutação a 5 %, despromoção ao vivo.</li>
+      <li><b>Cérebro:</b> hipóteses (uma ou duas condições × 15 apostas, incluindo Over/Under 1,5/2,5/3,5 × 6 h/2 h), só em ligas com ≥ 70 % de resultados; probabilidade implícita pelo método de potência; vantagem = acerto − implícito (teste binomial). Registo com data e confirmação só com os 80 jogos seguintes, Holm a 5 % sobre tudo o que foi registado; despromoção ao vivo.</li>
       <li><b>Pensador simples:</b> 144 padrões nas linhas de golos; só aprende com jogos anteriores ao dia; cada escolha fica gravada antes do envio e é liquidada depois.</li>
       <li>Nada disto está validado. Rentabilidade não demonstrada.</li>
     </ul>
@@ -531,26 +535,35 @@
   }
   function st(x) { return x && x.n ? x.n + ' jogos · acerto <b>' + pct(x.hit, 0) + '</b> (Pinnacle ' + pct(x.imp, 0) + ')' : '—'; }
   function renderBrain(B) {
-    var D = B.decisions || {}, F = B.follow || {}, reg = B.registry || [];
+    var D = B.decisions || {}, F = B.follow || {}, reg = B.registry || [], C = B.coverage || {}, S = B.summary || {};
     var dk = function (k) { var d = D[k] || {}; return kpi('Decisão ' + k, (d.games || 0) + ' jogos', d.status === 'a analisar' ? (d.tested || 0) + ' hipóteses testadas' : 'a recolher (precisa ' + (d.need || 60) + ')'); };
-    document.getElementById('br-kpis').innerHTML = dk('6h') + dk('2h') +
-      kpi('Padrões ativos', reg.filter(function (r) { return r.status === 'ativo'; }).length, reg.filter(function (r) { return r.status !== 'ativo'; }).length + ' despromovidos') +
+    document.getElementById('br-kpis').innerHTML =
+      kpi('Ligas com resultados', (C.ok || 0) + ' de ' + (C.leagues || 0), (C.games_ok || 0) + ' de ' + (C.games || 0) + ' jogos usados') +
+      dk('6h') + dk('2h') +
+      kpi('Registados', (S.em_teste || 0) + ' em teste', (S.avaliados || 0) + ' avaliados · ' + (S.confirmados || 0) + ' confirmados') +
       kpi('Seguir o cérebro', F.hit != null ? pct(F.hit, 0) + ' acerto' : '—', (F.picks || 0) + ' apostas' + (F.hit != null ? ' · Pinnacle ' + pct(F.imp, 0) : '') + (F.settled ? ' · lucro ' + spct(F.roi) : ''));
-    document.getElementById('br-reg').innerHTML = reg.map(function (r) {
+    var by = function (st_) { return reg.filter(function (r) { return st_.indexOf(r.status) >= 0; }); };
+    document.getElementById('br-conf').innerHTML = by(['confirmado', 'despromovido']).map(function (r) {
       var fw = r.forward || {};
-      return '<tr><td>' + (r.status === 'ativo' ? '<span class="chip o">ativo</span>' : '<span class="chip">despromovido</span>') + '</td><td>' + esc(r.text) + '</td><td>' + st(r.hold) + '</td><td>' + num(r.perm_p, 3) + '</td><td>' + (fw.n ? fw.n + ' apostas · acerto ' + pct(fw.hit, 0) + ' (Pinnacle ' + pct(fw.imp, 0) + ')' : '—') + '</td></tr>';
-    }).join('') || '<tr><td colspan="5" class="empty">Nenhum padrão confirmado. É o esperado no início: a confirmação só aceita o que sobrevive a jogos que não serviram para o escolher.</td></tr>';
+      return '<tr><td>' + esc(r.text) + '</td><td>' + st(r.conf) + '<br><span class="muted">p = ' + num(r.conf && r.conf.p, 4) + '</span></td><td>' + (fw.n ? fw.n + ' apostas · acerto ' + pct(fw.hit, 0) + ' (Pinnacle ' + pct(fw.imp, 0) + ')' : '—') + '</td><td>' + (r.status === 'confirmado' ? '<span class="chip o">ativo</span>' : '<span class="chip">despromovido</span>') + '</td></tr>';
+    }).join('') || '<tr><td colspan="4" class="empty">Nenhum confirmado ainda.</td></tr>';
+    document.getElementById('br-test').innerHTML = by(['em teste']).map(function (r) {
+      var g = r.progress || {};
+      return '<tr><td>' + when(r.registered_at) + '</td><td>' + esc(r.text) + '</td><td>' + st(r.disc) + '</td><td>' + (g.n || 0) + '/80' + (g.hit != null ? ' · acerto ' + pct(g.hit, 0) + ' (Pinnacle ' + pct(g.imp, 0) + ')' : '') + '</td></tr>';
+    }).join('') || '<tr><td colspan="4" class="empty">Nada registado ainda (precisa de 60 jogos com resultado em ligas fiáveis e z ≥ 2 na descoberta).</td></tr>';
     var top = [];
     Object.keys(D).forEach(function (k) { (D[k].top || []).forEach(function (h) { top.push(h); }); });
-    top.sort(function (a, b) { return (a.p || 1) - (b.p || 1); });
+    top.sort(function (a, b) { return b.disc.t - a.disc.t; });
     document.getElementById('br-top').innerHTML = top.slice(0, 15).map(function (h) {
-      var u = h.hold_units || {};
-      return '<tr><td>' + (h.confirmed ? '<span class="chip o">confirmado</span> ' : '') + esc(h.text) + '</td><td>' + st(h.disc) + '</td><td>' + st(h.hold) + '</td><td>' + num(h.p, 3) + ' / ' + num(h.perm_p, 3) + '</td><td>' + (u.n ? num(u.odds) + ' · ' + spct(u.roi) : '—') + '</td></tr>';
-    }).join('') || '<tr><td colspan="5" class="empty">Ainda sem jogos suficientes com os momentos de decisão acompanhados.</td></tr>';
+      return '<tr><td>' + esc(h.text) + '</td><td>' + st(h.disc) + '</td><td>' + num(h.disc.t) + '</td></tr>';
+    }).join('') || '<tr><td colspan="3" class="empty">Ainda sem jogos suficientes.</td></tr>';
     document.getElementById('br-picks').innerHTML = (B.picks || []).map(function (p) {
       var res = p.units == null ? '<span class="muted">por liquidar</span>' : p.hit == null ? 'devolvida' : (p.hit ? '<b class="pos">✓ acertou</b>' : '<b class="neg">✗ falhou</b>');
-      return '<tr><td>' + when(p.kickoff) + '</td><td><b>' + esc(p.home) + '</b> – <b>' + esc(p.away) + '</b><br><span class="muted">' + esc(p.league) + '</span></td><td>' + esc(betText(p.bet, p.key)) + ' @ ' + num(p.odds) + '<br><span class="muted">' + esc(p.decision) + '</span></td><td class="' + cls(p.ev_close) + '">' + (p.ev_close == null ? '—' : spct(p.ev_close)) + '</td><td>' + res + '</td><td>' + esc(p.telegram) + '</td></tr>';
+      return '<tr><td>' + when(p.kickoff) + '</td><td><b>' + esc(p.home) + '</b> – <b>' + esc(p.away) + '</b><br><span class="muted">' + esc(p.league) + '</span></td><td>' + esc(betText(p.bet, p.key)) + ' @ ' + num(p.odds) + '<br><span class="muted">' + esc(p.decision) + '</span></td><td>' + pct(p.fair_now, 0) + '</td><td>' + res + '</td><td>' + esc(p.telegram) + '</td></tr>';
     }).join('') || '<tr><td colspan="6" class="empty">Ainda sem apostas.</td></tr>';
+    document.getElementById('br-rej').innerHTML = by(['rejeitado', 'expirado']).map(function (r) {
+      return '<tr><td>' + esc(r.text) + '</td><td>' + (r.conf ? st(r.conf) : 'expirou') + '</td><td>' + (r.conf ? num(r.conf.p, 4) : '—') + '</td></tr>';
+    }).join('') || '<tr><td colspan="3" class="empty">Nenhum.</td></tr>';
     var n = document.getElementById('n-pensador'); if (n) n.textContent = (B.picks || []).length;
   }
 

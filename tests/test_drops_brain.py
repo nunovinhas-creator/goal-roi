@@ -28,41 +28,83 @@ def game(i, planted, rng):
     for side, k in (('over', 0), ('under', 1)):
         lines.append({'line': 2.5, 'side': side, 'open': odds(p0)[k], 'p6': odds(p6)[k], 'p2': odds(p2)[k],
                       'close': odds(pc)[k], 'drop': 0, 'd6': 0, 'd2': 0})
-    kick = NOW - dt.timedelta(days=30) + dt.timedelta(hours=3 * i)
+    kick = NOW - dt.timedelta(days=60) + dt.timedelta(hours=1.2 * i)
     hg, ag = (2, 1) if rng.random() < p_true else (1, 0)
-    return {'fixtureId': 'g%d' % i, 'status': 'ok', 'home': 'H%d' % i, 'away': 'A%d' % i,
+    return {'fixtureId': 'g%d' % i, 'status': 'ok', 'home': 'H%d' % i, 'away': 'A%d' % i, 'league': 'Liga',
             'kickoff': kick.isoformat().replace('+00:00', 'Z'), 'lines': lines, 'goals': hg + ag, 'ft': [hg, ag]}
 
 
+def run_two_phases(games):
+    """Aprende a meio (registo) e no fim (confirmação só com jogos posteriores ao registo)."""
+    st = {}
+    mid = NOW - dt.timedelta(days=60) + dt.timedelta(hours=1.2 * len(games) * 0.5)
+    br.learn(st, games, mid)
+    out = br.learn(st, games, NOW + dt.timedelta(days=1))
+    return st, out
+
+
 class Brain(unittest.TestCase):
-    def test_finds_planted_pattern(self):
-        rng = random.Random(1)
-        games = [game(i, True, rng) for i in range(1000)]
-        L = br.learn(games, NOW)
-        d = L['decisions']['2h']
-        conf = [h for h in d['top'] if h['confirmed']]
+    def test_finds_planted_pattern_prospectively(self):
+        st, out = run_two_phases([game(i, True, random.Random(i)) for i in range(1200)])
+        conf = [r for r in st['brain']['registry'].values() if r['status'] == 'confirmado']
         self.assertTrue(conf)
-        self.assertEqual(conf[0]['bet'], 'o25_over')
-        self.assertGreater(conf[0]['hold']['hit'], conf[0]['hold']['imp'])
-        self.assertIn('tot@p6:alto', conf[0]['id'])
-        self.assertIn('Over', conf[0]['text'])
+        self.assertTrue(any(r['bet'] == 'o25_over' for r in conf))
+        r = next(r for r in conf if r['bet'] == 'o25_over')
+        self.assertEqual(r['conf']['n'], br.N_CONF)
+        self.assertGreater(r['conf']['hit'], r['conf']['imp'])
+        for x in conf:      # a confirmação nunca usa jogos anteriores ao registo
+            self.assertGreater(x['conf']['at'], x['registered_at'])
 
     def test_noise_confirms_nothing(self):
         rng = random.Random(2)
-        games = [game(i, False, rng) for i in range(400)]
-        d = br.learn(games, NOW)['decisions']['2h']
-        self.assertEqual([h['id'] for h in d['top'] if h['confirmed']], [])
+        st, out = run_two_phases([game(i, False, rng) for i in range(1200)])
+        self.assertEqual([r['id'] for r in st['brain']['registry'].values() if r['status'] == 'confirmado'], [])
+
+    def test_registration_limited_per_day(self):
+        rng = random.Random(4)
+        st = {}
+        br.learn(st, [game(i, True, rng) for i in range(1200)], NOW + dt.timedelta(days=1))
+        self.assertLessEqual(len(st['brain']['registry']), br.MAX_NEW_PER_DAY)
 
     def test_too_few_games_waits(self):
         rng = random.Random(3)
-        d = br.learn([game(i, True, rng) for i in range(30)], NOW)['decisions']['2h']
-        self.assertEqual(d['status'], 'a recolher')
+        out = br.learn({}, [game(i, True, rng) for i in range(30)], NOW + dt.timedelta(days=1))
+        self.assertEqual(out['decisions']['2h']['status'], 'a recolher')
 
-    def test_fair_probability_removes_margin(self):
+    def test_leagues_without_results_are_left_out(self):
+        rng = random.Random(5)
+        gs = [game(i, True, rng) for i in range(100)]
+        for i, g in enumerate(gs[:50]):
+            g['league'] = 'Sem resultados'
+            if i % 4:
+                g['ft'] = None
+        cov = br.coverage_by_league(gs, NOW + dt.timedelta(days=1))
+        self.assertFalse(cov['Sem resultados']['ok'])
+        self.assertTrue(cov['Liga']['ok'])
+        out = br.learn({}, gs, NOW + dt.timedelta(days=1))
+        self.assertEqual(out['decisions']['2h']['games'], 50)
+
+    def test_power_devig(self):
         card = {'tot|2.5|over': {'c': 1.9}, 'tot|2.5|under': {'c': 1.9}}
-        self.assertAlmostEqual(br.fair(card, 'tot|2.5|over', 'c'), 0.5)
-        card = {'ml|home': {'c': 2.0}, 'ml|draw': {'c': 4.0}, 'ml|away': {'c': 4.0}}
-        self.assertAlmostEqual(br.fair(card, 'ml|home', 'c'), 0.5)
+        self.assertAlmostEqual(br.fair(card, 'tot|2.5|over', 'c'), 0.5, places=6)
+        fav, dog = br.devig_power([1.30, 3.60])
+        self.assertAlmostEqual(fav + dog, 1, places=6)
+        mult = (1 / 1.30) / (1 / 1.30 + 1 / 3.60)
+        self.assertGreater(fav, mult)          # o azarão leva mais margem do que na normalização simples
+
+    def test_movement_type(self):
+        c = {'tot|2.5|over': {'o': 2.0, 'p6': 1.9, 'p2': 1.8, 'c': 1.8}, 'tot|2.5|under': {'o': 1.85, 'p6': 1.95, 'p2': 2.05, 'c': 2.05}}
+        f, _ = br.features(c, 48, '2h')
+        self.assertEqual(f['tipo_tot'], 1)                   # mesma linha, só o preço
+        self.assertGreater(f['o25@o'], 0)
+        c2 = dict(c, **{'tot|3|over': {'o': 2.6, 'p6': 2.0, 'p2': 1.95, 'c': 1.95}, 'tot|3|under': {'o': 1.5, 'p6': 1.85, 'p2': 1.9, 'c': 1.9}})
+        c2['tot|2.5|over'] = {'o': 2.0, 'p6': 1.6, 'p2': 1.5, 'c': 1.5}
+        c2['tot|2.5|under'] = {'o': 1.85, 'p6': 2.4, 'p2': 2.6, 'c': 2.6}
+        f2, _ = br.features(c2, 48, '2h')
+        self.assertEqual(f2['linha_tot'], 0.5)
+        self.assertIn(f2['tipo_tot'], (2, 3))
+
+
 
 
 class Live(unittest.TestCase):
@@ -75,8 +117,10 @@ class Live(unittest.TestCase):
                      'tot|2.5|under': [[ts(30), 1.85], [ts(6.5), 1.85], [ts(2.2), 2.05]]}}
         reg = {'2h|tot@p6:alto|tot_over': {'id': '2h|tot@p6:alto|tot_over', 'decision': '2h', 'bet': 'o25_over',
                                             'conds': [{'id': 'tot@p6:alto', 'f': 'tot@p6', 'op': '>=', 'thr': 2.0}],
-                                            'text': 'x', 'confirmed_at': 'y', 'status': 'ativo'}}
-        return {'events': {'77': ev}, 'games': {}, 'brain': {'registry': reg, 'learned': {'decisions': {}}}}
+                                            'text': 'x', 'registered_at': 'y', 'status': 'confirmado',
+                                            'conf': {'n': 40, 'hit': 0.7, 'imp': 0.55}}}
+        ev['league'] = 'Liga'
+        return {'events': {'77': ev}, 'games': {}, 'brain': {'registry': reg, 'coverage': {'Liga': True}}}
 
     def test_decides_once_and_measures_clv_then_demotes(self):
         st = self.state()
@@ -86,6 +130,9 @@ class Live(unittest.TestCase):
         self.assertEqual(br.decide(st, NOW + dt.timedelta(minutes=5), log=lambda *a: None), [])
         self.assertIn('Over 2,5', br.message(new[0]))
         self.assertIn('Acerto na confirmação', br.message(new[0]))
+        st2 = self.state()
+        st2['brain']['coverage'] = {'Liga': False}                     # liga sem resultados fiáveis: não aposta
+        self.assertEqual(br.decide(st2, NOW, log=lambda *a: None), [])
         st['games']['77'] = {'fixtureId': 'pinnapi-77', 'source': 'pinnapi', 'coverage_h': 30, 'ft': [2, 1],
                              'mk': {'tot|2.5|over': {'o': 2.0, 'p6': 2.0, 'p2': 1.8, 'c': 1.70},
                                     'tot|2.5|under': {'o': 1.85, 'p6': 1.85, 'p2': 2.05, 'c': 2.20}}}
