@@ -728,6 +728,9 @@ def wanted(g):
     return any(r != 'B0' for r in g.get('rules') or {}) or in_sample(g['fixtureId'])
 
 
+HL_HIST_PER_RUN, HL_HIST_FLOOR = 12, 40
+
+
 def liquidar(state, now, *, bsd=None, llm=None, other=None, hl=None, log=print, deadline=None):
     """Liquidação (grátis): resultados do ao vivo (só leitura), BSD dos jogos devidos pela escada, LLM."""
     import settlement as st
@@ -735,10 +738,13 @@ def liquidar(state, now, *, bsd=None, llm=None, other=None, hl=None, log=print, 
         if g.get('status') == 'ok' and g.get('goals') is None and g.get('near_ev'):
             g['score_wanted'] = g.get('score_wanted') or 'cerebro'
     other = other or {}
-    # Highlightly (quota partilhada com o ao vivo pelo cabeçalho de pedidos restantes): só ligas principais com resultado
-    # em falta e só depois de a BSD já ter tentado pelo menos uma vez
-    hl_only = lambda g: st.top_league(g) and g.get('settle_tries', 0) >= 1
+    # Highlightly (quota diária do fornecedor, partilhada com o ao vivo): só depois de a BSD ter tentado; primeiro as ligas
+    # principais, depois os jogos com regra, depois os restantes com resultado pedido. No máximo HL_HIST_PER_RUN pedidos
+    # por hora e pára quando restarem HL_HIST_FLOOR pedidos no dia (ficam para o ao vivo).
+    hl_only = lambda g: g.get('settle_tries', 0) >= 1
+    prio = lambda g: (not st.top_league(g), not any(r != 'B0' for r in g.get('rules') or {}))
     return st.settle_pass(state, now, bsd=bsd, llm=llm, hl=hl, hl_only=hl_only,
+                          hl_opts={'max_per_run': HL_HIST_PER_RUN, 'min_remaining': HL_HIST_FLOOR, 'priority': prio},
                           other_games=list((other.get('games') or {}).values()),
                           other_label='ao vivo', other_state=other, log=log, deadline=deadline)
 

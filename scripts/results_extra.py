@@ -178,7 +178,8 @@ def hl_queries(game):
     return out
 
 
-def settle_hl(state, hl, now, aliases, log=print, only=None):
+def settle_hl(state, hl, now, aliases, log=print, only=None, max_per_run=HL_MAX_PER_RUN, min_remaining=HL_MIN_REMAINING,
+              priority=None):
     if hl is None:
         return 0
     last = pd.utc(state.get('hl_last'))
@@ -187,17 +188,19 @@ def settle_hl(state, hl, now, aliases, log=print, only=None):
     pending = sorted((g for g in state['games'].values() if g.get('goals') is None and g.get('score_wanted')
                       and g.get('hl_tries', 0) < HL_TRIES and not g.get('ft_conflict')
                       and (only is None or only(g))), key=lambda g: g.get('kickoff') or '', reverse=True)
+    if priority is not None:                      # ordem estável: primeiro a prioridade, depois o mais recente
+        pending.sort(key=priority)
     if not pending:
         return 0
     state['hl_last'] = pd.iso(now)
     used, n = 0, 0
     for g in pending:
-        if used >= HL_MAX_PER_RUN or (hl.remaining is not None and hl.remaining < HL_MIN_REMAINING):
+        if used >= max_per_run or (hl.remaining is not None and hl.remaining < min_remaining):
             break
         g['hl_tries'] = g.get('hl_tries', 0) + 1
         events = []
         for q in hl_queries(g):
-            if used >= HL_MAX_PER_RUN:
+            if used >= max_per_run:
                 break
             try:
                 events = hl.by_home(g['kickoff'][:10], q)
