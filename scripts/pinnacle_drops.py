@@ -60,6 +60,8 @@ SWEEP_BANDS = ((3, 5), (5, 8), (8, 12), (12, 100))
 SWEEP_CELLS = len(SWEEP_LINES) * 2 * len(SWEEP_WINDOWS) * len(SWEEP_BANDS)
 CALIBRATION_BINS = ((0, .4), (.4, .5), (.5, .6), (.6, .7), (.7, 1.01))
 REANALYSE_MAX = 400
+SOFT_BOOK = '1xbet'                      # casa onde o Nuno aposta: mesmas fichas, para medir o atraso face à Pinnacle
+HIST_BOOKS = 'pinnacle,' + SOFT_BOOK    # um só pedido /historical-odds (grátis) traz as duas casas
 BUCKETS = [('< 4 %', 0, 4), ('4–6 %', 4, 6), ('6–8 %', 6, 8), ('8–10 %', 8, 10), ('≥ 10 %', 10, 1e9)]
 
 
@@ -199,10 +201,11 @@ def mk_catalog(markets):
     return out
 
 
-def analyse_mk(history, catalog, kickoff, ah_flip=False):
-    """Ficha {chave: {'o','p6','p2','c'}} com a série completa da Pinnacle (abertura 24 h, 6 h, 2 h, fecho)."""
+def analyse_mk(history, catalog, kickoff, ah_flip=False, book='pinnacle'):
+    """Ficha {chave: {'o','p6','p2','c'}} com a série completa da casa (abertura 24 h, 6 h, 2 h, fecho).
+    book='pinnacle' por omissão; SOFT_BOOK ('1xbet') dá a mesma ficha para a casa onde o Nuno aposta."""
     card = {}
-    for mid, market in pinnacle_markets(history).items():
+    for mid, market in book_markets(history, book).items():
         meta = catalog.get(str(mid))
         if not meta:
             continue
@@ -272,12 +275,16 @@ def settle_ah_orientation(state, log=print):
     return ah
 
 
-def pinnacle_markets(history):
+def book_markets(history, book='pinnacle'):
     books = (history or {}).get('bookmakers') or {}
     for slug in sorted(books):
-        if slug == 'pinnacle' or slug.startswith('pinnacle'):
+        if slug == book or slug.startswith(book):
             return books[slug].get('markets') or {}
     return {}
+
+
+def pinnacle_markets(history):
+    return book_markets(history, 'pinnacle')
 
 
 def series(outcome):
@@ -832,8 +839,9 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
     catalog = state['catalog'] or {}
     mkc = state.get('mk_catalog') or {}
     ah = state.get('ah_orientation') or {}
-    card_of = lambda hist, kickoff: {k: v for k, v in analyse_mk(hist, mkc, kickoff, ah.get('flip', False)).items()
-                                     if not (ah.get('decided') and not ah.get('use') and k.startswith('ah|'))}
+    card_of = lambda hist, kickoff, book='pinnacle': {
+        k: v for k, v in analyse_mk(hist, mkc, kickoff, ah.get('flip', False), book).items()
+        if not (ah.get('decided') and not ah.get('use') and k.startswith('ah|'))}
 
     # 1) dias novos primeiro (ontem para trás), depois o arquivo até backfill_from
     yesterday = (now - dt.timedelta(days=1)).date()
@@ -866,7 +874,7 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
             base = {'fixtureId': fid, 'day': day.isoformat(), 'kickoff': iso(kickoff) if kickoff else None, 'home': f.get('participant1Name'),
                     'away': f.get('participant2Name'), 'league': f.get('tournamentName'), 'country': f.get('categoryName')}
             try:
-                hist = client.get('historical-odds', fixtureId=fid, bookmakers='pinnacle')
+                hist = client.get('historical-odds', fixtureId=fid, bookmakers=HIST_BOOKS)
             except ApiError as e:
                 if e.status == 429:
                     complete = False
@@ -880,7 +888,11 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
                 continue
             fired, signals = rules(a)
             g = dict(base, status='ok', lines=a['lines'], rules=fired, signals=signals, goals=None, mk=card_of(hist, kickoff),
-                     added_at=iso(now))
+                     added_at=iso(now), x1_tried=bool(mkc))
+            if mkc:
+                x1 = card_of(hist, kickoff, SOFT_BOOK)
+                if x1:
+                    g['x1'] = x1
             g['score_wanted'] = wanted(g)
             state['games'][fid] = g
         if complete and fixtures:          # um dia sem jogos aceites volta a ser tentado (pode ser formato inesperado)
@@ -888,13 +900,13 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
 
     # 1b) jogos analisados antes das janelas de 6 h e 2 h: voltar a ler o histórico (grátis)
     old = [g for g in state['games'].values() if g.get('status') == 'ok' and g.get('lines')
-           and ('d6' not in g['lines'][0] or ('mk' not in g and mkc))]
+           and ('d6' not in g['lines'][0] or ('mk' not in g and mkc) or (mkc and not g.get('x1_tried')))]
     old.sort(key=lambda g: g.get('kickoff') or '', reverse=True)
     for g in old[:REANALYSE_MAX]:
         if time.monotonic() > deadline:
             break
         try:
-            hist = client.get('historical-odds', fixtureId=g['fixtureId'], bookmakers='pinnacle')
+            hist = client.get('historical-odds', fixtureId=g['fixtureId'], bookmakers=HIST_BOOKS)
         except ApiError:
             break
         a = analyse(hist, catalog, utc(g['kickoff']))
@@ -903,6 +915,10 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
             g['rules'], g['signals'] = rules(a)
         if mkc:
             g['mk'] = card_of(hist, utc(g['kickoff']))
+            x1 = card_of(hist, utc(g['kickoff']), SOFT_BOOK)
+            if x1:
+                g['x1'] = x1
+            g['x1_tried'] = True
     settle_ah_orientation(state, log)
 
     for g in state['games'].values():     # a amostra de controlo pode ter mudado de versão: recalcular o que falta liquidar
