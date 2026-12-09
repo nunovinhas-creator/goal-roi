@@ -134,6 +134,9 @@ def features(card, cov, decision):
             f[fid] = round((b - a) * 100, 3) if a is not None and b is not None else None
     fh, fa = fair(card, 'ml|home', at), fair(card, 'ml|away', at)
     f['fav'] = round(max(fh, fa) * 100, 2) if fh and fa else None
+    m_over = keys.get('tot_over')
+    po, pu = (price(card, m_over, at), price(card, mkt.opposite(m_over), at)) if m_over else (None, None)
+    f['margem'] = round((1 / po + 1 / pu - 1) * 100, 2) if po and pu else None     # ligas pequenas têm margens maiores
     f['over'] = round(fair(card, keys['tot_over'], at) * 100, 2) if keys.get('tot_over') and fair(card, keys['tot_over'], at) else None
     for fam in ('tot', 'ah'):
         prefix, sides = FAMILIES[fam]
@@ -198,7 +201,7 @@ def conditions(rows):
             out += [{'id': name + ':sobe', 'f': name, 'op': '>', 'thr': 0.0},
                     {'id': name + ':desce', 'f': name, 'op': '<', 'thr': 0.0}]
             continue
-        lo, hi = (quantile(xs, 1 / 3), quantile(xs, 2 / 3)) if name in ('fav', 'over') else (quantile(xs, 0.2), quantile(xs, 0.8))
+        lo, hi = (quantile(xs, 1 / 3), quantile(xs, 2 / 3)) if name in ('fav', 'over', 'margem') else (quantile(xs, 0.2), quantile(xs, 0.8))
         if hi is not None and hi > lo:
             out += [{'id': name + ':alto', 'f': name, 'op': '>=', 'thr': round(hi, 3)},
                     {'id': name + ':baixo', 'f': name, 'op': '<=', 'thr': round(lo, 3)}]
@@ -228,6 +231,8 @@ def norm_sf(t):
 def describe_cond(c):
     if c['f'].startswith('linha_'):
         return 'linha principal de %s %s' % ('golos' if c['f'] == 'linha_tot' else 'handicap', 'sobe' if c['op'] == '>' else 'desce')
+    if c['f'] == 'margem':
+        return 'margem da Pinnacle nos golos %s %s %%' % ('≥' if c['op'] == '>=' else '≤', ('%.1f' % c['thr']).replace('.', ','))
     if c['f'] in ('fav', 'over'):
         what = 'favorito com' if c['f'] == 'fav' else 'Over principal com'
         return '%s %s %s %% de probabilidade' % (what, '≥' if c['op'] == '>=' else '≤', ('%.0f' % c['thr']))
@@ -238,7 +243,7 @@ def describe_cond(c):
 
 
 def describe(h):
-    return '%s, %s → %s' % (h['decision'], ' e '.join(describe_cond(c) for c in h['conds']), BET_LABEL[h['bet']].format(L='').strip())
+    return '%s, %s → %s' % (h['decision'], ' e '.join(describe_cond(c) for c in h['conds']), BET_LABEL[h['bet']].format(L='(linha principal)').strip())
 
 
 def evaluate(rows, conds, bet, perm=None):

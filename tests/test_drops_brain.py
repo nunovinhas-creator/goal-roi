@@ -99,3 +99,12 @@ class Live(unittest.TestCase):
         br.settle_forward(st)
         self.assertEqual(reg['status'], 'despromovido')
         self.assertEqual(br.active(st), [])
+
+
+class Labels(unittest.TestCase):
+    def test_margin_feature_and_bet_label(self):
+        card = {'tot|2.5|over': {'o': 2.0, 'p6': 2.0, 'p2': 1.9, 'c': 1.9}, 'tot|2.5|under': {'o': 1.8, 'p6': 1.8, 'p2': 1.9, 'c': 1.9}}
+        f, _ = br.features(card, 48, '2h')
+        self.assertAlmostEqual(f['margem'], 5.26, places=2)
+        h = {'decision': '2h', 'bet': 'tta_under', 'conds': [{'id': 'margem:baixo', 'f': 'margem', 'op': '<=', 'thr': 3.2}]}
+        self.assertEqual(br.describe(h), '2h, margem da Pinnacle nos golos ≤ 3,2 % → Fora Under (linha principal) golos')
