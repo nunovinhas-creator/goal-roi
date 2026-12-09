@@ -236,6 +236,7 @@ def upcoming(state, now):
         if not moves:
             continue
         moves.sort(key=lambda m: -m['max'])
+        rules_now = rules_preview(ev, now, kickoff)
         ml = {s: (card.get('ml|' + s) or {}).get('c') for s in ('home', 'draw', 'away')}
         tl = mkt.main_line(card, 'tot', ('over', 'under'))
         out.append({'event_id': ev['event_id'], 'home': ev['home'], 'away': ev['away'], 'league': ev['league'],
@@ -243,9 +244,28 @@ def upcoming(state, now):
                     'moves': moves[:UPCOMING_MAX_MOVES], 'ml': ml,
                     'total': {'line': tl, 'over': (card.get('tot|%s|over' % tl) or {}).get('c'),
                               'under': (card.get('tot|%s|under' % tl) or {}).get('c')} if tl else None,
-                    'picks': picks.get(str(ev['event_id']), [])})
+                    'picks': picks.get(str(ev['event_id']), []), 'rules_now': rules_now})
     out.sort(key=lambda e: e['kickoff'])
     return out[:UPCOMING_MAX_EVENTS]
+
+
+def rules_preview(ev, now, kickoff):
+    """Regras R1/R2/R3/RC com as odds de agora, como se o jogo começasse já (só indicação: decide o preço antes do início).
+    'counts' = o jogo vai estar acompanhado >= 20 h no início, por isso a regra pode contar."""
+    if not ev.get('lines'):
+        return None
+    lines = lines_of(ev, now + dt.timedelta(seconds=1))
+    if not lines:
+        return None
+    a = {'lines': lines,
+         'close_o25': next((x['close'] for x in lines if x['side'] == 'over' and x['line'] == 2.5), None),
+         'close_o35': next((x['close'] for x in lines if x['side'] == 'over' and x['line'] == 3.5), None)}
+    fired, _ = pd.rules(a)
+    fired = {k: v for k, v in fired.items() if k != 'B0'}
+    if not fired:
+        return None
+    return {'rules': {k: {'line': v['line'], 'odds': v['odds']} for k, v in sorted(fired.items())},
+            'counts': coverage_h(ev, kickoff) >= MIN_COVERAGE_H['drop']}
 
 
 def drop_category(r):
