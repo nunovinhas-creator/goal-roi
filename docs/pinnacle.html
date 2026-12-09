@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="pt-PT">
+<html lang="pt-PT" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drops Pinnacle</title>
 <link rel="stylesheet" href="dashboard.css">
-<script>try { var t = localStorage.getItem('goal-roi-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<!-- Esta página é sempre em modo escuro (pedido do Nuno, 09/12/2026). -->
 <style>
   body { max-width: 1180px; margin: 0 auto; padding: clamp(14px, 3vw, 32px); }
   .back { display: inline-block; margin-bottom: 14px; font-size: .9rem; }
@@ -86,6 +86,7 @@
   nav.tabsbar a.on { background: var(--mark); color: #fff; border-color: var(--mark); }
   nav.tabsbar a.on .n { background: rgba(255,255,255,.22); color: #fff; }
   .view[hidden] { display: none; }
+  .view > * { min-width: 0; }      /* evita que uma tabela larga estique a secção para fora da página */
   .filters { display: grid; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-top: 14px; }
   .frow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .frow > span { font-size: .74rem; font-weight: 700; color: var(--mut); text-transform: uppercase; letter-spacing: .05em; min-width: 118px; }
@@ -120,6 +121,12 @@
   .legend dd b { color: var(--ink); }
   .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
   h3.sub2 { margin: 20px 0 8px; font-size: 1rem; }
+  /* modo escuro: texto escuro sobre os fundos claros de destaque */
+  :root[data-theme="dark"] .tabs button[aria-pressed="true"], :root[data-theme="dark"] .frow button[aria-pressed="true"],
+  :root[data-theme="dark"] nav.tabsbar a.on, :root[data-theme="dark"] .badge, :root[data-theme="dark"] .dp.l4 { color: #101729; }
+  :root[data-theme="dark"] nav.tabsbar a.on .n { background: rgba(16,23,41,.18); color: #101729; }
+  :root[data-theme="dark"] nav.tabsbar { background: rgba(16,23,41,.88); }
+  :root[data-theme="dark"] .head { border: 1px solid var(--line); }
   @media (max-width: 640px) {
     .filters { gap: 6px; padding: 10px; }
     .frow { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
