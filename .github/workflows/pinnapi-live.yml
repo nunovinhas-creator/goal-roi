@@ -51,18 +51,17 @@ jobs:
           git add pinnapi.json pinnapi_estado.json
           git commit -qm "pinnapi: $(date -u +%FT%TZ)"
           git push -f origin HEAD:refs/heads/pinnapi-dados
-      # O cron do histórico (pinnacle-drops) falha muitas vezes neste repositório: se não correu há mais de 11 h, pede-o.
-      - name: Garantir o histórico Pinnacle duas vezes por dia
+      # Histórico completo (OddsPapi) se não correu há mais de 11 h; senão, liquidação de hora a hora (~1 min).
+      # scripts/pinnacle_dispatch.py nunca pede com outra execução à espera (o GitHub cancelaria a que estava à espera).
+      - name: Histórico Pinnacle e liquidação de hora a hora
         if: always() && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pinnacle-drops.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at // ""' || true)
-          age=999999
-          if [ -n "$last" ]; then age=$(( $(date -u +%s) - $(date -u -d "$last" +%s) )); fi
-          if [ "$age" -gt 39600 ]; then
-            echo "histórico há $((age/3600)) h: a pedir"
-            gh workflow run pinnacle-drops.yml --ref main --repo "$GITHUB_REPOSITORY" || true
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pinnacle-drops.yml/runs?per_page=30" | python3 scripts/pinnacle_dispatch.py || echo none)
+          echo "pinnacle-drops: $mode"
+          if [ "$mode" = "full" ] || [ "$mode" = "settle" ]; then
+            gh workflow run pinnacle-drops.yml --ref main --repo "$GITHUB_REPOSITORY" -f mode="$mode" || true
           fi
       # Cadeia (como na recolha do ScanGoal): espera e pede a execução seguinte. Uma execução nova que chegue entretanto
       # fica à espera no mesmo grupo de concorrência; nunca há duas a correr ao mesmo tempo.

@@ -137,6 +137,7 @@
   <a href="#pensador" data-v="pensador">Pensador<span class="n" id="n-pensador">·</span></a>
   <a href="#testes" data-v="testes">Regras e testes</a>
   <a href="#jogos" data-v="jogos">Jogos analisados</a>
+  <a href="#liquidacao" data-v="liquidacao">Liquidação<span class="n" id="n-liquidacao">·</span></a>
   <a href="#estado" data-v="estado">Estado e método</a>
 </nav>
 
@@ -223,6 +224,17 @@
   </section>
 </div>
 
+<!-- 4b. LIQUIDAÇÃO -->
+<div class="view" id="v-liquidacao" hidden>
+  <section>
+    <h2>Liquidação dos resultados</h2>
+    <p class="sub">Ligas principais (lista fixa de 09/12): Liga Portugal e Liga Portugal 2, Premier League, Championship, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Brasileirão. Tempo contado desde que o jogo entra no estado. Tentativas por jogo: no fim do jogo e depois a +1, 2, 4, 8, 16, 24, 48, 72 h e 7 dias.</p>
+    <div id="liq-blocks"></div>
+    <h2>Ligas principais por liquidar há mais de 12 h</h2>
+    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Horas</th><th>Motivo</th><th>Fonte</th></tr></thead><tbody id="liq-late"></tbody></table></div>
+  </section>
+</div>
+
 <!-- 5. ESTADO E MÉTODO -->
 <div class="view" id="v-estado" hidden>
   <section>
@@ -234,7 +246,7 @@
     <ul>
       <li><b>Ao vivo (pinnapi):</b> de 20 em 20 minutos fotografa todos os mercados do jogo inteiro (1X2, handicap asiático até ±2, totais 0,5–5,5, golos por equipa) dos jogos das próximas 26 h. Uma queda só conta numa janela que foi acompanhada desde o início.</li>
       <li><b>Histórico (OddsPapi):</b> até 150 jogos por dia já terminados, escolhidos por sorteio fixo. Queda = 1 − odd de fecho / odd em vigor no início da janela.</li>
-      <li><b>Resultados:</b> BSD primeiro (grátis, só com nomes iguais, hora compatível e um único candidato); o que faltar, OddsPapi dentro da quota.</li>
+      <li><b>Resultados:</b> tentativas por jogo (fim do jogo, +1, 2, 4, 8, 16, 24, 48, 72 h, 7 dias). BSD (nomes iguais ou formas do mesmo nome, hora compatível; vários candidatos só se tiverem todos o mesmo resultado), Highlightly no ao vivo, LLM só para confirmar candidatos; cada lado lê os resultados do outro e, se divergirem, o jogo sai para revisão. OddsPapi /scores só para o que ficar 24 h sem resultado. Histórico liquidado de hora a hora.</li>
       <li><b>Regras:</b> R1 Under cai ≥ 8 % → Over 2.5; R2 quedas nos dois sentidos → Over 2.5; R3 Over 2.5/3.5 cai 5–8 % → esse Over; RC combinada; B0 controlo (25 % dos jogos por sorteio).</li>
       <li><b>Cérebro:</b> hipóteses (uma ou duas condições × 15 apostas, incluindo Over/Under 1,5/2,5/3,5 × 6 h/2 h), só em ligas com ≥ 70 % de resultados; probabilidade implícita pelo método de potência; vantagem = acerto − implícito (teste binomial). Registo com data e confirmação só com os 80 jogos seguintes, Holm a 5 % sobre tudo o que foi registado; despromoção ao vivo.</li>
       <li><b>Pensador simples:</b> 144 padrões nas linhas de golos; só aprende com jogos anteriores ao dia; cada escolha fica gravada antes do envio e é liquidada depois.</li>
@@ -300,7 +312,7 @@
     }
     var over = g.goals >= 3;
     return '<b>' + g.ft[0] + '–' + g.ft[1] + '</b> <span class="chip ' + (over ? 'o' : 'u') + '">' + (over ? 'Over' : 'Under') + ' 2.5</span>' +
-      (g.ft_source ? '<br><span class="muted" style="font-size:.75rem">' + esc((g.ft_source === 'bsd' ? 'BSD' : g.ft_source === 'highlightly' ? 'Highlightly' : 'OddsPapi') + (g.ft_match === 'aproximada' ? ' · nome aproximado' : '')) + '</span>' : '');
+      (g.ft_source ? '<br><span class="muted" style="font-size:.75rem">' + esc((g.ft_source === 'bsd' ? 'BSD' : g.ft_source === 'highlightly' ? 'Highlightly' : 'OddsPapi') + (g.ft_match === 'aproximada' ? ' · nome aproximado' : g.ft_match === 'llm' ? ' · confirmado pelo LLM' : String(g.ft_match || '').indexOf('outro:') === 0 ? ' · via ' + g.ft_match.slice(6) : '')) + '</span>' : '');
   }
 
 
@@ -351,9 +363,42 @@
 
 
 
+  // ---------------------------------------------------------------- liquidação
+  var LIQ = {};
+  var MOT = {liquidado: 'liquidados', a_espera: 'à espera da 1.ª tentativa', sem_candidato: 'fonte sem o jogo', candidato_por_confirmar: 'candidato por confirmar', conflito: 'conflito entre fontes', sem_resultado: 'escada esgotada'};
+  function liqBlock(title, b) {
+    if (!b) return '';
+    var a = b.ate || {}, k = function (h) { var x = a[h] || {}; return kpi('Até ' + h.replace('h', ' h'), pct(x.pct, 0), (x.liquidados || 0) + ' de ' + (x.base || 0) + ' jogos com hora de entrada', x.pct); };
+    var m = b.motivos || {};
+    var mot = Object.keys(m).sort(function (x, y) { return m[y] - m[x]; }).map(function (x) { return '<span class="chip">' + esc(MOT[x] || x) + ': ' + m[x] + '</span>'; }).join(' ');
+    var f = b.fontes || {};
+    var src = Object.keys(f).sort(function (x, y) { return f[y] - f[x]; }).map(function (x) { return esc(x) + ' ' + f[x]; }).join(' · ');
+    return '<h3>' + esc(title) + ' — ' + (b.liquidados || 0) + ' de ' + (b.jogos || 0) + ' liquidados (' + pct(b.jogos ? b.liquidados / b.jogos : null, 0) + ')</h3>' +
+      '<div class="kpis">' + k('6h') + k('24h') + k('72h') + '</div><p class="sub">' + mot + '</p>' + (src ? '<p class="sub">Fontes: ' + src + '</p>' : '');
+  }
+  function renderLiq() {
+    var html = '';
+    [['hist', 'Histórico (OddsPapi)'], ['live', 'Ao vivo (pinnapi)']].forEach(function (p) {
+      var S = LIQ[p[0]];
+      if (!S) return;
+      html += liqBlock(p[1] + ' · ligas principais', S.top) + liqBlock(p[1] + ' · restantes ligas', S.resto);
+    });
+    document.getElementById('liq-blocks').innerHTML = html || '<p class="empty">Ainda sem dados de liquidação.</p>';
+    var late = [], seen = {};
+    ['hist', 'live'].forEach(function (k) { ((LIQ[k] || {}).top_atrasados || []).forEach(function (g) {
+      var key = (g.home + '|' + g.away + '|' + String(g.kickoff).slice(0, 10)).toLowerCase();
+      if (!seen[key]) { seen[key] = 1; late.push(g); }
+    }); });
+    document.getElementById('n-liquidacao').textContent = late.length;
+    document.getElementById('liq-late').innerHTML = late.map(function (g) {
+      return '<tr><td>' + when(g.kickoff) + '</td><td><b>' + esc(g.home) + '</b> – <b>' + esc(g.away) + '</b><br><span class="muted">' + esc(g.league) + '</span></td><td>' + num(g.horas, 0) +
+        '</td><td>' + esc(MOT[g.motivo] || g.motivo) + '</td><td class="muted" style="font-size:.75rem">' + esc((g.perto || []).join(' · ') || '—') + '</td></tr>';
+    }).join('') || '<tr><td colspan="5" class="empty">Nenhum jogo das ligas principais atrasado.</td></tr>';
+  }
+
   // ---------------------------------------------------------------- separadores
   function show(v) {
-    var ok = ['proximos', 'pensador', 'testes', 'jogos', 'estado'];
+    var ok = ['proximos', 'pensador', 'testes', 'jogos', 'liquidacao', 'estado'];
     if (ok.indexOf(v) < 0) v = 'proximos';
     ok.forEach(function (k) { document.getElementById('v-' + k).hidden = k !== v; });
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-v') === v); });
@@ -491,6 +536,7 @@
   fetch(LIVE + '?t=' + Date.now(), {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (L) {
     var c = L.counts || {}, q = L.quota || {};
     UP = L.upcoming || [];
+    if (L.settlement) { LIQ.live = L.settlement; renderLiq(); }
     PD = pdGames(((L.drops_api || {}).rows) || []);
     PDAT = (L.drops_api || {}).at;
     renderUp();
@@ -570,6 +616,7 @@
   // ---------------------------------------------------------------- histórico OddsPapi
   fetch(SRC + '?t=' + Date.now(), {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (R) {
     var c = R.counts || {}, q = R.quota || {};
+    if (R.settlement) { LIQ.hist = R.settlement; renderLiq(); }
     statusParts.hist = '<span>Histórico: <b>' + when(R.generated_at_utc) + '</b></span><span>' + (c.with_pinnacle_totals || 0) + ' jogos, ' + (c.settled || 0) + ' com resultado</span>';
     status();
     document.getElementById('kpis').innerHTML =

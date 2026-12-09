@@ -1,9 +1,18 @@
 name: Drops Pinnacle — teste das regras de quedas
+run-name: ${{ inputs.mode == 'settle' && 'Liquidação Pinnacle' || 'Drops Pinnacle — histórico' }}
 # Separado do resto do Goal-ROI. Só lê a OddsPapi (histórico de odds da Pinnacle, grátis; fixtures e resultados com quota)
 # e a BSD (resultados, grátis).
 # Estado e relatório vão para o ramo `pinnacle-dados` (não toca em main nem em data/).
+# Dois modos: `full` (histórico + liquidação, 2×/dia) e `settle` (só liquidação, ~1 min, pedido de hora a hora pela
+# cadeia do pinnapi-live através de scripts/pinnacle_dispatch.py; nunca chama a OddsPapi).
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'full = histórico e liquidação; settle = só liquidação'
+        type: choice
+        options: [full, settle]
+        default: full
   schedule:
     - cron: '17 6,14 * * *'   # duas vezes por dia (jogos de ontem + reler o arquivo com todos os mercados)
 permissions:
@@ -25,6 +34,9 @@ jobs:
           if git fetch -q --depth 1 origin pinnacle-dados 2>/dev/null; then
             git show FETCH_HEAD:pinnacle_estado.json > "$RUNNER_TEMP/pinnacle/pinnacle_estado.json" || true
           fi
+          if git fetch -q --depth 1 origin pinnapi-dados 2>/dev/null; then   # ao vivo, só leitura (resultados e LLM)
+            git show FETCH_HEAD:pinnapi_estado.json > "$RUNNER_TEMP/pinnacle/ao_vivo.json" || true
+          fi
       - name: Histórico Pinnacle e resultados
         env:
           ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
@@ -33,7 +45,11 @@ jobs:
           MASTER_BRAIN_LLM_API_KEY: ${{ secrets.MASTER_BRAIN_LLM_API_KEY }}
           ODDSPAPI_MONTHLY_LIMIT: ${{ vars.ODDSPAPI_MONTHLY_LIMIT }}
           PINNACLE_BACKFILL_FROM: ${{ vars.PINNACLE_BACKFILL_FROM }}
-        run: python3 -u scripts/pinnacle_drops.py --state "$RUNNER_TEMP/pinnacle/pinnacle_estado.json" --out "$RUNNER_TEMP/pinnacle/pinnacle.json"
+          MODE: ${{ inputs.mode || 'full' }}
+        run: |
+          extra=""
+          if [ "$MODE" = "settle" ]; then extra="--settle-only"; fi
+          python3 -u scripts/pinnacle_drops.py --state "$RUNNER_TEMP/pinnacle/pinnacle_estado.json" --out "$RUNNER_TEMP/pinnacle/pinnacle.json" --other "$RUNNER_TEMP/pinnacle/ao_vivo.json" $extra
       - name: Publicar no ramo pinnacle-dados
         run: |
           set -e

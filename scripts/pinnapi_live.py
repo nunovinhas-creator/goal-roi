@@ -6,7 +6,9 @@ Cada execução (workflow de 20 em 20 min):
   2. a cada 85 min, /api/drops (1 pedido): as quedas que a própria pinnapi calcula, para comparação.
   3. jogos que já começaram: fecha a ficha com abertura (24 h), 6 h, 2 h e fecho, aplica as regras e o varrimento de
      scripts/pinnacle_drops.py e passa a esperar resultado.
-  4. uma vez por dia (madrugada), resultados pela BSD (grátis, correspondência estrita).
+  4. resultados (scripts/settlement.py): tentativas por jogo numa escada de tempo (fim do jogo, +1, 2, 4, 8, 16, 24, 48,
+     72 h, 7 dias); BSD estrita e aproximada, Highlightly, LLM; lê (nunca escreve) os resultados do histórico OddsPapi;
+     uma vez por dia (09:00 Lisboa) avisa no Telegram os jogos das ligas principais sem resultado há mais de 12 h.
 Limite: DAILY_CAP pedidos por dia (o plano grátis dá 100). A chave nunca é impressa nem guardada.
 
     PINNAPI_KEY=... BSD_API_KEY=... python3 scripts/pinnapi_live.py --state estado.json --out pinnapi.json
@@ -28,6 +30,7 @@ import drops_thinker as th  # noqa: E402
 import drops_brain as br  # noqa: E402
 import markets as mkt  # noqa: E402
 import results_extra as rx  # noqa: E402
+import settlement as st  # noqa: E402
 
 BASE = 'https://pinnapi.com'
 STATE_VERSION = 1
@@ -38,8 +41,6 @@ LINE_RANGE = (1.5, 4.5)
 SKIP_LEAGUE_WORDS = ('corners', 'bookings', 'cards', 'specials')
 MIN_COVERAGE_H = {'drop': 20, 'd6': 6, 'd2': 2, 'dobs': 1.5}   # só conta uma janela se a vimos desde o início dela
 # 'dobs' (exploratória): queda desde a nossa primeira fotografia (no máximo 24 h) até ao fecho, com >= 1,5 h vistas.
-BSD_EVERY_MIN = 55        # resultados: tenta a cada ~1 h enquanto houver jogos fechados sem resultado
-BSD_MAX_TRIES_DAY = 30
 
 
 class Api:
@@ -161,7 +162,7 @@ def close_finished(state, now):
                                'away': ev['away'], 'league': ev['league'], 'coverage_h': cov,
                                'lines': trim_windows(lines, cov), 'rules': fired, 'signals': signals,
                                'mk': mkt.close_card(ev, kickoff, cov, MIN_COVERAGE_H),
-                               'goals': None, 'score_wanted': True, 'obs_done': True}
+                               'goals': None, 'score_wanted': True, 'obs_done': True, 'added_at': pd.iso(now)}
         closed += 1
     return closed
 
@@ -177,18 +178,11 @@ def backfill_obs(state):
         g['obs_done'] = True
 
 
-def settle_now(state, bsd, now, hl=None, llm=None, log=print):
-    """Resultados: BSD a cada ~1 h (estrita, depois aproximada) e Highlightly como reserva para o que faltar."""
-    aliases = rx.load_aliases()
-    n = 0
-    games = [g for g in state['games'].values() if g.get('goals') is None and g.get('score_wanted')]
-    last = pd.utc(state.get('bsd_last'))
-    if bsd is not None and games and not (last and now - last < dt.timedelta(minutes=BSD_EVERY_MIN)):
-        state['bsd_last'] = pd.iso(now)
-        n += rx.settle_bsd_days(state, bsd, games, now, 'bsd_tried_live', BSD_MAX_TRIES_DAY, log)
-    n += rx.settle_hl(state, hl, now, aliases, log)
-    n += rx.settle_llm(state, llm, now, log)
-    return n
+def settle_now(state, bsd, now, hl=None, llm=None, log=print, other=None):
+    """Resultados pela escada de tentativas por jogo (settlement.py); `other` = estado do histórico, só leitura."""
+    other = other or {}
+    return st.settle_pass(state, now, bsd=bsd, hl=hl, llm=llm, other_games=list((other.get('games') or {}).values()),
+                          other_label='histórico', other_state=other, eligible=lambda g: bool(g.get('score_wanted')), log=log)
 
 
 def live_signals(state, now):
@@ -298,6 +292,7 @@ def public(state, now):
         'drops_api': pinnapi_drops(state, now),
         'games': sorted(ok.values(), key=lambda g: g['kickoff'], reverse=True)[:120],
         'errors': state.get('errors', [])[-15:],
+        'settlement': st.summary(list(games.values()), now),
         'thinker': th.public(state),
         'brain': br.public(state),
         'markets': {'closed_with_cards': sum(1 for g in ok.values() if g.get('mk')),
@@ -308,7 +303,7 @@ def public(state, now):
     }
 
 
-def run(state, api, now, *, bsd=None, hl=None, llm=None, history=(), log=print):
+def run(state, api, now, *, bsd=None, hl=None, llm=None, history=(), other=None, log=print):
     day = now.date().isoformat()
     if state['quota'].get('day') != day:
         state['quota'] = {'day': day, 'used': 0}
@@ -327,7 +322,7 @@ def run(state, api, now, *, bsd=None, hl=None, llm=None, history=(), log=print):
     closed = close_finished(state, now)
     log('fichas fechadas: %d' % closed)
     backfill_obs(state)
-    settle_now(state, bsd, now, hl=hl, llm=llm, log=log)
+    settle_now(state, bsd, now, hl=hl, llm=llm, log=log, other=other)
     th.step(state, now, history, lines_of, log=log)            # pensador simples (só para a página; já não envia)
     br.step(state, now, history, log=log)                      # cérebro: aprende, decide, mede contra o fecho
     return state
@@ -345,12 +340,13 @@ def main():
     cli.add_argument('--out', required=True)
     cli.add_argument('--history', help='pinnacle_estado.json do histórico OddsPapi (aprendizagem do pensador)')
     a = cli.parse_args()
-    history = []
+    history, other = [], {}
     if a.history:
         try:
-            history = list(json.loads(Path(a.history).read_text(encoding='utf-8')).get('games', {}).values())
+            other = json.loads(Path(a.history).read_text(encoding='utf-8'))
+            history = list(other.get('games', {}).values())
         except (OSError, ValueError):
-            history = []
+            history, other = [], {}
     key = os.environ.get('PINNAPI_KEY', '').strip()
     state = load_state(a.state)
     now = dt.datetime.now(dt.timezone.utc)
@@ -359,7 +355,7 @@ def main():
         try:
             hl_key = os.environ.get('HIGHLIGHTLY_KEY', '').strip()
             run(state, Api(key, state), now, bsd=pd.BSD(token) if token else None,
-                hl=rx.HL(hl_key) if hl_key else None, llm=llm_client(), history=history)
+                hl=rx.HL(hl_key) if hl_key else None, llm=llm_client(), history=history, other=other)
         except (RuntimeError, urllib.error.URLError, ValueError, TimeoutError) as e:
             state['errors'].append({'at': pd.iso(now), 'error': str(e)[:200].replace(key, '***')})
             print('erro: %s' % str(e)[:200].replace(key, '***'))
@@ -374,6 +370,10 @@ def main():
             br.notify(state, now, lambda text: th.send(tg_token, tg_chat, text))
         except Exception as e:                                 # um erro no Telegram nunca estraga a recolha
             state['errors'].append({'at': pd.iso(now), 'error': ('telegram: %s' % type(e).__name__)})
+        try:                                                   # jogos das ligas principais por liquidar há > 12 h
+            st.daily_alert(state, list(state['games'].values()) + history, now, lambda text: th.send(tg_token, tg_chat, text))
+        except Exception as e:
+            state['errors'].append({'at': pd.iso(now), 'error': ('aviso de liquidação: %s' % type(e).__name__)})
         save()
     Path(a.out).write_text(json.dumps(public(state, now), ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(public(state, now)['counts']))
