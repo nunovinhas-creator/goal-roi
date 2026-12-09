@@ -78,6 +78,7 @@ class Brain(unittest.TestCase):
             g['league'] = 'Sem resultados'
             if i % 4:
                 g['ft'] = None
+                g['score_wanted'] = True      # procurado e não encontrado (os nunca procurados não contam)
         cov = br.coverage_by_league(gs, NOW + dt.timedelta(days=1))
         self.assertFalse(cov['Sem resultados']['ok'])
         self.assertTrue(cov['Liga']['ok'])
