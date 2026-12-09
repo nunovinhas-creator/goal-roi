@@ -59,10 +59,15 @@ class HitMode(unittest.TestCase):
             self.assertGreater(r['conf']['hit'], r['base'])
             self.assertGreater(r['conf']['at'], r['registered_at'])
 
-    def test_noise_confirms_nothing(self):
+    def test_noise_in_movements_confirms_no_movement_only_pattern(self):
+        # sem padrão plantado, o nível da odd continua a explicar o acerto (é real: odd baixa no Over -> mais Overs);
+        # o que não pode ser confirmado é um padrão feito só de movimentos
         rng = random.Random(3)
         st, out = two_phases([game(i, False, rng) for i in range(1200)])
-        self.assertFalse([r for r in st['brain'].get('registry_hit', {}).values() if r['status'] == 'confirmado'])
+        levels = {'over', 'fav', 'margem'}
+        for r in st['brain'].get('registry_hit', {}).values():
+            if r['status'] == 'confirmado':
+                self.assertTrue(any(c['f'] in levels for c in r['conds']), r['text'])
 
     def test_edge_mode_ignores_hit_only_features(self):
         rng = random.Random(4)
@@ -109,3 +114,29 @@ class HitMode(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class AllMarkets(unittest.TestCase):
+    def test_hit_mode_covers_every_market_and_edge_is_off(self):
+        self.assertEqual(set(br.HIT_BETS), set(br.BETS))
+        self.assertFalse(br.EDGE_ACTIVE)
+        rng = random.Random(7)
+        st = {}
+        br.learn(st, [game(i, True, rng) for i in range(600)], NOW + dt.timedelta(days=1))
+        self.assertFalse(st['brain'].get('registry'))              # modo vantagem não regista nada
+        self.assertTrue(st['brain'].get('registry_hit'))
+
+    def test_planted_under_pattern_found(self):
+        # a queda do Under 3 leva a muitos golos: aparece no Over 2,5 e, do outro lado, no Under 2,5 (menos acerto)
+        rng = random.Random(8)
+        rows = br.dataset([game(i, True, rng) for i in range(800)], '2h')
+        cand, tested, base = br.discover_hit(rows, '2h')
+        self.assertTrue(any(h['bet'] == 'o25_over' and any(c['f'] in ('qu', 'qu_alta') for c in h['conds']) for h in cand))
+        for h in cand:
+            self.assertGreater(h['disc']['low'], base[h['bet']])
+            self.assertAlmostEqual(h['disc']['lift_low'], h['disc']['low'] - base[h['bet']], places=3)
+
+    def test_message_hit_any_market(self):
+        p = {'kickoff': '2026-12-20T18:00:00Z', 'home': 'A', 'away': 'B', 'league': 'L', 'bet': 'ah_home',
+             'key': 'ah|-1.5|home', 'odds': 2.1, 'text': 'x', 'hold': {'hit': 0.6, 'n': 60, 'base': 0.45}}
+        self.assertIn('Handicap casa -1,5', br.message_hit(p))

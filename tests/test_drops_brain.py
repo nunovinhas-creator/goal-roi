@@ -44,6 +44,13 @@ def run_two_phases(games):
 
 
 class Brain(unittest.TestCase):
+    def setUp(self):          # o modo vantagem está desligado em produção (09/12); aqui testa-se o mecanismo
+        self._edge = br.EDGE_ACTIVE
+        br.EDGE_ACTIVE = True
+
+    def tearDown(self):
+        br.EDGE_ACTIVE = self._edge
+
     def test_finds_planted_pattern_prospectively(self):
         st, out = run_two_phases([game(i, True, random.Random(i)) for i in range(1200)])
         conf = [r for r in st['brain']['registry'].values() if r['status'] == 'confirmado']
@@ -109,6 +116,13 @@ class Brain(unittest.TestCase):
 
 
 class Live(unittest.TestCase):
+    def setUp(self):
+        self._edge = br.EDGE_ACTIVE
+        br.EDGE_ACTIVE = True
+
+    def tearDown(self):
+        br.EDGE_ACTIVE = self._edge
+
     def state(self):
         kick = NOW + dt.timedelta(minutes=130)
         ts = lambda h: (kick - dt.timedelta(hours=h)).isoformat().replace('+00:00', 'Z')

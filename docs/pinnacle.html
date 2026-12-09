@@ -187,18 +187,18 @@
 <!-- 2. PENSADOR -->
 <div class="view" id="v-pensador" hidden>
   <section id="hitbrain">
-    <h2>Padrões de acerto nos Overs</h2>
-    <p class="sub">Procura os jogos em que o <b>Over 1,5 / 2,5 / 3,5 acerta mais</b> do que a média, olhando para o que se sabe 6 h ou 2 h antes do jogo: nível da odd, favorito, movimentos da Pinnacle e <b>quedas de preço em qualquer linha Under ou Over</b>. Não exige bater a odd. Um padrão entra se, mesmo no pior caso razoável (limite inferior a 95 %), acertar mais do que a média; fica <b>registado</b> e só é <b>confirmado</b> com os 60 jogos seguintes. Os confirmados vão para o Telegram; os em teste aparecem só aqui. Acertar mais não é ganhar dinheiro: estes jogos têm odds mais baixas.</p>
+    <h2>Padrões de acerto — se as odds mexem assim, normalmente acontece aquilo</h2>
+    <p class="sub">Procura, em <b>todos os mercados</b> (Over/Under 1,5/2,5/3,5, 1X2, handicap, golos de cada equipa), o que <b>acerta mais</b> do que a média dessa aposta depois de certos movimentos da Pinnacle, vistos 6 h ou 2 h antes do jogo — mesmo que o movimento seja noutro mercado: nível da odd, favorito, deslocações de 1X2/handicap/golos, ecos entre mercados e <b>quedas de preço em qualquer linha Under ou Over</b>. Não exige bater a odd. Ordenados por quanto o padrão sobe o acerto no pior caso. Um padrão entra se, mesmo no pior caso razoável (limite inferior a 95 %), acertar mais do que a média; fica <b>registado</b> e só é <b>confirmado</b> com os 60 jogos seguintes. Os confirmados vão para o Telegram; os em teste aparecem só aqui. Acertar mais não é ganhar dinheiro: estes jogos têm odds mais baixas.</p>
     <div class="kpis" id="hb-kpis" style="margin-top:0"></div>
     <h3 class="sub2">Jogos que encaixam (próximos e recentes)</h3>
     <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Aposta</th><th>Padrão</th><th>Acerto do padrão</th><th>Resultado</th></tr></thead><tbody id="hb-picks"></tbody></table></div>
     <h3 class="sub2">Melhores padrões agora</h3>
-    <div class="panel"><table><thead><tr><th>Padrão</th><th>Acerto</th><th>Pior caso</th><th>Média</th><th>Jogos</th><th>Odd média</th></tr></thead><tbody id="hb-top"></tbody></table></div>
+    <div class="panel"><table><thead><tr><th>Padrão</th><th>Acerto</th><th>Pior caso</th><th>Média da aposta</th><th>Jogos</th><th>Odd média</th></tr></thead><tbody id="hb-top"></tbody></table></div>
     <h3 class="sub2">Registados (confirmação com os 60 jogos seguintes)</h3>
     <div class="panel"><table><thead><tr><th>Registo</th><th>Padrão</th><th>Descoberta</th><th>Desde o registo</th><th>Estado</th></tr></thead><tbody id="hb-reg"></tbody></table></div>
   </section>
   <section id="brain">
-    <h2>Cérebro dos drops</h2>
+    <h2>Cérebro dos drops — modo vantagem (desligado a 09/12: já não regista nem aposta)</h2>
     <p class="sub">Procura padrões nos movimentos da Pinnacle (golos, 1X2, handicap, golos por equipa), vistos 6 h ou 2 h antes do jogo, que <b>acertam mais</b> num mercado — mesmo que o sinal venha de outro. Um acerto só conta se for <b>maior do que a probabilidade que a Pinnacle já dava</b> a essa aposta (sem margem): acertar 75 % num Over 1,5 que a Pinnacle dava a 78 % não é vantagem. Só aprende e aposta em ligas com resultados fiáveis (≥ 70 % liquidados). As melhores hipóteses ficam <b>registadas com data</b> e só são confirmadas com os <b>80 jogos seguintes</b> (nunca com jogos que serviram para as escolher), com Holm a 5 % sobre tudo o que já foi registado. Ao vivo, 30 apostas sem acerto acima do implícito = despromovido. Só os confirmados vão para o Telegram.</p>
     <div class="kpis" id="br-kpis" style="margin-top:0"></div>
     <h3 class="sub2">Confirmados (geram apostas)</h3>
@@ -615,7 +615,7 @@
   });
 
   // ---------------------------------------------------------------- cérebro: modo acerto
-  var HITL = {o15_over: 'Over 1,5', o25_over: 'Over 2,5', o35_over: 'Over 3,5'};
+  var HITL = {o15_over: 'Over 1,5', o15_under: 'Under 1,5', o25_over: 'Over 2,5', o25_under: 'Under 2,5', o35_over: 'Over 3,5', o35_under: 'Under 3,5'};
   function hs(x) { return x && x.n ? pct(x.hit, 0) + ' em ' + x.n + ' (média ' + pct(x.base, 0) + ')' : '—'; }
   function renderHit(H) {
     H = H || {};
@@ -628,11 +628,11 @@
     document.getElementById('hb-picks').innerHTML = (H.picks || []).slice(0, 60).map(function (p) {
       var res = p.units == null ? '<span class="muted">por liquidar</span>' : p.hit == null ? 'devolvida' : (p.hit ? '<b class="pos">✓ acertou</b>' : '<b class="neg">✗ falhou</b>');
       var lvl = p.level === 'confirmado' ? '<span class="chip o">confirmado</span>' : '<span class="chip">em teste</span>';
-      return '<tr><td>' + when(p.kickoff) + '</td><td><b>' + esc(p.home) + '</b> – <b>' + esc(p.away) + '</b><br><span class="muted">' + esc(p.league) + '</span></td><td>' + esc(HITL[p.bet] || p.bet) + ' @ ' + num(p.odds) + '<br>' + lvl + '</td><td>' + esc(p.text) + ((p.patterns || []).length > 1 ? '<br><span class="muted">+' + (p.patterns.length - 1) + ' padrões</span>' : '') + '</td><td>' + pct(p.expected, 0) + '</td><td>' + res + '</td></tr>';
+      return '<tr><td>' + when(p.kickoff) + '</td><td><b>' + esc(p.home) + '</b> – <b>' + esc(p.away) + '</b><br><span class="muted">' + esc(p.league) + '</span></td><td>' + esc(HITL[p.bet] || betText(p.bet, p.key)) + ' @ ' + num(p.odds) + '<br>' + lvl + '</td><td>' + esc(p.text) + ((p.patterns || []).length > 1 ? '<br><span class="muted">+' + (p.patterns.length - 1) + ' padrões</span>' : '') + '</td><td>' + pct(p.expected, 0) + '</td><td>' + res + '</td></tr>';
     }).join('') || '<tr><td colspan="6" class="empty">Ainda sem jogos (só 6 h ou 2 h antes do início).</td></tr>';
     var top = [];
     Object.keys(D).forEach(function (k) { (D[k].top || []).forEach(function (h) { top.push(h); }); });
-    top.sort(function (a, b) { return b.disc.low - a.disc.low; });
+    top.sort(function (a, b) { return (b.disc.lift_low || 0) - (a.disc.lift_low || 0); });
     document.getElementById('hb-top').innerHTML = top.slice(0, 20).map(function (h) {
       var d = h.disc;
       return '<tr><td>' + esc(h.text) + '</td><td><b>' + pct(d.hit, 0) + '</b></td><td>' + pct(d.low, 0) + '</td><td>' + pct(d.base, 0) + '</td><td>' + d.n + '</td><td>' + num(d.odds) + '</td></tr>';
