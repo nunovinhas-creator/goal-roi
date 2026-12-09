@@ -156,3 +156,23 @@ class Labels(unittest.TestCase):
         self.assertAlmostEqual(f['margem'], 5.26, places=2)
         h = {'decision': '2h', 'bet': 'tta_under', 'conds': [{'id': 'margem:baixo', 'f': 'margem', 'op': '<=', 'thr': 3.2}]}
         self.assertEqual(br.describe(h), '2h, margem da Pinnacle nos golos ≤ 3,2 % → Fora Under (linha principal) golos')
+
+
+class Eco(unittest.TestCase):
+    def test_isolated_early_move_confirmed_later_in_other_market(self):
+        card = {
+            # golos da casa: cai cedo (abertura -> 6 h) e fica
+            'tt|home|1.5|over': {'o': 2.20, 'p6': 1.95, 'p2': 1.95, 'c': 1.95},
+            'tt|home|1.5|under': {'o': 1.66, 'p6': 1.85, 'p2': 1.85, 'c': 1.85},
+            # handicap da casa: parado até às 6 h, cai entre 6 h e 2 h
+            'ah|-0.5|home': {'o': 2.00, 'p6': 2.00, 'p2': 1.85, 'c': 1.85},
+            'ah|-0.5|away': {'o': 1.85, 'p6': 1.85, 'p2': 2.00, 'c': 2.00},
+        }
+        f, _ = br.features(card, 48, '2h')
+        self.assertEqual(f['eco:tth>ah'], 1)
+        self.assertEqual(f['eco:ah>tth'], 0)
+        self.assertEqual(f['eco_casa'], 1)
+        f6, _ = br.features(card, 48, '6h')
+        self.assertNotIn('eco:tth>ah', f6)
+        c = {'id': 'eco:tth>ah:sobe', 'f': 'eco:tth>ah', 'op': '==', 'thr': 1, 'eco': True}
+        self.assertEqual(br.describe_cond(c), 'eco: golos da casa (Over) sobe sozinho até às 6 h e depois handicap da casa sobe entre 6 h e 2 h')

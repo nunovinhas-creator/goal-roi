@@ -7,7 +7,9 @@ potência, que respeita o enviesamento favorito/azarão): vantagem = acerto − 
 Momentos de decisão: 6 h e 2 h antes do início; só se usa o que se sabia nesse momento.
   Variáveis: variação da probabilidade (pp) nas linhas FIXAS Over 1,5/2,5/3,5 e nas linhas principais (handicap,
   1X2, golos por equipa) desde a abertura e, às 2 h, entre 6 h e 2 h; tipo de movimento nos golos (só preço, só linha,
-  linha e preço); mudança das linhas principais; níveis (favorito, Over 2,5, margem).
+  linha e preço); mudança das linhas principais; níveis (favorito, Over 2,5, margem); "ecos" — um mercado mexe
+  sozinho cedo (abertura → 6 h, >= 1 pp) e outro acompanha depois (6 h → 2 h, >= 0,7 pp, quieto antes), no mesmo
+  sentido (só às 2 h; entram como condição isolada, não em pares).
   Apostas (15): Over/Under 1,5/2,5/3,5, 1/X/2, handicap principal, golos por equipa, ao preço do momento.
 
 Disciplina (revista a 09/12/2026 depois de duas auditorias externas):
@@ -41,6 +43,13 @@ EXPIRE_DAYS = 45
 ALPHA = 0.05
 TOP_K = 25                      # mostradas na página
 COVER_MIN, COVER_N = 0.7, 5     # cobertura de resultados por liga
+# "Eco": um mercado mexe sozinho cedo (abertura → 6 h) e outro mercado acompanha mais tarde (6 h → 2 h), no mesmo
+# sentido, sem ter mexido antes. Só na decisão das 2 h.
+ECO_FAMILIES = ('tth', 'tta', 'tot', 'ah', 'ml_home', 'ml_away')
+ECO_EARLY, ECO_LATE, ECO_QUIET = 1.0, 0.7, 0.5   # pp
+# Ecos agregados por tema (há poucos ecos de cada par; juntos chegam mais depressa a amostra útil):
+ECO_GROUPS = {'casa': {'ml_home': 1, 'ah': 1, 'tth': 1, 'ml_away': -1},     # força da casa
+              'golos': {'tot': 1, 'tth': 1, 'tta': 1}}                      # mais golos
 FWD_MIN, FWD_DEMOTE = 30, 0.0
 LABEL = {'o15': 'Over 1,5', 'o25': 'Over 2,5', 'o35': 'Over 3,5', 'tot': 'Over principal', 'ah': 'handicap casa', 'ml_home': '1 (casa)', 'ml_away': '2 (fora)',
          'ml_draw': 'X (empate)', 'tth': 'Over golos casa', 'tta': 'Over golos fora'}
@@ -181,6 +190,37 @@ def features(card, cov, decision):
         f['tipo_tot'] = (2 if lt != 0 else 0) + (1 if abs(sh) >= 1.0 else 0)
     else:
         f['tipo_tot'] = None
+    if decision == '2h':
+        for x in ECO_FAMILIES:
+            for y in ECO_FAMILIES:
+                if x == y or {x, y} == {'ml_home', 'ml_away'}:
+                    continue
+                xe, ye, yl = f.get('%s@o' % x), f.get('%s@o' % y), f.get('%s@p6' % y)
+                xl = f.get('%s@p6' % x)
+                if None in (xe, ye, yl):
+                    f['eco:%s>%s' % (x, y)] = None
+                    continue
+                if (xe - (xl or 0)) >= ECO_EARLY and abs(ye - yl) < ECO_QUIET and yl >= ECO_LATE:
+                    v = 1
+                elif (xe - (xl or 0)) <= -ECO_EARLY and abs(ye - yl) < ECO_QUIET and yl <= -ECO_LATE:
+                    v = -1
+                else:
+                    v = 0
+                f['eco:%s>%s' % (x, y)] = v
+        for gname, members in ECO_GROUPS.items():
+            early, late, quiet = {}, {}, {}
+            for fam, sign in members.items():
+                e_, l_ = f.get('%s@o' % fam), f.get('%s@p6' % fam)
+                if e_ is None or l_ is None:
+                    continue
+                early[fam], late[fam] = sign * (e_ - l_), sign * l_
+            v = None if len(early) < 2 else 0
+            for d in (1, -1):
+                if any(d * early[x] >= ECO_EARLY and d * late[y] >= ECO_LATE and abs(early[y]) < ECO_QUIET
+                       for x in early for y in early if x != y):
+                    v = d
+                    break
+            f['eco_%s' % gname] = v
     o25 = fair(card, 'tot|2.5|over', at)
     f['over'] = round(o25 * 100, 2) if o25 is not None else f['over']
     return f, keys
@@ -245,6 +285,10 @@ def conditions(rows):
             out += [{'id': name + ':sobe', 'f': name, 'op': '>', 'thr': 0.0},
                     {'id': name + ':desce', 'f': name, 'op': '<', 'thr': 0.0}]
             continue
+        if name.startswith('eco'):
+            out += [{'id': '%s:%s' % (name, 'sobe' if v > 0 else 'desce'), 'f': name, 'op': '==', 'thr': v, 'eco': True}
+                    for v in (1, -1) if sum(1 for x in xs if x == v) >= N_DISC]
+            continue
         if name == 'tipo_tot':
             out += [{'id': 'tipo_tot:%d' % v, 'f': name, 'op': '==', 'thr': v} for v in (0, 1, 2, 3)
                     if sum(1 for x in xs if x == v) >= N_DISC]
@@ -284,7 +328,18 @@ TIPO = {0: 'golos sem movimento', 1: 'golos: só o preço mexeu (mesma linha)', 
         3: 'golos: linha e preço mudaram'}
 
 
+ECO_LABEL = {'tth': 'golos da casa (Over)', 'tta': 'golos de fora (Over)', 'tot': 'Over principal',
+             'ah': 'handicap da casa', 'ml_home': 'vitória da casa', 'ml_away': 'vitória de fora'}
+
+
 def describe_cond(c):
+    if c['f'] in ('eco_casa', 'eco_golos'):
+        what = {'eco_casa': ('a favor da casa', 'contra a casa'), 'eco_golos': ('para mais golos', 'para menos golos')}[c['f']]
+        return 'eco %s: um mercado mexe sozinho até às 6 h e outro acompanha entre 6 h e 2 h' % what[0 if c['thr'] > 0 else 1]
+    if c['f'].startswith('eco:'):
+        x, y = c['f'][4:].split('>')
+        verb = 'sobe' if c['thr'] > 0 else 'desce'
+        return 'eco: %s %s sozinho até às 6 h e depois %s %s entre 6 h e 2 h' % (ECO_LABEL[x], verb, ECO_LABEL[y], verb)
     if c['f'] == 'tipo_tot':
         return TIPO[int(c['thr'])] + ' desde a abertura'
     if c['f'].startswith('linha_'):
@@ -341,7 +396,8 @@ def discover(rows, decision):
     """Todas as hipóteses (1 ou 2 condições × aposta) com n >= N_DISC e vantagem > 0, ordenadas por z."""
     conds = conditions(rows)
     single = [[c] for c in conds]
-    pairs = [[a, b] for i, a in enumerate(conds) for b in conds[i + 1:] if a['f'] != b['f']]
+    plain = [c for c in conds if not c.get('eco')]            # os ecos entram sozinhos (já são uma sequência)
+    pairs = [[a, b] for i, a in enumerate(plain) for b in plain[i + 1:] if a['f'] != b['f']]
     cand, tested = [], 0
     for combo in single + pairs:
         m = [all(holds(c, r['f']) for c in combo) for r in rows]
