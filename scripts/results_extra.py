@@ -178,14 +178,15 @@ def hl_queries(game):
     return out
 
 
-def settle_hl(state, hl, now, aliases, log=print):
+def settle_hl(state, hl, now, aliases, log=print, only=None):
     if hl is None:
         return 0
     last = pd.utc(state.get('hl_last'))
     if last and now - last < dt.timedelta(minutes=HL_EVERY_MIN):
         return 0
     pending = sorted((g for g in state['games'].values() if g.get('goals') is None and g.get('score_wanted')
-                      and g.get('hl_tries', 0) < HL_TRIES), key=lambda g: g.get('kickoff') or '', reverse=True)
+                      and g.get('hl_tries', 0) < HL_TRIES and not g.get('ft_conflict')
+                      and (only is None or only(g))), key=lambda g: g.get('kickoff') or '', reverse=True)
     if not pending:
         return 0
     state['hl_last'] = pd.iso(now)

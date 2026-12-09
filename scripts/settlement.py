@@ -215,7 +215,7 @@ def adopt(state, other_games, now, label, log=print):
 # ---------------------------------------------------------------------------------------------- passagem
 
 def settle_pass(state, now, *, bsd=None, hl=None, llm=None, other_games=None, other_label='outro', other_state=None,
-                eligible=None, log=print, deadline=None):
+                eligible=None, hl_only=None, log=print, deadline=None):
     """Uma passagem: resultados do outro pipeline, BSD dos jogos devidos, Highlightly (se houver), LLM, tentativas."""
     games = list(state['games'].values())
     n, _ = adopt(state, other_games, now, other_label, log)
@@ -223,7 +223,7 @@ def settle_pass(state, now, *, bsd=None, hl=None, llm=None, other_games=None, ot
     m, attempted = settle_due_bsd(state, bsd, due, now, log, deadline)
     n += m
     if hl is not None:
-        n += rx.settle_hl(state, hl, now, rx.load_aliases(), log)
+        n += rx.settle_hl(state, hl, now, rx.load_aliases(), log, only=hl_only)
     if llm is not None:
         n += rx.settle_llm(state, llm, now, log, cap=llm_cap(other_state, now))
     for g in attempted:

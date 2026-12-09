@@ -243,3 +243,25 @@ class Dispatch(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class HistoricalHighlightly(unittest.TestCase):
+    def test_hl_only_for_top_leagues_after_a_bsd_attempt(self):
+        asked = []
+
+        class HL:
+            remaining = 50
+
+            def by_home(self, day, home):
+                asked.append(home)
+                return [{'home_team': 'Alverca', 'away_team': 'Moreirense', 'event_date': pd.iso(KICK),
+                         'home_score': 1, 'away_score': 2, 'status': 'Finished'}]
+        s = pd.load_state('/nonexistent')
+        s['games']['g1'] = game()
+        s['games']['g2'] = game('g2', home='Alpha', away='Beta', league='Liga Alef', country='Israel')
+        now = KICK + dt.timedelta(hours=26)
+        pd.settle_only(s, now, bsd=FakeBSD([]), hl=HL(), log=lambda *x: None)
+        self.assertEqual(asked, [])                              # primeiro a BSD
+        pd.settle_only(s, now + dt.timedelta(hours=1, minutes=1), bsd=FakeBSD([]), hl=HL(), log=lambda *x: None)
+        self.assertEqual(s['games']['g1']['goals'], 3)
+        self.assertNotIn('Alpha', asked)                         # fora das ligas principais não gasta Highlightly
