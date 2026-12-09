@@ -284,3 +284,30 @@ def settle_llm(state, llm, now, log=print):
             n += 1
     log('LLM: %d resultados (%d perguntas)' % (n, used))
     return n
+
+
+# ----------------------------------------------------------------------------- BSD (estrita + aproximada)
+
+def settle_bsd_days(state, bsd, games, now, tried_key, max_tries, log=print):
+    """Lê os jogos terminados da BSD (dia anterior, o próprio e o seguinte) e liquida estrita/aproximada."""
+    import urllib.error as _ue
+    aliases = load_aliases()
+    tried = state.setdefault(tried_key, {})
+    days = sorted({g['kickoff'][:10] for g in games if g.get('kickoff')}, reverse=True)
+    days = [d for d in days if tried.get(d, 0) < max_tries][:pd.BSD_MAX_DAYS_PER_RUN]
+    cache, n = {}, 0
+    for d in days:
+        day = dt.date.fromisoformat(d)
+        events = []
+        for x in (day - dt.timedelta(days=1), day, day + dt.timedelta(days=1)):
+            if x not in cache:
+                try:
+                    cache[x] = bsd.finished(x)
+                except (_ue.URLError, ValueError, TimeoutError, OSError) as e:
+                    state.setdefault('errors', []).append({'at': pd.iso(now), 'error': 'BSD %s: %s' % (x, type(e).__name__)})
+                    cache[x] = []
+            events += cache[x]
+        tried[d] = tried.get(d, 0) + 1
+        n += settle_with(state, [g for g in games if g['kickoff'][:10] == d], events, 'bsd', aliases, log)
+    log('BSD: %d resultados em %d dias' % (n, len(days)))
+    return n

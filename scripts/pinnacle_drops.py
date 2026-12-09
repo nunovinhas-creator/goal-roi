@@ -719,7 +719,8 @@ def wanted(g):
     return any(r != 'B0' for r in g.get('rules') or {}) or in_sample(g['fixtureId'])
 
 
-def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixtures, deadline, log=print, bsd=None):
+def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixtures, deadline, log=print, bsd=None,
+        llm=None):
     month = now.strftime('%Y-%m')
     if state['usage'].get('month') != month:
         state['usage'] = {'month': month, 'used': 0}
@@ -827,8 +828,16 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
             g['score_wanted'] = wanted(g)
 
     # 2) resultados pela BSD (grátis), por correspondência exata de nomes e hora
-    if bsd is not None:                    # todos os jogos (o cérebro aprende com todos), não só a amostra
-        settle_bsd(state, bsd, now, deadline, log, tried_key='bsd_tried_all', everyone=True)
+    if bsd is not None or llm is not None:  # todos os jogos (o cérebro aprende com todos), não só a amostra
+        import results_extra as rx           # estrita, aproximada e identificação pelo LLM, como ao vivo
+        pend = [g for g in state['games'].values() if g.get('status') == 'ok' and g.get('goals') is None
+                and g.get('kickoff') and utc(g['kickoff']) < now - dt.timedelta(hours=3)]
+        if bsd is not None and pend:
+            rx.settle_bsd_days(state, bsd, pend, now, 'bsd_tried_all2', 6, log)
+        for g in state['games'].values():   # o LLM só olha para jogos com score_wanted
+            if g.get('status') == 'ok' and g.get('goals') is None and g.get('near_ev'):
+                g['score_wanted'] = g.get('score_wanted') or 'cerebro'
+        rx.settle_llm(state, llm, now, log)
 
     # 3) resultados pela OddsPapi (quota): primeiro jogos com regra, depois a amostra de controlo.
     #    A quota que sobra é repartida pelos dias que faltam no mês, para não a gastar toda de uma vez.
@@ -865,7 +874,12 @@ def main():
         client = Client(key, state)
         token = os.environ.get('BSD_API_KEY', '').strip()
         try:
-            run(state, client, now, bsd=BSD(token) if token else None, limit=int(env('ODDSPAPI_MONTHLY_LIMIT', 250)), reserve=int(env('ODDSPAPI_RESERVE', 10)),
+            acc, lk = os.environ.get('CLOUDFLARE_ACCOUNT_ID', '').strip(), os.environ.get('MASTER_BRAIN_LLM_API_KEY', '').strip()
+            llm = None
+            if acc and lk:
+                import results_extra as rx
+                llm = rx.LLM(acc, lk)
+            run(state, client, now, bsd=BSD(token) if token else None, llm=llm, limit=int(env('ODDSPAPI_MONTHLY_LIMIT', 250)), reserve=int(env('ODDSPAPI_RESERVE', 10)),
                 backfill_from=dt.date.fromisoformat(env('PINNACLE_BACKFILL_FROM', '2026-11-01')),
                 max_days=int(env('PINNACLE_MAX_DAYS', 2)), max_fixtures=int(env('PINNACLE_MAX_FIXTURES', 250)),
                 deadline=time.monotonic() + 60 * float(env('PINNACLE_MINUTES', 75)))
