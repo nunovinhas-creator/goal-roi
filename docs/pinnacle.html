@@ -110,6 +110,14 @@
   .more { font-size: .76rem; color: var(--mut); }
   .badge { display: inline-block; font-size: .7rem; font-weight: 750; padding: 2px 8px; border-radius: 99px; background: var(--mark); color: #fff; }
   .badge.hint { background: var(--none-bg); color: var(--ink); border: 1px solid var(--line); }
+  .rchip { display: inline-block; font-size: .7rem; font-weight: 750; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--mark); color: var(--mark); background: transparent; }
+  .rchip.no { border-style: dashed; border-color: var(--line); color: var(--mut); }
+  .legend { font-size: .82rem; margin: 0 0 12px; }
+  .legend summary { cursor: pointer; font-weight: 700; }
+  .legend dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 8px 0 4px; }
+  .legend dt { font-weight: 750; }
+  .legend dd { margin: 0; color: var(--mut); }
+  .legend dd b { color: var(--ink); }
   .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
   h3.sub2 { margin: 20px 0 8px; font-size: 1rem; }
   @media (max-width: 640px) {
@@ -143,6 +151,18 @@
 
 <!-- 1. PRÓXIMOS JOGOS -->
 <div class="view" id="v-proximos">
+  <details class="legend" id="legend">
+    <summary>O que são as regras R1, R2, R3, RC e B0</summary>
+    <dl>
+      <dt>R1</dt><dd>Uma linha <b>Under</b> cai 8 % ou mais nas 24 h antes do jogo → aposta <b>Over 2,5</b>.</dd>
+      <dt>R2</dt><dd>Quedas <b>nos dois sentidos</b>: um Over e um Under caem 4 % ou mais → <b>Over 2,5</b>.</dd>
+      <dt>R3</dt><dd>O <b>Over 2,5 ou o Over 3,5</b> cai entre 5 % e 8 % → aposta <b>nesse Over</b> (se os dois cumprirem, o 2,5).</dd>
+      <dt>RC</dt><dd>Regra combinada: <b>R1 ou R3</b>, desde que o Over 3 não caia 4 % ou mais e nenhum Over caia mais de 10 % → <b>Over 2,5</b>.</dd>
+      <dt>B0</dt><dd>Controlo: 25 % dos jogos por sorteio fixo, sem filtro → Over 2,5. Serve para comparar: uma regra só interessa se acertar mais do que o B0.</dd>
+    </dl>
+    <p class="sub" style="margin:4px 0 0">Queda = 1 − odd agora / odd de há 24 h (Pinnacle). Fixadas a 07/12/2026; nenhuma está validada — resultados no separador <a href="#testes">Regras e testes</a>.<br>
+    Nos cartões: <span class="rchip">R3 · Over 3,5 @ 2,37</span> a regra cumpre-se com as odds de agora e o jogo vai ter 20 h ou mais de acompanhamento, por isso pode contar — confirma-se só com a última odd antes do início. <span class="rchip no">R3 não conta</span> cumpre-se agora, mas o jogo começou a ser seguido tarde e não entra no teste.</p>
+  </details>
   <div class="filters" id="filters">
     <div class="frow" data-f="market"><span>Mercado</span>
       <button data-v="all" aria-pressed="true">Todos</button><button data-v="ml">1X2</button><button data-v="ah">Handicap</button><button data-v="tot">Golos</button><button data-v="tt">Golos por equipa</button><button data-v="cards">Cartões</button><button data-v="corners">Cantos</button></div>
@@ -154,6 +174,8 @@
       <button data-v="2">2 h</button><button data-v="6">6 h</button><button data-v="12">12 h</button><button data-v="99" aria-pressed="true">24 h</button></div>
     <div class="frow" data-f="src"><span>Fonte</span>
       <button data-v="all" aria-pressed="true">Ambas</button><button data-v="own">As nossas fotografias</button><button data-v="pinnapi">Quedas pinnapi</button></div>
+    <div class="frow" data-f="rule"><span>Regra</span>
+      <button data-v="all" aria-pressed="true">Todos</button><button data-v="any">Com regra</button><button data-v="R1">R1</button><button data-v="R2">R2</button><button data-v="R3">R3</button><button data-v="RC">RC</button></div>
     <div class="frow" data-f="sort"><span>Ordenar</span>
       <button data-v="time" aria-pressed="true">Hora</button><button data-v="drop">Maior queda</button>
       <input id="q" type="search" placeholder="Procurar equipa ou liga"></div>
@@ -407,7 +429,7 @@
   show(location.hash.slice(1));
 
   // ---------------------------------------------------------------- próximos jogos
-  var F = {market: 'all', min: '5', win: 'max', soon: '99', sort: 'time', q: '', src: 'all'};
+  var F = {market: 'all', min: '5', win: 'max', soon: '99', sort: 'time', q: '', src: 'all', rule: 'all'};
   var UP = [], PD = [], PDAT = null;
   // quedas calculadas pela pinnapi: nomes de campos lidos de forma tolerante
   var pick = function (r, names) { for (var i = 0; i < names.length; i++) { if (r[names[i]] != null && r[names[i]] !== '') return r[names[i]]; } return null; };
@@ -483,7 +505,9 @@
       var mv = g.moves.filter(function (m) { return (F.market === 'all' || m.k.indexOf(F.market + '|') === 0) && (m.src === 'pinnapi' ? m.max : val(m)) >= min; });
       return {g: g, mv: mv, top: mv.reduce(function (a, m) { return Math.max(a, val(m)); }, 0)};
     }).filter(function (r) {
-      return r.mv.length && (new Date(r.g.kickoff) - Date.now()) <= hz &&
+      var rn = (r.g.rules_now || {}).rules || {};
+      var okRule = F.rule === 'all' || (F.rule === 'any' ? Object.keys(rn).length > 0 : !!rn[F.rule]);
+      return okRule && (r.mv.length || F.rule !== 'all') && (new Date(r.g.kickoff) - Date.now()) <= hz &&
         (!q || (r.g.home + ' ' + r.g.away + ' ' + r.g.league).toLowerCase().indexOf(q) >= 0);
     });
     rows.sort(F.sort === 'drop' ? function (a, b) { return b.top - a.top; } : function (a, b) { return a.g.kickoff < b.g.kickoff ? -1 : 1; });
@@ -500,12 +524,19 @@
         return '<span class="badge' + (p.level === 'aposta' ? '' : ' hint') + '">' + (p.level === 'aposta' ? 'APOSTA ' : 'indício ') +
           (p.side === 'over' ? 'Over ' : 'Under ') + line(p.line) + ' @ ' + num(p.odds) + '</span>';
       }).join(' ');
+      var RN = g.rules_now || {}, rr = RN.rules || {};
+      var rchips = ['R1', 'R2', 'R3', 'RC'].filter(function (k) { return rr[k]; }).map(function (k) {
+        var x = rr[k], tip = RN.counts ? 'Cumpre-se com as odds de agora; confirma-se com a última odd antes do início' : 'Cumpre-se agora, mas o jogo foi seguido menos de 20 h antes do início: não entra no teste';
+        return '<span class="rchip' + (RN.counts ? '' : ' no') + '" title="' + esc(tip) + '">' + k + (RN.counts ? ' · Over ' + line(x.line) + ' @ ' + num(x.odds) : ' não conta') + '</span>';
+      }).join(' ');
+      var hasPick = !!picks;
+      picks = [picks, rchips].filter(Boolean).join(' ');
       var mv = r.mv.slice(0, 6).map(function (m) {
         var d = m.src === 'pinnapi' ? m.max : val(m);
         var w = F.win === 'max' ? [['24 h', m.drop], ['6 h', m.d6], ['2 h', m.d2]].filter(function (x) { return x[1] != null; }).map(function (x) { return x[0] + ' −' + num(x[1], 1) + '%'; }).join(' · ') : '';
         return '<span class="lbl" title="' + esc(w) + '">' + esc(m.label || label(m.k)) + '</span><span class="px">' + num(m.o) + ' → <b>' + num(m.c) + '</b></span><span class="dp ' + lvlOf(d) + '">−' + num(d, 1) + '%</span>';
       }).join('');
-      return '<article class="game' + (picks ? ' picked' : '') + '"><div class="gtop"><span><span class="soon">' + soon(g.kickoff) + '</span> · ' + when(g.kickoff) + '</span><span>' + esc(g.league) + (g.src === 'pinnapi' ? ' · <span class="chip">quedas pinnapi</span>' : '') + '</span></div>' +
+      return '<article class="game' + (hasPick ? ' picked' : '') + '"><div class="gtop"><span><span class="soon">' + soon(g.kickoff) + '</span> · ' + when(g.kickoff) + '</span><span>' + esc(g.league) + (g.src === 'pinnapi' ? ' · <span class="chip">quedas pinnapi</span>' : '') + '</span></div>' +
         '<div class="teams">' + esc(g.home) + ' – ' + esc(g.away) + '</div>' + (picks ? '<div>' + picks + '</div>' : '') +
         '<div class="ctx">' + ctx.join('<span>·</span>') + '</div><div class="mv">' + mv + '</div>' +
         (r.mv.length > 6 ? '<div class="more">+ ' + (r.mv.length - 6) + ' quedas</div>' : '') + '</article>';

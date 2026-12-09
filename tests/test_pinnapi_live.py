@@ -66,6 +66,8 @@ class Live(unittest.TestCase):
         mv = {m['k']: m for m in up[0]['moves']}
         self.assertEqual(mv['tot|2.5|under']['drop'], 10.53)
         self.assertEqual(up[0]['total'], {'line': '2.5', 'over': 2.0, 'under': 1.7})
+        self.assertEqual(sorted(up[0]['rules_now']['rules']), ['R1', 'RC'])
+        self.assertTrue(up[0]['rules_now']['counts'])
         self.snap(st, api, -4, 2.00, 1.70)       # 4 h depois do início: ficha fechada
         g = st['games']['1']
         u = next(x for x in g['lines'] if x['line'] == 2.5 and x['side'] == 'under')
@@ -89,6 +91,25 @@ class Live(unittest.TestCase):
         self.assertIsNone(u['d6'])
         self.assertIsNotNone(u['d2'])
         self.assertEqual(g['rules'], {})
+
+    def test_upcoming_rules_preview_r3(self):
+        st = pl.load_state('/nonexistent')
+        api = FakeApi(st)
+        self.snap(st, api, 25, 2.00, 1.90)
+        self.snap(st, api, 3, 1.88, 1.95)        # Over 2.5 cai 6 % -> R3
+        up = pl.upcoming(st, KICK - dt.timedelta(hours=2))
+        rn = up[0]['rules_now']
+        self.assertEqual(rn['rules'], {'R3': {'line': 2.5, 'odds': 1.88}, 'RC': {'line': 2.5, 'odds': 1.88}})
+        self.assertTrue(rn['counts'])
+
+    def test_upcoming_rules_preview_short_coverage_does_not_count(self):
+        st = pl.load_state('/nonexistent')
+        api = FakeApi(st)
+        self.snap(st, api, 6, 2.00, 1.90)
+        self.snap(st, api, 3, 1.88, 1.95)
+        up = pl.upcoming(st, KICK - dt.timedelta(hours=2))
+        self.assertIn('R3', up[0]['rules_now']['rules'])
+        self.assertFalse(up[0]['rules_now']['counts'])
 
     def test_drops_endpoint_once_per_hour_and_daily_cap(self):
         st = pl.load_state('/nonexistent')
