@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 import drops_brain as br     # noqa: E402
+import markets as mkt         # noqa: E402
 
 NOW = dt.datetime(2026, 12, 20, 12, 0, tzinfo=dt.timezone.utc)
 
@@ -118,7 +119,7 @@ if __name__ == '__main__':
 
 class AllMarkets(unittest.TestCase):
     def test_hit_mode_covers_every_market_and_edge_is_off(self):
-        self.assertEqual(set(br.HIT_BETS), set(br.BETS))
+        self.assertEqual(set(br.HIT_BETS), set(br.BETS) | set(br.EXTRA_BETS))
         self.assertFalse(br.EDGE_ACTIVE)
         rng = random.Random(7)
         st = {}
@@ -162,3 +163,43 @@ class DailyOverride(unittest.TestCase):
         finally:
             br.HIT_MAX_NEW_BY_DAY.clear()
             br.HIT_MAX_NEW_BY_DAY.update(old)
+
+
+class MoreHypotheses(unittest.TestCase):
+    """10/12: quedas por linha nos golos por equipa e apostas extra (1X, X2, favorito, equipa marca, ambas marcam)."""
+    def card(self):
+        c = lambda o, p6, p2, cl: {'o': o, 'p6': p6, 'p2': p2, 'c': cl}
+        return {'ml|home': c(1.8, 1.7, 1.65, 1.6), 'ml|draw': c(3.6, 3.7, 3.8, 3.9), 'ml|away': c(4.5, 5.0, 5.3, 5.6),
+                'tt|home|0.5|over': c(1.2, 1.18, 1.17, 1.16), 'tt|home|0.5|under': c(4.3, 4.6, 4.8, 5.0),
+                'tt|away|0.5|over': c(1.6, 1.7, 1.75, 1.8), 'tt|away|0.5|under': c(2.3, 2.15, 2.1, 2.05),
+                'tt|home|2.5|over': c(3.0, 2.8, 2.7, 2.6), 'tt|home|2.5|under': c(1.38, 1.43, 1.46, 1.5)}
+
+    def test_extra_keys_and_fair(self):
+        k = br.extra_keys(self.card(), 'p2')
+        self.assertEqual(k['fav_win'], 'ml|home')
+        self.assertEqual(k['fav_nolose'], 'dc|1x')
+        self.assertEqual(k['sc_home'], 'tt|home|0.5|over')
+        self.assertEqual(k['btts_yes'], 'btts|yes')
+        p1x = br.fair(self.card(), 'dc|1x', 'p2')
+        self.assertTrue(0.6 < p1x < 1)
+        self.assertAlmostEqual(br.price(self.card(), 'dc|1x', 'p2'), round(1 / p1x, 4))
+        self.assertAlmostEqual(br.fair(self.card(), 'btts|yes', 'p2') + br.fair(self.card(), 'btts|no', 'p2'), 1)
+
+    def test_tt_drops_feature_and_conditions(self):
+        f = br.tt_drops(self.card(), 'p2', 48)
+        self.assertAlmostEqual(f['qt:CO2.5'], 10.0)
+        self.assertAlmostEqual(f['qt:FU0.5'], 8.696, places=2)
+        self.assertIsNone(f['qt:FO1.5'])
+        self.assertIsNone(br.tt_drops(self.card(), 'p2', 10)['qt:CO2.5'])
+        rows = [{'f': {'qt:CO2.5': 10.0}} for _ in range(30)]
+        hit = [c['id'] for c in br.conditions(rows, skip=())]
+        self.assertEqual(hit, ['qt:CO2.5:cai3', 'qt:CO2.5:cai5', 'qt:CO2.5:cai8'])
+        self.assertEqual(br.conditions(rows), [])                 # modo vantagem: não entra
+        self.assertIn('Casa Over 2,5 caiu ≥ 5 %', br.describe_cond({'f': 'qt:CO2.5', 'op': '>=', 'thr': 5.0}))
+
+    def test_settle_virtual(self):
+        self.assertGreater(mkt.settle('dc|1x', 1.3, 1, 1), 0)
+        self.assertEqual(mkt.settle('dc|x2', 1.3, 2, 1), -1.0)
+        self.assertGreater(mkt.settle('btts|yes', 1.9, 1, 2), 0)
+        self.assertEqual(mkt.settle('btts|no', 1.9, 1, 2), -1.0)
+        self.assertEqual(mkt.opposite('btts|yes'), 'btts|no')

@@ -5,6 +5,8 @@ Chaves (uma por seleção):
   ah|<h>|home  ah|<h>|away                     handicap asiático; <h> = handicap da equipa da casa (ex.: -0.75)
   tot|<L>|over  tot|<L>|under                  total de golos
   tt|home|<L>|over  tt|away|<L>|under ...      golos de cada equipa
+  dc|1x  dc|x2  dc|12  btts|yes  btts|no        dupla hipótese e ambas marcam (sem odd própria na recolha;
+                                               o cérebro usa a odd justa calculada a partir do 1X2 / golos por equipa)
 Linhas .25/.75 são divididas em duas meias apostas. Só tempo regulamentar.
 """
 import datetime as dt
@@ -120,6 +122,10 @@ def parse(key):
         return {'type': 'tot', 'line': float(p[1]), 'side': p[2]}
     if p[0] == 'tt':
         return {'type': 'tt', 'team': p[1], 'line': float(p[2]), 'side': p[3]}
+    if p[0] == 'dc' and p[1] in ('1x', 'x2', '12'):
+        return {'type': 'dc', 'side': p[1]}
+    if p[0] == 'btts' and p[1] in ('yes', 'no'):
+        return {'type': 'btts', 'side': p[1]}
     raise ValueError(key)
 
 
@@ -132,6 +138,12 @@ def settle(key, odds, hg, ag):
     m = parse(key)
     if m['type'] == 'ml':
         won = {'home': hg > ag, 'draw': hg == ag, 'away': ag > hg}[m['side']]
+        return round(odds - 1, 4) if won else -1.0
+    if m['type'] == 'dc':
+        won = {'1x': hg >= ag, 'x2': ag >= hg, '12': hg != ag}[m['side']]
+        return round(odds - 1, 4) if won else -1.0
+    if m['type'] == 'btts':
+        won = (hg > 0 and ag > 0) == (m['side'] == 'yes')
         return round(odds - 1, 4) if won else -1.0
     res = []
     for part in _parts(m['line']):
@@ -149,8 +161,10 @@ def settle(key, odds, hg, ag):
 def opposite(key):
     """Seleção contrária no mesmo mercado e linha (1X2 não tem uma só contrária -> None)."""
     m = parse(key)
-    if m['type'] == 'ml':
+    if m['type'] in ('ml', 'dc'):
         return None
+    if m['type'] == 'btts':
+        return 'btts|' + ('no' if m['side'] == 'yes' else 'yes')
     if m['type'] == 'ah':
         return 'ah|%s|%s' % (num(m['line']), 'away' if m['side'] == 'home' else 'home')
     if m['type'] == 'tot':

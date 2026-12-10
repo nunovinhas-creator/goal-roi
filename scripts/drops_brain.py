@@ -28,6 +28,11 @@ padrão sobe o acerto no pior caso razoável (limite inferior de Wilson − méd
   máximo 10 por dia. Confirmação com os 60 jogos seguintes: teste binomial contra o acerto médio do registo, Holm a 5 %
   sobre todos os registos do modo acerto. Confirmados geram avisos Telegram; os em teste só aparecem na página.
   Acertar mais não é ganhar dinheiro: a odd destes jogos é, em regra, mais baixa.
+Mais hipóteses (10/12/2026, pedido do Nuno — o resto fica igual): no modo acerto entram também
+  - condições: queda de PREÇO de cada linha de golos por equipa (Casa Over 1,5/2,5/3,5, Fora Over 1,5/2,5,
+    Casa/Fora Under 0,5/1,5) >= 3, 5 ou 8 % desde a abertura, sozinhas e aos pares com as outras;
+  - apostas: 1X, X2, 12, favorito vence, favorito não perde, casa marca, fora marca, ambas marcam sim/não.
+    Dupla hipótese e ambas marcam não têm odd própria: usa-se a odd justa (1X2 / golos por equipa sem margem).
 Nada disto garante lucro.
 """
 import datetime as dt
@@ -41,6 +46,15 @@ DECISIONS = {'6h': {'at': 'p6', 'window_min': (360, 395), 'cov': 6},     # janel
 FIXED_TOT = ('1.5', '2.5', '3.5')
 BETS = ('o15_over', 'o15_under', 'o25_over', 'o25_under', 'o35_over', 'o35_under', 'ml_home', 'ml_draw', 'ml_away', 'ah_home', 'ah_away',
         'tth_over', 'tth_under', 'tta_over', 'tta_under')
+# Apostas extra só do modo acerto (10/12). O modo vantagem continua só com BETS.
+EXTRA_BETS = ('dc_1x', 'dc_x2', 'dc_12', 'fav_win', 'fav_nolose', 'sc_home', 'sc_away', 'btts_yes', 'btts_no')
+# Quedas por linha nos golos por equipa (10/12): (nome, chave); condição "cai >= x %" para cada x de TT_DROPS.
+TT_LINES = (('CO1.5', 'tt|home|1.5|over'), ('CO2.5', 'tt|home|2.5|over'), ('CO3.5', 'tt|home|3.5|over'),
+            ('FO1.5', 'tt|away|1.5|over'), ('FO2.5', 'tt|away|2.5|over'),
+            ('CU0.5', 'tt|home|0.5|under'), ('CU1.5', 'tt|home|1.5|under'),
+            ('FU0.5', 'tt|away|0.5|under'), ('FU1.5', 'tt|away|1.5|under'))
+TT_DROPS = (3.0, 5.0, 8.0)
+TT_NAMES = {'CO': 'Casa Over', 'FO': 'Fora Over', 'CU': 'Casa Under', 'FU': 'Fora Under'}
 SHIFT_FEATURES = ('tot', 'ah', 'ml_home', 'ml_away', 'ml_draw', 'tth', 'tta')
 MIN_GAMES = 60                  # jogos com resultado por momento de decisão antes de começar
 N_DISC = 25                     # n mínimo na descoberta
@@ -60,7 +74,7 @@ ECO_GROUPS = {'casa': {'ml_home': 1, 'ah': 1, 'tth': 1, 'ml_away': -1},     # fo
               'golos': {'tot': 1, 'tth': 1, 'tta': 1}}                      # mais golos
 FWD_MIN, FWD_DEMOTE = 30, 0.0
 # modo acerto
-HIT_BETS = BETS                # todos os mercados (09/12: "se as odds mexem, normalmente acontece aquilo")
+HIT_BETS = BETS + EXTRA_BETS   # todos os mercados (09/12: "se as odds mexem, normalmente acontece aquilo"; extra a 10/12)
 # Modo vantagem (acerto acima da probabilidade da Pinnacle): desligado a 09/12 por decisão do Nuno — não regista
 # hipóteses novas nem gera apostas; o que já estava registado continua só a ser medido.
 EDGE_ACTIVE = False
@@ -79,7 +93,10 @@ BET_LABEL = {'o15_over': 'Over 1,5', 'o15_under': 'Under 1,5', 'o25_over': 'Over
              'o35_over': 'Over 3,5', 'o35_under': 'Under 3,5', 'tot_over': 'Over {L}', 'tot_under': 'Under {L}', 'ml_home': '1 (casa)', 'ml_draw': 'X (empate)',
              'ml_away': '2 (fora)', 'ah_home': 'Handicap casa {L}', 'ah_away': 'Handicap fora {L}',
              'tth_over': 'Casa Over {L} golos', 'tth_under': 'Casa Under {L} golos',
-             'tta_over': 'Fora Over {L} golos', 'tta_under': 'Fora Under {L} golos'}
+             'tta_over': 'Fora Over {L} golos', 'tta_under': 'Fora Under {L} golos',
+             'dc_1x': '1X (casa não perde)', 'dc_x2': 'X2 (fora não perde)', 'dc_12': '12 (sem empate)',
+             'fav_win': 'Favorito vence', 'fav_nolose': 'Favorito não perde', 'sc_home': 'Casa marca', 'sc_away': 'Fora marca',
+             'btts_yes': 'Ambas marcam', 'btts_no': 'Ambas não marcam'}
 
 
 # ---------------------------------------------------------------------------------------------- fichas
@@ -100,7 +117,13 @@ def coverage(game):
     return game.get('coverage_h') if game.get('source') == 'pinnapi' else 48.0
 
 
+VIRTUAL = ('dc|', 'btts|')     # seleções sem odd própria: odd justa
+
+
 def price(card, key, when):
+    if key.startswith(VIRTUAL):
+        p = fair(card, key, when)
+        return round(1 / p, 4) if p else None
     v = (card.get(key) or {}).get(when)
     return v if v and v > 1 else None
 
@@ -124,6 +147,16 @@ def devig_power(odds):
 
 def fair(card, key, when):
     """Probabilidade sem margem da seleção no instante `when` (par contrário; 1X2 nos três), método de potência."""
+    if key.startswith('dc|'):
+        ph, pdr, pa = (fair(card, 'ml|' + s, when) for s in ('home', 'draw', 'away'))
+        if None in (ph, pdr, pa):
+            return None
+        return {'dc|1x': ph + pdr, 'dc|x2': pa + pdr, 'dc|12': ph + pa}.get(key)
+    if key.startswith('btts|'):
+        h, a = fair(card, 'tt|home|0.5|over', when), fair(card, 'tt|away|0.5|over', when)
+        if h is None or a is None:
+            return None
+        return h * a if key == 'btts|yes' else 1 - h * a        # aproximação: golos das duas equipas independentes
     p = price(card, key, when)
     if not p:
         return None
@@ -172,6 +205,27 @@ def bet_keys(card, when):
             k = 'tot|%s|%s' % (L, side)
             if price(card, k, when) and price(card, mkt.opposite(k), when):
                 out['o%s_%s' % (L.replace('.', ''), side)] = k
+    out.update(extra_keys(card, when))
+    return out
+
+
+def extra_keys(card, when):
+    """Apostas extra do modo acerto (só as que têm probabilidade calculável no momento)."""
+    out = {}
+    for s in ('1x', 'x2', '12'):
+        if fair(card, 'dc|' + s, when) is not None:
+            out['dc_' + s] = 'dc|' + s
+    ph, pa = price(card, 'ml|home', when), price(card, 'ml|away', when)
+    if ph and pa and ph != pa and fair(card, 'ml|home', when) is not None:
+        fav = 'home' if ph < pa else 'away'
+        out['fav_win'] = 'ml|' + fav
+        out['fav_nolose'] = 'dc|1x' if fav == 'home' else 'dc|x2'
+    for team in ('home', 'away'):
+        k = 'tt|%s|0.5|over' % team
+        if fair(card, k, when) is not None:
+            out['sc_' + team] = k
+    if 'sc_home' in out and 'sc_away' in out:
+        out['btts_yes'], out['btts_no'] = 'btts|yes', 'btts|no'
     return out
 
 
@@ -246,7 +300,18 @@ def features(card, cov, decision):
     o25 = fair(card, 'tot|2.5|over', at)
     f['over'] = round(o25 * 100, 2) if o25 is not None else f['over']
     f.update(raw_drops(card, at, cov))
+    f.update(tt_drops(card, at, cov))
     return f, keys
+
+
+def tt_drops(card, at, cov):
+    """Queda de PREÇO (%) de cada linha de golos por equipa desde a abertura até ao momento de decisão
+    (1 − odd agora / odd de abertura). None sem abertura acompanhada (cobertura < 20 h) ou sem a linha."""
+    out = {}
+    for name, key in TT_LINES:
+        o, a = price(card, key, 'o'), price(card, key, at)
+        out['qt:' + name] = round(max(0.0, (1 - a / o) * 100), 3) if cov >= 20 and o and a else None
+    return out
 
 
 def raw_drops(card, at, cov):
@@ -329,6 +394,14 @@ def conditions(rows, skip=HIT_ONLY):
     out = []
     names = sorted({k for r in rows for k in r['f']} - set(skip))
     for name in names:
+        if name.startswith('qt:'):                   # golos por equipa: só no modo acerto (skip vazio)
+            if skip:
+                continue
+            for thr in TT_DROPS:
+                c = {'id': '%s:cai%g' % (name, thr), 'f': name, 'op': '>=', 'thr': thr}
+                if sum(1 for r in rows if holds(c, r['f'])) >= N_DISC:
+                    out.append(c)
+            continue
         xs = [r['f'][name] for r in rows if r['f'].get(name) is not None]
         if len(xs) < N_DISC:
             continue
@@ -394,6 +467,9 @@ HIT_COND_LABEL = {'qu': 'alguma linha Under', 'qo': 'alguma linha Over', 'qu_alt
 
 
 def describe_cond(c):
+    if c['f'].startswith('qt:'):
+        n = c['f'][3:]
+        return '%s %s caiu ≥ %s %% desde a abertura' % (TT_NAMES[n[:2]], n[2:].replace('.', ','), ('%g' % c['thr']).replace('.', ','))
     if c['f'] in HIT_ONLY:
         what = HIT_COND_LABEL[c['f']]
         if c['op'] == '>=':
@@ -895,7 +971,7 @@ def message_hit(p):
         '<b>%s – %s</b>' % (esc(p['home']), esc(p['away'])),
         '%s · %s (Lisboa)' % (esc(p['league']), t),
         '',
-        '➡️ <b>%s</b> — Pinnacle agora %s' % (esc(bet), ('%.2f' % p['odds']).replace('.', ',')),
+        '➡️ <b>%s</b> — %s %s' % (esc(bet), 'odd justa (sem margem)' if str(p.get('key') or '').startswith(VIRTUAL) else 'Pinnacle agora', ('%.2f' % p['odds']).replace('.', ',')),
         'Padrão: %s' % esc(p['text']),
         'Acerto na confirmação: %s em %d jogos (média dessa aposta: %s)' % (
             '%.0f %%' % (100 * h.get('hit', 0)), h.get('n', 0), '%.0f %%' % (100 * h.get('base', 0))),
