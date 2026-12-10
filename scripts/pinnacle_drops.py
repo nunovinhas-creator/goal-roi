@@ -516,6 +516,11 @@ def _settlement_summary(games, now):
     return st.summary(list(games.values()), now)
 
 
+def _team_totals(games):
+    import team_totals as tt   # import tardio: o módulo é independente deste
+    return tt.public(games.values(), 'hist')
+
+
 def public(state, now):
     games = state['games']
     analysed = {k: g for k, g in games.items() if g.get('status') == 'ok'}
@@ -543,6 +548,7 @@ def public(state, now):
         'errors': state.get('errors', [])[-15:],
         'fixtures_debug': state.get('fixtures_debug'),
         'settlement': _settlement_summary(games, now),
+        'team_totals': _team_totals(games),
         'note': ('Regras de um só fim de semana (06/12/2026). Menos de 300 apostas liquidadas numa regra = sem conclusão. '
                  'Odds de fecho da Pinnacle; o preço real pode ser pior. Resultados só para jogos com regra e para uma '
                  'amostra fixa dos restantes.'),
