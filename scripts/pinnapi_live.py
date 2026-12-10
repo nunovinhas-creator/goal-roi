@@ -38,6 +38,9 @@ BASE = 'https://pinnapi.com'
 STATE_VERSION = 1
 HORIZON_H = 26            # acompanha jogos que começam nas próximas 26 h (janela de 24 h + folga)
 KEEP_AFTER_START_H = 3    # ficha fechada 3 h depois do início (atrasos do GitHub)
+ARCHIVE_DAYS = 7          # arquivo das quedas da pinnapi e lista de jogos começados: últimos 7 dias
+FINISHED_MAX = 300        # jogos começados publicados (os mais recentes)
+FINISHED_MAX_MOVES = 10   # quedas por jogo na lista de jogos começados
 DAILY_CAP = 95
 LINE_RANGE = (1.5, 4.5)
 SKIP_LEAGUE_WORDS = ('corners', 'bookings', 'cards', 'specials')
@@ -324,6 +327,72 @@ def pinnapi_drops(state, now):
     return {'at': d.get('at'), 'total': d.get('total'), 'keys': d.get('keys'), 'rows': rows}
 
 
+def archive_drops(state, rows, now):
+    """Guarda cada queda da pinnapi (maior queda vista por jogo/mercado/seleção) para não se perder na consulta seguinte."""
+    arc = state.setdefault('drops_archive', {})
+    for r in rows:
+        if drop_category(r) is None:
+            continue
+        key = '%s|%s|%s|%s' % (r.get('event_id'), r.get('market_key'), r.get('designation'), r.get('side'))
+        old = arc.get(key)
+        row = {k: r.get(k) for k in ('event_id', 'parent_id', 'league', 'home', 'away', 'starts', 'market', 'market_key',
+                                     'designation', 'side', 'points', 'from', 'to', 'drop_pct', 'ts', 'is_live')}
+        row['category'] = drop_category(r)
+        row['seen'] = (old or {}).get('seen') or pd.iso(now)
+        if not old or (r.get('drop_pct') or 0) >= (old.get('drop_pct') or 0):
+            arc[key] = row
+    cut = now - dt.timedelta(days=ARCHIVE_DAYS)
+    for key in [k for k, r in arc.items() if (pd.utc(r.get('starts')) or now) < cut]:
+        arc.pop(key)
+
+
+def _moves(card):
+    """Quedas de uma ficha: da abertura (24 h antes, ou 1.ª fotografia) ao fecho, e a maior janela."""
+    out = []
+    for k, c in (card or {}).items():
+        whole = pd.drop_pct(c.get('o'), c.get('c'))
+        best = max([whole] + [(c.get(w) or 0) for w in ('drop', 'd6', 'd2')])
+        if best >= UPCOMING_MIN_DROP:
+            out.append({'k': k, 'o': c.get('o'), 'c': c.get('c'), 'drop': c.get('drop'), 'd6': c.get('d6'),
+                        'd2': c.get('d2'), 'max': round(best, 2)})
+    out.sort(key=lambda m: -m['max'])
+    return out
+
+
+def finished(state, now):
+    """Jogos já começados (em curso e com ficha fechada) dos últimos ARCHIVE_DAYS dias, com as quedas até ao início."""
+    cut = now - dt.timedelta(days=ARCHIVE_DAYS)
+    by_parent = {}
+    for r in (state.get('drops_archive') or {}).values():
+        by_parent.setdefault(str(r.get('parent_id') or r.get('event_id')), []).append(r)
+    out = []
+    for ev in state['events'].values():                       # já começou, ficha ainda aberta (até 3 h depois)
+        kickoff = pd.utc(ev.get('starts'))
+        if not kickoff or kickoff > now:
+            continue
+        out.append({'event_id': str(ev['event_id']), 'home': ev['home'], 'away': ev['away'], 'league': ev['league'],
+                    'kickoff': pd.iso(kickoff), 'status': 'em curso', 'coverage_h': coverage_h(ev, kickoff),
+                    'mk': mkt.close_card(ev, kickoff, coverage_h(ev, kickoff), MIN_COVERAGE_H)})
+    for eid, g in state['games'].items():
+        if g.get('source') != 'pinnapi' or g.get('status') != 'ok':
+            continue
+        if (pd.utc(g.get('kickoff')) or now) < cut:
+            continue
+        out.append({'event_id': str(eid), 'home': g['home'], 'away': g['away'], 'league': g['league'],
+                    'kickoff': g['kickoff'], 'status': 'terminado' if g.get('ft') else 'à espera de resultado',
+                    'coverage_h': g.get('coverage_h'), 'mk': g.get('mk'), 'ft': g.get('ft'), 'rules': g.get('rules')})
+    res = []
+    for g in out:
+        mv = _moves(g.pop('mk'))
+        api = sorted(by_parent.get(g['event_id'], []), key=lambda r: -(r.get('drop_pct') or 0))
+        res.append(dict(g, max=mv[0]['max'] if mv else 0, n_moves=len(mv), moves=mv[:FINISHED_MAX_MOVES],
+                        api=[{k: r.get(k) for k in ('category', 'market', 'designation', 'side', 'points', 'from', 'to',
+                                                    'drop_pct', 'ts', 'is_live')} for r in api[:FINISHED_MAX_MOVES]],
+                        n_api=len(api)))
+    res.sort(key=lambda g: g['kickoff'], reverse=True)
+    return res[:FINISHED_MAX]
+
+
 def public(state, now):
     games = state['games']
     ok = {k: g for k, g in games.items() if g.get('status') == 'ok'}
@@ -339,6 +408,7 @@ def public(state, now):
         'rules': pd.summary(ok),
         'sweep': pd.sweep(ok),
         'drops_api': pinnapi_drops(state, now),
+        'finished': finished(state, now),
         'games': sorted(ok.values(), key=lambda g: g['kickoff'], reverse=True)[:120],
         'errors': state.get('errors', [])[-15:],
         'settlement': st.summary(list(games.values()), now),
@@ -369,6 +439,7 @@ def run(state, api, now, *, bsd=None, hl=None, llm=None, history=(), other=None,
         rows = [r for r in (d or {}).get('drops') or [] if isinstance(r, dict)]
         keys = sorted({k for r in rows for k in r})
         state['drops_api'] = {'at': pd.iso(now), 'total': (d or {}).get('total'), 'keys': keys, 'rows': rows[:500]}
+        archive_drops(state, rows, now)
     closed = close_finished(state, now)
     log('fichas fechadas: %d' % closed)
     backfill_obs(state)

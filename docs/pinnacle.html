@@ -149,6 +149,7 @@
 
 <nav class="tabsbar" id="tabs">
   <a href="#proximos" data-v="proximos">Próximos jogos<span class="n" id="n-proximos">·</span></a>
+  <a href="#passados" data-v="passados">Jogos começados<span class="n" id="n-passados">·</span></a>
   <a href="#pensador" data-v="pensador">Pensador<span class="n" id="n-pensador">·</span></a>
   <a href="#testes" data-v="testes">Regras e testes</a>
   <a href="#jogos" data-v="jogos">Jogos analisados</a>
@@ -190,6 +191,25 @@
   </div>
   <div class="countline" id="count"></div>
   <div class="games" id="games-up"></div>
+</div>
+
+<!-- 1b. JOGOS COMEÇADOS -->
+<div class="view" id="v-passados" hidden>
+  <p class="sub">Jogos que já começaram (últimos 7 dias, recolha ao vivo), com as quedas até ao início e o resultado quando já existe.
+    Queda = maior entre abertura → fecho (abertura = 24 h antes ou 1.ª fotografia), 24 h, 6 h e 2 h. <span class="chip">pinnapi</span> = quedas guardadas do feed da pinnapi (inclui cantos e cartões; o arquivo começa com esta versão).</p>
+  <div class="filters" id="filters-p">
+    <div class="frow" data-f="market"><span>Mercado</span>
+      <button data-v="all" aria-pressed="true">Todos</button><button data-v="ml">1X2</button><button data-v="ah">Handicap</button><button data-v="tot">Golos</button><button data-v="tt">Golos por equipa</button></div>
+    <div class="frow" data-f="min"><span>Queda mínima</span>
+      <button data-v="3">3 %</button><button data-v="5" aria-pressed="true">5 %</button><button data-v="8">8 %</button><button data-v="12">12 %</button></div>
+    <div class="frow" data-f="days"><span>Período</span>
+      <button data-v="1" aria-pressed="true">24 h</button><button data-v="2">48 h</button><button data-v="7">7 dias</button></div>
+    <div class="frow" data-f="sort"><span>Ordenar</span>
+      <button data-v="time" aria-pressed="true">Hora</button><button data-v="drop">Maior queda</button>
+      <input id="q-p" type="search" placeholder="Procurar equipa ou liga"></div>
+  </div>
+  <div class="countline" id="count-p"></div>
+  <div class="games" id="games-past"></div>
 </div>
 
 <!-- 2. PENSADOR -->
@@ -547,7 +567,7 @@
 
   // ---------------------------------------------------------------- separadores
   function show(v) {
-    var ok = ['proximos', 'pensador', 'testes', 'jogos', 'equipas', 'liquidacao', 'estado'];
+    var ok = ['proximos', 'passados', 'pensador', 'testes', 'jogos', 'equipas', 'liquidacao', 'estado'];
     if (ok.indexOf(v) < 0) v = 'proximos';
     ok.forEach(function (k) { document.getElementById('v-' + k).hidden = k !== v; });
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-v') === v); });
@@ -681,6 +701,47 @@
   document.getElementById('q').addEventListener('input', function (e) { F.q = e.target.value; renderUp(); });
   setInterval(renderUp, 60000);
 
+  // ---------------------------------------------------------------- jogos começados (histórico da recolha ao vivo)
+  var FP = {market: 'all', min: '5', days: '1', sort: 'time', q: ''}, PAST = [];
+  function renderPast() {
+    var min = Number(FP.min), since = Date.now() - Number(FP.days) * 86400000, q = FP.q.toLowerCase();
+    var rows = PAST.filter(function (g) {
+      return new Date(g.kickoff) >= since && (!q || (g.home + ' ' + g.away + ' ' + g.league).toLowerCase().indexOf(q) >= 0);
+    }).map(function (g) {
+      var mv = (g.moves || []).filter(function (m) { return (FP.market === 'all' || m.k.indexOf(FP.market + '|') === 0) && m.max >= min; });
+      var api = FP.market === 'all' ? (g.api || []).map(function (x) { var m = pdMove(x); if (x.is_live) m.label += ' · ao vivo'; return m; }).filter(function (m) { return m.max >= min; }) : [];
+      return {g: g, mv: mv, api: api, top: mv.concat(api).reduce(function (a, m) { return Math.max(a, m.max); }, 0)};
+    }).filter(function (r) { return r.mv.length || r.api.length; });
+    rows.sort(FP.sort === 'drop' ? function (a, b) { return b.top - a.top; } : function (a, b) { return a.g.kickoff < b.g.kickoff ? 1 : -1; });
+    document.getElementById('count-p').textContent = rows.length + (rows.length === 1 ? ' jogo' : ' jogos') + ' com quedas';
+    document.getElementById('games-past').innerHTML = rows.slice(0, 200).map(function (r) {
+      var g = r.g;
+      var res = g.ft ? '<b>' + g.ft[0] + '–' + g.ft[1] + '</b>' : '<span class="muted">' + esc(g.status) + '</span>';
+      var mv = r.mv.map(function (m) {
+        var w = [['24 h', m.drop], ['6 h', m.d6], ['2 h', m.d2]].filter(function (x) { return x[1] != null; }).map(function (x) { return x[0] + ' −' + num(x[1], 1) + '%'; }).join(' · ');
+        return '<span class="lbl" title="' + esc(w) + '">' + esc(label(m.k)) + '</span><span class="px">' + num(m.o) + ' → <b>' + num(m.c) + '</b></span><span class="dp ' + lvlOf(m.max) + '">−' + num(m.max, 1) + '%</span>';
+      }).join('');
+      var api = r.api.map(function (m) {
+        return '<span class="lbl" title="' + esc(m.label) + '">' + esc(m.label) + '</span><span class="px">' + num(m.o) + ' → <b>' + num(m.c) + '</b></span><span class="dp ' + lvlOf(m.max) + '">−' + num(m.max, 1) + '%</span>';
+      }).join('');
+      var rs = Object.keys(g.rules || {}).filter(function (k) { return k !== 'B0'; }).map(function (k) { return '<span class="rchip">' + esc(k) + ' · Over ' + line(g.rules[k].line) + ' @ ' + num(g.rules[k].odds) + '</span>'; }).join(' ');
+      return '<article class="game"><div class="gtop"><span>' + when(g.kickoff) + ' · ' + res + '</span><span>' + esc(g.league) + '</span></div>' +
+        '<div class="teams">' + esc(g.home) + ' – ' + esc(g.away) + '</div>' + (rs ? '<div>' + rs + '</div>' : '') +
+        '<div class="ctx">acompanhado ' + num(g.coverage_h, 0) + ' h antes do início</div>' + (mv ? '<div class="mv">' + mv + '</div>' : '') +
+        (api ? '<div class="ctx" style="margin-top:8px"><span class="chip">pinnapi</span> quedas do feed (inclui cantos e cartões)</div><div class="mv">' + api + '</div>' : '') + '</article>';
+    }).join('') || '<div class="empty">Nenhum jogo com estes filtros.</div>';
+    document.getElementById('n-passados').textContent = rows.length;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#filters-p .frow'), function (row) {
+    row.addEventListener('click', function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute('data-v'); if (!v || e.target.tagName !== 'BUTTON') return;
+      FP[row.getAttribute('data-f')] = v;
+      Array.prototype.forEach.call(row.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); });
+      renderPast();
+    });
+  });
+  document.getElementById('q-p').addEventListener('input', function (e) { FP.q = e.target.value; renderPast(); });
+
   // ---------------------------------------------------------------- dados ao vivo + pensador
   var statusParts = {};
   function status() {
@@ -698,6 +759,7 @@
     if (L.team_totals) { TT.live = L.team_totals.rows || []; TT.up = L.team_totals.upcoming || []; renderTT(); }
     PD = pdGames(((L.drops_api || {}).rows) || []);
     PDAT = (L.drops_api || {}).at;
+    PAST = L.finished || []; renderPast();
     renderUp();
     statusParts.live = '<span>Ao vivo: <b>' + when(L.generated_at_utc) + '</b></span><span>' + (c.tracking || 0) + ' jogos acompanhados</span><span>pinnapi ' + (q.used || 0) + '/' + (q.cap || 95) + ' hoje</span>';
     status();
