@@ -32,6 +32,7 @@ import markets as mkt  # noqa: E402
 import results_extra as rx  # noqa: E402
 import settlement as st  # noqa: E402
 import results_espn  # noqa: E402
+import team_totals as tt  # noqa: E402
 
 BASE = 'https://pinnapi.com'
 STATE_VERSION = 1
@@ -314,6 +315,7 @@ def public(state, now):
         'games': sorted(ok.values(), key=lambda g: g['kickoff'], reverse=True)[:120],
         'errors': state.get('errors', [])[-15:],
         'settlement': st.summary(list(games.values()), now),
+        'team_totals': tt.public(games.values(), 'live'),
         'thinker': th.public(state),
         'brain': br.public(state),
         'markets': {'closed_with_cards': sum(1 for g in ok.values() if g.get('mk')),
