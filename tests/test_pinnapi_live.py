@@ -79,6 +79,25 @@ class Live(unittest.TestCase):
         self.assertEqual(out['counts']['full_coverage'], 1)
         json.dumps(out)
 
+    def test_finished_keeps_started_games_and_archives_pinnapi_drops(self):
+        st = pl.load_state('/nonexistent')
+        api = FakeApi(st)
+        self.snap(st, api, 25, 2.00, 1.90)
+        self.snap(st, api, 2, 2.00, 1.70)
+        self.assertEqual(sorted(st['drops_archive']), ['1|None|None|None', '3|None|None|None'])   # jogo de 2020 descartado
+        during = pl.finished(st, KICK + dt.timedelta(hours=1))                 # já começou, ficha ainda aberta
+        self.assertEqual([(g['event_id'], g['status']) for g in during], [('1', 'em curso')])
+        self.assertEqual(during[0]['moves'][0]['k'], 'tot|2.5|under')
+        self.assertEqual(during[0]['n_api'], 2)                                # golos + cartões (evento-filho junta-se ao pai)
+        self.assertEqual(pl.upcoming(st, KICK + dt.timedelta(hours=1)), [])   # e já não está em "próximos"
+        self.snap(st, api, -4, 2.00, 1.70)                                     # ficha fechada
+        after = pl.finished(st, KICK + dt.timedelta(hours=4))
+        self.assertEqual([(g['event_id'], g['status']) for g in after], [('1', 'à espera de resultado')])
+        self.assertEqual(after[0]['moves'][0]['max'], 10.53)
+        self.assertIn('R1', after[0]['rules'])
+        self.assertEqual(pl.finished(st, KICK + dt.timedelta(days=8)), [])     # sai ao fim de 7 dias
+        self.assertIn('finished', pl.public(st, KICK + dt.timedelta(hours=4)))
+
     def test_partial_coverage_does_not_count_24h_window(self):
         st = pl.load_state('/nonexistent')
         api = FakeApi(st)
