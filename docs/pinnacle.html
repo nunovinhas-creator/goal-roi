@@ -274,6 +274,9 @@
       Queda = 1 − odd de fecho / odd 24 h antes (Pinnacle). Favorito = odd de fecho mais baixa no 1X2. A linha <b>Todos</b> é a base: um sinal só interessa se acertar claramente mais do que ela. Menos de 100 jogos = sem conclusão.</p>
     <div class="tabs" id="tt-th"></div>
     <div class="tabs" id="tt-src"></div>
+    <h2>Próximos jogos com estes sinais</h2>
+    <p class="sub" style="margin:4px 0 6px">Jogos por começar (recolha ao vivo). Queda = a maior até agora em 24 h, 6 h ou 2 h; ainda pode mudar até ao início. A coluna "No histórico" mostra, para o sinal mais forte, a % que se verificou nos jogos já terminados (com o limiar escolhido).</p>
+    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Quedas</th><th>Favorito</th><th>No histórico</th></tr></thead><tbody id="tt-up"></tbody></table></div>
     <h2>Over da equipa cai</h2>
     <div class="panel"><table><thead><tr><th>Sinal</th><th>Jogos</th><th>Over 2,5</th><th>Favorito vence</th><th>Over 2,5 + favorito vence</th><th>Equipa do sinal vence</th></tr></thead><tbody id="tt-over"></tbody></table></div>
     <h2>Under da equipa cai</h2>
@@ -456,7 +459,7 @@
   }
 
   // ---------------------------------------------------------------- golos por equipa
-  var TT = {hist: [], live: [], th: 5, src: 'all'};
+  var TT = {hist: [], live: [], up: [], th: 5, src: 'all'};
   var TTN = {CO: 'Casa Over ', FO: 'Fora Over ', CU: 'Casa Under ', FU: 'Fora Under '};
   var ttName = function (m) { return TTN[m.slice(0, 2)] + line(m.slice(2)); };
   var TT_OVER = ['CO1.5', 'CO2.5', 'CO3.5', 'FO1.5', 'FO2.5'], TT_UNDER = ['CU0.5', 'CU1.5', 'FU0.5', 'FU1.5'];
@@ -497,7 +500,29 @@
           '</td><td>' + rate(l.length, s.length) + '</td><td>' + rate(l.filter(function (r) { return r.ft[0] + r.ft[1] <= 2; }).length, s.length) + '</td></tr>';
       }).join('');
     var list = rows.filter(function (r) { return Object.keys(r.d || {}).some(function (m) { return r.d[m] >= th; }); }).slice(0, 200);
-    document.getElementById('n-equipas').textContent = list.length;
+    var hist = function (m) {   // o que se verificou no histórico para este sinal
+      var s = done.filter(function (r) { return (r.d || {})[m] >= th; });
+      if (!s.length) return '<span class="muted">sem jogos</span>';
+      var n = s.length, tag = ' <span class="muted">(' + n + ' jogos)</span>';
+      if (m[1] === 'O') {
+        var f = s.filter(function (r) { return r.fav; });
+        return 'Over 2,5 <b>' + pct(s.filter(function (r) { return r.ft[0] + r.ft[1] >= 3; }).length / n, 0) + '</b> · fav. vence <b>' +
+          pct(f.length ? f.filter(function (r) { return winner(r, r.fav); }).length / f.length : null, 0) + '</b>' + tag;
+      }
+      var other = m[0] === 'C' ? 'away' : 'home';
+      return 'Under 2,5 <b>' + pct(s.filter(function (r) { return r.ft[0] + r.ft[1] <= 2; }).length / n, 0) + '</b> · ' + (m[0] === 'C' ? 'casa' : 'fora') + ' perde <b>' +
+        pct(s.filter(function (r) { return winner(r, other); }).length / n, 0) + '</b>' + tag;
+    };
+    var now = Date.now();
+    var up = TT.up.filter(function (r) { return new Date(r.k).getTime() > now && Object.keys(r.d || {}).some(function (m) { return r.d[m] >= th; }); });
+    document.getElementById('n-equipas').textContent = up.length;
+    document.getElementById('tt-up').innerHTML = up.map(function (r) {
+      var ms = Object.keys(r.d).filter(function (m) { return r.d[m] >= th; }).sort(function (a, b) { return r.d[b] - r.d[a]; });
+      var chips = ms.map(function (m) { return '<span class="chip ' + (m[1] === 'U' ? 'u' : 'o') + '">' + ttName(m) + ' −' + num(r.d[m], 1) + '%</span>'; }).join('');
+      var fv = r.fav ? (r.fav === 'home' ? esc(r.h) : esc(r.a)) + ' <span class="muted">' + num(r.fo) + '</span>' : '—';
+      return '<tr><td>' + when(r.k) + '</td><td><b>' + esc(r.h) + '</b> – <b>' + esc(r.a) + '</b><br><span class="muted">' + esc(r.lg) + ' · acompanhado ' + num(r.wh, 0) + ' h</span></td><td>' +
+        chips + '</td><td>' + fv + '</td><td style="font-size:.8rem">' + hist(ms[0]) + '</td></tr>';
+    }).join('') || '<tr><td colspan="5" class="empty">Nenhum jogo por começar com estas quedas.</td></tr>';
     document.getElementById('tt-games').innerHTML = list.map(function (r) {
       var chips = Object.keys(r.d).filter(function (m) { return r.d[m] >= th; }).sort(function (a, b) { return r.d[b] - r.d[a]; }).map(function (m) {
         return '<span class="chip ' + (m[1] === 'U' ? 'u' : 'o') + '">' + ttName(m) + ' −' + num(r.d[m], 1) + '%</span>';
@@ -670,7 +695,7 @@
     var c = L.counts || {}, q = L.quota || {};
     UP = L.upcoming || [];
     if (L.settlement) { LIQ.live = L.settlement; renderLiq(); }
-    if (L.team_totals) { TT.live = L.team_totals.rows || []; renderTT(); }
+    if (L.team_totals) { TT.live = L.team_totals.rows || []; TT.up = L.team_totals.upcoming || []; renderTT(); }
     PD = pdGames(((L.drops_api || {}).rows) || []);
     PDAT = (L.drops_api || {}).at;
     renderUp();

@@ -251,6 +251,33 @@ def upcoming(state, now):
     return out[:UPCOMING_MAX_EVENTS]
 
 
+def tt_upcoming(state, now):
+    """Jogos por começar com queda >= 3 % nos golos por equipa (maior queda até agora em 24 h, 6 h ou 2 h)."""
+    out = []
+    for ev in state['events'].values():
+        kickoff = pd.utc(ev.get('starts'))
+        if not kickoff or kickoff <= now:
+            continue
+        seen = pd.utc(ev.get('first_seen'))
+        cov = round((now - seen).total_seconds() / 3600, 1) if seen else 0.0
+        card = mkt.close_card(ev, now + dt.timedelta(seconds=1), cov, MIN_COVERAGE_H)
+        mk = {}
+        for k, c in card.items():
+            if k.startswith('tt|'):
+                best = max((c.get(w) or 0) for w in ('drop', 'd6', 'd2'))
+                mk[k] = {'o': c.get('o'), 'c': c.get('c'), 'drop': best}
+            elif k.startswith('ml|'):
+                mk[k] = c
+        r = tt.row({'fixtureId': 'pinnapi-%s' % ev['event_id'], 'status': 'ok', 'kickoff': pd.iso(kickoff),
+                    'home': ev['home'], 'away': ev['away'], 'league': ev['league'], 'mk': mk}, 'live')
+        if r:
+            r['up'] = True
+            r['wh'] = cov
+            out.append(r)
+    out.sort(key=lambda r: r['k'])
+    return out
+
+
 def rules_preview(ev, now, kickoff):
     """Regras R1/R2/R3/RC com as odds de agora, como se o jogo começasse já (só indicação: decide o preço antes do início).
     'counts' = o jogo vai estar acompanhado >= 20 h no início, por isso a regra pode contar."""
@@ -315,7 +342,7 @@ def public(state, now):
         'games': sorted(ok.values(), key=lambda g: g['kickoff'], reverse=True)[:120],
         'errors': state.get('errors', [])[-15:],
         'settlement': st.summary(list(games.values()), now),
-        'team_totals': tt.public(games.values(), 'live'),
+        'team_totals': dict(tt.public(games.values(), 'live'), upcoming=tt_upcoming(state, now)),
         'thinker': th.public(state),
         'brain': br.public(state),
         'markets': {'closed_with_cards': sum(1 for g in ok.values() if g.get('mk')),

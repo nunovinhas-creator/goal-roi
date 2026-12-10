@@ -55,3 +55,20 @@ class TeamTotals(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Upcoming(unittest.TestCase):
+    def test_only_future_events_with_team_drop(self):
+        import datetime as dt
+        import pinnapi_live as pl
+        now = dt.datetime(2026, 12, 10, 12, 0, tzinfo=dt.timezone.utc)
+        t0 = '2026-12-09T13:00:00Z'
+        ev = {'event_id': '1', 'home': 'H', 'away': 'A', 'league': 'L', 'first_seen': t0, 'starts': '2026-12-10T15:00:00Z',
+              'lines': {}, 'mk': {'tt|home|1.5|over': [[t0, 2.0], ['2026-12-10T11:40:00Z', 1.8]],
+                                  'ml|home': [[t0, 1.7]], 'ml|away': [[t0, 4.5]]}}
+        past = dict(ev, event_id='2', starts='2026-12-10T11:00:00Z')
+        out = pl.tt_upcoming({'events': {'1': ev, '2': past}}, now)
+        self.assertEqual([r['id'] for r in out], ['pinnapi-1'])
+        self.assertTrue(out[0]['up'])
+        self.assertEqual(out[0]['fav'], 'home')
+        self.assertGreaterEqual(out[0]['d']['CO1.5'], 9.9)
