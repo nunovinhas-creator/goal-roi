@@ -8,6 +8,8 @@ Aposta sugerida: Over 2,5.
 Corre dentro de scripts/pinnapi_live.py (de 20 em 20 min). Só jogos que começam hoje (hora de Lisboa) e ainda não
 começaram. Cada jogo é enviado uma única vez. Os enviados ficam em state['alerta_a'] para medir o acerto daqui para a
 frente (resultado lido de state['games'] quando o jogo é liquidado).
+Se, antes do início, a condição deixar de se cumprir, envia um aviso de anulação; se voltar a cumprir-se, envia de
+novo. O registo de acertos só conta os jogos em que a condição se mantinha à hora do início.
 """
 import datetime as dt
 import html
@@ -57,7 +59,7 @@ def tally(state):
     hits = n = 0
     for eid, a in (state.get('alerta_a') or {}).get('sent', {}).items():
         ft = (state.get('games', {}).get(eid) or {}).get('ft')
-        if ft:
+        if ft and a.get('ativo', True):
             n += 1
             hits += (ft[0] + ft[1]) >= 3
     return hits, n
@@ -80,6 +82,29 @@ def message(ev, x, state):
         x['over_c'], 100 * x['p_over'], reg)
 
 
+def cancel_message(ev, a, state):
+    ko = pd.utc(a['kickoff']).astimezone(LISBOA).strftime('%H:%M')
+    return ('❌ <b>Condição A anulada</b>\n'
+            '%s – %s\n%s · %s (Lisboa)\n'
+            'A condição deixou de se cumprir (%s). Não apostar por esta regra.') % (
+        html.escape(str(ev['home'])), html.escape(str(ev['away'])), html.escape(str(ev.get('league') or '')), ko,
+        html.escape(reason(ev, a)))
+
+
+def reason(ev, a):
+    card = mkt.close_card(ev, pd.utc(a['kickoff']), 0.0)
+    under = card.get('tot|2.5|under') or {}
+    fav = _fav(card)
+    parts = []
+    if under.get('o') and under.get('c'):
+        d = (1 - under['c'] / under['o']) * 100
+        if d < MIN_UNDER_DROP:
+            parts.append('Under 2,5 agora %.2f, queda %.1f %%' % (under['c'], d))
+    if fav and fav[1] < MIN_FAV_PROB:
+        parts.append('favorito agora %.0f %%' % (100 * fav[1]))
+    return '; '.join(parts) or 'odds em falta'
+
+
 def notify(state, now, send):
     """Envia os jogos de hoje que passaram a cumprir a condição. -> número de alertas entregues."""
     box = state.setdefault('alerta_a', {'since': pd.iso(now), 'sent': {}})
@@ -89,15 +114,27 @@ def notify(state, now, send):
         del sent[eid]
     n = 0
     for eid, ev in sorted(state.get('events', {}).items(), key=lambda kv: str(kv[1].get('starts'))):
-        if eid in sent:
-            continue
+        kickoff = pd.utc(ev.get('starts'))
         x = evaluate(ev, now)
+        if eid in sent:
+            a = sent[eid]
+            if not kickoff or kickoff <= now:
+                continue                    # já começou: o estado fica como estava à hora do início
+            if a.get('ativo', True) and not x:
+                a['kickoff'] = pd.iso(kickoff)
+                status = send(cancel_message(ev, a, state))
+                if status != 'falhou':
+                    a.update(ativo=False, anulado_em=pd.iso(now))
+                    n += status == 'entregue'
+                continue
+            if a.get('ativo', True) or not x:
+                continue
         if not x:
             continue
         status = send(message(ev, x, state))
         if status == 'falhou':
             continue                        # tenta outra vez na próxima execução
         sent[eid] = dict(x, home=ev['home'], away=ev['away'], league=ev.get('league'), sent_at=pd.iso(now),
-                         status=status)
+                         status=status, ativo=True, envios=(sent.get(eid) or {}).get('envios', 0) + 1)
         n += status == 'entregue'
     return n

@@ -41,6 +41,35 @@ class AlertaA(unittest.TestCase):
         A.notify(st, NOW, lambda t: 'falhou')
         self.assertEqual(st['alerta_a']['sent'], {})
 
+    def test_anula_e_volta(self):
+        e = ev('1', '2026-12-11T19:00:00Z')
+        st = {'events': {'1': e}}
+        out = []
+        send = lambda t: (out.append(t), 'entregue')[1]
+        A.notify(st, NOW, send)
+        e['mk']['tot|2.5|under'].append(['2026-12-11T12:10:00Z', 2.39])       # queda passa a < 3 %
+        later = NOW + dt.timedelta(minutes=20)
+        self.assertEqual(A.notify(st, later, send), 1)
+        self.assertIn('anulada', out[-1])
+        self.assertFalse(st['alerta_a']['sent']['1']['ativo'])
+        self.assertEqual(A.notify(st, later, send), 0)                       # só um aviso
+        e['mk']['tot|2.5|under'].append(['2026-12-11T12:30:00Z', 2.20])       # volta a cumprir
+        self.assertEqual(A.notify(st, later + dt.timedelta(minutes=20), send), 1)
+        self.assertIn('Condição A —', out[-1])
+        self.assertTrue(st['alerta_a']['sent']['1']['ativo'])
+        self.assertEqual(st['alerta_a']['sent']['1']['envios'], 2)
+        st['games'] = {'1': {'ft': [0, 0]}}
+        self.assertEqual(A.tally(st), (0, 1))
+
+    def test_sem_aviso_depois_do_inicio(self):
+        e = ev('1', '2026-12-11T12:30:00Z')
+        st = {'events': {'1': e}}
+        out = []
+        A.notify(st, NOW, lambda t: (out.append(t), 'entregue')[1])
+        e['mk']['tot|2.5|under'].append(['2026-12-11T12:20:00Z', 2.40])
+        A.notify(st, NOW + dt.timedelta(minutes=40), lambda t: (out.append(t), 'entregue')[1])
+        self.assertEqual(len(out), 1)
+
 
 if __name__ == '__main__':
     unittest.main()
