@@ -21837,6 +21837,19 @@
    "sha256": "d5b49aa9065c74856636bedf14b6d31bbadd011624872dc20b5a374ebfcded44",
    "state": "delivered"
   },
+  "game|id:salzburg-vs-wolfsberger-20261213|97aaa3233f65": {
+   "attempt_id": "9c5d0519155e41f49d031b148134fbcc",
+   "attempt_utc": "2026-12-13T14:13:34+00:00",
+   "chars": 209,
+   "created_utc": "2026-12-13T14:13:34+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "193be70371ab8d3ddd0c2d679e8ee5e3a3900118ddd08e7ca8fd64dc9f8fdf85",
+   "state": "in_flight"
+  },
   "game|id:sampdoria-vs-cremonese-20261129|54ca1314e5e0": {
    "attempt_id": "395343fbb3274f06b1403e3f2e789976",
    "attempt_utc": "2026-11-29T15:47:05+00:00",
@@ -26477,13 +26490,13 @@
  "health": {
   "reference": {
    "bsd_results": 291,
-   "eligible": 5068,
+   "eligible": 5073,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 547,
    "hypotheses": 23478,
-   "settled_bets": 3881,
+   "settled_bets": 3886,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 1376,
+   "statuses": 1383,
    "validation_state": "not_activated"
   }
  },
@@ -27769,7 +27782,8 @@
   "2026-12-13T13:40:17+00:00|Mainz — Freiburg|Under 2.5": true,
   "2026-12-13T13:48:45+00:00|Fenerbahce — Trabzonspor|AH2(+0.5)": true,
   "2026-12-13T13:54:07+00:00|Bochum — Heidenheim|Over 4": true,
-  "2026-12-13T13:57:13+00:00|Atletico de Madrid — Valencia|Over 5.5": true
+  "2026-12-13T13:57:13+00:00|Atletico de Madrid — Valencia|Over 5.5": true,
+  "2026-12-13T14:00:00+00:00|Salzburg — Wolfsberger|Over 2.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -28292,6 +28306,7 @@
   "Stake | Competição = liga & Faixa de odd = odd acima de 3,00 & Momento do aviso = mais de 45 min depois do início": 15,
   "Stake | Competição = liga & Faixa de odd = odd acima de 3,00 & Sinal anterior de outro tipo no mesmo jogo = sim": 35,
   "Stake | Competição = liga & Hora (UTC) = tarde & Mercado = outros mercados": 93,
+  "Stake | Competição = liga & Marcador no momento = diferença de 2 ou mais golos": 28,
   "Stake | Competição = liga & Mercado = golos (total asiático) & Momento do aviso = antes do início": 62,
   "Stake | Competição = liga & Mercado = golos (total asiático) & Sinal anterior de outro tipo no mesmo jogo = não": 45,
   "Stake | Competição = liga & Mercado = outros mercados": 91,
@@ -28391,8 +28406,8 @@
   "Stake | Hora (UTC) = tarde & Mercado = outros mercados": 97,
   "Stake | Hora (UTC) = tarde & Número de apostas = uma": 155,
   "Stake | Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": 126,
-  "Stake | Marcador no momento = diferença de 2 ou mais golos": 39,
-  "Stake | Marcador no momento = diferença de 2 ou mais golos & Número de apostas = uma": 26,
+  "Stake | Marcador no momento = diferença de 2 ou mais golos": 40,
+  "Stake | Marcador no momento = diferença de 2 ou mais golos & Número de apostas = uma": 27,
   "Stake | Marcador no momento = empatado & Momento do aviso = até 45 min depois do início": 33,
   "Stake | Marcador no momento = empatado & Número de apostas = uma & Valor da aposta = menos de 10 mil $": 56,
   "Stake | Marcador no momento = empatado & Valor da aposta = menos de 10 mil $": 72,
@@ -32571,6 +32586,9 @@
   "item|id:salzburg-vs-lask-linz-20261129|Asian Handicap|LASK (0)": {
    "at_utc": "2026-11-29T11:00:38+00:00"
   },
+  "item|id:salzburg-vs-wolfsberger-20261213|Half Time Total Goals|Over 2.5": {
+   "at_utc": "2026-12-13T14:13:34+00:00"
+  },
   "item|id:sampdoria-vs-cremonese-20261129|Asian Handicap|Sampdoria (0)": {
    "at_utc": "2026-11-29T15:47:05+00:00"
   },
@@ -34042,6 +34060,7 @@
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = empatado": "abandonada",
+  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Dia = fim de semana & Hora (UTC) = tarde": "abandonada",
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Dia = fim de semana & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Dia = fim de semana & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
@@ -34093,6 +34112,8 @@
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
+  "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Parte do jogo = 2.ª parte": "abandonada",
+  "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Ritmo indicado pelo bot = menos de 90": "abandonada",
   "Jogo aberto | Dia = fim de semana & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Dia = fim de semana & Marcador no momento = empatado": "abandonada",
   "Jogo aberto | Dia = fim de semana & Marcador no momento = empatado & Minuto = 61 em diante": "abandonada",
@@ -34101,6 +34122,7 @@
   "Jogo aberto | Dia = fim de semana & Marcador no momento = empatado & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Dia = fim de semana & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Dia = fim de semana & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
+  "Jogo aberto | Dia = fim de semana & Minuto = 61 em diante & Ritmo indicado pelo bot = menos de 90": "abandonada",
   "Jogo aberto | Dia = fim de semana & Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Golos até ao sinal = 1 ou 2 & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
@@ -34109,6 +34131,7 @@
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Minuto = 61 em diante & Ritmo indicado pelo bot = menos de 90": "abandonada",
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Ritmo indicado pelo bot = menos de 90": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Golos até ao sinal = 1 ou 2": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Golos até ao sinal = 1 ou 2 & Minuto = 31 a 60": "abandonada",
@@ -34122,6 +34145,7 @@
   "Jogo aberto | Faixa de odd = odd até 1,50 & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Minuto = 31 a 60": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Minuto = 31 a 60 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Jogo aberto | Faixa de odd = odd até 1,50 & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Parte do jogo = 2.ª parte": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Parte do jogo = 2.ª parte": "abandonada",
@@ -34148,6 +34172,7 @@
   "Jogo aberto | Golos até ao sinal = 3 ou mais & Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado": "abandonada",
   "Jogo aberto | Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
   "Jogo aberto | Golos até ao sinal = 3 ou mais & Marcador no momento = empatado": "abandonada",
+  "Jogo aberto | Golos até ao sinal = 3 ou mais & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Hora (UTC) = noite & Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -36606,6 +36631,7 @@
   "2026-12-13T13:40:17+00:00|Mainz — Freiburg|Under 2.5",
   "2026-12-13T13:48:45+00:00|Fenerbahce — Trabzonspor|AH2(+0.5)",
   "2026-12-13T13:54:07+00:00|Bochum — Heidenheim|Over 4",
-  "2026-12-13T13:57:13+00:00|Atletico de Madrid — Valencia|Over 5.5"
+  "2026-12-13T13:57:13+00:00|Atletico de Madrid — Valencia|Over 5.5",
+  "2026-12-13T14:00:00+00:00|Salzburg — Wolfsberger|Over 2.5"
  ]
 }
