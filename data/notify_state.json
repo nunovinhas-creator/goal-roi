@@ -14580,13 +14580,15 @@
    "attempt_utc": "2026-12-13T12:00:18+00:00",
    "chars": 232,
    "created_utc": "2026-12-13T12:00:18+00:00",
+   "done_utc": "2026-12-13T12:00:18+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "715444198f1374789e0ecb54d044656da8eac2bae729399a6445a5690a90f94f",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:kocaeli-birlik-spor-vs-genclerbirligi-20261213|644e07b5fd4d": {
    "attempt_id": "7a8c5dc5977e481984400705aa268fb9",
@@ -14783,12 +14785,17 @@
    "state": "delivered"
   },
   "game|id:lazio-vs-roma-20261213|26085df5b9d0": {
+   "attempt_id": "46b60c1d3bae44b78855013d4e347d55",
+   "attempt_utc": "2026-12-13T12:00:20+00:00",
+   "chars": 205,
    "created_utc": "2026-12-13T12:00:18+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "c777fbe1e7ed984d0651880333c77796cad022b705c9aa8096f0e2d95ca11ace",
+   "state": "in_flight"
   },
   "game|id:lazio-vs-roma-20261213|c73c7b8cd3e7": {
    "attempt_id": "c35c18bb6ce64c109c6b1d4f537c2acd",
@@ -26190,7 +26197,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1638,
+  "delivered": 1639,
   "expired": 1,
   "uncertain": 11
  },
@@ -27471,7 +27478,8 @@
   "2026-12-13T11:24:55+00:00|Arsenal — Bournemouth|AH1(-0.5)": true,
   "2026-12-13T11:35:00+00:00|Arsenal — Bournemouth|AH2(-0.5)": true,
   "2026-12-13T11:39:24+00:00|Lazio — Roma|Over 3.5": true,
-  "2026-12-13T11:43:21+00:00|Kocaeli Birlik Spor — Genclerbirligi|Over 6.5": true
+  "2026-12-13T11:43:21+00:00|Kocaeli Birlik Spor — Genclerbirligi|Over 6.5": true,
+  "2026-12-13T11:43:21+00:00|Lazio — Roma|Under 1.5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -30718,6 +30726,9 @@
   "item|id:lazio-vs-roma-20261213|Asian Total|Over 3.5": {
    "at_utc": "2026-12-13T11:45:39+00:00"
   },
+  "item|id:lazio-vs-roma-20261213|Half Time Total Goals|Under 1.5": {
+   "at_utc": "2026-12-13T12:00:18+00:00"
+  },
   "item|id:lazio-vs-roma-20261213|Polymarket|AH2(-0.5)": {
    "at_utc": "2026-12-13T09:45:18+00:00"
   },
@@ -33087,7 +33098,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1950,
+ "sent_total": 1951,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -36221,6 +36232,7 @@
   "2026-12-13T11:24:55+00:00|Arsenal — Bournemouth|AH1(-0.5)",
   "2026-12-13T11:35:00+00:00|Arsenal — Bournemouth|AH2(-0.5)",
   "2026-12-13T11:39:24+00:00|Lazio — Roma|Over 3.5",
-  "2026-12-13T11:43:21+00:00|Kocaeli Birlik Spor — Genclerbirligi|Over 6.5"
+  "2026-12-13T11:43:21+00:00|Kocaeli Birlik Spor — Genclerbirligi|Over 6.5",
+  "2026-12-13T11:43:21+00:00|Lazio — Roma|Under 1.5"
  ]
 }
