@@ -15922,13 +15922,15 @@
    "attempt_utc": "2026-12-13T14:54:42+00:00",
    "chars": 206,
    "created_utc": "2026-12-13T14:54:42+00:00",
+   "done_utc": "2026-12-13T14:54:42+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "b39c999c2f44ce253032be5d1a13b9306f6c0e5ffa25a8737ee1546261642c36",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:lorient-vs-lille-20261213|dd0a50e2da67": {
    "attempt_id": "285d0b1bf5c64c3da045026cfe50ab2f",
@@ -20192,12 +20194,17 @@
    "state": "delivered"
   },
   "game|id:prato-vs-robur-siena-20261213|57c0683a9f9a": {
+   "attempt_id": "c3a3c88ccad8444a9eac846502593f7d",
+   "attempt_utc": "2026-12-13T14:54:45+00:00",
+   "chars": 185,
    "created_utc": "2026-12-13T14:54:42+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "4638630a1a28e35e10d52f52aee3afec9609dc0feb358862bef15b294f0536ba",
+   "state": "in_flight"
   },
   "game|id:preston-lions-vs-apia-leichhardt-tigers-20261128|070b7bdfce7c": {
    "attempt_id": "f047812fb67346e6ad0fef376818f8f6",
@@ -26613,7 +26620,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1662,
+  "delivered": 1663,
   "expired": 2,
   "uncertain": 13
  },
@@ -27921,6 +27928,7 @@
   "2026-12-13T14:19:51+00:00|Goztepe — Konyaspor|Over 3": true,
   "2026-12-13T14:20:33+00:00|Atletico de Madrid — Valencia|Over 5": true,
   "2026-12-13T14:32:40+00:00|Salzburg — Wolfsberger|AH2(-0.5)": true,
+  "2026-12-13T14:48:42+00:00|Prato — Robur Siena|Over 4": true,
   "2026-12-13T14:49:07+00:00|Lorient — Lille|AH1(-0.5)": true
  },
  "migrations": {
@@ -28191,7 +28199,7 @@
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos": 100,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Minuto = 61 em diante": 54,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Parte do jogo = 2.ª parte": 99,
-  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 86,
+  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": 87,
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Ritmo indicado pelo bot = menos de 90": 36,
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Dia = fim de semana & Golos em falta para ganhar = até 1 golo": 154,
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Golos em falta para ganhar = até 1 golo": 247,
@@ -32353,6 +32361,9 @@
   "item|id:potenza-sc-vs-audace-cerignola-20261129|Asian Total|Over 5": {
    "at_utc": "2026-11-29T14:54:51+00:00"
   },
+  "item|id:prato-vs-robur-siena-20261213|Asian Total|Over 4": {
+   "at_utc": "2026-12-13T14:54:42+00:00"
+  },
   "item|id:preston-lions-vs-apia-leichhardt-tigers-20261128|Asian Total|Over 3.75": {
    "at_utc": "2026-11-28T05:43:48+00:00"
   },
@@ -33621,7 +33632,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1974,
+ "sent_total": 1975,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Faixa de odd = odd 2,00 a 3,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
@@ -36807,6 +36818,7 @@
   "2026-12-13T14:19:51+00:00|Goztepe — Konyaspor|Over 3",
   "2026-12-13T14:20:33+00:00|Atletico de Madrid — Valencia|Over 5",
   "2026-12-13T14:32:40+00:00|Salzburg — Wolfsberger|AH2(-0.5)",
+  "2026-12-13T14:48:42+00:00|Prato — Robur Siena|Over 4",
   "2026-12-13T14:49:07+00:00|Lorient — Lille|AH1(-0.5)"
  ]
 }
