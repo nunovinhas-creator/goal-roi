@@ -10,7 +10,7 @@ import alerta_under_fav as A        # noqa: E402
 NOW = dt.datetime(2026, 12, 11, 12, 0, tzinfo=dt.timezone.utc)
 
 
-def ev(eid, starts, under=(2.40, 2.25), over=(1.60, 1.68), ml=(1.40, 4.8, 7.5)):
+def ev(eid, starts, under=(2.40, 2.25), over=(1.66, 1.72), ml=(1.40, 4.8, 7.5)):
     t0, t1 = '2026-12-10T15:00:00Z', '2026-12-11T11:00:00Z'
     mk = {'tot|2.5|under': [[t0, under[0]], [t1, under[1]]], 'tot|2.5|over': [[t0, over[0]], [t1, over[1]]],
           'ml|home': [[t0, ml[0]]], 'ml|draw': [[t0, ml[1]]], 'ml|away': [[t0, ml[2]]]}
@@ -24,6 +24,19 @@ class AlertaA(unittest.TestCase):
         self.assertIsNone(A.evaluate(ev('3', '2026-12-11T19:00:00Z', ml=(2.4, 3.3, 3.0)), NOW))    # sem favorito
         self.assertIsNone(A.evaluate(ev('4', '2026-12-12T19:00:00Z'), NOW))                       # amanhã
         self.assertIsNone(A.evaluate(ev('5', '2026-12-11T11:30:00Z'), NOW))                       # já começou
+        self.assertIsNone(A.evaluate(ev('6', '2026-12-11T19:00:00Z', over=(1.66, 1.69)), NOW))     # Over 2,5 < 1,70
+        self.assertIsNotNone(A.evaluate(ev('7', '2026-12-11T19:00:00Z', over=(1.66, 1.70)), NOW))  # 1,70 conta
+
+    def test_anula_quando_over_desce_abaixo_de_170(self):
+        e = ev('1', '2026-12-11T19:00:00Z')
+        st = {'events': {'1': e}}
+        out = []
+        send = lambda t: (out.append(t), 'entregue')[1]
+        A.notify(st, NOW, send)
+        e['mk']['tot|2.5|over'].append(['2026-12-11T12:10:00Z', 1.65])
+        self.assertEqual(A.notify(st, NOW + dt.timedelta(minutes=20), send), 1)
+        self.assertIn('anulada', out[-1])
+        self.assertIn('abaixo de 1,70', out[-1])
 
     def test_envia_uma_vez_e_conta_acertos(self):
         st = {'events': {'1': ev('1', '2026-12-11T19:00:00Z'), '2': ev('2', '2026-12-11T20:00:00Z', under=(2.4, 2.4))}}

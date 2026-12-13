@@ -2,7 +2,8 @@
 
 Condição (análise de 11/12/2026, 858 jogos liquidados: 49/68 = 72 % de Over 2,5 contra 59 % implícito):
   - a odd Under 2,5 da Pinnacle caiu >= 3 % desde a abertura (preço 24 h antes do início, ou o primeiro visto);
-  - o favorito tem probabilidade >= 55 % no 1X2 da Pinnacle (sem margem).
+  - o favorito tem probabilidade >= 55 % no 1X2 da Pinnacle (sem margem);
+  - a odd Over 2,5 da Pinnacle é >= 1,70 (filtro pedido a 13/12/2026).
 Aposta sugerida: Over 2,5.
 
 Corre dentro de scripts/pinnapi_live.py (de 20 em 20 min). Só jogos que começam hoje (hora de Lisboa) e ainda não
@@ -21,6 +22,7 @@ import pinnacle_drops as pd
 LISBOA = ZoneInfo('Europe/Lisbon')
 MIN_UNDER_DROP = 3.0       # %
 MIN_FAV_PROB = 0.55
+MIN_OVER_ODDS = 1.70       # 13/12/2026: só alerta com odd Over 2,5 >= 1,70
 KEEP_DAYS = 60
 
 
@@ -47,7 +49,7 @@ def evaluate(ev, now):
         return None
     drop = (1 - under['c'] / under['o']) * 100
     fav = _fav(card)
-    if drop < MIN_UNDER_DROP or not fav or fav[1] < MIN_FAV_PROB:
+    if drop < MIN_UNDER_DROP or not fav or fav[1] < MIN_FAV_PROB or over['c'] < MIN_OVER_ODDS:
         return None
     p_over = (1 / over['c']) / (1 / over['c'] + 1 / under['c'])
     return {'kickoff': pd.iso(kickoff), 'under_o': under['o'], 'under_c': under['c'], 'under_drop': round(drop, 2),
@@ -102,6 +104,9 @@ def reason(ev, a):
             parts.append('Under 2,5 agora %.2f, queda %.1f %%' % (under['c'], d))
     if fav and fav[1] < MIN_FAV_PROB:
         parts.append('favorito agora %.0f %%' % (100 * fav[1]))
+    over = card.get('tot|2.5|over') or {}
+    if over.get('c') and over['c'] < MIN_OVER_ODDS:
+        parts.append('Over 2,5 agora %.2f, abaixo de 1,70' % over['c'])
     return '; '.join(parts) or 'odds em falta'
 
 
