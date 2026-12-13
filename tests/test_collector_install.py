@@ -119,7 +119,7 @@ class WorkflowInstall(unittest.TestCase):
         workflows = ROOT/'.github/workflows'
         initializer = 'initialize-workers-ai-budget.yml'
         self.assertEqual(sorted(p.name for p in workflows.iterdir()),
-                         ['carteiras.yml', 'collect.yml', 'continuity.yml', 'dropping-odds.yml', initializer,
+                         ['carteiras.yml', 'collect.yml', 'continuity.yml', 'dropping-odds.yml', 'fase1-auditoria.yml', initializer,
                           'pinnacle-drops.yml', 'pinnapi-live.yml', 'pinnapi-probe.yml', 'polymarket-rehearsal.yml', 'tests.yml'])
         rehearsal = (workflows/'polymarket-rehearsal.yml').read_text(encoding='utf-8')
         self.assertIn('permissions:\n  contents: read\njobs:', rehearsal)
@@ -130,6 +130,13 @@ class WorkflowInstall(unittest.TestCase):
         self.assertEqual(re.findall(r'^on: (.+)$', text, re.M), ['workflow_dispatch'])
         self.assertIn('permissions:\n  contents: write\n\njobs:', text)
         self.assertNotIn('scangoal-write', text)
+
+    def test_fase1_audit_workflow_is_read_only(self):
+        text = (ROOT/'.github/workflows/fase1-auditoria.yml').read_text(encoding='utf-8')
+        self.assertIn('permissions:\n  contents: read\n', text)
+        self.assertNotIn('git push', text)
+        self.assertNotIn('pull_request', text)
+        self.assertEqual(sorted(set(re.findall(r'secrets\.[A-Z_]+', text))), ['secrets.BSD_API_KEY', 'secrets.HIGHLIGHTLY_KEY'])
 
     def test_carteiras_workflow_is_isolated(self):
         text = (ROOT/'.github/workflows/carteiras.yml').read_text(encoding='utf-8')
