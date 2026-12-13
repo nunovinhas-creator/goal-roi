@@ -42,6 +42,7 @@ from scangoal.parser import selection_1x2  # noqa: E402
 from scangoal.results_bsd import norm_team  # noqa: E402
 
 LEDGER_DIR = ROOT / 'data' / 'ledger'
+ALIASES = LEDGER_DIR / 'team_aliases.csv'   # (nome_fonte, fonte, nome_canonico): troca o nome antes da comparação exata
 FONTES = LEDGER_DIR / 'fontes'
 PINNACLE_FROM = '2026-11-25'          # antes disto não há odds da Pinnacle guardadas
 METHOD = 'basic'
@@ -144,7 +145,8 @@ class Row(dict):
 class Closes:
     """Fechos Pinnacle por jogo: pinnacle-dados (real, sem hora), pinnapi-dados (última fotografia)."""
 
-    def __init__(self, hist, live, archive):
+    def __init__(self, hist, live, archive, aliases=None):
+        self.aliases = aliases or {}                 # (fonte, nome normalizado) -> nome Pinnacle normalizado
         self.hist = {str(g['fixtureId']): g for g in (hist or {}).get('games', {}).values()}
         self.live = live or {}
         self.archive = {}
@@ -166,15 +168,23 @@ class Closes:
         if ref not in refs:
             refs.append(ref)
 
-    def exact(self, date, home, away):
-        """Correspondência exata: -> ref ou (None, motivo). Prefere pinnacle-dados (fecho real)."""
-        refs = self.index.get((date, norm_team(home), norm_team(away)), [])
-        for kind in ('real', 'ultima_foto'):
-            mine = [r for r in refs if r[0] == kind]
-            if len(mine) == 1:
-                return mine[0], None
-            if len(mine) > 1:
-                return None, 'pinnacle_ambiguo'
+    def exact(self, date, home, away, fonte=None):
+        """Correspondência exata: -> (ref, motivo). Prefere pinnacle-dados (fecho real).
+
+        Com `fonte`, os nomes passam primeiro pela tabela de aliases; a comparação continua a ser de igualdade.
+        motivo = 'via_alias' quando só correspondeu por causa de um alias."""
+        h, a = norm_team(home), norm_team(away)
+        ah, aa = self.aliases.get((fonte, h), h), self.aliases.get((fonte, a), a)
+        for names, why in (((h, a), None), ((ah, aa), 'via_alias')):
+            if why and names == (h, a):
+                break
+            refs = self.index.get((date, *names), [])
+            for kind in ('real', 'ultima_foto'):
+                mine = [r for r in refs if r[0] == kind]
+                if len(mine) == 1:
+                    return mine[0], why
+                if len(mine) > 1:
+                    return None, 'pinnacle_ambiguo'
         return None, None
 
     def close(self, ref, key):
@@ -226,6 +236,15 @@ class Closes:
         complete = all(s in outcomes for s in need)
         return {'outcomes': outcomes, 'side': side, 'tipo': kind, 'min_antes_ko': mins, 'completo': complete,
                 'flags': flags, 'need': need}
+
+
+def load_aliases(path=ALIASES):
+    if not Path(path).exists():
+        return {}
+    out = {}
+    for r in csv.DictReader(io.StringIO(Path(path).read_text(encoding='utf-8'))):
+        out[(r['fonte'], norm_team(r['nome_fonte']))] = norm_team(r['nome_canonico'])
+    return out
 
 
 def apply_close(row, info, odd_tomada, key):
@@ -411,7 +430,7 @@ def scangoal_rows(report, closes, flags_out):
             r['match_pinnacle'] = 'nenhum'
         else:
             key = scangoal_key(b) if odd else None
-            ref, why = (closes.exact(kickoff.date().isoformat(), teams[0], teams[1])
+            ref, why = (closes.exact(kickoff.date().isoformat(), teams[0], teams[1], 'scangoal')
                         if kickoff and len(teams) == 2 else (None, 'sem_hora_inicio'))
             r['match_pinnacle'] = 'exato' if ref else 'nenhum'
             if why:
@@ -618,7 +637,7 @@ def p1p5_rows(frozen, closes):
             r.flag('sem_pinnacle')
             r['match_pinnacle'] = 'nenhum'
         else:
-            ref, why = closes.exact(kickoff.date().isoformat(), p['home'], p['away'])
+            ref, why = closes.exact(kickoff.date().isoformat(), p['home'], p['away'], 'scangoal')
             r['match_pinnacle'] = 'exato' if ref else 'nenhum'
             r.flag(why)
             if not ref:
@@ -652,7 +671,7 @@ def overs_rows(frozen, closes):
         if units is not None:
             r['lucro'] = r['lucro_dashboard'] = '%.6f' % units
             r['fonte_resultado'] = r['fonte_dashboard'] = 'BSD'
-        ref, why = closes.exact(kickoff.date().isoformat(), home, away)
+        ref, why = closes.exact(kickoff.date().isoformat(), home, away, 'bsd')
         r['match_pinnacle'] = 'exato' if ref else 'nenhum'
         r.flag(why)
         if not ref:
@@ -872,7 +891,7 @@ def load_inputs(a):
     return raw, src
 
 
-def build(raw):
+def build(raw, aliases=None):
     report = json.loads(raw['report'])
     hist = json.loads(raw['pinnacle_estado'])
     live = json.loads(raw['pinnapi_estado'])
@@ -880,7 +899,7 @@ def build(raw):
     live_pub = json.loads(raw['pinnapi'])
     live['_generated'] = live_pub.get('generated_at_utc')
     archive = [json.loads(x) for x in (raw['closes'] or b'').decode('utf-8').splitlines() if x.strip()]
-    closes = Closes(hist, live, archive)
+    closes = Closes(hist, live, archive, aliases)
     fp = json.loads(raw['quedas_p1p5.json'])
     fo = json.loads(raw['overs_favorito.json'])
     extra = {}
@@ -900,10 +919,15 @@ def main(argv=None):
     cli.add_argument('--pinnacle')
     cli.add_argument('--pinnapi-estado')
     cli.add_argument('--pinnapi')
+    cli.add_argument('--aliases', default=str(ALIASES), help='tabela de aliases (nome_fonte, fonte, nome_canonico)')
     cli.add_argument('--closes', help='closes_archive.jsonl (por omissão origin/pinnapi-dados, se existir)')
     a = cli.parse_args(argv)
     raw, src = load_inputs(a)
-    rows, rec, dup = build(raw)
+    aliases = load_aliases(a.aliases)
+    if Path(a.aliases).exists():
+        b = Path(a.aliases).read_bytes()
+        src['team_aliases.csv'] = {'origem': 'data/ledger/team_aliases.csv', 'sha256': sha(b)}
+    rows, rec, dup = build(raw, aliases)
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     (out / 'picks_ledger.csv').write_text(to_csv(rows, COLUMNS), encoding='utf-8')

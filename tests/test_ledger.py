@@ -127,6 +127,27 @@ class Ledger(unittest.TestCase):
         self.assertEqual(closes.exact('2026-12-05', 'Sporting', 'Benfica'), (None, None))    # sem fuzzy
         self.assertEqual(closes.exact('2026-12-06', 'Sporting CP', 'Benfica'), (None, None))
 
+    def test_alias_keeps_match_exact(self):
+        hist = {'games': {'a': dict(hist_game('a', 3, 1.6, 2.3), home='Sporting CP', away='SL Benfica')}}
+        closes = bl.Closes(hist, {}, [], {('scangoal', 'benfica'): 'sl benfica'})
+        self.assertEqual(closes.exact('2026-12-05', 'Sporting CP', 'Benfica', 'scangoal'), (('real', 'a'), 'via_alias'))
+        self.assertEqual(closes.exact('2026-12-05', 'Sporting CP', 'Benfica', 'bsd'), (None, None))   # alias é por fonte
+        self.assertEqual(closes.exact('2026-12-05', 'Sporting', 'Benfica', 'scangoal'), (None, None))  # o resto continua exato
+
+    def test_alias_proposal_needs_anchor_team_and_kickoff(self):
+        import importlib.util as iu
+        sp = iu.spec_from_file_location('ledger_aliases', ROOT / 'scripts/ledger_aliases.py')
+        la = iu.module_from_spec(sp)
+        sp.loader.exec_module(la)
+        k = bl.utc('2026-12-05T15:00:00Z')
+        games = {('real', '1'): ('Sporting CP', 'SL Benfica', k), ('real', '2'): ('Porto B', 'Braga', k)}
+        picks = [('scangoal', 'Sporting CP', 'Benfica', k),                          # casa igual -> alias de fora
+                 ('scangoal', 'Porto', 'Braga', k),                                  # marcador B diferente -> nada
+                 ('scangoal', 'Sporting CP', 'Benfica Lisboa', bl.utc('2026-12-05T16:00:00Z'))]   # hora longe -> nada
+        aliases, evidence, conflicts = la.propose(picks, games)
+        self.assertEqual(aliases, [{'nome_fonte': 'Benfica', 'fonte': 'scangoal', 'nome_canonico': 'SL Benfica'}])
+        self.assertEqual(conflicts, [])
+
     def test_fails_when_reconciliation_does_not_match(self):
         hist, hist_pub, live, live_pub, report = fixtures()
         bad = copy.deepcopy(hist_pub)
