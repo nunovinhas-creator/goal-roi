@@ -19099,13 +19099,15 @@
    "attempt_utc": "2026-12-13T13:06:12+00:00",
    "chars": 205,
    "created_utc": "2026-12-13T13:06:12+00:00",
+   "done_utc": "2026-12-13T13:06:12+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "50f91eb43097305c81f0a11f78455a14565269b1d39c8b77920a3a78d037990c",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:oss-vs-almere-20261204|348729e73516": {
    "attempt_id": "677418be037245eba87bbc718cf7e77f",
@@ -20095,12 +20097,17 @@
    "state": "delivered"
   },
   "game|id:psv-eindhoven-vs-telstar-20261213|49cbccd90312": {
+   "attempt_id": "42bf4f66e474458f8655c67112f5b7e8",
+   "attempt_utc": "2026-12-13T13:06:14+00:00",
+   "chars": 200,
    "created_utc": "2026-12-13T13:06:12+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "d7bbda0a3ccc3256fda282501f9247039c41f1e9f27685310d9c9fc90a0b0c82",
+   "state": "in_flight"
   },
   "game|id:pyramids-vs-future-sc-20261201|b726b9e3e8a6": {
    "attempt_id": "8c4c71ebebda49369f981ab9e2d173bb",
@@ -26310,7 +26317,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1646,
+  "delivered": 1647,
   "expired": 1,
   "uncertain": 11
  },
@@ -27599,6 +27606,7 @@
   "2026-12-13T12:38:09+00:00|Arsenal — Bournemouth|Yes/Yes": true,
   "2026-12-13T12:50:21+00:00|Caykur Rizespor — Istanbul Basaksehir|Istanbul Basaksehir": true,
   "2026-12-13T12:52:55+00:00|Sunderland — Nottingham Forest|Under 2.5": true,
+  "2026-12-13T12:55:28+00:00|PSV Eindhoven — Telstar|Over 2.5": true,
   "2026-12-13T13:02:43+00:00|Osnabruck — St Pauli|Over 0.5": true
  },
  "migrations": {
@@ -32013,6 +32021,9 @@
   "item|id:psv-eindhoven-vs-go-ahead-eagles-20261128|Half Time Total Goals|Over 1.5": {
    "at_utc": "2026-11-28T18:28:14+00:00"
   },
+  "item|id:psv-eindhoven-vs-telstar-20261213|Total Goals|Over 2.5": {
+   "at_utc": "2026-12-13T13:06:12+00:00"
+  },
   "item|id:pyramids-vs-future-sc-20261201|Asian Total|Over 4": {
    "at_utc": "2026-12-01T19:32:03+00:00"
   },
@@ -33239,7 +33250,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1958,
+ "sent_total": 1959,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -36379,6 +36390,7 @@
   "2026-12-13T12:38:09+00:00|Arsenal — Bournemouth|Yes/Yes",
   "2026-12-13T12:50:21+00:00|Caykur Rizespor — Istanbul Basaksehir|Istanbul Basaksehir",
   "2026-12-13T12:52:55+00:00|Sunderland — Nottingham Forest|Under 2.5",
+  "2026-12-13T12:55:28+00:00|PSV Eindhoven — Telstar|Over 2.5",
   "2026-12-13T13:02:43+00:00|Osnabruck — St Pauli|Over 0.5"
  ]
 }
