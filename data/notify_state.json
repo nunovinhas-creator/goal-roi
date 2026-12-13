@@ -5372,6 +5372,19 @@
    "sha256": "00a8c965c0d26a8e19dab5944a4805e8c848d394c63383344024d030ee65a8b4",
    "state": "delivered"
   },
+  "game|id:atletico-de-madrid-vs-valencia-20261213|c58a90a20b3d": {
+   "attempt_id": "61d0fa0d02b44cf6a93505a1de87f6a6",
+   "attempt_utc": "2026-12-13T14:28:31+00:00",
+   "chars": 337,
+   "created_utc": "2026-12-13T14:28:30+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "56b92c1d3a371e5f0b299179b871ed608688f33251577e8c8cbd4351398978a9",
+   "state": "in_flight"
+  },
   "game|id:atletico-de-madrid-vs-viking-20261125|efdf662d8895": {
    "attempt_id": "1a5d00b4bea94e2181a4fa85e7472a96",
    "attempt_utc": "2026-11-25T21:52:54+00:00",
@@ -12566,6 +12579,14 @@
    "sha256": "c770b7541e880a150668f5a4b6404815124448b1bcd1ad84ae6555cdfa705e80",
    "state": "delivered"
   },
+  "game|id:goztepe-vs-konyaspor-20261213|9af2da4db3c8": {
+   "created_utc": "2026-12-13T14:28:30+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:goztepe-vs-trabzonspor-20261130|84da698b08cc": {
    "attempt_id": "568f177d41b749f89ffb4109ce5ee2e5",
    "attempt_utc": "2026-11-29T22:23:48+00:00",
@@ -16197,6 +16218,14 @@
    "kind": "hint",
    "sha256": "1d64ad1f9ffea0d61e5412ec3c3dfb319fc7644a0ea8479dc722ad7708421c32",
    "state": "delivered"
+  },
+  "game|id:mainz-vs-freiburg-20261213|bd7c2b8ef7ee": {
+   "created_utc": "2026-12-13T14:28:30+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:mainz-vs-freiburg-20261213|cbc80d057f1d": {
    "attempt_id": "c6eba85871d04e70a49ca21210a1bf05",
@@ -22784,6 +22813,14 @@
    "sha256": "13cb69b76c6f6d78c3644faa2bc2da2fdd3cd1b2c3abc22c5e4d4c959a5dfcca",
    "state": "delivered"
   },
+  "game|id:sion-vs-basel-20261213|1baa1c2d9a65": {
+   "created_utc": "2026-12-13T14:28:30+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:sisaket-united-vs-lamphun-warrior-20261205|ebf1f0bb109f": {
    "attempt_id": "c7dc18d83e494882809892ed5f7a65a6",
    "attempt_utc": "2026-12-05T12:54:02+00:00",
@@ -26491,12 +26528,12 @@
  "format_last_run_utc": "2026-12-13T14:13:34+00:00",
  "health": {
   "reference": {
-   "bsd_results": 291,
-   "eligible": 5073,
+   "bsd_results": 293,
+   "eligible": 5083,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 547,
    "hypotheses": 23478,
-   "settled_bets": 3886,
+   "settled_bets": 3892,
    "status_rules": "chronological_eprocess_v3",
    "statuses": 1383,
    "validation_state": "not_activated"
@@ -27785,7 +27822,9 @@
   "2026-12-13T13:48:45+00:00|Fenerbahce — Trabzonspor|AH2(+0.5)": true,
   "2026-12-13T13:54:07+00:00|Bochum — Heidenheim|Over 4": true,
   "2026-12-13T13:57:13+00:00|Atletico de Madrid — Valencia|Over 5.5": true,
-  "2026-12-13T14:00:00+00:00|Salzburg — Wolfsberger|Over 2.5": true
+  "2026-12-13T14:00:00+00:00|Salzburg — Wolfsberger|Over 2.5": true,
+  "2026-12-13T14:11:46+00:00|Atletico de Madrid — Valencia|Over 5.5": true,
+  "2026-12-13T14:20:33+00:00|Atletico de Madrid — Valencia|Over 5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -28919,8 +28958,14 @@
   "item|id:atletico-de-madrid-vs-real-betis-20261206|Polymarket|AH2(+0.5)": {
    "at_utc": "2026-12-06T19:53:15+00:00"
   },
+  "item|id:atletico-de-madrid-vs-valencia-20261213|Asian Total|Over 5": {
+   "at_utc": "2026-12-13T14:28:30+00:00"
+  },
   "item|id:atletico-de-madrid-vs-valencia-20261213|Asian Total|Over 5.5": {
    "at_utc": "2026-12-13T14:01:14+00:00"
+  },
+  "item|id:atletico-de-madrid-vs-valencia-20261213|Total Goals|Over 5.5": {
+   "at_utc": "2026-12-13T14:28:30+00:00"
   },
   "item|id:atletico-de-madrid-vs-viking-20261125|1st Half - Atletico Madrid Exact Corners|4+": {
    "at_utc": "2026-11-25T15:59:01+00:00"
@@ -33738,12 +33783,10 @@
   "Betfair | Momento = antes do jogo & Quota de mercado = 80 % ou mais & Volume na seleção = 10 mil $ ou mais": "abandonada",
   "Betfair | Momento = antes do jogo & Quota de mercado = menos de 80 % & Seleção = empate": "abandonada",
   "Betfair | Momento = antes do jogo & Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
-  "Betfair | Momento = antes do jogo & Quota de mercado = menos de 80 % & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Momento = antes do jogo & Quota depois do sinal = desceu & Seleção = equipa de fora": "abandonada",
   "Betfair | Momento = antes do jogo & Quota depois do sinal = desceu & Volume na seleção = 10 mil $ ou mais": "abandonada",
   "Betfair | Momento = antes do jogo & Quota depois do sinal = subiu & Reforço = reforço ×4 ou mais": "abandonada",
   "Betfair | Momento = antes do jogo & Quota depois do sinal = subiu & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
-  "Betfair | Momento = antes do jogo & Reforço = reforço ×2 & Seleção = equipa de fora": "abandonada",
   "Betfair | Momento = antes do jogo & Reforço = reforço ×4 ou mais": "abandonada",
   "Betfair | Momento = antes do jogo & Reforço = reforço ×4 ou mais & Seleção = equipa de fora": "abandonada",
   "Betfair | Momento = antes do jogo & Reforço = reforço ×4 ou mais & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -33853,7 +33896,6 @@
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = 10 mil $ ou mais & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
-  "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Tamanho do mercado = 10 mil $ ou mais & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Velocidade do reforço = ×4 em mais de 30 min & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
@@ -34134,6 +34176,7 @@
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Minuto = 61 em diante & Ritmo indicado pelo bot = menos de 90": "abandonada",
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Ritmo indicado pelo bot = menos de 90": "abandonada",
+  "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Ritmo indicado pelo bot = menos de 90 & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Golos até ao sinal = 1 ou 2": "abandonada",
   "Jogo aberto | Faixa de odd = odd até 1,50 & Golos até ao sinal = 1 ou 2 & Minuto = 31 a 60": "abandonada",
@@ -34205,6 +34248,7 @@
   "Jogo aberto | Hora (UTC) = tarde & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Hora (UTC) = tarde & Minuto = 61 em diante & Ritmo indicado pelo bot = menos de 90": "abandonada",
   "Jogo aberto | Hora (UTC) = tarde & Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
+  "Jogo aberto | Marcador no momento = diferença de 1 golo & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Marcador no momento = diferença de 1 golo & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Marcador no momento = diferença de 1 golo & Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Marcador no momento = diferença de 2 ou mais golos & Minuto = 31 a 60 & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
@@ -34826,6 +34870,7 @@
   "Stake | Momento do aviso = mais de 45 min depois do início & Número de apostas = várias & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Momento do aviso = mais de 45 min depois do início & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Stake | Momento do aviso = mais de 45 min depois do início & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais": "abandonada",
+  "Stake | Momento do aviso = mais de 45 min depois do início & Outros sinais no mesmo jogo = jogo com um só tipo de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Momento do aviso = mais de 45 min depois do início & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Stake | Momento do aviso = mais de 45 min depois do início & Outros sinais no mesmo jogo = jogo com vários tipos de sinal & Valor da aposta = 10 mil $ ou mais": "abandonada",
   "Stake | Momento do aviso = mais de 45 min depois do início & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
@@ -36634,6 +36679,8 @@
   "2026-12-13T13:48:45+00:00|Fenerbahce — Trabzonspor|AH2(+0.5)",
   "2026-12-13T13:54:07+00:00|Bochum — Heidenheim|Over 4",
   "2026-12-13T13:57:13+00:00|Atletico de Madrid — Valencia|Over 5.5",
-  "2026-12-13T14:00:00+00:00|Salzburg — Wolfsberger|Over 2.5"
+  "2026-12-13T14:00:00+00:00|Salzburg — Wolfsberger|Over 2.5",
+  "2026-12-13T14:11:46+00:00|Atletico de Madrid — Valencia|Over 5.5",
+  "2026-12-13T14:20:33+00:00|Atletico de Madrid — Valencia|Over 5"
  ]
 }
