@@ -5362,13 +5362,15 @@
    "attempt_utc": "2026-12-13T14:01:14+00:00",
    "chars": 218,
    "created_utc": "2026-12-13T14:01:14+00:00",
+   "done_utc": "2026-12-13T14:01:14+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "00a8c965c0d26a8e19dab5944a4805e8c848d394c63383344024d030ee65a8b4",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:atletico-de-madrid-vs-viking-20261125|efdf662d8895": {
    "attempt_id": "1a5d00b4bea94e2181a4fa85e7472a96",
@@ -6917,12 +6919,17 @@
    "state": "delivered"
   },
   "game|id:bochum-vs-heidenheim-20261213|1ba69041a3b8": {
+   "attempt_id": "0bda54e341b84068b2abfa7ce2e30235",
+   "attempt_utc": "2026-12-13T14:01:16+00:00",
+   "chars": 185,
    "created_utc": "2026-12-13T14:01:14+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "cf26ca9bb503aa805dd36fbebd9a7c0e7fc9eec3568f446f17246add870ca88a",
+   "state": "in_flight"
   },
   "game|id:bodo-glimt-vs-lask-linz-20261124|08ace744f14d": {
    "attempt_id": "22623080e3604e54a95f35eac9e18f86",
@@ -26453,7 +26460,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1654,
+  "delivered": 1655,
   "expired": 1,
   "uncertain": 12
  },
@@ -27751,6 +27758,7 @@
   "2026-12-13T13:32:04+00:00|Brighton — Everton|AH1(-0.5)": true,
   "2026-12-13T13:35:16+00:00|Virtus Entella — Arezzo|AH1(-0.5)": true,
   "2026-12-13T13:40:17+00:00|Mainz — Freiburg|Under 2.5": true,
+  "2026-12-13T13:54:07+00:00|Bochum — Heidenheim|Over 4": true,
   "2026-12-13T13:57:13+00:00|Atletico de Madrid — Valencia|Over 5.5": true
  },
  "migrations": {
@@ -29258,6 +29266,9 @@
   },
   "item|id:bochum-vs-darmstadt-20261127|1X2|1": {
    "at_utc": "2026-11-27T07:43:03+00:00"
+  },
+  "item|id:bochum-vs-heidenheim-20261213|Asian Total|Over 4": {
+   "at_utc": "2026-12-13T14:01:14+00:00"
   },
   "item|id:bodo-glimt-vs-lask-linz-20261124|1x2|Bodo Glimt": {
    "at_utc": "2026-11-24T18:53:01+00:00"
@@ -33419,7 +33430,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1966,
+ "sent_total": 1967,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -36580,6 +36591,7 @@
   "2026-12-13T13:32:04+00:00|Brighton — Everton|AH1(-0.5)",
   "2026-12-13T13:35:16+00:00|Virtus Entella — Arezzo|AH1(-0.5)",
   "2026-12-13T13:40:17+00:00|Mainz — Freiburg|Under 2.5",
+  "2026-12-13T13:54:07+00:00|Bochum — Heidenheim|Over 4",
   "2026-12-13T13:57:13+00:00|Atletico de Madrid — Valencia|Over 5.5"
  ]
 }
