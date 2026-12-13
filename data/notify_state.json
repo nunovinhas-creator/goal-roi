@@ -7809,12 +7809,17 @@
    "state": "delivered"
   },
   "game|id:brighton-vs-everton-20261213|8f2a20b9a79f": {
+   "attempt_id": "3b47e86c0e8e4b93ae9d3c07c4881998",
+   "attempt_utc": "2026-12-13T13:40:05+00:00",
+   "chars": 201,
    "created_utc": "2026-12-13T13:40:02+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "531deb763dd3ec6dfb15876c9da90de2f777da5d24477c8f44d8d433e05adaf2",
+   "state": "in_flight"
   },
   "game|id:brighton-vs-everton-20261213|a7981f0b8290": {
    "attempt_id": "6f25b018f0f44c0893228d5b7b33b2fe",
@@ -25129,13 +25134,15 @@
    "attempt_utc": "2026-12-13T13:40:02+00:00",
    "chars": 196,
    "created_utc": "2026-12-13T13:40:02+00:00",
+   "done_utc": "2026-12-13T13:40:02+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "b09bfc53e22fa2e8a231675ea8090a5c9cdbc99ac4b7a11b537fc396a2999f54",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:virtus-entella-vs-verona-20261124|74fb93356eb1": {
    "attempt_id": "e084b9403502405ea7384968420578fb",
@@ -26400,7 +26407,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1651,
+  "delivered": 1652,
   "expired": 1,
   "uncertain": 12
  },
@@ -27695,6 +27702,7 @@
   "2026-12-13T13:20:05+00:00|Fk Qarabag — Zira Fk|Over 3": true,
   "2026-12-13T13:20:36+00:00|Lazio — Roma|Over 1.5": true,
   "2026-12-13T13:23:06+00:00|Kartal Bulvarspor — Golcukspor|Over 3.5": true,
+  "2026-12-13T13:32:04+00:00|Brighton — Everton|AH1(-0.5)": true,
   "2026-12-13T13:35:16+00:00|Virtus Entella — Arezzo|AH1(-0.5)": true
  },
  "migrations": {
@@ -29387,6 +29395,9 @@
   },
   "item|id:brighton-vs-everton-20261213|Asian Total|Under 2.25": {
    "at_utc": "2026-12-13T09:57:31+00:00"
+  },
+  "item|id:brighton-vs-everton-20261213|Polymarket|AH1(-0.5)": {
+   "at_utc": "2026-12-13T13:40:02+00:00"
   },
   "item|id:brighton-vs-newcastle-united-20261129|1X2|1": {
    "at_utc": "2026-11-27T14:12:56+00:00"
@@ -33353,7 +33364,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1963,
+ "sent_total": 1964,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -36500,6 +36511,7 @@
   "2026-12-13T13:20:05+00:00|Fk Qarabag — Zira Fk|Over 3",
   "2026-12-13T13:20:36+00:00|Lazio — Roma|Over 1.5",
   "2026-12-13T13:23:06+00:00|Kartal Bulvarspor — Golcukspor|Over 3.5",
+  "2026-12-13T13:32:04+00:00|Brighton — Everton|AH1(-0.5)",
   "2026-12-13T13:35:16+00:00|Virtus Entella — Arezzo|AH1(-0.5)"
  ]
 }
