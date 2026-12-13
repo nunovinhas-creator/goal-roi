@@ -4537,13 +4537,15 @@
    "attempt_utc": "2026-12-13T15:08:50+00:00",
    "chars": 317,
    "created_utc": "2026-12-13T15:08:50+00:00",
+   "done_utc": "2026-12-13T15:08:50+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "4d467edc90f25bbb466ef8a768db85061fa3aa63508211c1bd340832b67f93ea",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:arsenal-vs-bournemouth-20261213|3d1c93695636": {
    "attempt_id": "1c7c3154391b4ecea88fb1057028c951",
@@ -5726,12 +5728,17 @@
    "state": "delivered"
   },
   "game|id:az-alkmaar-vs-nec-nijmegen-20261213|210001df0026": {
+   "attempt_id": "592c963b6a95403a845f885b4eec48d1",
+   "attempt_utc": "2026-12-13T15:08:53+00:00",
+   "chars": 200,
    "created_utc": "2026-12-13T15:08:50+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "50fcc02faa165e3423e170cb7ce85cbc2b33f7a3cca2fa3ddd7d466a5883f00d",
+   "state": "in_flight"
   },
   "game|id:az-alkmaar-vs-psv-eindhoven-20261205|03ae7f692ea6": {
    "attempt_id": "974c7fd4d0e248899fb02efc4dcbff8a",
@@ -26664,7 +26671,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1667,
+  "delivered": 1668,
   "expired": 2,
   "uncertain": 13
  },
@@ -27978,6 +27985,7 @@
   "2026-12-13T14:48:42+00:00|Prato — Robur Siena|Over 4": true,
   "2026-12-13T14:49:07+00:00|Lorient — Lille|AH1(-0.5)": true,
   "2026-12-13T14:52:29+00:00|Arsenal — Bournemouth|Draw": true,
+  "2026-12-13T14:52:48+00:00|AZ Alkmaar — NEC Nijmegen|AH1(-0.5)": true,
   "2026-12-13T14:55:25+00:00|Arsenal — Bournemouth|AH2(+0.5)": true
  },
  "migrations": {
@@ -29205,6 +29213,9 @@
   },
   "item|id:avs-vs-leixoes-20261128|Total Goals|Over 6.5": {
    "at_utc": "2026-11-28T12:42:11+00:00"
+  },
+  "item|id:az-alkmaar-vs-nec-nijmegen-20261213|Polymarket|AH1(-0.5)": {
+   "at_utc": "2026-12-13T15:08:50+00:00"
   },
   "item|id:az-alkmaar-vs-psv-eindhoven-20261205|Half Time Next Team To Score|AZ Alkmaar": {
    "at_utc": "2026-12-05T19:30:04+00:00"
@@ -33696,7 +33707,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1979,
+ "sent_total": 1980,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Faixa de odd = odd 2,00 a 3,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
@@ -36884,6 +36895,7 @@
   "2026-12-13T14:48:42+00:00|Prato — Robur Siena|Over 4",
   "2026-12-13T14:49:07+00:00|Lorient — Lille|AH1(-0.5)",
   "2026-12-13T14:52:29+00:00|Arsenal — Bournemouth|Draw",
+  "2026-12-13T14:52:48+00:00|AZ Alkmaar — NEC Nijmegen|AH1(-0.5)",
   "2026-12-13T14:55:25+00:00|Arsenal — Bournemouth|AH2(+0.5)"
  ]
 }
