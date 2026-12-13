@@ -4578,12 +4578,17 @@
    "state": "delivered"
   },
   "game|id:arsenal-vs-bournemouth-20261213|d29044cd9069": {
+   "attempt_id": "c0894d6bc36f4243bf0327a74976946b",
+   "attempt_utc": "2026-12-13T14:54:47+00:00",
+   "chars": 222,
    "created_utc": "2026-12-13T14:54:42+00:00",
    "events": [
-    "pending"
+    "pending",
+    "intent"
    ],
    "kind": "hint",
-   "state": "pending"
+   "sha256": "8e7b2a275504bd7ec33a0b70e1ce236b1284e7bcab27258a9db5fcb44c75a633",
+   "state": "in_flight"
   },
   "game|id:arsenal-vs-dortmund-20261124|0820f0da5370": {
    "attempt_id": "8fd63f5f99434fe2810e68bfb3d5ead5",
@@ -20198,13 +20203,15 @@
    "attempt_utc": "2026-12-13T14:54:45+00:00",
    "chars": 185,
    "created_utc": "2026-12-13T14:54:42+00:00",
+   "done_utc": "2026-12-13T14:54:42+00:00",
    "events": [
     "pending",
-    "intent"
+    "intent",
+    "delivered"
    ],
    "kind": "hint",
    "sha256": "4638630a1a28e35e10d52f52aee3afec9609dc0feb358862bef15b294f0536ba",
-   "state": "in_flight"
+   "state": "delivered"
   },
   "game|id:preston-lions-vs-apia-leichhardt-tigers-20261128|070b7bdfce7c": {
    "attempt_id": "f047812fb67346e6ad0fef376818f8f6",
@@ -26620,7 +26627,7 @@
   }
  },
  "delivery_counts": {
-  "delivered": 1663,
+  "delivered": 1664,
   "expired": 2,
   "uncertain": 13
  },
@@ -27928,6 +27935,7 @@
   "2026-12-13T14:19:51+00:00|Goztepe — Konyaspor|Over 3": true,
   "2026-12-13T14:20:33+00:00|Atletico de Madrid — Valencia|Over 5": true,
   "2026-12-13T14:32:40+00:00|Salzburg — Wolfsberger|AH2(-0.5)": true,
+  "2026-12-13T14:43:22+00:00|Arsenal — Bournemouth|Over 2.5": true,
   "2026-12-13T14:48:42+00:00|Prato — Robur Siena|Over 4": true,
   "2026-12-13T14:49:07+00:00|Lorient — Lille|AH1(-0.5)": true
  },
@@ -28889,6 +28897,9 @@
   },
   "item|id:arsenal-vs-bournemouth-20261213|1st/2nd Half Both Teams to Score|Yes/Yes": {
    "at_utc": "2026-12-13T12:45:13+00:00"
+  },
+  "item|id:arsenal-vs-bournemouth-20261213|Half Time Total Goals|Over 2.5": {
+   "at_utc": "2026-12-13T14:54:42+00:00"
   },
   "item|id:arsenal-vs-bournemouth-20261213|Polymarket|AH1(-0.5)": {
    "at_utc": "2026-12-13T11:31:08+00:00"
@@ -33632,7 +33643,7 @@
   "TOTALS_FORM": "poucos dados",
   "WEAKENED_LINEUP": "poucos dados"
  },
- "sent_total": 1975,
+ "sent_total": 1976,
  "statuses": {
   "Betfair | Antecedência = 60 min ou menos & Faixa de odd = odd 2,00 a 3,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
@@ -36818,6 +36829,7 @@
   "2026-12-13T14:19:51+00:00|Goztepe — Konyaspor|Over 3",
   "2026-12-13T14:20:33+00:00|Atletico de Madrid — Valencia|Over 5",
   "2026-12-13T14:32:40+00:00|Salzburg — Wolfsberger|AH2(-0.5)",
+  "2026-12-13T14:43:22+00:00|Arsenal — Bournemouth|Over 2.5",
   "2026-12-13T14:48:42+00:00|Prato — Robur Siena|Over 4",
   "2026-12-13T14:49:07+00:00|Lorient — Lille|AH1(-0.5)"
  ]
