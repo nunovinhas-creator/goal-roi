@@ -176,6 +176,19 @@ def consult(sample, log=print):
     return out
 
 
+def upper95(k, n):
+    """Limite superior unilateral a 95 % (Clopper-Pearson) da taxa de divergência com k em n; None se n = 0."""
+    if not n:
+        return None
+    from math import comb
+    cdf = lambda p: sum(comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k + 1))
+    lo, hi = k / n, 1.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if cdf(mid) > 0.05 else (lo, mid)
+    return hi
+
+
 def evaluate(sample, consulta):
     rows = []
     for r in sample:
@@ -201,7 +214,8 @@ def evaluate(sample, consulta):
         comp = [r for r in mine if r['estado'] in ('concorda', 'diverge')]
         div = sum(r['estado'] == 'diverge' for r in comp)
         summary[t] = {'amostra': len(mine), 'comparaveis': len(comp), 'divergencias': div,
-                      'taxa': div / len(comp) if comp else None,
+                      'taxa': div / len(comp) if comp else None, 'limite_sup_95': upper95(div, len(comp)),
+                      'conclusivo': bool(comp) and upper95(div, len(comp)) <= LIMIT,
                       'sem_resultado': sum(r['estado'] == 'sem_resultado_independente' for r in mine),
                       'devolucoes': sum(r['estado'] == 'devolucao' for r in mine)}
     return rows, summary
@@ -237,9 +251,10 @@ def main(argv=None):
         {'consulta': {k: consulta[k] for k in ('consultado_em_utc', 'dias', 'jogos', 'fontes')}, 'semente': SEED,
          'limite': LIMIT, 'por_tipo': summary}, ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
     for t, s in summary.items():
-        print('%-12s amostra %3d comparáveis %3d divergências %2d taxa %s sem resultado %d' % (
+        print('%-12s amostra %3d comparáveis %3d divergências %2d taxa %s lim.sup.95 %s sem resultado %d' % (
             t, s['amostra'], s['comparaveis'], s['divergencias'],
-            '—' if s['taxa'] is None else '%.1f %%' % (100 * s['taxa']), s['sem_resultado']))
+            '—' if s['taxa'] is None else '%.1f %%' % (100 * s['taxa']),
+            '—' if s['limite_sup_95'] is None else '%.1f %%' % (100 * s['limite_sup_95']), s['sem_resultado']))
     over = [t for t, s in summary.items() if s['taxa'] is not None and s['taxa'] > LIMIT]
     if over:
         print('DIVERGENCIA_ACIMA_DE_2PCT: %s' % ', '.join(over))
