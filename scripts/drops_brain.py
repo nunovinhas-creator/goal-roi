@@ -80,6 +80,7 @@ HIT_BETS = BETS + EXTRA_BETS   # todos os mercados (09/12: "se as odds mexem, no
 EDGE_ACTIVE = False
 HIT_N_DISC = 30
 HIT_N_CONF = 60
+HIT_ALERT_MIN_ODDS = 1.70        # 13/12/2026: alertas Telegram do modo acerto só com odd >= 1,70 (a escolha fica registada)
 HIT_MAX_NEW_PER_DAY = 10
 # Exceções por dia (decisão do Nuno): a 09/12 os 10 registos foram gastos nos Overs antes de o modo passar a todos os
 # mercados; nesse dia o limite sobe para que os outros mercados entrem logo.
@@ -991,7 +992,12 @@ def notify(state, now, send, log=print, max_sends=6):
         p['telegram'] = send(message(p))
         sent += 1
     for p in sorted(state.get('brain', {}).get('picks_hit', {}).values(), key=lambda p: p['kickoff']):
-        if p.get('telegram') != 'pendente' or sent >= max_sends:
+        if p.get('telegram') != 'pendente':
+            continue
+        if (p.get('odds') or 0) < HIT_ALERT_MIN_ODDS:
+            p['telegram'] = 'não envia (odd < 1,70)'
+            continue
+        if sent >= max_sends:
             continue
         if pd.utc(p['kickoff']) <= now:
             p['telegram'] = 'expirada'
