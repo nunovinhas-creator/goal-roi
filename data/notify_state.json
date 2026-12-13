@@ -10046,6 +10046,19 @@
    "sha256": "e01dda71b580b26c13290cf6c34245f16d844b3d298f72bba32e87534168758e",
    "state": "delivered"
   },
+  "game|id:cracovia-krakow-vs-lech-poznan-20261213|dc22fd1ea040": {
+   "attempt_id": "9202f7cc83904d959f351a47e8a1a8bd",
+   "attempt_utc": "2026-12-13T15:20:43+00:00",
+   "chars": 205,
+   "created_utc": "2026-12-13T15:20:43+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "0a22df5661afdb83f71616a53d8d4082623338e3ba6125a6b638a02e654c2153",
+   "state": "in_flight"
+  },
   "game|id:crewe-vs-plymouth-20261206|7ed9eba17eb4": {
    "attempt_id": "eb185ee5926147f4907cd22519aa80f6",
    "attempt_utc": "2026-12-06T16:43:53+00:00",
@@ -10165,6 +10178,14 @@
    "kind": "hint",
    "sha256": "5ab50be7f56253d8b2b981f271ce5510d2b1dd27c3bb70427e2a2d4a7004d857",
    "state": "delivered"
+  },
+  "game|id:crystal-palace-vs-manchester-united-20261213|c308cfaaa28d": {
+   "created_utc": "2026-12-13T15:20:43+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:crystal-palace-vs-real-sociedad-20261126|1c6e4aead716": {
    "attempt_id": "e756aa903f8a4db2911c8af3c35cbbb4",
@@ -11564,6 +11585,14 @@
    "kind": "hint",
    "sha256": "c386fc32ce5f577dd1fedb4b74a8b731830509dc89332651f19161f9e0412c98",
    "state": "delivered"
+  },
+  "game|id:fenerbahce-vs-trabzonspor-20261213|3b7f82d94b09": {
+   "created_utc": "2026-12-13T15:20:43+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:fenerbahce-vs-trabzonspor-20261213|c6668c672220": {
    "attempt_id": "038af0896ce04c27b76c214a389cc47e",
@@ -26680,8 +26709,8 @@
  "format_last_run_utc": "2026-12-13T15:08:50+00:00",
  "health": {
   "reference": {
-   "bsd_results": 293,
-   "eligible": 5106,
+   "bsd_results": 295,
+   "eligible": 5112,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 547,
    "hypotheses": 23478,
@@ -27988,7 +28017,8 @@
   "2026-12-13T14:49:07+00:00|Lorient — Lille|AH1(-0.5)": true,
   "2026-12-13T14:52:29+00:00|Arsenal — Bournemouth|Draw": true,
   "2026-12-13T14:52:48+00:00|AZ Alkmaar — NEC Nijmegen|AH1(-0.5)": true,
-  "2026-12-13T14:55:25+00:00|Arsenal — Bournemouth|AH2(+0.5)": true
+  "2026-12-13T14:55:25+00:00|Arsenal — Bournemouth|AH2(+0.5)": true,
+  "2026-12-13T15:14:07+00:00|Cracovia Krakow — Lech Poznan|Over 5": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -30190,6 +30220,9 @@
   },
   "item|id:cracovia-krakow-vs-jagiellonia-20261121|Asian Total|Over 4": {
    "at_utc": "2026-11-21T15:06:31+00:00"
+  },
+  "item|id:cracovia-krakow-vs-lech-poznan-20261213|Asian Total|Over 5": {
+   "at_utc": "2026-12-13T15:20:43+00:00"
   },
   "item|id:crewe-vs-plymouth-20261206|Asian Total|Over 4": {
    "at_utc": "2026-12-06T16:43:53+00:00"
@@ -33711,6 +33744,7 @@
  },
  "sent_total": 1981,
  "statuses": {
+  "Betfair | Antecedência = 60 min ou menos & Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde": "promissora",
   "Betfair | Antecedência = 60 min ou menos & Faixa de odd = odd 2,00 a 3,00 & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": "abandonada",
   "Betfair | Antecedência = 60 min ou menos & Reforço = reforço ×2 & Tamanho do mercado = 10 mil $ ou mais": "abandonada",
@@ -34072,7 +34106,6 @@
   "Betfair | Quota de mercado = 80 % ou mais & Velocidade do reforço = ×4 em mais de 30 min & Volume na seleção = 10 mil $ ou mais": "abandonada",
   "Betfair | Quota de mercado = 80 % ou mais & Volume na seleção = 10 mil $ ou mais": "abandonada",
   "Betfair | Quota de mercado = menos de 80 % & Seleção = empate": "abandonada",
-  "Betfair | Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Betfair | Quota de mercado = menos de 80 % & Sinal anterior de outro tipo no mesmo jogo = não & Volume na seleção = menos de 10 mil $": "abandonada",
   "Betfair | Quota depois do sinal = desceu & Seleção = equipa de fora": "abandonada",
   "Betfair | Quota depois do sinal = desceu & Seleção = equipa de fora & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
@@ -36898,6 +36931,7 @@
   "2026-12-13T14:49:07+00:00|Lorient — Lille|AH1(-0.5)",
   "2026-12-13T14:52:29+00:00|Arsenal — Bournemouth|Draw",
   "2026-12-13T14:52:48+00:00|AZ Alkmaar — NEC Nijmegen|AH1(-0.5)",
-  "2026-12-13T14:55:25+00:00|Arsenal — Bournemouth|AH2(+0.5)"
+  "2026-12-13T14:55:25+00:00|Arsenal — Bournemouth|AH2(+0.5)",
+  "2026-12-13T15:14:07+00:00|Cracovia Krakow — Lech Poznan|Over 5"
  ]
 }
