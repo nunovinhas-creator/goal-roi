@@ -112,6 +112,13 @@ class HitMode(unittest.TestCase):
         self.assertIn('B&amp;C', m)
         self.assertIn('Over 2,5', m)
 
+    def test_message_hit_shows_market_odds_and_target(self):
+        p = {'kickoff': '2026-12-20T18:00:00Z', 'home': 'Kyoto', 'away': 'Chiba', 'league': 'J League', 'bet': 'o25_under',
+             'key': 'tot|2.5|under', 'odds': 1.93, 'text': 'x', 'hold': {'hit': 0.63, 'n': 60, 'base': 0.42}}
+        m = br.message_hit(p)
+        self.assertIn('Odd Pinnacle agora do Under 2,5: 1,93', m)
+        self.assertIn('Apostar só com odd ≥ 1,85', m)
+
 
 if __name__ == '__main__':
     unittest.main()
