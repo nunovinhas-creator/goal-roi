@@ -4577,6 +4577,14 @@
    "sha256": "5333beac6f616166da10b658cba24d3ee027fedd3fba6f401ff60fa616778a96",
    "state": "delivered"
   },
+  "game|id:arsenal-vs-bournemouth-20261213|d29044cd9069": {
+   "created_utc": "2026-12-13T14:54:42+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
+  },
   "game|id:arsenal-vs-dortmund-20261124|0820f0da5370": {
    "attempt_id": "8fd63f5f99434fe2810e68bfb3d5ead5",
    "attempt_utc": "2026-11-24T21:15:52+00:00",
@@ -15903,10 +15911,24 @@
   "game|id:lorient-vs-lille-20261213|1b127b8523c4": {
    "created_utc": "2026-12-13T14:40:13+00:00",
    "events": [
-    "pending"
+    "pending",
+    "expired"
    ],
    "kind": "hint",
-   "state": "pending"
+   "state": "expired"
+  },
+  "game|id:lorient-vs-lille-20261213|5ecf411d3c53": {
+   "attempt_id": "d515c8de55fe407092a70a58e6251779",
+   "attempt_utc": "2026-12-13T14:54:42+00:00",
+   "chars": 206,
+   "created_utc": "2026-12-13T14:54:42+00:00",
+   "events": [
+    "pending",
+    "intent"
+   ],
+   "kind": "hint",
+   "sha256": "b39c999c2f44ce253032be5d1a13b9306f6c0e5ffa25a8737ee1546261642c36",
+   "state": "in_flight"
   },
   "game|id:lorient-vs-lille-20261213|dd0a50e2da67": {
    "attempt_id": "285d0b1bf5c64c3da045026cfe50ab2f",
@@ -20168,6 +20190,14 @@
    "kind": "hint",
    "sha256": "d950fe14ca3e96d8ef1f5836ed9d1cc78490fb07051d4eee9747c33bae92b3ad",
    "state": "delivered"
+  },
+  "game|id:prato-vs-robur-siena-20261213|57c0683a9f9a": {
+   "created_utc": "2026-12-13T14:54:42+00:00",
+   "events": [
+    "pending"
+   ],
+   "kind": "hint",
+   "state": "pending"
   },
   "game|id:preston-lions-vs-apia-leichhardt-tigers-20261128|070b7bdfce7c": {
    "attempt_id": "f047812fb67346e6ad0fef376818f8f6",
@@ -26584,20 +26614,20 @@
  },
  "delivery_counts": {
   "delivered": 1662,
-  "expired": 1,
+  "expired": 2,
   "uncertain": 13
  },
  "format_last_run_utc": "2026-12-13T14:40:13+00:00",
  "health": {
   "reference": {
    "bsd_results": 293,
-   "eligible": 5092,
+   "eligible": 5099,
    "evidence_scope": "eligible_bets_only",
    "hl_results": 547,
    "hypotheses": 23478,
-   "settled_bets": 3895,
+   "settled_bets": 3898,
    "status_rules": "chronological_eprocess_v3",
-   "statuses": 1387,
+   "statuses": 1391,
    "validation_state": "not_activated"
   }
  },
@@ -27890,7 +27920,8 @@
   "2026-12-13T14:12:23+00:00|Sion — Basel|Under 3.5": true,
   "2026-12-13T14:19:51+00:00|Goztepe — Konyaspor|Over 3": true,
   "2026-12-13T14:20:33+00:00|Atletico de Madrid — Valencia|Over 5": true,
-  "2026-12-13T14:32:40+00:00|Salzburg — Wolfsberger|AH2(-0.5)": true
+  "2026-12-13T14:32:40+00:00|Salzburg — Wolfsberger|AH2(-0.5)": true,
+  "2026-12-13T14:49:07+00:00|Lorient — Lille|AH1(-0.5)": true
  },
  "migrations": {
   "eligible_statuses_v1": {
@@ -31371,6 +31402,9 @@
   "item|id:lorient-vs-lille-20261213|Asian Total|Over 2.5": {
    "at_utc": "2026-12-13T09:57:31+00:00"
   },
+  "item|id:lorient-vs-lille-20261213|Polymarket|AH1(-0.5)": {
+   "at_utc": "2026-12-13T14:54:42+00:00"
+  },
   "item|id:lorient-vs-rennes-20261122|Asian Total|Under 2.5": {
    "at_utc": "2026-11-22T17:25:01+00:00"
   },
@@ -34150,6 +34184,7 @@
   "Forma de golos | Parte do jogo = 2.ª parte": "abandonada",
   "Forma de golos | Parte do jogo = 2.ª parte & Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
   "Forma de golos | Sinal anterior de outro tipo no mesmo jogo = sim": "abandonada",
+  "Jogo aberto | Competição = liga & Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = empatado": "abandonada",
   "Jogo aberto | Competição = liga & Confiança indicada pelo bot = 95 % ou mais & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Competição = liga & Confiança indicada pelo bot = menos de 95 % & Faixa de odd = odd até 1,50": "abandonada",
   "Jogo aberto | Competição = liga & Confiança indicada pelo bot = menos de 95 % & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
@@ -34163,6 +34198,7 @@
   "Jogo aberto | Competição = liga & Faixa de odd = odd até 1,50 & Parte do jogo = 2.ª parte": "abandonada",
   "Jogo aberto | Competição = liga & Faixa de odd = odd até 1,50 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
   "Jogo aberto | Competição = liga & Golos até ao sinal = 1 ou 2 & Ritmo indicado pelo bot = 90 ou mais": "abandonada",
+  "Jogo aberto | Competição = liga & Golos até ao sinal = 3 ou mais & Marcador no momento = empatado": "abandonada",
   "Jogo aberto | Competição = liga & Golos até ao sinal = 3 ou mais & Minuto = 61 em diante": "abandonada",
   "Jogo aberto | Competição = liga & Golos até ao sinal = 3 ou mais & Ritmo indicado pelo bot = menos de 90": "abandonada",
   "Jogo aberto | Competição = liga & Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado": "abandonada",
@@ -34187,6 +34223,7 @@
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não": "promissora",
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = empatado": "abandonada",
+  "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Marcador no momento = empatado & Parte do jogo = 2.ª parte": "abandonada",
   "Jogo aberto | Confiança indicada pelo bot = 95 % ou mais & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Dia = fim de semana & Hora (UTC) = tarde": "abandonada",
   "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Dia = fim de semana & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
@@ -34300,6 +34337,7 @@
   "Jogo aberto | Golos até ao sinal = 3 ou mais & Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado": "abandonada",
   "Jogo aberto | Golos até ao sinal = 3 ou mais & Marcador no momento = diferença de 2 ou mais golos & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "promissora",
   "Jogo aberto | Golos até ao sinal = 3 ou mais & Marcador no momento = empatado": "abandonada",
+  "Jogo aberto | Golos até ao sinal = 3 ou mais & Marcador no momento = empatado & Parte do jogo = 2.ª parte": "abandonada",
   "Jogo aberto | Golos até ao sinal = 3 ou mais & Minuto = 61 em diante & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": "abandonada",
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Hora (UTC) = noite & Minuto = 61 em diante & Sinal anterior de outro tipo no mesmo jogo = não": "abandonada",
   "Jogo aberto | Golos em falta para ganhar = até 1 golo & Hora (UTC) = tarde & Marcador no momento = empatado": "abandonada",
@@ -36768,6 +36806,7 @@
   "2026-12-13T14:12:23+00:00|Sion — Basel|Under 3.5",
   "2026-12-13T14:19:51+00:00|Goztepe — Konyaspor|Over 3",
   "2026-12-13T14:20:33+00:00|Atletico de Madrid — Valencia|Over 5",
-  "2026-12-13T14:32:40+00:00|Salzburg — Wolfsberger|AH2(-0.5)"
+  "2026-12-13T14:32:40+00:00|Salzburg — Wolfsberger|AH2(-0.5)",
+  "2026-12-13T14:49:07+00:00|Lorient — Lille|AH1(-0.5)"
  ]
 }
