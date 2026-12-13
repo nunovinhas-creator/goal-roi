@@ -24,6 +24,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/pinnapi"
           if git fetch -q --depth 1 origin pinnapi-dados 2>/dev/null; then
             git show FETCH_HEAD:pinnapi_estado.json > "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" || true
+            # arquivo append-only dos fechos; se ainda não existe no ramo, não se cria aqui (o script decide)
+            git show FETCH_HEAD:closes_archive.jsonl > "$RUNNER_TEMP/pinnapi/closes_archive.jsonl" 2>/dev/null || rm -f "$RUNNER_TEMP/pinnapi/closes_archive.jsonl"
           fi
           if git fetch -q --depth 1 origin pinnacle-dados 2>/dev/null; then   # histórico OddsPapi, só leitura
             git show FETCH_HEAD:pinnacle_estado.json > "$RUNNER_TEMP/pinnapi/historico.json" || true
@@ -37,18 +39,20 @@ jobs:
           MASTER_BRAIN_LLM_API_KEY: ${{ secrets.MASTER_BRAIN_LLM_API_KEY }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-        run: python3 -u scripts/pinnapi_live.py --state "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" --out "$RUNNER_TEMP/pinnapi/pinnapi.json" --history "$RUNNER_TEMP/pinnapi/historico.json"
+        run: python3 -u scripts/pinnapi_live.py --state "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" --out "$RUNNER_TEMP/pinnapi/pinnapi.json" --history "$RUNNER_TEMP/pinnapi/historico.json" --closes "$RUNNER_TEMP/pinnapi/closes_archive.jsonl"
       - name: Publicar no ramo pinnapi-dados
         run: |
           set -e
           cp "$RUNNER_TEMP/pinnapi/pinnapi.json" "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" /tmp/
+          touch "$RUNNER_TEMP/pinnapi/closes_archive.jsonl"
+          cp "$RUNNER_TEMP/pinnapi/closes_archive.jsonl" /tmp/
           git config user.name "goal-roi-pinnapi"
           git config user.email "goal-roi-pinnapi@users.noreply.github.com"
           git checkout --orphan pinnapi-dados-tmp
           git rm -rq --cached .
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp /tmp/pinnapi.json /tmp/pinnapi_estado.json .
-          git add pinnapi.json pinnapi_estado.json
+          cp /tmp/pinnapi.json /tmp/pinnapi_estado.json /tmp/closes_archive.jsonl .
+          git add pinnapi.json pinnapi_estado.json closes_archive.jsonl
           git commit -qm "pinnapi: $(date -u +%FT%TZ)"
           git push -f origin HEAD:refs/heads/pinnapi-dados
       # Histórico completo (OddsPapi) se não correu há mais de 11 h; senão, liquidação de hora a hora (~1 min).

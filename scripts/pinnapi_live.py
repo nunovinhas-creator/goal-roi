@@ -45,6 +45,7 @@ FINISHED_MAX_MOVES = 10   # quedas por jogo na lista de jogos começados
 DAILY_CAP = 95
 LINE_RANGE = (1.5, 4.5)
 SKIP_LEAGUE_WORDS = ('corners', 'bookings', 'cards', 'specials')
+CLOSE_MARKETS = {'ml': ('home', 'draw', 'away'), 'ah': ('home', 'away'), 'tot': ('over', 'under')}
 MIN_COVERAGE_H = {'drop': 20, 'd6': 6, 'd2': 2, 'dobs': 1.5}   # só conta uma janela se a vimos desde o início dela
 # 'dobs' (exploratória): queda desde a nossa primeira fotografia (no máximo 24 h) até ao fecho, com >= 1,5 h vistas.
 
@@ -146,8 +147,39 @@ def trim_windows(lines, cov):
     return lines
 
 
-def close_finished(state, now):
-    """Jogos que já começaram há KEEP_AFTER_START_H: ficha fechada e passa a esperar resultado."""
+def close_records(ev, kickoff, now):
+    """Última fotografia antes do início de TODOS os resultados de cada mercado (1X2, handicap, totais), com a hora.
+
+    Uma linha por evento+mercado+linha. complete=False quando falta algum resultado do mercado antes do início."""
+    groups = {}
+    for k, rows in (ev.get('mk') or {}).items():
+        p = k.split('|')
+        if p[0] not in CLOSE_MARKETS:
+            continue
+        line, side = (None, p[1]) if p[0] == 'ml' else (p[1], p[2])
+        if side not in CLOSE_MARKETS[p[0]]:
+            continue
+        before = sorted((r for r in rows if pd.utc(r[0]) and pd.utc(r[0]) < kickoff), key=lambda r: pd.utc(r[0]))
+        if before:
+            groups.setdefault((p[0], line), {})[side] = before[-1]
+    out = []
+    for (market, line), sides in sorted(groups.items(), key=lambda x: (x[0][0], str(x[0][1]))):
+        ts = max(pd.utc(r[0]) for r in sides.values())
+        out.append({'key': '%s|%s|%s' % (ev['event_id'], market, '' if line is None else line),
+                    'event_id': str(ev['event_id']), 'market': market, 'line': None if line is None else float(line),
+                    'home': ev.get('home'), 'away': ev.get('away'), 'league': ev.get('league'),
+                    'kickoff': pd.iso(kickoff),
+                    'outcomes': {s: sides[s][1] for s in CLOSE_MARKETS[market] if s in sides},
+                    'ts_by_outcome': {s: sides[s][0] for s in CLOSE_MARKETS[market] if s in sides},
+                    'ts_photo': pd.iso(ts), 'min_before_ko': round((kickoff - ts).total_seconds() / 60, 1),
+                    'complete': all(s in sides for s in CLOSE_MARKETS[market]), 'archived_at': pd.iso(now)})
+    return out
+
+
+def close_finished(state, now, closes=None):
+    """Jogos que já começaram há KEEP_AFTER_START_H: ficha fechada e passa a esperar resultado.
+
+    Antes de largar a série de fotografias, junta a `closes` (se dado) o fecho de todos os resultados de cada mercado."""
     closed = 0
     for eid in list(state['events']):
         ev = state['events'][eid]
@@ -155,6 +187,8 @@ def close_finished(state, now):
         if not kickoff or now < kickoff + dt.timedelta(hours=KEEP_AFTER_START_H):
             continue
         state['events'].pop(eid)
+        if closes is not None:
+            closes.extend(close_records(ev, kickoff, now))
         cov = coverage_h(ev, kickoff)
         lines = lines_of(ev, kickoff)
         if not lines:
@@ -424,7 +458,7 @@ def public(state, now):
     }
 
 
-def run(state, api, now, *, bsd=None, hl=None, llm=None, history=(), other=None, espn=None, log=print):
+def run(state, api, now, *, bsd=None, hl=None, llm=None, history=(), other=None, espn=None, log=print, closes=None):
     day = now.date().isoformat()
     if state['quota'].get('day') != day:
         state['quota'] = {'day': day, 'used': 0}
@@ -441,13 +475,32 @@ def run(state, api, now, *, bsd=None, hl=None, llm=None, history=(), other=None,
         keys = sorted({k for r in rows for k in r})
         state['drops_api'] = {'at': pd.iso(now), 'total': (d or {}).get('total'), 'keys': keys, 'rows': rows[:500]}
         archive_drops(state, rows, now)
-    closed = close_finished(state, now)
+    closed = close_finished(state, now, closes)
     log('fichas fechadas: %d' % closed)
     backfill_obs(state)
     settle_now(state, bsd, now, hl=hl, llm=llm, log=log, other=other, espn=espn)
     th.step(state, now, history, lines_of, log=log)            # pensador simples (só para a página; já não envia)
     br.step(state, now, history, log=log)                      # cérebro: aprende, decide, mede contra o fecho
     return state
+
+
+def append_closes(path, records):
+    """Arquivo append-only: só acrescenta chaves que ainda não estão no ficheiro; nunca reescreve linhas antigas."""
+    path = Path(path)
+    seen = set()
+    if path.exists():
+        for ln in path.read_text(encoding='utf-8').splitlines():
+            if ln.strip():
+                seen.add(json.loads(ln)['key'])
+    new = []
+    for r in records:
+        if r['key'] not in seen:
+            seen.add(r['key'])
+            new.append(json.dumps(r, ensure_ascii=False, sort_keys=True, separators=(',', ':')))
+    if new:
+        with path.open('a', encoding='utf-8') as f:
+            f.write('\n'.join(new) + '\n')
+    return len(new)
 
 
 def llm_client():
@@ -461,6 +514,7 @@ def main():
     cli.add_argument('--state', required=True)
     cli.add_argument('--out', required=True)
     cli.add_argument('--history', help='pinnacle_estado.json do histórico OddsPapi (aprendizagem do pensador)')
+    cli.add_argument('--closes', help='closes_archive.jsonl (append-only): fecho de todos os resultados por mercado')
     a = cli.parse_args()
     history, other = [], {}
     if a.history:
@@ -472,18 +526,27 @@ def main():
     key = os.environ.get('PINNAPI_KEY', '').strip()
     state = load_state(a.state)
     now = dt.datetime.now(dt.timezone.utc)
+    closes = [] if a.closes else None
+    if a.closes and state.get('closes_archive_since') and not Path(a.closes).exists():
+        # o estado diz que o arquivo já existia: sem ele, publicar apagava o arquivo (o ramo é reescrito)
+        print('erro: closes_archive.jsonl em falta mas o estado diz que existe desde %s' % state['closes_archive_since'])
+        return 2
     if key:
         token = os.environ.get('BSD_API_KEY', '').strip()
         try:
             hl_key = os.environ.get('HIGHLIGHTLY_KEY', '').strip()
             run(state, Api(key, state), now, bsd=pd.BSD(token) if token else None,
                 hl=rx.HL(hl_key) if hl_key else None, llm=llm_client(), history=history, other=other,
-                espn=results_espn.ESPN(state, now))
+                espn=results_espn.ESPN(state, now), closes=closes)
         except (RuntimeError, urllib.error.URLError, ValueError, TimeoutError) as e:
             state['errors'].append({'at': pd.iso(now), 'error': str(e)[:200].replace(key, '***')})
             print('erro: %s' % str(e)[:200].replace(key, '***'))
     else:
         state['errors'].append({'at': pd.iso(now), 'error': 'PINNAPI_KEY em falta'})
+    if closes is not None:
+        n_new = append_closes(a.closes, closes)
+        state.setdefault('closes_archive_since', pd.iso(now))
+        print('fechos arquivados: %d novos' % n_new)
     state['errors'] = state['errors'][-50:]
     save = lambda: Path(a.state).write_text(json.dumps(state, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     save()                                                     # escolhas gravadas antes de qualquer envio

@@ -203,3 +203,80 @@ class SettleNow(unittest.TestCase):
         st2['games']['9']['coverage_h'] = 1.0
         pl.backfill_obs(st2)
         self.assertIsNone(st2['games']['9']['lines'][0]['dobs'])
+
+
+class ClosesArchive(unittest.TestCase):
+    """Fecho de todos os resultados de cada mercado arquivado antes de a série de fotografias ser largada."""
+
+    def ev(self, home_ml, draw_ml=3.4, away=True):
+        e = event(1, 2.0, 1.9)
+        ml = {'home': home_ml, 'draw': draw_ml}
+        if away:
+            ml['away'] = 4.0
+        e['periods']['num_0']['money_line'] = ml
+        e['periods']['num_0']['spreads'] = {'-0.5': {'hdp': -0.5, 'home': 1.95, 'away': 1.95}}
+        return e
+
+    def run_at(self, st, api, now, closes=None):
+        pl.run(st, api, now, log=lambda *a: None, closes=closes)
+
+    def test_last_photo_before_kickoff_all_outcomes(self):
+        st = pl.load_state('/nonexistent')
+        api = FakeApi(st)
+        api.events = [self.ev(2.10)]
+        self.run_at(st, api, KICK - dt.timedelta(hours=5))
+        api.events = [self.ev(2.00)]
+        self.run_at(st, api, KICK - dt.timedelta(minutes=30))
+        api.events = [self.ev(1.50)]                                # depois do início: não conta para o fecho
+        self.run_at(st, api, KICK + dt.timedelta(minutes=10))
+        closes = []
+        self.run_at(st, api, KICK + dt.timedelta(hours=4), closes)
+        by = {r['key']: r for r in closes}
+        self.assertEqual(sorted(by), ['1|ah|-0.5', '1|ml|', '1|tot|2.5', '1|tot|3.5'])
+        ml = by['1|ml|']
+        self.assertEqual(ml['outcomes'], {'home': 2.0, 'draw': 3.4, 'away': 4.0})
+        self.assertTrue(ml['complete'])
+        self.assertEqual(ml['ts_by_outcome']['home'], pl.pd.iso(KICK - dt.timedelta(minutes=30)))
+        self.assertEqual(ml['ts_photo'], pl.pd.iso(KICK - dt.timedelta(minutes=30)))
+        self.assertEqual(ml['min_before_ko'], 30.0)
+        self.assertEqual(by['1|tot|2.5']['outcomes'], {'over': 2.0, 'under': 1.9})
+        self.assertEqual(by['1|ah|-0.5']['line'], -0.5)
+
+    def test_incomplete_market_is_marked(self):
+        st = pl.load_state('/nonexistent')
+        api = FakeApi(st)
+        api.events = [self.ev(2.10, away=False)]
+        self.run_at(st, api, KICK - dt.timedelta(hours=2))
+        closes = []
+        self.run_at(st, api, KICK + dt.timedelta(hours=4), closes)
+        ml = next(r for r in closes if r['market'] == 'ml')
+        self.assertFalse(ml['complete'])
+        self.assertNotIn('away', ml['outcomes'])
+
+    def test_append_only_never_rewrites(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'closes_archive.jsonl'
+            a = {'key': 'x|ml|', 'outcomes': {'home': 2.0}}
+            self.assertEqual(pl.append_closes(path, [a]), 1)
+            first = path.read_text(encoding='utf-8')
+            self.assertEqual(pl.append_closes(path, [dict(a, outcomes={'home': 9.9}), {'key': 'y|ml|'}]), 1)
+            text = path.read_text(encoding='utf-8')
+            self.assertTrue(text.startswith(first))                  # linha antiga intacta
+            self.assertEqual(len(text.splitlines()), 2)
+
+    def test_refuses_when_archive_missing_but_state_says_it_exists(self):
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            state = Path(d) / 'st.json'
+            st = pl.load_state('/nonexistent')
+            st['closes_archive_since'] = '2026-12-13T00:00:00Z'
+            state.write_text(json.dumps(st), encoding='utf-8')
+            argv = ['pinnapi_live.py', '--state', str(state), '--out', str(Path(d) / 'o.json'),
+                    '--closes', str(Path(d) / 'closes_archive.jsonl')]
+            with mock.patch.object(sys, 'argv', argv), mock.patch.dict('os.environ', {'PINNAPI_KEY': ''}), \
+                    mock.patch('sys.stdout', new=io.StringIO()):
+                self.assertEqual(pl.main(), 2)
+            self.assertFalse((Path(d) / 'closes_archive.jsonl').exists())
+            self.assertFalse((Path(d) / 'o.json').exists())
