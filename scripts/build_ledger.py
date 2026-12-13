@@ -390,6 +390,7 @@ def scangoal_rows(report, closes, flags_out):
                 estrategia=strat, estado_estrategia=ACTIVE, mercado=mercado, seleccao=sel,
                 casa=BOOK.get(b['type'], 'odd anunciada (ScanGoal)'), familia='SCANGOAL', stake='1')
         r['pick_id'] = pick_id(b['match_id'], strat, mercado, sel, r['ts_sinal'])
+        r.bet = b                                       # só em memória (auditorias); não vai para o CSV
         if odd:
             r['odd_tomada'] = '%.4f' % odd
         else:
