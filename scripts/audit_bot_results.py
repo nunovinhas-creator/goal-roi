@@ -131,8 +131,7 @@ def fetch_hl(days, token, log, budget=40):
                                                               'offset': offset}, token)
             except results_hl.HLError as e:
                 log('HL %s: %s' % (day, e))
-                stopped = 'erro HL em %s' % day
-                break
+                return events, requests, 'erro HL em %s (%s)' % (day, e)   # 429 = quota do dia: não insistir
             requests += 1
             page = payload.get('data') if isinstance(payload, dict) else None
             if not isinstance(page, list):

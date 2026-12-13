@@ -27,6 +27,11 @@ jobs:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
           HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
         run: python3 -u scripts/audit_bot_results.py consultar --out "$RUNNER_TEMP/auditoria_consulta.json"
+      - name: Resultado da consulta (no log; sem segredos — só marcadores e ids públicos)
+        run: |
+          echo "AUDITORIA_JSON_INICIO"
+          python3 -c "import json,sys; print(json.dumps(json.load(open(sys.argv[1])), sort_keys=True))" "$RUNNER_TEMP/auditoria_consulta.json"
+          echo "AUDITORIA_JSON_FIM"
       - name: Resumo
         run: python3 -u scripts/audit_bot_results.py relatorio --consulta "$RUNNER_TEMP/auditoria_consulta.json" || true
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
