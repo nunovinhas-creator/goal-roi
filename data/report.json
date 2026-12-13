@@ -1,10 +1,10 @@
 {
- "generated_at_utc": "2026-12-13T09:41:26.174661+00:00",
- "messages": 15409,
+ "generated_at_utc": "2026-12-13T09:54:29.419321+00:00",
+ "messages": 15411,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
-  "BETFAIR": 3984,
+  "BETFAIR": 3986,
   "STAKE_LOAD": 2641,
   "OPEN_GAME": 929,
   "TOTALS_FORM": 354,
@@ -15,9 +15,8 @@
   "None": 4282,
   "TOTALS_FORM_NO_ODDS": 420
  },
- "unparsed": 6841,
+ "unparsed": 6842,
  "unparsed_samples": [
-  "💷💷 🟨 Betfair ×4 · LIVE",
   "💷 🟨 Betfair · LIVE",
   "💷 🟨 Betfair · LIVE",
   "💷💷 🟨 Betfair ×2 · LIVE",
@@ -26,6 +25,7 @@
   "💷 🟨 Betfair · LIVE",
   "💷💷 🟨 Betfair ×4 · LIVE",
   "💷 🟨 Betfair · LIVE",
+  "💷 🟨 Betfair · LIVE",
   "💷 🟨 Betfair · LIVE"
  ],
  "excluded_first_seen_with_result": 224,
@@ -33,10 +33,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 21308,
+  "versions": 21310,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-13T09:41:16.704155+00:00",
+  "last_collected_at_utc": "2026-12-13T09:51:08.449468+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 547,
   "hl_vs_bot_disagreements": 3,
@@ -50,7 +50,7 @@
   "goal_minutes_inconsistent": 15,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-13T09:41:16.704155+00:00",
+  "collector_last_run_utc": "2026-12-13T09:54:25.026484+00:00",
   "name_review": [
    {
     "bot": [
@@ -490,7 +490,7 @@
   "goal_lists": 2902,
   "goal_lists_consistent": 1119
  },
- "unique_bets": 5003,
+ "unique_bets": 5004,
  "settled_bets": 3857,
  "unsettled_market": 822,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -725,7 +725,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "BETFAIR/pre/mkt>=10K": {
-   "bets": 415,
+   "bets": 416,
    "settled": 354,
    "matches": 325,
    "wins": 161,
@@ -3563,7 +3563,7 @@
    "prob_above_cut": 0.7427
   },
   "BETFAIR/pre": {
-   "signals": 544,
+   "signals": 545,
    "with_result": 440,
    "hits": 199,
    "misses": 241,
@@ -3809,7 +3809,7 @@
    "roi_announced_odds": -0.0745,
    "seen_late": 8,
    "by_bot_mark": 0,
-   "per_day": 10.5,
+   "per_day": 10.4,
    "days_to_hint": 0,
    "days_to_conclusion": 0,
    "prudent_rate": 0.5651,
@@ -4830,7 +4830,7 @@
    },
    {
     "n": 68,
-    "signals": 264,
+    "signals": 265,
     "hits": 32,
     "misses": 36,
     "hit_rate": 0.4706,
@@ -5292,7 +5292,7 @@
    },
    {
     "n": 997,
-    "signals": 1408,
+    "signals": 1409,
     "hits": 452,
     "misses": 545,
     "hit_rate": 0.4522,
@@ -5371,8 +5371,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 5841,
-   "eligible": 4986,
+   "total": 5842,
+   "eligible": 4987,
    "excluded": 855,
    "reasons": {
     "no_valid_odds": 629,
@@ -10997,6 +10997,193 @@
      "bad_total": 54
     },
     {
+     "match_id": "sunderland-vs-nottingham-forest-20261213",
+     "match": "Sunderland — Nottingham Forest",
+     "league": "England Premier League",
+     "family": "Betfair",
+     "type": "BETFAIR",
+     "phase": "pre",
+     "when": "por começar",
+     "kickoff_utc": "2026-12-13T14:00+00:00",
+     "date_utc": "2026-12-13T09:49:44+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "1X2",
+     "selection": "Nottingham Forest",
+     "odds": 2.2,
+     "odds_last": 2.2,
+     "max_mult": 8,
+     "share": 71,
+     "share_last": 71,
+     "verdict": "misto",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 2,00 a 3,00",
+     "odds_band_n": 201,
+     "good": [
+      {
+       "id": "Betfair | Antecedência = mais de 60 min & Dia = fim de semana & Quota de mercado = menos de 80 %",
+       "conditions": [
+        [
+         "Antecedência",
+         "mais de 60 min"
+        ],
+        [
+         "Dia",
+         "fim de semana"
+        ],
+        [
+         "Quota de mercado",
+         "menos de 80 %"
+        ]
+       ],
+       "n": 54,
+       "games": 48,
+       "hits": 27,
+       "break_even": 0.4494,
+       "prob_above": 0.8077,
+       "roi": 0.1717,
+       "economics": {
+        "admitted": 47,
+        "results_confirmed": 43,
+        "wins": 23,
+        "losses": 20,
+        "voids": 0,
+        "imputed_losses": 3,
+        "pending": 0,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 47
+        },
+        "decision_days": 5,
+        "largest_day_share": 0.3261,
+        "se_day_clustered_odds_minus_2pct": 0.1034,
+        "mean_advertised_odds": 2.1956,
+        "resolved_stake_units": 46,
+        "profit_advertised": 2.12,
+        "profit_odds_minus_2pct": 1.1576,
+        "roi_advertised": 0.0461,
+        "roi_odds_minus_2pct": 0.0252,
+        "confirmed_hit_rate": 0.5349,
+        "expected_profit": null
+       },
+       "edge": 0.057,
+       "status": "em observação",
+       "source": "gerador"
+      }
+     ],
+     "good_total": 1,
+     "bad": [
+      {
+       "id": "Betfair | Hora (UTC) = manhã & Seleção = equipa de fora & Tamanho do mercado = 10 mil $ ou mais",
+       "conditions": [
+        [
+         "Hora (UTC)",
+         "manhã"
+        ],
+        [
+         "Seleção",
+         "equipa de fora"
+        ],
+        [
+         "Tamanho do mercado",
+         "10 mil $ ou mais"
+        ]
+       ],
+       "n": 21,
+       "games": 21,
+       "hits": 4,
+       "break_even": 0.435,
+       "prob_above": 0.0254,
+       "roi": -0.5057,
+       "economics": {
+        "admitted": 13,
+        "results_confirmed": 12,
+        "wins": 3,
+        "losses": 9,
+        "voids": 0,
+        "imputed_losses": 1,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 13
+        },
+        "decision_days": 7,
+        "largest_day_share": 0.2308,
+        "se_day_clustered_odds_minus_2pct": 0.151,
+        "mean_advertised_odds": 2.2583,
+        "resolved_stake_units": 13,
+        "profit_advertised": -5.28,
+        "profit_odds_minus_2pct": -5.4344,
+        "roi_advertised": -0.4062,
+        "roi_odds_minus_2pct": -0.418,
+        "confirmed_hit_rate": 0.25,
+        "expected_profit": null
+       },
+       "edge": -0.1656,
+       "status": "em observação",
+       "source": "gerador"
+      },
+      {
+       "id": "Betfair | Seleção = equipa de fora & Volume na seleção = 10 mil $ ou mais",
+       "conditions": [
+        [
+         "Seleção",
+         "equipa de fora"
+        ],
+        [
+         "Volume na seleção",
+         "10 mil $ ou mais"
+        ]
+       ],
+       "n": 64,
+       "games": 64,
+       "hits": 21,
+       "break_even": 0.4436,
+       "prob_above": 0.0385,
+       "roi": -0.2453,
+       "economics": {
+        "admitted": 62,
+        "results_confirmed": 49,
+        "wins": 17,
+        "losses": 32,
+        "voids": 0,
+        "imputed_losses": 13,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 19,
+         "pre": 43
+        },
+        "decision_days": 18,
+        "largest_day_share": 0.1452,
+        "se_day_clustered_odds_minus_2pct": 0.1498,
+        "mean_advertised_odds": 4.1045,
+        "resolved_stake_units": 62,
+        "profit_advertised": -21.58,
+        "profit_odds_minus_2pct": -22.3884,
+        "roi_advertised": -0.3481,
+        "roi_odds_minus_2pct": -0.3611,
+        "confirmed_hit_rate": 0.3469,
+        "expected_profit": null
+       },
+       "edge": -0.0999,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 81
+    },
+    {
      "match_id": "mainz-vs-freiburg-20261213",
      "match": "Mainz — Freiburg",
      "league": "German Bundesliga",
@@ -14503,12 +14690,12 @@
    ],
    "counts": {
     "favorável": 0,
-    "misto": 22,
+    "misto": 23,
     "sem evidência": 0,
     "contraditório": 3,
     "evitar": 13
    },
-   "generated_utc": "2026-12-13T09:41:26+00:00",
+   "generated_utc": "2026-12-13T09:54:29+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -14963,7 +15150,7 @@
   },
   "walk_forward": {
    "followed": {
-    "bets": 1315,
+    "bets": 1316,
     "settled": 1114,
     "games": 1114,
     "wins": 516,
@@ -320297,7 +320484,7 @@
    {
     "phase": "pre",
     "level": 1,
-    "signals": 531,
+    "signals": 532,
     "n": 433,
     "hits": 194,
     "hit_rate": 0.448,
@@ -320308,7 +320495,7 @@
    {
     "phase": "pre",
     "level": 2,
-    "signals": 314,
+    "signals": 315,
     "n": 271,
     "hits": 120,
     "hit_rate": 0.4428,
@@ -320319,7 +320506,7 @@
    {
     "phase": "pre",
     "level": 4,
-    "signals": 188,
+    "signals": 189,
     "n": 165,
     "hits": 73,
     "hit_rate": 0.4424,
@@ -320330,7 +320517,7 @@
    {
     "phase": "pre",
     "level": 8,
-    "signals": 114,
+    "signals": 115,
     "n": 105,
     "hits": 43,
     "hit_rate": 0.4095,
@@ -320416,10 +320603,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5003,
+  "total_bets": 5004,
   "settled_bets": 3857,
-  "committed_games": 2129,
-  "bets_with_fixture": 4986,
+  "committed_games": 2130,
+  "bets_with_fixture": 4987,
   "max_units_per_game": 35,
   "games_with_multiple_units": 746,
   "timed_settlements": 3846,
@@ -355447,6 +355634,13 @@
     "w": null,
     "o": 1.9,
     "t": "BETFAIR/pre"
+   },
+   {
+    "d": "2026-12-13T09:51:08.449468+00:00",
+    "z": null,
+    "w": null,
+    "o": 2.2,
+    "t": "BETFAIR/pre"
    }
   ]
  },
@@ -355483,7 +355677,7 @@
     "days_to_conclusion": 202
    },
    "BETFAIR/pre": {
-    "signals": 531,
+    "signals": 532,
     "with_result": 433,
     "hits": 194,
     "misses": 239,
@@ -355770,7 +355964,7 @@
  "polymarket_over25": [],
  "questions": {
   "Q1 Betfair: só apostas que chegaram a ×4, à odd do sinal ×4": {
-   "bets": 214,
+   "bets": 215,
    "settled": 174,
    "matches": 167,
    "wins": 77,
@@ -355872,7 +356066,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q3 Betfair: odd [1.50; 2.50)": {
-   "bets": 434,
+   "bets": 435,
    "settled": 325,
    "matches": 324,
    "wins": 168,
@@ -355974,7 +356168,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q5 Betfair pré-jogo: sinal a mais de 60 min do início": {
-   "bets": 301,
+   "bets": 302,
    "settled": 246,
    "matches": 230,
    "wins": 107,
@@ -356110,7 +356304,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5003,
+   "bets": 5004,
    "settled": 3857,
    "matches": 1818,
    "wins": 1851,
@@ -356145,7 +356339,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 4137,
+  "bets": 4138,
   "settled": 3277,
   "matches": 1698,
   "wins": 1592,
@@ -356220,6 +356414,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-13T09:49:44+00:00",
+   "match_id": "sunderland-vs-nottingham-forest-20261213",
+   "group": "BETFAIR/pre/mkt>=10K",
+   "match": "Sunderland — Nottingham Forest",
+   "selection": "Nottingham Forest",
+   "odds": 2.2,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 8
+  },
   {
    "date_utc": "2026-12-13T09:35:51+00:00",
    "match_id": "kocaeli-birlik-spor-vs-genclerbirligi-20261213",
@@ -357029,19 +357236,6 @@
    "match": "Chitipa United — Red Lions",
    "selection": "1st Half - Asian Total: Over 0.5",
    "odds": 1.7,
-   "ft": null,
-   "w": null,
-   "settled_by": null,
-   "n_signals": 1,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-07T07:07:38+00:00",
-   "match_id": "chitipa-united-vs-red-lions-20261207",
-   "group": "STAKE_LOAD/pre",
-   "match": "Chitipa United — Red Lions",
-   "selection": "Over 1.5",
-   "odds": 1.65,
    "ft": null,
    "w": null,
    "settled_by": null,
@@ -359952,6 +360146,28 @@
      "mult": 1,
      "share": 69,
      "mkt_volume": 13000.0,
+     "market": "1X2"
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
+  },
+  "sunderland-vs-nottingham-forest-20261213": {
+   "teams": [
+    "Sunderland",
+    "Nottingham Forest"
+   ],
+   "events": [
+    {
+     "d": "2026-12-13T09:49:44+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "2",
+     "odds": 2.2,
+     "mult": 8,
+     "share": 71,
+     "mkt_volume": 90000.0,
      "market": "1X2"
     }
    ],
@@ -366160,7 +366376,7 @@
    "day": "2026-12-12"
   },
   {
-   "bets": 26,
+   "bets": 27,
    "settled": 3,
    "wins": 1,
    "units": -0.96,
