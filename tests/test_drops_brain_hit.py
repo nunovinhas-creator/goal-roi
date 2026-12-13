@@ -197,6 +197,18 @@ class MoreHypotheses(unittest.TestCase):
         self.assertEqual(br.conditions(rows), [])                 # modo vantagem: não entra
         self.assertIn('Casa Over 2,5 caiu ≥ 5 %', br.describe_cond({'f': 'qt:CO2.5', 'op': '>=', 'thr': 5.0}))
 
+    def test_hit_alerts_only_with_odds_from_170(self):
+        def pick(pid, odds):
+            return {'id': pid, 'home': 'A', 'away': 'B', 'league': 'L', 'kickoff': br.pd.iso(NOW + dt.timedelta(hours=6)),
+                    'key': 'tot|2.5|under', 'bet': 'o25_under', 'odds': odds, 'text': 'padrão', 'level': 'confirmado',
+                    'hold': {'n': 60, 'hit': 0.63, 'base': 0.47}, 'telegram': 'pendente'}
+        state = {'brain': {'picks_hit': {'baixa': pick('baixa', 1.69), 'limite': pick('limite', 1.70), 'alta': pick('alta', 1.85)}}}
+        sent = []
+        self.assertEqual(br.notify(state, NOW, lambda text: sent.append(text) or 'entregue', log=lambda *a: None), 2)
+        hits = state['brain']['picks_hit']
+        self.assertEqual(hits['baixa']['telegram'], 'não envia (odd < 1,70)')
+        self.assertEqual((hits['limite']['telegram'], hits['alta']['telegram']), ('entregue', 'entregue'))
+
     def test_settle_virtual(self):
         self.assertGreater(mkt.settle('dc|1x', 1.3, 1, 1), 0)
         self.assertEqual(mkt.settle('dc|x2', 1.3, 2, 1), -1.0)
