@@ -1,6 +1,6 @@
 {
- "generated_at_utc": "2026-12-14T08:35:33.680560+00:00",
- "messages": 16294,
+ "generated_at_utc": "2026-12-14T08:42:43.486929+00:00",
+ "messages": 16295,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
@@ -11,7 +11,7 @@
   "WEAKENED_LINEUP": 77,
   "OPEN_GAME_NO_ODDS": 30,
   "FULL_TIME_NOTE": 147,
-  "POLYMARKET": 2451,
+  "POLYMARKET": 2452,
   "None": 4461,
   "TOTALS_FORM_NO_ODDS": 450
  },
@@ -33,10 +33,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 22573,
+  "versions": 22574,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-14T07:02:00.046640+00:00",
+  "last_collected_at_utc": "2026-12-14T08:42:43.213140+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 614,
   "hl_vs_bot_disagreements": 3,
@@ -50,7 +50,7 @@
   "goal_minutes_inconsistent": 15,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-14T08:35:29.336647+00:00",
+  "collector_last_run_utc": "2026-12-14T08:42:43.213140+00:00",
   "name_review": [
    {
     "bot": [
@@ -490,7 +490,7 @@
   "goal_lists": 3108,
   "goal_lists_consistent": 1199
  },
- "unique_bets": 5316,
+ "unique_bets": 5317,
  "settled_bets": 4126,
  "unsettled_market": 899,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -1874,7 +1874,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "POLYMARKET/pre": {
-   "bets": 942,
+   "bets": 943,
    "settled": 879,
    "matches": 417,
    "wins": 417,
@@ -3796,7 +3796,7 @@
    "prob_above_cut": 0.7133
   },
   "POLYMARKET": {
-   "signals": 1205,
+   "signals": 1206,
    "with_result": 1133,
    "hits": 554,
    "misses": 579,
@@ -5352,7 +5352,7 @@
    },
    {
     "n": 2269,
-    "signals": 3195,
+    "signals": 3196,
     "hits": 1283,
     "misses": 986,
     "hit_rate": 0.5561,
@@ -5456,8 +5456,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 6184,
-   "eligible": 5299,
+   "total": 6185,
+   "eligible": 5300,
    "excluded": 885,
    "reasons": {
     "no_valid_odds": 659,
@@ -5473,7 +5473,7 @@
   "exploratory": {
    "scope": "all_signals_not_for_recommendations",
    "counts": {
-    "em observação": 22419,
+    "em observação": 22429,
     "promissora": 243,
     "abandonada": 1246
    },
@@ -6530,11 +6530,11 @@
     }
    ]
   },
-  "hypotheses": 23908,
+  "hypotheses": 23918,
   "tested": 8462,
   "corrected_bar": null,
   "counts": {
-   "em observação": 22352,
+   "em observação": 22362,
    "promissora": 126,
    "abandonada": 1430
   },
@@ -7076,6 +7076,193 @@
   },
   "agenda": {
    "items": [
+    {
+     "match_id": "hull-vs-tottenham-20261214",
+     "match": "Hull — Tottenham",
+     "league": "England Premier League",
+     "family": "Polymarket",
+     "type": "POLYMARKET",
+     "phase": "pre",
+     "when": "por começar",
+     "kickoff_utc": "2026-12-14T20:00+00:00",
+     "date_utc": "2026-12-14T08:39:44+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "Polymarket",
+     "selection": "AH2(-0.5)",
+     "odds": 1.96,
+     "odds_last": 1.96,
+     "max_mult": 1,
+     "share": 57.0,
+     "share_last": 57.0,
+     "verdict": "misto",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 559,
+     "good": [
+      {
+       "id": "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = sim",
+       "conditions": [
+        [
+         "Faixa de odd",
+         "odd 1,50 a 2,00"
+        ],
+        [
+         "Mercado",
+         "outro mercado"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "sim"
+        ]
+       ],
+       "n": 194,
+       "games": 160,
+       "hits": 126,
+       "break_even": 0.5865,
+       "prob_above": 0.9942,
+       "roi": 0.186,
+       "economics": {
+        "admitted": 124,
+        "results_confirmed": 115,
+        "wins": 78,
+        "losses": 37,
+        "voids": 0,
+        "imputed_losses": 9,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 31,
+         "pre": 93
+        },
+        "decision_days": 23,
+        "largest_day_share": 0.1129,
+        "se_day_clustered_odds_minus_2pct": 0.0884,
+        "mean_advertised_odds": 1.7308,
+        "resolved_stake_units": 124,
+        "profit_advertised": 10.3,
+        "profit_odds_minus_2pct": 7.614,
+        "roi_advertised": 0.0831,
+        "roi_odds_minus_2pct": 0.0614,
+        "confirmed_hit_rate": 0.6783,
+        "expected_profit": null
+       },
+       "edge": 0.0935,
+       "status": "promissora",
+       "source": "gerador"
+      }
+     ],
+     "good_total": 1,
+     "bad": [
+      {
+       "id": "Polymarket | Dia = dia de semana & Momento = antes do jogo",
+       "conditions": [
+        [
+         "Dia",
+         "dia de semana"
+        ],
+        [
+         "Momento",
+         "antes do jogo"
+        ]
+       ],
+       "n": 390,
+       "games": 187,
+       "hits": 178,
+       "break_even": 0.506,
+       "prob_above": 0.0567,
+       "roi": -0.1198,
+       "economics": {
+        "admitted": 168,
+        "results_confirmed": 149,
+        "wins": 68,
+        "losses": 81,
+        "voids": 0,
+        "imputed_losses": 19,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 168
+        },
+        "decision_days": 16,
+        "largest_day_share": 0.2083,
+        "se_day_clustered_odds_minus_2pct": 0.0801,
+        "mean_advertised_odds": 1.9936,
+        "resolved_stake_units": 168,
+        "profit_advertised": -39.49,
+        "profit_odds_minus_2pct": -42.0602,
+        "roi_advertised": -0.2351,
+        "roi_odds_minus_2pct": -0.2504,
+        "confirmed_hit_rate": 0.4564,
+        "expected_profit": null
+       },
+       "edge": -0.0563,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Polymarket | Competição = liga & Dia = dia de semana & Momento = antes do jogo",
+       "conditions": [
+        [
+         "Competição",
+         "liga"
+        ],
+        [
+         "Dia",
+         "dia de semana"
+        ],
+        [
+         "Momento",
+         "antes do jogo"
+        ]
+       ],
+       "n": 303,
+       "games": 152,
+       "hits": 136,
+       "break_even": 0.5051,
+       "prob_above": 0.0572,
+       "roi": -0.1058,
+       "economics": {
+        "admitted": 140,
+        "results_confirmed": 123,
+        "wins": 55,
+        "losses": 68,
+        "voids": 0,
+        "imputed_losses": 17,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 140
+        },
+        "decision_days": 13,
+        "largest_day_share": 0.25,
+        "se_day_clustered_odds_minus_2pct": 0.0916,
+        "mean_advertised_odds": 1.9898,
+        "resolved_stake_units": 140,
+        "profit_advertised": -35.33,
+        "profit_odds_minus_2pct": -37.4234,
+        "roi_advertised": -0.2524,
+        "roi_odds_minus_2pct": -0.2673,
+        "confirmed_hit_rate": 0.4472,
+        "expected_profit": null
+       },
+       "edge": -0.0619,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 41
+    },
     {
      "match_id": "atalanta-vs-genoa-20261214",
      "match": "Atalanta — Genoa",
@@ -8282,12 +8469,12 @@
    ],
    "counts": {
     "favorável": 0,
-    "misto": 3,
+    "misto": 4,
     "sem evidência": 0,
     "contraditório": 2,
     "evitar": 0
    },
-   "generated_utc": "2026-12-14T08:35:33+00:00",
+   "generated_utc": "2026-12-14T08:42:43+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -8300,7 +8487,7 @@
   "track": {
    "by_source": {
     "gerador": {
-     "hypotheses": 23810,
+     "hypotheses": 23820,
      "with_prospective_evidence": 11960,
      "prospective_games": 653878
     },
@@ -27139,7 +27326,7 @@
    },
    {
     "n": 96,
-    "signals": 100,
+    "signals": 101,
     "hits": 55,
     "misses": 41,
     "hit_rate": 0.5729,
@@ -27188,7 +27375,7 @@
     "mode": "evitar",
     "experimental": false,
     "tradable": true,
-    "open": 4,
+    "open": 5,
     "born_verified": true,
     "game_set": "57eb025fd7c154dd",
     "prospective": {
@@ -28272,6 +28459,73 @@
   ],
   "llm_total": 98,
   "watch": [
+   {
+    "date_utc": "2026-12-14T08:39:44+00:00",
+    "match": "Hull — Tottenham",
+    "match_id": "hull-vs-tottenham-20261214",
+    "type": "POLYMARKET",
+    "market": "Polymarket",
+    "canonical_match_id": "hull-vs-tottenham-20261214",
+    "period": "regulation",
+    "selection": "AH2(-0.5)",
+    "odds": 1.96,
+    "kickoff_utc": "2026-12-14T20:00+00:00",
+    "phase": "pre",
+    "finished": false,
+    "reasons": [
+     {
+      "id": "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = sim",
+      "status": "promissora",
+      "n": 194,
+      "games": 160,
+      "hit_rate": 0.6495,
+      "prob_above": 0.9942,
+      "edge": 0.0935,
+      "edge_ci": [
+       0.0335,
+       0.1511
+      ],
+      "prob_above_cut": 0.9865,
+      "prudent_rate": 0.6775,
+      "break_even": 0.5865,
+      "certified": false
+     },
+     {
+      "id": "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado",
+      "status": "promissora",
+      "n": 256,
+      "games": 210,
+      "hit_rate": 0.625,
+      "prob_above": 0.9608,
+      "edge": 0.0577,
+      "edge_ci": [
+       0.0039,
+       0.11
+      ],
+      "prob_above_cut": 0.9199,
+      "prudent_rate": 0.6409,
+      "break_even": 0.5865,
+      "certified": false
+     },
+     {
+      "id": "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Valor da aposta = 10 mil $ ou mais",
+      "status": "promissora",
+      "n": 187,
+      "games": 169,
+      "hit_rate": 0.6364,
+      "prob_above": 0.9448,
+      "edge": 0.0579,
+      "edge_ci": [
+       -0.0018,
+       0.1159
+      ],
+      "prob_above_cut": 0.8991,
+      "prudent_rate": 0.6396,
+      "break_even": 0.5828,
+      "certified": false
+     }
+    ]
+   },
    {
     "date_utc": "2026-12-13T18:51:27+00:00",
     "match": "Hull — Tottenham",
@@ -359432,9 +359686,9 @@
    },
    "criteria_sha256": "dedf0eb3dd1ce73dbb999bdd56f6d0108fa3f69fe39bb5156da662b4c84525e0",
    "counts": {
-    "em_observacao": 4841,
+    "em_observacao": 4845,
     "evidencia_insuficiente": 2770,
-    "rejeitada": 16286,
+    "rejeitada": 16292,
     "validada": 0
    },
    "reasons": {
@@ -359452,9 +359706,9 @@
     "concentrated_in_few_days": 1768,
     "below_decision_minimum": 1754,
     "abandoned_by_brain": 1429,
-    "no_prospective_results": 1364,
+    "no_prospective_results": 1368,
     "not_significant_after_multiplicity": 1351,
-    "redundant_game_set": 1289,
+    "redundant_game_set": 1295,
     "experimental_profile": 42,
     "no_prospective_evidence_possible": 22,
     "avoid_hypothesis": 12
@@ -361769,10 +362023,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5316,
+  "total_bets": 5317,
   "settled_bets": 4126,
   "committed_games": 2243,
-  "bets_with_fixture": 5299,
+  "bets_with_fixture": 5300,
   "max_units_per_game": 35,
   "games_with_multiple_units": 785,
   "timed_settlements": 4118,
@@ -398991,6 +399245,13 @@
     "w": null,
     "o": 3.05,
     "t": "BETFAIR/pre"
+   },
+   {
+    "d": "2026-12-14T08:42:43.213140+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.96,
+    "t": "POLYMARKET"
    }
   ]
  },
@@ -399022,7 +399283,7 @@
     "roi_announced_odds": 0.2312,
     "seen_late": 0,
     "by_bot_mark": 0,
-    "per_day": 1.3,
+    "per_day": 1.2,
     "days_to_hint": 0,
     "days_to_conclusion": 208
    },
@@ -399085,7 +399346,7 @@
     "days_to_conclusion": 0
    },
    "POLYMARKET": {
-    "signals": 1187,
+    "signals": 1188,
     "with_result": 1116,
     "hits": 549,
     "misses": 567,
@@ -399654,7 +399915,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5316,
+   "bets": 5317,
    "settled": 4126,
    "matches": 1945,
    "wins": 1981,
@@ -399689,7 +399950,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 4398,
+  "bets": 4399,
   "settled": 3501,
   "matches": 1815,
   "wins": 1695,
@@ -399764,6 +400025,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-14T08:39:44+00:00",
+   "match_id": "hull-vs-tottenham-20261214",
+   "group": "POLYMARKET/pre",
+   "match": "Hull — Tottenham",
+   "selection": "Polymarket: AH2(-0.5)",
+   "odds": 1.96,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-14T06:58:57+00:00",
    "match_id": "rcd-espanyol-vs-celta-vigo-20261214",
@@ -400698,22 +400972,6 @@
    "settled_by": null,
    "n_signals": 1,
    "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-13T19:36:59+00:00",
-   "match_id": "ajax-vs-cambuur-leeuwarden-20261213",
-   "group": "STAKE_LOAD/live",
-   "match": "Ajax — Cambuur Leeuwarden",
-   "selection": "Half Time Total Goals: Over 1.5",
-   "odds": 1.92,
-   "ft": [
-    2,
-    1
-   ],
-   "w": null,
-   "settled_by": null,
-   "n_signals": 1,
-   "max_mult": 1
   }
  ],
  "unsettled": [
@@ -401259,6 +401517,69 @@
   }
  ],
  "matches": {
+  "hull-vs-tottenham-20261214": {
+   "teams": [
+    "Hull",
+    "Tottenham"
+   ],
+   "events": [
+    {
+     "d": "2026-12-12T20:01:49+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "2",
+     "odds": 1.89,
+     "mult": 1,
+     "share": 64,
+     "mkt_volume": 33000.0,
+     "market": "1X2"
+    },
+    {
+     "d": "2026-12-13T14:17:18+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "2",
+     "odds": 1.87,
+     "mult": 4,
+     "share": 59,
+     "mkt_volume": 56000.0,
+     "market": "1X2"
+    },
+    {
+     "d": "2026-12-13T18:51:27+00:00",
+     "k": "STAKE_LOAD",
+     "phase": "pre",
+     "selection": "Hull City",
+     "odds": 3.0,
+     "market": "Draw No Bet",
+     "total": 7700.0
+    },
+    {
+     "d": "2026-12-13T22:54:04+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "2",
+     "odds": 1.9,
+     "mult": 8,
+     "share": 65,
+     "mkt_volume": 101000.0,
+     "market": "1X2"
+    },
+    {
+     "d": "2026-12-14T08:39:44+00:00",
+     "k": "POLYMARKET",
+     "phase": "pre",
+     "selection": "AH2(-0.5)",
+     "odds": 1.96,
+     "share": 57.0,
+     "market": "Polymarket",
+     "total": 11000.0
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
+  },
   "lyon-vs-marseille-20261213": {
    "teams": [
     "Lyon",
@@ -409281,7 +409602,7 @@
    "day": "2026-12-13"
   },
   {
-   "bets": 9,
+   "bets": 10,
    "settled": 6,
    "wins": 4,
    "units": 1.98,
