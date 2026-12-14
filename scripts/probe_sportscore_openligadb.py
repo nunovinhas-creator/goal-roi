@@ -229,5 +229,123 @@ def main(path):
             f.write('\n'.join(LOG) + '\n')
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and os.environ.get('PROBE_MODE') != 'team':
     main(sys.argv[1])
+
+
+# ------------------------------------------------------------------------------------------- v2: por equipa
+SEARCH = 'https://sportscore.com/api/v1/search/'
+DETAIL = 'https://sportscore.com/api/widget/match/'
+
+
+def _slug_list(data):
+    out = []
+
+    def walk(x):
+        if isinstance(x, dict):
+            if x.get('slug') and (x.get('type') in (None, 'team') or 'team' in str(x.get('url', ''))):
+                out.append(x)
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(data)
+    return out
+
+
+def by_team(path, max_games=None):
+    now = dt.datetime.now(dt.timezone.utc)
+    state = json.load(open(path))
+    aliases = rx.load_aliases()
+    games = {k: g for k, g in state['games'].items() if g.get('status') == 'ok' and pd.utc(g.get('kickoff'))
+             and pd.utc(g['kickoff']) <= now - dt.timedelta(hours=3)}
+    pend = {k: g for k, g in games.items() if g.get('goals') is None}
+    done = {k: g for k, g in games.items() if g.get('goals') is not None and g.get('ft')}
+    alerted = set((state.get('alerta_a') or {}).get('sent', {}))
+    alerted |= {p.get('event_id') for p in ((state.get('brain') or {}).get('picks_hit') or {}).values() if p.get('telegram') == 'entregue'}
+    pend_alert = {k for k in pend if k in alerted}
+    say('')
+    say('# SportScore por equipa (%s UTC)' % now.strftime('%d/%m %H:%M'))
+    cache, reqs, sample_search, statuses = {}, [0], [None], collections.Counter()
+
+    def team_slugs(name):
+        if name in cache:
+            return cache[name]
+        reqs[0] += 1
+        code, data = get(SEARCH + '?' + urllib.parse.urlencode({'q': name[:60], 'sport': 'football', 'limit': 5}))
+        sample_search[0] = sample_search[0] or data
+        cache[name] = [s.get('slug') for s in _slug_list(data)][:3]
+        time.sleep(0.15)
+        return cache[name]
+
+    def events_for(g):
+        evs = []
+        for side in ('home', 'away'):
+            for slug in team_slugs(g[side]):
+                for day in sorted({g['kickoff'][:10], (pd.utc(g['kickoff']) + dt.timedelta(hours=3)).date().isoformat()}):
+                    reqs[0] += 1
+                    code, data = get(SS + '?' + urllib.parse.urlencode({'sport': 'football', 'date': day, 'team': slug, 'limit': 20}))
+                    statuses[code] += 1
+                    evs += [ss_event(m) for m in match_list(data)]
+                    time.sleep(0.15)
+                if evs:
+                    return evs
+        return evs
+
+    hits, how = {}, collections.Counter()
+    items = list(pend.items())[:max_games] if max_games else list(pend.items())
+    t0 = time.monotonic()
+    for i, (k, g) in enumerate(items):
+        if time.monotonic() - t0 > 14 * 60:
+            say('(parado aos 14 min, %d de %d jogos vistos)' % (i, len(items)))
+            items = items[:i]
+            break
+        r, kind = find(g, events_for(g), aliases)
+        if r:
+            hits[k], how[kind] = r, how[kind] + 1
+    seen = {k for k, _ in items}
+    say('- Pedidos: %d · respostas fixtures: %s' % (reqs[0], dict(statuses)))
+    say('- **Pendentes liquidáveis: %d de %d vistos (%.0f %%)** — estrita %d, aproximada %d'
+        % (len(hits), len(seen), 100 * len(hits) / max(1, len(seen)), how['estrita'], how['aproximada']))
+    say('- **Pendentes com alerta liquidáveis: %d de %d**' % (len(set(hits) & pend_alert), len(pend_alert & seen)))
+    lg = collections.Counter(pend[k].get('league') for k in hits)
+    say('- Ligas liquidáveis: ' + ', '.join('%s (%d)' % kv for kv in lg.most_common(20)))
+    left = collections.Counter(pend[k].get('league') for k in seen if k not in hits)
+    say('- Continuam por liquidar: ' + ', '.join('%s (%d)' % kv for kv in left.most_common(15)))
+    say('- Exemplo de pesquisa: `%s`' % json.dumps(sample_search[0], ensure_ascii=False)[:500])
+    # concordância numa amostra de 80 liquidados, pela mesma via
+    chk = wrong = 0
+    for k, g in list(done.items())[:80]:
+        r, _ = find(g, events_for(g), aliases)
+        if r:
+            chk += 1
+            if list(r[1]) != list(g['ft'])[:2]:
+                wrong += 1
+                say('  diferente: %s – %s (%s): nosso %s, fonte %s' % (g['home'], g['away'], g.get('league'), list(g['ft'])[:2], list(r[1])))
+    say('- Concordância (amostra de 80 liquidados): %d de %d iguais' % (chk - wrong, chk))
+
+
+def details(names):
+    """Detalhe bruto dos jogos discordantes (procura o jogo pelo nome e pede /api/widget/match/)."""
+    say('')
+    say('# Detalhe dos jogos discordantes')
+    for home, away, day in names:
+        slugs = _slug_list(get(SEARCH + '?' + urllib.parse.urlencode({'q': home, 'sport': 'football', 'limit': 3}))[1])
+        for s in slugs[:1]:
+            _, data = get(SS + '?' + urllib.parse.urlencode({'sport': 'football', 'date': day, 'team': s['slug']}))
+            for m in match_list(data):
+                url = str(m.get('url') or '')
+                mslug = url.rstrip('/').split('/')[-1]
+                _, det = get(DETAIL + '?' + urllib.parse.urlencode({'sport': 'football', 'slug': mslug}))
+                say('## %s – %s %s' % (home, away, day))
+                say('`%s`' % json.dumps(det, ensure_ascii=False)[:2500])
+
+
+if __name__ == '__main__' and os.environ.get('PROBE_MODE') == 'team':
+    details([('Gamba Osaka', 'Urawa', '2026-12-13'), ('Yokohama FC', 'FC Tokyo', '2026-12-13'), ('Gornik Zabrze', 'Avia Swidnik', '2026-12-10')])
+    by_team(sys.argv[1])
+    out = os.environ.get('GITHUB_STEP_SUMMARY')
+    if out:
+        with open(out, 'a', encoding='utf-8') as f:
+            f.write('\n'.join(LOG) + '\n')
