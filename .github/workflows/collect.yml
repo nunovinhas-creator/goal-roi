@@ -25,7 +25,9 @@ jobs:
     # a run that fits 15 min without the tail can never be cut because of it.
     timeout-minutes: 18
     env:
-      GOAL_ROI_TELEGRAM_AUTH_ALERTS: ${{ vars.GOAL_ROI_TELEGRAM_AUTH_ALERTS }}
+      # 14/12/2026: no Telegram só ficam os alertas do cérebro (pinnapi-live). A recolha do ScanGoal já não envia nada:
+      # sem TG_BOT_TOKEN/TG_CHAT_ID nos passos abaixo, os avisos, o aviso Stake e o aviso de falha ficam por enviar.
+      GOAL_ROI_TELEGRAM_AUTH_ALERTS: 'off'
       # Plano de 30/11/2026: gerador de hipóteses e avisos de "indício" congelados por omissão; a variável 'on' reativa.
       GOAL_ROI_BRAIN_GENERATOR: ${{ vars.GOAL_ROI_BRAIN_GENERATOR || 'off' }}
       GOAL_ROI_HINTS: 'off'   # 13/12/2026: indícios retirados do Telegram (ignora a variável)
@@ -48,9 +50,6 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Start Telegram authorization alert worker
         continue-on-error: true
-        env:
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: |
           [[ "$GOAL_ROI_TELEGRAM_AUTH_ALERTS" == on ]] || exit 0
           mkdir -p "$SCANGOAL_AUTH_ALERT_DIR"
@@ -137,8 +136,6 @@ jobs:
         if: ${{ !cancelled() && steps.published.outcome == 'success' }}
         continue-on-error: true
         env:
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           NOTIFY_DURABLE: git
         run: python -u -m scangoal.notify
       - name: Commit data
@@ -155,8 +152,6 @@ jobs:
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
           TG_SESSION: ${{ secrets.TG_SESSION }}
           TG_SCANGOAL: ${{ secrets.TG_SCANGOAL }}
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           NOTIFY_DURABLE: git
         run: timeout --signal=TERM --kill-after=10s 540s python -u -m scangoal.watch
       - name: Stop the Polymarket shadow observer and add its observations (inactive by default)
@@ -224,8 +219,6 @@ jobs:
         continue-on-error: ${{ steps.publication.outputs.authorization_fallback == 'true' }}
         env:
           TG_AUTHORIZATION_LOST: ${{ steps.publication.outputs.authorization_fallback == 'true' && '1' || '' }}
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           NEXT_COLLECTION_FAILED: ${{ steps.next.outcome == 'failure' && '1' || '' }}
           NOTIFY_DURABLE: git
         run: python -u -m scangoal.notify --failure

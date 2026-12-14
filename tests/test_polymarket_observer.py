@@ -910,6 +910,8 @@ class ProductionIsolation(unittest.TestCase):
     def test_production_workflow_untouched(self):
         self.assertNotIn(self.MARKER, self.original)
         self.assertNotIn('polymarket', self.original.lower())
+        # 14/12/2026: Telegram só com o cérebro — sem TG_BOT_TOKEN/TG_CHAT_ID na recolha e aviso de autorização em 'off'.
+        # Pin anterior 031a61b752a91c685bf54af2f95378c5741274dd2556c2fde03b7c7e6f623eff.
         # 13/12/2026 (2): GOAL_ROI_HINTS fixo em 'off' (indícios retirados). Pin anterior 4ef70a8e6095b7dd0a6131ff5901432ecf5ef11ced80814c754f0cfdd32a99f0.
         # 13/12/2026: removido o passo drop_results (painel Quedas P1–P5 apagado); volta ao pin de antes de 30/11. Pins anteriores:
         # a48a67de024e7521afa62520a6a7eb73028c1b8b67b93de25b78c6cc8ca1fa2f (04/12 (2)),
@@ -920,7 +922,7 @@ class ProductionIsolation(unittest.TestCase):
         # e1a6e5c4e00e6274581fea425e59eb2b14f3b6639e647de589c7bb5fde36287c (PR #116),
         # a91ece0e0090ec858928bb16636a7bdacb9a2bc72535fabd4039d6278d7d957c
         self.assertEqual(hashlib.sha256(self.original.encode()).hexdigest(),
-                         '031a61b752a91c685bf54af2f95378c5741274dd2556c2fde03b7c7e6f623eff')
+                         'c080060dc967135465c66e42ea4ef0a3f942c170612481b2dc9cc9f01c2df219')
 
     def test_patch_only_adds_gated_bounded_non_blocking_steps(self):
         blocks, names = self.blocks(self.patched)
