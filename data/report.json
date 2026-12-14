@@ -1,11 +1,11 @@
 {
- "generated_at_utc": "2026-12-14T03:39:45.584761+00:00",
- "messages": 16281,
+ "generated_at_utc": "2026-12-14T03:47:17.000574+00:00",
+ "messages": 16282,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
   "BETFAIR": 4296,
-  "STAKE_LOAD": 2816,
+  "STAKE_LOAD": 2817,
   "OPEN_GAME": 995,
   "TOTALS_FORM": 373,
   "WEAKENED_LINEUP": 77,
@@ -33,10 +33,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 22554,
+  "versions": 22555,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-14T03:39:44.527975+00:00",
+  "last_collected_at_utc": "2026-12-14T03:47:16.816846+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 614,
   "hl_vs_bot_disagreements": 3,
@@ -50,7 +50,7 @@
   "goal_minutes_inconsistent": 15,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-14T03:39:44.527975+00:00",
+  "collector_last_run_utc": "2026-12-14T03:47:16.816846+00:00",
   "name_review": [
    {
     "bot": [
@@ -3711,7 +3711,7 @@
    "by_bot_mark": 0,
    "per_day": 0.2,
    "days_to_hint": 131,
-   "days_to_conclusion": 1599,
+   "days_to_conclusion": 1600,
    "prudent_rate": 0.5021,
    "prob_above": 0.784,
    "edge": 0.0988,
@@ -3931,7 +3931,7 @@
    "roi_announced_odds": null,
    "seen_late": 2,
    "by_bot_mark": 0,
-   "per_day": 14.1,
+   "per_day": 14.0,
    "days_to_hint": 0,
    "days_to_conclusion": 0,
    "prudent_rate": 0.7805,
@@ -5473,7 +5473,7 @@
   "exploratory": {
    "scope": "all_signals_not_for_recommendations",
    "counts": {
-    "em observação": 22415,
+    "em observação": 22421,
     "promissora": 243,
     "abandonada": 1244
    },
@@ -6530,11 +6530,11 @@
     }
    ]
   },
-  "hypotheses": 23902,
+  "hypotheses": 23908,
   "tested": 8454,
   "corrected_bar": null,
   "counts": {
-   "em observação": 22348,
+   "em observação": 22354,
    "promissora": 126,
    "abandonada": 1428
   },
@@ -8141,133 +8141,6 @@
       }
      ],
      "bad_total": 45
-    },
-    {
-     "match_id": "chivas-guadalajara-vs-cruz-azul-20261214",
-     "match": "Chivas Guadalajara — Cruz Azul",
-     "league": "Mexican Clausura",
-     "family": "Stake",
-     "type": "STAKE_LOAD",
-     "phase": "live",
-     "when": "a decorrer",
-     "kickoff_utc": "2026-12-14T02:07+00:00",
-     "date_utc": "2026-12-14T03:15:51+00:00",
-     "minute": null,
-     "score_at_signal": [
-      0,
-      0
-     ],
-     "market": "Total Goals",
-     "selection": "Over 1.5",
-     "odds": 2.02,
-     "odds_last": 2.02,
-     "max_mult": 1,
-     "share": null,
-     "share_last": null,
-     "verdict": "evitar",
-     "conflict": false,
-     "validated": false,
-     "odds_band": "odd 2,00 a 3,00",
-     "odds_band_n": 312,
-     "good": [],
-     "good_total": 0,
-     "bad": [
-      {
-       "id": "Stake | Momento do aviso = mais de 45 min depois do início",
-       "conditions": [
-        [
-         "Momento do aviso",
-         "mais de 45 min depois do início"
-        ]
-       ],
-       "n": 419,
-       "games": 274,
-       "hits": 197,
-       "break_even": 0.5123,
-       "prob_above": 0.017,
-       "roi": -0.1091,
-       "economics": {
-        "admitted": 247,
-        "results_confirmed": 180,
-        "wins": 83,
-        "losses": 92,
-        "voids": 5,
-        "imputed_losses": 57,
-        "pending": 10,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 247
-        },
-        "decision_days": 25,
-        "largest_day_share": 0.1139,
-        "se_day_clustered_odds_minus_2pct": 0.0516,
-        "mean_advertised_odds": 2.0188,
-        "resolved_stake_units": 237,
-        "profit_advertised": -72.36,
-        "profit_odds_minus_2pct": -75.5228,
-        "roi_advertised": -0.3053,
-        "roi_odds_minus_2pct": -0.3187,
-        "confirmed_hit_rate": 0.4743,
-        "expected_profit": null
-       },
-       "edge": -0.0631,
-       "status": "abandonada",
-       "source": "gerador"
-      },
-      {
-       "id": "Stake | Momento do aviso = mais de 45 min depois do início & Sinal anterior de outro tipo no mesmo jogo = sim",
-       "conditions": [
-        [
-         "Momento do aviso",
-         "mais de 45 min depois do início"
-        ],
-        [
-         "Sinal anterior de outro tipo no mesmo jogo",
-         "sim"
-        ]
-       ],
-       "n": 316,
-       "games": 194,
-       "hits": 145,
-       "break_even": 0.5057,
-       "prob_above": 0.0218,
-       "roi": -0.0949,
-       "economics": {
-        "admitted": 177,
-        "results_confirmed": 126,
-        "wins": 53,
-        "losses": 70,
-        "voids": 3,
-        "imputed_losses": 44,
-        "pending": 7,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 177
-        },
-        "decision_days": 24,
-        "largest_day_share": 0.1294,
-        "se_day_clustered_odds_minus_2pct": 0.0632,
-        "mean_advertised_odds": 2.0817,
-        "resolved_stake_units": 170,
-        "profit_advertised": -61.5,
-        "profit_odds_minus_2pct": -63.6,
-        "roi_advertised": -0.3618,
-        "roi_odds_minus_2pct": -0.3741,
-        "confirmed_hit_rate": 0.4309,
-        "expected_profit": null
-       },
-       "edge": -0.0707,
-       "status": "abandonada",
-       "source": "gerador"
-      }
-     ],
-     "bad_total": 33
     }
    ],
    "counts": {
@@ -8275,9 +8148,9 @@
     "misto": 4,
     "sem evidência": 0,
     "contraditório": 0,
-    "evitar": 1
+    "evitar": 0
    },
-   "generated_utc": "2026-12-14T03:39:45+00:00",
+   "generated_utc": "2026-12-14T03:47:17+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -8290,7 +8163,7 @@
   "track": {
    "by_source": {
     "gerador": {
-     "hypotheses": 23804,
+     "hypotheses": 23810,
      "with_prospective_evidence": 11954,
      "prospective_games": 653079
     },
@@ -28256,175 +28129,6 @@
   ],
   "llm_total": 98,
   "watch": [
-   {
-    "date_utc": "2026-12-14T03:15:51+00:00",
-    "match": "Chivas Guadalajara — Cruz Azul",
-    "match_id": "chivas-guadalajara-vs-cruz-azul-20261214",
-    "type": "STAKE_LOAD",
-    "market": "Total Goals",
-    "canonical_match_id": "chivas-guadalajara-vs-cruz-azul-20261214",
-    "period": null,
-    "selection": "Over 1.5",
-    "odds": 2.02,
-    "kickoff_utc": "2026-12-14T02:07+00:00",
-    "phase": "live",
-    "finished": false,
-    "reasons": [
-     {
-      "id": "Stake | Competição = liga & Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00",
-      "status": "promissora",
-      "n": 132,
-      "games": 85,
-      "hit_rate": 0.556,
-      "prob_above": 0.9806,
-      "edge": 0.1065,
-      "edge_ci": [
-       0.0217,
-       0.1898
-      ],
-      "prob_above_cut": 0.9704,
-      "prudent_rate": 0.5599,
-      "break_even": 0.4496,
-      "certified": false
-     },
-     {
-      "id": "Stake | Marcador no momento = empatado & Número de apostas = uma & Valor da aposta = menos de 10 mil $",
-      "status": "promissora",
-      "n": 72,
-      "games": 65,
-      "hit_rate": 0.6389,
-      "prob_above": 0.973,
-      "edge": 0.1091,
-      "edge_ci": [
-       0.0164,
-       0.1976
-      ],
-      "prob_above_cut": 0.9591,
-      "prudent_rate": 0.6396,
-      "break_even": 0.5286,
-      "certified": false
-     },
-     {
-      "id": "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Número de apostas = uma",
-      "status": "promissora",
-      "n": 49,
-      "games": 46,
-      "hit_rate": 0.5918,
-      "prob_above": 0.9709,
-      "edge": 0.126,
-      "edge_ci": [
-       0.0166,
-       0.2325
-      ],
-      "prob_above_cut": 0.9606,
-      "prudent_rate": 0.5704,
-      "break_even": 0.4446,
-      "certified": false
-     },
-     {
-      "id": "Stake | Golos até ao sinal = nenhum & Número de apostas = uma & Valor da aposta = menos de 10 mil $",
-      "status": "promissora",
-      "n": 55,
-      "games": 50,
-      "hit_rate": 0.6364,
-      "prob_above": 0.9589,
-      "edge": 0.1099,
-      "edge_ci": [
-       0.006,
-       0.2086
-      ],
-      "prob_above_cut": 0.9421,
-      "prudent_rate": 0.638,
-      "break_even": 0.526,
-      "certified": false
-     },
-     {
-      "id": "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Valor da aposta = menos de 10 mil $",
-      "status": "promissora",
-      "n": 33,
-      "games": 32,
-      "hit_rate": 0.6061,
-      "prob_above": 0.9485,
-      "edge": 0.1251,
-      "edge_ci": [
-       -0.0011,
-       0.2476
-      ],
-      "prob_above_cut": 0.9348,
-      "prudent_rate": 0.5703,
-      "break_even": 0.4463,
-      "certified": false
-     },
-     {
-      "id": "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00",
-      "status": "promissora",
-      "n": 159,
-      "games": 101,
-      "hit_rate": 0.5321,
-      "prob_above": 0.9198,
-      "edge": 0.0671,
-      "edge_ci": [
-       -0.0114,
-       0.1452
-      ],
-      "prob_above_cut": 0.887,
-      "prudent_rate": 0.5182,
-      "break_even": 0.4484,
-      "certified": false
-     },
-     {
-      "id": "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Valor da aposta = menos de 10 mil $",
-      "status": "promissora",
-      "n": 73,
-      "games": 58,
-      "hit_rate": 0.5833,
-      "prob_above": 0.9174,
-      "edge": 0.0845,
-      "edge_ci": [
-       -0.0155,
-       0.1833
-      ],
-      "prob_above_cut": 0.892,
-      "prudent_rate": 0.534,
-      "break_even": 0.448,
-      "certified": false
-     },
-     {
-      "id": "Stake | Dia = dia de semana & Número de apostas = uma & Valor da aposta = menos de 10 mil $",
-      "status": "promissora",
-      "n": 179,
-      "games": 131,
-      "hit_rate": 0.5852,
-      "prob_above": 0.9151,
-      "edge": 0.0579,
-      "edge_ci": [
-       -0.0116,
-       0.1261
-      ],
-      "prob_above_cut": 0.8698,
-      "prudent_rate": 0.5753,
-      "break_even": 0.5103,
-      "certified": false
-     },
-     {
-      "id": "Stake | Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma",
-      "status": "promissora",
-      "n": 91,
-      "games": 79,
-      "hit_rate": 0.514,
-      "prob_above": 0.91,
-      "edge": 0.0715,
-      "edge_ci": [
-       -0.0161,
-       0.1585
-      ],
-      "prob_above_cut": 0.8787,
-      "prudent_rate": 0.5203,
-      "break_even": 0.4453,
-      "certified": false
-     }
-    ]
-   },
    {
     "date_utc": "2026-12-13T18:51:27+00:00",
     "match": "Hull — Tottenham",
@@ -359166,15 +358870,15 @@
    },
    "criteria_sha256": "dedf0eb3dd1ce73dbb999bdd56f6d0108fa3f69fe39bb5156da662b4c84525e0",
    "counts": {
-    "em_observacao": 4839,
+    "em_observacao": 4842,
     "evidencia_insuficiente": 2768,
-    "rejeitada": 16284,
+    "rejeitada": 16287,
     "validada": 0
    },
    "reasons": {
     "post_signal_condition": 6970,
     "mixed_pre_live": 5665,
-    "not_known_at_decision": 3564,
+    "not_known_at_decision": 3565,
     "below_observe_minimum": 3463,
     "negative_return": 3214,
     "costs_unknown": 2767,
@@ -359186,9 +358890,9 @@
     "concentrated_in_few_days": 1770,
     "below_decision_minimum": 1753,
     "abandoned_by_brain": 1427,
-    "no_prospective_results": 1376,
+    "no_prospective_results": 1379,
     "not_significant_after_multiplicity": 1347,
-    "redundant_game_set": 1291,
+    "redundant_game_set": 1293,
     "experimental_profile": 42,
     "no_prospective_evidence_possible": 22,
     "avoid_hypothesis": 12
@@ -399487,7 +399191,7 @@
    "ft": null,
    "w": null,
    "settled_by": null,
-   "n_signals": 1,
+   "n_signals": 2,
    "max_mult": 1
   },
   {
@@ -402728,6 +402432,19 @@
      ],
      "market": "Total Goals",
      "total": 5400.0
+    },
+    {
+     "d": "2026-12-14T03:42:47+00:00",
+     "k": "STAKE_LOAD",
+     "phase": "live",
+     "selection": "Over 1.5",
+     "odds": 1.52,
+     "score_at_signal": [
+      1,
+      0
+     ],
+     "market": "Total Goals",
+     "total": 6000.0
     }
    ],
    "goals": null,
