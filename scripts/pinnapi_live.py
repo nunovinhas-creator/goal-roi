@@ -455,6 +455,7 @@ def public(state, now):
         'team_totals': dict(tt.public(games.values(), 'live'), upcoming=tt_upcoming(state, now)),
         'thinker': th.public(state),
         'brain': br.public(state),
+        'overs_eye': over_prov.public(state, now),
         'markets': {'closed_with_cards': sum(1 for g in ok.values() if g.get('mk')),
                     'keys_per_game': round(sum(len(g.get('mk') or {}) for g in ok.values()) / max(1, len(ok)), 1),
                     'ah_sign_check': mkt.check_ah_sign([g['mk'] for g in ok.values() if g.get('mk')])},
