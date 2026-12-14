@@ -1,11 +1,11 @@
 {
- "generated_at_utc": "2026-12-14T18:14:58.810775+00:00",
- "messages": 16428,
+ "generated_at_utc": "2026-12-14T18:20:02.572785+00:00",
+ "messages": 16429,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
   "BETFAIR": 4346,
-  "STAKE_LOAD": 2848,
+  "STAKE_LOAD": 2849,
   "OPEN_GAME": 999,
   "TOTALS_FORM": 377,
   "WEAKENED_LINEUP": 77,
@@ -33,10 +33,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 22727,
+  "versions": 22728,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-14T18:14:42.431718+00:00",
+  "last_collected_at_utc": "2026-12-14T18:20:02.330862+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 614,
   "hl_vs_bot_disagreements": 3,
@@ -50,7 +50,7 @@
   "goal_minutes_inconsistent": 15,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-14T18:14:42.431718+00:00",
+  "collector_last_run_utc": "2026-12-14T18:20:02.330862+00:00",
   "name_review": [
    {
     "bot": [
@@ -484,13 +484,13 @@
   "deleted_by_bot": 0,
   "ended_after_90": 15,
   "hl_vs_bsd_disagreements": 0,
-  "stake_original_seen": 2135,
+  "stake_original_seen": 2136,
   "stake_no_score_after_kickoff": 333,
-  "stake_sent_45_after_kickoff": 673,
+  "stake_sent_45_after_kickoff": 674,
   "goal_lists": 3123,
   "goal_lists_consistent": 1206
  },
- "unique_bets": 5366,
+ "unique_bets": 5367,
  "settled_bets": 4140,
  "unsettled_market": 906,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -2310,7 +2310,7 @@
    "note": "ok"
   },
   "STAKE_LOAD/live": {
-   "bets": 853,
+   "bets": 854,
    "settled": 441,
    "matches": 295,
    "wins": 222,
@@ -3837,7 +3837,7 @@
    "prob_above_cut": 0.1291
   },
   "STAKE_LOAD": {
-   "signals": 2222,
+   "signals": 2223,
    "with_result": 1273,
    "hits": 613,
    "misses": 621,
@@ -4892,7 +4892,7 @@
    },
    {
     "n": 594,
-    "signals": 1027,
+    "signals": 1028,
     "hits": 316,
     "misses": 278,
     "hit_rate": 0.5329,
@@ -5356,7 +5356,7 @@
    },
    {
     "n": 2277,
-    "signals": 3225,
+    "signals": 3226,
     "hits": 1286,
     "misses": 991,
     "hit_rate": 0.5554,
@@ -5460,8 +5460,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 6236,
-   "eligible": 5349,
+   "total": 6237,
+   "eligible": 5350,
    "excluded": 887,
    "reasons": {
     "no_valid_odds": 661,
@@ -5477,7 +5477,7 @@
   "exploratory": {
    "scope": "all_signals_not_for_recommendations",
    "counts": {
-    "em observação": 22467,
+    "em observação": 22472,
     "promissora": 244,
     "abandonada": 1260
    },
@@ -6534,11 +6534,11 @@
     }
    ]
   },
-  "hypotheses": 23971,
+  "hypotheses": 23976,
   "tested": 8481,
   "corrected_bar": null,
   "counts": {
-   "em observação": 22396,
+   "em observação": 22401,
    "promissora": 123,
    "abandonada": 1452
   },
@@ -10183,6 +10183,141 @@
      "bad_total": 48
     },
     {
+     "match_id": "gazisehir-gaziantep-vs-besiktas-20261214",
+     "match": "Gazisehir Gaziantep — Besiktas",
+     "league": "Turkish Turkiye Super Lig",
+     "family": "Stake",
+     "type": "STAKE_LOAD",
+     "phase": "live",
+     "when": "a decorrer",
+     "kickoff_utc": "2026-12-14T17:00+00:00",
+     "date_utc": "2026-12-14T18:16:07+00:00",
+     "minute": null,
+     "score_at_signal": [
+      0,
+      0
+     ],
+     "market": "Match Result",
+     "selection": "Besiktas JK",
+     "odds": 1.63,
+     "odds_last": 1.63,
+     "max_mult": 1,
+     "share": null,
+     "share_last": null,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 679,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Stake | Faixa de odd = odd 1,50 a 2,00 & Momento do aviso = mais de 45 min depois do início & Sinal anterior de outro tipo no mesmo jogo = sim",
+       "conditions": [
+        [
+         "Faixa de odd",
+         "odd 1,50 a 2,00"
+        ],
+        [
+         "Momento do aviso",
+         "mais de 45 min depois do início"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "sim"
+        ]
+       ],
+       "n": 155,
+       "games": 122,
+       "hits": 73,
+       "break_even": 0.5891,
+       "prob_above": 0.0026,
+       "roi": -0.2271,
+       "economics": {
+        "admitted": 104,
+        "results_confirmed": 77,
+        "wins": 35,
+        "losses": 40,
+        "voids": 2,
+        "imputed_losses": 24,
+        "pending": 3,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 104
+        },
+        "decision_days": 22,
+        "largest_day_share": 0.1287,
+        "se_day_clustered_odds_minus_2pct": 0.0568,
+        "mean_advertised_odds": 1.7184,
+        "resolved_stake_units": 101,
+        "profit_advertised": -39.87,
+        "profit_odds_minus_2pct": -41.0426,
+        "roi_advertised": -0.3948,
+        "roi_odds_minus_2pct": -0.4064,
+        "confirmed_hit_rate": 0.4667,
+        "expected_profit": null
+       },
+       "edge": -0.1209,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Stake | Faixa de odd = odd 1,50 a 2,00 & Momento do aviso = mais de 45 min depois do início",
+       "conditions": [
+        [
+         "Faixa de odd",
+         "odd 1,50 a 2,00"
+        ],
+        [
+         "Momento do aviso",
+         "mais de 45 min depois do início"
+        ]
+       ],
+       "n": 222,
+       "games": 179,
+       "hits": 111,
+       "break_even": 0.5882,
+       "prob_above": 0.0038,
+       "roi": -0.1887,
+       "economics": {
+        "admitted": 153,
+        "results_confirmed": 116,
+        "wins": 57,
+        "losses": 56,
+        "voids": 3,
+        "imputed_losses": 31,
+        "pending": 6,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 153
+        },
+        "decision_days": 24,
+        "largest_day_share": 0.1156,
+        "se_day_clustered_odds_minus_2pct": 0.0379,
+        "mean_advertised_odds": 1.716,
+        "resolved_stake_units": 147,
+        "profit_advertised": -48.06,
+        "profit_odds_minus_2pct": -49.9688,
+        "roi_advertised": -0.3269,
+        "roi_odds_minus_2pct": -0.3399,
+        "confirmed_hit_rate": 0.5044,
+        "expected_profit": null
+       },
+       "edge": -0.0965,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 81
+    },
+    {
      "match_id": "ferencvaros-vs-puskas-academia-20261214",
      "match": "Ferencvaros — Puskas Academia",
      "league": "Hungarian NB I",
@@ -10321,9 +10456,9 @@
     "misto": 4,
     "sem evidência": 0,
     "contraditório": 9,
-    "evitar": 4
+    "evitar": 5
    },
-   "generated_utc": "2026-12-14T18:14:58+00:00",
+   "generated_utc": "2026-12-14T18:20:02+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -10336,7 +10471,7 @@
   "track": {
    "by_source": {
     "gerador": {
-     "hypotheses": 23873,
+     "hypotheses": 23878,
      "with_prospective_evidence": 11984,
      "prospective_games": 656815
     },
@@ -28113,7 +28248,7 @@
    },
    {
     "n": 85,
-    "signals": 209,
+    "signals": 210,
     "hits": 45,
     "misses": 40,
     "hit_rate": 0.5294,
@@ -28158,7 +28293,7 @@
     "mode": null,
     "experimental": false,
     "tradable": true,
-    "open": 122,
+    "open": 123,
     "born_verified": true,
     "game_set": "6302eabadae3ab84",
     "prospective": {
@@ -365916,15 +366051,15 @@
    },
    "criteria_sha256": "dedf0eb3dd1ce73dbb999bdd56f6d0108fa3f69fe39bb5156da662b4c84525e0",
    "counts": {
-    "em_observacao": 4852,
+    "em_observacao": 4853,
     "evidencia_insuficiente": 2770,
-    "rejeitada": 16338,
+    "rejeitada": 16342,
     "validada": 0
    },
    "reasons": {
-    "post_signal_condition": 6999,
+    "post_signal_condition": 7000,
     "mixed_pre_live": 5675,
-    "not_known_at_decision": 3570,
+    "not_known_at_decision": 3571,
     "below_observe_minimum": 3471,
     "negative_return": 3219,
     "costs_unknown": 2769,
@@ -365936,9 +366071,9 @@
     "below_decision_minimum": 1750,
     "concentrated_in_few_days": 1744,
     "abandoned_by_brain": 1451,
-    "no_prospective_results": 1381,
+    "no_prospective_results": 1382,
     "not_significant_after_multiplicity": 1372,
-    "redundant_game_set": 1300,
+    "redundant_game_set": 1302,
     "experimental_profile": 42,
     "no_prospective_evidence_possible": 22,
     "avoid_hypothesis": 12
@@ -368252,10 +368387,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5366,
+  "total_bets": 5367,
   "settled_bets": 4140,
   "committed_games": 2262,
-  "bets_with_fixture": 5349,
+  "bets_with_fixture": 5350,
   "max_units_per_game": 35,
   "games_with_multiple_units": 791,
   "timed_settlements": 4132,
@@ -405824,6 +405959,13 @@
     "w": null,
     "o": 1.75,
     "t": "STAKE_LOAD"
+   },
+   {
+    "d": "2026-12-14T18:20:02.330862+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.63,
+    "t": "STAKE_LOAD"
    }
   ]
  },
@@ -405947,7 +406089,7 @@
     "days_to_conclusion": 0
    },
    "STAKE_LOAD": {
-    "signals": 2130,
+    "signals": 2131,
     "with_result": 1218,
     "hits": 590,
     "misses": 592,
@@ -406487,7 +406629,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5366,
+   "bets": 5367,
    "settled": 4140,
    "matches": 1955,
    "wins": 1986,
@@ -406522,7 +406664,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 4436,
+  "bets": 4437,
   "settled": 3512,
   "matches": 1824,
   "wins": 1700,
@@ -406597,6 +406739,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-14T18:16:07+00:00",
+   "match_id": "gazisehir-gaziantep-vs-besiktas-20261214",
+   "group": "STAKE_LOAD/live",
+   "match": "Gazisehir Gaziantep — Besiktas",
+   "selection": "Match Result: Besiktas JK",
+   "odds": 1.63,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-14T18:08:21+00:00",
    "match_id": "bayer-04-leverkusen-women-vs-koln-women-20261214",
@@ -407448,22 +407603,6 @@
    ],
    "w": -1.0,
    "settled_by": "marca do bot",
-   "n_signals": 1,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-13T23:37:33+00:00",
-   "match_id": "alianza-lima-vs-universitario-de-deportes-20261214",
-   "group": "STAKE_LOAD/live",
-   "match": "Alianza Lima — Universitario de Deportes",
-   "selection": "Under 1.5",
-   "odds": 1.75,
-   "ft": [
-    0,
-    1
-   ],
-   "w": 1.0,
-   "settled_by": "resultado",
    "n_signals": 1,
    "max_mult": 1
   }
@@ -408510,56 +408649,6 @@
    "goals_source": null,
    "ft": null
   },
-  "alianza-lima-vs-universitario-de-deportes-20261214": {
-   "teams": [
-    "Alianza Lima",
-    "Universitario de Deportes"
-   ],
-   "events": [
-    {
-     "d": "2026-12-13T22:22:24+00:00",
-     "k": "BETFAIR",
-     "phase": "live",
-     "mult": 1
-    },
-    {
-     "d": "2026-12-13T22:55:46+00:00",
-     "k": "BETFAIR",
-     "phase": "live",
-     "mult": 2
-    },
-    {
-     "d": "2026-12-13T23:04:13+00:00",
-     "k": "BETFAIR",
-     "phase": "live",
-     "mult": 1
-    },
-    {
-     "d": "2026-12-13T23:37:33+00:00",
-     "k": "STAKE_LOAD",
-     "phase": "live",
-     "selection": "Under 1.5",
-     "odds": 1.75,
-     "score_at_signal": [
-      0,
-      1
-     ],
-     "market": "Asian Total",
-     "total": 8000.0
-    }
-   ],
-   "goals": [
-    [
-     56,
-     "0-1"
-    ]
-   ],
-   "goals_source": "bot",
-   "ft": [
-    0,
-    1
-   ]
-  },
   "independiente-santa-fe-vs-atletico-bucaramanga-20261214": {
    "teams": [
     "Independiente Santa Fe",
@@ -409043,6 +409132,19 @@
      "k": "BETFAIR",
      "phase": "live",
      "mult": 32
+    },
+    {
+     "d": "2026-12-14T18:16:07+00:00",
+     "k": "STAKE_LOAD",
+     "phase": "live",
+     "selection": "Besiktas JK",
+     "odds": 1.63,
+     "score_at_signal": [
+      0,
+      0
+     ],
+     "market": "Match Result",
+     "total": 9000.0
     }
    ],
    "goals": null,
@@ -415876,7 +415978,7 @@
    "day": "2026-12-13"
   },
   {
-   "bets": 59,
+   "bets": 60,
    "settled": 20,
    "wins": 9,
    "units": -4.14,
