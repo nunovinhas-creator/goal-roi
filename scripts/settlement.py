@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 
 import pinnacle_drops as pd
 import results_extra as rx
+import results_sportscore as rss
 
 END_AFTER = dt.timedelta(hours=2)
 LADDER_H = (0, 1, 2, 4, 8, 16, 24, 48, 72, 168)
@@ -218,8 +219,9 @@ def adopt(state, other_games, now, label, log=print):
 # ---------------------------------------------------------------------------------------------- passagem
 
 def settle_pass(state, now, *, bsd=None, espn=None, hl=None, llm=None, other_games=None, other_label='outro', other_state=None,
-                eligible=None, hl_only=None, hl_opts=None, log=print, deadline=None):
-    """Uma passagem: resultados do outro pipeline, BSD dos jogos devidos, Highlightly (se houver), LLM, tentativas."""
+                eligible=None, hl_only=None, hl_opts=None, log=print, deadline=None, ss=None, ss_priority=None):
+    """Uma passagem: resultados do outro pipeline, BSD e ESPN dos jogos devidos, SportScore (por equipa, sem taças),
+    Highlightly (se houver), LLM, tentativas."""
     games = list(state['games'].values())
     n, _ = adopt(state, other_games, now, other_label, log)
     due = [g for g in games if is_due(g, now) and (eligible is None or eligible(g)) and g.get('kickoff')]
@@ -229,6 +231,11 @@ def settle_pass(state, now, *, bsd=None, espn=None, hl=None, llm=None, other_gam
     n += m
     ids = {id(g) for g in attempted}
     attempted += [g for g in seen if id(g) not in ids]
+    if ss is not None:                                   # tentativas próprias por jogo (não gasta a escada)
+        try:
+            n += rss.settle(state, ss, [g for g in games if eligible is None or eligible(g)], now, log, deadline, ss_priority)
+        except Exception as e:                           # uma fonte de reserva nunca estraga a liquidação
+            state.setdefault('errors', []).append({'at': pd.iso(now), 'error': 'SportScore: %s' % type(e).__name__})
     if hl is not None:
         n += rx.settle_hl(state, hl, now, rx.load_aliases(), log, only=hl_only, **(hl_opts or {}))
     if llm is not None:

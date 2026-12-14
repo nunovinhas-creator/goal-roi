@@ -32,6 +32,7 @@ import markets as mkt  # noqa: E402
 import results_extra as rx  # noqa: E402
 import settlement as st  # noqa: E402
 import results_espn  # noqa: E402
+import results_sportscore as rss  # noqa: E402
 import team_totals as tt  # noqa: E402
 import alerta_over_provavel as over_prov  # noqa: E402
 
@@ -218,10 +219,14 @@ def backfill_obs(state):
         g['obs_done'] = True
 
 
-def settle_now(state, bsd, now, hl=None, llm=None, log=print, other=None, espn=None):
+def settle_now(state, bsd, now, hl=None, llm=None, log=print, other=None, espn=None, ss=None):
     """Resultados pela escada de tentativas por jogo (settlement.py); `other` = estado do histórico, só leitura."""
     other = other or {}
-    return st.settle_pass(state, now, bsd=bsd, espn=espn, hl=hl, llm=llm, other_games=list((other.get('games') or {}).values()),
+    alerted = set((state.get('alerta_a') or {}).get('sent', {})) | set((state.get('over_provavel') or {}).get('sent', {}))
+    alerted |= {p.get('event_id') for p in ((state.get('brain') or {}).get('picks_hit') or {}).values() if p.get('telegram') == 'entregue'}
+    prio = lambda g: str(g.get('fixtureId') or '').replace('pinnapi-', '') not in alerted   # jogos com alerta primeiro
+    return st.settle_pass(state, now, bsd=bsd, espn=espn, hl=hl, llm=llm, ss=ss, ss_priority=prio,
+                          other_games=list((other.get('games') or {}).values()),
                           other_label='histórico', other_state=other, eligible=lambda g: bool(g.get('score_wanted')), log=log)
 
 
@@ -458,7 +463,7 @@ def public(state, now):
     }
 
 
-def run(state, api, now, *, bsd=None, hl=None, llm=None, history=(), other=None, espn=None, log=print, closes=None):
+def run(state, api, now, *, bsd=None, hl=None, llm=None, history=(), other=None, espn=None, log=print, closes=None, ss=None):
     day = now.date().isoformat()
     if state['quota'].get('day') != day:
         state['quota'] = {'day': day, 'used': 0}
@@ -478,7 +483,7 @@ def run(state, api, now, *, bsd=None, hl=None, llm=None, history=(), other=None,
     closed = close_finished(state, now, closes)
     log('fichas fechadas: %d' % closed)
     backfill_obs(state)
-    settle_now(state, bsd, now, hl=hl, llm=llm, log=log, other=other, espn=espn)
+    settle_now(state, bsd, now, hl=hl, llm=llm, log=log, other=other, espn=espn, ss=ss)
     th.step(state, now, history, lines_of, log=log)            # pensador simples (só para a página; já não envia)
     br.step(state, now, history, log=log)                      # cérebro: aprende, decide, mede contra o fecho
     return state
@@ -537,7 +542,7 @@ def main():
             hl_key = os.environ.get('HIGHLIGHTLY_KEY', '').strip()
             run(state, Api(key, state), now, bsd=pd.BSD(token) if token else None,
                 hl=rx.HL(hl_key) if hl_key else None, llm=llm_client(), history=history, other=other,
-                espn=results_espn.ESPN(state, now), closes=closes)
+                espn=results_espn.ESPN(state, now), closes=closes, ss=rss.SportScore(state, now))
         except (RuntimeError, urllib.error.URLError, ValueError, TimeoutError) as e:
             state['errors'].append({'at': pd.iso(now), 'error': str(e)[:200].replace(key, '***')})
             print('erro: %s' % str(e)[:200].replace(key, '***'))

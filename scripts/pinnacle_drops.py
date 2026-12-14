@@ -784,7 +784,7 @@ def spend_scores(state, client, now, n, *, reserve=10, log=print):
     return got
 
 
-def liquidar(state, now, *, bsd=None, llm=None, other=None, hl=None, espn=None, log=print, deadline=None):
+def liquidar(state, now, *, bsd=None, llm=None, other=None, hl=None, espn=None, log=print, deadline=None, ss=None):
     """Liquidação (grátis): resultados do ao vivo (só leitura), BSD dos jogos devidos pela escada, LLM."""
     import settlement as st
     for g in state['games'].values():   # o LLM só olha para jogos com score_wanted
@@ -796,15 +796,15 @@ def liquidar(state, now, *, bsd=None, llm=None, other=None, hl=None, espn=None, 
     # por hora e pára quando restarem HL_HIST_FLOOR pedidos no dia (ficam para o ao vivo).
     hl_only = lambda g: g.get('settle_tries', 0) >= 1
     prio = lambda g: (not st.top_league(g), not any(r != 'B0' for r in g.get('rules') or {}))
-    return st.settle_pass(state, now, bsd=bsd, espn=espn, llm=llm, hl=hl, hl_only=hl_only,
+    return st.settle_pass(state, now, bsd=bsd, espn=espn, llm=llm, hl=hl, hl_only=hl_only, ss=ss, ss_priority=lambda g: prio(g)[0],
                           hl_opts={'max_per_run': HL_HIST_PER_RUN, 'min_remaining': HL_HIST_FLOOR, 'priority': prio},
                           other_games=list((other.get('games') or {}).values()),
                           other_label='ao vivo', other_state=other, log=log, deadline=deadline)
 
 
-def settle_only(state, now, *, bsd=None, llm=None, other=None, hl=None, espn=None, log=print):
+def settle_only(state, now, *, bsd=None, llm=None, other=None, hl=None, espn=None, log=print, ss=None):
     """Modo de hora a hora: só liquida. Nunca chama a OddsPapi (nem lista de jogos, nem catálogo, nem /scores)."""
-    return liquidar(state, now, bsd=bsd, llm=llm, other=other, hl=hl, espn=espn, log=log)
+    return liquidar(state, now, bsd=bsd, llm=llm, other=other, hl=hl, espn=espn, log=log, ss=ss)
 
 
 def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixtures, deadline, log=print, bsd=None,
@@ -989,6 +989,7 @@ def main():
         import results_extra as rx
         llm = rx.LLM(acc, lk)
     import results_espn
+    import results_sportscore as rss
     espn = results_espn.ESPN(state, now)               # sem chave
     if a.scores > 0 and key:                 # pedido pontual: só /scores (e /account), nada mais
         try:
@@ -1001,7 +1002,7 @@ def main():
             hl_key = os.environ.get('HIGHLIGHTLY_KEY', '').strip()
             import results_extra as rx
             settle_only(state, now, bsd=BSD(token) if token else None, llm=llm, other=other, hl=rx.HL(hl_key) if hl_key else None,
-                        espn=espn)
+                        espn=espn, ss=rss.SportScore(state, now, per_run=150))
         except (urllib.error.URLError, ValueError, RuntimeError, TimeoutError, OSError) as e:
             state.setdefault('errors', []).append({'at': iso(now), 'error': ('liquidação: %s' % e)[:200]})
             print('erro na liquidação: %s' % str(e)[:200])
