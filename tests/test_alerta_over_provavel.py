@@ -69,6 +69,21 @@ class OverProvavel(unittest.TestCase):
                  'games': {'1': {'goals': 4}, '2': {'goals': 3}, '3': {'goals': None}}}
         self.assertEqual(op.tally(state), (2, 2, 1))
 
+    def test_public_roi_and_upcoming(self):
+        ev = event([(30, 2.50), (10, 2.35)])
+        st, out, n = self.run_once(ev, KO - dt.timedelta(hours=8))
+        p = op.public(st, KO - dt.timedelta(hours=7))
+        self.assertEqual(len(p['upcoming']), 1)
+        self.assertTrue(p['upcoming'][0]['alerted'])
+        self.assertEqual(p['roi']['o25'], {'n': 0})
+        st['games'] = {'1': {'goals': 3}}
+        p = op.public(st, KO + dt.timedelta(hours=3))
+        self.assertEqual(p['upcoming'], [])
+        self.assertEqual(p['roi']['o25']['wins'], 1)          # Over 2,5 a 1,70 ganho
+        self.assertAlmostEqual(p['roi']['o25']['units'], 0.70)
+        self.assertEqual(p['roi']['o35']['wins'], 0)
+        self.assertEqual(p['alerts'][0]['o35_units'], -1)
+
 
 if __name__ == '__main__':
     unittest.main()

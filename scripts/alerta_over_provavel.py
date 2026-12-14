@@ -100,3 +100,77 @@ def notify(state, now, send):
                          sent_at=pd.iso(now), status=status)
         n += status == 'entregue'
     return n
+
+
+# ------------------------------------------------------------------------------- separador "Pinnacle Overs Eye"
+BETS = (('o25', 'Over 2,5', 3), ('o35', 'Over 3,5', 4))
+
+
+def _roi(rows):
+    """rows: [(odd, ganhou)] -> resumo com acerto e ROI a 1 unidade por aposta."""
+    rows = [(o, w) for o, w in rows if o and o > 1]
+    if not rows:
+        return {'n': 0}
+    units = sum((o - 1) if w else -1 for o, w in rows)
+    wins = sum(1 for _, w in rows if w)
+    return {'n': len(rows), 'wins': wins, 'hit': wins / len(rows), 'units': round(units, 2), 'roi': units / len(rows),
+            'avg_odd': round(sum(o for o, _ in rows) / len(rows), 3)}
+
+
+def _goals(state, eid):
+    g = (state.get('games') or {}).get(eid) or {}
+    return g.get('goals') if isinstance(g.get('goals'), (int, float)) else None
+
+
+def history(state):
+    """Referência: jogos já fechados em que a regra se cumpria no fecho (odd de fecho da Pinnacle)."""
+    out = {k: [] for k, _, _ in BETS}
+    n = 0
+    for g in (state.get('games') or {}).values():
+        if g.get('status') != 'ok' or not isinstance(g.get('goals'), (int, float)):
+            continue
+        card = (g.get('mk') or {}).get(KEY) or {}
+        hit = [lbl for k, lbl in WINDOWS if card.get(k) is not None and DROP_MIN <= card[k] <= DROP_MAX
+               and g.get('coverage_h', 0) >= (6 if lbl == '6h' else 20)]
+        if not hit:
+            continue
+        n += 1
+        for k, _, need in BETS:
+            odd = ((g.get('mk') or {}).get('tot|%s|over' % ('2.5' if k == 'o25' else '3.5')) or {}).get('c')
+            out[k].append((odd, g['goals'] >= need))
+    return dict({k: _roi(v) for k, v in out.items()}, n=n)
+
+
+def public(state, now):
+    box = state.get('over_provavel') or {}
+    sent = box.get('sent') or {}
+    alerts, rows = [], {k: [] for k, _, _ in BETS}
+    for eid, a in sent.items():
+        goals = _goals(state, eid)
+        r = {'kickoff': a.get('kickoff'), 'home': a.get('home'), 'away': a.get('away'), 'league': a.get('league'),
+             'sent_at': a.get('sent_at'), 'windows': a.get('windows'), 'd6': a.get('d6'), 'd24': a.get('d24'),
+             'o25': a.get('o25_now'), 'o35': a.get('o35_now'), 'goals': goals, 'telegram': a.get('status')}
+        if goals is not None:
+            for k, _, need in BETS:
+                won = goals >= need
+                r[k + '_won'] = won
+                r[k + '_units'] = round((r[k] - 1) if won else -1, 2) if r[k] else None
+                rows[k].append((r[k], won))
+        alerts.append(r)
+    alerts.sort(key=lambda r: str(r['kickoff']), reverse=True)
+    upcoming = []
+    for eid, ev in (state.get('events') or {}).items():
+        kick = pd.utc(ev.get('starts'))
+        if not kick or kick <= now:
+            continue
+        x = evaluate(ev, now)
+        if x or eid in sent:
+            a = x or sent[eid]
+            upcoming.append({'kickoff': pd.iso(kick), 'home': ev.get('home'), 'away': ev.get('away'), 'league': ev.get('league'),
+                             'windows': a.get('windows'), 'd6': a.get('d6'), 'd24': a.get('d24'),
+                             'o25': a.get('o25_now'), 'o35': a.get('o35_now'), 'alerted': eid in sent,
+                             'now_ok': bool(x)})
+    upcoming.sort(key=lambda r: r['kickoff'])
+    return {'since': box.get('since'), 'rule': 'Over 3,5 da Pinnacle cai entre 5 % e 8 % (6 h ou 24 h antes do início)',
+            'roi': {k: _roi(v) for k, v in rows.items()}, 'pending': sum(1 for a in alerts if a['goals'] is None),
+            'history': history(state), 'upcoming': upcoming, 'alerts': alerts[:200]}

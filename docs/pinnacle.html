@@ -153,6 +153,7 @@
   <a href="#pensador" data-v="pensador">Pensador<span class="n" id="n-pensador">·</span></a>
   <a href="#testes" data-v="testes">Regras e testes</a>
   <a href="#jogos" data-v="jogos">Jogos analisados</a>
+  <a href="#oeye" data-v="oeye">Pinnacle Overs Eye<span class="n" id="n-oeye">·</span></a>
   <a href="#equipas" data-v="equipas">Golos por equipa<span class="n" id="n-equipas">·</span></a>
   <a href="#liquidacao" data-v="liquidacao">Liquidação<span class="n" id="n-liquidacao">·</span></a>
   <a href="#estado" data-v="estado">Estado e método</a>
@@ -314,6 +315,22 @@
     <div id="liq-blocks"></div>
     <h2>Ligas principais por liquidar há mais de 12 h</h2>
     <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Horas</th><th>Motivo</th><th>Fonte</th></tr></thead><tbody id="liq-late"></tbody></table></div>
+  </section>
+</div>
+
+<!-- PINNACLE OVERS EYE -->
+<div class="view" id="v-oeye" hidden>
+  <section>
+    <h2>Pinnacle Overs Eye</h2>
+    <p class="sub">Alerta «Over provável» no Telegram: a odd <b>Over 3,5</b> da Pinnacle cai entre <b>5 % e 8 %</b> nas 6 h ou nas 24 h antes do início
+      (a janela só conta se o jogo foi acompanhado desde o início dela). ROI a 1 unidade por aposta, à odd da Pinnacle no momento do alerta.
+      Nada disto está validado.</p>
+    <div class="kpis" id="oe-kpis" style="margin-top:6px"></div>
+    <p class="sub" id="oe-hist"></p>
+    <h2>Jogos futuros</h2>
+    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Queda Over 3,5</th><th>Over 2,5</th><th>Over 3,5</th><th>Estado</th></tr></thead><tbody id="oe-up"></tbody></table></div>
+    <h2>Alertas enviados</h2>
+    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Queda Over 3,5</th><th>Over 2,5</th><th>Over 3,5</th><th>Resultado</th></tr></thead><tbody id="oe-alerts"></tbody></table></div>
   </section>
 </div>
 
@@ -568,7 +585,7 @@
 
   // ---------------------------------------------------------------- separadores
   function show(v) {
-    var ok = ['proximos', 'passados', 'pensador', 'testes', 'jogos', 'equipas', 'liquidacao', 'estado'];
+    var ok = ['proximos', 'passados', 'pensador', 'testes', 'jogos', 'oeye', 'equipas', 'liquidacao', 'estado'];
     if (ok.indexOf(v) < 0) v = 'proximos';
     ok.forEach(function (k) { document.getElementById('v-' + k).hidden = k !== v; });
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-v') === v); });
@@ -787,12 +804,48 @@
     }).join('') || '<tr><td colspan="6" class="empty">Ainda sem escolhas.</td></tr>';
     renderBrain(L.brain || {});
     renderHit((L.brain || {}).hit);
+    renderOE(L.overs_eye || {});
     var R = L.rules || {};
     document.getElementById('live-rules').innerHTML = ['R1', 'R2', 'R3', 'RC'].filter(function (k) { return R[k]; }).map(function (k) { return ruleCard(k, R[k]); }).join('');
   }).catch(function () {
     renderUp();
     document.getElementById('count').textContent = 'A recolha ao vivo ainda não publicou dados.';
   });
+
+  // ---------------------------------------------------------------- Pinnacle Overs Eye
+  function renderOE(E) {
+    var R = E.roi || {}, H = E.history || {};
+    var card = function (t, x) {
+      if (!x || !x.n) return kpi(t, '—', 'ainda sem jogos liquidados');
+      return kpi(t, '<span class="' + cls(x.roi) + '">' + spct(x.roi) + '</span>', x.wins + ' acertos em ' + x.n + ' (' + pct(x.hit, 0) + ') · ' +
+        (x.units > 0 ? '+' : '') + num(x.units) + ' u · odd média ' + num(x.avg_odd));
+    };
+    document.getElementById('oe-kpis').innerHTML = card('Over 2,5 · alertas', R.o25) + card('Over 3,5 · alertas', R.o35) +
+      kpi('Por liquidar', String(E.pending == null ? '—' : E.pending), 'alertas desde ' + (E.since ? when(E.since) : '—'));
+    var hh = function (t, x) { return x && x.n ? t + ' ' + pct(x.hit, 0) + ' (' + x.wins + '/' + x.n + '), ROI ' + spct(x.roi) : ''; };
+    document.getElementById('oe-hist').innerHTML = H.n ? 'Referência — jogos já fechados em que a regra se cumpria no fecho (odd de fecho): ' +
+      hh('Over 2,5', H.o25) + ' · ' + hh('Over 3,5', H.o35) + '. Medido depois de ver os dados.' : '';
+    var drop = function (r) {
+      return (r.windows || []).map(function (w) { var v = w === '6h' ? r.d6 : r.d24; return '−' + num(v, 1) + ' % (' + w + ')'; }).join('<br>') || '—';
+    };
+    var game = function (r) { return '<b>' + esc(r.home) + '</b> – <b>' + esc(r.away) + '</b><br><span class="muted">' + esc(r.league) + '</span>'; };
+    var up = E.upcoming || [];
+    document.getElementById('n-oeye').textContent = up.length;
+    document.getElementById('oe-up').innerHTML = up.map(function (r) {
+      var st = r.alerted ? (r.now_ok ? 'alerta enviado' : 'alerta enviado · já fora dos 5–8 %') : 'cumpre agora';
+      return '<tr><td>' + when(r.kickoff) + '</td><td>' + game(r) + '</td><td>' + drop(r) + '</td><td>' + num(r.o25) + '</td><td>' + num(r.o35) +
+        '</td><td class="muted">' + st + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" class="empty">Nenhum jogo futuro cumpre a regra agora.</td></tr>';
+    var res = function (r, k) {
+      if (r.goals == null) return '';
+      var u = r[k + '_units'];
+      return (r[k + '_won'] ? '✅' : '❌') + (u == null ? '' : ' <span class="' + cls(u) + '">' + (u > 0 ? '+' : '') + num(u) + '</span>');
+    };
+    document.getElementById('oe-alerts').innerHTML = (E.alerts || []).map(function (r) {
+      return '<tr><td>' + when(r.kickoff) + '</td><td>' + game(r) + '</td><td>' + drop(r) + '</td><td>' + num(r.o25) + ' ' + res(r, 'o25') + '</td><td>' +
+        num(r.o35) + ' ' + res(r, 'o35') + '</td><td>' + (r.goals == null ? '<span class="muted">por liquidar</span>' : '<b>' + r.goals + ' golos</b>') + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" class="empty">Ainda sem alertas.</td></tr>';
+  }
 
   // ---------------------------------------------------------------- cérebro: modo acerto
   var HITL = {o15_over: 'Over 1,5', o15_under: 'Under 1,5', o25_over: 'Over 2,5', o25_under: 'Under 2,5', o35_over: 'Over 3,5', o35_under: 'Under 3,5'};
