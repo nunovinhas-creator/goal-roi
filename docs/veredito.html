@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veredito estatístico</title>
+<link rel="stylesheet" href="dashboard.css">
+<style>
+  body { max-width: 1150px; margin: 0 auto; padding: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: .88em; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(127,127,127,.25); vertical-align: top; }
+  th { font-weight: 600; }
+  .muted { opacity: .7; } .scroll { overflow-x: auto; }
+  .st { display: inline-block; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(127,127,127,.4); white-space: nowrap; }
+  .st.Aprovada { border-color: #1a7f37; color: #1a7f37; }
+  .st.Promissora { border-color: #9a6700; color: #9a6700; }
+  .st.Rejeitada { border-color: #cf222e; color: #cf222e; }
+  .banner { padding: 12px 14px; border-radius: 10px; margin: 12px 0; border: 1px solid rgba(127,127,127,.35); }
+  h2 { margin-top: 26px; }
+</style>
+</head>
+<body>
+<p><a href="index.html">← Dashboard</a></p>
+<h1>Veredito estatístico</h1>
+<p class="muted" id="meta">A carregar…</p>
+<div class="banner">
+  <b>Como ler.</b> Intervalos de 95 % por bootstrap <b>por jogo</b> (os picks do mesmo jogo vão juntos). Só contam
+  resultados independentes; picks pendentes ficam de fora. <b>Aprovada</b>: limite inferior do IC do CLV &gt; 0 e
+  n ≥ MinTRL (regras R: também acima do controlo B0). <b>Promissora</b>: sem CLV suficiente, IC do ROI acima de 0 e
+  PBO &lt; 0,5 — não conta como aprovada. <b>Rejeitada</b>: limite superior do IC do CLV ou do ROI abaixo de 0.
+  <b>Em observação</b>: tudo o resto, e as famílias com menos de 14 dias (cérebro, pensador, Condição A), sem PBO.
+  Sem dados suficientes nunca há estado positivo.
+</div>
+<h2>Estratégias</h2>
+<div class="scroll"><table id="t"><thead><tr>
+  <th>Estratégia</th><th>Estado</th><th>Dias</th><th>n (ROI)</th><th>ROI e IC 95 %</th><th>n (CLV)</th>
+  <th>Cobertura CLV</th><th>CLV e IC 95 %</th><th>MinTRL (CLV · ROI)</th><th>PBO</th><th>Motivo</th>
+</tr></thead><tbody></tbody></table></div>
+<h2>Regras R contra o controlo B0</h2>
+<p class="muted">Nas regras a odd tomada é o próprio fecho: o CLV só mede a margem e não serve para aprovar. Mostra-se a diferença de ROI contra o B0, com os mesmos jogos reamostrados nas duas médias.</p>
+<div class="scroll"><table id="b0"><thead><tr><th>Regra</th><th>Diferença de ROI vs B0</th><th>IC 95 %</th><th>Jogos</th></tr></thead><tbody></tbody></table></div>
+<h2>Sobreajuste (PBO) e Deflated Sharpe</h2>
+<div class="scroll"><table id="pbo"><thead><tr><th>Matriz</th><th>Estratégias</th><th>Dias (T)</th><th>PBO</th></tr></thead><tbody></tbody></table></div>
+<p class="muted" id="dsrnote"></p>
+<script>
+const pct = (x, d = 1) => x == null ? '—' : (100 * x).toFixed(d).replace('.', ',') + ' %';
+const ic = (lo, hi) => lo == null ? 'sem IC' : `[${pct(lo)}; ${pct(hi)}]`;
+const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+const trl = x => x == null ? '—' : (x === 'inf' ? '∞' : String(x).replace('.', ','));
+fetch('veredito.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(V => {
+  document.getElementById('meta').textContent = 'Calculado em ' + new Date(V.calculado_em_utc).toLocaleString('pt-PT', {timeZone: 'Europe/Lisbon'}) + ' (Lisboa). Fonte: data/ledger/picks_ledger.csv. ' + V.metodo.bootstrap + '.';
+  const order = {Aprovada: 0, Promissora: 1, 'Em observação': 2, Rejeitada: 3};
+  const rows = Object.values(V.estrategias).sort((a, b) => (order[a.estado] - order[b.estado]) || a.estrategia.localeCompare(b.estrategia));
+  document.querySelector('#t tbody').innerHTML = rows.map(s => `<tr>
+    <td>${esc(s.estrategia)}${s.estado_estrategia === 'eliminada' ? ' <span class="muted">(eliminada)</span>' : ''}</td>
+    <td><span class="st ${esc(s.estado.replace(' ', '_'))} ${esc(s.estado)}">${esc(s.estado)}</span></td>
+    <td>${s.dias_historico}</td><td>${s.roi.n}</td>
+    <td>${pct(s.roi.valor)} ${ic(s.roi.lo, s.roi.hi)}</td><td>${s.clv.n}</td>
+    <td>${s.clv.nao_aplicavel ? 'não aplicável' : pct(s.clv.cobertura, 0)}</td>
+    <td>${s.clv.n ? pct(s.clv.valor, 2) + ' ' + ic(s.clv.lo, s.clv.hi) : '—'}</td>
+    <td>${trl(s.min_trl_txt.clv)} · ${trl(s.min_trl_txt.roi)}</td>
+    <td>${s.pbo_mostrado ? s.pbo.toFixed(2).replace('.', ',') : '—'}</td>
+    <td class="muted">${esc(s.motivo)}</td></tr>`).join('');
+  document.querySelector('#b0 tbody').innerHTML = rows.filter(s => s.vs_b0).map(s => `<tr><td>${esc(s.estrategia)}</td>
+    <td>${pct(s.vs_b0.roi_dif)}</td><td>${ic(s.vs_b0.roi_lo, s.vs_b0.roi_hi)}</td><td>${s.vs_b0.jogos}</td></tr>`).join('');
+  document.querySelector('#pbo tbody').innerHTML = Object.entries(V.matrizes).map(([k, m]) => `<tr><td>${esc(k)}</td>
+    <td>${m.estrategias.map(esc).join(', ')}</td><td>${m.dias ? m.dias.join(' → ') : '—'} (${m.T})</td>
+    <td>${m.pbo ? m.pbo.pbo.toFixed(2).replace('.', ',') : '—'}</td></tr>`).join('');
+  document.getElementById('dsrnote').textContent = `Deflated Sharpe com N = ${V.metodo.dsr_n.ledger} estratégias do ledger (e N = ${V.metodo.dsr_n.com_hipoteses} contando as hipóteses testadas): valores por estratégia em veredito.json. Dias sem apostas contam como 0.`;
+}).catch(e => { document.getElementById('meta').textContent = 'Erro ao ler veredito.json: ' + e.message; });
+</script>
+</body>
+</html>

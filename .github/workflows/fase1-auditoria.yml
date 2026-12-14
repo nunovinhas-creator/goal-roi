@@ -1,0 +1,41 @@
+name: Fase 1 — auditoria dos resultados do bot (só leitura)
+# Consulta a BSD e a Highlightly para a amostra fixa em data/ledger/auditoria_amostra.csv e publica o resultado
+# como artefacto. Não escreve no repositório nem em ramos de dados. Corre quando a amostra ou este ficheiro mudam
+# no ramo da Fase 1, ou à mão.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/fase1-veredito]
+    paths: ['.github/workflows/fase1-auditoria.yml', 'data/ledger/auditoria_amostra.csv', 'scripts/audit_bot_results.py']
+permissions:
+  contents: read
+concurrency:
+  group: fase1-auditoria
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Consultar BSD e Highlightly
+        env:
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+          HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
+        run: python3 -u scripts/audit_bot_results.py consultar --out "$RUNNER_TEMP/auditoria_consulta.json"
+      - name: Resultado da consulta (no log; sem segredos — só marcadores e ids públicos)
+        run: |
+          echo "AUDITORIA_JSON_INICIO"
+          python3 -c "import json,sys; print(json.dumps(json.load(open(sys.argv[1])), sort_keys=True))" "$RUNNER_TEMP/auditoria_consulta.json"
+          echo "AUDITORIA_JSON_FIM"
+      - name: Resumo
+        run: python3 -u scripts/audit_bot_results.py relatorio --consulta "$RUNNER_TEMP/auditoria_consulta.json" || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fase1-auditoria
+          path: ${{ runner.temp }}/auditoria_consulta.json
+          retention-days: 30
