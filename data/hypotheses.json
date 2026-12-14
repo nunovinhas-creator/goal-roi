@@ -339081,6 +339081,21 @@
   "family": "Stake",
   "source": "gerador"
  },
+ "Stake | Competição = taça & Golos até ao sinal = 3 ou mais": {
+  "born_utc": "2026-12-14T19:03:00+00:00",
+  "conditions": [
+   [
+    "Competição",
+    "taça"
+   ],
+   [
+    "Golos até ao sinal",
+    "3 ou mais"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
  "Stake | Competição = taça & Golos até ao sinal = nenhum": {
   "born_utc": "2026-12-06T21:03:25+00:00",
   "conditions": [
@@ -389283,6 +389298,25 @@
   "family": "Stake",
   "source": "gerador"
  },
+ "Stake | Golos até ao sinal = 3 ou mais & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com um só tipo de sinal": {
+  "born_utc": "2026-12-14T19:03:00+00:00",
+  "conditions": [
+   [
+    "Golos até ao sinal",
+    "3 ou mais"
+   ],
+   [
+    "Hora (UTC)",
+    "noite"
+   ],
+   [
+    "Outros sinais no mesmo jogo",
+    "jogo com um só tipo de sinal"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
  "Stake | Golos até ao sinal = 3 ou mais & Hora (UTC) = noite & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": {
   "born_utc": "2026-11-21T20:05:24+00:00",
   "conditions": [
@@ -389297,6 +389331,25 @@
    [
     "Outros sinais no mesmo jogo",
     "jogo com vários tipos de sinal"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
+ "Stake | Golos até ao sinal = 3 ou mais & Hora (UTC) = noite & Sinal anterior de outro tipo no mesmo jogo = não": {
+  "born_utc": "2026-12-14T19:03:00+00:00",
+  "conditions": [
+   [
+    "Golos até ao sinal",
+    "3 ou mais"
+   ],
+   [
+    "Hora (UTC)",
+    "noite"
+   ],
+   [
+    "Sinal anterior de outro tipo no mesmo jogo",
+    "não"
    ]
   ],
   "family": "Stake",
