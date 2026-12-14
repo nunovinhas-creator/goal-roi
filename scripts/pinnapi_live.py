@@ -33,7 +33,7 @@ import results_extra as rx  # noqa: E402
 import settlement as st  # noqa: E402
 import results_espn  # noqa: E402
 import team_totals as tt  # noqa: E402
-import alerta_under_fav as alerta_a  # noqa: E402
+import alerta_over_provavel as over_prov  # noqa: E402
 
 BASE = 'https://pinnapi.com'
 STATE_VERSION = 1
@@ -556,14 +556,11 @@ def main():
             br.notify(state, now, lambda text: th.send(tg_token, tg_chat, text))
         except Exception as e:                                 # um erro no Telegram nunca estraga a recolha
             state['errors'].append({'at': pd.iso(now), 'error': ('telegram: %s' % type(e).__name__)})
-        try:                                                   # Condição A: Under 2,5 cai + favorito -> Over 2,5
-            alerta_a.notify(state, now, lambda text: th.send(tg_token, tg_chat, text))
+        try:                                                   # Over provável: Over 3,5 cai 5–8 % (6 h ou 24 h)
+            over_prov.notify(state, now, lambda text: th.send(tg_token, tg_chat, text))
         except Exception as e:
-            state['errors'].append({'at': pd.iso(now), 'error': ('alerta A: %s' % type(e).__name__)})
-        try:                                                   # jogos das ligas principais por liquidar há > 12 h
-            st.daily_alert(state, list(state['games'].values()) + history, now, lambda text: th.send(tg_token, tg_chat, text))
-        except Exception as e:
-            state['errors'].append({'at': pd.iso(now), 'error': ('aviso de liquidação: %s' % type(e).__name__)})
+            state['errors'].append({'at': pd.iso(now), 'error': ('over provável: %s' % type(e).__name__)})
+        # 14/12/2026: a Condição A e o aviso de jogos por liquidar deixaram de ir para o Telegram (só o cérebro fica).
         save()
     Path(a.out).write_text(json.dumps(public(state, now), ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(public(state, now)['counts']))
