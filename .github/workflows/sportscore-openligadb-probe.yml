@@ -1,0 +1,23 @@
+name: Ensaio SportScore / OpenLigaDB (só leitura)
+# Ensaio isolado, num ramo próprio: não corre em main, não usa segredos, não grava nada no repositório.
+on:
+  push:
+    branches: [probe-sportscore-openligadb]
+    paths: ['scripts/probe_sportscore_openligadb.py', '.github/workflows/sportscore-openligadb-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Estado dos Drops Pinnacle ao vivo
+        run: |
+          git fetch -q --depth 1 origin pinnapi-dados
+          git show FETCH_HEAD:pinnapi_estado.json > "$RUNNER_TEMP/estado.json"
+      - name: Ensaio
+        run: python3 -u scripts/probe_sportscore_openligadb.py "$RUNNER_TEMP/estado.json"
