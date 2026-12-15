@@ -90,28 +90,15 @@ def frozen_inputs(commit, source=None):
                 os.environ['SCANGOAL_DATA_DIR'] = previous
 
 
-def snapshot():
-    chron={}; msgs,ft,marks,notes,audit=report.load(chron)
-    ext={}; states={}; chron['external']={}
-    for name in ('hl','bsd'):
-        state=load_json(data_dir()/('results_'+name+'.json'),{})
-        states[name]=state
-        for mid,r in state.get('results',{}).items():
-            ext.setdefault(mid,dict(r,provider=name.upper()))
-            chron['external'].setdefault(mid,[]).append(r.get('matched_at_utc'))
-    details=load_json(data_dir()/'details_hl.json',{}).get('details',{})
-    chron['details']={m:r.get('fetched_at_utc') for m,r in details.items()}
-    manual=load_json(data_dir()/'manual_results.json',{})
-    for mid,r in manual.items():
-        if not mid.startswith('_') and isinstance(r,dict) and isinstance(r.get('ft'),list):
-            ext.setdefault(mid,dict(r,provider='manual',known_utc=r.get('observed_utc')))
-            chron['external'].setdefault(mid,[]).append(r.get('observed_utc'))
-    # Same regular-time reconstruction rule as production; raw late score is never used.
-    for mid,d in details.items():
-        if mid not in ext and d.get('consistent') and d.get('score_90') and re.search(r'extra time|penalt',d.get('status') or '',re.I):
-            ext[mid]={'ft':d['score_90'],'provider':'HL aos 90 min','known_utc':d.get('fetched_at_utc')}
-    bets=report.build_bets(msgs,ft,marks,notes,strict=False,bsd=ext,details=details,chronology=chron)
-    return bets,states,audit
+def snapshot(now=None):
+    """Production inputs (report.load_bet_inputs) at `now`: same chronology, identity resolution, external_matches
+    check and regular-time reconstruction as the report. The raw provider states are returned for the cache scans.
+    A3/F7 of the 15/12/2026 review: this used to re-implement the loading and skipped external_matches."""
+    now = now or datetime.now(timezone.utc)
+    inputs = report.load_bet_inputs(now)
+    bets = report.build_bets(inputs.identified, strict=False, **inputs.bet_options)
+    states = {name: load_json(data_dir()/('results_'+name+'.json'), {}) for name in ('hl', 'bsd')}
+    return bets, states, inputs.audit
 
 
 def historical_literal_1x2(selection, ft):
@@ -227,7 +214,7 @@ def age_bucket(b,now):
 
 
 def make_audit(now,envelopes=()):
-    bets,states,production_audit=snapshot()
+    bets,states,production_audit=snapshot(now)
     bf=[b for b in bets if b['type']=='BETFAIR']
     targets={}
     for b in bf:
