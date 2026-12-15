@@ -25,7 +25,7 @@ jobs:
         run: |   # SHA no início; a publicação recusa se outra execução tiver publicado entretanto
           git ls-remote origin refs/heads/carteiras-dados | cut -f1 > "$RUNNER_TEMP/carteiras.lease"
       - name: Cache da recolha
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0 (= tag v4, 2026-12-15)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v4.3.0 (= tag v4, 2026-12-15)
         with:
           path: .cache/carteiras
           key: carteiras-${{ github.run_id }}
