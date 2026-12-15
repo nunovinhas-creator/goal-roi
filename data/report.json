@@ -3,12 +3,12 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-15T22:32:45.887183+00:00",
- "messages": 16824,
+ "generated_at_utc": "2026-12-15T22:40:42.828952+00:00",
+ "messages": 16825,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
-  "BETFAIR": 4486,
+  "BETFAIR": 4487,
   "STAKE_LOAD": 2933,
   "OPEN_GAME": 1016,
   "TOTALS_FORM": 384,
@@ -19,9 +19,8 @@
   "None": 4593,
   "TOTALS_FORM_NO_ODDS": 462
  },
- "unparsed": 7505,
+ "unparsed": 7506,
  "unparsed_samples": [
-  "📊 🟩 Kalshi · LIVE 64' 5:0",
   "💷 🟨 Betfair · LIVE",
   "📊 🟩 Kalshi · LIVE 72' 1:1",
   "💷💷 🟨 Betfair ×4 · LIVE",
@@ -30,17 +29,18 @@
   "💷💷 🟨 Betfair ×8 · LIVE",
   "💷 🟨 Betfair · LIVE",
   "📊 🟩 Kalshi · LIVE 94' 1:1",
-  "💷 🟨 Betfair · LIVE"
+  "💷 🟨 Betfair · LIVE",
+  "💷💷 🟨 Betfair ×2 · LIVE"
  ],
  "excluded_first_seen_with_result": 224,
  "excluded_edited_before_seen": 1,
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 23295,
+  "versions": 23296,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-15T22:32:45.642669+00:00",
+  "last_collected_at_utc": "2026-12-15T22:38:44.694424+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 622,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 15,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-15T22:32:45.642669+00:00",
+  "collector_last_run_utc": "2026-12-15T22:40:38.012920+00:00",
   "name_review": [
    {
     "bot": [
@@ -7198,20 +7198,20 @@
        "prob_above": 0.0093,
        "roi": -0.0838,
        "economics": {
-        "admitted": 359,
+        "admitted": 360,
         "results_confirmed": 222,
         "wins": 114,
         "losses": 102,
         "voids": 6,
         "imputed_losses": 115,
-        "pending": 21,
+        "pending": 22,
         "quarantined": 1,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
          "live": 156,
-         "pre": 203
+         "pre": 204
         },
         "decision_days": 27,
         "largest_day_share": 0.092,
@@ -7659,142 +7659,6 @@
      "bad_total": 61
     },
     {
-     "match_id": "fc-cartagena-vs-sevilla-20261215",
-     "match": "FC Cartagena — Sevilla",
-     "league": "Spanish Copa del Rey",
-     "family": "Stake",
-     "type": "STAKE_LOAD",
-     "phase": "pre",
-     "when": "a decorrer",
-     "kickoff_utc": "2026-12-15T20:00+00:00",
-     "date_utc": "2026-12-15T22:05:59+00:00",
-     "minute": null,
-     "score_at_signal": null,
-     "market": "Overtime - Total",
-     "selection": "Over 0.5",
-     "odds": 1.55,
-     "odds_last": 1.55,
-     "max_mult": 1,
-     "share": null,
-     "share_last": null,
-     "verdict": "evitar",
-     "conflict": false,
-     "validated": false,
-     "odds_band": "odd 1,50 a 2,00",
-     "odds_band_n": 702,
-     "good": [],
-     "good_total": 0,
-     "bad": [
-      {
-       "id": "Stake | Faixa de odd = odd 1,50 a 2,00 & Momento do aviso = mais de 45 min depois do início & Valor da aposta = 10 mil $ ou mais",
-       "conditions": [
-        [
-         "Faixa de odd",
-         "odd 1,50 a 2,00"
-        ],
-        [
-         "Momento do aviso",
-         "mais de 45 min depois do início"
-        ],
-        [
-         "Valor da aposta",
-         "10 mil $ ou mais"
-        ]
-       ],
-       "n": 135,
-       "games": 119,
-       "hits": 57,
-       "break_even": 0.5843,
-       "prob_above": 0.0006,
-       "roi": -0.2536,
-       "economics": {
-        "admitted": 93,
-        "results_confirmed": 74,
-        "wins": 31,
-        "losses": 42,
-        "voids": 1,
-        "imputed_losses": 15,
-        "pending": 4,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 93
-        },
-        "decision_days": 21,
-        "largest_day_share": 0.1573,
-        "se_day_clustered_odds_minus_2pct": 0.058,
-        "mean_advertised_odds": 1.7085,
-        "resolved_stake_units": 89,
-        "profit_advertised": -36.58,
-        "profit_odds_minus_2pct": -37.5984,
-        "roi_advertised": -0.411,
-        "roi_odds_minus_2pct": -0.4225,
-        "confirmed_hit_rate": 0.4247,
-        "expected_profit": null
-       },
-       "edge": -0.1419,
-       "status": "abandonada",
-       "source": "gerador"
-      },
-      {
-       "id": "Stake | Faixa de odd = odd 1,50 a 2,00 & Momento do aviso = mais de 45 min depois do início & Sinal anterior de outro tipo no mesmo jogo = sim",
-       "conditions": [
-        [
-         "Faixa de odd",
-         "odd 1,50 a 2,00"
-        ],
-        [
-         "Momento do aviso",
-         "mais de 45 min depois do início"
-        ],
-        [
-         "Sinal anterior de outro tipo no mesmo jogo",
-         "sim"
-        ]
-       ],
-       "n": 164,
-       "games": 128,
-       "hits": 75,
-       "break_even": 0.5881,
-       "prob_above": 0.0007,
-       "roi": -0.2544,
-       "economics": {
-        "admitted": 107,
-        "results_confirmed": 78,
-        "wins": 35,
-        "losses": 41,
-        "voids": 2,
-        "imputed_losses": 24,
-        "pending": 5,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 107
-        },
-        "decision_days": 23,
-        "largest_day_share": 0.1275,
-        "se_day_clustered_odds_minus_2pct": 0.0568,
-        "mean_advertised_odds": 1.7169,
-        "resolved_stake_units": 102,
-        "profit_advertised": -40.87,
-        "profit_odds_minus_2pct": -42.0426,
-        "roi_advertised": -0.4007,
-        "roi_odds_minus_2pct": -0.4122,
-        "confirmed_hit_rate": 0.4605,
-        "expected_profit": null
-       },
-       "edge": -0.136,
-       "status": "abandonada",
-       "source": "gerador"
-      }
-     ],
-     "bad_total": 83
-    },
-    {
      "match_id": "ca-talleres-de-cordoba-reserves-vs-racing-club-reserves-20261216",
      "match": "CA Talleres de Cordoba Reserves — Racing Club Reserves",
      "league": "Argentinian Argentina Reserve League",
@@ -7840,20 +7704,20 @@
        "prob_above": 0.0093,
        "roi": -0.0838,
        "economics": {
-        "admitted": 359,
+        "admitted": 360,
         "results_confirmed": 222,
         "wins": 114,
         "losses": 102,
         "voids": 6,
         "imputed_losses": 115,
-        "pending": 21,
+        "pending": 22,
         "quarantined": 1,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
          "live": 156,
-         "pre": 203
+         "pre": 204
         },
         "decision_days": 27,
         "largest_day_share": 0.092,
@@ -7886,20 +7750,20 @@
        "prob_above": 0.0233,
        "roi": -0.0319,
        "economics": {
-        "admitted": 400,
+        "admitted": 401,
         "results_confirmed": 251,
         "wins": 133,
         "losses": 108,
         "voids": 10,
         "imputed_losses": 127,
-        "pending": 20,
+        "pending": 21,
         "quarantined": 2,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
          "live": 157,
-         "pre": 243
+         "pre": 244
         },
         "decision_days": 28,
         "largest_day_share": 0.0952,
@@ -8103,20 +7967,20 @@
        "prob_above": 0.0089,
        "roi": -0.1303,
        "economics": {
-        "admitted": 213,
+        "admitted": 214,
         "results_confirmed": 120,
         "wins": 52,
         "losses": 62,
         "voids": 6,
         "imputed_losses": 77,
-        "pending": 15,
+        "pending": 16,
         "quarantined": 1,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
          "live": 109,
-         "pre": 104
+         "pre": 105
         },
         "decision_days": 25,
         "largest_day_share": 0.1066,
@@ -8153,20 +8017,20 @@
        "prob_above": 0.0093,
        "roi": -0.0838,
        "economics": {
-        "admitted": 359,
+        "admitted": 360,
         "results_confirmed": 222,
         "wins": 114,
         "losses": 102,
         "voids": 6,
         "imputed_losses": 115,
-        "pending": 21,
+        "pending": 22,
         "quarantined": 1,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
          "live": 156,
-         "pre": 203
+         "pre": 204
         },
         "decision_days": 27,
         "largest_day_share": 0.092,
@@ -8596,9 +8460,9 @@
     "misto": 1,
     "sem evidência": 0,
     "contraditório": 2,
-    "evitar": 7
+    "evitar": 6
    },
-   "generated_utc": "2026-12-15T22:32:45+00:00",
+   "generated_utc": "2026-12-15T22:40:42+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -27464,20 +27328,20 @@
      "prob_above": 0.6602,
      "roi": -0.6075,
      "economics": {
-      "admitted": 58,
+      "admitted": 59,
       "results_confirmed": 20,
       "wins": 9,
       "losses": 10,
       "voids": 1,
       "imputed_losses": 30,
-      "pending": 8,
+      "pending": 9,
       "quarantined": 0,
       "scope": "prospective_exploratory",
       "status": "nonpositive_exploratory",
       "stake_per_game": 1,
       "phases": {
        "live": 40,
-       "pre": 18
+       "pre": 19
       },
       "decision_days": 11,
       "largest_day_share": 0.22,
@@ -384001,22 +383865,22 @@
    },
    "criteria_sha256": "dedf0eb3dd1ce73dbb999bdd56f6d0108fa3f69fe39bb5156da662b4c84525e0",
    "counts": {
-    "em_observacao": 4930,
+    "em_observacao": 4928,
     "evidencia_insuficiente": 2787,
-    "rejeitada": 16558,
+    "rejeitada": 16560,
     "validada": 0
    },
    "reasons": {
     "post_signal_condition": 7085,
-    "mixed_pre_live": 5752,
+    "mixed_pre_live": 5757,
     "not_known_at_decision": 3617,
-    "below_observe_minimum": 3488,
+    "below_observe_minimum": 3486,
     "negative_return": 3390,
     "costs_unknown": 2786,
     "no_executable_prices": 2786,
     "not_certified": 2786,
     "below_confirmation_sample": 2750,
-    "result_coverage": 2500,
+    "result_coverage": 2501,
     "non_positive_return": 1946,
     "below_decision_minimum": 1759,
     "concentrated_in_few_days": 1700,
@@ -428770,6 +428634,12 @@
      "odds": 2.95,
      "market": "1st Half - 1x2",
      "total": 33000.0
+    },
+    {
+     "d": "2026-12-15T22:38:35+00:00",
+     "k": "BETFAIR",
+     "phase": "live",
+     "mult": 2
     }
    ],
    "goals": null,
