@@ -18,21 +18,38 @@ HINT_AT = 30
 
 
 def _betacf(a, b, x):
+    """Fração contínua da beta incompleta (Lentz). P2 (15/12/2026): as mesmas operações, pela mesma ordem, que a versão
+    anterior (tests/test_beta_exact.py compara bit a bit), sem criar um tuplo por passo."""
     qab, qap, qam, c, d = a + b, a + 1.0, a - 1.0, 1.0, 1.0 - (a + b) * x / (a + 1.0)
     d = 1.0 / (d if abs(d) > 1e-30 else 1e-30)
     h = d
     for m in range(1, 300):
         m2 = 2 * m
-        for aa in (m * (b - m) * x / ((qam + m2) * (a + m2)), -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2))):
-            d = 1.0 + aa * d
-            d = 1.0 / (d if abs(d) > 1e-30 else 1e-30)
-            c = 1.0 + aa / c
-            c = c if abs(c) > 1e-30 else 1e-30
-            delta = d * c
-            h *= delta
+        am2 = a + m2
+        aa = m * (b - m) * x / ((qam + m2) * am2)
+        d = 1.0 + aa * d
+        d = 1.0 / (d if abs(d) > 1e-30 else 1e-30)
+        c = 1.0 + aa / c
+        if not abs(c) > 1e-30:
+            c = 1e-30
+        h *= d * c
+        aa = -(a + m) * (qab + m) * x / (am2 * (qap + m2))
+        d = 1.0 + aa * d
+        d = 1.0 / (d if abs(d) > 1e-30 else 1e-30)
+        c = 1.0 + aa / c
+        if not abs(c) > 1e-30:
+            c = 1e-30
+        delta = d * c
+        h *= delta
         if abs(delta - 1.0) < 1e-10:
             break
     return h
+
+
+@lru_cache(maxsize=65536)
+def _log_beta_norm(a, b):
+    """lgamma(a + b) − lgamma(a) − lgamma(b), calculado pela mesma ordem que antes; igual em todos os passos da bisseção."""
+    return math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b)
 
 
 @lru_cache(maxsize=262144)   # função pura de três números: o mesmo valor, sem refazer a fração contínua
@@ -42,7 +59,7 @@ def beta_cdf(x, a, b):
         return 0.0
     if x >= 1:
         return 1.0
-    front = math.exp(math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log(1.0 - x))
+    front = math.exp(_log_beta_norm(a, b) + a * math.log(x) + b * math.log(1.0 - x))
     if x < (a + 1.0) / (a + b + 2.0):
         return front * _betacf(a, b, x) / a
     return 1.0 - front * _betacf(b, a, 1.0 - x) / b
