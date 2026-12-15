@@ -668,8 +668,11 @@ def confirmation(match, since, alpha, as_of=None, *, hypothesis=None, receipt_di
 # relatório de 2 em 2 minutos). game_steps() é função pura do conteúdo e da ordem dos sinais da hipótese e da data de
 # registo: não lê o relógio nem os outros sinais da família. A chave é a impressão digital desse conteúdo; um valor sem
 # impressão digital fiável faz a hipótese ser calculada como antes (nunca uma chave aproximada).
+# Desligada por omissão: um relatório único (recolha, certificação, investigador) pagaria as impressões digitais sem ganhar
+# nada. O watch liga-a (refaz o relatório de 2 em 2 minutos no mesmo processo).
+MEMORY = False
 _STEPS_CACHE = collections.OrderedDict()
-STEPS_CACHE_MAX = 40000
+STEPS_CACHE_MAX = 120000   # passos, resumos e prob_adds de ~24 mil hipóteses
 
 
 def _fp_default(value):
@@ -692,20 +695,37 @@ def signal_fingerprint(b, memo):
     return fp
 
 
-def remembered_game_steps(match, born, ordered, memo):
+def content_key(rows, memo):
+    """Impressões digitais dos sinais, pela ordem; None se algum não tiver impressão digital fiável ou se a memória estiver
+    desligada (calcular sem memória)."""
+    if not MEMORY:
+        return None
     try:
-        key = (chronology.iso(born) if born is not None else None, tuple(signal_fingerprint(b, memo) for b in match))
+        return tuple(signal_fingerprint(b, memo) for b in rows)
     except (TypeError, ValueError):
-        return game_steps(match, born, prospective_from=born, ordered=ordered)
+        return None
+
+
+def remember(key, compute):
+    """compute() guardado pela chave completa (o tipo de cálculo e TODAS as entradas que ele lê); key None = sem memória.
+    Devolve sempre uma cópia: o que fica guardado não pode ser alterado por quem o usa."""
+    if key is None or not MEMORY:
+        return compute()
     hit = _STEPS_CACHE.get(key)
     if hit is not None:
         _STEPS_CACHE.move_to_end(key)
         return copy.deepcopy(hit)
-    steps = game_steps(match, born, prospective_from=born, ordered=ordered)
-    _STEPS_CACHE[key] = copy.deepcopy(steps)
+    value = compute()
+    _STEPS_CACHE[key] = copy.deepcopy(value)
     while len(_STEPS_CACHE) > STEPS_CACHE_MAX:
         _STEPS_CACHE.popitem(last=False)
-    return steps
+    return value
+
+
+def remembered_game_steps(match, born, ordered, memo, mkey=None):
+    mkey = content_key(match, memo) if mkey is None else mkey
+    key = None if mkey is None else ('steps', chronology.iso(born) if born is not None else None, mkey)
+    return remember(key, lambda: game_steps(match, born, prospective_from=born, ordered=ordered))
 
 
 def game_steps(match, born=None, *, prospective_from=None, ordered=None):
@@ -798,7 +818,7 @@ def evaluate_core(signals, registry, *, exploratory=False, as_of=None):
     multi, earlier = multi_matches(signals), earlier_index(signals)
     have = [(b, insights.family(b), set(atoms(b, multi, earlier))) for b in signals]
     rows, matched, born_of, ordered, matches = [], {}, {}, {}, {}
-    pools, pool_votes = {}, {}
+    pools, pool_votes, pool_keys, memo, match_keys = {}, {}, {}, {}, {}
     for hid in sorted(registry):
         h = registry[hid]
         conds = {tuple(c) for c in h['conditions']}
@@ -813,7 +833,10 @@ def evaluate_core(signals, registry, *, exploratory=False, as_of=None):
         if pool is None:
             pool = pools[pool_key] = [(b, at) for b, fam, at in have if fam == h['family'] and (gen or (born is not None and (chronology.signal_time(b) or born) > born))]
         match = [b for b, at in pool if conds <= at]
-        s = insights.summarize(match)
+        # P10: resumo (só lê os sinais da hipótese) e prob_adds (lê também todos os sinais do conjunto da família) guardados
+        # pela impressão digital de tudo o que leem. O que depende do relógio (committed_fixtures, prospective_summary) não.
+        mkey = match_keys[hid] = content_key(match, memo)
+        s = remember(None if mkey is None else ('summary', mkey), lambda: insights.summarize(match))
         # Hit metrics remain descriptive while monetary returns use one commitment per fixture.
         committed = committed_fixtures(match, as_of)
         game_roi_values = game_roi([(None, None, [bet]) for bet in committed])
@@ -823,8 +846,15 @@ def evaluate_core(signals, registry, *, exploratory=False, as_of=None):
             if votes is None:
                 votes = pool_votes[pool_key] = insights.PoolVotes([b for b, at in pool])
             # O mesmo que insights.prob_better(match, pool − match), sem refazer os jogos que a hipótese não toca.
-            s['prob_adds'] = insights.prob_better_totals(insights.clustered([b for b in match if b['w'] is not None]),
-                                                         votes.totals_without(match))
+            if pool_key not in pool_keys:
+                pool_keys[pool_key] = content_key([b for b, at in pool], memo)
+                if pool_keys[pool_key] is not None:   # a chave guarda o resumo do conjunto, não a lista inteira
+                    pool_keys[pool_key] = hashlib.sha256('\n'.join(pool_keys[pool_key]).encode()).hexdigest()
+            pkey = pool_keys[pool_key]
+            s['prob_adds'] = remember(
+                None if mkey is None or pkey is None else ('prob_adds', pkey, mkey),
+                lambda: insights.prob_better_totals(insights.clustered([b for b in match if b['w'] is not None]),
+                                                    votes.totals_without(match)))
         else:
             s['prob_adds'] = None
         if s['games'] >= HINT_AT:
@@ -841,12 +871,12 @@ def evaluate_core(signals, registry, *, exploratory=False, as_of=None):
             row['evidence_level'] = ('não verificável' if born is None else 'prospetiva' if (row['prospective'] or {}).get('games', 0) >= PROSPECTIVE_MIN else 'exploratória')
             row['_game_roi'] = game_roi_values   # só apresentação (PR 5); retirado antes de publicar
         rows.append(row)
-    steps, experimental_of, memo = {}, {r['id']: r['experimental'] for r in rows}, {}
+    steps, experimental_of = {}, {r['id']: r['experimental'] for r in rows}
     for hid in matched:
         born = born_of[hid]
         if born is None or experimental_of[hid]:   # os perfis experimentais não entram nos estados operacionais (fail-closed)
             continue
-        steps[hid] = remembered_game_steps(matched[hid], born, ordered[hid], memo)
+        steps[hid] = remembered_game_steps(matched[hid], born, ordered[hid], memo, match_keys[hid])
     return EvaluationCore(rows=rows, matched=matched, born_of=born_of, ordered=ordered, matches=matches, steps=steps,
                           registry=registry, exploratory=exploratory)
 
