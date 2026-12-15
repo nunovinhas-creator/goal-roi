@@ -152,6 +152,40 @@ class ReceiptAudit(unittest.TestCase):
             proof = scientific_receipts.verify(folder, 'offline-probe', data, as_of=chronology.parse_utc('2026-11-21T09:00:35Z'))
             self.assertEqual((proof.identifier, proof.at), ('freetsa:0a520ce5', chronology.parse_utc('2026-11-21T09:00:35Z')))
 
+    def test_hostile_receipts_are_refused(self):
+        from scangoal import scientific_receipts
+
+        source = Path(__file__).parent / 'fixtures' / 'scientific-receipts'
+        data = json.loads((source / 'probe.json').read_bytes())
+        imprint = scientific_receipts.digest('offline-probe', data)
+        genuine = (source / (imprint + '.tsr')).read_bytes()
+        late = chronology.parse_utc('2026-12-01T00:00:00Z')
+        self.assertIsNotNone(scientific_receipts.verify(source, 'offline-probe', data, as_of=late))
+        variants = {
+            # The signed genTime itself rewritten to an earlier day: the TSA signature no longer matches.
+            'signed_time_edited': genuine.replace(b'20261121090035Z', b'20261101090035Z'),
+            'truncated': genuine[:len(genuine) // 2],
+            'garbage': b'\x30\x03\x02\x01\x00' + b'\x00' * 32,
+            'status_only': bytes.fromhex('3003020102'),  # TimeStampResp with status 'rejection' and no token
+            'oversized': genuine + b'\x00' * (scientific_receipts.MAX_RECEIPT_BYTES + 1),
+            'empty': b'',
+        }
+        for name, token in variants.items():
+            with self.subTest(name), TemporaryDirectory() as folder:
+                (Path(folder) / (imprint + '.tsr')).write_bytes(token)
+                self.assertIsNone(scientific_receipts.verify(folder, 'offline-probe', data, as_of=late))
+        with self.subTest('archived_payload_differs'), TemporaryDirectory() as folder:
+            (Path(folder) / (imprint + '.tsr')).write_bytes(genuine)
+            (Path(folder) / (imprint + '.json')).write_bytes(b'{"tampered":true}\n')
+            self.assertIsNone(scientific_receipts.verify(folder, 'offline-probe', data, as_of=late))
+        with self.subTest('other_domain'):
+            self.assertIsNone(scientific_receipts.verify(source, 'another-domain', data, as_of=late))
+        with self.subTest('untrusted_root'):
+            with patch.object(scientific_receipts, 'ROOT_SHA256', '0' * 64):
+                self.assertIsNone(scientific_receipts.verify(source, 'offline-probe', data, as_of=late))
+        with self.subTest('no_cutoff'):
+            self.assertIsNone(scientific_receipts.verify(source, 'offline-probe', data, as_of=None))
+
     def test_cutoff_alone_cannot_verify_llm_study(self):
         outcome = llm_eval.evaluate([], {}, as_of=T, born_eff={}, protocol_time=T, problems=())
         self.assertFalse(outcome['verified'])
