@@ -248,8 +248,29 @@ def scientific_label(report, hid=None):
             % (VALIDATION_METHOD, c['rank'], c['certified_utc'][:16].replace('T', ' '), hid)), True
 
 
+# Letras de outros alfabetos com o mesmo desenho das latinas usadas nas palavras de afirmação (validada, certificada,
+# confirmada, forte). Sem isto, "vаlidada" com um "а" cirílico passava a barreira e aparecia igual no Telegram.
+CONFUSABLES = str.maketrans({
+    'а': 'a', 'ɑ': 'a', 'α': 'a', 'с': 'c', 'ϲ': 'c', 'ⅽ': 'c', 'ԁ': 'd', 'ⅾ': 'd', 'е': 'e', 'ё': 'e', 'ε': 'e',
+    'ғ': 'f', 'ſ': 'f', 'і': 'i', 'ї': 'i', 'ι': 'i', 'ɩ': 'i', 'ı': 'i', 'ⅰ': 'i', 'ӏ': 'l', 'ⅼ': 'l', 'ɫ': 'l',
+    'м': 'm', 'ⅿ': 'm', 'п': 'n', 'ո': 'n', 'η': 'n', 'о': 'o', 'ο': 'o', 'σ': 'o', 'օ': 'o', 'р': 'p', 'ρ': 'p',
+    'г': 'r', 'ʀ': 'r', 'ѕ': 's', 'т': 't', 'τ': 't', 'ν': 'v', 'ѵ': 'v', 'ⅴ': 'v', 'у': 'y', 'х': 'x', 'к': 'k',
+    'κ': 'k', 'ј': 'j', 'ԛ': 'q', 'ω': 'w', 'ѡ': 'w',
+    'ᴀ': 'a', 'ᴄ': 'c', 'ᴅ': 'd', 'ᴇ': 'e', 'ꜰ': 'f', 'ɪ': 'i', 'ʟ': 'l', 'ᴍ': 'm', 'ɴ': 'n', 'ᴏ': 'o', 'ᴘ': 'p',
+    'ꜱ': 's', 'ᴛ': 't', 'ᴠ': 'v', 'ʏ': 'y',
+})
+
+
+def plain(text):
+    """Compatibilidade Unicode (NFKD), sem acentos e sem caracteres invisíveis de formatação (zero-width, soft hyphen,
+    marcas de direção: categoria Cf), em minúsculas."""
+    return ''.join(c for c in unicodedata.normalize('NFKD', text)
+                   if not unicodedata.combining(c) and unicodedata.category(c) != 'Cf').lower()
+
+
 def fold(text):
-    return ''.join(c for c in unicodedata.normalize('NFKD', text) if not unicodedata.combining(c)).lower()
+    """Forma de comparação: plain() com as letras parecidas de outros alfabetos trocadas pelas latinas."""
+    return plain(text).translate(CONFUSABLES)
 
 
 CLAIM = re.compile(r'(valid|certific|confirm)[a-z]*|fortes?')
@@ -264,7 +285,13 @@ def positive_claims(line, report):
     """Palavras de afirmação (validada, certificada, confirmada, forte; qualquer flexão, acentos e maiúsculas) que não estão
     negadas por uma das formas fechadas de NEGATED_BY (ou "nenhuma tática ...") nem descrevem o estado do sistema de
     certificação. Qualquer outra construção conta como afirmação (fail-closed)."""
-    toks, out = re.findall(r'[a-z0-9]+', fold(line)), []
+    base = plain(line)
+    toks, out = re.findall(r'[a-z0-9]+', base.translate(CONFUSABLES)), []
+    # Palavra com letras latinas e letras de outro alfabeto ao mesmo tempo: disfarce possível de uma afirmação com um
+    # carácter que a tabela não conhece. Conta como afirmação (fail-closed).
+    for word in re.findall(r'[^\W\d_]+', base):
+        if re.search('[a-z]', word) and any(not unicodedata.name(c, '').startswith('LATIN') for c in word if not c.isascii()):
+            out.append('misto:' + word)
     for i, tok in enumerate(toks):
         if not CLAIM.fullmatch(tok):
             continue
