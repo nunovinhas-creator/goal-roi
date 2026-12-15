@@ -80,6 +80,7 @@ def verify(directory, domain, content, *, as_of):
             return None
         with TemporaryDirectory() as tmp:
             certificate, response = Path(tmp) / 'root.pem', Path(tmp) / 'receipt.tsr'
+            token_file = Path(tmp) / 'token.der'
             certificate.write_bytes(root)
             response.write_bytes(token)
             env = {'PATH': os.defpath, 'LC_ALL': 'C', 'OPENSSL_CONF': os.devnull,
@@ -89,19 +90,28 @@ def verify(directory, domain, content, *, as_of):
                 return subprocess.run(['openssl', 'ts', *args], capture_output=True, text=True,
                                       check=True, timeout=5, env=env).stdout
 
-            summary = openssl('-reply', '-in', str(response), '-text')
-            stamp = re.search(r'^Time stamp: (.*) GMT$', summary, re.M)
-            serial = re.search(r'^Serial number: 0x([0-9A-Fa-f]+)$', summary, re.M)
-            if not stamp or not serial or not re.search(r'^Hash Algorithm: sha256$', summary, re.M):
+            # Only the signed TSTInfo may carry the time: the TimeStampResp wrapper has an unsigned,
+            # free-text status that could otherwise inject a forged 'Time stamp:' line.
+            openssl('-reply', '-in', str(response), '-token_out', '-out', str(token_file))
+            summary = openssl('-reply', '-in', str(token_file), '-token_in', '-text')
+            fields = {}
+            for name, pattern in (('stamp', r'^Time stamp: (.*) GMT$'),
+                                  ('serial', r'^Serial number: 0x([0-9A-Fa-f]+)$'),
+                                  ('hash', r'^Hash Algorithm: (.*)$')):
+                found = re.findall(pattern, summary, re.M)
+                if len(found) != 1:
+                    return None
+                fields[name] = found[0]
+            if fields['hash'] != 'sha256':
                 return None
-            stamp = stamp[1]
+            stamp = fields['stamp']
             fmt = '%b %d %H:%M:%S.%f %Y' if '.' in stamp else '%b %d %H:%M:%S %Y'
             at = datetime.strptime(stamp, fmt).replace(tzinfo=timezone.utc)
             if at > as_of:
                 return None
-            openssl('-verify', '-in', str(response), '-digest', imprint, '-CAfile', str(certificate),
+            openssl('-verify', '-in', str(token_file), '-token_in', '-digest', imprint, '-CAfile', str(certificate),
                     '-CApath', tmp, '-attime', str(int(at.timestamp())))
-            return Receipt('freetsa:' + serial[1].lower(), imprint, at)
+            return Receipt('freetsa:' + fields['serial'].lower(), imprint, at)
     except (OSError, ValueError, TypeError, OverflowError, subprocess.SubprocessError):
         return None
 
