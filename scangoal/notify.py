@@ -521,6 +521,21 @@ def check_health(report, state, now):
 # ---------------------------------------------------------------------------------------------------------------------
 # Agrupamento de hipóteses equivalentes (só apresentação)
 
+def game_ids_of(report, row):
+    """Jogos de uma linha de apresentação: `game_idx` sobre `presentation.games` (v2) ou `game_ids` (v1 e testes).
+    None se não houver lista válida."""
+    if isinstance(row.get('game_ids'), list):
+        return row['game_ids']
+    idx = row.get('game_idx')
+    games = ((report.get('brain') or {}).get('presentation') or {}).get('games')
+    if isinstance(idx, list) and isinstance(games, list):
+        try:
+            return [games[i] for i in idx]
+        except (IndexError, TypeError):
+            return None
+    return None
+
+
 def groups_of(report, hids):
     """Grupos de hipóteses equivalentes entre `hids` (ligação completa, compatibilidade e Jaccard >= TAU nos jogos; PR 4).
     Representante: a com mais jogos independentes (depois o id). Sem jogos conhecidos: grupo próprio."""
@@ -531,7 +546,7 @@ def groups_of(report, hids):
     items, alone = [], []
     for hid in order:
         row = hypothesis_row(report, hid) or {}
-        ids, fam, conds = row.get('game_ids'), row.get('family'), row.get('conditions')
+        ids, fam, conds = game_ids_of(report, row), row.get('family'), row.get('conditions')
         if isinstance(ids, list) and isinstance(fam, str) and isinstance(conds, list):
             try:
                 items.append((hid, {'family': fam, 'conditions': [list(c) for c in conds], 'expect': row.get('expect')}, frozenset(ids)))

@@ -1696,3 +1696,20 @@ class P2R_ResetStateWithoutLog(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CompactGameIds(unittest.TestCase):
+    """P5: brain.presentation stores the games once (`games`) and per hypothesis by index (`game_idx`)."""
+
+    def test_presentation_indexes_games_and_notify_reads_both_formats(self):
+        rows = [dict(status='promissora', pending_status=None, status_changes=[], id=h, family='Jogo aberto', conditions=[],
+                     _games=g) for h, g in (('a', {'m2', 'm1'}), ('b', {'m3', 'm1'}), ('c', None))]
+        shown = brain.presentation(rows)
+        self.assertEqual(shown['games'], ['m1', 'm2', 'm3'])
+        self.assertEqual({h: r['game_idx'] for h, r in shown['hypotheses'].items()}, {'a': [0, 1], 'b': [0, 2], 'c': None})
+        self.assertTrue(all('game_ids' not in r and '_games' not in r for r in shown['hypotheses'].values()))
+        rep = {'brain': {'presentation': shown}}
+        self.assertEqual(notify.game_ids_of(rep, shown['hypotheses']['b']), ['m1', 'm3'])
+        self.assertIsNone(notify.game_ids_of(rep, shown['hypotheses']['c']))
+        self.assertEqual(notify.game_ids_of({}, {'game_ids': ['x']}), ['x'])            # v1 reports and fixtures
+        self.assertIsNone(notify.game_ids_of(rep, {'game_idx': [7]}))                     # out of range: no list

@@ -2,7 +2,7 @@
 
 Gerado por `python -m scangoal.report_schema --write-doc` a partir de `scangoal/report_schema.py`. Não editar à mão.
 
-Versão: `{"name": "goal-roi/report", "version": 1}` na chave `schema`. A versão sobe quando uma chave é retirada, muda de tipo ou de significado; uma chave nova só tem de ser declarada.
+Versão: `{"name": "goal-roi/report", "version": 2}` na chave `schema`. A versão sobe quando uma chave é retirada, muda de tipo ou de significado; uma chave nova só tem de ser declarada.
 
 ## Topo
 
@@ -64,7 +64,7 @@ Versão: `{"name": "goal-roi/report", "version": 1}` na chave `schema`. A versã
 | `walk_forward` | objeto | Validação walk-forward. | dashboard, v6, scripts |
 | `validation` | objeto | Estado da certificação (registo de seleções, provas). | dashboard, v6, notify, certification |
 | `strategy_board` | objeto | Quadro de estratégias. | dashboard, v6, llm |
-| `presentation` | objeto | Dados de apresentação por hipótese, incluindo listas de jogos (≈75 % do ficheiro). | dashboard, notify |
+| `presentation` | objeto | Apresentação por hipótese (estado, certificado, ...). Desde a versão 2, os jogos de cada hipótese são índices `game_idx` na lista única `games` (antes: `game_ids` com os nomes). | dashboard, notify |
 | `llm` | lista | Hipóteses propostas pelo investigador (LLM). | dashboard, v6, llm |
 | `llm_total` | inteiro | Total de hipóteses do investigador. | dashboard, v6 |
 | `llm_runs` | inteiro | Execuções do investigador. | dashboard, v6 |
