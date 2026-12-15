@@ -342,6 +342,19 @@ class Espn(unittest.TestCase):
         evs = re_.parse(self.BOARD, 'por.1')
         self.assertEqual([(e['home_team'], e['home_score'], e['away_score']) for e in evs], [('Alverca', 1, 2)])
 
+    def test_untried_old_days_go_before_recent_retries(self):
+        games = []
+        for i in range(st.BSD_MAX_DAYS_PER_RUN):           # dias recentes, já tentados e devidos de novo
+            games.append(game('r%d' % i, kick=KICK - dt.timedelta(days=i), settle_tries=1,
+                              settle_first=pd.iso(KICK - dt.timedelta(days=i) + dt.timedelta(hours=3))))
+        games.append(game('old', kick=KICK - dt.timedelta(days=30)))   # vindo de uma recuperação, nunca tentado
+        s = state_with(*games)
+        now = KICK + dt.timedelta(days=3)
+        bsd = FakeBSD([])
+        _, attempted = st.settle_due_bsd(s, bsd, list(s['games'].values()), now, log=lambda *x: None)
+        self.assertIn('old', [g['fixtureId'] for g in attempted])
+        self.assertIn((KICK - dt.timedelta(days=30)).date(), bsd.days)
+
     def test_espn_settles_after_bsd_and_caches_leagues(self):
         import results_espn as re_
         calls = []

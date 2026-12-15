@@ -21,7 +21,7 @@ import results_sportscore as rss
 
 END_AFTER = dt.timedelta(hours=2)
 LADDER_H = (0, 1, 2, 4, 8, 16, 24, 48, 72, 168)
-BSD_MAX_DAYS_PER_RUN = 8
+BSD_MAX_DAYS_PER_RUN = 14
 SAME_GAME_TOL = dt.timedelta(minutes=60)
 LLM_DAY_TOTAL = rx.LLM_MAX_PER_DAY
 ALERT_AFTER = dt.timedelta(hours=12)
@@ -133,7 +133,10 @@ def settle_due_bsd(state, bsd, games, now, log=print, deadline=None, source='bsd
     if not games:
         return 0, []
     aliases = rx.load_aliases()
-    days = sorted({g['kickoff'][:10] for g in games}, reverse=True)[:BSD_MAX_DAYS_PER_RUN]
+    # primeiro os dias com jogos ainda sem nenhuma tentativa (senão um dia antigo vindo de uma recuperação nunca entra),
+    # depois os mais recentes
+    fresh = {g['kickoff'][:10] for g in games if not g.get('settle_tries')}
+    days = sorted({g['kickoff'][:10] for g in games}, key=lambda d: (d in fresh, d), reverse=True)[:BSD_MAX_DAYS_PER_RUN]
     cache, failed, n, attempted = {}, set(), 0, []
     for d in days:
         if deadline is not None and time.monotonic() > deadline:
