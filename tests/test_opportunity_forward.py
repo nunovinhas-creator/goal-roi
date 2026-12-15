@@ -291,6 +291,26 @@ class ResultSourceTests(unittest.TestCase):
         self.assertEqual(report.LAST["research_signals"][0]["ft"], [1, 1])
         self.assertEqual(report.LAST["signals"][0]["ft"], [1, 1])
 
+    def test_eligible_signals_match_full_build_without_brain(self):
+        text = "\n".join((
+            "📈 🔷 Polymarket · 19 nov 2026 21:00", "A — B · Example",
+            "Over 2.5 @1.85 · $9.9K", "🧾 2 trades · market share 79%",
+            "https://scangoal.com/match/game-1?lang=en",
+        ))
+        row = {"message_id": 42, "date_utc": "2026-11-19T15:35:00Z",
+               "collected_at_utc": "2026-11-19T15:36:00Z", "text": text}
+        (self.directory / "messages.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+        cutoff = chronology.parse_utc("2026-11-19T21:00:00Z")
+        report.build(now=cutoff)
+        expected = report.LAST["signals"]
+        self.assertTrue(expected)
+        with patch("scangoal.brain.evaluate", side_effect=AssertionError("brain must not run")), \
+                patch("scangoal.insights.build", side_effect=AssertionError("insights must not run")):
+            fast = report.eligible_signals(cutoff)
+        # 'kind' is added later by insights/brain; brain.atoms() (used by stake_alerts) recomputes it itself.
+        strip = lambda rows: [{k: v for k, v in b.items() if k != 'kind'} for b in rows]
+        self.assertEqual(strip(fast), strip(expected))
+
     def test_current_only_external_result_cannot_backfill_history(self):
         (self.directory / "results_hl.json").write_text(json.dumps(
             {"results": {self.MATCH: {"ft": [1, 1], "matched_at_utc": "2026-11-19T20:00:00Z"}}}

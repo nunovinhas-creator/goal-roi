@@ -222,9 +222,8 @@ def _deliver(candidates, now, env, sender, path, publisher, token, chat, clock):
 
 def main():
     from . import report
-    report.build(None, register=False)
-    signals = report.LAST.get('signals') or []
     now = datetime.now(timezone.utc)
+    signals = report.eligible_signals(now)
     if '--preview' in sys.argv:
         for m in matches(signals, now):
             print(text(m, now), '\n')
