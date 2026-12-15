@@ -259,8 +259,34 @@ class StakeAlerts(unittest.TestCase):
                     stake_alerts.deliver([sig()], NOW, ENV, lambda *a: self.fail('sent'),
                                          path, lambda key: True)
 
+    def test_crash_between_log_and_state_rolls_forward_without_resending(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / stake_alerts.STATE_NAME
+            initialize(path)
+            def crash(*_):
+                raise KeyboardInterrupt('runner killed after the log write')
+            with patch.object(stake_alerts, '_atomic_json', crash), self.assertRaises(KeyboardInterrupt):
+                stake_alerts.deliver([sig()], NOW, ENV, lambda *a: self.fail('sent before publish'), path, lambda key: True)
+            intents, _ = stake_alerts.load_log(path.with_name(stake_alerts.LOG_NAME))
+            self.assertEqual(len(intents), 1)
+            self.assertEqual(stake_alerts.load_state(path)['sent'], {})       # the state is one event behind
+            self.assertEqual(len(stake_alerts.claimed_items(path.parent)), 1)  # read path accepts it too
+            self.assertEqual(stake_alerts.deliver([sig()], NOW, ENV, lambda *a: self.fail('resent'), path,
+                                                  lambda key: True), [])
+            self.assertEqual(stake_alerts.load_state(path)['sent'], intents)  # repaired on disk
+
+    def test_state_more_than_one_event_behind_still_fails_closed(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / stake_alerts.STATE_NAME
+            initialize(path)
+            stake_alerts.deliver([sig(), sig(mid='c-vs-d-20261119')], NOW, ENV, lambda *a: None, path, lambda key: True)
+            self.assertEqual(stake_alerts.load_state(path)['sent_total'], 2)
+            path.write_text(json.dumps({'format': stake_alerts.STATE_FORMAT, 'sent': {}, 'sent_total': 0}), encoding='utf-8')
+            with self.assertRaises(stake_alerts.StakeStateError):
+                stake_alerts.deliver([sig()], NOW, ENV, lambda *a: self.fail('resent'), path, lambda key: True)
+
     def test_truncation_or_regression_of_either_file_fails_closed(self):
-        for target in ('state', 'log'):
+        for target in ('log',):     # state one event behind the log is the crash case: rolled forward (test above)
             with self.subTest(target=target), tempfile.TemporaryDirectory() as d:
                 path = Path(d) / stake_alerts.STATE_NAME
                 initialize(path)
