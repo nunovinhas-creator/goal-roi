@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 from . import atomic_io, brain, certification, details_hl, insights, llm_eval, polymarket_alerts
 from .eligibility import eligible, exclusion_reasons, game_identity
 from . import chronology, match_identity, opportunity_forward, opportunity_results
-from .parser import MIN_ODDS, URL, parse, selection_1x2, settle
+from .parser import MIN_ODDS, URL, parse, payoff, selection_1x2, settle
 from .store import data_dir, message_rows
 
 HAIRCUTS = (0.0, 0.02, 0.05)
@@ -110,7 +110,7 @@ def load(chronology=None, *, result_observations=None, as_of=None):
                     if valid:
                         marks[key_of(p)] = p['bot_mark']
                         seen_mark.setdefault((key_of(p), p['bot_mark']), got)
-                own = settle(p['market'], p['selection'], p['ft'], p.get('teams'))
+                own = payoff(p['market'], p['selection'], p['ft'], p.get('teams'), p.get('phase'))
                 if valid and own is not None and own != 0 and p['bot_mark'] is not None and (own > 0) != p['bot_mark']:
                     audit['bot_mark_disagreements'] += 1
         mid = r['message_id']
@@ -262,9 +262,7 @@ def _payoff(bet, score):
         return None
     if bet['market'] is None:
         return 1.0 if sum(score) > sum(bet['score_at_signal']) else -1.0
-    if bet['market'].strip().lower() == 'asian handicap' and bet['phase'] == 'live':
-        return None
-    return settle(bet['market'], bet['selection'], list(score), bet['teams'])
+    return payoff(bet['market'], bet['selection'], list(score), bet['teams'], bet['phase'])
 
 
 SETTLED_BY_SCORE = ('resultado', 'regra: mais um golo')
@@ -437,8 +435,7 @@ def build_bets(msgs, ft, marks=None, notes=(), strict=True, bsd=None, details=No
         own = settle(b['market'], b['selection'], f, b['teams'])
         invalid = own is None and b['market'].strip().casefold() in {
             'asian total', '1x2', 'both teams to score', 'double chance', 'asian handicap'}
-        if b['market'].strip().lower() == 'asian handicap' and b['phase'] == 'live':
-            own = None   # ao vivo o handicap conta a partir do resultado no momento da aposta: só a marca do bot decide
+        own = payoff(b['market'], b['selection'], f, b['teams'], b['phase'])   # handicap ao vivo: só a marca do bot decide
         if own is not None:
             b['w'], b['settled_by'] = own, ('resultado ' + bsd[b['match_id']].get('provider', 'BSD')) if from_bsd else 'resultado'
             b['result_known_utc'], b['result_known_source'] = known, source

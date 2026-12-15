@@ -351,6 +351,19 @@ def _quarter(diff, line):
     return sum((1 if diff + p > 0 else -1 if diff + p < 0 else 0) for p in parts) / len(parts)
 
 
+def live_handicap(market, phase):
+    """Handicap asiático ao vivo: conta a partir do resultado no momento da aposta, por isso o resultado final sozinho não o
+    liquida (só a marca do bot decide). Regra única de produção, auditoria e compromissos científicos."""
+    return phase == 'live' and isinstance(market, str) and market.strip().casefold() == 'asian handicap'
+
+
+def payoff(market, selection, ft, teams=None, phase=None):
+    """settle() com a política de produção: None também para o handicap asiático ao vivo."""
+    if live_handicap(market, phase):
+        return None
+    return settle(market, selection, ft, teams)
+
+
 def settle(market, selection, ft, teams=None):
     """Lucro em unidades de (odd-1): 1 ganha, -1 perde, 0 devolve, ±0.5 meia. None = mercado não liquidável pelo resultado final."""
     if (not isinstance(market, str) or not isinstance(selection, str)

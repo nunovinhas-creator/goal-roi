@@ -19,7 +19,7 @@ from pathlib import Path
 from . import report
 from .chronology import parse_utc
 from .eligibility import eligible
-from .parser import parse, selection_1x2, settle
+from .parser import parse, payoff, selection_1x2, settle
 from .results_bsd import load_json, match_events
 from .opportunity_results import ft_time_valid
 from .results_hl import to_event
@@ -122,9 +122,8 @@ def historical_literal_1x2(selection, ft):
 
 
 def factual_settle(b,ft):
-    # Existing production policy: live AH depends on settlement scope, not just FT.
-    if b['market'].casefold()=='asian handicap' and b['phase']=='live': return None
-    return settle(b['market'],b['selection'],ft,b.get('teams'))
+    # Production policy (parser.payoff): live AH depends on settlement scope, not just FT.
+    return payoff(b['market'],b['selection'],ft,b.get('teams'),b.get('phase'))
 
 
 def evidence_candidates(targets,envelopes,now):
@@ -205,7 +204,7 @@ def disagreement_cases(*, historical=False):
         if not line.strip():continue
         row=json.loads(line); p=parse(row['text'])
         if not (p.get('ft') and p.get('bet') and p.get('bot_mark') is not None):continue
-        own=settle(p['market'],p['selection'],p['ft'],p.get('teams'))
+        own=payoff(p['market'],p['selection'],p['ft'],p.get('teams'),p.get('phase'))
         if historical and p['market'].casefold() == '1x2':
             own = historical_literal_1x2(p['selection'], p['ft'])
         if own in (None,0) or (own>0)==p['bot_mark']:continue

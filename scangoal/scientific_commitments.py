@@ -3,7 +3,7 @@
 from datetime import datetime
 
 from . import chronology, opportunity_results, scientific_receipts
-from .parser import settle
+from .parser import live_handicap, settle
 
 
 ADMISSION = 'certification-admission'
@@ -24,7 +24,7 @@ def settlements(admission, hypothesis, bet, as_of, *, profit, odds_loss):
     if kickoff is None or as_of is None or admission['period'] not in (None, 'regulation'):
         return
     market = admission['market']
-    if not isinstance(market, str) or (bet.get('phase') == 'live' and market.casefold().strip() == 'asian handicap'):
+    if not isinstance(market, str) or live_handicap(market, bet.get('phase')):
         return
     contract = {key: admission[key] for key in ('market', 'selection', 'period', 'odds')}
     contract.update(teams=bet.get('teams'), phase=bet.get('phase'), odds_loss=odds_loss)
