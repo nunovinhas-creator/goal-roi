@@ -39,9 +39,10 @@ jobs:
           HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           MASTER_BRAIN_LLM_API_KEY: ${{ secrets.MASTER_BRAIN_LLM_API_KEY }}
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-        run: python3 -u scripts/pinnapi_live.py --state "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" --out "$RUNNER_TEMP/pinnapi/pinnapi.json" --history "$RUNNER_TEMP/pinnapi/historico.json" --closes "$RUNNER_TEMP/pinnapi/closes_archive.jsonl"
+          # Fase 1 do Telegram: escolhe e reserva os avisos, sem os enviar e sem o token do bot.
+          TELEGRAM_ENABLED: ${{ secrets.TG_BOT_TOKEN != '' && secrets.TG_CHAT_ID != '' }}
+          RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: python3 -u scripts/pinnapi_live.py --claim-only --state "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" --out "$RUNNER_TEMP/pinnapi/pinnapi.json" --history "$RUNNER_TEMP/pinnapi/historico.json" --closes "$RUNNER_TEMP/pinnapi/closes_archive.jsonl"
       - name: Publicar no ramo pinnapi-dados
         env:
           PUBLISH_NAME: goal-roi-pinnapi
@@ -49,6 +50,22 @@ jobs:
         run: |
           touch "$RUNNER_TEMP/pinnapi/closes_archive.jsonl"
           scripts/publish_data_branch.sh pinnapi-dados "$RUNNER_TEMP/pinnapi/lease" "pinnapi: $(date -u +%FT%TZ)" \
+            "$RUNNER_TEMP/pinnapi/pinnapi.json" "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" "$RUNNER_TEMP/pinnapi/closes_archive.jsonl"
+      # Fase 2 do Telegram, só depois de as reservas estarem publicadas: se esta execução morrer a meio, a seguinte vê-as
+      # e marca-as como incertas em vez de as reenviar (scripts/pinnapi_live.py, D9).
+      - name: Enviar os avisos reservados
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: python3 -u scripts/pinnapi_live.py --send-outbox --state "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" --out "$RUNNER_TEMP/pinnapi/pinnapi.json"
+      - name: Publicar o resultado dos envios
+        env:
+          PUBLISH_NAME: goal-roi-pinnapi
+          PUBLISH_EMAIL: goal-roi-pinnapi@users.noreply.github.com
+        run: |
+          touch "$RUNNER_TEMP/pinnapi/closes_archive.jsonl"
+          scripts/publish_data_branch.sh pinnapi-dados "$RUNNER_TEMP/pinnapi/lease" "pinnapi: envios $(date -u +%FT%TZ)" \
             "$RUNNER_TEMP/pinnapi/pinnapi.json" "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" "$RUNNER_TEMP/pinnapi/closes_archive.jsonl"
       # Histórico completo (OddsPapi) se não correu há mais de 11 h; senão, liquidação de hora a hora (~1 min).
       # scripts/pinnacle_dispatch.py nunca pede com outra execução à espera (o GitHub cancelaria a que estava à espera).
