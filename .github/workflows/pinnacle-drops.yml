@@ -35,7 +35,9 @@ jobs:
       - name: Estado anterior
         run: |
           mkdir -p "$RUNNER_TEMP/pinnacle"
+          : > "$RUNNER_TEMP/pinnacle/lease"   # SHA lido agora; a publicação recusa se o ramo mudar entretanto
           if git fetch -q --depth 1 origin pinnacle-dados 2>/dev/null; then
+            git rev-parse FETCH_HEAD > "$RUNNER_TEMP/pinnacle/lease"
             git show FETCH_HEAD:pinnacle_estado.json > "$RUNNER_TEMP/pinnacle/pinnacle_estado.json" || true
           fi
           if git fetch -q --depth 1 origin pinnapi-dados 2>/dev/null; then   # ao vivo, só leitura (resultados e LLM)
@@ -58,15 +60,9 @@ jobs:
           if [ "$MODE" = "scores" ]; then extra="--scores $(printf '%d' "$SCORES" 2>/dev/null || echo 0)"; fi
           python3 -u scripts/pinnacle_drops.py --state "$RUNNER_TEMP/pinnacle/pinnacle_estado.json" --out "$RUNNER_TEMP/pinnacle/pinnacle.json" --other "$RUNNER_TEMP/pinnacle/ao_vivo.json" $extra
       - name: Publicar no ramo pinnacle-dados
+        env:
+          PUBLISH_NAME: goal-roi-pinnacle
+          PUBLISH_EMAIL: goal-roi-pinnacle@users.noreply.github.com
         run: |
-          set -e
-          cp "$RUNNER_TEMP/pinnacle/pinnacle.json" "$RUNNER_TEMP/pinnacle/pinnacle_estado.json" /tmp/
-          git config user.name "goal-roi-pinnacle"
-          git config user.email "goal-roi-pinnacle@users.noreply.github.com"
-          git checkout --orphan pinnacle-dados-tmp
-          git rm -rq --cached .
-          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp /tmp/pinnacle.json /tmp/pinnacle_estado.json .
-          git add pinnacle.json pinnacle_estado.json
-          git commit -qm "pinnacle: $(date -u +%FT%TZ)"
-          git push -f origin HEAD:refs/heads/pinnacle-dados
+          scripts/publish_data_branch.sh pinnacle-dados "$RUNNER_TEMP/pinnacle/lease" "pinnacle: $(date -u +%FT%TZ)" \
+            "$RUNNER_TEMP/pinnacle/pinnacle.json" "$RUNNER_TEMP/pinnacle/pinnacle_estado.json"

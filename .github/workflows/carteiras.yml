@@ -21,6 +21,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: true
+      - name: Ponto de partida do ramo carteiras-dados
+        run: |   # SHA no início; a publicação recusa se outra execução tiver publicado entretanto
+          git ls-remote origin refs/heads/carteiras-dados | cut -f1 > "$RUNNER_TEMP/carteiras.lease"
       - name: Cache da recolha
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0 (= tag v4, 2026-12-15)
         with:
@@ -36,15 +39,9 @@ jobs:
           python3 -u scripts/carteiras_analyse.py --cache .cache/carteiras --out "$RUNNER_TEMP/carteiras.json"
           python3 -u scripts/carteiras_diario.py --cache .cache/carteiras --out "$RUNNER_TEMP/carteiras_diario.json"
       - name: Publicar no ramo carteiras-dados
+        env:
+          PUBLISH_NAME: goal-roi-carteiras
+          PUBLISH_EMAIL: goal-roi-carteiras@users.noreply.github.com
         run: |
-          set -e
-          cp "$RUNNER_TEMP/carteiras.json" "$RUNNER_TEMP/carteiras_diario.json" /tmp/
-          git config user.name "goal-roi-carteiras"
-          git config user.email "goal-roi-carteiras@users.noreply.github.com"
-          git checkout --orphan carteiras-dados-tmp
-          git rm -rq --cached .
-          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .cache -exec rm -rf {} +
-          cp /tmp/carteiras.json /tmp/carteiras_diario.json .
-          git add carteiras.json carteiras_diario.json
-          git commit -qm "carteiras: resultados $(date -u +%FT%TZ)"
-          git push -f origin HEAD:refs/heads/carteiras-dados
+          scripts/publish_data_branch.sh carteiras-dados "$RUNNER_TEMP/carteiras.lease" "carteiras: resultados $(date -u +%FT%TZ)" \
+            "$RUNNER_TEMP/carteiras.json" "$RUNNER_TEMP/carteiras_diario.json"
