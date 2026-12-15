@@ -219,6 +219,8 @@ def main():
     if total < INTERVAL:
         print('WATCH_SKIPPED_NO_TIME')
     elif all(os.environ.get(k, '').strip() for k in ('TG_API_ID', 'TG_API_HASH', 'TG_SESSION', 'TG_SCANGOAL')):
+        from . import brain
+        brain.MEMORY = True        # P10: o relatório é refeito várias vezes neste processo; resultados iguais byte a byte
         try:
             if left is None:       # sem hora de início: exatamente como antes
                 run = watch()
