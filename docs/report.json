@@ -3,13 +3,13 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-15T22:15:06.255021+00:00",
- "messages": 16819,
+ "generated_at_utc": "2026-12-15T22:19:59.821227+00:00",
+ "messages": 16820,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
   "BETFAIR": 4486,
-  "STAKE_LOAD": 2928,
+  "STAKE_LOAD": 2929,
   "OPEN_GAME": 1016,
   "TOTALS_FORM": 384,
   "WEAKENED_LINEUP": 77,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 23287,
+  "versions": 23289,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-15T22:15:01.798293+00:00",
+  "last_collected_at_utc": "2026-12-15T22:19:59.631919+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 622,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 15,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-15T22:15:01.798293+00:00",
+  "collector_last_run_utc": "2026-12-15T22:19:59.631919+00:00",
   "name_review": [
    {
     "bot": [
@@ -488,13 +488,13 @@
   "deleted_by_bot": 0,
   "ended_after_90": 15,
   "hl_vs_bsd_disagreements": 0,
-  "stake_original_seen": 2203,
-  "stake_no_score_after_kickoff": 356,
-  "stake_sent_45_after_kickoff": 707,
-  "goal_lists": 3221,
+  "stake_original_seen": 2204,
+  "stake_no_score_after_kickoff": 357,
+  "stake_sent_45_after_kickoff": 708,
+  "goal_lists": 3222,
   "goal_lists_consistent": 1233
  },
- "unique_bets": 5496,
+ "unique_bets": 5497,
  "settled_bets": 4244,
  "unsettled_market": 942,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -2760,7 +2760,7 @@
    "note": "ok"
   },
   "STAKE_LOAD/pre": {
-   "bets": 1319,
+   "bets": 1320,
    "settled": 805,
    "matches": 393,
    "wins": 380,
@@ -3736,7 +3736,7 @@
    "by_bot_mark": 0,
    "per_day": 0.2,
    "days_to_hint": 138,
-   "days_to_conclusion": 1686,
+   "days_to_conclusion": 1687,
    "prudent_rate": 0.5021,
    "prob_above": 0.784,
    "edge": 0.0988,
@@ -3858,7 +3858,7 @@
    "prob_above_cut": 0.1303
   },
   "STAKE_LOAD": {
-   "signals": 2290,
+   "signals": 2291,
    "with_result": 1310,
    "hits": 627,
    "misses": 643,
@@ -3956,7 +3956,7 @@
    "roi_announced_odds": null,
    "seen_late": 2,
    "by_bot_mark": 0,
-   "per_day": 13.7,
+   "per_day": 13.6,
    "days_to_hint": 0,
    "days_to_conclusion": 0,
    "prudent_rate": 0.7797,
@@ -5377,7 +5377,7 @@
    },
    {
     "n": 2338,
-    "signals": 3301,
+    "signals": 3302,
     "hits": 1319,
     "misses": 1019,
     "hit_rate": 0.5548,
@@ -5481,8 +5481,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 6378,
-   "eligible": 5478,
+   "total": 6379,
+   "eligible": 5479,
    "excluded": 900,
    "reasons": {
     "no_valid_odds": 673,
@@ -7546,6 +7546,138 @@
      "bad_total": 83
     },
     {
+     "match_id": "fc-cartagena-vs-sevilla-20261215",
+     "match": "FC Cartagena — Sevilla",
+     "league": "Spanish Copa del Rey",
+     "family": "Stake",
+     "type": "STAKE_LOAD",
+     "phase": "pre",
+     "when": "a decorrer",
+     "kickoff_utc": "2026-12-15T20:00+00:00",
+     "date_utc": "2026-12-15T22:16:08+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "Overtime - 1x2",
+     "selection": "Draw",
+     "odds": 1.5,
+     "odds_last": 1.5,
+     "max_mult": 1,
+     "share": null,
+     "share_last": null,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 702,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Stake | Faixa de odd = odd 1,50 a 2,00 & Momento do aviso = mais de 45 min depois do início & Sinal anterior de outro tipo no mesmo jogo = sim",
+       "conditions": [
+        [
+         "Faixa de odd",
+         "odd 1,50 a 2,00"
+        ],
+        [
+         "Momento do aviso",
+         "mais de 45 min depois do início"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "sim"
+        ]
+       ],
+       "n": 164,
+       "games": 128,
+       "hits": 75,
+       "break_even": 0.5881,
+       "prob_above": 0.0007,
+       "roi": -0.2544,
+       "economics": {
+        "admitted": 107,
+        "results_confirmed": 78,
+        "wins": 35,
+        "losses": 41,
+        "voids": 2,
+        "imputed_losses": 24,
+        "pending": 5,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 107
+        },
+        "decision_days": 23,
+        "largest_day_share": 0.1275,
+        "se_day_clustered_odds_minus_2pct": 0.0568,
+        "mean_advertised_odds": 1.7169,
+        "resolved_stake_units": 102,
+        "profit_advertised": -40.87,
+        "profit_odds_minus_2pct": -42.0426,
+        "roi_advertised": -0.4007,
+        "roi_odds_minus_2pct": -0.4122,
+        "confirmed_hit_rate": 0.4605,
+        "expected_profit": null
+       },
+       "edge": -0.136,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Stake | Faixa de odd = odd 1,50 a 2,00 & Momento do aviso = mais de 45 min depois do início",
+       "conditions": [
+        [
+         "Faixa de odd",
+         "odd 1,50 a 2,00"
+        ],
+        [
+         "Momento do aviso",
+         "mais de 45 min depois do início"
+        ]
+       ],
+       "n": 232,
+       "games": 186,
+       "hits": 113,
+       "break_even": 0.5874,
+       "prob_above": 0.001,
+       "roi": -0.2127,
+       "economics": {
+        "admitted": 158,
+        "results_confirmed": 118,
+        "wins": 57,
+        "losses": 58,
+        "voids": 3,
+        "imputed_losses": 31,
+        "pending": 9,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 158
+        },
+        "decision_days": 26,
+        "largest_day_share": 0.1141,
+        "se_day_clustered_odds_minus_2pct": 0.0377,
+        "mean_advertised_odds": 1.7153,
+        "resolved_stake_units": 149,
+        "profit_advertised": -50.06,
+        "profit_odds_minus_2pct": -51.9688,
+        "roi_advertised": -0.336,
+        "roi_odds_minus_2pct": -0.3488,
+        "confirmed_hit_rate": 0.4957,
+        "expected_profit": null
+       },
+       "edge": -0.1103,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 61
+    },
+    {
      "match_id": "america-de-cali-vs-once-caldas-20261216",
      "match": "America de Cali — Once Caldas",
      "league": "Colombian Cup",
@@ -8087,9 +8219,9 @@
     "misto": 1,
     "sem evidência": 0,
     "contraditório": 0,
-    "evitar": 6
+    "evitar": 7
    },
-   "generated_utc": "2026-12-15T22:15:06+00:00",
+   "generated_utc": "2026-12-15T22:19:59+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -384923,10 +385055,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5496,
+  "total_bets": 5497,
   "settled_bets": 4244,
   "committed_games": 2306,
-  "bets_with_fixture": 5478,
+  "bets_with_fixture": 5479,
   "max_units_per_game": 35,
   "games_with_multiple_units": 810,
   "timed_settlements": 4236,
@@ -423405,6 +423537,13 @@
     "w": null,
     "o": 1.55,
     "t": "STAKE_LOAD"
+   },
+   {
+    "d": "2026-12-15T22:19:59.631919+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.5,
+    "t": "STAKE_LOAD"
    }
   ]
  },
@@ -423528,7 +423667,7 @@
     "days_to_conclusion": 0
    },
    "STAKE_LOAD": {
-    "signals": 2197,
+    "signals": 2198,
     "with_result": 1255,
     "hits": 604,
     "misses": 614,
@@ -424068,7 +424207,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5496,
+   "bets": 5497,
    "settled": 4244,
    "matches": 1993,
    "wins": 2031,
@@ -424178,6 +424317,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-15T22:16:08+00:00",
+   "match_id": "fc-cartagena-vs-sevilla-20261215",
+   "group": "STAKE_LOAD/pre",
+   "match": "FC Cartagena — Sevilla",
+   "selection": "Overtime - 1x2: Draw",
+   "odds": 1.5,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-15T22:05:59+00:00",
    "match_id": "fc-cartagena-vs-sevilla-20261215",
@@ -425067,22 +425219,6 @@
    "settled_by": null,
    "n_signals": 1,
    "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-15T10:19:51+00:00",
-   "match_id": "bologna-vs-palermo-20261215",
-   "group": "BETFAIR/pre/mkt>=10K",
-   "match": "Bologna — Palermo",
-   "selection": "Bologna",
-   "odds": 1.7,
-   "ft": [
-    1,
-    1
-   ],
-   "w": -1.0,
-   "settled_by": "resultado",
-   "n_signals": 5,
-   "max_mult": 16
   }
  ],
  "unsettled": [
@@ -425174,7 +425310,7 @@
    "date_utc": "2026-12-15T12:12:05+00:00",
    "kickoff_utc": "2026-12-15T20:00+00:00",
    "why": "à espera da fonte de resultados",
-   "signals": 5
+   "signals": 6
   },
   {
    "match_id": "al-ahli-vs-al-ittifaq-dammam-20261215",
@@ -426260,6 +426396,15 @@
      "odds": 1.55,
      "market": "Overtime - Total",
      "total": 15000.0
+    },
+    {
+     "d": "2026-12-15T22:16:08+00:00",
+     "k": "STAKE_LOAD",
+     "phase": "pre",
+     "selection": "Draw",
+     "odds": 1.5,
+     "market": "Overtime - 1x2",
+     "total": 6100.0
     }
    ],
    "goals": null,
@@ -433477,7 +433622,7 @@
    "day": "2026-12-14"
   },
   {
-   "bets": 65,
+   "bets": 66,
    "settled": 36,
    "wins": 12,
    "units": -12.49,
