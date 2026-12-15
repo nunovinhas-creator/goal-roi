@@ -150,13 +150,20 @@ class WorkflowInstall(unittest.TestCase):
         text = (ROOT/'.github/workflows/pinnapi-live.yml').read_text(encoding='utf-8')
         self.assertEqual(re.findall(r'secrets\.[A-Z_]+', text), ['secrets.PINNAPI_KEY', 'secrets.BSD_API_KEY',
                                                                       'secrets.HIGHLIGHTLY_KEY', 'secrets.CLOUDFLARE_ACCOUNT_ID',
-                                                                      'secrets.MASTER_BRAIN_LLM_API_KEY', 'secrets.TG_BOT_TOKEN', 'secrets.TG_CHAT_ID'])
+                                                                      'secrets.MASTER_BRAIN_LLM_API_KEY',
+                                                                      'secrets.TG_BOT_TOKEN', 'secrets.TG_CHAT_ID',     # só "existe?" na fase 1
+                                                                      'secrets.TG_BOT_TOKEN', 'secrets.TG_CHAT_ID'])    # o envio, na fase 2
+        steps = re.findall(r'- name: ([^\n]+)', text)
+        self.assertLess(steps.index('Publicar no ramo pinnapi-dados'), steps.index('Enviar os avisos reservados'))
+        self.assertLess(steps.index('Enviar os avisos reservados'), steps.index('Publicar o resultado dos envios'))
+        self.assertIn('--claim-only', text)
+        self.assertIn('--send-outbox', text)
         self.assertIn('  group: pinnapi-live\n', text)
         self.assertIn('gh workflow run pinnapi-live.yml --ref main', text)      # cadeia de execuções
         self.assertIn("github.ref == 'refs/heads/main'", text)
         self.assertNotIn('pull_request_target', text)
         self.assertEqual(re.findall(r'git push[^\n]*', text), [])                           # só pela publicação com lease
-        self.assertEqual(re.findall(r'scripts/publish_data_branch\.sh (\S+)', text), ['pinnapi-dados'])
+        self.assertEqual(re.findall(r'scripts/publish_data_branch\.sh (\S+)', text), ['pinnapi-dados', 'pinnapi-dados'])
 
     def test_pinnapi_probe_is_manual_read_only(self):
         text = (ROOT/'.github/workflows/pinnapi-probe.yml').read_text(encoding='utf-8')

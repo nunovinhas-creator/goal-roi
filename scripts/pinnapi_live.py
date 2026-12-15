@@ -515,13 +515,97 @@ def llm_client():
     return rx.LLM(acc, key) if acc and key else None
 
 
+# ------------------------------------------------------------------------------- Telegram em duas fases (D9)
+# Antes: escolher, enviar e só depois publicar o estado. Uma execução que morresse entre o envio e a publicação deixava
+# a seguinte sem saber do envio, e o aviso repetia-se. Agora: a fase 1 (--claim-only) decide e guarda os textos numa
+# caixa de saída, marcados com a execução; o workflow publica; a fase 2 (--send-outbox) envia só o que essa execução
+# reservou e o workflow publica outra vez. Uma reserva de outra execução já publicada pode ter saído ou não: fica
+# 'incerta' e nunca é reenviada (no máximo uma vez).
+OUTBOX = 'telegram_outbox'
+
+
+def claimer(state, run_id):
+    """Um 'send' para a fase 1: não contacta o Telegram; devolve a marca que o chamador grava como estado do aviso."""
+    box = state.setdefault(OUTBOX, [])
+
+    def send(text):
+        mark = 'a_enviar:%s:%d' % (run_id, len(box))
+        box.append({'mark': mark, 'run': run_id, 'text': text})
+        return mark
+    return send
+
+
+def settle_mark(state, mark, result):
+    """Troca a marca da caixa de saída pelo resultado real, onde quer que o aviso a tenha gravado."""
+    b = state.get('brain') or {}
+    for name in ('picks', 'picks_hit'):
+        for p in (b.get(name) or {}).values():
+            if p.get('telegram') == mark:
+                p['telegram'] = result
+    over = (state.get('over_provavel') or {}).get('sent') or {}
+    for eid, x in list(over.items()):
+        if x.get('status') == mark:
+            if result == 'falhou':
+                del over[eid]                   # como antes: o Over provável volta a tentar na execução seguinte
+            else:
+                x['status'] = result
+
+
+def expire_stale(state, run_id):
+    """Reservas de execuções anteriores: nunca reenviadas."""
+    keep, stale = [], 0
+    for item in state.get(OUTBOX) or []:
+        if item.get('run') == run_id:
+            keep.append(item)
+        else:
+            settle_mark(state, item['mark'], 'incerta')
+            stale += 1
+    state[OUTBOX] = keep
+    return stale
+
+
+def send_outbox(state, run_id, send, log=print):
+    """Fase 2: envia as reservas desta execução (já publicadas) e grava o resultado de cada uma."""
+    stale = expire_stale(state, run_id)
+    if stale:
+        log('telegram: %d reservas de uma execução anterior ficam incertas (não reenviadas)' % stale)
+    delivered = 0
+    for item in state.get(OUTBOX) or []:
+        result = send(item['text'])
+        settle_mark(state, item['mark'], result)
+        delivered += result == 'entregue'
+    state[OUTBOX] = []
+    log('telegram: %d entregues' % delivered)
+    return delivered
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument('--state', required=True)
     cli.add_argument('--out', required=True)
     cli.add_argument('--history', help='pinnacle_estado.json do histórico OddsPapi (aprendizagem do pensador)')
     cli.add_argument('--closes', help='closes_archive.jsonl (append-only): fecho de todos os resultados por mercado')
+    cli.add_argument('--claim-only', action='store_true',
+                     help='fase 1: escolher e reservar os avisos Telegram sem os enviar (requer TELEGRAM_ENABLED=true)')
+    cli.add_argument('--send-outbox', action='store_true',
+                     help='fase 2: só enviar as reservas desta execução (depois de o estado da fase 1 estar publicado)')
+    cli.add_argument('--run-id', default=os.environ.get('RUN_ID', ''), help='identifica as reservas desta execução')
     a = cli.parse_args()
+    if (a.claim_only or a.send_outbox) and not a.run_id:
+        print('erro: --claim-only/--send-outbox precisam de --run-id (ou RUN_ID)')
+        return 2
+    if a.send_outbox:
+        state = load_state(a.state)
+        now = dt.datetime.now(dt.timezone.utc)
+        tg_token, tg_chat = os.environ.get('TG_BOT_TOKEN', '').strip(), os.environ.get('TG_CHAT_ID', '').strip()
+        if tg_token and tg_chat:
+            send_outbox(state, a.run_id, lambda text: th.send(tg_token, tg_chat, text))
+        else:
+            send_outbox(state, a.run_id, lambda text: 'falhou')   # nada saiu: falha confirmada, não incerta
+            print('telegram: sem credenciais, nada enviado')
+        Path(a.state).write_text(json.dumps(state, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        Path(a.out).write_text(json.dumps(public(state, now), ensure_ascii=False, indent=1), encoding='utf-8')
+        return 0
     history, other = [], {}
     if a.history:
         try:
@@ -557,13 +641,20 @@ def main():
     save = lambda: Path(a.state).write_text(json.dumps(state, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     save()                                                     # escolhas gravadas antes de qualquer envio
     tg_token, tg_chat = os.environ.get('TG_BOT_TOKEN', '').strip(), os.environ.get('TG_CHAT_ID', '').strip()
-    if tg_token and tg_chat:
+    if a.claim_only:
+        expire_stale(state, a.run_id)
+        enabled = os.environ.get('TELEGRAM_ENABLED', '').strip().lower() == 'true'
+        send = claimer(state, a.run_id)
+    else:
+        enabled = bool(tg_token and tg_chat)
+        send = lambda text: th.send(tg_token, tg_chat, text)  # noqa: E731
+    if enabled:
         try:
-            br.notify(state, now, lambda text: th.send(tg_token, tg_chat, text))
+            br.notify(state, now, send)
         except Exception as e:                                 # um erro no Telegram nunca estraga a recolha
             state['errors'].append({'at': pd.iso(now), 'error': ('telegram: %s' % type(e).__name__)})
         try:                                                   # Over provável: Over 3,5 cai 5–8 % (6 h ou 24 h)
-            over_prov.notify(state, now, lambda text: th.send(tg_token, tg_chat, text))
+            over_prov.notify(state, now, send)
         except Exception as e:
             state['errors'].append({'at': pd.iso(now), 'error': ('over provável: %s' % type(e).__name__)})
         # 14/12/2026: a Condição A e o aviso de jogos por liquidar deixaram de ir para o Telegram (só o cérebro fica).
