@@ -22,13 +22,13 @@ jobs:
         with:
           persist-credentials: true
       - name: Cache da recolha
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0 (= tag v4, 2026-12-15)
         with:
           path: .cache/carteiras
           key: carteiras-${{ github.run_id }}
           restore-keys: carteiras-
       - name: Dependências
-        run: pip install --quiet numpy pandas
+        run: pip install --quiet numpy==2.5.5 pandas==3.1.2
       - name: Recolha
         run: python3 -u scripts/carteiras_collect.py --cache .cache/carteiras --start 2026-08-01
       - name: Análise
