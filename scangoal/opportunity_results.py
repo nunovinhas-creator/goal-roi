@@ -138,7 +138,7 @@ def resolve(evidence, *, kickoff, as_of):
 
 def settle_research_bet(bet, as_of):
     """Materialize a versioned research row at a cutoff, including its first confirmed payoff."""
-    from .parser import settle
+    from .parser import payoff
 
     versions = bet["_ft_observations"]
     decision = chronology.decision_time(bet)
@@ -157,8 +157,8 @@ def settle_research_bet(bet, as_of):
 
     def payout(score):
         market = bet.get("market")
-        if score is not None and market and not (bet.get("phase") == "live" and market.strip().lower() == "asian handicap"):
-            return settle(market, bet["selection"], score, bet.get("teams"))
+        if score is not None and market:
+            return payoff(market, bet["selection"], score, bet.get("teams"), bet.get("phase"))
         return None
 
     won = payout(result.score)

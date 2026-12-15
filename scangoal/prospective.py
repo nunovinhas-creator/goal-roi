@@ -314,7 +314,7 @@ def _state(score):
 
 
 def summary(entries):
-    from .parser import settle
+    from .parser import payoff
     signals = [e for e in entries if e['kind'] == 'signal']
     clean = [e for e in signals if not e['result_known_at_registration']]
     by_game = collections.defaultdict(list)
@@ -369,7 +369,7 @@ def summary(entries):
     h2_rows = []
     for mid, e in h2.items():
         if mid in estimable:
-            w = settle(e['market'], e['selection'], estimable[mid], e['teams'])
+            w = payoff(e['market'], e['selection'], estimable[mid], e['teams'], e.get('phase'))
             if w is not None:
                 h2_rows.append(dict(w=w, odds=e['odds']))
     return dict(

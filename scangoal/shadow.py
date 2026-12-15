@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from . import chronology, report
 from .eligibility import eligible
-from .parser import settle
+from .parser import payoff
 
 UTC = timezone.utc
 ALPHA = .05 / 6  # three contrasts, two directions; union bound, dependence allowed
@@ -189,7 +189,7 @@ def analyse(p, ledger, now, history_versions=None):
             if chronology.parse_utc(e['at'])>now:
                 continue
             r=results.get(mid); b=e['bet']
-            rows[h].append(dict(b,decision_utc=e['at'],w=settle(b['market'],b['selection'],r['ft'],b['teams']) if r else None))
+            rows[h].append(dict(b,decision_utc=e['at'],w=payoff(b['market'],b['selection'],r['ft'],b['teams'],b.get('phase')) if r else None))
     pairs=[]
     for r2 in rows['H2']:
         r1=next((r for r in rows['H1'] if r['match_id']==r2['match_id']),None)
@@ -242,7 +242,7 @@ def sequential(p, ledger, now):
         for h,event in [('H1',e1),('H2',e2)]:
             if event is None:
                 continue
-            b=event['bet']; w=settle(b['market'],b['selection'],r['ft'],b['teams']) if r else None
+            b=event['bet']; w=payoff(b['market'],b['selection'],r['ft'],b['teams'],b.get('phase')) if r else None
             x=report.pl(w,b['odds'],.02) if w is not None else -1.
             raw[h]=x; vals[h]=(x,max(1.,b['odds']*.98-1))
         delta=max(-1.,min(1.,raw.get('H1',0)))-max(-1.,min(1.,raw['H2'])) if r else -2.
