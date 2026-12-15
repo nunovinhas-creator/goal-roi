@@ -1,10 +1,10 @@
 {
- "generated_at_utc": "2026-12-15T12:56:21.759322+00:00",
- "messages": 16673,
+ "generated_at_utc": "2026-12-15T13:01:56.767846+00:00",
+ "messages": 16674,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
-  "BETFAIR": 4412,
+  "BETFAIR": 4413,
   "STAKE_LOAD": 2903,
   "OPEN_GAME": 1007,
   "TOTALS_FORM": 379,
@@ -33,10 +33,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 23092,
+  "versions": 23093,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-15T12:48:40.733310+00:00",
+  "last_collected_at_utc": "2026-12-15T13:01:56.464145+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 622,
   "hl_vs_bot_disagreements": 3,
@@ -50,7 +50,7 @@
   "goal_minutes_inconsistent": 15,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-15T12:56:16.848072+00:00",
+  "collector_last_run_utc": "2026-12-15T13:01:56.464145+00:00",
   "name_review": [
    {
     "bot": [
@@ -3725,7 +3725,7 @@
    "by_bot_mark": 0,
    "per_day": 0.2,
    "days_to_hint": 137,
-   "days_to_conclusion": 1667,
+   "days_to_conclusion": 1668,
    "prudent_rate": 0.5021,
    "prob_above": 0.784,
    "edge": 0.0988,
@@ -4551,7 +4551,7 @@
    },
    {
     "n": 218,
-    "signals": 355,
+    "signals": 354,
     "hits": 97,
     "misses": 121,
     "hit_rate": 0.445,
@@ -5199,7 +5199,7 @@
    },
    {
     "n": 123,
-    "signals": 162,
+    "signals": 163,
     "hits": 58,
     "misses": 65,
     "hit_rate": 0.4715,
@@ -5228,9 +5228,9 @@
   "segments_tested": 94,
   "price_move": {
    "pre": {
-    "n": 349,
+    "n": 350,
     "shortened": 149,
-    "drifted": 161,
+    "drifted": 162,
     "unchanged": 39,
     "median_move_pct": 0.0,
     "when_shortened": {
@@ -5259,7 +5259,7 @@
     },
     "when_drifted": {
      "n": 144,
-     "signals": 161,
+     "signals": 162,
      "hits": 67,
      "misses": 77,
      "hit_rate": 0.4653,
@@ -5452,7 +5452,7 @@
    "O tipo de sinal com melhor evidência é dinheiro na Betfair durante o jogo: acertou 14 em 41, precisa de 28 %, e a probabilidade de estar acima do mínimo é 77 %.",
    "O mais fraco é aposta grande na Stake: 626 em 1261, precisa de 52 %, probabilidade de estar acima do mínimo 8 %.",
    "Saldo de -100,94 unidades em 4211 apostas, dentro do que a sorte explica (a oscilação normal nesta amostra é de cerca de ±148,0 unidades).",
-   "Antes do jogo, a odd desceu depois do sinal em 149 de 349 apostas Betfair com reforço: o mercado não tem acompanhado o sinal.",
+   "Antes do jogo, a odd desceu depois do sinal em 149 de 350 apostas Betfair com reforço: o mercado não tem acompanhado o sinal.",
    "Forma de golos, outros sinais no mesmo jogo = jogo com um só tipo de sinal: 433 em 601 (70 % contra 61 % necessários). Indício positivo.",
    "Forma de golos, parte do jogo = 1.ª parte: 224 em 269 (83 % contra 64 % necessários). Indício positivo.",
    "Forma de golos, dia = fim de semana: 382 em 544 (68 % contra 60 % necessários). Indício positivo.",
@@ -5487,7 +5487,7 @@
   "exploratory": {
    "scope": "all_signals_not_for_recommendations",
    "counts": {
-    "em observação": 22576,
+    "em observação": 22580,
     "promissora": 236,
     "abandonada": 1308
    },
@@ -6544,11 +6544,11 @@
     }
    ]
   },
-  "hypotheses": 24120,
+  "hypotheses": 24124,
   "tested": 8600,
   "corrected_bar": null,
   "counts": {
-   "em observação": 22509,
+   "em observação": 22513,
    "promissora": 114,
    "abandonada": 1497
   },
@@ -8415,146 +8415,13 @@
      "bad_total": 14
     },
     {
-     "match_id": "millwall-u21-vs-charlton-u21-20261215",
-     "match": "Millwall U21 — Charlton U21",
-     "league": "England Development League 2",
-     "family": "Betfair",
-     "type": "BETFAIR",
-     "phase": "pre",
-     "when": "por começar",
-     "kickoff_utc": "2026-12-15T13:00+00:00",
-     "date_utc": "2026-12-15T12:04:37+00:00",
-     "minute": null,
-     "score_at_signal": null,
-     "market": "1X2",
-     "selection": "Millwall U21",
-     "odds": 1.82,
-     "odds_last": 1.81,
-     "max_mult": 2,
-     "share": 96,
-     "share_last": 96,
-     "verdict": "evitar",
-     "conflict": false,
-     "validated": false,
-     "odds_band": "odd 1,50 a 2,00",
-     "odds_band_n": 198,
-     "good": [],
-     "good_total": 0,
-     "bad": [
-      {
-       "id": "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não",
-       "conditions": [
-        [
-         "Dia",
-         "dia de semana"
-        ],
-        [
-         "Sinal anterior de outro tipo no mesmo jogo",
-         "não"
-        ]
-       ],
-       "n": 181,
-       "games": 172,
-       "hits": 73,
-       "break_even": 0.4871,
-       "prob_above": 0.0162,
-       "roi": -0.2231,
-       "economics": {
-        "admitted": 215,
-        "results_confirmed": 143,
-        "wins": 56,
-        "losses": 87,
-        "voids": 0,
-        "imputed_losses": 65,
-        "pending": 6,
-        "quarantined": 1,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 33,
-         "pre": 182
-        },
-        "decision_days": 18,
-        "largest_day_share": 0.1154,
-        "se_day_clustered_odds_minus_2pct": 0.0794,
-        "mean_advertised_odds": 2.1883,
-        "resolved_stake_units": 208,
-        "profit_advertised": -101.0,
-        "profit_odds_minus_2pct": -103.14,
-        "roi_advertised": -0.4856,
-        "roi_odds_minus_2pct": -0.4959,
-        "confirmed_hit_rate": 0.3916,
-        "expected_profit": null
-       },
-       "edge": -0.0788,
-       "status": "abandonada",
-       "source": "gerador"
-      },
-      {
-       "id": "Betfair | Dia = dia de semana & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não",
-       "conditions": [
-        [
-         "Dia",
-         "dia de semana"
-        ],
-        [
-         "Momento",
-         "antes do jogo"
-        ],
-        [
-         "Sinal anterior de outro tipo no mesmo jogo",
-         "não"
-        ]
-       ],
-       "n": 177,
-       "games": 168,
-       "hits": 72,
-       "break_even": 0.4908,
-       "prob_above": 0.0172,
-       "roi": -0.2158,
-       "economics": {
-        "admitted": 171,
-        "results_confirmed": 134,
-        "wins": 54,
-        "losses": 80,
-        "voids": 0,
-        "imputed_losses": 30,
-        "pending": 6,
-        "quarantined": 1,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "pre": 171
-        },
-        "decision_days": 13,
-        "largest_day_share": 0.1402,
-        "se_day_clustered_odds_minus_2pct": 0.0472,
-        "mean_advertised_odds": 2.0899,
-        "resolved_stake_units": 164,
-        "profit_advertised": -62.4,
-        "profit_odds_minus_2pct": -64.432,
-        "roi_advertised": -0.3805,
-        "roi_odds_minus_2pct": -0.3929,
-        "confirmed_hit_rate": 0.403,
-        "expected_profit": null
-       },
-       "edge": -0.0789,
-       "status": "abandonada",
-       "source": "gerador"
-      }
-     ],
-     "bad_total": 37
-    },
-    {
      "match_id": "huddersfield-u21-vs-bolton-u21-20261215",
      "match": "Huddersfield U21 — Bolton U21",
      "league": "England Development League 2",
      "family": "Betfair",
      "type": "BETFAIR",
      "phase": "pre",
-     "when": "por começar",
+     "when": "a decorrer",
      "kickoff_utc": "2026-12-15T13:00+00:00",
      "date_utc": "2026-12-15T12:43:37+00:00",
      "minute": null,
@@ -8562,10 +8429,10 @@
      "market": "1X2",
      "selection": "Huddersfield U21",
      "odds": 2.1,
-     "odds_last": 2.1,
-     "max_mult": 1,
+     "odds_last": 2.2,
+     "max_mult": 2,
      "share": 95,
-     "share_last": 95,
+     "share_last": 90,
      "verdict": "evitar",
      "conflict": false,
      "validated": false,
@@ -9225,9 +9092,9 @@
     "misto": 6,
     "sem evidência": 0,
     "contraditório": 0,
-    "evitar": 6
+    "evitar": 5
    },
-   "generated_utc": "2026-12-15T12:56:21+00:00",
+   "generated_utc": "2026-12-15T13:01:56+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -9240,7 +9107,7 @@
   "track": {
    "by_source": {
     "gerador": {
-     "hypotheses": 24022,
+     "hypotheses": 24026,
      "with_prospective_evidence": 12092,
      "prospective_games": 670406
     },
@@ -26165,7 +26032,7 @@
   "abandoned": [
    {
     "n": 39,
-    "signals": 75,
+    "signals": 76,
     "hits": 16,
     "misses": 23,
     "hit_rate": 0.4103,
@@ -26210,7 +26077,7 @@
     "mode": null,
     "experimental": false,
     "tradable": false,
-    "open": 6,
+    "open": 7,
     "born_verified": true,
     "game_set": "47972efcb06a848a",
     "prospective": {
@@ -29270,89 +29137,6 @@
   ],
   "llm_total": 98,
   "watch": [
-   {
-    "date_utc": "2026-12-15T12:43:37+00:00",
-    "match": "Huddersfield U21 — Bolton U21",
-    "match_id": "huddersfield-u21-vs-bolton-u21-20261215",
-    "type": "BETFAIR",
-    "market": "1X2",
-    "canonical_match_id": "huddersfield-u21-vs-bolton-u21-20261215",
-    "period": null,
-    "selection": "1",
-    "odds": 2.1,
-    "kickoff_utc": "2026-12-15T13:00+00:00",
-    "phase": "pre",
-    "finished": false,
-    "reasons": [
-     {
-      "id": "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = tarde & Seleção = equipa da casa",
-      "status": "promissora",
-      "n": 53,
-      "games": 53,
-      "hit_rate": 0.6415,
-      "prob_above": 0.9642,
-      "edge": 0.112,
-      "edge_ci": [
-       0.01,
-       0.2096
-      ],
-      "prob_above_cut": 0.9493,
-      "prudent_rate": 0.6204,
-      "break_even": 0.5084,
-      "certified": false
-     }
-    ]
-   },
-   {
-    "date_utc": "2026-12-15T12:04:37+00:00",
-    "match": "Millwall U21 — Charlton U21",
-    "match_id": "millwall-u21-vs-charlton-u21-20261215",
-    "type": "BETFAIR",
-    "market": "1X2",
-    "canonical_match_id": "millwall-u21-vs-charlton-u21-20261215",
-    "period": null,
-    "selection": "1",
-    "odds": 1.82,
-    "kickoff_utc": "2026-12-15T13:00+00:00",
-    "phase": "pre",
-    "finished": false,
-    "reasons": [
-     {
-      "id": "Betfair | Antecedência = 60 min ou menos & Faixa de odd = odd 1,50 a 2,00 & Hora (UTC) = tarde",
-      "status": "promissora",
-      "n": 46,
-      "games": 46,
-      "hit_rate": 0.7391,
-      "prob_above": 0.98,
-      "edge": 0.1306,
-      "edge_ci": [
-       0.0276,
-       0.225
-      ],
-      "prob_above_cut": 0.9699,
-      "prudent_rate": 0.7107,
-      "break_even": 0.5802,
-      "certified": false
-     },
-     {
-      "id": "Betfair | Antecedência = 60 min ou menos & Hora (UTC) = tarde & Seleção = equipa da casa",
-      "status": "promissora",
-      "n": 53,
-      "games": 53,
-      "hit_rate": 0.6415,
-      "prob_above": 0.9642,
-      "edge": 0.112,
-      "edge_ci": [
-       0.01,
-       0.2096
-      ],
-      "prob_above_cut": 0.9493,
-      "prudent_rate": 0.6204,
-      "break_even": 0.5084,
-      "certified": false
-     }
-    ]
-   },
    {
     "date_utc": "2026-12-15T11:30:28+00:00",
     "match": "Doncaster — Oxford",
@@ -374011,11 +373795,11 @@
    "counts": {
     "em_observacao": 4863,
     "evidencia_insuficiente": 2801,
-    "rejeitada": 16445,
+    "rejeitada": 16449,
     "validada": 0
    },
    "reasons": {
-    "post_signal_condition": 7037,
+    "post_signal_condition": 7041,
     "mixed_pre_live": 5730,
     "not_known_at_decision": 3586,
     "below_observe_minimum": 3467,
@@ -376248,7 +376032,7 @@
    {
     "phase": "pre",
     "level": 2,
-    "signals": 342,
+    "signals": 343,
     "n": 309,
     "hits": 138,
     "hit_rate": 0.4466,
@@ -414831,7 +414615,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q2 Betfair: sem reforço (sinal único)": {
-   "bets": 350,
+   "bets": 349,
    "settled": 218,
    "matches": 210,
    "wins": 97,
@@ -415257,8 +415041,8 @@
    "ft": null,
    "w": null,
    "settled_by": null,
-   "n_signals": 1,
-   "max_mult": 1
+   "n_signals": 2,
+   "max_mult": 2
   },
   {
    "date_utc": "2026-12-15T12:14:04+00:00",
@@ -418264,6 +418048,17 @@
      "mult": 1,
      "share": 95,
      "mkt_volume": 9500.0,
+     "market": "1X2"
+    },
+    {
+     "d": "2026-12-15T12:56:35+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "1",
+     "odds": 2.2,
+     "mult": 2,
+     "share": 90,
+     "mkt_volume": 21000.0,
      "market": "1X2"
     }
    ],
