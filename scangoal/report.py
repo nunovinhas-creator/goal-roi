@@ -9,7 +9,7 @@ import collections, csv, json, math, pathlib, re
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 
-from . import brain, certification, details_hl, insights, llm_eval, polymarket_alerts
+from . import atomic_io, brain, certification, details_hl, insights, llm_eval, polymarket_alerts
 from .eligibility import eligible, exclusion_reasons, game_identity
 from . import chronology, match_identity, opportunity_forward, opportunity_results
 from .parser import MIN_ODDS, URL, parse, selection_1x2, settle
@@ -960,7 +960,7 @@ def build(csv_path=None, register=False, now=None, *, as_of=None, register_certi
     reg_path = data_dir() / 'hypotheses.json'
     registry = brain.load_registry(reg_path)
     if register and brain.update_registry(signals, registry, now=now):
-        reg_path.write_text(json.dumps(registry, indent=1, ensure_ascii=False, sort_keys=True) + '\n', encoding='utf-8')
+        atomic_io.write_json(reg_path, registry, indent=1, ensure_ascii=False, sort_keys=True)
     captured = LAST if capture is None else capture
     captured['signals'] = [b for b in signals if eligible(b)]
     research = inputs.research()
@@ -1012,8 +1012,7 @@ def main():
     register = os.environ.get('GOAL_ROI_BRAIN_GENERATOR', 'on') != 'off'
     report = build(docs / 'bets.csv' if docs.is_dir() else None, register=register)
     out = data_dir() / 'report.json'
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(report, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    atomic_io.write_json(out, report, indent=1, ensure_ascii=False)
     print(json.dumps({k: report[k] for k in ('messages', 'unparsed', 'unique_bets', 'settled_bets', 'audit')}, ensure_ascii=False))
 
 

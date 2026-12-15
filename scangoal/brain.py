@@ -1333,8 +1333,22 @@ def entry_points(signals):
     return out
 
 
+class RegistryError(RuntimeError):
+    """A registry file exists but cannot be trusted; never treat it as empty (it would be overwritten)."""
+
+
 def load_registry(path):
+    """Return {} only when the file does not exist; fail loudly if it is unreadable or corrupt."""
     try:
-        return json.loads(path.read_text(encoding='utf-8'))
-    except (OSError, ValueError):
+        text = path.read_text(encoding='utf-8')
+    except FileNotFoundError:
         return {}
+    except OSError as exc:
+        raise RegistryError(f'{path}: unreadable ({exc})') from exc
+    try:
+        value = json.loads(text)
+    except ValueError as exc:
+        raise RegistryError(f'{path}: corrupt JSON ({exc})') from exc
+    if not isinstance(value, dict):
+        raise RegistryError(f'{path}: expected a JSON object, got {type(value).__name__}')
+    return value
