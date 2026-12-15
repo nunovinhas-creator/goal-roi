@@ -3,9 +3,15 @@
 Input: a fixed real-data sample (tests/fixtures/brain-golden/input.json.gz: 3236 signals of 1400 matches up to
 15/12/2026 18:00 UTC and 300 registry hypotheses, 80 of them with at most one condition so that some reach the status
 rules). Expected: the canonical JSON of the full output, by SHA-256, plus a readable per-hypothesis summary so that a
-failure shows which hypothesis changed. Regenerate ONLY for an intended change of results:
+failure shows which hypothesis changed.
 
-    python3 tests/test_brain_golden.py --regenerate
+The exact hashes depend on the Python version family: since 3.12, sum() of floats uses compensated summation, which
+moves a few values rounded to 4 decimals by one unit in the last digit. Production and CI run 3.11. The per-hypothesis
+summary (rounded to 6 decimals before comparing) is the same for both. Regenerate ONLY for an intended change of results,
+once with each interpreter:
+
+    python3.11 tests/test_brain_golden.py --regenerate
+    python3.13 tests/test_brain_golden.py --regenerate
 """
 import gzip
 import hashlib
@@ -19,6 +25,7 @@ from scangoal import brain
 
 HERE = Path(__file__).parent / 'fixtures' / 'brain-golden'
 MIN_SETTLED = 5
+FAMILY = 'py3.11' if sys.version_info < (3, 12) else 'py3.12+'   # see the module docstring
 
 
 def canon(value):
@@ -48,8 +55,8 @@ class BrainGolden(unittest.TestCase):
                    for h in set(expected['summary']) | set(got['summary'])
                    if expected['summary'].get(h) != got['summary'].get(h)}
         self.assertEqual(changed, {})
-        self.assertEqual(got['full_sha256'], expected['full_sha256'])
-        self.assertEqual(got['exploratory_sha256'], expected['exploratory_sha256'])
+        self.assertIn(FAMILY, expected['sha256'], 'regenerate the hashes with this Python version family')
+        self.assertEqual([got['full_sha256'], got['exploratory_sha256']], expected['sha256'][FAMILY])
 
     def test_fixture_exercises_the_status_rules(self):
         expected = json.loads((HERE / 'expected.json').read_text(encoding='utf-8'))
@@ -59,7 +66,14 @@ class BrainGolden(unittest.TestCase):
 
 if __name__ == '__main__':
     if '--regenerate' in sys.argv:
-        (HERE / 'expected.json').write_text(json.dumps(run(), indent=1, sort_keys=True) + '\n', encoding='utf-8')
-        print('regenerated', HERE / 'expected.json')
+        path = HERE / 'expected.json'
+        old = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+        got = run()
+        if old.get('summary') not in (None, got['summary']) or old.get('tested') not in (None, got['tested']):
+            old = {}                                       # results changed: start again, other family must regenerate
+        hashes = dict(old.get('sha256') or {}, **{FAMILY: [got['full_sha256'], got['exploratory_sha256']]})
+        path.write_text(json.dumps({'tested': got['tested'], 'summary': got['summary'], 'sha256': hashes},
+                                   indent=1, sort_keys=True) + '\n', encoding='utf-8')
+        print('regenerated', path, FAMILY)
     else:
         unittest.main()
