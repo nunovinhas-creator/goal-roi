@@ -27,6 +27,7 @@ Os relatórios gerados (`data/report.json`, `docs/report.json`, `docs/bets.csv`)
 | `scangoal/watch.py` | escreve `docs/report.json` | ficheiro local | Precisa de publicar o site no fim do ciclo |
 | `scangoal/notify.py` | lê `data/report.json` | ficheiro local, na mesma execução | Nenhum |
 | `scangoal/certification.py --activate` | lê `data/report.json` "publicado" | ficheiro local num checkout manual | **Muda:** sem ficheiro no Git, o operador tem de gerar ou obter o relatório publicado (do site, com o SHA do manifesto) |
+| `scangoal/report_schema.py` | contrato; `python -m scangoal.report_schema [ficheiro]` lê `data/report.json` por omissão | ficheiro local | Nenhum (verificação opcional; aceita qualquer caminho) |
 | `scangoal/publication.py` | `PATHS` inclui `docs/report.json`, `docs/bets.csv` | lista de caminhos permitidos | Retirar da lista na fase 2 |
 | `.github/workflows/collect.yml` | `cp data/report.json docs/report.json` | passo do workflow | Substituir pela publicação do site |
 | `scripts/*cutover*.py`, `post_cutover_check.py` | `git show <commit>:data/report.json` | história | Continuam a funcionar para commits antigos; deixam de servir para commits futuros |
