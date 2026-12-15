@@ -30,7 +30,7 @@ Disciplina (fixada a 12/11/2026):
 - Características que só se conhecem depois do primeiro sinal (reforço, movimento da odd...) tornam a hipótese
   "informativa": explica, mas não dá para apostar no momento do sinal, e não entra na lista "a seguir".
 """
-import hashlib, itertools, json, math, re
+import collections, copy, dataclasses, hashlib, itertools, json, math, re
 from datetime import datetime, timedelta, timezone
 
 from . import (certification, chronology, freshness, insights, match_identity, opportunity_results, scientific_commitments,
@@ -663,6 +663,51 @@ def confirmation(match, since, alpha, as_of=None, *, hypothesis=None, receipt_di
             'certified_at': None if proof_problems else cert, 'proof_problems': proof_problems}
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# P10 (15/12/2026), primeiro passo: memória dos passos jogo a jogo entre relatórios do mesmo processo (o `watch` refaz o
+# relatório de 2 em 2 minutos). game_steps() é função pura do conteúdo e da ordem dos sinais da hipótese e da data de
+# registo: não lê o relógio nem os outros sinais da família. A chave é a impressão digital desse conteúdo; um valor sem
+# impressão digital fiável faz a hipótese ser calculada como antes (nunca uma chave aproximada).
+_STEPS_CACHE = collections.OrderedDict()
+STEPS_CACHE_MAX = 40000
+
+
+def _fp_default(value):
+    if isinstance(value, datetime):
+        return ['datetime', value.isoformat()]
+    if isinstance(value, (set, frozenset)):
+        return ['set', sorted(json.dumps(v, sort_keys=True, default=_fp_default) for v in value)]
+    if dataclasses.is_dataclass(value) and not isinstance(value, type):
+        return ['dataclass', type(value).__qualname__, dataclasses.asdict(value)]
+    raise TypeError(type(value).__name__)       # tipo sem impressão digital fiável: sem memória
+
+
+def signal_fingerprint(b, memo):
+    """Impressão digital do conteúdo de um sinal, uma vez por avaliação (memo guarda o próprio objeto: o id não é reutilizado)."""
+    hit = memo.get(id(b))
+    if hit is not None and hit[0] is b:
+        return hit[1]
+    fp = hashlib.sha256(json.dumps(b, sort_keys=True, default=_fp_default).encode('utf-8')).hexdigest()
+    memo[id(b)] = (b, fp)
+    return fp
+
+
+def remembered_game_steps(match, born, ordered, memo):
+    try:
+        key = (chronology.iso(born) if born is not None else None, tuple(signal_fingerprint(b, memo) for b in match))
+    except (TypeError, ValueError):
+        return game_steps(match, born, prospective_from=born, ordered=ordered)
+    hit = _STEPS_CACHE.get(key)
+    if hit is not None:
+        _STEPS_CACHE.move_to_end(key)
+        return copy.deepcopy(hit)
+    steps = game_steps(match, born, prospective_from=born, ordered=ordered)
+    _STEPS_CACHE[key] = copy.deepcopy(steps)
+    while len(_STEPS_CACHE) > STEPS_CACHE_MAX:
+        _STEPS_CACHE.popitem(last=False)
+    return steps
+
+
 def game_steps(match, born=None, *, prospective_from=None, ordered=None):
     """Evidência acumulada jogo a jogo, pela ordem provada em que os resultados ficaram conhecidos.
 
@@ -796,12 +841,12 @@ def evaluate_core(signals, registry, *, exploratory=False, as_of=None):
             row['evidence_level'] = ('não verificável' if born is None else 'prospetiva' if (row['prospective'] or {}).get('games', 0) >= PROSPECTIVE_MIN else 'exploratória')
             row['_game_roi'] = game_roi_values   # só apresentação (PR 5); retirado antes de publicar
         rows.append(row)
-    steps, experimental_of = {}, {r['id']: r['experimental'] for r in rows}
+    steps, experimental_of, memo = {}, {r['id']: r['experimental'] for r in rows}, {}
     for hid in matched:
         born = born_of[hid]
         if born is None or experimental_of[hid]:   # os perfis experimentais não entram nos estados operacionais (fail-closed)
             continue
-        steps[hid] = game_steps(matched[hid], born, prospective_from=born, ordered=ordered[hid])
+        steps[hid] = remembered_game_steps(matched[hid], born, ordered[hid], memo)
     return EvaluationCore(rows=rows, matched=matched, born_of=born_of, ordered=ordered, matches=matches, steps=steps,
                           registry=registry, exploratory=exploratory)
 
