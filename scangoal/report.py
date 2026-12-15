@@ -931,6 +931,16 @@ def load_bet_inputs(now):
                           not_covered=not_covered, chronology=chron, now=now), observations, audit)
 
 
+def eligible_signals(now=None):
+    """Os mesmos sinais que build() deixa em LAST['signals'], sem cérebro nem relatório.
+
+    Os avisos Stake só precisam disto; build() completo demora minutos (quase tudo em brain.evaluate)."""
+    now = now or datetime.now(timezone.utc)
+    inputs = load_bet_inputs(now)
+    signals = build_bets(inputs.identified, strict=False, **inputs.bet_options)
+    return [b for b in signals if eligible(b)]
+
+
 def build(csv_path=None, register=False, now=None, *, as_of=None, register_certification=False, capture=None):
     """now: relógio do relatório, um só instante para avaliar (prazos da certificação) e para registar seleções."""
     now = as_of if as_of is not None else (now or datetime.now(timezone.utc))

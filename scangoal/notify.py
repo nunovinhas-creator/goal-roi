@@ -1671,8 +1671,7 @@ def main():
     if '--failure' not in sys.argv and (os.environ.get('TG_BOT_TOKEN') or '').strip() and (os.environ.get('TG_CHAT_ID') or '').strip():
         try:
             from . import report, stake_alerts
-            report.build(None, register=False)
-            stake_alerts.deliver(report.LAST.get('signals') or [])
+            stake_alerts.deliver(report.eligible_signals())
         except Exception as exc:
             print('STAKE_ALERTS_FAILED', type(exc).__name__)
             failed = True
