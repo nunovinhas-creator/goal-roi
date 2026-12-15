@@ -20,6 +20,7 @@ INVENTORY = {
     "scangoal/notify.py": 4,
     "scangoal/certification.py": 2,
     "scangoal/publication.py": 2,
+    "scangoal/report_schema.py": 3,
 }
 PATTERN = re.compile(r"(?<!prospective_)report\.json|bets\.csv")
 

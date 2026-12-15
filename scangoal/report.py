@@ -9,7 +9,7 @@ import collections, csv, json, math, pathlib, re
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 
-from . import atomic_io, brain, certification, details_hl, insights, llm_eval, polymarket_alerts
+from . import atomic_io, brain, certification, report_schema, details_hl, insights, llm_eval, polymarket_alerts
 from .eligibility import eligible, exclusion_reasons, game_identity
 from . import chronology, match_identity, opportunity_forward, opportunity_results
 from .parser import MIN_ODDS, URL, parse, payoff, selection_1x2, settle
@@ -993,6 +993,7 @@ def build(csv_path=None, register=False, now=None, *, as_of=None, register_certi
     brn['entry_points'] = brain.entry_points(signals)
     brn['llm_evaluation'] = llm_eval.page_summary(research, registry, as_of=now)
     return {
+        'schema': {'name': report_schema.SCHEMA_NAME, 'version': report_schema.SCHEMA_VERSION},
         'generated_at_utc': now.isoformat(),
         'messages': len(msgs), 'types': dict(collections.Counter(str(m.get('type')) for m in msgs)),
         'unparsed': len(unparsed), 'unparsed_samples': [m['head'] for m in unparsed[-10:]],
@@ -1020,6 +1021,8 @@ def main():
     report = build(docs / 'bets.csv' if docs.is_dir() else None, register=register)
     out = data_dir() / 'report.json'
     atomic_io.write_json(out, report, indent=1, ensure_ascii=False)
+    for problem in report_schema.problems(report):   # aviso, nunca bloqueia a publicação: o teste do CI é a barreira
+        print('REPORT_SCHEMA_PROBLEM', problem)
     print(json.dumps({k: report[k] for k in ('messages', 'unparsed', 'unique_bets', 'settled_bets', 'audit')}, ensure_ascii=False))
 
 
