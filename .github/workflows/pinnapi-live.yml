@@ -62,7 +62,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mode=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pinnacle-drops.yml/runs?per_page=30" | python3 scripts/pinnacle_dispatch.py || echo none)
+          # o passo de publicação esvazia a pasta de trabalho (checkout --orphan): o script vem do commit desta execução
+          git show "$GITHUB_SHA:scripts/pinnacle_dispatch.py" > "$RUNNER_TEMP/pinnacle_dispatch.py"
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pinnacle-drops.yml/runs?per_page=30" | python3 "$RUNNER_TEMP/pinnacle_dispatch.py" || echo none)
           echo "pinnacle-drops: $mode"
           if [ "$mode" = "full" ] || [ "$mode" = "settle" ]; then
             gh workflow run pinnacle-drops.yml --ref main --repo "$GITHUB_REPOSITORY" -f mode="$mode" || true
