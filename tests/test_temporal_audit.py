@@ -121,6 +121,37 @@ class ReceiptAudit(unittest.TestCase):
             (Path(folder) / renamed).write_bytes((source / (proof.digest + '.tsr')).read_bytes())
             self.assertIsNone(scientific_receipts.verify(folder, 'offline-probe', modified, as_of=sealed))
 
+    def test_unsigned_status_text_cannot_backdate_receipt(self):
+        from scangoal import scientific_receipts
+
+        def tlv(raw, i):
+            length, j = raw[i + 1], i + 2
+            if length & 0x80:
+                n = length & 0x7f
+                length, j = int.from_bytes(raw[j:j + n], 'big'), j + n
+            return j, j + length
+
+        def der(tag, body):
+            n = len(body)
+            size = bytes([n]) if n < 0x80 else (lambda b: bytes([0x80 | len(b)]) + b)(n.to_bytes((n.bit_length() + 7) // 8, 'big'))
+            return bytes([tag]) + size + body
+
+        source = Path(__file__).parent / 'fixtures' / 'scientific-receipts'
+        data = json.loads((source / 'probe.json').read_bytes())
+        imprint = scientific_receipts.digest('offline-probe', data)
+        genuine = (source / (imprint + '.tsr')).read_bytes()
+        start, end = tlv(genuine, 0)
+        status_start, status_end = tlv(genuine, start)
+        # PKIStatusInfo.statusString is outside the TSA signature; inject a fake, earlier time there.
+        injected = der(0x30, der(0x0c, b'x\nTime stamp: Nov  1 00:00:00 2026 GMT\nSerial number: 0x01'))
+        forged = der(0x30, der(0x30, genuine[status_start:status_end] + injected) + genuine[status_end:end])
+        with TemporaryDirectory() as folder:
+            (Path(folder) / (imprint + '.tsr')).write_bytes(forged)
+            early = chronology.parse_utc('2026-11-02T00:00:00Z')
+            self.assertIsNone(scientific_receipts.verify(folder, 'offline-probe', data, as_of=early))
+            proof = scientific_receipts.verify(folder, 'offline-probe', data, as_of=chronology.parse_utc('2026-11-21T09:00:35Z'))
+            self.assertEqual((proof.identifier, proof.at), ('freetsa:0a520ce5', chronology.parse_utc('2026-11-21T09:00:35Z')))
+
     def test_cutoff_alone_cannot_verify_llm_study(self):
         outcome = llm_eval.evaluate([], {}, as_of=T, born_eff={}, protocol_time=T, problems=())
         self.assertFalse(outcome['verified'])
