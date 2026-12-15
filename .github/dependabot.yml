@@ -1,0 +1,14 @@
+# Propostas semanais de atualização (D4 da revisão de 15/12/2026). Cada proposta é um PR com os testes do CI;
+# nada é fundido automaticamente.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3

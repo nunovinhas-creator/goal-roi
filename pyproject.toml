@@ -1,0 +1,13 @@
+# Configuração das ferramentas de qualidade (BP2 da revisão de 15/12/2026). O projeto não é instalado como pacote:
+# as dependências de execução continuam em requirements.txt (versões fixadas).
+
+[tool.ruff]
+target-version = "py311"
+line-length = 160
+extend-exclude = ["data", "docs", "audits"]
+
+[tool.ruff.lint]
+# Barreira do CI: só erros que partem o programa (sintaxe, nomes indefinidos, comparações impossíveis).
+# Os avisos de estilo (F401 importações por usar, F841 variáveis por usar, ...) ficam para uma limpeza à parte,
+# porque algumas importações são usadas por testes que as substituem por nome.
+select = ["E9", "F63", "F7", "F82"]
