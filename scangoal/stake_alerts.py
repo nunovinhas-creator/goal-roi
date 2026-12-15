@@ -103,6 +103,13 @@ def load_log(path):
     """Registo independente e append-only das intenções; não aceitar truncagens."""
     try:
         lines = path.read_text(encoding='utf-8').splitlines()
+    except OSError as exc:
+        raise StakeStateError('stake intent log missing, corrupt or truncated') from exc
+    return load_log_lines(lines)
+
+
+def load_log_lines(lines):
+    try:
         header = json.loads(lines[0])
         if header != {'format': LOG_FORMAT}:
             raise ValueError('invalid header')
@@ -129,12 +136,32 @@ def verify_state(state, intents):
         raise StakeStateError('stake state and intent log disagree')
 
 
+def roll_forward(state, intents, lines):
+    """Estado coerente com o registo, ou StakeStateError.
+
+    persist() grava o registo e só depois o estado. Uma queda entre as duas gravações deixa o registo com exatamente um
+    evento a mais (o último) e bloqueava o canal para sempre. Só esse caso é reparado: o estado tem de ser igual ao
+    registo sem o último evento. O registo é a fonte da deduplicação, por isso avançar o estado nunca reenvia nada.
+    Um registo atrás do estado (truncado) ou qualquer outra diferença continua a falhar."""
+    if state['sent'] == intents and state['sent_total'] == len(intents):
+        return state
+    if len(lines) > 1:
+        try:
+            previous, _ = load_log_lines(lines[:-1])
+        except StakeStateError:
+            previous = None
+        if previous is not None and state['sent'] == previous and state['sent_total'] == len(previous):
+            print('STAKE_STATE_ROLLED_FORWARD')
+            return dict(state, sent=dict(intents), sent_total=len(intents))
+    raise StakeStateError('stake state and intent log disagree')
+
+
 def claimed_items(directory):
     path, log = directory / STATE_NAME, directory / LOG_NAME
     if not path.exists() and not log.exists():
         return set()
-    intents, _ = load_log(log)
-    verify_state(load_state(path), intents)
+    intents, lines = load_log(log)
+    roll_forward(load_state(path), intents, lines)
     return {'item|id:' + key for key in intents}
 
 
@@ -166,9 +193,12 @@ def deliver(signals, now=None, env=None, sender=None, path=None, publisher=None,
 
 def _deliver(candidates, now, env, sender, path, publisher, token, chat, clock):
     log_path = path.with_name(LOG_NAME)
-    state = load_state(path)
     intents, lines = load_log(log_path)
-    verify_state(state, intents)
+    state = load_state(path)
+    rolled = roll_forward(state, intents, lines)
+    if rolled is not state:
+        state = rolled
+        _atomic_json(path, state)
     general = notify.claimed_items(path.parent)
     pending = [m for m in candidates if m['key'] not in intents
                and not notify.item_claimed(m['b'], general)
