@@ -1037,7 +1037,7 @@ def validation(rows, ledger, problems, registry, history_unverified=False):
             'closest': [dict(r['confirmation'], id=r['id']) for r in sorted(sel, key=closeness, reverse=True)[:5]]}
 
 
-PRESENTATION = 'telegram_presentation_v1'
+PRESENTATION = 'telegram_presentation_v2'   # v2 (P5, 15/12/2026): jogos por índice em `games`
 
 
 def game_roi(ordered):
@@ -1071,8 +1071,15 @@ def presentation(rows, watched=()):
                         'prob_above': r.get('prob_above'), 'prob_above_cut': r.get('prob_above_cut'), 'edge': r.get('edge'),
                         'edge_ci': r.get('edge_ci'), 'prospective_games': (r.get('prospective') or {}).get('games'),
                         'born_utc': r.get('born_utc'), 'evidence_level': r.get('evidence_level'), 'confirmation': r.get('confirmation'),
-                        'game_ids': sorted(r['_games']) if r.get('_games') is not None else None}
-    return {'version': PRESENTATION, 'hypotheses': out}
+                        '_games': r.get('_games')}
+    # Os jogos de cada hipótese (≈ 9,6 MB como texto repetido em 15/12/2026) ficam como índices numa lista única `games`.
+    # notify.game_ids_of() reconstrói os nomes; o agrupamento por Jaccard dá o mesmo resultado.
+    games = sorted({g for row in out.values() for g in (row['_games'] or ())})
+    index = {g: i for i, g in enumerate(games)}
+    for row in out.values():
+        ids = row.pop('_games')
+        row['game_idx'] = sorted(index[g] for g in ids) if ids is not None else None
+    return {'version': PRESENTATION, 'games': games, 'hypotheses': out}
 
 
 def build(signals, registry, min_settled, ledger=None, *, history_problems=None, as_of=None, receipt_dir=None,

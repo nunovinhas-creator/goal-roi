@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 SCHEMA_NAME = 'goal-roi/report'
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2   # 2: brain.presentation guarda os jogos por índice (games + game_idx) em vez de game_ids
 
 NUM = (int, float)
 OPT_STR = (str, type(None))
@@ -76,7 +76,7 @@ BRAIN = {
     'walk_forward': (dict, 'Validação walk-forward.', 'dashboard, v6, scripts'),
     'validation': (dict, 'Estado da certificação (registo de seleções, provas).', 'dashboard, v6, notify, certification'),
     'strategy_board': (dict, 'Quadro de estratégias.', 'dashboard, v6, llm'),
-    'presentation': (dict, 'Dados de apresentação por hipótese, incluindo listas de jogos (≈75 % do ficheiro).', 'dashboard, notify'),
+    'presentation': (dict, 'Apresentação por hipótese (estado, certificado, ...). Desde a versão 2, os jogos de cada hipótese são índices `game_idx` na lista única `games` (antes: `game_ids` com os nomes).', 'dashboard, notify'),
     'llm': (list, 'Hipóteses propostas pelo investigador (LLM).', 'dashboard, v6, llm'),
     'llm_total': (int, 'Total de hipóteses do investigador.', 'dashboard, v6'),
     'llm_runs': (int, 'Execuções do investigador.', 'dashboard, v6'),
