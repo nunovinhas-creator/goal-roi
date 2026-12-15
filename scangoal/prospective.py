@@ -16,6 +16,7 @@ from pathlib import Path
 import re
 import sys
 
+from . import atomic_io
 from .store import data_dir
 
 HERE = Path(__file__).resolve().parent
@@ -396,7 +397,7 @@ def summary(entries):
 
 def write_summary(entries):
     path = data_dir() / REPORT_NAME
-    path.write_text(json.dumps(summary(entries), indent=1, sort_keys=True, ensure_ascii=False) + '\n', encoding='utf-8')
+    atomic_io.write_json(path, summary(entries), indent=1, sort_keys=True, ensure_ascii=False)
     return path
 
 
