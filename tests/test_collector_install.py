@@ -143,7 +143,8 @@ class WorkflowInstall(unittest.TestCase):
         self.assertNotIn('secrets.', text)
         self.assertNotIn('pull_request_target', text)
         self.assertIn('  group: carteiras\n', text)
-        self.assertEqual(re.findall(r'git push[^\n]*', text), ['git push -f origin HEAD:refs/heads/carteiras-dados'])
+        self.assertEqual(re.findall(r'git push[^\n]*', text), [])                           # só pela publicação com lease
+        self.assertEqual(re.findall(r'scripts/publish_data_branch\.sh (\S+)', text), ['carteiras-dados'])
 
     def test_pinnapi_live_workflow_is_isolated(self):
         text = (ROOT/'.github/workflows/pinnapi-live.yml').read_text(encoding='utf-8')
@@ -154,7 +155,8 @@ class WorkflowInstall(unittest.TestCase):
         self.assertIn('gh workflow run pinnapi-live.yml --ref main', text)      # cadeia de execuções
         self.assertIn("github.ref == 'refs/heads/main'", text)
         self.assertNotIn('pull_request_target', text)
-        self.assertEqual(re.findall(r'git push[^\n]*', text), ['git push -f origin HEAD:refs/heads/pinnapi-dados'])
+        self.assertEqual(re.findall(r'git push[^\n]*', text), [])                           # só pela publicação com lease
+        self.assertEqual(re.findall(r'scripts/publish_data_branch\.sh (\S+)', text), ['pinnapi-dados'])
 
     def test_pinnapi_probe_is_manual_read_only(self):
         text = (ROOT/'.github/workflows/pinnapi-probe.yml').read_text(encoding='utf-8')
@@ -169,7 +171,8 @@ class WorkflowInstall(unittest.TestCase):
                                                                   'secrets.HIGHLIGHTLY_KEY', 'secrets.CLOUDFLARE_ACCOUNT_ID', 'secrets.MASTER_BRAIN_LLM_API_KEY'])
         self.assertNotIn('pull_request_target', text)
         self.assertIn('  group: pinnacle-drops\n', text)
-        self.assertEqual(re.findall(r'git push[^\n]*', text), ['git push -f origin HEAD:refs/heads/pinnacle-dados'])
+        self.assertEqual(re.findall(r'git push[^\n]*', text), [])                           # só pela publicação com lease
+        self.assertEqual(re.findall(r'scripts/publish_data_branch\.sh (\S+)', text), ['pinnacle-dados'])
 
     def test_dropping_odds_workflow_is_isolated_and_opt_in(self):
         text = (ROOT/'.github/workflows/dropping-odds.yml').read_text(encoding='utf-8')

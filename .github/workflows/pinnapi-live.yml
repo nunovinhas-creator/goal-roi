@@ -22,7 +22,9 @@ jobs:
       - name: Estado anterior
         run: |
           mkdir -p "$RUNNER_TEMP/pinnapi"
+          : > "$RUNNER_TEMP/pinnapi/lease"   # SHA lido agora; a publicação recusa se o ramo mudar entretanto
           if git fetch -q --depth 1 origin pinnapi-dados 2>/dev/null; then
+            git rev-parse FETCH_HEAD > "$RUNNER_TEMP/pinnapi/lease"
             git show FETCH_HEAD:pinnapi_estado.json > "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" || true
             # arquivo append-only dos fechos; se ainda não existe no ramo, não se cria aqui (o script decide)
             git show FETCH_HEAD:closes_archive.jsonl > "$RUNNER_TEMP/pinnapi/closes_archive.jsonl" 2>/dev/null || rm -f "$RUNNER_TEMP/pinnapi/closes_archive.jsonl"
@@ -41,20 +43,13 @@ jobs:
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: python3 -u scripts/pinnapi_live.py --state "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" --out "$RUNNER_TEMP/pinnapi/pinnapi.json" --history "$RUNNER_TEMP/pinnapi/historico.json" --closes "$RUNNER_TEMP/pinnapi/closes_archive.jsonl"
       - name: Publicar no ramo pinnapi-dados
+        env:
+          PUBLISH_NAME: goal-roi-pinnapi
+          PUBLISH_EMAIL: goal-roi-pinnapi@users.noreply.github.com
         run: |
-          set -e
-          cp "$RUNNER_TEMP/pinnapi/pinnapi.json" "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" /tmp/
           touch "$RUNNER_TEMP/pinnapi/closes_archive.jsonl"
-          cp "$RUNNER_TEMP/pinnapi/closes_archive.jsonl" /tmp/
-          git config user.name "goal-roi-pinnapi"
-          git config user.email "goal-roi-pinnapi@users.noreply.github.com"
-          git checkout --orphan pinnapi-dados-tmp
-          git rm -rq --cached .
-          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp /tmp/pinnapi.json /tmp/pinnapi_estado.json /tmp/closes_archive.jsonl .
-          git add pinnapi.json pinnapi_estado.json closes_archive.jsonl
-          git commit -qm "pinnapi: $(date -u +%FT%TZ)"
-          git push -f origin HEAD:refs/heads/pinnapi-dados
+          scripts/publish_data_branch.sh pinnapi-dados "$RUNNER_TEMP/pinnapi/lease" "pinnapi: $(date -u +%FT%TZ)" \
+            "$RUNNER_TEMP/pinnapi/pinnapi.json" "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" "$RUNNER_TEMP/pinnapi/closes_archive.jsonl"
       # Histórico completo (OddsPapi) se não correu há mais de 11 h; senão, liquidação de hora a hora (~1 min).
       # scripts/pinnacle_dispatch.py nunca pede com outra execução à espera (o GitHub cancelaria a que estava à espera).
       - name: Histórico Pinnacle e liquidação de hora a hora
@@ -62,7 +57,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # o passo de publicação esvazia a pasta de trabalho (checkout --orphan): o script vem do commit desta execução
+          # o script vem do commit desta execução (a publicação já não mexe na pasta de trabalho, mas fica explícito)
           git show "$GITHUB_SHA:scripts/pinnacle_dispatch.py" > "$RUNNER_TEMP/pinnacle_dispatch.py"
           mode=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pinnacle-drops.yml/runs?per_page=30" | python3 "$RUNNER_TEMP/pinnacle_dispatch.py" || echo none)
           echo "pinnacle-drops: $mode"
