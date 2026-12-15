@@ -221,6 +221,9 @@ def main():
     elif all(os.environ.get(k, '').strip() for k in ('TG_API_ID', 'TG_API_HASH', 'TG_SESSION', 'TG_SCANGOAL')):
         from . import brain
         brain.MEMORY = True        # P10: o relatório é refeito várias vezes neste processo; resultados iguais byte a byte
+        memory = os.environ.get('GOAL_ROI_BRAIN_MEMORY', '').strip()
+        if memory:
+            brain.load_memory(memory)
         try:
             if left is None:       # sem hora de início: exatamente como antes
                 run = watch()
@@ -230,6 +233,11 @@ def main():
         except (Exception, asyncio.CancelledError) as exc:
             print('WATCH_FAILED', *error_fields(exc))
             code = FAILED_EXIT
+        if memory:
+            try:
+                brain.save_memory(memory)
+            except OSError as exc:
+                print('BRAIN_MEMORY_NOT_SAVED', type(exc).__name__)
     else:
         print('WATCH_NOT_CONFIGURED')
     time.sleep(max(0.0, total - (time.monotonic() - start)))   # a cadência fica igual, com ou sem leituras, dentro do prazo

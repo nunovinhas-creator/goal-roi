@@ -1018,7 +1018,16 @@ def main():
     # Plano de 30/11/2026 (auditoria): o gerador de hipóteses do cérebro pode ficar congelado. Com
     # GOAL_ROI_BRAIN_GENERATOR=off não entram hipóteses novas; as existentes continuam a ser avaliadas.
     register = os.environ.get('GOAL_ROI_BRAIN_GENERATOR', 'on') != 'off'
+    memory = os.environ.get('GOAL_ROI_BRAIN_MEMORY', '').strip()   # P10: memória do cérebro entre execuções (opcional)
+    if memory:
+        brain.MEMORY = True
+        brain.load_memory(memory)
     report = build(docs / 'bets.csv' if docs.is_dir() else None, register=register)
+    if memory:
+        try:
+            brain.save_memory(memory)
+        except OSError as exc:   # a memória é só aceleração: nunca impede o relatório
+            print('BRAIN_MEMORY_NOT_SAVED', type(exc).__name__)
     out = data_dir() / 'report.json'
     atomic_io.write_json(out, report, indent=1, ensure_ascii=False)
     for problem in report_schema.problems(report):   # aviso, nunca bloqueia a publicação: o teste do CI é a barreira
