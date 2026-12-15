@@ -79,7 +79,17 @@ def signal_seen(b):
 
     Contraditório: carimbo mais de OBSERVATION_MARGIN_MIN antes da própria mensagem (a leitura não pode preceder o envio).
     """
-    seen, sent = parse_utc(b.get('signal_seen_utc')), signal_time(b)
+    seen, sent = b.get('signal_seen_utc'), b.get('date_utc')
+    try:
+        return _signal_seen(seen, sent)
+    except TypeError:                     # valor não hashable (nunca nos dados reais): sem cache
+        return _signal_seen.__wrapped__(seen, sent)
+
+
+@lru_cache(maxsize=262144)
+def _signal_seen(seen_value, sent_value):
+    """Função pura dos dois carimbos; chamada dezenas de milhões de vezes por relatório (P1, 15/12/2026)."""
+    seen, sent = parse_utc(seen_value), _loose_utc(sent_value)
     if seen is None or sent is None or seen < sent - timedelta(minutes=OBSERVATION_MARGIN_MIN):
         return None
     return max(seen, sent)

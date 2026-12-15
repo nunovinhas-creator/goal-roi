@@ -726,6 +726,24 @@ def evaluate(signals, registry, min_settled, *, exploratory=False, selected=None
     ativada ou registo inválido: nenhuma certificação, nenhuma forte/confirmada (fail-closed). legacy: ids legados (nunca
     certificáveis). A avaliação exploratória nunca certifica.
     """
+    core = evaluate_core(signals, registry, exploratory=exploratory, as_of=as_of)
+    return evaluate_finish(core, min_settled, selected=selected, legacy=legacy, as_of=as_of,
+                           receipt_dir=receipt_dir, archive_commitments=archive_commitments)
+
+
+class EvaluationCore:
+    """A parte de evaluate() que não depende da certificação (resumos e passos jogo a jogo de cada hipótese).
+
+    P1 da revisão de 15/12/2026: brain.build avaliava as mesmas hipóteses outra vez, só para retirar a certificação quando
+    a prova tinha falhas. O núcleo calcula-se uma vez; evaluate_finish() corre sobre cópias das linhas."""
+    __slots__ = ('rows', 'matched', 'born_of', 'ordered', 'matches', 'steps', 'registry', 'exploratory')
+
+    def __init__(self, **kw):
+        for k in self.__slots__:
+            setattr(self, k, kw[k])
+
+
+def evaluate_core(signals, registry, *, exploratory=False, as_of=None):
     if as_of is not None:
         signals = chronology.as_of_view(signals, as_of)
         registry = chronology.registry_at(registry, as_of)
@@ -778,6 +796,21 @@ def evaluate(signals, registry, min_settled, *, exploratory=False, selected=None
             row['evidence_level'] = ('não verificável' if born is None else 'prospetiva' if (row['prospective'] or {}).get('games', 0) >= PROSPECTIVE_MIN else 'exploratória')
             row['_game_roi'] = game_roi_values   # só apresentação (PR 5); retirado antes de publicar
         rows.append(row)
+    steps, experimental_of = {}, {r['id']: r['experimental'] for r in rows}
+    for hid in matched:
+        born = born_of[hid]
+        if born is None or experimental_of[hid]:   # os perfis experimentais não entram nos estados operacionais (fail-closed)
+            continue
+        steps[hid] = game_steps(matched[hid], born, prospective_from=born, ordered=ordered[hid])
+    return EvaluationCore(rows=rows, matched=matched, born_of=born_of, ordered=ordered, matches=matches, steps=steps,
+                          registry=registry, exploratory=exploratory)
+
+
+def evaluate_finish(core, min_settled, *, selected=None, legacy=(), as_of=None, receipt_dir=None, archive_commitments=False):
+    """Certificação, estados e campos finais sobre cópias das linhas do núcleo (o núcleo fica intacto para reutilizar)."""
+    exploratory, registry, matched, born_of = core.exploratory, core.registry, core.matched, core.born_of
+    ordered, matches = core.ordered, core.matches
+    rows = [dict(r) for r in core.rows]
     tested = len(matched)
     by_id = {r['id']: r for r in rows}
     # Certificação: só seleções REGISTADAS em tempo real (rank, α e início fixos), só hipóteses certificáveis.
@@ -797,11 +830,7 @@ def evaluate(signals, registry, min_settled, *, exploratory=False, selected=None
     for hid in legacy:
         if hid in by_id and not exploratory:
             by_id[hid]['certification'] = 'legado: não certificável'
-    for hid in matched:
-        born = born_of[hid]
-        if born is None or by_id[hid]['experimental']:  # os perfis experimentais não entram nos estados operacionais: nunca toma decisões (fail-closed)
-            continue
-        steps = game_steps(matched[hid], born, prospective_from=born, ordered=ordered[hid])
+    for hid, steps in core.steps.items():   # os perfis experimentais e sem registo não têm passos: nunca tomam decisões
         r = by_id[hid]
         r['status'], r['pending_status'], r['status_changes'] = stable_status(steps, None, min_settled, certified_from=certified_at.get(hid))
     for r in rows:
@@ -1072,13 +1101,14 @@ def build(signals, registry, min_settled, ledger=None, *, history_problems=None,
         ledger, selected, problems, receipts = certification.witnessed_selections(ledger, registry, receipt_dir, as_of)
     history_unverified = any('receipt' in problem for problem in problems)
     legacy = {x.get('id') for x in (ledger or {}).get('legacy') or [] if isinstance(x, dict)} if not problems else set()
-    rows, tested, _ = evaluate(signals, registry, min_settled, selected=selected, legacy=legacy, as_of=as_of,
-                               receipt_dir=receipt_dir, archive_commitments=archive_commitments and not problems)
+    core = evaluate_core(signals, registry, as_of=as_of)
+    rows, tested, _ = evaluate_finish(core, min_settled, selected=selected, legacy=legacy, as_of=as_of,
+                                      receipt_dir=receipt_dir, archive_commitments=archive_commitments and not problems)
     gaps = [p for r in rows for p in (r.get('confirmation') or {}).get('proof_problems', [])]
     if gaps:
         problems = gaps
         history_unverified = True
-        rows, tested, _ = evaluate(signals, registry, min_settled, as_of=as_of)
+        rows, tested, _ = evaluate_finish(core, min_settled, as_of=as_of)   # o mesmo núcleo, sem certificação
     fams = {}
     for b in signals:
         if b['w'] is not None and b['w'] != 0 and b['odds']:
