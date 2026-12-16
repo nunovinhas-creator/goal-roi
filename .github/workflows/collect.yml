@@ -51,7 +51,7 @@ jobs:
       # P10: memória do cérebro entre execuções (só aceleração). JSON com a versão do código: qualquer alteração a scangoal/
       # invalida-a; ficheiro em falta, estragado ou de outra versão é ignorado e tudo é calculado de raiz.
       - name: Brain memory from the previous collection
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0 (= tag v4, 2026-12-15)
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0 (= tag v4, 2026-12-15)
         with:
           path: ${{ runner.temp }}/brain-memory.json.gz
           key: brain-memory-${{ github.run_id }}-${{ github.run_attempt }}
@@ -131,6 +131,19 @@ jobs:
         run: python -m scangoal.report > /dev/null && cp data/report.json docs/report.json
       # B4: append-only prospective ledger of future eligible signals and independent outcomes. Never blocks the
       # collection, never sends notices, reads no new source. Reversal: remove this step (the ledger is kept as evidence).
+      # Guardada logo aqui, e não só no fim do job: a recolha seguinte é lançada antes de esta acabar e, de outro modo,
+      # encontrava a memória de duas recolhas atrás (16/12/2026). A memória é só aceleração: uma falha não para a recolha.
+      - name: Fingerprint of the brain memory after the report
+        id: memory_after_report
+        if: ${{ !cancelled() }}
+        run: echo "sha=$(sha256sum "$RUNNER_TEMP/brain-memory.json.gz" 2>/dev/null | cut -c1-64)" >> "$GITHUB_OUTPUT"
+      - name: Save the brain memory after the report
+        if: ${{ !cancelled() && steps.memory_after_report.outputs.sha != '' }}
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0 (= tag v4, 2026-12-15)
+        with:
+          path: ${{ runner.temp }}/brain-memory.json.gz
+          key: brain-memory-${{ github.run_id }}-${{ github.run_attempt }}-report
       - name: Prospective ledger (append-only)
         if: ${{ !cancelled() }}
         continue-on-error: true
@@ -165,6 +178,20 @@ jobs:
           NOTIFY_DURABLE: git
           GOAL_ROI_BRAIN_MEMORY: ${{ runner.temp }}/brain-memory.json.gz
         run: timeout --signal=TERM --kill-after=10s 540s python -u -m scangoal.watch
+      # Só se as leituras rápidas refizeram o relatório e a memória mudou (senão seria uma cópia igual de ~27 MB).
+      - name: Did the fast reads change the brain memory
+        id: memory_after_watch
+        if: ${{ !cancelled() }}
+        run: |
+          now=$(sha256sum "$RUNNER_TEMP/brain-memory.json.gz" 2>/dev/null | cut -c1-64)
+          if [ -n "$now" ] && [ "$now" != '${{ steps.memory_after_report.outputs.sha }}' ]; then echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
+      - name: Save the brain memory after the fast reads
+        if: ${{ !cancelled() && steps.memory_after_watch.outputs.changed == 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0 (= tag v4, 2026-12-15)
+        with:
+          path: ${{ runner.temp }}/brain-memory.json.gz
+          key: brain-memory-${{ github.run_id }}-${{ github.run_attempt }}-watch
       - name: Stop the Polymarket shadow observer and add its observations (inactive by default)
         if: ${{ !cancelled() && steps.fast.outcome != 'skipped' && vars.GOAL_ROI_POLYMARKET_SHADOW == 'on' }}
         continue-on-error: true
