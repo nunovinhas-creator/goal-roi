@@ -22,7 +22,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 os.chdir(ROOT)
-from scangoal import brain, insights, notify, report  # noqa: E402
+from scangoal import brain, notify, report  # noqa: E402
 from scangoal.eligibility import bet_identity, game_identity  # noqa: E402
 
 BASE = '13ae250ccc4f14bf8a5bfa18844e68be0d6d5bc4'      # main after PR1 + first production cycles (branch point)

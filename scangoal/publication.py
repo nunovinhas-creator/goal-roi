@@ -8,10 +8,8 @@ Safety argument for abandoning a transaction: delivery intents never travel only
 again and post-send outcomes. Losing those outcomes turns an open intent into `uncertain`, which is never resent."""
 
 import argparse
-import base64
 import contextlib
 import fcntl
-import hashlib
 import json
 import os
 import re

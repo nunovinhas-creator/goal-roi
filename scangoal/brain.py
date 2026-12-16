@@ -36,7 +36,7 @@ from datetime import datetime, timedelta, timezone
 from . import (certification, chronology, freshness, insights, match_identity, opportunity_results, scientific_commitments,
                strategy_board)
 from .parser import competition_kind
-from .eligibility import bet_identity, eligible, exclusion_reasons, game_identity
+from .eligibility import eligible, exclusion_reasons, game_identity
 
 MIN_SUPPORT = 8          # sinais com a combinação para a hipótese ser registada
 MAX_CONDITIONS = 3       # o gerador combina até 3 características; o registo não tem limite de tamanho

@@ -2,7 +2,6 @@
 from contextlib import redirect_stdout
 from datetime import datetime, timedelta, timezone
 from io import StringIO
-import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory

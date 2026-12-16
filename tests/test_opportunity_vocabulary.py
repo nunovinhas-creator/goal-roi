@@ -5,7 +5,7 @@ Os testes não leem a rede, não acedem a Telegram e não alteram o registo da p
 import json
 import unittest
 
-from scangoal import brain, insights, llm
+from scangoal import brain, llm
 
 
 def polymarket(selection="Over 2.5", *, market="Asian Total", phase="pre"):

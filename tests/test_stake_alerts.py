@@ -140,7 +140,6 @@ class StakeAlerts(unittest.TestCase):
         source = sig()
         all_conditions = {n: set(conds) for n, (_, conds) in stake_alerts.LINES.items()}
         from itertools import combinations
-        union = set().union(*all_conditions.values())
         for size in range(4):
             for included in combinations((1, 6, 9), size):
                 active = set().union(*(all_conditions[n] for n in included))

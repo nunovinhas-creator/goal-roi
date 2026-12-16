@@ -15,7 +15,6 @@ Só conta o estado "Finished" (90 minutos). Segredo HIGHLIGHTLY_KEY (só no cabe
 import datetime as dt
 import json
 import re
-import time
 import urllib.error
 import urllib.parse
 import urllib.request

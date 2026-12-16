@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 
-from pr5_fixtures import body, changes, evening, present
+from pr5_fixtures import changes, evening, present
 from scangoal import brain, certification, chronology, insights, notify, store
 
 UTC = timezone.utc

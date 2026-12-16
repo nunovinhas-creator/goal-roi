@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 from datetime import datetime, timedelta
 
-from pr5_fixtures import body, changes, evening, present
+from pr5_fixtures import changes, evening, present
 from scangoal import notify
 import test_scangoal as fixtures
 

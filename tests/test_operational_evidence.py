@@ -4,7 +4,6 @@ import json
 import subprocess
 import unittest
 from datetime import datetime
-from pathlib import Path
 
 from scangoal import insights, notify, report
 import test_scangoal as fixtures

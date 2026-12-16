@@ -9,7 +9,6 @@ Chaves (uma por seleção):
                                                o cérebro usa a odd justa calculada a partir do 1X2 / golos por equipa)
 Linhas .25/.75 são divididas em duas meias apostas. Só tempo regulamentar.
 """
-import datetime as dt
 
 import pinnacle_drops as pd
 

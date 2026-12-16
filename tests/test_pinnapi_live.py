@@ -4,7 +4,6 @@ import io
 import json
 import sys
 import unittest
-import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]

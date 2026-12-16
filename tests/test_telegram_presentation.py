@@ -1671,7 +1671,7 @@ class P2R_ResetStateWithoutLog(unittest.TestCase):
         self.assertEqual(d.state(), {})
 
     def test_cli_reports_and_keeps_the_collection_running(self):
-        d = Data(self, {}, self.real_report())
+        Data(self, {}, self.real_report())
         with patch.dict(os.environ, ENV), patch.object(notify, 'send', side_effect=AssertionError('sent')) as real, \
                 patch.object(notify.sys, 'argv', ['notify']), redirect_stdout(io.StringIO()) as out:
             with self.assertRaises(SystemExit) as code:

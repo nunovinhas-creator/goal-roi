@@ -5,7 +5,7 @@ depois de a intenção estar publicada, imediatamente antes de contactar o Teleg
 Tudo offline, com relógio controlado; o remetente é injetado (nenhum Telegram real). Os testes com git usam repositórios
 locais (um repositório bare faz de GitHub).
 """
-import copy, io, json, os, shutil, unittest
+import copy, io, json, shutil, unittest
 from contextlib import redirect_stdout
 from datetime import timedelta
 from unittest.mock import patch

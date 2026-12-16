@@ -1,5 +1,4 @@
 """Offline tests for scripts/pr3_cutover.py on synthetic git repositories (no real data, network or sender)."""
-import copy
 import importlib.util
 import io
 import json
@@ -16,7 +15,7 @@ from unittest.mock import patch
 
 from datetime import timedelta
 
-from pr5_fixtures import body, changes, evening, present
+from pr5_fixtures import changes, evening, present
 from scangoal import brain, notify
 
 ROOT = Path(__file__).resolve().parents[1]
