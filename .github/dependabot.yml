@@ -1,5 +1,7 @@
 # Propostas semanais de atualização (D4 da revisão de 15/12/2026). Cada proposta é um PR com os testes do CI;
-# nada é fundido automaticamente.
+# nada é fundido automaticamente. Versões principais (ex.: checkout 4 -> 7) ficam fora: as ações e as dependências estão
+# fixadas e testadas (tests/test_collector_install.py) e uma subida principal faz-se com revisão própria. Os alertas de
+# segurança do GitHub (Dependabot security updates) não são afetados por esta regra.
 version: 2
 updates:
   - package-ecosystem: pip
@@ -7,8 +9,14 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
