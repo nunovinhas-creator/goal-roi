@@ -3,12 +3,12 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-16T14:37:26.479919+00:00",
- "messages": 16903,
+ "generated_at_utc": "2026-12-16T14:42:07.439568+00:00",
+ "messages": 16904,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
-  "BETFAIR": 4522,
+  "BETFAIR": 4523,
   "STAKE_LOAD": 2939,
   "OPEN_GAME": 1023,
   "TOTALS_FORM": 386,
@@ -19,9 +19,8 @@
   "None": 4615,
   "TOTALS_FORM_NO_ODDS": 465
  },
- "unparsed": 7545,
+ "unparsed": 7546,
  "unparsed_samples": [
-  "📉 Odds drop",
   "📉 Odds drop",
   "📉 Odds drop: Lyon Women",
   "📉 Odds drop: Tanta",
@@ -30,6 +29,7 @@
   "💷💷 🟨 Betfair ×2 · LIVE",
   "💷 🟨 Betfair · LIVE",
   "💷💷 🟨 Betfair ×2 · LIVE",
+  "💷 🟨 Betfair · LIVE",
   "💷 🟨 Betfair · LIVE"
  ],
  "excluded_first_seen_with_result": 224,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 23407,
+  "versions": 23409,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-16T14:37:16.325377+00:00",
+  "last_collected_at_utc": "2026-12-16T14:42:07.184898+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 626,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 18,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-16T14:37:16.325377+00:00",
+  "collector_last_run_utc": "2026-12-16T14:42:07.184898+00:00",
   "name_review": [
    {
     "bot": [
@@ -491,11 +491,11 @@
   "stake_original_seen": 2213,
   "stake_no_score_after_kickoff": 361,
   "stake_sent_45_after_kickoff": 711,
-  "goal_lists": 3242,
-  "goal_lists_consistent": 1237
+  "goal_lists": 3243,
+  "goal_lists_consistent": 1238
  },
  "unique_bets": 5528,
- "settled_bets": 4269,
+ "settled_bets": 4271,
  "unsettled_market": 952,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
  "min_settled": 300,
@@ -738,37 +738,36 @@
   },
   "BETFAIR/pre/mkt>=10K": {
    "bets": 476,
-   "settled": 423,
-   "matches": 388,
+   "settled": 424,
+   "matches": 389,
    "wins": 196,
    "pushes": 0,
-   "units": -23.14,
+   "units": -24.14,
    "avg_odds": 2.207,
    "roi": {
     "odd-0%": {
-     "roi": -0.0547,
+     "roi": -0.0569,
      "ci95": [
-      -0.1519,
-      0.0425
+      -0.154,
+      0.0401
      ]
     },
     "odd-2%": {
-     "roi": -0.0736,
+     "roi": -0.0758,
      "ci95": [
-      -0.1689,
-      0.0216
+      -0.1709,
+      0.0193
      ]
     },
     "odd-5%": {
-     "roi": -0.102,
+     "roi": -0.1041,
      "ci95": [
-      -0.1943,
-      -0.0096
+      -0.1963,
+      -0.0119
      ]
     }
    },
    "cumulative": [
-    -1.45,
     -2.45,
     -1.92,
     -1.11,
@@ -1167,44 +1166,44 @@
     -22.0,
     -21.14,
     -22.14,
-    -23.14
+    -23.14,
+    -24.14
    ],
    "conclusive": true,
    "note": "ok"
   },
   "OPEN_GAME": {
    "bets": 961,
-   "settled": 940,
-   "matches": 940,
+   "settled": 941,
+   "matches": 941,
    "wins": 396,
-   "pushes": 250,
+   "pushes": 251,
    "units": -20.02,
    "avg_odds": 1.739,
    "roi": {
     "odd-0%": {
      "roi": -0.0213,
      "ci95": [
-      -0.0681,
+      -0.068,
       0.0255
      ]
     },
     "odd-2%": {
      "roi": -0.0352,
      "ci95": [
-      -0.0811,
+      -0.081,
       0.0106
      ]
     },
     "odd-5%": {
-     "roi": -0.0562,
+     "roi": -0.0561,
      "ci95": [
-      -0.1007,
-      -0.0117
+      -0.1006,
+      -0.0116
      ]
     }
    },
    "cumulative": [
-    7.83,
     6.83,
     6.83,
     7.54,
@@ -1603,6 +1602,7 @@
     -18.02,
     -19.02,
     -19.02,
+    -20.02,
     -20.02
    ],
    "conclusive": true,
@@ -3682,40 +3682,40 @@
   },
   "BETFAIR/pre": {
    "signals": 616,
-   "with_result": 517,
+   "with_result": 518,
    "hits": 235,
-   "misses": 282,
+   "misses": 283,
    "pushes": 0,
    "eff_hits": 235.0,
-   "eff_misses": 282.0,
+   "eff_misses": 283.0,
    "vote_hits": 224.5,
-   "vote_misses": 256.5,
+   "vote_misses": 257.5,
    "vote_break_even": 0.4883,
-   "games": 481,
+   "games": 482,
    "no_source": 86,
    "unsettleable": 0,
-   "hit_rate": 0.4545,
+   "hit_rate": 0.4537,
    "ci95": [
-    0.4121,
-    0.4976
+    0.4113,
+    0.4967
    ],
    "avg_odds": 2.225,
-   "break_even": 0.4804,
+   "break_even": 0.4803,
    "baseline": false,
-   "roi_announced_odds": -0.0796,
+   "roi_announced_odds": -0.0814,
    "seen_late": 7,
    "by_bot_mark": 0,
-   "per_day": 14.7,
+   "per_day": 14.8,
    "days_to_hint": 0,
    "days_to_conclusion": 0,
-   "prudent_rate": 0.4672,
-   "prob_above": 0.174,
-   "edge": -0.0211,
+   "prudent_rate": 0.4662,
+   "prob_above": 0.1632,
+   "edge": -0.0221,
    "edge_ci": [
-    -0.0581,
-    0.016
+    -0.059,
+    0.015
    ],
-   "prob_above_cut": 0.0838
+   "prob_above_cut": 0.0773
   },
   "GOAL_BREWING": {
    "signals": 182,
@@ -3756,10 +3756,10 @@
   },
   "OPEN_GAME": {
    "signals": 1022,
-   "with_result": 960,
+   "with_result": 961,
    "hits": 405,
    "misses": 297,
-   "pushes": 258,
+   "pushes": 259,
    "eff_hits": 391.0,
    "eff_misses": 295.5,
    "vote_hits": 391.0,
@@ -4024,22 +4024,22 @@
    },
    {
     "type": "BETFAIR/pre",
-    "n": 517,
+    "n": 518,
     "needed": 80,
     "state": "estável",
     "before": {
-     "n": 477,
-     "hit_rate": 0.4528,
-     "break_even": 0.4775,
-     "roi": -0.0766
+     "n": 478,
+     "hit_rate": 0.4519,
+     "break_even": 0.4776,
+     "roi": -0.0786
     },
     "recent": {
      "n": 40,
      "hit_rate": 0.475,
-     "break_even": 0.515,
+     "break_even": 0.5135,
      "roi": -0.1147
     },
-    "z": -0.19
+    "z": -0.16
    },
    {
     "type": "OPEN_GAME",
@@ -4159,7 +4159,7 @@
    }
   ],
   "next_goal": {
-   "n": 661,
+   "n": 662,
    "median_min": 14
   },
   "segments": [
@@ -4623,33 +4623,6 @@
     "value": "odd 2,00 a 3,00"
    },
    {
-    "n": 220,
-    "signals": 360,
-    "hits": 97,
-    "misses": 123,
-    "hit_rate": 0.4409,
-    "ci95": [
-     0.3769,
-     0.507
-    ],
-    "break_even": 0.4259,
-    "roi": 0.0156,
-    "games": 212,
-    "bets": 220,
-    "unidentified": 0,
-    "prudent_rate": 0.4472,
-    "prob_above": 0.7099,
-    "edge": 0.0186,
-    "edge_ci": [
-     -0.0359,
-     0.0736
-    ],
-    "prob_above_cut": 0.6141,
-    "family": "Betfair",
-    "dimension": "Reforço",
-    "value": "sem reforço"
-   },
-   {
     "n": 12,
     "signals": 12,
     "hits": 8,
@@ -4704,28 +4677,55 @@
     "value": "antes do início"
    },
    {
-    "n": 223,
+    "n": 221,
+    "signals": 360,
+    "hits": 97,
+    "misses": 124,
+    "hit_rate": 0.4389,
+    "ci95": [
+     0.3751,
+     0.5048
+    ],
+    "break_even": 0.426,
+    "roi": 0.011,
+    "games": 213,
+    "bets": 221,
+    "unidentified": 0,
+    "prudent_rate": 0.4452,
+    "prob_above": 0.6881,
+    "edge": 0.0165,
+    "edge_ci": [
+     -0.0379,
+     0.0714
+    ],
+    "prob_above_cut": 0.5897,
+    "family": "Betfair",
+    "dimension": "Reforço",
+    "value": "sem reforço"
+   },
+   {
+    "n": 224,
     "signals": 271,
     "hits": 110,
-    "misses": 113,
-    "hit_rate": 0.4933,
+    "misses": 114,
+    "hit_rate": 0.4911,
     "ci95": [
-     0.4283,
-     0.5584
+     0.4263,
+     0.5561
     ],
-    "break_even": 0.4782,
-    "roi": 0.0006,
-    "games": 212,
-    "bets": 223,
+    "break_even": 0.4781,
+    "roi": -0.0039,
+    "games": 213,
+    "bets": 224,
     "unidentified": 0,
-    "prudent_rate": 0.4992,
-    "prob_above": 0.6825,
-    "edge": 0.0159,
+    "prudent_rate": 0.497,
+    "prob_above": 0.6601,
+    "edge": 0.0138,
     "edge_ci": [
-     -0.0391,
-     0.071
+     -0.0411,
+     0.0688
     ],
-    "prob_above_cut": 0.5718,
+    "prob_above_cut": 0.5471,
     "family": "Betfair",
     "dimension": "Antecedência",
     "value": "60 min ou menos"
@@ -5190,28 +5190,28 @@
     "value": "jogo com um só tipo de sinal"
    },
    {
-    "n": 459,
+    "n": 460,
     "signals": 561,
     "hits": 209,
-    "misses": 250,
-    "hit_rate": 0.4553,
+    "misses": 251,
+    "hit_rate": 0.4543,
     "ci95": [
-     0.4103,
-     0.5011
+     0.4094,
+     0.5
     ],
-    "break_even": 0.4675,
-    "roi": -0.0369,
-    "games": 422,
-    "bets": 459,
+    "break_even": 0.4674,
+    "roi": -0.039,
+    "games": 423,
+    "bets": 460,
     "unidentified": 0,
-    "prudent_rate": 0.4694,
-    "prob_above": 0.383,
-    "edge": -0.0071,
+    "prudent_rate": 0.4683,
+    "prob_above": 0.3665,
+    "edge": -0.0081,
     "edge_ci": [
-     -0.0465,
-     0.0324
+     -0.0475,
+     0.0313
     ],
-    "prob_above_cut": 0.2414,
+    "prob_above_cut": 0.228,
     "family": "Betfair",
     "dimension": "Tamanho do mercado",
     "value": "10 mil $ ou mais"
@@ -5409,28 +5409,28 @@
     "band": "odd 1,50 a 2,00"
    },
    {
-    "n": 1100,
+    "n": 1101,
     "signals": 1542,
     "hits": 482,
-    "misses": 618,
-    "hit_rate": 0.4371,
+    "misses": 619,
+    "hit_rate": 0.4367,
     "ci95": [
-     0.4079,
-     0.4667
+     0.4075,
+     0.4662
     ],
     "break_even": 0.4455,
-    "roi": -0.0243,
-    "games": 652,
-    "bets": 1089,
+    "roi": -0.0252,
+    "games": 653,
+    "bets": 1090,
     "unidentified": 0,
-    "prudent_rate": 0.4305,
-    "prob_above": 0.1974,
-    "edge": -0.0164,
+    "prudent_rate": 0.4298,
+    "prob_above": 0.1878,
+    "edge": -0.0171,
     "edge_ci": [
-     -0.0481,
-     0.0155
+     -0.0487,
+     0.0148
     ],
-    "prob_above_cut": 0.0935,
+    "prob_above_cut": 0.0877,
     "band": "odd 2,00 a 3,00"
    },
    {
@@ -5460,17 +5460,17 @@
    }
   ],
   "luck": {
-   "n": 4269,
-   "units": -122.53,
-   "luck_sd": 74.35,
-   "z": -1.65,
-   "max_drawdown": 147.11,
+   "n": 4271,
+   "units": -123.53,
+   "luck_sd": 74.37,
+   "z": -1.66,
+   "max_drawdown": 148.11,
    "longest_losing_run": 12
   },
   "narrative": [
    "O tipo de sinal com melhor evidência é dinheiro na Betfair durante o jogo: acertou 14 em 41, precisa de 28 %, e a probabilidade de estar acima do mínimo é 77 %.",
    "O mais fraco é aposta grande na Stake: 629 em 1275, precisa de 52 %, probabilidade de estar acima do mínimo 5 %.",
-   "Saldo de -122,53 unidades em 4269 apostas, dentro do que a sorte explica (a oscilação normal nesta amostra é de cerca de ±148,7 unidades).",
+   "Saldo de -123,53 unidades em 4271 apostas, dentro do que a sorte explica (a oscilação normal nesta amostra é de cerca de ±148,7 unidades).",
    "Antes do jogo, a odd desceu depois do sinal em 151 de 361 apostas Betfair com reforço: o mercado não tem acompanhado o sinal.",
    "Forma de golos, outros sinais no mesmo jogo = jogo com um só tipo de sinal: 441 em 612 (70 % contra 61 % necessários). Indício positivo.",
    "Forma de golos, parte do jogo = 1.ª parte: 228 em 275 (83 % contra 64 % necessários). Indício positivo.",
@@ -8731,7 +8731,7 @@
     "contraditório": 0,
     "evitar": 5
    },
-   "generated_utc": "2026-12-16T14:37:26+00:00",
+   "generated_utc": "2026-12-16T14:42:07+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -396138,12 +396138,12 @@
     "phase": "pre",
     "level": 1,
     "signals": 603,
-    "n": 510,
+    "n": 511,
     "hits": 230,
-    "hit_rate": 0.451,
-    "break_even": 0.4793,
-    "roi": -0.0846,
-    "prob_above": 0.1482
+    "hit_rate": 0.4501,
+    "break_even": 0.4792,
+    "roi": -0.0864,
+    "prob_above": 0.1391
    },
    {
     "phase": "pre",
@@ -396257,12 +396257,12 @@
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
   "total_bets": 5528,
-  "settled_bets": 4269,
+  "settled_bets": 4271,
   "committed_games": 2324,
   "bets_with_fixture": 5510,
   "max_units_per_game": 35,
   "games_with_multiple_units": 818,
-  "timed_settlements": 4261,
+  "timed_settlements": 4263,
   "payoff_revisions": 0,
   "priced_at_execution": null,
   "known_costs": null,
@@ -434895,8 +434895,8 @@
    },
    {
     "d": "2026-12-16T12:36:18.741129+00:00",
-    "z": null,
-    "w": null,
+    "z": "2026-12-16T14:42:07.184898+00:00",
+    "w": -1.0,
     "o": 2.2,
     "t": "BETFAIR/pre"
    },
@@ -434937,8 +434937,8 @@
    },
    {
     "d": "2026-12-16T13:59:01.935753+00:00",
-    "z": null,
-    "w": null,
+    "z": "2026-12-16T14:42:07.184898+00:00",
+    "w": 0.0,
     "o": 1.76,
     "t": "OPEN_GAME"
    },
@@ -434999,27 +434999,27 @@
    },
    "BETFAIR/pre": {
     "signals": 603,
-    "with_result": 510,
+    "with_result": 511,
     "hits": 230,
-    "misses": 280,
+    "misses": 281,
     "pushes": 0,
     "eff_hits": 230.0,
-    "eff_misses": 280.0,
+    "eff_misses": 281.0,
     "vote_hits": 219.5,
-    "vote_misses": 254.5,
-    "vote_break_even": 0.4873,
-    "games": 474,
+    "vote_misses": 255.5,
+    "vote_break_even": 0.4872,
+    "games": 475,
     "no_source": 80,
     "unsettleable": 0,
-    "hit_rate": 0.451,
+    "hit_rate": 0.4501,
     "ci95": [
-     0.4083,
-     0.4944
+     0.4075,
+     0.4934
     ],
     "avg_odds": 2.23,
-    "break_even": 0.4793,
+    "break_even": 0.4792,
     "baseline": false,
-    "roi_announced_odds": -0.0846,
+    "roi_announced_odds": -0.0864,
     "seen_late": 0,
     "by_bot_mark": 0,
     "per_day": 14.6,
@@ -435028,10 +435028,10 @@
    },
    "OPEN_GAME": {
     "signals": 952,
-    "with_result": 940,
+    "with_result": 941,
     "hits": 396,
     "misses": 294,
-    "pushes": 250,
+    "pushes": 251,
     "eff_hits": 383.0,
     "eff_misses": 292.5,
     "vote_hits": 383.0,
@@ -435181,22 +435181,22 @@
    },
    {
     "type": "BETFAIR/pre",
-    "n": 510,
+    "n": 511,
     "needed": 80,
     "state": "estável",
     "before": {
-     "n": 470,
-     "hit_rate": 0.4489,
-     "break_even": 0.4762,
-     "roi": -0.0821
+     "n": 471,
+     "hit_rate": 0.448,
+     "break_even": 0.4763,
+     "roi": -0.084
     },
     "recent": {
      "n": 40,
      "hit_rate": 0.475,
-     "break_even": 0.515,
+     "break_even": 0.5135,
      "roi": -0.1147
     },
-    "z": -0.15
+    "z": -0.12
    },
    {
     "type": "OPEN_GAME",
@@ -435320,32 +435320,32 @@
   },
   "Q2 Betfair: sem reforço (sinal único)": {
    "bets": 355,
-   "settled": 220,
-   "matches": 212,
+   "settled": 221,
+   "matches": 213,
    "wins": 97,
    "pushes": 0,
-   "units": 3.43,
-   "avg_odds": 3.16,
+   "units": 2.43,
+   "avg_odds": 3.156,
    "roi": {
     "odd-0%": {
-     "roi": 0.0156,
+     "roi": 0.011,
      "ci95": [
-      -0.1565,
-      0.1876
+      -0.1605,
+      0.1825
      ]
     },
     "odd-2%": {
-     "roi": -0.0047,
+     "roi": -0.0092,
      "ci95": [
-      -0.1733,
-      0.1639
+      -0.1773,
+      0.1588
      ]
     },
     "odd-5%": {
-     "roi": -0.0352,
+     "roi": -0.0396,
      "ci95": [
-      -0.1986,
-      0.1283
+      -0.2025,
+      0.1234
      ]
     }
    },
@@ -435388,32 +435388,32 @@
   },
   "Q3 Betfair: odd [1.50; 2.50)": {
    "bets": 493,
-   "settled": 389,
-   "matches": 388,
+   "settled": 390,
+   "matches": 389,
    "wins": 200,
    "pushes": 0,
-   "units": -10.74,
-   "avg_odds": 1.938,
+   "units": -11.74,
+   "avg_odds": 1.939,
    "roi": {
     "odd-0%": {
-     "roi": -0.0276,
+     "roi": -0.0301,
      "ci95": [
-      -0.1233,
-      0.0681
+      -0.1257,
+      0.0654
      ]
     },
     "odd-2%": {
-     "roi": -0.0471,
+     "roi": -0.0495,
      "ci95": [
-      -0.1408,
-      0.0467
+      -0.1431,
+      0.0441
      ]
     },
     "odd-5%": {
-     "roi": -0.0762,
+     "roi": -0.0786,
      "ci95": [
-      -0.1671,
-      0.0147
+      -0.1694,
+      0.0122
      ]
     }
    },
@@ -435456,32 +435456,32 @@
   },
   "Q4 Betfair: quota de mercado >= 80 %": {
    "bets": 294,
-   "settled": 194,
-   "matches": 194,
+   "settled": 195,
+   "matches": 195,
    "wins": 97,
    "pushes": 0,
-   "units": -4.98,
-   "avg_odds": 2.149,
+   "units": -5.98,
+   "avg_odds": 2.15,
    "roi": {
     "odd-0%": {
-     "roi": -0.0257,
+     "roi": -0.0307,
      "ci95": [
-      -0.1801,
-      0.1288
+      -0.1847,
+      0.1233
      ]
     },
     "odd-2%": {
-     "roi": -0.0452,
+     "roi": -0.0501,
      "ci95": [
-      -0.1965,
-      0.1062
+      -0.201,
+      0.1009
      ]
     },
     "odd-5%": {
-     "roi": -0.0744,
+     "roi": -0.0791,
      "ci95": [
-      -0.2211,
-      0.0724
+      -0.2254,
+      0.0672
      ]
     }
    },
@@ -435524,32 +435524,32 @@
   },
   "Q5 Betfair pré-jogo: sinal a 60 min ou menos": {
    "bets": 271,
-   "settled": 223,
-   "matches": 212,
+   "settled": 224,
+   "matches": 213,
    "wins": 110,
    "pushes": 0,
-   "units": 0.13,
-   "avg_odds": 2.233,
+   "units": -0.87,
+   "avg_odds": 2.232,
    "roi": {
     "odd-0%": {
-     "roi": 0.0006,
+     "roi": -0.0039,
      "ci95": [
-      -0.1364,
-      0.1376
+      -0.1405,
+      0.1328
      ]
     },
     "odd-2%": {
-     "roi": -0.0194,
+     "roi": -0.0238,
      "ci95": [
-      -0.1537,
-      0.1148
+      -0.1577,
+      0.1101
      ]
     },
     "odd-5%": {
-     "roi": -0.0494,
+     "roi": -0.0537,
      "ci95": [
-      -0.1796,
-      0.0807
+      -0.1835,
+      0.0761
      ]
     }
    },
@@ -435592,10 +435592,10 @@
   },
   "Q6 Open game: sinal do minuto 46 em diante": {
    "bets": 853,
-   "settled": 840,
-   "matches": 840,
+   "settled": 841,
+   "matches": 841,
    "wins": 348,
-   "pushes": 231,
+   "pushes": 232,
    "units": -20.42,
    "avg_odds": 1.739,
    "roi": {
@@ -435607,17 +435607,17 @@
      ]
     },
     "odd-2%": {
-     "roi": -0.0381,
+     "roi": -0.038,
      "ci95": [
-      -0.0861,
+      -0.086,
       0.01
      ]
     },
     "odd-5%": {
-     "roi": -0.0587,
+     "roi": -0.0586,
      "ci95": [
-      -0.1054,
-      -0.0121
+      -0.1052,
+      -0.012
      ]
     }
    },
@@ -435626,32 +435626,32 @@
   },
   "Q7 Todas as apostas (referência)": {
    "bets": 5528,
-   "settled": 4269,
-   "matches": 2007,
+   "settled": 4271,
+   "matches": 2008,
    "wins": 2039,
-   "pushes": 288,
-   "units": -122.53,
+   "pushes": 289,
+   "units": -123.53,
    "avg_odds": 2.295,
    "roi": {
     "odd-0%": {
-     "roi": -0.0287,
+     "roi": -0.0289,
      "ci95": [
-      -0.0571,
-      -0.0003
+      -0.0573,
+      -0.0005
      ]
     },
     "odd-2%": {
-     "roi": -0.0464,
+     "roi": -0.0467,
      "ci95": [
-      -0.0743,
-      -0.0186
+      -0.0745,
+      -0.0188
      ]
     },
     "odd-5%": {
-     "roi": -0.0731,
+     "roi": -0.0733,
      "ci95": [
-      -0.1,
-      -0.0461
+      -0.1002,
+      -0.0463
      ]
     }
    },
@@ -435661,12 +435661,12 @@
  },
  "reference_decidable": {
   "bets": 4559,
-  "settled": 3617,
-  "matches": 1875,
+  "settled": 3618,
+  "matches": 1876,
   "wins": 1744,
-  "pushes": 277,
+  "pushes": 278,
   "units": -94.36,
-  "avg_odds": 2.304,
+  "avg_odds": 2.303,
   "roi": {
    "odd-0%": {
     "roi": -0.0261,
@@ -435676,7 +435676,7 @@
     ]
    },
    "odd-2%": {
-    "roi": -0.0437,
+    "roi": -0.0436,
     "ci95": [
      -0.073,
      -0.0143
@@ -435686,14 +435686,14 @@
     "roi": -0.07,
     "ci95": [
      -0.0985,
-     -0.0416
+     -0.0415
     ]
    }
   },
   "conclusive": true,
   "note": "não substitui a Q7; exploratório (definido depois de ver os dados)",
-  "not_decidable_settled": 652,
-  "not_decidable_units": -28.17,
+  "not_decidable_settled": 653,
+  "not_decidable_units": -29.17,
   "by_type": {
    "BETFAIR/live": {
     "settled": 41,
@@ -435701,12 +435701,12 @@
     "units_not_decidable": -0.13
    },
    "BETFAIR/pre": {
-    "settled": 510,
-    "not_decidable": 117,
-    "units_not_decidable": 7.04
+    "settled": 511,
+    "not_decidable": 118,
+    "units_not_decidable": 6.04
    },
    "OPEN_GAME": {
-    "settled": 940,
+    "settled": 941,
     "not_decidable": 8,
     "units_not_decidable": 2.64
    },
@@ -435781,9 +435781,12 @@
    "match": "Al Okhdood — AL Jeel",
    "selection": "Over 3",
    "odds": 1.76,
-   "ft": null,
-   "w": null,
-   "settled_by": null,
+   "ft": [
+    1,
+    2
+   ],
+   "w": 0.0,
+   "settled_by": "resultado",
    "n_signals": 1,
    "max_mult": 1
   },
@@ -435868,9 +435871,12 @@
    "match": "Al Okhdood — AL Jeel",
    "selection": "Al Okhdood",
    "odds": 2.2,
-   "ft": null,
-   "w": null,
-   "settled_by": null,
+   "ft": [
+    1,
+    2
+   ],
+   "w": -1.0,
+   "settled_by": "resultado",
    "n_signals": 1,
    "max_mult": 1
   },
@@ -438819,9 +438825,17 @@
      "market": "Asian Total"
     }
    ],
-   "goals": null,
-   "goals_source": null,
-   "ft": null
+   "goals": [
+    [
+     70,
+     "1-2"
+    ]
+   ],
+   "goals_source": "bot",
+   "ft": [
+    1,
+    2
+   ]
   },
   "napoli-vs-fiorentina-20261216": {
    "teams": [
@@ -438932,26 +438946,6 @@
   }
  },
  "timeline": [
-  {
-   "d": "2026-12-06T10:54:13+00:00",
-   "u": -92.46,
-   "g": -1.0,
-   "w": -1.0,
-   "t": "POLYMARKET",
-   "m": "Burnley — Preston",
-   "s": "Polymarket: AH1(-0.5)",
-   "o": 1.82
-  },
-  {
-   "d": "2026-12-06T11:00:20+00:00",
-   "u": -93.46,
-   "g": -1.0,
-   "w": -1.0,
-   "t": "TOTALS_FORM",
-   "m": "Austria Vienna Ii — FC Flyeralarm Admira",
-   "s": "Over 0.75",
-   "o": 1.72
-  },
   {
    "d": "2026-12-06T11:08:46+00:00",
    "u": -91.43,
@@ -444903,8 +444897,18 @@
    "o": 1.76
   },
   {
-   "d": "2026-12-16T12:50:23+00:00",
+   "d": "2026-12-16T12:32:16+00:00",
    "u": -121.53,
+   "g": -1.0,
+   "w": -1.0,
+   "t": "BETFAIR/pre",
+   "m": "Al Okhdood — AL Jeel",
+   "s": "Al Okhdood",
+   "o": 2.2
+  },
+  {
+   "d": "2026-12-16T12:50:23+00:00",
+   "u": -122.53,
    "g": -1.0,
    "w": -1.0,
    "t": "OPEN_GAME",
@@ -444914,7 +444918,7 @@
   },
   {
    "d": "2026-12-16T13:17:49+00:00",
-   "u": -121.53,
+   "u": -122.53,
    "g": 0.0,
    "w": 0.0,
    "t": "OPEN_GAME",
@@ -444924,13 +444928,23 @@
   },
   {
    "d": "2026-12-16T13:28:08+00:00",
-   "u": -122.53,
+   "u": -123.53,
    "g": -1.0,
    "w": -1.0,
    "t": "OPEN_GAME",
    "m": "Al-Anwar — Al Jabalain",
    "s": "Over 5",
    "o": 1.95
+  },
+  {
+   "d": "2026-12-16T13:58:37+00:00",
+   "u": -123.53,
+   "g": 0.0,
+   "w": 0.0,
+   "t": "OPEN_GAME",
+   "m": "Al Okhdood — AL Jeel",
+   "s": "Over 3",
+   "o": 1.76
   }
  ],
  "daily": [
@@ -445153,9 +445167,9 @@
   },
   {
    "bets": 26,
-   "settled": 14,
+   "settled": 16,
    "wins": 5,
-   "units": -5.18,
+   "units": -6.18,
    "day": "2026-12-16"
   }
  ]
