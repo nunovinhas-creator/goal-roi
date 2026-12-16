@@ -3,13 +3,13 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-16T22:06:24.486137+00:00",
- "messages": 17118,
+ "generated_at_utc": "2026-12-16T22:14:28.795216+00:00",
+ "messages": 17119,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
   "BETFAIR": 4616,
-  "STAKE_LOAD": 2977,
+  "STAKE_LOAD": 2978,
   "OPEN_GAME": 1035,
   "TOTALS_FORM": 393,
   "WEAKENED_LINEUP": 77,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 23709,
+  "versions": 23711,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-16T22:06:24.307147+00:00",
+  "last_collected_at_utc": "2026-12-16T22:12:23.654179+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 626,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 18,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-16T22:06:24.307147+00:00",
+  "collector_last_run_utc": "2026-12-16T22:14:21.519955+00:00",
   "name_review": [
    {
     "bot": [
@@ -488,13 +488,13 @@
   "deleted_by_bot": 0,
   "ended_after_90": 19,
   "hl_vs_bsd_disagreements": 0,
-  "stake_original_seen": 2248,
-  "stake_no_score_after_kickoff": 365,
-  "stake_sent_45_after_kickoff": 724,
+  "stake_original_seen": 2249,
+  "stake_no_score_after_kickoff": 366,
+  "stake_sent_45_after_kickoff": 725,
   "goal_lists": 3297,
   "goal_lists_consistent": 1260
  },
- "unique_bets": 5608,
+ "unique_bets": 5609,
  "settled_bets": 4325,
  "unsettled_market": 970,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -2775,7 +2775,7 @@
    "note": "ok"
   },
   "STAKE_LOAD/pre": {
-   "bets": 1340,
+   "bets": 1341,
    "settled": 813,
    "matches": 400,
    "wins": 384,
@@ -3834,7 +3834,7 @@
    "by_bot_mark": 0,
    "per_day": 0.7,
    "days_to_hint": 6,
-   "days_to_conclusion": 370,
+   "days_to_conclusion": 371,
    "prudent_rate": 0.7806,
    "prob_above": 0.8471,
    "edge": 0.0703,
@@ -3882,7 +3882,7 @@
    "prob_above_cut": 0.1342
   },
   "STAKE_LOAD": {
-   "signals": 2335,
+   "signals": 2336,
    "with_result": 1328,
    "hits": 636,
    "misses": 652,
@@ -4019,7 +4019,7 @@
    "by_bot_mark": 0,
    "per_day": 0.3,
    "days_to_hint": 61,
-   "days_to_conclusion": 924,
+   "days_to_conclusion": 925,
    "prudent_rate": 0.4814,
    "prob_above": 0.3886,
    "edge": -0.0314,
@@ -5401,7 +5401,7 @@
    },
    {
     "n": 2381,
-    "signals": 3366,
+    "signals": 3367,
     "hits": 1342,
     "misses": 1039,
     "hit_rate": 0.5543,
@@ -5505,8 +5505,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 6502,
-   "eligible": 5590,
+   "total": 6503,
+   "eligible": 5591,
    "excluded": 912,
    "reasons": {
     "no_valid_odds": 685,
@@ -7979,6 +7979,138 @@
      "bad_total": 44
     },
     {
+     "match_id": "napoli-vs-fiorentina-20261216",
+     "match": "Napoli — Fiorentina",
+     "league": "Italian Coppa Italia",
+     "family": "Stake",
+     "type": "STAKE_LOAD",
+     "phase": "pre",
+     "when": "a decorrer",
+     "kickoff_utc": "2026-12-16T20:00+00:00",
+     "date_utc": "2026-12-16T22:12:11+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "Penalty Shootout Napoli Total Goals Over/Under",
+     "selection": "Over 3.5",
+     "odds": 1.91,
+     "odds_last": 1.91,
+     "max_mult": 1,
+     "share": null,
+     "share_last": null,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 714,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Stake | Faixa de odd = odd 1,50 a 2,00 & Momento do aviso = mais de 45 min depois do início & Valor da aposta = 10 mil $ ou mais",
+       "conditions": [
+        [
+         "Faixa de odd",
+         "odd 1,50 a 2,00"
+        ],
+        [
+         "Momento do aviso",
+         "mais de 45 min depois do início"
+        ],
+        [
+         "Valor da aposta",
+         "10 mil $ ou mais"
+        ]
+       ],
+       "n": 139,
+       "games": 123,
+       "hits": 59,
+       "break_even": 0.5842,
+       "prob_above": 0.0006,
+       "roi": -0.2451,
+       "economics": {
+        "admitted": 96,
+        "results_confirmed": 75,
+        "wins": 32,
+        "losses": 42,
+        "voids": 1,
+        "imputed_losses": 17,
+        "pending": 4,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 96
+        },
+        "decision_days": 22,
+        "largest_day_share": 0.1522,
+        "se_day_clustered_odds_minus_2pct": 0.0622,
+        "mean_advertised_odds": 1.7063,
+        "resolved_stake_units": 92,
+        "profit_advertised": -38.04,
+        "profit_odds_minus_2pct": -39.0892,
+        "roi_advertised": -0.4135,
+        "roi_odds_minus_2pct": -0.4249,
+        "confirmed_hit_rate": 0.4324,
+        "expected_profit": null
+       },
+       "edge": -0.14,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Stake | Momento do aviso = mais de 45 min depois do início & Valor da aposta = 10 mil $ ou mais",
+       "conditions": [
+        [
+         "Momento do aviso",
+         "mais de 45 min depois do início"
+        ],
+        [
+         "Valor da aposta",
+         "10 mil $ ou mais"
+        ]
+       ],
+       "n": 241,
+       "games": 183,
+       "hits": 103,
+       "break_even": 0.5206,
+       "prob_above": 0.0007,
+       "roi": -0.1777,
+       "economics": {
+        "admitted": 158,
+        "results_confirmed": 109,
+        "wins": 46,
+        "losses": 61,
+        "voids": 2,
+        "imputed_losses": 40,
+        "pending": 9,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 158
+        },
+        "decision_days": 26,
+        "largest_day_share": 0.1409,
+        "se_day_clustered_odds_minus_2pct": 0.0851,
+        "mean_advertised_odds": 2.0078,
+        "resolved_stake_units": 149,
+        "profit_advertised": -56.76,
+        "profit_odds_minus_2pct": -58.5548,
+        "roi_advertised": -0.3809,
+        "roi_odds_minus_2pct": -0.393,
+        "confirmed_hit_rate": 0.4299,
+        "expected_profit": null
+       },
+       "edge": -0.1154,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 93
+    },
+    {
      "match_id": "panathinaikos-vs-brighton-20261217",
      "match": "Panathinaikos — Brighton",
      "league": "UEFA Conference League",
@@ -8252,9 +8384,9 @@
     "misto": 4,
     "sem evidência": 0,
     "contraditório": 0,
-    "evitar": 2
+    "evitar": 3
    },
-   "generated_utc": "2026-12-16T22:06:24+00:00",
+   "generated_utc": "2026-12-16T22:14:28+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -400253,10 +400385,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5608,
+  "total_bets": 5609,
   "settled_bets": 4325,
   "committed_games": 2354,
-  "bets_with_fixture": 5590,
+  "bets_with_fixture": 5591,
   "max_units_per_game": 35,
   "games_with_multiple_units": 833,
   "timed_settlements": 4317,
@@ -439519,6 +439651,13 @@
     "w": null,
     "o": 4.7,
     "t": "STAKE_LOAD"
+   },
+   {
+    "d": "2026-12-16T22:12:23.654179+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.91,
+    "t": "STAKE_LOAD"
    }
   ]
  },
@@ -439642,7 +439781,7 @@
     "days_to_conclusion": 0
    },
    "STAKE_LOAD": {
-    "signals": 2242,
+    "signals": 2243,
     "with_result": 1273,
     "hits": 613,
     "misses": 623,
@@ -439726,7 +439865,7 @@
     "by_bot_mark": 0,
     "per_day": 0.3,
     "days_to_hint": 61,
-    "days_to_conclusion": 924
+    "days_to_conclusion": 925
    }
   },
   "regime": [
@@ -440182,7 +440321,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5608,
+   "bets": 5609,
    "settled": 4325,
    "matches": 2034,
    "wins": 2070,
@@ -440292,6 +440431,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-16T22:12:11+00:00",
+   "match_id": "napoli-vs-fiorentina-20261216",
+   "group": "STAKE_LOAD/pre",
+   "match": "Napoli — Fiorentina",
+   "selection": "Penalty Shootout Napoli Total Goals Over/Under: Over 3.5",
+   "odds": 1.91,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-16T21:53:28+00:00",
    "match_id": "napoli-vs-fiorentina-20261216",
@@ -441205,22 +441357,6 @@
    "settled_by": "marca do bot",
    "n_signals": 1,
    "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-16T16:52:53+00:00",
-   "match_id": "ue-sant-andreu-vs-valencia-20261216",
-   "group": "BETFAIR/pre/mkt>=10K",
-   "match": "UE Sant Andreu — Valencia",
-   "selection": "Valencia",
-   "odds": 1.81,
-   "ft": [
-    1,
-    2
-   ],
-   "w": 1.0,
-   "settled_by": "resultado",
-   "n_signals": 2,
-   "max_mult": 2
   }
  ],
  "unsettled": [
@@ -441357,7 +441493,7 @@
    "date_utc": "2026-12-16T13:23:05+00:00",
    "kickoff_utc": "2026-12-16T20:00+00:00",
    "why": "à espera da fonte de resultados",
-   "signals": 6
+   "signals": 7
   },
   {
    "match_id": "vianense-vs-mafra-20261216",
@@ -442617,6 +442753,15 @@
      "odds": 11.0,
      "market": "Match Result",
      "total": 5000.0
+    },
+    {
+     "d": "2026-12-16T22:12:11+00:00",
+     "k": "STAKE_LOAD",
+     "phase": "pre",
+     "selection": "Over 3.5",
+     "odds": 1.91,
+     "market": "Penalty Shootout Napoli Total Goals Over/Under",
+     "total": 17000.0
     }
    ],
    "goals": null,
@@ -450182,7 +450327,7 @@
    "day": "2026-12-15"
   },
   {
-   "bets": 106,
+   "bets": 107,
    "settled": 68,
    "wins": 34,
    "units": 0.34,
