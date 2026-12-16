@@ -10,7 +10,6 @@ import contextlib
 import copy
 import hashlib
 import json
-import math
 import os
 import random
 import socket
@@ -511,7 +510,6 @@ def counterexamples(second_brain):
 def counterexamples_third(third_brain, third_cert):
     """Review #5911747123: P1-F (120 correlated open games), P1-G (adaptive extra bet) and P2 (ledger) against 345e008 and now."""
     out, early, rng = {}, datetime(2026, 11, 19, tzinfo=UTC), random.Random(SEED)
-    lam_max = lambda logs: max(logs)
     # P1-F: 120 games, all decided before any result, all driven by the same fair coin X. Enumerate both branches.
     branches = {}
     for x in (1.0, -1.0):

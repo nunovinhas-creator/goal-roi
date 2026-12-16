@@ -8,7 +8,7 @@ import hashlib
 import json
 import re
 
-from . import chronology, match_identity, opportunity_results, parser, store
+from . import chronology, match_identity, parser, store
 
 SOURCES = {'POLYMARKET': 'Polymarket', 'STAKE_LOAD': 'Stake', 'BETFAIR': 'Betfair'}
 NON_SIGNALS = {None, 'SERVICE', 'FULL_TIME_NOTE'}

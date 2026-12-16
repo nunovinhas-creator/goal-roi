@@ -1,6 +1,5 @@
 """LLM phase 4: all opportunity context is numeric, prospective and non-certifying."""
 import copy
-import json
 import os
 import tempfile
 import unittest

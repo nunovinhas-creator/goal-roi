@@ -22,7 +22,6 @@ import math
 import random
 import subprocess
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 
 from . import brain, chronology, insights, match_identity
 from .eligibility import eligible, game_identity

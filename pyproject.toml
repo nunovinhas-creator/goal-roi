@@ -7,7 +7,6 @@ line-length = 160
 extend-exclude = ["data", "docs", "audits"]
 
 [tool.ruff.lint]
-# Barreira do CI: só erros que partem o programa (sintaxe, nomes indefinidos, comparações impossíveis).
-# Os avisos de estilo (F401 importações por usar, F841 variáveis por usar, ...) ficam para uma limpeza à parte,
-# porque algumas importações são usadas por testes que as substituem por nome.
-select = ["E9", "F63", "F7", "F82"]
+# Barreira do CI: erros de sintaxe (E9) e todas as regras de nomes do pyflakes (F): nomes indefinidos, importações e
+# variáveis por usar, comparações impossíveis. Limpeza de 16/12/2026: 37 importações e 6 variáveis por usar retiradas.
+select = ["E9", "F"]

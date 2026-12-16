@@ -4,7 +4,7 @@ import random
 import unittest
 from datetime import datetime, timedelta
 
-from pr5_fixtures import body, changes, evening, present
+from pr5_fixtures import changes, evening, present
 from scangoal import brain, certification, insights, notify
 from scangoal.eligibility import eligible, exclusion_reasons
 

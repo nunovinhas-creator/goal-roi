@@ -35,7 +35,7 @@ if str(ROOT) not in sys.path:
 spec = importlib.util.spec_from_file_location('pr2_cutover', ROOT / 'scripts' / 'pr2_cutover.py')
 cut = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cut)
-from scangoal import brain, notify, report  # noqa: E402
+from scangoal import notify, report  # noqa: E402
 
 IDENTITY = ('-c', 'user.name=rehearsal', '-c', 'user.email=rehearsal@invalid', '-c', 'commit.gpgsign=false')
 SAFE_ENV = {k: v for k, v in os.environ.items()

@@ -4,7 +4,6 @@ An actual capture timestamp, not reconstructed signal time, is the decision time
 The ledger must be published externally before outcomes to establish prospective provenance.
 """
 import argparse
-import copy
 import hashlib
 import json
 import math

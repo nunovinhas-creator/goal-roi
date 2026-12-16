@@ -1,5 +1,4 @@
 """O relatório tem um só formato, seja gravado pela recolha completa (report.main) ou pelas leituras rápidas (watch)."""
-import json
 import os
 import pathlib
 import tempfile

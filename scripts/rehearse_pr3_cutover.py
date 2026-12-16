@@ -194,7 +194,6 @@ def publication_window_rehearsal():
     """Certification preparation on a synthetic ledger in a temporary repository (never in data/): commit delays and the
     collector's `git pull --rebase` (which rewrites the committer date) against the 30-min window of history_proof."""
     act = datetime(2026, 11, 20, tzinfo=timezone.utc)
-    reg = {'x': {'family': 'Jogo aberto', 'conditions': [['Minuto', '31 a 60']], 'born_utc': '2026-11-01T00:00:00+00:00', 'source': 'gerador'}}
     out = {}
 
     def repo_with(commit_delay_min, rebase_delay_min=None):

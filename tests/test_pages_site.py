@@ -1,6 +1,5 @@
 """Fase 1 de "relatórios fora do Git": o site montado é igual a docs/ nos caminhos públicos e o inventário de
 consumidores dos relatórios gerados está completo (uma referência nova obriga a rever o plano)."""
-import json
 from pathlib import Path
 import re
 import subprocess

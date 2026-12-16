@@ -16,8 +16,8 @@ from unittest.mock import patch
 
 from datetime import timedelta
 
-from pr5_fixtures import body, changes, evening, present
-from scangoal import brain, notify
+from pr5_fixtures import changes, evening, present
+from scangoal import notify
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('pr2_cutover', ROOT / 'scripts' / 'pr2_cutover.py')

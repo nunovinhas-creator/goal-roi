@@ -286,7 +286,7 @@ def features(card, cov, decision):
                     v = 0
                 f['eco:%s>%s' % (x, y)] = v
         for gname, members in ECO_GROUPS.items():
-            early, late, quiet = {}, {}, {}
+            early, late = {}, {}
             for fam, sign in members.items():
                 e_, l_ = f.get('%s@o' % fam), f.get('%s@p6' % fam)
                 if e_ is None or l_ is None:

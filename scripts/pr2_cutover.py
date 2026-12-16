@@ -34,7 +34,6 @@ import io
 import json
 import os
 import shutil
-import subprocess
 import sys
 import tempfile
 from contextlib import contextmanager, redirect_stdout
@@ -47,7 +46,7 @@ if str(ROOT) not in sys.path:
 _spec = importlib.util.spec_from_file_location('pr1_cutover', Path(__file__).with_name('pr1_cutover.py'))
 pr1 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(pr1)
-from scangoal import brain, notify, report  # noqa: E402
+from scangoal import notify, report  # noqa: E402
 
 # Audited primitives, re-exported so callers catch the same classes.
 CutoverError, CutoverAborted, RestoreFailed = pr1.CutoverError, pr1.CutoverAborted, pr1.RestoreFailed

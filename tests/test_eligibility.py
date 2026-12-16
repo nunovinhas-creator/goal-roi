@@ -1,7 +1,6 @@
 """Regression tests for separation of exploratory and decision evidence."""
 import copy
 import unittest
-from datetime import datetime
 
 from scangoal import brain, report
 from scangoal.eligibility import eligible

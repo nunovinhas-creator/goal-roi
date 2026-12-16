@@ -12,8 +12,6 @@ para dois nomes Pinnacle diferentes, nenhum dos dois entra. Depois disto a corre
 só troca o nome antes de comparar.
 """
 import collections
-import csv
-import io
 import json
 import sys
 from datetime import datetime

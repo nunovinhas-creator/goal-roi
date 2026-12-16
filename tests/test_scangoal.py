@@ -839,7 +839,7 @@ class Notify(unittest.TestCase):
 
     def test_validated_tactic_alerts_each_bettable_match_and_stops_when_it_loses_validation(self):
         from scangoal import notify
-        from pr5_fixtures import body, present
+        from pr5_fixtures import present
         cert = lambda rep: present(rep, certified=['h1', 'Jogo aberto | Minuto = 31 a 60'])   # PR 5: own certificates
         noon = datetime.fromisoformat('2026-11-12T12:00:00+00:00')
         strong = {'id': 'Jogo aberto | Minuto = 31 a 60', 'status': 'forte', 'n': 120, 'hit_rate': 0.7, 'prob_above': 0.9999, 'break_even': 0.55,

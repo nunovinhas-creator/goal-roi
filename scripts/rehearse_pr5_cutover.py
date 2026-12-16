@@ -12,7 +12,7 @@ Steps, all in a temporary directory (the checkout and production data are never 
 Usage (repository root): python3.11 scripts/rehearse_pr5_cutover.py <frozen_main_sha> [out.json]
 Exit code 0 only if every check passes.
 """
-import importlib.util, io, json, os, shutil, subprocess, sys, tempfile
+import importlib.util, io, json, os, subprocess, sys, tempfile
 from contextlib import redirect_stdout
 from datetime import datetime
 from pathlib import Path

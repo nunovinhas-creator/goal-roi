@@ -465,7 +465,7 @@ def match_first_seen(b, notes, chronology):
     minutos dos golos. Não depende de que apostas existem, por isso uma aposta nova nunca muda este instante. Uma fonte sem
     hora provada (por exemplo, manual sem observed_utc) torna-o desconhecido (None): fail-closed.
     """
-    mid, stamps, unknown = b['match_id'], [], False
+    mid, stamps = b['match_id'], []
     if mid in (chronology.get('ft_any') or {}):
         stamps.append(chronology['ft_any'][mid])
     hit = note_match(b, notes)

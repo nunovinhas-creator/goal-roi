@@ -10,7 +10,6 @@ import socket
 import subprocess
 import sys
 import types
-from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
