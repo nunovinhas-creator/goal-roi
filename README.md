@@ -2,6 +2,8 @@
 
 Mede o ROI dos sinais do bot Telegram @scangoal_bot com regras fixas. Não faz apostas.
 
+Arquitetura: [`docs/architecture.md`](docs/architecture.md) · decisões: [`docs/adr/`](docs/adr/README.md) · variáveis de ambiente: [`docs/environment.md`](docs/environment.md) · contrato do relatório: [`docs/report-schema.md`](docs/report-schema.md) · avarias: [`docs/runbooks.md`](docs/runbooks.md).
+
 ## Como funciona
 1. `scangoal/reader.py` lê a conversa com o bot (só leitura) e guarda cada versão de cada mensagem em `data/messages.jsonl` (append-only: a original e as edições com o resultado).
 2. `scangoal/parser.py` transforma cada mensagem em campos, por regras (sem LLM). Horas do bot = Moscovo (UTC+3).
