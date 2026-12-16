@@ -3,12 +3,12 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-16T13:22:13.767487+00:00",
- "messages": 16892,
+ "generated_at_utc": "2026-12-16T13:26:33.493388+00:00",
+ "messages": 16893,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
-  "BETFAIR": 4516,
+  "BETFAIR": 4517,
   "STAKE_LOAD": 2938,
   "OPEN_GAME": 1020,
   "TOTALS_FORM": 386,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 23391,
+  "versions": 23392,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-16T13:19:10.386344+00:00",
+  "last_collected_at_utc": "2026-12-16T13:26:33.206304+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 626,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 18,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-16T13:22:03.805903+00:00",
+  "collector_last_run_utc": "2026-12-16T13:26:33.206304+00:00",
   "name_review": [
    {
     "bot": [
@@ -494,7 +494,7 @@
   "goal_lists": 3241,
   "goal_lists_consistent": 1236
  },
- "unique_bets": 5521,
+ "unique_bets": 5522,
  "settled_bets": 4264,
  "unsettled_market": 952,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -736,7 +736,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "BETFAIR/pre/mkt>=10K": {
-   "bets": 475,
+   "bets": 476,
    "settled": 423,
    "matches": 388,
    "wins": 196,
@@ -3680,7 +3680,7 @@
    "prob_above_cut": 0.7427
   },
   "BETFAIR/pre": {
-   "signals": 613,
+   "signals": 614,
    "with_result": 516,
    "hits": 235,
    "misses": 281,
@@ -4569,7 +4569,7 @@
    },
    {
     "n": 219,
-    "signals": 357,
+    "signals": 358,
     "hits": 97,
     "misses": 122,
     "hit_rate": 0.4429,
@@ -4731,7 +4731,7 @@
    },
    {
     "n": 221,
-    "signals": 285,
+    "signals": 286,
     "hits": 131,
     "misses": 90,
     "hit_rate": 0.5928,
@@ -4785,7 +4785,7 @@
    },
    {
     "n": 81,
-    "signals": 280,
+    "signals": 281,
     "hits": 39,
     "misses": 42,
     "hit_rate": 0.4815,
@@ -5190,7 +5190,7 @@
    },
    {
     "n": 459,
-    "signals": 560,
+    "signals": 561,
     "hits": 209,
     "misses": 250,
     "hit_rate": 0.4553,
@@ -5384,7 +5384,7 @@
    },
    {
     "n": 2349,
-    "signals": 3313,
+    "signals": 3314,
     "hits": 1324,
     "misses": 1025,
     "hit_rate": 0.5543,
@@ -5488,8 +5488,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 6405,
-   "eligible": 5503,
+   "total": 6406,
+   "eligible": 5504,
    "excluded": 902,
    "reasons": {
     "no_valid_odds": 675,
@@ -8498,6 +8498,142 @@
       }
      ],
      "bad_total": 92
+    },
+    {
+     "match_id": "napoli-vs-fiorentina-20261216",
+     "match": "Napoli — Fiorentina",
+     "league": "Italian Coppa Italia",
+     "family": "Betfair",
+     "type": "BETFAIR",
+     "phase": "pre",
+     "when": "por começar",
+     "kickoff_utc": "2026-12-16T20:00+00:00",
+     "date_utc": "2026-12-16T13:23:05+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "1X2",
+     "selection": "Napoli",
+     "odds": 1.74,
+     "odds_last": 1.74,
+     "max_mult": 1,
+     "share": 70,
+     "share_last": 70,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 202,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não",
+       "conditions": [
+        [
+         "Antecedência",
+         "mais de 60 min"
+        ],
+        [
+         "Hora (UTC)",
+         "tarde"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
+        ]
+       ],
+       "n": 80,
+       "games": 80,
+       "hits": 27,
+       "break_even": 0.4923,
+       "prob_above": 0.0041,
+       "roi": -0.3256,
+       "economics": {
+        "admitted": 89,
+        "results_confirmed": 73,
+        "wins": 25,
+        "losses": 48,
+        "voids": 0,
+        "imputed_losses": 15,
+        "pending": 0,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 89
+        },
+        "decision_days": 16,
+        "largest_day_share": 0.1364,
+        "se_day_clustered_odds_minus_2pct": 0.1157,
+        "mean_advertised_odds": 2.0699,
+        "resolved_stake_units": 88,
+        "profit_advertised": -38.4,
+        "profit_odds_minus_2pct": -39.392,
+        "roi_advertised": -0.4364,
+        "roi_odds_minus_2pct": -0.4476,
+        "confirmed_hit_rate": 0.3425,
+        "expected_profit": null
+       },
+       "edge": -0.1376,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não",
+       "conditions": [
+        [
+         "Antecedência",
+         "mais de 60 min"
+        ],
+        [
+         "Dia",
+         "dia de semana"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
+        ]
+       ],
+       "n": 137,
+       "games": 131,
+       "hits": 51,
+       "break_even": 0.4905,
+       "prob_above": 0.0042,
+       "roi": -0.3063,
+       "economics": {
+        "admitted": 143,
+        "results_confirmed": 119,
+        "wins": 45,
+        "losses": 74,
+        "voids": 0,
+        "imputed_losses": 17,
+        "pending": 6,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 143
+        },
+        "decision_days": 13,
+        "largest_day_share": 0.1397,
+        "se_day_clustered_odds_minus_2pct": 0.0636,
+        "mean_advertised_odds": 2.0909,
+        "resolved_stake_units": 136,
+        "profit_advertised": -52.22,
+        "profit_odds_minus_2pct": -53.8956,
+        "roi_advertised": -0.384,
+        "roi_odds_minus_2pct": -0.3963,
+        "confirmed_hit_rate": 0.3782,
+        "expected_profit": null
+       },
+       "edge": -0.1102,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 86
     }
    ],
    "counts": {
@@ -8505,9 +8641,9 @@
     "misto": 6,
     "sem evidência": 0,
     "contraditório": 0,
-    "evitar": 2
+    "evitar": 3
    },
-   "generated_utc": "2026-12-16T13:22:13+00:00",
+   "generated_utc": "2026-12-16T13:26:33+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -8962,7 +9098,7 @@
   },
   "walk_forward": {
    "followed": {
-    "bets": 1440,
+    "bets": 1441,
     "settled": 1226,
     "games": 1226,
     "wins": 563,
@@ -395049,7 +395185,7 @@
    {
     "phase": "pre",
     "level": 1,
-    "signals": 600,
+    "signals": 601,
     "n": 509,
     "hits": 230,
     "hit_rate": 0.4519,
@@ -395168,10 +395304,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5521,
+  "total_bets": 5522,
   "settled_bets": 4264,
-  "committed_games": 2319,
-  "bets_with_fixture": 5503,
+  "committed_games": 2320,
+  "bets_with_fixture": 5504,
   "max_units_per_game": 35,
   "games_with_multiple_units": 816,
   "timed_settlements": 4256,
@@ -433825,6 +433961,13 @@
     "w": null,
     "o": 1.62,
     "t": "OPEN_GAME"
+   },
+   {
+    "d": "2026-12-16T13:26:33.206304+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.74,
+    "t": "BETFAIR/pre"
    }
   ]
  },
@@ -433861,7 +434004,7 @@
     "days_to_conclusion": 222
    },
    "BETFAIR/pre": {
-    "signals": 600,
+    "signals": 601,
     "with_result": 509,
     "hits": 230,
     "misses": 279,
@@ -433972,7 +434115,7 @@
     "roi_announced_odds": -0.0219,
     "seen_late": 0,
     "by_bot_mark": 384,
-    "per_day": 36.1,
+    "per_day": 36.0,
     "days_to_hint": 0,
     "days_to_conclusion": 0
    },
@@ -434182,7 +434325,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q2 Betfair: sem reforço (sinal único)": {
-   "bets": 352,
+   "bets": 353,
    "settled": 219,
    "matches": 211,
    "wins": 97,
@@ -434250,7 +434393,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q3 Betfair: odd [1.50; 2.50)": {
-   "bets": 490,
+   "bets": 491,
    "settled": 388,
    "matches": 387,
    "wins": 200,
@@ -434352,7 +434495,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q5 Betfair pré-jogo: sinal a mais de 60 min do início": {
-   "bets": 331,
+   "bets": 332,
    "settled": 287,
    "matches": 267,
    "wins": 120,
@@ -434488,7 +434631,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5521,
+   "bets": 5522,
    "settled": 4264,
    "matches": 2004,
    "wins": 2039,
@@ -434523,7 +434666,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 4552,
+  "bets": 4553,
   "settled": 3612,
   "matches": 1872,
   "wins": 1744,
@@ -434598,6 +434741,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-16T13:23:05+00:00",
+   "match_id": "napoli-vs-fiorentina-20261216",
+   "group": "BETFAIR/pre/mkt>=10K",
+   "match": "Napoli — Fiorentina",
+   "selection": "Napoli",
+   "odds": 1.74,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-16T13:17:49+00:00",
    "match_id": "pusamania-borneo-vs-ratchaburi-fc-20261216",
@@ -435514,22 +435670,6 @@
    "settled_by": "resultado",
    "n_signals": 2,
    "max_mult": 2
-  },
-  {
-   "date_utc": "2026-12-15T18:37:00+00:00",
-   "match_id": "zamora-cf-vs-real-betis-20261215",
-   "group": "POLYMARKET/live",
-   "match": "Zamora CF — Real Betis",
-   "selection": "Over 3.5",
-   "odds": 3.12,
-   "ft": [
-    0,
-    3
-   ],
-   "w": -1.0,
-   "settled_by": "resultado",
-   "n_signals": 1,
-   "max_mult": 1
   }
  ],
  "unsettled": [
@@ -436785,47 +436925,6 @@
     0
    ]
   },
-  "zamora-cf-vs-real-betis-20261215": {
-   "teams": [
-    "Zamora CF",
-    "Real Betis"
-   ],
-   "events": [
-    {
-     "d": "2026-12-15T18:09:46+00:00",
-     "k": "BETFAIR",
-     "phase": "live",
-     "mult": 1
-    },
-    {
-     "d": "2026-12-15T18:27:15+00:00",
-     "k": "BETFAIR",
-     "phase": "live",
-     "mult": 16
-    },
-    {
-     "d": "2026-12-15T18:37:00+00:00",
-     "k": "POLYMARKET",
-     "phase": "live",
-     "selection": "Over 3.5",
-     "odds": 3.12,
-     "minute": 35,
-     "score_at_signal": [
-      0,
-      1
-     ],
-     "share": 74.0,
-     "market": "Asian Total",
-     "total": 31000.0
-    }
-   ],
-   "goals": null,
-   "goals_source": null,
-   "ft": [
-    0,
-    3
-   ]
-  },
   "colchester-vs-port-vale-20261215": {
    "teams": [
     "Colchester",
@@ -437784,6 +437883,28 @@
      "k": "BETFAIR",
      "phase": "live",
      "mult": 2
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
+  },
+  "napoli-vs-fiorentina-20261216": {
+   "teams": [
+    "Napoli",
+    "Fiorentina"
+   ],
+   "events": [
+    {
+     "d": "2026-12-16T13:23:05+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "1",
+     "odds": 1.74,
+     "mult": 1,
+     "share": 70,
+     "mkt_volume": 12000.0,
+     "market": "1X2"
     }
    ],
    "goals": null,
@@ -444012,7 +444133,7 @@
    "day": "2026-12-15"
   },
   {
-   "bets": 19,
+   "bets": 20,
    "settled": 9,
    "wins": 5,
    "units": -1.18,
