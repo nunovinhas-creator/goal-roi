@@ -3,12 +3,12 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-16T10:23:53.787210+00:00",
- "messages": 16847,
+ "generated_at_utc": "2026-12-16T10:28:10.116432+00:00",
+ "messages": 16848,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
-  "BETFAIR": 4504,
+  "BETFAIR": 4505,
   "STAKE_LOAD": 2934,
   "OPEN_GAME": 1016,
   "TOTALS_FORM": 385,
@@ -19,9 +19,8 @@
   "None": 4594,
   "TOTALS_FORM_NO_ODDS": 462
  },
- "unparsed": 7513,
+ "unparsed": 7514,
  "unparsed_samples": [
-  "📊 🟩 Kalshi · LIVE 94' 1:1",
   "💷 🟨 Betfair · LIVE",
   "💷💷 🟨 Betfair ×2 · LIVE",
   "📊 🟩 Kalshi · 16 dec 2026 14:00",
@@ -30,17 +29,18 @@
   "💷💷 🟨 Betfair ×8 · LIVE",
   "💷 🟨 Betfair · LIVE",
   "💷 🟨 Betfair · LIVE",
-  "💷💷 🟨 Betfair ×4 · LIVE"
+  "💷💷 🟨 Betfair ×4 · LIVE",
+  "💷💷 🟨 Betfair ×8 · LIVE"
  ],
  "excluded_first_seen_with_result": 224,
  "excluded_edited_before_seen": 1,
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 23334,
+  "versions": 23336,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-16T10:21:05.413397+00:00",
+  "last_collected_at_utc": "2026-12-16T10:28:09.849556+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 626,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 18,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-16T10:23:44.034854+00:00",
+  "collector_last_run_utc": "2026-12-16T10:28:09.849556+00:00",
   "name_review": [
    {
     "bot": [
@@ -491,12 +491,12 @@
   "stake_original_seen": 2208,
   "stake_no_score_after_kickoff": 359,
   "stake_sent_45_after_kickoff": 709,
-  "goal_lists": 3233,
+  "goal_lists": 3234,
   "goal_lists_consistent": 1233
  },
  "unique_bets": 5508,
  "settled_bets": 4255,
- "unsettled_market": 949,
+ "unsettled_market": 950,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
  "min_settled": 300,
  "groups": {
@@ -3875,7 +3875,7 @@
    "vote_break_even": 0.5233,
    "games": 587,
    "no_source": 41,
-   "unsettleable": 935,
+   "unsettleable": 936,
    "hit_rate": 0.4923,
    "ci95": [
     0.4647,
@@ -8482,7 +8482,7 @@
     "contraditório": 0,
     "evitar": 1
    },
-   "generated_utc": "2026-12-16T10:23:53+00:00",
+   "generated_utc": "2026-12-16T10:28:10+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -428126,7 +428126,7 @@
     "vote_break_even": 0.523,
     "games": 559,
     "no_source": 36,
-    "unsettleable": 903,
+    "unsettleable": 904,
     "hit_rate": 0.4944,
     "ci95": [
      0.4663,
@@ -428771,7 +428771,10 @@
    "match": "Persija Jakarta — Madura United FC",
    "selection": "Half Time Total Goals: Over 0.5",
    "odds": 1.62,
-   "ft": null,
+   "ft": [
+    1,
+    0
+   ],
    "w": null,
    "settled_by": null,
    "n_signals": 1,
@@ -431890,6 +431893,12 @@
      "k": "BETFAIR",
      "phase": "live",
      "mult": 1
+    },
+    {
+     "d": "2026-12-16T10:25:43+00:00",
+     "k": "BETFAIR",
+     "phase": "live",
+     "mult": 8
     }
    ],
    "goals": null,
@@ -431993,9 +432002,17 @@
      "total": 7300.0
     }
    ],
-   "goals": null,
-   "goals_source": null,
-   "ft": null
+   "goals": [
+    [
+     87,
+     "1-0"
+    ]
+   ],
+   "goals_source": "bot",
+   "ft": [
+    1,
+    0
+   ]
   }
  },
  "timeline": [
