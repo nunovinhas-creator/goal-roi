@@ -30,7 +30,7 @@ Disciplina (fixada a 12/11/2026):
 - Características que só se conhecem depois do primeiro sinal (reforço, movimento da odd...) tornam a hipótese
   "informativa": explica, mas não dá para apostar no momento do sinal, e não entra na lista "a seguir".
 """
-import collections, copy, dataclasses, hashlib, itertools, json, math, re
+import collections, copy, dataclasses, gzip, hashlib, itertools, json, math, os, pathlib, re
 from datetime import datetime, timedelta, timezone
 
 from . import (certification, chronology, freshness, insights, match_identity, opportunity_results, scientific_commitments,
@@ -696,14 +696,17 @@ def signal_fingerprint(b, memo):
 
 
 def content_key(rows, memo):
-    """Impressões digitais dos sinais, pela ordem; None se algum não tiver impressão digital fiável ou se a memória estiver
-    desligada (calcular sem memória)."""
+    """Impressão digital de um conjunto de sinais, pela ordem (SHA-256 das impressões de cada um); None se algum não tiver
+    impressão digital fiável ou se a memória estiver desligada (calcular sem memória)."""
     if not MEMORY:
         return None
     try:
-        return tuple(signal_fingerprint(b, memo) for b in rows)
+        return hashlib.sha256('\n'.join(signal_fingerprint(b, memo) for b in rows).encode('ascii')).hexdigest()
     except (TypeError, ValueError):
         return None
+
+
+_TOUCHED = set()   # chaves usadas neste processo: só estas são gravadas (a memória em disco não cresce sem fim)
 
 
 def remember(key, compute):
@@ -711,6 +714,8 @@ def remember(key, compute):
     Devolve sempre uma cópia: o que fica guardado não pode ser alterado por quem o usa."""
     if key is None or not MEMORY:
         return compute()
+    key = '|'.join(key)
+    _TOUCHED.add(key)
     hit = _STEPS_CACHE.get(key)
     if hit is not None:
         _STEPS_CACHE.move_to_end(key)
@@ -722,9 +727,122 @@ def remember(key, compute):
     return value
 
 
+# ---- memória entre execuções (P10, 3.º passo) ------------------------------------------------------------------------
+# JSON (nunca pickle: um ficheiro adulterado não executa código), com a versão do código: qualquer alteração a um ficheiro de
+# scangoal/ invalida a memória inteira, porque os valores guardados foram calculados por aquele código. Ficheiro ilegível,
+# de outro formato ou de outra versão: ignorado, tudo é calculado de raiz.
+MEMORY_FORMAT = 'goal-roi/brain-memory/1'
+_CODE_VERSION = None
+
+
+def code_version():
+    global _CODE_VERSION
+    if _CODE_VERSION is None:
+        h = hashlib.sha256()
+        for path in sorted(pathlib.Path(__file__).resolve().parent.glob('*.py')):
+            h.update(path.name.encode('utf-8') + b'\0' + path.read_bytes() + b'\0')
+        _CODE_VERSION = h.hexdigest()
+    return _CODE_VERSION
+
+
+def _encode(value):
+    if isinstance(value, tuple):
+        return {'__tuple__': [_encode(v) for v in value]}
+    if isinstance(value, list):
+        return [_encode(v) for v in value]
+    if isinstance(value, dict):
+        if not all(isinstance(k, str) for k in value) or {'__tuple__', '__datetime__', '__steps__'} & set(value):
+            raise TypeError('unsupported mapping')
+        return {k: _encode(v) for k, v in value.items()}
+    if isinstance(value, datetime):
+        return {'__datetime__': value.isoformat()}
+    if value is None or isinstance(value, (bool, int, float, str)):
+        return value
+    raise TypeError(type(value).__name__)
+
+
+def _encode_steps(steps):
+    """Forma compacta dos passos jogo a jogo [(jogos, prob, hora ISO, {'at': datetime, 'prospective_games': n})]:
+    [[jogos, prob, hora ISO, at ISO, n]]. Qualquer outra forma: codificação genérica (_encode)."""
+    out = []
+    for step in steps:
+        n, prob, iso, extra = step
+        if (type(step) is not tuple or not isinstance(extra, dict) or set(extra) != {'at', 'prospective_games'}
+                or not (extra['at'] is None or isinstance(extra['at'], datetime))):
+            raise TypeError('steps shape')
+        out.append([n, prob, iso, None if extra['at'] is None else extra['at'].isoformat(), extra['prospective_games']])
+    return {'__steps__': out}
+
+
+def _decode_steps(rows):
+    return [(n, prob, iso, {'at': None if at is None else datetime.fromisoformat(at), 'prospective_games': pro})
+            for n, prob, iso, at, pro in rows]
+
+
+def _decode(value):
+    if isinstance(value, list):
+        return [_decode(v) for v in value]
+    if isinstance(value, dict):
+        if set(value) == {'__tuple__'}:
+            return tuple(_decode(v) for v in value['__tuple__'])
+        if set(value) == {'__datetime__'}:
+            return datetime.fromisoformat(value['__datetime__'])
+        if set(value) == {'__steps__'}:
+            return _decode_steps(value['__steps__'])
+        return {k: _decode(v) for k, v in value.items()}
+    return value
+
+
+def load_memory(path):
+    """Carrega a memória gravada por save_memory(); devolve o número de entradas aceites (0 se ignorada)."""
+    try:
+        with gzip.open(path, 'rt', encoding='utf-8') as handle:
+            data = json.load(handle)
+        if not isinstance(data, dict) or data.get('format') != MEMORY_FORMAT:
+            raise ValueError('format')
+        if data.get('code') != code_version():
+            print('BRAIN_MEMORY_IGNORED code changed')
+            return 0
+        entries = data['entries']
+        if not isinstance(entries, dict):
+            raise ValueError('entries')
+        loaded = {k: _decode(v) for k, v in entries.items() if isinstance(k, str)}
+    except FileNotFoundError:
+        return 0
+    except (OSError, ValueError, KeyError, TypeError, EOFError) as exc:
+        print('BRAIN_MEMORY_IGNORED', type(exc).__name__)
+        return 0
+    _STEPS_CACHE.update(loaded)
+    print('BRAIN_MEMORY_LOADED', len(loaded))
+    return len(loaded)
+
+
+def save_memory(path):
+    """Grava, de forma atómica, só as entradas usadas neste processo."""
+    entries = {}
+    for key in _TOUCHED:
+        if key in _STEPS_CACHE:
+            value = _STEPS_CACHE[key]
+            try:
+                encoded = _encode_steps(value) if key.startswith('steps|') else _encode(value)
+                if _decode(json.loads(json.dumps(encoded))) != value:   # só guarda o que volta exatamente igual
+                    continue
+                entries[key] = encoded
+            except (TypeError, ValueError):
+                continue
+    path = pathlib.Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + '.tmp')
+    with gzip.open(tmp, 'wt', encoding='utf-8', compresslevel=1) as handle:
+        json.dump({'format': MEMORY_FORMAT, 'code': code_version(), 'entries': entries}, handle, separators=(',', ':'))
+    os.replace(tmp, path)
+    print('BRAIN_MEMORY_SAVED', len(entries))
+    return len(entries)
+
+
 def remembered_game_steps(match, born, ordered, memo, mkey=None):
     mkey = content_key(match, memo) if mkey is None else mkey
-    key = None if mkey is None else ('steps', chronology.iso(born) if born is not None else None, mkey)
+    key = None if mkey is None else ('steps', chronology.iso(born) if born is not None else '-', mkey)
     return remember(key, lambda: game_steps(match, born, prospective_from=born, ordered=ordered))
 
 
@@ -848,8 +966,6 @@ def evaluate_core(signals, registry, *, exploratory=False, as_of=None):
             # O mesmo que insights.prob_better(match, pool − match), sem refazer os jogos que a hipótese não toca.
             if pool_key not in pool_keys:
                 pool_keys[pool_key] = content_key([b for b, at in pool], memo)
-                if pool_keys[pool_key] is not None:   # a chave guarda o resumo do conjunto, não a lista inteira
-                    pool_keys[pool_key] = hashlib.sha256('\n'.join(pool_keys[pool_key]).encode()).hexdigest()
             pkey = pool_keys[pool_key]
             s['prob_adds'] = remember(
                 None if mkey is None or pkey is None else ('prob_adds', pkey, mkey),
