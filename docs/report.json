@@ -3,25 +3,24 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-16T12:19:07.977559+00:00",
- "messages": 16872,
+ "generated_at_utc": "2026-12-16T12:22:45.560874+00:00",
+ "messages": 16874,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
   "BETFAIR": 4510,
   "STAKE_LOAD": 2938,
-  "OPEN_GAME": 1016,
+  "OPEN_GAME": 1017,
   "TOTALS_FORM": 385,
   "WEAKENED_LINEUP": 77,
   "OPEN_GAME_NO_ODDS": 32,
   "FULL_TIME_NOTE": 147,
   "POLYMARKET": 2504,
-  "None": 4607,
+  "None": 4608,
   "TOTALS_FORM_NO_ODDS": 463
  },
- "unparsed": 7530,
+ "unparsed": 7531,
  "unparsed_samples": [
-  "📉 Odds drop: Persib Bandung",
   "📉 Odds drop: Cerdanyola del Valles",
   "📉 Odds drop: Aston Villa Women",
   "📉 Odds drop: London City Lionesses Women",
@@ -30,17 +29,18 @@
   "📉 Odds drop",
   "📉 Odds drop: Al Seeb",
   "📉 Odds drop",
-  "📉 Odds drop: Alo Egypt"
+  "📉 Odds drop: Alo Egypt",
+  "📉 Odds drop"
  ],
  "excluded_first_seen_with_result": 224,
  "excluded_edited_before_seen": 1,
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 23367,
+  "versions": 23369,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-16T12:16:53.752941+00:00",
+  "last_collected_at_utc": "2026-12-16T12:22:45.364706+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 626,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 18,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-16T12:18:53.393345+00:00",
+  "collector_last_run_utc": "2026-12-16T12:22:45.364706+00:00",
   "name_review": [
    {
     "bot": [
@@ -494,7 +494,7 @@
   "goal_lists": 3238,
   "goal_lists_consistent": 1233
  },
- "unique_bets": 5515,
+ "unique_bets": 5516,
  "settled_bets": 4261,
  "unsettled_market": 952,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -1172,7 +1172,7 @@
    "note": "ok"
   },
   "OPEN_GAME": {
-   "bets": 954,
+   "bets": 955,
    "settled": 935,
    "matches": 935,
    "wins": 394,
@@ -3753,7 +3753,7 @@
    "prob_above_cut": 0.764
   },
   "OPEN_GAME": {
-   "signals": 1015,
+   "signals": 1016,
    "with_result": 955,
    "hits": 403,
    "misses": 295,
@@ -5358,7 +5358,7 @@
   "calibration": [
    {
     "n": 298,
-    "signals": 356,
+    "signals": 357,
     "hits": 194,
     "misses": 104,
     "hit_rate": 0.643,
@@ -5487,8 +5487,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 6398,
-   "eligible": 5497,
+   "total": 6399,
+   "eligible": 5498,
    "excluded": 901,
    "reasons": {
     "no_valid_odds": 674,
@@ -8040,6 +8040,141 @@
      "bad_total": 44
     },
     {
+     "match_id": "al-fallujah-vs-alsinaat-alkahrabaiya-20261216",
+     "match": "AL Fallujah — Alsinaat Alkahrabaiya",
+     "league": "Iraq First Division",
+     "family": "Jogo aberto",
+     "type": "OPEN_GAME",
+     "phase": "live",
+     "when": "a decorrer",
+     "kickoff_utc": null,
+     "date_utc": "2026-12-16T12:20:34+00:00",
+     "minute": 56,
+     "score_at_signal": [
+      1,
+      1
+     ],
+     "market": "Asian Total",
+     "selection": "Over 2.5",
+     "odds": 1.45,
+     "odds_last": 1.45,
+     "max_mult": 1,
+     "share": null,
+     "share_last": null,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd até 1,50",
+     "odds_band_n": 110,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Jogo aberto | Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não",
+       "conditions": [
+        [
+         "Golos em falta para ganhar",
+         "até 1 golo"
+        ],
+        [
+         "Marcador no momento",
+         "empatado"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
+        ]
+       ],
+       "n": 154,
+       "games": 154,
+       "hits": 76,
+       "break_even": 0.6008,
+       "prob_above": 0.0034,
+       "roi": -0.136,
+       "economics": {
+        "admitted": 192,
+        "results_confirmed": 192,
+        "wins": 73,
+        "losses": 77,
+        "voids": 42,
+        "imputed_losses": 0,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 192
+        },
+        "decision_days": 25,
+        "largest_day_share": 0.1042,
+        "se_day_clustered_odds_minus_2pct": 0.0416,
+        "mean_advertised_odds": 1.7096,
+        "resolved_stake_units": 192,
+        "profit_advertised": -27.96,
+        "profit_odds_minus_2pct": -30.3508,
+        "roi_advertised": -0.1456,
+        "roi_odds_minus_2pct": -0.1581,
+        "confirmed_hit_rate": 0.4867,
+        "expected_profit": null
+       },
+       "edge": -0.1054,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Jogo aberto | Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não",
+       "conditions": [
+        [
+         "Marcador no momento",
+         "empatado"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
+        ]
+       ],
+       "n": 157,
+       "games": 157,
+       "hits": 78,
+       "break_even": 0.5988,
+       "prob_above": 0.0047,
+       "roi": -0.126,
+       "economics": {
+        "admitted": 198,
+        "results_confirmed": 197,
+        "wins": 74,
+        "losses": 78,
+        "voids": 45,
+        "imputed_losses": 1,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 198
+        },
+        "decision_days": 25,
+        "largest_day_share": 0.101,
+        "se_day_clustered_odds_minus_2pct": 0.0402,
+        "mean_advertised_odds": 1.7225,
+        "resolved_stake_units": 198,
+        "profit_advertised": -28.59,
+        "profit_odds_minus_2pct": -31.0282,
+        "roi_advertised": -0.1444,
+        "roi_odds_minus_2pct": -0.1567,
+        "confirmed_hit_rate": 0.4868,
+        "expected_profit": null
+       },
+       "edge": -0.1004,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 142
+    },
+    {
      "match_id": "vianense-vs-mafra-20261216",
      "match": "Vianense — Mafra",
      "league": "Portuguese Cup",
@@ -8315,9 +8450,9 @@
     "misto": 5,
     "sem evidência": 0,
     "contraditório": 0,
-    "evitar": 2
+    "evitar": 3
    },
-   "generated_utc": "2026-12-16T12:19:07+00:00",
+   "generated_utc": "2026-12-16T12:22:45+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -8781,7 +8916,7 @@
     "roi_cut": -0.0812
    },
    "skipped": {
-    "bets": 576,
+    "bets": 577,
     "settled": 452,
     "games": 452,
     "wins": 262,
@@ -393315,10 +393450,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5515,
+  "total_bets": 5516,
   "settled_bets": 4261,
-  "committed_games": 2315,
-  "bets_with_fixture": 5497,
+  "committed_games": 2316,
+  "bets_with_fixture": 5498,
   "max_units_per_game": 35,
   "games_with_multiple_units": 814,
   "timed_settlements": 4253,
@@ -431930,6 +432065,13 @@
     "w": null,
     "o": 1.8,
     "t": "BETFAIR/pre"
+   },
+   {
+    "d": "2026-12-16T12:22:45.364706+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.45,
+    "t": "OPEN_GAME"
    }
   ]
  },
@@ -431995,7 +432137,7 @@
     "days_to_conclusion": 0
    },
    "OPEN_GAME": {
-    "signals": 945,
+    "signals": 946,
     "with_result": 935,
     "hits": 394,
     "misses": 292,
@@ -432048,7 +432190,7 @@
     "roi_announced_odds": -0.0158,
     "seen_late": 0,
     "by_bot_mark": 664,
-    "per_day": 34.0,
+    "per_day": 33.9,
     "days_to_hint": 0,
     "days_to_conclusion": 0
    },
@@ -432559,7 +432701,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q6 Open game: sinal do minuto 46 em diante": {
-   "bets": 847,
+   "bets": 848,
    "settled": 835,
    "matches": 835,
    "wins": 346,
@@ -432593,7 +432735,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5515,
+   "bets": 5516,
    "settled": 4261,
    "matches": 2001,
    "wins": 2037,
@@ -432628,7 +432770,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 4547,
+  "bets": 4548,
   "settled": 3609,
   "matches": 1869,
   "wins": 1742,
@@ -432703,6 +432845,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-16T12:20:34+00:00",
+   "match_id": "al-fallujah-vs-alsinaat-alkahrabaiya-20261216",
+   "group": "OPEN_GAME",
+   "match": "AL Fallujah — Alsinaat Alkahrabaiya",
+   "selection": "Over 2.5",
+   "odds": 1.45,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-16T11:46:53+00:00",
    "match_id": "vianense-vs-mafra-20261216",
@@ -433622,22 +433777,6 @@
    "settled_by": "resultado",
    "n_signals": 2,
    "max_mult": 2
-  },
-  {
-   "date_utc": "2026-12-15T17:22:03+00:00",
-   "match_id": "maccabi-neve-shaanan-eldad-vs-hapoel-tirat-hacarmel-20261215",
-   "group": "TOTALS_FORM",
-   "match": "Maccabi Neve Shaanan Eldad — Hapoel Tirat HaCarmel",
-   "selection": "Over 0.75",
-   "odds": 1.69,
-   "ft": [
-    0,
-    0
-   ],
-   "w": -1.0,
-   "settled_by": "resultado",
-   "n_signals": 1,
-   "max_mult": 1
   }
  ],
  "unsettled": [
@@ -434929,33 +435068,6 @@
     1
    ]
   },
-  "maccabi-neve-shaanan-eldad-vs-hapoel-tirat-hacarmel-20261215": {
-   "teams": [
-    "Maccabi Neve Shaanan Eldad",
-    "Hapoel Tirat HaCarmel"
-   ],
-   "events": [
-    {
-     "d": "2026-12-15T17:22:03+00:00",
-     "k": "TOTALS_FORM",
-     "phase": "live",
-     "selection": "Over 0.75",
-     "odds": 1.69,
-     "minute": 62,
-     "score_at_signal": [
-      0,
-      0
-     ],
-     "market": "Asian Total"
-    }
-   ],
-   "goals": null,
-   "goals_source": null,
-   "ft": [
-    0,
-    0
-   ]
-  },
   "ce-europa-vs-malaga-20261215": {
    "teams": [
     "CE Europa",
@@ -435900,6 +436012,32 @@
      "share": 90,
      "mkt_volume": 10000.0,
      "market": "1X2"
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
+  },
+  "al-fallujah-vs-alsinaat-alkahrabaiya-20261216": {
+   "teams": [
+    "AL Fallujah",
+    "Alsinaat Alkahrabaiya"
+   ],
+   "events": [
+    {
+     "d": "2026-12-16T12:20:34+00:00",
+     "k": "OPEN_GAME",
+     "phase": "live",
+     "selection": "Over 2.5",
+     "odds": 1.45,
+     "minute": 56,
+     "score_at_signal": [
+      1,
+      1
+     ],
+     "rhythm": 84,
+     "bot_over_pct": 76,
+     "market": "Asian Total"
     }
    ],
    "goals": null,
@@ -442128,7 +442266,7 @@
    "day": "2026-12-15"
   },
   {
-   "bets": 13,
+   "bets": 14,
    "settled": 6,
    "wins": 3,
    "units": -1.05,
