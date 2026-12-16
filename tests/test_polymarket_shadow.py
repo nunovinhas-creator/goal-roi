@@ -7,6 +7,7 @@ import re
 import subprocess
 import tempfile
 import unittest
+from urllib.parse import urlsplit
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from email.message import Message
@@ -722,7 +723,7 @@ class Coverage(unittest.TestCase):
         row = ps.coverage(signal(), get=remote)
         self.assertEqual(row['status'], 'contract_verified')
         self.assertEqual(row['condition_id'], CONDITION)
-        self.assertFalse(any('clob.polymarket.com' in u for u in remote.urls))
+        self.assertFalse(any(urlsplit(u).hostname == 'clob.polymarket.com' for u in remote.urls))
 
     def test_coverage_falls_back_to_closed_events(self):
         remote = FakeRemote()

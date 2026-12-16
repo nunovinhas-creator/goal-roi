@@ -45,7 +45,7 @@
 <script>
 const pct = (x, d = 1) => x == null ? '—' : (100 * x).toFixed(d).replace('.', ',') + ' %';
 const ic = (lo, hi) => lo == null ? 'sem IC' : `[${pct(lo)}; ${pct(hi)}]`;
-const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const trl = x => x == null ? '—' : (x === 'inf' ? '∞' : String(x).replace('.', ','));
 fetch('veredito.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(V => {
   document.getElementById('meta').textContent = 'Calculado em ' + new Date(V.calculado_em_utc).toLocaleString('pt-PT', {timeZone: 'Europe/Lisbon'}) + ' (Lisboa). Fonte: data/ledger/picks_ledger.csv. ' + V.metodo.bootstrap + '.';
