@@ -4,7 +4,7 @@ Regra principal: 1 unidade na seleção indicada, à odd do PRIMEIRO sinal de ca
 Sinal = primeira versão da mensagem; resultado = FT em qualquer versão de qualquer mensagem do mesmo jogo.
 Secção "questions": cortes escritos ANTES de haver dados (exploratórios; nunca contam como conclusão).
 """
-import os
+import os, sys
 import collections, csv, json, math, pathlib, re
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
@@ -1027,7 +1027,7 @@ def main():
         try:
             brain.save_memory(memory)
         except OSError as exc:   # a memória é só aceleração: nunca impede o relatório
-            print('BRAIN_MEMORY_NOT_SAVED', type(exc).__name__)
+            print('BRAIN_MEMORY_NOT_SAVED', type(exc).__name__, file=sys.stderr)
     out = data_dir() / 'report.json'
     atomic_io.write_json(out, report, indent=1, ensure_ascii=False)
     for problem in report_schema.problems(report):   # aviso, nunca bloqueia a publicação: o teste do CI é a barreira

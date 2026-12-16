@@ -30,7 +30,7 @@ Disciplina (fixada a 12/11/2026):
 - Características que só se conhecem depois do primeiro sinal (reforço, movimento da odd...) tornam a hipótese
   "informativa": explica, mas não dá para apostar no momento do sinal, e não entra na lista "a seguir".
 """
-import collections, copy, dataclasses, gzip, hashlib, itertools, json, math, os, pathlib, re
+import collections, copy, dataclasses, gzip, hashlib, itertools, json, math, os, pathlib, re, sys
 from datetime import datetime, timedelta, timezone
 
 from . import (certification, chronology, freshness, insights, match_identity, opportunity_results, scientific_commitments,
@@ -793,6 +793,11 @@ def _decode(value):
     return value
 
 
+def _memory_log(*parts):
+    # stderr: o passo Report do workflow descarta o stdout (python -m scangoal.report > /dev/null)
+    print(*parts, file=sys.stderr, flush=True)
+
+
 def load_memory(path):
     """Carrega a memória gravada por save_memory(); devolve o número de entradas aceites (0 se ignorada)."""
     try:
@@ -801,24 +806,29 @@ def load_memory(path):
         if not isinstance(data, dict) or data.get('format') != MEMORY_FORMAT:
             raise ValueError('format')
         if data.get('code') != code_version():
-            print('BRAIN_MEMORY_IGNORED code changed')
+            _memory_log('BRAIN_MEMORY_IGNORED code changed')
             return 0
         entries = data['entries']
         if not isinstance(entries, dict):
             raise ValueError('entries')
         loaded = {k: _decode(v) for k, v in entries.items() if isinstance(k, str)}
     except FileNotFoundError:
+        _memory_log('BRAIN_MEMORY_EMPTY')
         return 0
     except (OSError, ValueError, KeyError, TypeError, EOFError) as exc:
-        print('BRAIN_MEMORY_IGNORED', type(exc).__name__)
+        _memory_log('BRAIN_MEMORY_IGNORED', type(exc).__name__)
         return 0
     _STEPS_CACHE.update(loaded)
-    print('BRAIN_MEMORY_LOADED', len(loaded))
+    _memory_log('BRAIN_MEMORY_LOADED', len(loaded))
     return len(loaded)
 
 
 def save_memory(path):
-    """Grava, de forma atómica, só as entradas usadas neste processo."""
+    """Grava, de forma atómica, só as entradas usadas neste processo. Um processo que não avaliou nada (o watch sem
+    mensagens novas) não toca no ficheiro: antes regravava-o vazio e a recolha seguinte começava sem memória."""
+    if not _TOUCHED:
+        _memory_log('BRAIN_MEMORY_UNCHANGED')
+        return 0
     entries = {}
     for key in _TOUCHED:
         if key in _STEPS_CACHE:
@@ -836,7 +846,7 @@ def save_memory(path):
     with gzip.open(tmp, 'wt', encoding='utf-8', compresslevel=1) as handle:
         json.dump({'format': MEMORY_FORMAT, 'code': code_version(), 'entries': entries}, handle, separators=(',', ':'))
     os.replace(tmp, path)
-    print('BRAIN_MEMORY_SAVED', len(entries))
+    _memory_log('BRAIN_MEMORY_SAVED', len(entries))
     return len(entries)
 
 
