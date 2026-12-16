@@ -3,14 +3,14 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-16T13:13:11.643896+00:00",
- "messages": 16891,
+ "generated_at_utc": "2026-12-16T13:22:13.767487+00:00",
+ "messages": 16892,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
   "BETFAIR": 4516,
   "STAKE_LOAD": 2938,
-  "OPEN_GAME": 1019,
+  "OPEN_GAME": 1020,
   "TOTALS_FORM": 386,
   "WEAKENED_LINEUP": 77,
   "OPEN_GAME_NO_ODDS": 32,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 23390,
+  "versions": 23391,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-16T13:13:11.405851+00:00",
+  "last_collected_at_utc": "2026-12-16T13:19:10.386344+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 626,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 18,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-16T13:13:11.405851+00:00",
+  "collector_last_run_utc": "2026-12-16T13:22:03.805903+00:00",
   "name_review": [
    {
     "bot": [
@@ -494,7 +494,7 @@
   "goal_lists": 3241,
   "goal_lists_consistent": 1236
  },
- "unique_bets": 5520,
+ "unique_bets": 5521,
  "settled_bets": 4264,
  "unsettled_market": 952,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -1172,7 +1172,7 @@
    "note": "ok"
   },
   "OPEN_GAME": {
-   "bets": 957,
+   "bets": 958,
    "settled": 937,
    "matches": 937,
    "wins": 396,
@@ -3754,7 +3754,7 @@
    "prob_above_cut": 0.764
   },
   "OPEN_GAME": {
-   "signals": 1018,
+   "signals": 1019,
    "with_result": 957,
    "hits": 405,
    "misses": 295,
@@ -4785,7 +4785,7 @@
    },
    {
     "n": 81,
-    "signals": 281,
+    "signals": 280,
     "hits": 39,
     "misses": 42,
     "hit_rate": 0.4815,
@@ -4866,7 +4866,7 @@
    },
    {
     "n": 250,
-    "signals": 367,
+    "signals": 368,
     "hits": 149,
     "misses": 101,
     "hit_rate": 0.5893,
@@ -4893,7 +4893,7 @@
    },
    {
     "n": 311,
-    "signals": 479,
+    "signals": 480,
     "hits": 187,
     "misses": 124,
     "hit_rate": 0.5934,
@@ -5384,7 +5384,7 @@
    },
    {
     "n": 2349,
-    "signals": 3312,
+    "signals": 3313,
     "hits": 1324,
     "misses": 1025,
     "hit_rate": 0.5543,
@@ -5488,8 +5488,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 6404,
-   "eligible": 5502,
+   "total": 6405,
+   "eligible": 5503,
    "excluded": 902,
    "reasons": {
     "no_valid_odds": 675,
@@ -7108,6 +7108,195 @@
   "agenda": {
    "items": [
     {
+     "match_id": "pusamania-borneo-vs-ratchaburi-fc-20261216",
+     "match": "Pusamania Borneo — Ratchaburi FC",
+     "league": "Asian ASEAN Club Championship",
+     "family": "Jogo aberto",
+     "type": "OPEN_GAME",
+     "phase": "live",
+     "when": "a decorrer",
+     "kickoff_utc": null,
+     "date_utc": "2026-12-16T13:17:49+00:00",
+     "minute": 59,
+     "score_at_signal": [
+      1,
+      1
+     ],
+     "market": "Asian Total",
+     "selection": "Over 3",
+     "odds": 1.62,
+     "odds_last": 1.62,
+     "max_mult": 1,
+     "share": null,
+     "share_last": null,
+     "verdict": "misto",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 491,
+     "good": [
+      {
+       "id": "Jogo aberto | Hora (UTC) = tarde & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = sim",
+       "conditions": [
+        [
+         "Hora (UTC)",
+         "tarde"
+        ],
+        [
+         "Marcador no momento",
+         "empatado"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "sim"
+        ]
+       ],
+       "n": 18,
+       "games": 18,
+       "hits": 14,
+       "break_even": 0.5553,
+       "prob_above": 0.9352,
+       "roi": 0.3512,
+       "economics": {
+        "admitted": 15,
+        "results_confirmed": 14,
+        "wins": 10,
+        "losses": 3,
+        "voids": 1,
+        "imputed_losses": 1,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 15
+        },
+        "decision_days": 5,
+        "largest_day_share": 0.4,
+        "se_day_clustered_odds_minus_2pct": 0.1177,
+        "mean_advertised_odds": 1.7807,
+        "resolved_stake_units": 15,
+        "profit_advertised": 3.265,
+        "profit_odds_minus_2pct": 2.9297,
+        "roi_advertised": 0.2177,
+        "roi_odds_minus_2pct": 0.1953,
+        "confirmed_hit_rate": 0.7692,
+        "expected_profit": null
+       },
+       "edge": 0.1375,
+       "status": "em observação",
+       "source": "gerador"
+      }
+     ],
+     "good_total": 1,
+     "bad": [
+      {
+       "id": "Jogo aberto | Competição = liga & Marcador no momento = empatado & Ritmo indicado pelo bot = 90 ou mais",
+       "conditions": [
+        [
+         "Competição",
+         "liga"
+        ],
+        [
+         "Marcador no momento",
+         "empatado"
+        ],
+        [
+         "Ritmo indicado pelo bot",
+         "90 ou mais"
+        ]
+       ],
+       "n": 72,
+       "games": 72,
+       "hits": 34,
+       "break_even": 0.5914,
+       "prob_above": 0.02,
+       "roi": -0.1591,
+       "economics": {
+        "admitted": 90,
+        "results_confirmed": 88,
+        "wins": 31,
+        "losses": 36,
+        "voids": 21,
+        "imputed_losses": 2,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 90
+        },
+        "decision_days": 19,
+        "largest_day_share": 0.1222,
+        "se_day_clustered_odds_minus_2pct": 0.0728,
+        "mean_advertised_odds": 1.7251,
+        "resolved_stake_units": 90,
+        "profit_advertised": -17.405,
+        "profit_odds_minus_2pct": -18.3969,
+        "roi_advertised": -0.1934,
+        "roi_odds_minus_2pct": -0.2044,
+        "confirmed_hit_rate": 0.4627,
+        "expected_profit": null
+       },
+       "edge": -0.1145,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Jogo aberto | Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado",
+       "conditions": [
+        [
+         "Golos em falta para ganhar",
+         "até 1 golo"
+        ],
+        [
+         "Marcador no momento",
+         "empatado"
+        ]
+       ],
+       "n": 203,
+       "games": 203,
+       "hits": 109,
+       "break_even": 0.5957,
+       "prob_above": 0.0327,
+       "roi": -0.0763,
+       "economics": {
+        "admitted": 272,
+        "results_confirmed": 260,
+        "wins": 105,
+        "losses": 93,
+        "voids": 62,
+        "imputed_losses": 12,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 272
+        },
+        "decision_days": 28,
+        "largest_day_share": 0.0993,
+        "se_day_clustered_odds_minus_2pct": 0.0331,
+        "mean_advertised_odds": 1.7211,
+        "resolved_stake_units": 272,
+        "profit_advertised": -34.4,
+        "profit_odds_minus_2pct": -37.802,
+        "roi_advertised": -0.1265,
+        "roi_odds_minus_2pct": -0.139,
+        "confirmed_hit_rate": 0.5303,
+        "expected_profit": null
+       },
+       "edge": -0.0634,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 86
+    },
+    {
      "match_id": "crystal-palace-vs-sunderland-20261216",
      "match": "Crystal Palace — Sunderland",
      "league": "England EFL Cup",
@@ -8041,145 +8230,6 @@
      "bad_total": 44
     },
     {
-     "match_id": "chennaiyin-vs-inter-kashi-fc-20261216",
-     "match": "Chennaiyin — Inter Kashi FC",
-     "league": "Indian Super League",
-     "family": "Jogo aberto",
-     "type": "OPEN_GAME",
-     "phase": "live",
-     "when": "a decorrer",
-     "kickoff_utc": null,
-     "date_utc": "2026-12-16T12:50:23+00:00",
-     "minute": 62,
-     "score_at_signal": [
-      2,
-      0
-     ],
-     "market": "Asian Total",
-     "selection": "Over 3",
-     "odds": 1.84,
-     "odds_last": 1.84,
-     "max_mult": 1,
-     "share": null,
-     "share_last": null,
-     "verdict": "evitar",
-     "conflict": false,
-     "validated": false,
-     "odds_band": "odd 1,50 a 2,00",
-     "odds_band_n": 491,
-     "good": [],
-     "good_total": 0,
-     "bad": [
-      {
-       "id": "Jogo aberto | Faixa de odd = odd 1,50 a 2,00 & Minuto = 61 em diante & Ritmo indicado pelo bot = menos de 90",
-       "conditions": [
-        [
-         "Faixa de odd",
-         "odd 1,50 a 2,00"
-        ],
-        [
-         "Minuto",
-         "61 em diante"
-        ],
-        [
-         "Ritmo indicado pelo bot",
-         "menos de 90"
-        ]
-       ],
-       "n": 115,
-       "games": 115,
-       "hits": 56,
-       "break_even": 0.5742,
-       "prob_above": 0.0244,
-       "roi": -0.1328,
-       "economics": {
-        "admitted": 144,
-        "results_confirmed": 138,
-        "wins": 52,
-        "losses": 56,
-        "voids": 30,
-        "imputed_losses": 5,
-        "pending": 1,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 144
-        },
-        "decision_days": 24,
-        "largest_day_share": 0.0979,
-        "se_day_clustered_odds_minus_2pct": 0.0579,
-        "mean_advertised_odds": 1.7562,
-        "resolved_stake_units": 143,
-        "profit_advertised": -23.965,
-        "profit_odds_minus_2pct": -25.7057,
-        "roi_advertised": -0.1676,
-        "roi_odds_minus_2pct": -0.1798,
-        "confirmed_hit_rate": 0.4815,
-        "expected_profit": null
-       },
-       "edge": -0.0885,
-       "status": "abandonada",
-       "source": "gerador"
-      },
-      {
-       "id": "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Marcador no momento = diferença de 2 ou mais golos & Minuto = 61 em diante",
-       "conditions": [
-        [
-         "Confiança indicada pelo bot",
-         "menos de 95 %"
-        ],
-        [
-         "Marcador no momento",
-         "diferença de 2 ou mais golos"
-        ],
-        [
-         "Minuto",
-         "61 em diante"
-        ]
-       ],
-       "n": 68,
-       "games": 68,
-       "hits": 31,
-       "break_even": 0.5738,
-       "prob_above": 0.0303,
-       "roi": -0.1617,
-       "economics": {
-        "admitted": 91,
-        "results_confirmed": 86,
-        "wins": 26,
-        "losses": 36,
-        "voids": 24,
-        "imputed_losses": 3,
-        "pending": 2,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 91
-        },
-        "decision_days": 19,
-        "largest_day_share": 0.1236,
-        "se_day_clustered_odds_minus_2pct": 0.0898,
-        "mean_advertised_odds": 1.7834,
-        "resolved_stake_units": 89,
-        "profit_advertised": -20.125,
-        "profit_odds_minus_2pct": -21.0125,
-        "roi_advertised": -0.2261,
-        "roi_odds_minus_2pct": -0.2361,
-        "confirmed_hit_rate": 0.4194,
-        "expected_profit": null
-       },
-       "edge": -0.1062,
-       "status": "abandonada",
-       "source": "gerador"
-      }
-     ],
-     "bad_total": 99
-    },
-    {
      "match_id": "vianense-vs-mafra-20261216",
      "match": "Vianense — Mafra",
      "league": "Portuguese Cup",
@@ -8452,12 +8502,12 @@
    ],
    "counts": {
     "favorável": 0,
-    "misto": 5,
+    "misto": 6,
     "sem evidência": 0,
     "contraditório": 0,
-    "evitar": 3
+    "evitar": 2
    },
-   "generated_utc": "2026-12-16T13:13:11+00:00",
+   "generated_utc": "2026-12-16T13:22:13+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -17654,19 +17704,19 @@
      "prob_above": 0.7547,
      "roi": 0.0311,
      "economics": {
-      "admitted": 30,
+      "admitted": 31,
       "results_confirmed": 24,
       "wins": 16,
       "losses": 8,
       "voids": 0,
       "imputed_losses": 3,
-      "pending": 3,
+      "pending": 4,
       "quarantined": 0,
       "scope": "prospective_exploratory",
       "status": "positive_exploratory",
       "stake_per_game": 1,
       "phases": {
-       "pre": 30
+       "pre": 31
       },
       "decision_days": 10,
       "largest_day_share": 0.2222,
@@ -392785,7 +392835,7 @@
     "no_executable_prices": 2802,
     "not_certified": 2802,
     "below_confirmation_sample": 2765,
-    "result_coverage": 2540,
+    "result_coverage": 2539,
     "non_positive_return": 1948,
     "below_decision_minimum": 1765,
     "concentrated_in_few_days": 1690,
@@ -395118,12 +395168,12 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5520,
+  "total_bets": 5521,
   "settled_bets": 4264,
   "committed_games": 2319,
-  "bets_with_fixture": 5502,
+  "bets_with_fixture": 5503,
   "max_units_per_game": 35,
-  "games_with_multiple_units": 815,
+  "games_with_multiple_units": 816,
   "timed_settlements": 4256,
   "payoff_revisions": 0,
   "priced_at_execution": null,
@@ -433768,6 +433818,13 @@
     "w": null,
     "o": 1.84,
     "t": "OPEN_GAME"
+   },
+   {
+    "d": "2026-12-16T13:19:10.386344+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.62,
+    "t": "OPEN_GAME"
    }
   ]
  },
@@ -433833,7 +433890,7 @@
     "days_to_conclusion": 0
    },
    "OPEN_GAME": {
-    "signals": 948,
+    "signals": 949,
     "with_result": 937,
     "hits": 396,
     "misses": 292,
@@ -434397,7 +434454,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q6 Open game: sinal do minuto 46 em diante": {
-   "bets": 850,
+   "bets": 851,
    "settled": 837,
    "matches": 837,
    "wins": 348,
@@ -434431,7 +434488,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5520,
+   "bets": 5521,
    "settled": 4264,
    "matches": 2004,
    "wins": 2039,
@@ -434466,7 +434523,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 4551,
+  "bets": 4552,
   "settled": 3612,
   "matches": 1872,
   "wins": 1744,
@@ -434541,6 +434598,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-16T13:17:49+00:00",
+   "match_id": "pusamania-borneo-vs-ratchaburi-fc-20261216",
+   "group": "OPEN_GAME",
+   "match": "Pusamania Borneo — Ratchaburi FC",
+   "selection": "Over 3",
+   "odds": 1.62,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-16T12:50:23+00:00",
    "match_id": "chennaiyin-vs-inter-kashi-fc-20261216",
@@ -435460,19 +435530,6 @@
    "settled_by": "resultado",
    "n_signals": 1,
    "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-15T18:36:44+00:00",
-   "match_id": "al-ahli-vs-al-ittifaq-dammam-20261215",
-   "group": "STAKE_LOAD/pre",
-   "match": "Al Ahli — Al Ittifaq Dammam",
-   "selection": "Over 3.5",
-   "odds": 1.6,
-   "ft": null,
-   "w": null,
-   "settled_by": null,
-   "n_signals": 1,
-   "max_mult": 1
   }
  ],
  "unsettled": [
@@ -436275,82 +436332,6 @@
    "goals_source": "bot",
    "ft": [
     1,
-    1
-   ]
-  },
-  "al-ahli-vs-al-ittifaq-dammam-20261215": {
-   "teams": [
-    "Al Ahli",
-    "Al Ittifaq Dammam"
-   ],
-   "events": [
-    {
-     "d": "2026-12-15T10:28:13+00:00",
-     "k": "STAKE_LOAD",
-     "phase": "pre",
-     "selection": "Under 3",
-     "odds": 1.88,
-     "market": "Asian Total",
-     "total": 5800.0
-    },
-    {
-     "d": "2026-12-15T17:12:40+00:00",
-     "k": "BETFAIR",
-     "phase": "live",
-     "mult": 1
-    },
-    {
-     "d": "2026-12-15T18:24:31+00:00",
-     "k": "OPEN_GAME",
-     "phase": "live",
-     "selection": "Over 4",
-     "odds": 1.57,
-     "minute": 63,
-     "score_at_signal": [
-      2,
-      1
-     ],
-     "rhythm": 99,
-     "bot_over_pct": 100,
-     "market": "Asian Total"
-    },
-    {
-     "d": "2026-12-15T18:36:44+00:00",
-     "k": "STAKE_LOAD",
-     "phase": "pre",
-     "selection": "Over 3.5",
-     "odds": 1.6,
-     "market": "Asian Total",
-     "total": 49000.0
-    },
-    {
-     "d": "2026-12-15T18:52:15+00:00",
-     "k": "BETFAIR",
-     "phase": "live",
-     "mult": 1
-    }
-   ],
-   "goals": [
-    [
-     19,
-     "1-0"
-    ],
-    [
-     42,
-     "2-0"
-    ],
-    [
-     45,
-     "2-1"
-    ],
-    [
-     90,
-     "3-1"
-    ]
-   ],
-   "goals_source": "bot",
-   "ft": [
-    3,
     1
    ]
   },
@@ -437633,6 +437614,21 @@
      "k": "BETFAIR",
      "phase": "live",
      "mult": 2
+    },
+    {
+     "d": "2026-12-16T13:17:49+00:00",
+     "k": "OPEN_GAME",
+     "phase": "live",
+     "selection": "Over 3",
+     "odds": 1.62,
+     "minute": 59,
+     "score_at_signal": [
+      1,
+      1
+     ],
+     "rhythm": 99,
+     "bot_over_pct": 77,
+     "market": "Asian Total"
     }
    ],
    "goals": null,
@@ -444016,7 +444012,7 @@
    "day": "2026-12-15"
   },
   {
-   "bets": 18,
+   "bets": 19,
    "settled": 9,
    "wins": 5,
    "units": -1.18,
