@@ -237,7 +237,7 @@ def main():
             try:
                 brain.save_memory(memory)
             except OSError as exc:
-                print('BRAIN_MEMORY_NOT_SAVED', type(exc).__name__)
+                print('BRAIN_MEMORY_NOT_SAVED', type(exc).__name__, file=sys.stderr)
     else:
         print('WATCH_NOT_CONFIGURED')
     time.sleep(max(0.0, total - (time.monotonic() - start)))   # a cadência fica igual, com ou sem leituras, dentro do prazo

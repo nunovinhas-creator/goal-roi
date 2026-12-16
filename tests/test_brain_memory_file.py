@@ -76,7 +76,21 @@ class MemoryFile(unittest.TestCase):
         with gzip.open(self.path, 'rt', encoding='utf-8') as handle:
             self.assertNotIn('summary|stale', json.load(handle)['entries'])
 
+    def test_process_that_evaluated_nothing_keeps_the_file(self):
+        """Production on 16/12: the report step saved the memory, then watch (no new messages, no rebuild) saved it
+        again with nothing touched and wiped it; every collection started cold."""
+        signals, registry, as_of = fixture()
+        brain.evaluate(signals, registry, MIN_SETTLED, as_of=as_of)
+        saved = brain.save_memory(self.path)                    # report step
+        self.fresh_process()                                     # watch: loads, never rebuilds
+        self.assertEqual(brain.load_memory(self.path), saved)
+        self.assertEqual(brain.save_memory(self.path), 0)
+        self.fresh_process()                                     # next collection
+        self.assertEqual(brain.load_memory(self.path), saved)
+
     def test_save_is_atomic(self):
+        signals, registry, as_of = fixture()
+        brain.evaluate(signals, registry, MIN_SETTLED, as_of=as_of)
         brain.save_memory(self.path)
         self.assertEqual(sorted(os.listdir(self.dir.name)), ['memory.json.gz'])
 
