@@ -517,6 +517,9 @@ def simulate_job(text, failing, shadow=True, *, authorization_fallback=False):
             f"(failure() || {fallback})": failed or authorization_fallback,
             # P2 Polymarket (ativação): simula o observador ligado; os seus passos toleram falhas.
             "vars.GOAL_ROI_POLYMARKET_SHADOW == 'on'": shadow,
+            # P10: memória do cérebro (só aceleração; os passos de gravação toleram falhas).
+            "steps.memory_after_report.outputs.sha != ''": True,
+            "steps.memory_after_watch.outputs.changed == 'true'": True,
         }
         go = all(facts[part] for part in cond.split(' && '))
         if not go:

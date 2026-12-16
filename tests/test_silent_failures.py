@@ -433,6 +433,9 @@ class Steps(unittest.TestCase):
                                      'Report Telegram authorization alert worker outcome',
                                      'Results from BSD (hourly at most; skipped without key)',
                                      'Results from Highlightly (every 90 minutes at most; skipped without key)',
+                                     # P10 (16/12/2026): memória do cérebro, só aceleração; nunca bloqueia a recolha.
+                                     'Save the brain memory after the fast reads',
+                                     'Save the brain memory after the report',
                                      # P2 Polymarket (ativação): observador sombra, só leitura, nunca bloqueia a recolha.
                                      'Start Telegram authorization alert worker',
                                      'Start the Polymarket shadow observer (inactive by default)',

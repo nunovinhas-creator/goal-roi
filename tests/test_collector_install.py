@@ -213,7 +213,9 @@ class WorkflowInstall(unittest.TestCase):
         self.assertNotIn('\n  validate:\n', production)   # the journal validation job left with the external journal
         uses = re.findall(r'uses: ([^\s#]+)', production)
         self.assertEqual(uses, ['actions/checkout@'+CHECKOUT_SHA, 'actions/setup-python@'+SETUP_PYTHON_SHA,
-                                'actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830',   # P10: brain memory (v4.3.0)
+                                'actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830',   # P10: brain memory (v4.3.0)
+                                'actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830',      # after the report
+                                'actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830',      # after the fast reads
                                 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'])
         self.assertNotIn('persist-credentials', production)     # default true: notify durability pushes
         self.assertNotIn('DURABLE_URL', production)
