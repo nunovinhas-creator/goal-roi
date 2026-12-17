@@ -3,12 +3,12 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-17T10:04:09.235011+00:00",
- "messages": 17153,
+ "generated_at_utc": "2026-12-17T10:15:50.566900+00:00",
+ "messages": 17154,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
-  "BETFAIR": 4628,
+  "BETFAIR": 4629,
   "STAKE_LOAD": 2989,
   "OPEN_GAME": 1038,
   "TOTALS_FORM": 393,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 23773,
+  "versions": 23774,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-17T09:55:52.073174+00:00",
+  "last_collected_at_utc": "2026-12-17T10:11:48.814490+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 635,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 17,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-17T10:04:01.498034+00:00",
+  "collector_last_run_utc": "2026-12-17T10:15:43.082709+00:00",
   "name_review": [
    {
     "bot": [
@@ -495,7 +495,7 @@
   "goal_lists": 3316,
   "goal_lists_consistent": 1268
  },
- "unique_bets": 5626,
+ "unique_bets": 5627,
  "settled_bets": 4341,
  "unsettled_market": 979,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -739,7 +739,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "BETFAIR/pre/mkt>=10K": {
-   "bets": 489,
+   "bets": 490,
    "settled": 439,
    "matches": 401,
    "wins": 205,
@@ -3698,7 +3698,7 @@
    "prob_above_cut": 0.7427
   },
   "BETFAIR/pre": {
-   "signals": 630,
+   "signals": 631,
    "with_result": 534,
    "hits": 245,
    "misses": 289,
@@ -4668,7 +4668,7 @@
    },
    {
     "n": 227,
-    "signals": 364,
+    "signals": 365,
     "hits": 100,
     "misses": 127,
     "hit_rate": 0.4405,
@@ -5127,7 +5127,7 @@
    },
    {
     "n": 475,
-    "signals": 574,
+    "signals": 575,
     "hits": 218,
     "misses": 257,
     "hit_rate": 0.4589,
@@ -5235,7 +5235,7 @@
    },
    {
     "n": 373,
-    "signals": 481,
+    "signals": 482,
     "hits": 157,
     "misses": 216,
     "hit_rate": 0.4209,
@@ -5427,7 +5427,7 @@
    },
    {
     "n": 1117,
-    "signals": 1570,
+    "signals": 1571,
     "hits": 492,
     "misses": 625,
     "hit_rate": 0.4394,
@@ -5506,8 +5506,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 6522,
-   "eligible": 5608,
+   "total": 6523,
+   "eligible": 5609,
    "excluded": 914,
    "reasons": {
     "no_valid_odds": 687,
@@ -7130,6 +7130,297 @@
   "agenda": {
    "items": [
     {
+     "match_id": "crvena-zvezda-vs-trabzonspor-20261217",
+     "match": "Crvena Zvezda — Trabzonspor",
+     "league": "UEFA Conference League",
+     "family": "Betfair",
+     "type": "BETFAIR",
+     "phase": "pre",
+     "when": "por começar",
+     "kickoff_utc": "2026-12-17T20:00+00:00",
+     "date_utc": "2026-12-17T10:10:20+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "1X2",
+     "selection": "Crvena Zvezda",
+     "odds": 2.24,
+     "odds_last": 2.24,
+     "max_mult": 1,
+     "share": 62,
+     "share_last": 62,
+     "verdict": "misto",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 2,00 a 3,00",
+     "odds_band_n": 236,
+     "good": [
+      {
+       "id": "Betfair | Dia = dia de semana & Seleção = equipa da casa & Sinal anterior de outro tipo no mesmo jogo = sim",
+       "conditions": [
+        [
+         "Dia",
+         "dia de semana"
+        ],
+        [
+         "Seleção",
+         "equipa da casa"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "sim"
+        ]
+       ],
+       "n": 26,
+       "games": 26,
+       "hits": 15,
+       "break_even": 0.3981,
+       "prob_above": 0.9405,
+       "roi": 0.6181,
+       "economics": {
+        "admitted": 17,
+        "results_confirmed": 15,
+        "wins": 8,
+        "losses": 7,
+        "voids": 0,
+        "imputed_losses": 2,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 4,
+         "pre": 13
+        },
+        "decision_days": 8,
+        "largest_day_share": 0.2353,
+        "se_day_clustered_odds_minus_2pct": 0.2419,
+        "mean_advertised_odds": 2.6473,
+        "resolved_stake_units": 17,
+        "profit_advertised": 3.2,
+        "profit_odds_minus_2pct": 2.796,
+        "roi_advertised": 0.1882,
+        "roi_odds_minus_2pct": 0.1645,
+        "confirmed_hit_rate": 0.5333,
+        "expected_profit": null
+       },
+       "edge": 0.1292,
+       "status": "em observação",
+       "source": "gerador"
+      },
+      {
+       "id": "Betfair | Quota de mercado = menos de 80 % & Seleção = equipa da casa & Sinal anterior de outro tipo no mesmo jogo = sim",
+       "conditions": [
+        [
+         "Quota de mercado",
+         "menos de 80 %"
+        ],
+        [
+         "Seleção",
+         "equipa da casa"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "sim"
+        ]
+       ],
+       "n": 46,
+       "games": 46,
+       "hits": 25,
+       "break_even": 0.4269,
+       "prob_above": 0.9247,
+       "roi": 0.3046,
+       "economics": {
+        "admitted": 31,
+        "results_confirmed": 28,
+        "wins": 14,
+        "losses": 14,
+        "voids": 0,
+        "imputed_losses": 2,
+        "pending": 0,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 5,
+         "pre": 26
+        },
+        "decision_days": 13,
+        "largest_day_share": 0.1667,
+        "se_day_clustered_odds_minus_2pct": 0.2288,
+        "mean_advertised_odds": 2.4214,
+        "resolved_stake_units": 30,
+        "profit_advertised": 1.42,
+        "profit_odds_minus_2pct": 0.7916,
+        "roi_advertised": 0.0473,
+        "roi_odds_minus_2pct": 0.0264,
+        "confirmed_hit_rate": 0.5,
+        "expected_profit": null
+       },
+       "edge": 0.0957,
+       "status": "em observação",
+       "source": "gerador"
+      },
+      {
+       "id": "Betfair | Seleção = equipa da casa & Sinal anterior de outro tipo no mesmo jogo = sim",
+       "conditions": [
+        [
+         "Seleção",
+         "equipa da casa"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "sim"
+        ]
+       ],
+       "n": 59,
+       "games": 59,
+       "hits": 31,
+       "break_even": 0.4321,
+       "prob_above": 0.9081,
+       "roi": 0.2527,
+       "economics": {
+        "admitted": 46,
+        "results_confirmed": 42,
+        "wins": 21,
+        "losses": 21,
+        "voids": 0,
+        "imputed_losses": 3,
+        "pending": 0,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 13,
+         "pre": 33
+        },
+        "decision_days": 16,
+        "largest_day_share": 0.1556,
+        "se_day_clustered_odds_minus_2pct": 0.1992,
+        "mean_advertised_odds": 2.5326,
+        "resolved_stake_units": 45,
+        "profit_advertised": 4.69,
+        "profit_odds_minus_2pct": 3.6962,
+        "roi_advertised": 0.1042,
+        "roi_odds_minus_2pct": 0.0821,
+        "confirmed_hit_rate": 0.5,
+        "expected_profit": null
+       },
+       "edge": 0.0798,
+       "status": "em observação",
+       "source": "gerador"
+      }
+     ],
+     "good_total": 7,
+     "bad": [
+      {
+       "id": "Betfair | Antecedência = mais de 60 min & Dia = dia de semana",
+       "conditions": [
+        [
+         "Antecedência",
+         "mais de 60 min"
+        ],
+        [
+         "Dia",
+         "dia de semana"
+        ]
+       ],
+       "n": 162,
+       "games": 151,
+       "hits": 65,
+       "break_even": 0.4847,
+       "prob_above": 0.0204,
+       "roi": -0.2134,
+       "economics": {
+        "admitted": 176,
+        "results_confirmed": 146,
+        "wins": 59,
+        "losses": 87,
+        "voids": 0,
+        "imputed_losses": 22,
+        "pending": 7,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 176
+        },
+        "decision_days": 19,
+        "largest_day_share": 0.1369,
+        "se_day_clustered_odds_minus_2pct": 0.0499,
+        "mean_advertised_odds": 2.2099,
+        "resolved_stake_units": 168,
+        "profit_advertised": -50.92,
+        "profit_odds_minus_2pct": -53.2616,
+        "roi_advertised": -0.3031,
+        "roi_odds_minus_2pct": -0.317,
+        "confirmed_hit_rate": 0.4041,
+        "expected_profit": null
+       },
+       "edge": -0.0801,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Betfair | Antecedência = mais de 60 min & Competição = liga & Dia = dia de semana",
+       "conditions": [
+        [
+         "Antecedência",
+         "mais de 60 min"
+        ],
+        [
+         "Competição",
+         "liga"
+        ],
+        [
+         "Dia",
+         "dia de semana"
+        ]
+       ],
+       "n": 136,
+       "games": 128,
+       "hits": 54,
+       "break_even": 0.4853,
+       "prob_above": 0.0243,
+       "roi": -0.2417,
+       "economics": {
+        "admitted": 141,
+        "results_confirmed": 122,
+        "wins": 47,
+        "losses": 75,
+        "voids": 0,
+        "imputed_losses": 13,
+        "pending": 5,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 141
+        },
+        "decision_days": 13,
+        "largest_day_share": 0.1704,
+        "se_day_clustered_odds_minus_2pct": 0.0575,
+        "mean_advertised_odds": 2.1254,
+        "resolved_stake_units": 135,
+        "profit_advertised": -46.04,
+        "profit_odds_minus_2pct": -47.8192,
+        "roi_advertised": -0.341,
+        "roi_odds_minus_2pct": -0.3542,
+        "confirmed_hit_rate": 0.3852,
+        "expected_profit": null
+       },
+       "edge": -0.0834,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 61
+    },
+    {
      "match_id": "monaco-vs-lincoln-red-imps-20261217",
      "match": "Monaco — Lincoln Red Imps",
      "league": "UEFA Conference League",
@@ -8545,20 +8836,20 @@
        "prob_above": 0.0088,
        "roi": -0.1215,
        "economics": {
-        "admitted": 304,
+        "admitted": 305,
         "results_confirmed": 145,
         "wins": 80,
         "losses": 62,
         "voids": 3,
         "imputed_losses": 149,
-        "pending": 8,
+        "pending": 9,
         "quarantined": 2,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
          "live": 122,
-         "pre": 182
+         "pre": 183
         },
         "decision_days": 24,
         "largest_day_share": 0.1156,
@@ -8907,20 +9198,20 @@
        "prob_above": 0.0088,
        "roi": -0.1215,
        "economics": {
-        "admitted": 304,
+        "admitted": 305,
         "results_confirmed": 145,
         "wins": 80,
         "losses": 62,
         "voids": 3,
         "imputed_losses": 149,
-        "pending": 8,
+        "pending": 9,
         "quarantined": 2,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
          "live": 122,
-         "pre": 182
+         "pre": 183
         },
         "decision_days": 24,
         "largest_day_share": 0.1156,
@@ -9344,12 +9635,12 @@
    ],
    "counts": {
     "favorável": 0,
-    "misto": 8,
+    "misto": 9,
     "sem evidência": 0,
     "contraditório": 0,
     "evitar": 3
    },
-   "generated_utc": "2026-12-17T10:04:09+00:00",
+   "generated_utc": "2026-12-17T10:15:50+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -15054,20 +15345,20 @@
      "prob_above": 0.9863,
      "roi": -0.0791,
      "economics": {
-      "admitted": 118,
+      "admitted": 119,
       "results_confirmed": 88,
       "wins": 56,
       "losses": 28,
       "voids": 4,
       "imputed_losses": 30,
-      "pending": 0,
+      "pending": 1,
       "quarantined": 0,
       "scope": "prospective_exploratory",
       "status": "nonpositive_exploratory",
       "stake_per_game": 1,
       "phases": {
        "live": 21,
-       "pre": 97
+       "pre": 98
       },
       "decision_days": 24,
       "largest_day_share": 0.1186,
@@ -17978,19 +18269,19 @@
      "prob_above": 0.9717,
      "roi": -0.1646,
      "economics": {
-      "admitted": 148,
+      "admitted": 149,
       "results_confirmed": 100,
       "wins": 59,
       "losses": 36,
       "voids": 5,
       "imputed_losses": 43,
-      "pending": 5,
+      "pending": 6,
       "quarantined": 0,
       "scope": "prospective_exploratory",
       "status": "nonpositive_exploratory",
       "stake_per_game": 1,
       "phases": {
-       "pre": 148
+       "pre": 149
       },
       "decision_days": 17,
       "largest_day_share": 0.1608,
@@ -28121,7 +28412,7 @@
    },
    {
     "n": 62,
-    "signals": 72,
+    "signals": 73,
     "hits": 26,
     "misses": 36,
     "hit_rate": 0.4194,
@@ -28166,7 +28457,7 @@
     "mode": "novas",
     "experimental": false,
     "tradable": true,
-    "open": 3,
+    "open": 4,
     "born_verified": true,
     "game_set": "8a589630b87802d7",
     "prospective": {
@@ -29467,6 +29758,56 @@
   ],
   "llm_total": 98,
   "watch": [
+   {
+    "date_utc": "2026-12-17T10:10:20+00:00",
+    "match": "Crvena Zvezda — Trabzonspor",
+    "match_id": "crvena-zvezda-vs-trabzonspor-20261217",
+    "type": "BETFAIR",
+    "market": "1X2",
+    "canonical_match_id": "crvena-zvezda-vs-trabzonspor-20261217",
+    "period": null,
+    "selection": "1",
+    "odds": 2.24,
+    "kickoff_utc": "2026-12-17T20:00+00:00",
+    "phase": "pre",
+    "finished": false,
+    "reasons": [
+     {
+      "id": "Betfair | Seleção = equipa da casa & Sinal anterior de outro tipo no mesmo jogo = sim & Tamanho do mercado = 10 mil $ ou mais",
+      "status": "promissora",
+      "n": 51,
+      "games": 51,
+      "hit_rate": 0.5686,
+      "prob_above": 0.9542,
+      "edge": 0.1076,
+      "edge_ci": [
+       0.0027,
+       0.2108
+      ],
+      "prob_above_cut": 0.9389,
+      "prudent_rate": 0.5475,
+      "break_even": 0.4399,
+      "certified": false
+     },
+     {
+      "id": "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = sim",
+      "status": "promissora",
+      "n": 58,
+      "games": 53,
+      "hit_rate": 0.4655,
+      "prob_above": 0.8837,
+      "edge": 0.0747,
+      "edge_ci": [
+       -0.0273,
+       0.178
+      ],
+      "prob_above_cut": 0.8561,
+      "prudent_rate": 0.467,
+      "break_even": 0.3842,
+      "certified": false
+     }
+    ]
+   },
    {
     "date_utc": "2026-12-17T09:51:12+00:00",
     "match": "Crvena Zvezda — Trabzonspor",
@@ -404289,7 +404630,7 @@
    {
     "phase": "pre",
     "level": 1,
-    "signals": 617,
+    "signals": 618,
     "n": 527,
     "hits": 240,
     "hit_rate": 0.4554,
@@ -404408,10 +404749,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5626,
+  "total_bets": 5627,
   "settled_bets": 4341,
   "committed_games": 2361,
-  "bets_with_fixture": 5608,
+  "bets_with_fixture": 5609,
   "max_units_per_game": 35,
   "games_with_multiple_units": 837,
   "timed_settlements": 4333,
@@ -443800,6 +444141,13 @@
     "w": null,
     "o": 1.57,
     "t": "STAKE_LOAD"
+   },
+   {
+    "d": "2026-12-17T10:11:48.814490+00:00",
+    "z": null,
+    "w": null,
+    "o": 2.24,
+    "t": "BETFAIR/pre"
    }
   ]
  },
@@ -443836,7 +444184,7 @@
     "days_to_conclusion": 227
    },
    "BETFAIR/pre": {
-    "signals": 617,
+    "signals": 618,
     "with_result": 527,
     "hits": 240,
     "misses": 287,
@@ -444157,7 +444505,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q2 Betfair: sem reforço (sinal único)": {
-   "bets": 359,
+   "bets": 360,
    "settled": 227,
    "matches": 219,
    "wins": 100,
@@ -444225,7 +444573,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q3 Betfair: odd [1.50; 2.50)": {
-   "bets": 504,
+   "bets": 505,
    "settled": 402,
    "matches": 401,
    "wins": 208,
@@ -444327,7 +444675,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q5 Betfair pré-jogo: sinal a mais de 60 min do início": {
-   "bets": 341,
+   "bets": 342,
    "settled": 297,
    "matches": 274,
    "wins": 126,
@@ -444463,7 +444811,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5626,
+   "bets": 5627,
    "settled": 4341,
    "matches": 2041,
    "wins": 2076,
@@ -444498,7 +444846,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 4642,
+  "bets": 4643,
   "settled": 3682,
   "matches": 1908,
   "wins": 1779,
@@ -444573,6 +444921,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-17T10:10:20+00:00",
+   "match_id": "crvena-zvezda-vs-trabzonspor-20261217",
+   "group": "BETFAIR/pre/mkt>=10K",
+   "match": "Crvena Zvezda — Trabzonspor",
+   "selection": "Crvena Zvezda",
+   "odds": 2.24,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-17T09:51:12+00:00",
    "match_id": "crvena-zvezda-vs-trabzonspor-20261217",
@@ -445494,22 +445855,6 @@
    "w": -1.0,
    "settled_by": "marca do bot",
    "n_signals": 6,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-16T18:24:29+00:00",
-   "match_id": "girona-vs-alaves-20261216",
-   "group": "STAKE_LOAD/live",
-   "match": "Girona — Alaves",
-   "selection": "2nd Goal: Deportivo Alaves",
-   "odds": 1.9,
-   "ft": [
-    0,
-    3
-   ],
-   "w": null,
-   "settled_by": null,
-   "n_signals": 1,
    "max_mult": 1
   }
  ],
@@ -448190,6 +448535,17 @@
      "odds": 1.57,
      "market": "Draw No Bet",
      "total": 35000.0
+    },
+    {
+     "d": "2026-12-17T10:10:20+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "1",
+     "odds": 2.24,
+     "mult": 1,
+     "share": 62,
+     "mkt_volume": 13000.0,
+     "market": "1X2"
     }
    ],
    "goals": null,
@@ -454425,7 +454781,7 @@
    "day": "2026-12-16"
   },
   {
-   "bets": 14,
+   "bets": 15,
    "settled": 5,
    "wins": 2,
    "units": -0.89,
