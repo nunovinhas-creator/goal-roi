@@ -3,13 +3,13 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-17T02:00:49.139766+00:00",
- "messages": 17137,
+ "generated_at_utc": "2026-12-17T02:06:51.661471+00:00",
+ "messages": 17138,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
   "BETFAIR": 4622,
-  "STAKE_LOAD": 2986,
+  "STAKE_LOAD": 2987,
   "OPEN_GAME": 1037,
   "TOTALS_FORM": 393,
   "WEAKENED_LINEUP": 77,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 23746,
+  "versions": 23747,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-17T02:00:32.443622+00:00",
+  "last_collected_at_utc": "2026-12-17T02:06:51.439238+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 635,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 18,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-17T02:00:32.443622+00:00",
+  "collector_last_run_utc": "2026-12-17T02:06:51.439238+00:00",
   "name_review": [
    {
     "bot": [
@@ -489,13 +489,13 @@
   "deleted_by_bot": 0,
   "ended_after_90": 20,
   "hl_vs_bsd_disagreements": 0,
-  "stake_original_seen": 2256,
+  "stake_original_seen": 2257,
   "stake_no_score_after_kickoff": 366,
-  "stake_sent_45_after_kickoff": 727,
+  "stake_sent_45_after_kickoff": 728,
   "goal_lists": 3307,
   "goal_lists_consistent": 1265
  },
- "unique_bets": 5620,
+ "unique_bets": 5621,
  "settled_bets": 4336,
  "unsettled_market": 974,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -2340,7 +2340,7 @@
    "note": "ok"
   },
   "STAKE_LOAD/live": {
-   "bets": 912,
+   "bets": 913,
    "settled": 460,
    "matches": 311,
    "wins": 229,
@@ -3883,7 +3883,7 @@
    "prob_above_cut": 0.1339
   },
   "STAKE_LOAD": {
-   "signals": 2343,
+   "signals": 2344,
    "with_result": 1331,
    "hits": 637,
    "misses": 654,
@@ -5427,7 +5427,7 @@
    },
    {
     "n": 1116,
-    "signals": 1568,
+    "signals": 1569,
     "hits": 492,
     "misses": 624,
     "hit_rate": 0.4398,
@@ -5506,8 +5506,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 6514,
-   "eligible": 5602,
+   "total": 6515,
+   "eligible": 5603,
    "excluded": 912,
    "reasons": {
     "no_valid_odds": 685,
@@ -5523,7 +5523,7 @@
   "exploratory": {
    "scope": "all_signals_not_for_recommendations",
    "counts": {
-    "em observação": 22986,
+    "em observação": 23002,
     "promissora": 242,
     "abandonada": 1426
    },
@@ -6580,11 +6580,11 @@
     }
    ]
   },
-  "hypotheses": 24654,
+  "hypotheses": 24670,
   "tested": 8816,
   "corrected_bar": null,
   "counts": {
-   "em observação": 22942,
+   "em observação": 22958,
    "promissora": 109,
    "abandonada": 1603
   },
@@ -8791,6 +8791,141 @@
      "bad_total": 58
     },
     {
+     "match_id": "atletico-bucaramanga-vs-independiente-santa-fe-20261217",
+     "match": "Atletico Bucaramanga — Independiente Santa Fe",
+     "league": "Colombian Primera Division",
+     "family": "Stake",
+     "type": "STAKE_LOAD",
+     "phase": "live",
+     "when": "a decorrer",
+     "kickoff_utc": "2026-12-17T00:30+00:00",
+     "date_utc": "2026-12-17T02:06:48+00:00",
+     "minute": null,
+     "score_at_signal": [
+      1,
+      2
+     ],
+     "market": "4th Team to Score",
+     "selection": "Santa Fe",
+     "odds": 2.49,
+     "odds_last": 2.49,
+     "max_mult": 1,
+     "share": null,
+     "share_last": null,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 2,00 a 3,00",
+     "odds_band_n": 331,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Stake | Momento do aviso = mais de 45 min depois do início & Valor da aposta = 10 mil $ ou mais",
+       "conditions": [
+        [
+         "Momento do aviso",
+         "mais de 45 min depois do início"
+        ],
+        [
+         "Valor da aposta",
+         "10 mil $ ou mais"
+        ]
+       ],
+       "n": 241,
+       "games": 183,
+       "hits": 103,
+       "break_even": 0.5206,
+       "prob_above": 0.0007,
+       "roi": -0.1777,
+       "economics": {
+        "admitted": 158,
+        "results_confirmed": 109,
+        "wins": 46,
+        "losses": 61,
+        "voids": 2,
+        "imputed_losses": 40,
+        "pending": 9,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 158
+        },
+        "decision_days": 26,
+        "largest_day_share": 0.1409,
+        "se_day_clustered_odds_minus_2pct": 0.0851,
+        "mean_advertised_odds": 2.0078,
+        "resolved_stake_units": 149,
+        "profit_advertised": -56.76,
+        "profit_odds_minus_2pct": -58.5548,
+        "roi_advertised": -0.3809,
+        "roi_odds_minus_2pct": -0.393,
+        "confirmed_hit_rate": 0.4299,
+        "expected_profit": null
+       },
+       "edge": -0.1154,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Stake | Momento do aviso = mais de 45 min depois do início & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais",
+       "conditions": [
+        [
+         "Momento do aviso",
+         "mais de 45 min depois do início"
+        ],
+        [
+         "Número de apostas",
+         "uma"
+        ],
+        [
+         "Valor da aposta",
+         "10 mil $ ou mais"
+        ]
+       ],
+       "n": 199,
+       "games": 157,
+       "hits": 86,
+       "break_even": 0.5184,
+       "prob_above": 0.0013,
+       "roi": -0.1777,
+       "economics": {
+        "admitted": 139,
+        "results_confirmed": 91,
+        "wins": 39,
+        "losses": 50,
+        "voids": 2,
+        "imputed_losses": 39,
+        "pending": 9,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 139
+        },
+        "decision_days": 25,
+        "largest_day_share": 0.1462,
+        "se_day_clustered_odds_minus_2pct": 0.0867,
+        "mean_advertised_odds": 2.0118,
+        "resolved_stake_units": 130,
+        "profit_advertised": -50.7,
+        "profit_odds_minus_2pct": -52.236,
+        "roi_advertised": -0.39,
+        "roi_odds_minus_2pct": -0.4018,
+        "confirmed_hit_rate": 0.4382,
+        "expected_profit": null
+       },
+       "edge": -0.1166,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 89
+    },
+    {
      "match_id": "panathinaikos-vs-brighton-20261217",
      "match": "Panathinaikos — Brighton",
      "league": "UEFA Conference League",
@@ -9064,9 +9199,9 @@
     "misto": 6,
     "sem evidência": 0,
     "contraditório": 0,
-    "evitar": 4
+    "evitar": 5
    },
-   "generated_utc": "2026-12-17T02:00:49+00:00",
+   "generated_utc": "2026-12-17T02:06:51+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -9079,7 +9214,7 @@
   "track": {
    "by_source": {
     "gerador": {
-     "hypotheses": 24556,
+     "hypotheses": 24572,
      "with_prospective_evidence": 12324,
      "prospective_games": 695924
     },
@@ -29200,6 +29335,39 @@
   ],
   "llm_total": 98,
   "watch": [
+   {
+    "date_utc": "2026-12-17T02:06:48+00:00",
+    "match": "Atletico Bucaramanga — Independiente Santa Fe",
+    "match_id": "atletico-bucaramanga-vs-independiente-santa-fe-20261217",
+    "type": "STAKE_LOAD",
+    "market": "4th Team to Score",
+    "canonical_match_id": "atletico-bucaramanga-vs-independiente-santa-fe-20261217",
+    "period": null,
+    "selection": "Santa Fe",
+    "odds": 2.49,
+    "kickoff_utc": "2026-12-17T00:30+00:00",
+    "phase": "live",
+    "finished": false,
+    "reasons": [
+     {
+      "id": "Stake | Competição = liga & Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00",
+      "status": "promissora",
+      "n": 142,
+      "games": 93,
+      "hit_rate": 0.5376,
+      "prob_above": 0.9536,
+      "edge": 0.0832,
+      "edge_ci": [
+       0.0018,
+       0.1639
+      ],
+      "prob_above_cut": 0.9324,
+      "prudent_rate": 0.5353,
+      "break_even": 0.4486,
+      "certified": false
+     }
+    ]
+   },
    {
     "date_utc": "2026-12-17T01:58:27+00:00",
     "match": "Atletico Bucaramanga — Independiente Santa Fe",
@@ -400979,15 +401147,15 @@
    },
    "criteria_sha256": "dedf0eb3dd1ce73dbb999bdd56f6d0108fa3f69fe39bb5156da662b4c84525e0",
    "counts": {
-    "em_observacao": 4980,
+    "em_observacao": 4984,
     "evidencia_insuficiente": 2833,
-    "rejeitada": 16830,
+    "rejeitada": 16842,
     "validada": 0
    },
    "reasons": {
-    "post_signal_condition": 7191,
+    "post_signal_condition": 7193,
     "mixed_pre_live": 5825,
-    "not_known_at_decision": 3664,
+    "not_known_at_decision": 3669,
     "below_observe_minimum": 3548,
     "negative_return": 3490,
     "costs_unknown": 2832,
@@ -401000,8 +401168,8 @@
     "concentrated_in_few_days": 1706,
     "abandoned_by_brain": 1602,
     "not_significant_after_multiplicity": 1521,
-    "no_prospective_results": 1432,
-    "redundant_game_set": 1336,
+    "no_prospective_results": 1436,
+    "redundant_game_set": 1341,
     "experimental_profile": 43,
     "no_prospective_evidence_possible": 22,
     "avoid_hypothesis": 12
@@ -403321,10 +403489,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5620,
+  "total_bets": 5621,
   "settled_bets": 4336,
   "committed_games": 2357,
-  "bets_with_fixture": 5602,
+  "bets_with_fixture": 5603,
   "max_units_per_game": 35,
   "games_with_multiple_units": 836,
   "timed_settlements": 4328,
@@ -442671,6 +442839,13 @@
     "w": null,
     "o": 2.05,
     "t": "STAKE_LOAD"
+   },
+   {
+    "d": "2026-12-17T02:06:51.439238+00:00",
+    "z": null,
+    "w": null,
+    "o": 2.49,
+    "t": "STAKE_LOAD"
    }
   ]
  },
@@ -442794,7 +442969,7 @@
     "days_to_conclusion": 0
    },
    "STAKE_LOAD": {
-    "signals": 2250,
+    "signals": 2251,
     "with_result": 1276,
     "hits": 614,
     "misses": 625,
@@ -443334,7 +443509,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5620,
+   "bets": 5621,
    "settled": 4336,
    "matches": 2038,
    "wins": 2074,
@@ -443369,7 +443544,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 4636,
+  "bets": 4637,
   "settled": 3679,
   "matches": 1906,
   "wins": 1777,
@@ -443444,6 +443619,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-17T02:06:48+00:00",
+   "match_id": "atletico-bucaramanga-vs-independiente-santa-fe-20261217",
+   "group": "STAKE_LOAD/live",
+   "match": "Atletico Bucaramanga — Independiente Santa Fe",
+   "selection": "4th Team to Score: Santa Fe",
+   "odds": 2.49,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-17T01:58:27+00:00",
    "match_id": "atletico-bucaramanga-vs-independiente-santa-fe-20261217",
@@ -444349,22 +444537,6 @@
    ],
    "w": null,
    "settled_by": null,
-   "n_signals": 1,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-16T17:50:00+00:00",
-   "match_id": "ce-sabadell-fc-u19-vs-rcd-espanyol-u19-20261216",
-   "group": "OPEN_GAME",
-   "match": "CE Sabadell FC U19 — RCD Espanyol U19",
-   "selection": "Over 2.5",
-   "odds": 1.43,
-   "ft": [
-    0,
-    3
-   ],
-   "w": 1.0,
-   "settled_by": "resultado",
    "n_signals": 1,
    "max_mult": 1
   }
@@ -446202,40 +446374,6 @@
    "goals_source": null,
    "ft": null
   },
-  "ce-sabadell-fc-u19-vs-rcd-espanyol-u19-20261216": {
-   "teams": [
-    "CE Sabadell FC U19",
-    "RCD Espanyol U19"
-   ],
-   "events": [
-    {
-     "d": "2026-12-16T17:50:00+00:00",
-     "k": "OPEN_GAME",
-     "phase": "live",
-     "selection": "Over 2.5",
-     "odds": 1.43,
-     "minute": 61,
-     "score_at_signal": [
-      0,
-      2
-     ],
-     "rhythm": 81,
-     "bot_over_pct": 75,
-     "market": "Asian Total"
-    }
-   ],
-   "goals": [
-    [
-     69,
-     "0-3"
-    ]
-   ],
-   "goals_source": "bot",
-   "ft": [
-    0,
-    3
-   ]
-  },
   "gvvv-veenendaal-vs-feyenoord-20261216": {
    "teams": [
     "GVVV Veenendaal",
@@ -447104,6 +447242,19 @@
      ],
      "market": "3rd Team to Score",
      "total": 5400.0
+    },
+    {
+     "d": "2026-12-17T02:06:48+00:00",
+     "k": "STAKE_LOAD",
+     "phase": "live",
+     "selection": "Santa Fe",
+     "odds": 2.49,
+     "score_at_signal": [
+      1,
+      2
+     ],
+     "market": "4th Team to Score",
+     "total": 15000.0
     }
    ],
    "goals": null,
@@ -453339,7 +453490,7 @@
    "day": "2026-12-16"
   },
   {
-   "bets": 8,
+   "bets": 9,
    "settled": 1,
    "wins": 0,
    "units": 0.0,
