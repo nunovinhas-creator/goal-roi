@@ -3,12 +3,12 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-17T21:08:09.515314+00:00",
- "messages": 17374,
+ "generated_at_utc": "2026-12-17T21:12:48.060964+00:00",
+ "messages": 17378,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
-  "BETFAIR": 4737,
+  "BETFAIR": 4739,
   "STAKE_LOAD": 3030,
   "OPEN_GAME": 1043,
   "TOTALS_FORM": 395,
@@ -16,31 +16,31 @@
   "OPEN_GAME_NO_ODDS": 35,
   "FULL_TIME_NOTE": 147,
   "POLYMARKET": 2552,
-  "None": 4682,
+  "None": 4684,
   "TOTALS_FORM_NO_ODDS": 483
  },
- "unparsed": 7732,
+ "unparsed": 7736,
  "unparsed_samples": [
-  "📊 🟩 Kalshi · LIVE 25' 1:0",
-  "📊 🟩 Kalshi · LIVE 29' 0:0",
-  "💷 🟨 Betfair · LIVE",
-  "💷 🟨 Betfair · LIVE",
   "💷💷 🟨 Betfair ×4 · LIVE",
   "💷💷 🟨 Betfair ×2 · LIVE",
   "💷💷 🟨 Betfair ×8 · LIVE",
   "💷💷 🟨 Betfair ×8 · LIVE",
   "📊 🟩 Kalshi · LIVE 33' 1:0",
-  "📊 🟩 Kalshi · LIVE 42' 1:0"
+  "📊 🟩 Kalshi · LIVE 42' 1:0",
+  "📊 🟩 Kalshi · LIVE 47' 1:0",
+  "💷 🟨 Betfair · LIVE",
+  "📊 🟩 Kalshi · LIVE 51' 2:2",
+  "💷💷 🟨 Betfair ×16 · LIVE"
  ],
  "excluded_first_seen_with_result": 224,
  "excluded_edited_before_seen": 1,
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 24033,
+  "versions": 24037,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-17T21:07:49.817245+00:00",
+  "last_collected_at_utc": "2026-12-17T21:12:47.851008+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 635,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 17,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-17T21:07:49.817245+00:00",
+  "collector_last_run_utc": "2026-12-17T21:12:47.851008+00:00",
   "name_review": [
    {
     "bot": [
@@ -5526,7 +5526,7 @@
   "exploratory": {
    "scope": "all_signals_not_for_recommendations",
    "counts": {
-    "em observação": 23334,
+    "em observação": 23354,
     "promissora": 245,
     "abandonada": 1442
    },
@@ -6583,11 +6583,11 @@
     }
    ]
   },
-  "hypotheses": 25021,
+  "hypotheses": 25041,
   "tested": 8869,
   "corrected_bar": null,
   "counts": {
-   "em observação": 23286,
+   "em observação": 23306,
    "promissora": 107,
    "abandonada": 1628
   },
@@ -7139,6 +7139,291 @@
   "agenda": {
    "items": [
     {
+     "match_id": "real-avila-vs-real-madrid-20261217",
+     "match": "Real Avila — Real Madrid",
+     "league": "Spanish Copa del Rey",
+     "family": "Polymarket",
+     "type": "POLYMARKET",
+     "phase": "live",
+     "when": "a decorrer",
+     "kickoff_utc": null,
+     "date_utc": "2026-12-17T21:05:32+00:00",
+     "minute": 45,
+     "score_at_signal": [
+      0,
+      1
+     ],
+     "market": "Polymarket",
+     "selection": "BTTS: Yes",
+     "odds": 3.45,
+     "odds_last": 3.45,
+     "max_mult": 1,
+     "share": 19.0,
+     "share_last": 19.0,
+     "verdict": "misto",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd acima de 3,00",
+     "odds_band_n": 109,
+     "good": [
+      {
+       "id": "Polymarket | Faixa de odd = odd acima de 3,00 & Golos até ao sinal = 1 ou 2 & Valor da aposta = 10 mil $ ou mais",
+       "conditions": [
+        [
+         "Faixa de odd",
+         "odd acima de 3,00"
+        ],
+        [
+         "Golos até ao sinal",
+         "1 ou 2"
+        ],
+        [
+         "Valor da aposta",
+         "10 mil $ ou mais"
+        ]
+       ],
+       "n": 11,
+       "games": 11,
+       "hits": 7,
+       "break_even": 0.2577,
+       "prob_above": 0.9726,
+       "roi": 1.6455,
+       "economics": {
+        "admitted": 3,
+        "results_confirmed": 3,
+        "wins": 2,
+        "losses": 1,
+        "voids": 0,
+        "imputed_losses": 0,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 3
+        },
+        "decision_days": 3,
+        "largest_day_share": 0.3333,
+        "se_day_clustered_odds_minus_2pct": 1.1696,
+        "mean_advertised_odds": 3.4,
+        "resolved_stake_units": 3,
+        "profit_advertised": 4.08,
+        "profit_odds_minus_2pct": 3.9384,
+        "roi_advertised": 1.36,
+        "roi_odds_minus_2pct": 1.3128,
+        "confirmed_hit_rate": 0.6667,
+        "expected_profit": null
+       },
+       "edge": 0.1983,
+       "status": "em observação",
+       "source": "gerador"
+      },
+      {
+       "id": "Polymarket | Faixa de odd = odd acima de 3,00 & Golos até ao sinal = 1 ou 2",
+       "conditions": [
+        [
+         "Faixa de odd",
+         "odd acima de 3,00"
+        ],
+        [
+         "Golos até ao sinal",
+         "1 ou 2"
+        ]
+       ],
+       "n": 16,
+       "games": 16,
+       "hits": 8,
+       "break_even": 0.2679,
+       "prob_above": 0.9376,
+       "roi": 1.0262,
+       "economics": {
+        "admitted": 9,
+        "results_confirmed": 9,
+        "wins": 5,
+        "losses": 4,
+        "voids": 0,
+        "imputed_losses": 0,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 9
+        },
+        "decision_days": 9,
+        "largest_day_share": 0.1111,
+        "se_day_clustered_odds_minus_2pct": 0.7266,
+        "mean_advertised_odds": 4.0633,
+        "resolved_stake_units": 9,
+        "profit_advertised": 11.14,
+        "profit_odds_minus_2pct": 10.7372,
+        "roi_advertised": 1.2378,
+        "roi_odds_minus_2pct": 1.193,
+        "confirmed_hit_rate": 0.5556,
+        "expected_profit": null
+       },
+       "edge": 0.1428,
+       "status": "em observação",
+       "source": "gerador"
+      },
+      {
+       "id": "Polymarket | Faixa de odd = odd acima de 3,00 & Golos até ao sinal = 1 ou 2 & Sinal anterior de outro tipo no mesmo jogo = sim",
+       "conditions": [
+        [
+         "Faixa de odd",
+         "odd acima de 3,00"
+        ],
+        [
+         "Golos até ao sinal",
+         "1 ou 2"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "sim"
+        ]
+       ],
+       "n": 14,
+       "games": 14,
+       "hits": 7,
+       "break_even": 0.264,
+       "prob_above": 0.9224,
+       "roi": 1.0514,
+       "economics": {
+        "admitted": 7,
+        "results_confirmed": 7,
+        "wins": 4,
+        "losses": 3,
+        "voids": 0,
+        "imputed_losses": 0,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 7
+        },
+        "decision_days": 7,
+        "largest_day_share": 0.1429,
+        "se_day_clustered_odds_minus_2pct": 0.8395,
+        "mean_advertised_odds": 4.1829,
+        "resolved_stake_units": 7,
+        "profit_advertised": 8.97,
+        "profit_odds_minus_2pct": 8.6506,
+        "roi_advertised": 1.2814,
+        "roi_odds_minus_2pct": 1.2358,
+        "confirmed_hit_rate": 0.5714,
+        "expected_profit": null
+       },
+       "edge": 0.1377,
+       "status": "em observação",
+       "source": "gerador"
+      }
+     ],
+     "good_total": 30,
+     "bad": [
+      {
+       "id": "Polymarket | Número de apostas = uma & Valor da aposta = 10 mil $ ou mais",
+       "conditions": [
+        [
+         "Número de apostas",
+         "uma"
+        ],
+        [
+         "Valor da aposta",
+         "10 mil $ ou mais"
+        ]
+       ],
+       "n": 119,
+       "games": 101,
+       "hits": 46,
+       "break_even": 0.4851,
+       "prob_above": 0.027,
+       "roi": -0.2258,
+       "economics": {
+        "admitted": 95,
+        "results_confirmed": 82,
+        "wins": 32,
+        "losses": 50,
+        "voids": 0,
+        "imputed_losses": 11,
+        "pending": 1,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 21,
+         "pre": 74
+        },
+        "decision_days": 22,
+        "largest_day_share": 0.129,
+        "se_day_clustered_odds_minus_2pct": 0.0748,
+        "mean_advertised_odds": 2.1348,
+        "resolved_stake_units": 93,
+        "profit_advertised": -30.51,
+        "profit_odds_minus_2pct": -31.7598,
+        "roi_advertised": -0.3281,
+        "roi_odds_minus_2pct": -0.3415,
+        "confirmed_hit_rate": 0.3902,
+        "expected_profit": null
+       },
+       "edge": -0.0906,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Polymarket | Número de apostas = uma",
+       "conditions": [
+        [
+         "Número de apostas",
+         "uma"
+        ]
+       ],
+       "n": 244,
+       "games": 194,
+       "hits": 108,
+       "break_even": 0.4991,
+       "prob_above": 0.0372,
+       "roi": -0.1665,
+       "economics": {
+        "admitted": 190,
+        "results_confirmed": 165,
+        "wins": 72,
+        "losses": 93,
+        "voids": 0,
+        "imputed_losses": 23,
+        "pending": 1,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 43,
+         "pre": 147
+        },
+        "decision_days": 25,
+        "largest_day_share": 0.1862,
+        "se_day_clustered_odds_minus_2pct": 0.0476,
+        "mean_advertised_odds": 2.2379,
+        "resolved_stake_units": 188,
+        "profit_advertised": -52.25,
+        "profit_odds_minus_2pct": -54.965,
+        "roi_advertised": -0.2779,
+        "roi_odds_minus_2pct": -0.2924,
+        "confirmed_hit_rate": 0.4364,
+        "expected_profit": null
+       },
+       "edge": -0.0623,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 34
+    },
+    {
      "match_id": "frosinone-vs-lazio-20261218",
      "match": "Frosinone — Lazio",
      "league": "Italian Serie A",
@@ -7686,581 +7971,6 @@
       }
      ],
      "bad_total": 74
-    },
-    {
-     "match_id": "real-avila-vs-real-madrid-20261217",
-     "match": "Real Avila — Real Madrid",
-     "league": "Spanish Copa del Rey",
-     "family": "Polymarket",
-     "type": "POLYMARKET",
-     "phase": "live",
-     "when": "a decorrer",
-     "kickoff_utc": null,
-     "date_utc": "2026-12-17T20:40:22+00:00",
-     "minute": 39,
-     "score_at_signal": [
-      0,
-      1
-     ],
-     "market": "Polymarket",
-     "selection": "BTTS: No",
-     "odds": 1.56,
-     "odds_last": 1.56,
-     "max_mult": 1,
-     "share": 95.0,
-     "share_last": 95.0,
-     "verdict": "contraditório",
-     "conflict": true,
-     "validated": false,
-     "odds_band": "odd 1,50 a 2,00",
-     "odds_band_n": 586,
-     "good": [
-      {
-       "id": "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = sim",
-       "conditions": [
-        [
-         "Faixa de odd",
-         "odd 1,50 a 2,00"
-        ],
-        [
-         "Mercado",
-         "outro mercado"
-        ],
-        [
-         "Sinal anterior de outro tipo no mesmo jogo",
-         "sim"
-        ]
-       ],
-       "n": 207,
-       "games": 172,
-       "hits": 132,
-       "break_even": 0.5857,
-       "prob_above": 0.9868,
-       "roi": 0.1622,
-       "economics": {
-        "admitted": 136,
-        "results_confirmed": 126,
-        "wins": 84,
-        "losses": 42,
-        "voids": 0,
-        "imputed_losses": 9,
-        "pending": 1,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "positive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 39,
-         "pre": 97
-        },
-        "decision_days": 26,
-        "largest_day_share": 0.1037,
-        "se_day_clustered_odds_minus_2pct": 0.0832,
-        "mean_advertised_odds": 1.732,
-        "resolved_stake_units": 135,
-        "profit_advertised": 9.52,
-        "profit_odds_minus_2pct": 6.6296,
-        "roi_advertised": 0.0705,
-        "roi_odds_minus_2pct": 0.0491,
-        "confirmed_hit_rate": 0.6667,
-        "expected_profit": null
-       },
-       "edge": 0.0797,
-       "status": "promissora",
-       "source": "gerador"
-      },
-      {
-       "id": "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = durante o jogo & Número de apostas = várias",
-       "conditions": [
-        [
-         "Faixa de odd",
-         "odd 1,50 a 2,00"
-        ],
-        [
-         "Momento",
-         "durante o jogo"
-        ],
-        [
-         "Número de apostas",
-         "várias"
-        ]
-       ],
-       "n": 86,
-       "games": 78,
-       "hits": 59,
-       "break_even": 0.5965,
-       "prob_above": 0.9706,
-       "roi": 0.1901,
-       "economics": {
-        "admitted": 71,
-        "results_confirmed": 68,
-        "wins": 48,
-        "losses": 20,
-        "voids": 0,
-        "imputed_losses": 2,
-        "pending": 1,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "positive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 71
-        },
-        "decision_days": 22,
-        "largest_day_share": 0.1,
-        "se_day_clustered_odds_minus_2pct": 0.0967,
-        "mean_advertised_odds": 1.6794,
-        "resolved_stake_units": 70,
-        "profit_advertised": 11.15,
-        "profit_odds_minus_2pct": 9.527,
-        "roi_advertised": 0.1593,
-        "roi_odds_minus_2pct": 0.1361,
-        "confirmed_hit_rate": 0.7059,
-        "expected_profit": null
-       },
-       "edge": 0.0959,
-       "status": "promissora",
-       "source": "gerador"
-      },
-      {
-       "id": "Polymarket | Minuto = 31 a 60 & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais",
-       "conditions": [
-        [
-         "Minuto",
-         "31 a 60"
-        ],
-        [
-         "Número de apostas",
-         "várias"
-        ],
-        [
-         "Valor da aposta",
-         "10 mil $ ou mais"
-        ]
-       ],
-       "n": 39,
-       "games": 35,
-       "hits": 26,
-       "break_even": 0.4959,
-       "prob_above": 0.9642,
-       "roi": 0.398,
-       "economics": {
-        "admitted": 30,
-        "results_confirmed": 29,
-        "wins": 18,
-        "losses": 11,
-        "voids": 0,
-        "imputed_losses": 0,
-        "pending": 1,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "positive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 30
-        },
-        "decision_days": 13,
-        "largest_day_share": 0.1379,
-        "se_day_clustered_odds_minus_2pct": 0.1405,
-        "mean_advertised_odds": 2.0979,
-        "resolved_stake_units": 29,
-        "profit_advertised": 5.48,
-        "profit_odds_minus_2pct": 4.7904,
-        "roi_advertised": 0.189,
-        "roi_odds_minus_2pct": 0.1652,
-        "confirmed_hit_rate": 0.6207,
-        "expected_profit": null
-       },
-       "edge": 0.1323,
-       "status": "promissora",
-       "source": "gerador"
-      }
-     ],
-     "good_total": 40,
-     "bad": [
-      {
-       "id": "Polymarket | Hora (UTC) = noite & Quota de mercado = 80 % ou mais",
-       "conditions": [
-        [
-         "Hora (UTC)",
-         "noite"
-        ],
-        [
-         "Quota de mercado",
-         "80 % ou mais"
-        ]
-       ],
-       "n": 96,
-       "games": 86,
-       "hits": 46,
-       "break_even": 0.5383,
-       "prob_above": 0.1147,
-       "roi": -0.1033,
-       "economics": {
-        "admitted": 78,
-        "results_confirmed": 70,
-        "wins": 32,
-        "losses": 38,
-        "voids": 0,
-        "imputed_losses": 6,
-        "pending": 2,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 18,
-         "pre": 60
-        },
-        "decision_days": 22,
-        "largest_day_share": 0.1579,
-        "se_day_clustered_odds_minus_2pct": 0.111,
-        "mean_advertised_odds": 1.9106,
-        "resolved_stake_units": 76,
-        "profit_advertised": -16.19,
-        "profit_odds_minus_2pct": -17.3862,
-        "roi_advertised": -0.213,
-        "roi_odds_minus_2pct": -0.2288,
-        "confirmed_hit_rate": 0.4571,
-        "expected_profit": null
-       },
-       "edge": -0.0613,
-       "status": "abandonada",
-       "source": "gerador"
-      },
-      {
-       "id": "Polymarket | Valor da aposta = 10 mil $ ou mais",
-       "conditions": [
-        [
-         "Valor da aposta",
-         "10 mil $ ou mais"
-        ]
-       ],
-       "n": 700,
-       "games": 370,
-       "hits": 343,
-       "break_even": 0.5051,
-       "prob_above": 0.1319,
-       "roi": -0.0992,
-       "economics": {
-        "admitted": 333,
-        "results_confirmed": 300,
-        "wins": 142,
-        "losses": 158,
-        "voids": 0,
-        "imputed_losses": 28,
-        "pending": 4,
-        "quarantined": 1,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 40,
-         "pre": 293
-        },
-        "decision_days": 29,
-        "largest_day_share": 0.0945,
-        "se_day_clustered_odds_minus_2pct": 0.0638,
-        "mean_advertised_odds": 2.0132,
-        "resolved_stake_units": 328,
-        "profit_advertised": -64.42,
-        "profit_odds_minus_2pct": -69.6916,
-        "roi_advertised": -0.1964,
-        "roi_odds_minus_2pct": -0.2125,
-        "confirmed_hit_rate": 0.4733,
-        "expected_profit": null
-       },
-       "edge": -0.0287,
-       "status": "em observação",
-       "source": "gerador"
-      }
-     ],
-     "bad_total": 15
-    },
-    {
-     "match_id": "real-avila-vs-real-madrid-20261217",
-     "match": "Real Avila — Real Madrid",
-     "league": "Spanish Copa del Rey",
-     "family": "Polymarket",
-     "type": "POLYMARKET",
-     "phase": "live",
-     "when": "a decorrer",
-     "kickoff_utc": null,
-     "date_utc": "2026-12-17T21:05:32+00:00",
-     "minute": 45,
-     "score_at_signal": [
-      0,
-      1
-     ],
-     "market": "Polymarket",
-     "selection": "BTTS: Yes",
-     "odds": 3.45,
-     "odds_last": 3.45,
-     "max_mult": 1,
-     "share": 19.0,
-     "share_last": 19.0,
-     "verdict": "contraditório",
-     "conflict": true,
-     "validated": false,
-     "odds_band": "odd acima de 3,00",
-     "odds_band_n": 109,
-     "good": [
-      {
-       "id": "Polymarket | Faixa de odd = odd acima de 3,00 & Golos até ao sinal = 1 ou 2 & Valor da aposta = 10 mil $ ou mais",
-       "conditions": [
-        [
-         "Faixa de odd",
-         "odd acima de 3,00"
-        ],
-        [
-         "Golos até ao sinal",
-         "1 ou 2"
-        ],
-        [
-         "Valor da aposta",
-         "10 mil $ ou mais"
-        ]
-       ],
-       "n": 11,
-       "games": 11,
-       "hits": 7,
-       "break_even": 0.2577,
-       "prob_above": 0.9726,
-       "roi": 1.6455,
-       "economics": {
-        "admitted": 3,
-        "results_confirmed": 3,
-        "wins": 2,
-        "losses": 1,
-        "voids": 0,
-        "imputed_losses": 0,
-        "pending": 0,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "positive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 3
-        },
-        "decision_days": 3,
-        "largest_day_share": 0.3333,
-        "se_day_clustered_odds_minus_2pct": 1.1696,
-        "mean_advertised_odds": 3.4,
-        "resolved_stake_units": 3,
-        "profit_advertised": 4.08,
-        "profit_odds_minus_2pct": 3.9384,
-        "roi_advertised": 1.36,
-        "roi_odds_minus_2pct": 1.3128,
-        "confirmed_hit_rate": 0.6667,
-        "expected_profit": null
-       },
-       "edge": 0.1983,
-       "status": "em observação",
-       "source": "gerador"
-      },
-      {
-       "id": "Polymarket | Faixa de odd = odd acima de 3,00 & Golos até ao sinal = 1 ou 2",
-       "conditions": [
-        [
-         "Faixa de odd",
-         "odd acima de 3,00"
-        ],
-        [
-         "Golos até ao sinal",
-         "1 ou 2"
-        ]
-       ],
-       "n": 16,
-       "games": 16,
-       "hits": 8,
-       "break_even": 0.2679,
-       "prob_above": 0.9376,
-       "roi": 1.0262,
-       "economics": {
-        "admitted": 9,
-        "results_confirmed": 9,
-        "wins": 5,
-        "losses": 4,
-        "voids": 0,
-        "imputed_losses": 0,
-        "pending": 0,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "positive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 9
-        },
-        "decision_days": 9,
-        "largest_day_share": 0.1111,
-        "se_day_clustered_odds_minus_2pct": 0.7266,
-        "mean_advertised_odds": 4.0633,
-        "resolved_stake_units": 9,
-        "profit_advertised": 11.14,
-        "profit_odds_minus_2pct": 10.7372,
-        "roi_advertised": 1.2378,
-        "roi_odds_minus_2pct": 1.193,
-        "confirmed_hit_rate": 0.5556,
-        "expected_profit": null
-       },
-       "edge": 0.1428,
-       "status": "em observação",
-       "source": "gerador"
-      },
-      {
-       "id": "Polymarket | Faixa de odd = odd acima de 3,00 & Golos até ao sinal = 1 ou 2 & Sinal anterior de outro tipo no mesmo jogo = sim",
-       "conditions": [
-        [
-         "Faixa de odd",
-         "odd acima de 3,00"
-        ],
-        [
-         "Golos até ao sinal",
-         "1 ou 2"
-        ],
-        [
-         "Sinal anterior de outro tipo no mesmo jogo",
-         "sim"
-        ]
-       ],
-       "n": 14,
-       "games": 14,
-       "hits": 7,
-       "break_even": 0.264,
-       "prob_above": 0.9224,
-       "roi": 1.0514,
-       "economics": {
-        "admitted": 7,
-        "results_confirmed": 7,
-        "wins": 4,
-        "losses": 3,
-        "voids": 0,
-        "imputed_losses": 0,
-        "pending": 0,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "positive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 7
-        },
-        "decision_days": 7,
-        "largest_day_share": 0.1429,
-        "se_day_clustered_odds_minus_2pct": 0.8395,
-        "mean_advertised_odds": 4.1829,
-        "resolved_stake_units": 7,
-        "profit_advertised": 8.97,
-        "profit_odds_minus_2pct": 8.6506,
-        "roi_advertised": 1.2814,
-        "roi_odds_minus_2pct": 1.2358,
-        "confirmed_hit_rate": 0.5714,
-        "expected_profit": null
-       },
-       "edge": 0.1377,
-       "status": "em observação",
-       "source": "gerador"
-      }
-     ],
-     "good_total": 30,
-     "bad": [
-      {
-       "id": "Polymarket | Número de apostas = uma & Valor da aposta = 10 mil $ ou mais",
-       "conditions": [
-        [
-         "Número de apostas",
-         "uma"
-        ],
-        [
-         "Valor da aposta",
-         "10 mil $ ou mais"
-        ]
-       ],
-       "n": 119,
-       "games": 101,
-       "hits": 46,
-       "break_even": 0.4851,
-       "prob_above": 0.027,
-       "roi": -0.2258,
-       "economics": {
-        "admitted": 95,
-        "results_confirmed": 82,
-        "wins": 32,
-        "losses": 50,
-        "voids": 0,
-        "imputed_losses": 11,
-        "pending": 1,
-        "quarantined": 1,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 21,
-         "pre": 74
-        },
-        "decision_days": 22,
-        "largest_day_share": 0.129,
-        "se_day_clustered_odds_minus_2pct": 0.0748,
-        "mean_advertised_odds": 2.1348,
-        "resolved_stake_units": 93,
-        "profit_advertised": -30.51,
-        "profit_odds_minus_2pct": -31.7598,
-        "roi_advertised": -0.3281,
-        "roi_odds_minus_2pct": -0.3415,
-        "confirmed_hit_rate": 0.3902,
-        "expected_profit": null
-       },
-       "edge": -0.0906,
-       "status": "abandonada",
-       "source": "gerador"
-      },
-      {
-       "id": "Polymarket | Número de apostas = uma",
-       "conditions": [
-        [
-         "Número de apostas",
-         "uma"
-        ]
-       ],
-       "n": 244,
-       "games": 194,
-       "hits": 108,
-       "break_even": 0.4991,
-       "prob_above": 0.0372,
-       "roi": -0.1665,
-       "economics": {
-        "admitted": 190,
-        "results_confirmed": 165,
-        "wins": 72,
-        "losses": 93,
-        "voids": 0,
-        "imputed_losses": 23,
-        "pending": 1,
-        "quarantined": 1,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 43,
-         "pre": 147
-        },
-        "decision_days": 25,
-        "largest_day_share": 0.1862,
-        "se_day_clustered_odds_minus_2pct": 0.0476,
-        "mean_advertised_odds": 2.2379,
-        "resolved_stake_units": 188,
-        "profit_advertised": -52.25,
-        "profit_odds_minus_2pct": -54.965,
-        "roi_advertised": -0.2779,
-        "roi_odds_minus_2pct": -0.2924,
-        "confirmed_hit_rate": 0.4364,
-        "expected_profit": null
-       },
-       "edge": -0.0623,
-       "status": "abandonada",
-       "source": "gerador"
-      }
-     ],
-     "bad_total": 34
     },
     {
      "match_id": "monaco-vs-lincoln-red-imps-20261217",
@@ -10507,12 +10217,12 @@
    ],
    "counts": {
     "favorável": 0,
-    "misto": 3,
+    "misto": 4,
     "sem evidência": 0,
-    "contraditório": 4,
+    "contraditório": 2,
     "evitar": 14
    },
-   "generated_utc": "2026-12-17T21:08:09+00:00",
+   "generated_utc": "2026-12-17T21:12:48+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -10525,7 +10235,7 @@
   "track": {
    "by_source": {
     "gerador": {
-     "hypotheses": 24923,
+     "hypotheses": 24943,
      "with_prospective_evidence": 12379,
      "prospective_games": 701537
     },
@@ -30625,209 +30335,6 @@
   ],
   "llm_total": 98,
   "watch": [
-   {
-    "date_utc": "2026-12-17T20:40:22+00:00",
-    "match": "Real Avila — Real Madrid",
-    "match_id": "real-avila-vs-real-madrid-20261217",
-    "type": "POLYMARKET",
-    "market": "Polymarket",
-    "canonical_match_id": "real-avila-vs-real-madrid-20261217",
-    "period": "regulation",
-    "selection": "BTTS: No",
-    "odds": 1.56,
-    "kickoff_utc": null,
-    "phase": "live",
-    "finished": false,
-    "reasons": [
-     {
-      "id": "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = sim",
-      "status": "promissora",
-      "n": 207,
-      "games": 172,
-      "hit_rate": 0.6377,
-      "prob_above": 0.9868,
-      "edge": 0.0797,
-      "edge_ci": [
-       0.0212,
-       0.1361
-      ],
-      "prob_above_cut": 0.9711,
-      "prudent_rate": 0.663,
-      "break_even": 0.5857,
-      "certified": false
-     },
-     {
-      "id": "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Momento = durante o jogo & Número de apostas = várias",
-      "status": "promissora",
-      "n": 86,
-      "games": 78,
-      "hit_rate": 0.686,
-      "prob_above": 0.9706,
-      "edge": 0.0959,
-      "edge_ci": [
-       0.013,
-       0.1738
-      ],
-      "prob_above_cut": 0.9516,
-      "prudent_rate": 0.6928,
-      "break_even": 0.5965,
-      "certified": false
-     },
-     {
-      "id": "Polymarket | Minuto = 31 a 60 & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais",
-      "status": "promissora",
-      "n": 39,
-      "games": 35,
-      "hit_rate": 0.6667,
-      "prob_above": 0.9642,
-      "edge": 0.1323,
-      "edge_ci": [
-       0.0118,
-       0.2463
-      ],
-      "prob_above_cut": 0.9523,
-      "prudent_rate": 0.6289,
-      "break_even": 0.4959,
-      "certified": false
-     },
-     {
-      "id": "Polymarket | Momento = durante o jogo & Quota de mercado = 80 % ou mais",
-      "status": "promissora",
-      "n": 32,
-      "games": 31,
-      "hit_rate": 0.7188,
-      "prob_above": 0.9618,
-      "edge": 0.1344,
-      "edge_ci": [
-       0.0101,
-       0.2494
-      ],
-      "prob_above_cut": 0.949,
-      "prudent_rate": 0.6663,
-      "break_even": 0.5304,
-      "certified": false
-     },
-     {
-      "id": "Polymarket | Momento = durante o jogo & Número de apostas = várias",
-      "status": "promissora",
-      "n": 192,
-      "games": 144,
-      "hit_rate": 0.5625,
-      "prob_above": 0.9612,
-      "edge": 0.0708,
-      "edge_ci": [
-       0.0049,
-       0.1357
-      ],
-      "prob_above_cut": 0.9348,
-      "prudent_rate": 0.5715,
-      "break_even": 0.4945,
-      "certified": false
-     },
-     {
-      "id": "Polymarket | Golos até ao sinal = 1 ou 2 & Número de apostas = várias",
-      "status": "promissora",
-      "n": 99,
-      "games": 79,
-      "hit_rate": 0.6061,
-      "prob_above": 0.9526,
-      "edge": 0.0876,
-      "edge_ci": [
-       0.0014,
-       0.1713
-      ],
-      "prob_above_cut": 0.9298,
-      "prudent_rate": 0.6007,
-      "break_even": 0.5115,
-      "certified": false
-     },
-     {
-      "id": "Polymarket | Golos até ao sinal = 1 ou 2 & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais",
-      "status": "promissora",
-      "n": 64,
-      "games": 54,
-      "hit_rate": 0.6406,
-      "prob_above": 0.9462,
-      "edge": 0.099,
-      "edge_ci": [
-       -0.0022,
-       0.1959
-      ],
-      "prob_above_cut": 0.9251,
-      "prudent_rate": 0.6206,
-      "break_even": 0.5198,
-      "certified": false
-     },
-     {
-      "id": "Polymarket | Momento = durante o jogo & Número de apostas = várias & Valor da aposta = 10 mil $ ou mais",
-      "status": "promissora",
-      "n": 111,
-      "games": 89,
-      "hit_rate": 0.6036,
-      "prob_above": 0.9455,
-      "edge": 0.0797,
-      "edge_ci": [
-       -0.0021,
-       0.1594
-      ],
-      "prob_above_cut": 0.9183,
-      "prudent_rate": 0.5959,
-      "break_even": 0.5127,
-      "certified": false
-     },
-     {
-      "id": "Polymarket | Momento = durante o jogo & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim",
-      "status": "promissora",
-      "n": 164,
-      "games": 125,
-      "hit_rate": 0.561,
-      "prob_above": 0.9448,
-      "edge": 0.0683,
-      "edge_ci": [
-       -0.0021,
-       0.1374
-      ],
-      "prob_above_cut": 0.9126,
-      "prudent_rate": 0.5745,
-      "break_even": 0.4978,
-      "certified": false
-     },
-     {
-      "id": "Polymarket | Golos até ao sinal = 1 ou 2 & Número de apostas = várias & Sinal anterior de outro tipo no mesmo jogo = sim",
-      "status": "promissora",
-      "n": 88,
-      "games": 72,
-      "hit_rate": 0.6023,
-      "prob_above": 0.9444,
-      "edge": 0.087,
-      "edge_ci": [
-       -0.0029,
-       0.1742
-      ],
-      "prob_above_cut": 0.92,
-      "prudent_rate": 0.599,
-      "break_even": 0.5115,
-      "certified": false
-     },
-     {
-      "id": "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Valor da aposta = 10 mil $ ou mais",
-      "status": "promissora",
-      "n": 202,
-      "games": 182,
-      "hit_rate": 0.6238,
-      "prob_above": 0.9059,
-      "edge": 0.0462,
-      "edge_ci": [
-       -0.0118,
-       0.1027
-      ],
-      "prob_above_cut": 0.8375,
-      "prudent_rate": 0.6275,
-      "break_even": 0.5823,
-      "certified": false
-     }
-    ]
-   },
    {
     "date_utc": "2026-12-17T00:31:59+00:00",
     "match": "Frosinone — Lazio",
@@ -407691,15 +407198,15 @@
    },
    "criteria_sha256": "dedf0eb3dd1ce73dbb999bdd56f6d0108fa3f69fe39bb5156da662b4c84525e0",
    "counts": {
-    "em_observacao": 5105,
+    "em_observacao": 5110,
     "evidencia_insuficiente": 2828,
-    "rejeitada": 17077,
+    "rejeitada": 17092,
     "validada": 0
    },
    "reasons": {
-    "post_signal_condition": 7311,
+    "post_signal_condition": 7316,
     "mixed_pre_live": 5856,
-    "not_known_at_decision": 3713,
+    "not_known_at_decision": 3717,
     "negative_return": 3566,
     "below_observe_minimum": 3554,
     "costs_unknown": 2827,
@@ -407711,9 +407218,9 @@
     "below_decision_minimum": 1770,
     "concentrated_in_few_days": 1684,
     "abandoned_by_brain": 1627,
-    "no_prospective_results": 1551,
+    "no_prospective_results": 1556,
     "not_significant_after_multiplicity": 1534,
-    "redundant_game_set": 1369,
+    "redundant_game_set": 1375,
     "experimental_profile": 43,
     "no_prospective_evidence_possible": 22,
     "avoid_hypothesis": 12
@@ -452749,6 +452256,12 @@
      ],
      "market": "Asian Total",
      "total": 5200.0
+    },
+    {
+     "d": "2026-12-17T21:09:07+00:00",
+     "k": "BETFAIR",
+     "phase": "live",
+     "mult": 1
     }
    ],
    "goals": null,
