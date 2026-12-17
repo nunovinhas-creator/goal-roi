@@ -3,12 +3,12 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-17T03:17:05.090811+00:00",
- "messages": 17139,
+ "generated_at_utc": "2026-12-17T03:29:49.389386+00:00",
+ "messages": 17140,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
-  "BETFAIR": 4623,
+  "BETFAIR": 4624,
   "STAKE_LOAD": 2987,
   "OPEN_GAME": 1037,
   "TOTALS_FORM": 393,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 23757,
+  "versions": 23758,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-17T02:51:05.183657+00:00",
+  "last_collected_at_utc": "2026-12-17T03:29:44.257153+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 635,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 17,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-17T03:16:49.043056+00:00",
+  "collector_last_run_utc": "2026-12-17T03:29:44.257153+00:00",
   "name_review": [
    {
     "bot": [
@@ -495,7 +495,7 @@
   "goal_lists": 3314,
   "goal_lists_consistent": 1266
  },
- "unique_bets": 5621,
+ "unique_bets": 5622,
  "settled_bets": 4340,
  "unsettled_market": 979,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -739,7 +739,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "BETFAIR/pre/mkt>=10K": {
-   "bets": 488,
+   "bets": 489,
    "settled": 439,
    "matches": 401,
    "wins": 205,
@@ -3687,7 +3687,7 @@
    "by_bot_mark": 0,
    "per_day": 1.2,
    "days_to_hint": 0,
-   "days_to_conclusion": 225,
+   "days_to_conclusion": 226,
    "prudent_rate": 0.3331,
    "prob_above": 0.7709,
    "edge": 0.051,
@@ -3698,7 +3698,7 @@
    "prob_above_cut": 0.7427
   },
   "BETFAIR/pre": {
-   "signals": 628,
+   "signals": 629,
    "with_result": 534,
    "hits": 245,
    "misses": 289,
@@ -4668,7 +4668,7 @@
    },
    {
     "n": 227,
-    "signals": 363,
+    "signals": 364,
     "hits": 100,
     "misses": 127,
     "hit_rate": 0.4405,
@@ -4776,7 +4776,7 @@
    },
    {
     "n": 85,
-    "signals": 281,
+    "signals": 282,
     "hits": 41,
     "misses": 44,
     "hit_rate": 0.4824,
@@ -5127,7 +5127,7 @@
    },
    {
     "n": 475,
-    "signals": 573,
+    "signals": 574,
     "hits": 218,
     "misses": 257,
     "hit_rate": 0.4589,
@@ -5235,7 +5235,7 @@
    },
    {
     "n": 373,
-    "signals": 480,
+    "signals": 481,
     "hits": 157,
     "misses": 216,
     "hit_rate": 0.4209,
@@ -5452,7 +5452,7 @@
    },
    {
     "n": 333,
-    "signals": 528,
+    "signals": 529,
     "hits": 86,
     "misses": 247,
     "hit_rate": 0.2586,
@@ -5506,8 +5506,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 6515,
-   "eligible": 5603,
+   "total": 6516,
+   "eligible": 5604,
    "excluded": 912,
    "reasons": {
     "no_valid_odds": 685,
@@ -8476,6 +8476,138 @@
      "bad_total": 127
     },
     {
+     "match_id": "cs-universitatea-craiova-vs-fc-copenhagen-20261217",
+     "match": "CS Universitatea Craiova — FC Copenhagen",
+     "league": "UEFA Conference League",
+     "family": "Betfair",
+     "type": "BETFAIR",
+     "phase": "pre",
+     "when": "por começar",
+     "kickoff_utc": "2026-12-17T20:00+00:00",
+     "date_utc": "2026-12-17T03:28:23+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "1X2",
+     "selection": "FC Copenhagen",
+     "odds": 3.0,
+     "odds_last": 3.0,
+     "max_mult": 1,
+     "share": 74,
+     "share_last": 74,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd acima de 3,00",
+     "odds_band_n": 79,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não",
+       "conditions": [
+        [
+         "Antecedência",
+         "mais de 60 min"
+        ],
+        [
+         "Dia",
+         "dia de semana"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
+        ]
+       ],
+       "n": 145,
+       "games": 137,
+       "hits": 56,
+       "break_even": 0.4886,
+       "prob_above": 0.0083,
+       "roi": -0.2552,
+       "economics": {
+        "admitted": 148,
+        "results_confirmed": 125,
+        "wins": 49,
+        "losses": 76,
+        "voids": 0,
+        "imputed_losses": 17,
+        "pending": 5,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 148
+        },
+        "decision_days": 13,
+        "largest_day_share": 0.1338,
+        "se_day_clustered_odds_minus_2pct": 0.0656,
+        "mean_advertised_odds": 2.1246,
+        "resolved_stake_units": 142,
+        "profit_advertised": -47.05,
+        "profit_odds_minus_2pct": -48.949,
+        "roi_advertised": -0.3313,
+        "roi_odds_minus_2pct": -0.3447,
+        "confirmed_hit_rate": 0.392,
+        "expected_profit": null
+       },
+       "edge": -0.0981,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Betfair | Momento = antes do jogo & Seleção = equipa de fora",
+       "conditions": [
+        [
+         "Momento",
+         "antes do jogo"
+        ],
+        [
+         "Seleção",
+         "equipa de fora"
+        ]
+       ],
+       "n": 201,
+       "games": 201,
+       "hits": 82,
+       "break_even": 0.4895,
+       "prob_above": 0.0116,
+       "roi": -0.1648,
+       "economics": {
+        "admitted": 189,
+        "results_confirmed": 153,
+        "wins": 63,
+        "losses": 90,
+        "voids": 0,
+        "imputed_losses": 29,
+        "pending": 7,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 189
+        },
+        "decision_days": 21,
+        "largest_day_share": 0.1154,
+        "se_day_clustered_odds_minus_2pct": 0.0667,
+        "mean_advertised_odds": 2.1392,
+        "resolved_stake_units": 182,
+        "profit_advertised": -54.25,
+        "profit_odds_minus_2pct": -56.805,
+        "roi_advertised": -0.2981,
+        "roi_odds_minus_2pct": -0.3121,
+        "confirmed_hit_rate": 0.4118,
+        "expected_profit": null
+       },
+       "edge": -0.0777,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 109
+    },
+    {
      "match_id": "frosinone-vs-lazio-20261218",
      "match": "Frosinone — Lazio",
      "league": "Italian Serie A",
@@ -8613,9 +8745,9 @@
     "misto": 5,
     "sem evidência": 0,
     "contraditório": 0,
-    "evitar": 2
+    "evitar": 3
    },
-   "generated_utc": "2026-12-17T03:17:05+00:00",
+   "generated_utc": "2026-12-17T03:29:49+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -9070,7 +9202,7 @@
   },
   "walk_forward": {
    "followed": {
-    "bets": 1462,
+    "bets": 1463,
     "settled": 1246,
     "games": 1246,
     "wins": 574,
@@ -26190,7 +26322,7 @@
    },
    {
     "n": 37,
-    "signals": 46,
+    "signals": 47,
     "hits": 8,
     "misses": 29,
     "hit_rate": 0.2162,
@@ -26235,7 +26367,7 @@
     "mode": null,
     "experimental": false,
     "tradable": false,
-    "open": 4,
+    "open": 5,
     "born_verified": true,
     "game_set": "748e7c84bd116d4c",
     "prospective": {
@@ -403258,7 +403390,7 @@
    {
     "phase": "pre",
     "level": 1,
-    "signals": 615,
+    "signals": 616,
     "n": 527,
     "hits": 240,
     "hit_rate": 0.4554,
@@ -403377,10 +403509,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5621,
+  "total_bets": 5622,
   "settled_bets": 4340,
-  "committed_games": 2357,
-  "bets_with_fixture": 5603,
+  "committed_games": 2358,
+  "bets_with_fixture": 5604,
   "max_units_per_game": 35,
   "games_with_multiple_units": 836,
   "timed_settlements": 4332,
@@ -442734,6 +442866,13 @@
     "w": null,
     "o": 2.49,
     "t": "STAKE_LOAD"
+   },
+   {
+    "d": "2026-12-17T03:29:44.257153+00:00",
+    "z": null,
+    "w": null,
+    "o": 3.0,
+    "t": "BETFAIR/pre"
    }
   ]
  },
@@ -442770,7 +442909,7 @@
     "days_to_conclusion": 225
    },
    "BETFAIR/pre": {
-    "signals": 615,
+    "signals": 616,
     "with_result": 527,
     "hits": 240,
     "misses": 287,
@@ -443091,7 +443230,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q2 Betfair: sem reforço (sinal único)": {
-   "bets": 358,
+   "bets": 359,
    "settled": 227,
    "matches": 219,
    "wins": 100,
@@ -443193,7 +443332,7 @@
    "note": "ok"
   },
   "Q3 Betfair: odd [2.50; ∞)": {
-   "bets": 263,
+   "bets": 264,
    "settled": 163,
    "matches": 147,
    "wins": 44,
@@ -443261,7 +443400,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q5 Betfair pré-jogo: sinal a mais de 60 min do início": {
-   "bets": 339,
+   "bets": 340,
    "settled": 297,
    "matches": 274,
    "wins": 126,
@@ -443397,7 +443536,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5621,
+   "bets": 5622,
    "settled": 4340,
    "matches": 2040,
    "wins": 2075,
@@ -443432,7 +443571,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 4637,
+  "bets": 4638,
   "settled": 3681,
   "matches": 1907,
   "wins": 1778,
@@ -443507,6 +443646,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-17T03:28:23+00:00",
+   "match_id": "cs-universitatea-craiova-vs-fc-copenhagen-20261217",
+   "group": "BETFAIR/pre/mkt>=10K",
+   "match": "CS Universitatea Craiova — FC Copenhagen",
+   "selection": "FC Copenhagen",
+   "odds": 3.0,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-17T02:06:48+00:00",
    "match_id": "atletico-bucaramanga-vs-independiente-santa-fe-20261217",
@@ -444437,22 +444589,6 @@
    "w": 1.0,
    "settled_by": "marca do bot",
    "n_signals": 4,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-16T18:00:29+00:00",
-   "match_id": "gvvv-veenendaal-vs-feyenoord-20261216",
-   "group": "STAKE_LOAD/live",
-   "match": "GVVV Veenendaal — Feyenoord",
-   "selection": "1st Half - Asian Total: Over 2.5",
-   "odds": 3.2,
-   "ft": [
-    0,
-    3
-   ],
-   "w": null,
-   "settled_by": null,
-   "n_signals": 1,
    "max_mult": 1
   }
  ],
@@ -446289,46 +446425,6 @@
    "goals_source": null,
    "ft": null
   },
-  "gvvv-veenendaal-vs-feyenoord-20261216": {
-   "teams": [
-    "GVVV Veenendaal",
-    "Feyenoord"
-   ],
-   "events": [
-    {
-     "d": "2026-12-16T18:00:29+00:00",
-     "k": "STAKE_LOAD",
-     "phase": "live",
-     "selection": "Over 2.5",
-     "odds": 3.2,
-     "score_at_signal": [
-      0,
-      0
-     ],
-     "market": "1st Half - Asian Total",
-     "total": 12000.0
-    }
-   ],
-   "goals": [
-    [
-     45,
-     "0-1"
-    ],
-    [
-     53,
-     "0-2"
-    ],
-    [
-     70,
-     "0-3"
-    ]
-   ],
-   "goals_source": "bot",
-   "ft": [
-    0,
-    3
-   ]
-  },
   "tottenham-u21-vs-u21-milan-20261216": {
    "teams": [
     "Tottenham U21",
@@ -447235,6 +447331,28 @@
     1,
     3
    ]
+  },
+  "cs-universitatea-craiova-vs-fc-copenhagen-20261217": {
+   "teams": [
+    "CS Universitatea Craiova",
+    "FC Copenhagen"
+   ],
+   "events": [
+    {
+     "d": "2026-12-17T03:28:23+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "2",
+     "odds": 3.0,
+     "mult": 1,
+     "share": 74,
+     "mkt_volume": 11000.0,
+     "market": "1X2"
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
   }
  },
  "timeline": [
@@ -453465,7 +453583,7 @@
    "day": "2026-12-16"
   },
   {
-   "bets": 9,
+   "bets": 10,
    "settled": 4,
    "wins": 1,
    "units": -1.29,
