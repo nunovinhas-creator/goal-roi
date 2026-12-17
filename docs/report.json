@@ -3,12 +3,12 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-17T14:28:03.171965+00:00",
- "messages": 17204,
+ "generated_at_utc": "2026-12-17T14:31:58.641423+00:00",
+ "messages": 17208,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
-  "BETFAIR": 4645,
+  "BETFAIR": 4649,
   "STAKE_LOAD": 2994,
   "OPEN_GAME": 1041,
   "TOTALS_FORM": 394,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 23837,
+  "versions": 23841,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-17T14:15:46.709910+00:00",
+  "last_collected_at_utc": "2026-12-17T14:31:58.365194+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 635,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 17,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-17T14:27:54.683541+00:00",
+  "collector_last_run_utc": "2026-12-17T14:31:58.365194+00:00",
   "name_review": [
    {
     "bot": [
@@ -495,7 +495,7 @@
   "goal_lists": 3327,
   "goal_lists_consistent": 1274
  },
- "unique_bets": 5644,
+ "unique_bets": 5648,
  "settled_bets": 4347,
  "unsettled_market": 981,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -739,7 +739,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "BETFAIR/pre/mkt>=10K": {
-   "bets": 497,
+   "bets": 501,
    "settled": 439,
    "matches": 401,
    "wins": 205,
@@ -3698,7 +3698,7 @@
    "prob_above_cut": 0.7427
   },
   "BETFAIR/pre": {
-   "signals": 638,
+   "signals": 642,
    "with_result": 534,
    "hits": 245,
    "misses": 289,
@@ -4668,7 +4668,7 @@
    },
    {
     "n": 227,
-    "signals": 369,
+    "signals": 373,
     "hits": 100,
     "misses": 127,
     "hit_rate": 0.4405,
@@ -4776,7 +4776,7 @@
    },
    {
     "n": 85,
-    "signals": 289,
+    "signals": 293,
     "hits": 41,
     "misses": 44,
     "hit_rate": 0.4824,
@@ -4803,7 +4803,7 @@
    },
    {
     "n": 229,
-    "signals": 297,
+    "signals": 301,
     "hits": 135,
     "misses": 94,
     "hit_rate": 0.5895,
@@ -5127,7 +5127,7 @@
    },
    {
     "n": 475,
-    "signals": 582,
+    "signals": 586,
     "hits": 218,
     "misses": 257,
     "hit_rate": 0.4589,
@@ -5402,7 +5402,7 @@
    },
    {
     "n": 2394,
-    "signals": 3386,
+    "signals": 3390,
     "hits": 1348,
     "misses": 1046,
     "hit_rate": 0.5538,
@@ -5506,8 +5506,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 6544,
-   "eligible": 5626,
+   "total": 6548,
+   "eligible": 5630,
    "excluded": 918,
    "reasons": {
     "no_valid_odds": 691,
@@ -5523,7 +5523,7 @@
   "exploratory": {
    "scope": "all_signals_not_for_recommendations",
    "counts": {
-    "em observação": 23048,
+    "em observação": 23072,
     "promissora": 245,
     "abandonada": 1430
    },
@@ -6580,11 +6580,11 @@
     }
    ]
   },
-  "hypotheses": 24723,
+  "hypotheses": 24747,
   "tested": 8836,
   "corrected_bar": null,
   "counts": {
-   "em observação": 23006,
+   "em observação": 23030,
    "promissora": 109,
    "abandonada": 1608
   },
@@ -10438,6 +10438,550 @@
       }
      ],
      "bad_total": 89
+    },
+    {
+     "match_id": "bayer-04-leverkusen-vs-eintracht-frankfurt-20261219",
+     "match": "Bayer 04 Leverkusen — Eintracht Frankfurt",
+     "league": "German Bundesliga",
+     "family": "Betfair",
+     "type": "BETFAIR",
+     "phase": "pre",
+     "when": "por começar",
+     "kickoff_utc": "2026-12-19T14:30+00:00",
+     "date_utc": "2026-12-17T14:30:27+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "1X2",
+     "selection": "Bayer 04 Leverkusen",
+     "odds": 1.5,
+     "odds_last": 1.5,
+     "max_mult": 1,
+     "share": 95,
+     "share_last": 95,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 210,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde & Quota de mercado = 80 % ou mais",
+       "conditions": [
+        [
+         "Antecedência",
+         "mais de 60 min"
+        ],
+        [
+         "Hora (UTC)",
+         "tarde"
+        ],
+        [
+         "Quota de mercado",
+         "80 % ou mais"
+        ]
+       ],
+       "n": 42,
+       "games": 42,
+       "hits": 12,
+       "break_even": 0.5457,
+       "prob_above": 0.0011,
+       "roi": -0.4812,
+       "economics": {
+        "admitted": 49,
+        "results_confirmed": 36,
+        "wins": 10,
+        "losses": 26,
+        "voids": 0,
+        "imputed_losses": 9,
+        "pending": 3,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 49
+        },
+        "decision_days": 13,
+        "largest_day_share": 0.1556,
+        "se_day_clustered_odds_minus_2pct": 0.1289,
+        "mean_advertised_odds": 1.8236,
+        "resolved_stake_units": 45,
+        "profit_advertised": -26.25,
+        "profit_odds_minus_2pct": -26.625,
+        "roi_advertised": -0.5833,
+        "roi_odds_minus_2pct": -0.5917,
+        "confirmed_hit_rate": 0.2778,
+        "expected_profit": null
+       },
+       "edge": -0.21,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não",
+       "conditions": [
+        [
+         "Antecedência",
+         "mais de 60 min"
+        ],
+        [
+         "Hora (UTC)",
+         "tarde"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
+        ]
+       ],
+       "n": 83,
+       "games": 83,
+       "hits": 28,
+       "break_even": 0.495,
+       "prob_above": 0.003,
+       "roi": -0.3282,
+       "economics": {
+        "admitted": 100,
+        "results_confirmed": 76,
+        "wins": 26,
+        "losses": 50,
+        "voids": 0,
+        "imputed_losses": 15,
+        "pending": 8,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 100
+        },
+        "decision_days": 17,
+        "largest_day_share": 0.1319,
+        "se_day_clustered_odds_minus_2pct": 0.1116,
+        "mean_advertised_odds": 2.0576,
+        "resolved_stake_units": 91,
+        "profit_advertised": -39.59,
+        "profit_odds_minus_2pct": -40.6182,
+        "roi_advertised": -0.4351,
+        "roi_odds_minus_2pct": -0.4464,
+        "confirmed_hit_rate": 0.3421,
+        "expected_profit": null
+       },
+       "edge": -0.1407,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 111
+    },
+    {
+     "match_id": "mainz-vs-cologne-20261219",
+     "match": "Mainz — Cologne",
+     "league": "German Bundesliga",
+     "family": "Betfair",
+     "type": "BETFAIR",
+     "phase": "pre",
+     "when": "por começar",
+     "kickoff_utc": "2026-12-19T14:30+00:00",
+     "date_utc": "2026-12-17T14:30:27+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "1X2",
+     "selection": "Mainz",
+     "odds": 1.99,
+     "odds_last": 1.99,
+     "max_mult": 1,
+     "share": 85,
+     "share_last": 85,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 210,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde & Quota de mercado = 80 % ou mais",
+       "conditions": [
+        [
+         "Antecedência",
+         "mais de 60 min"
+        ],
+        [
+         "Hora (UTC)",
+         "tarde"
+        ],
+        [
+         "Quota de mercado",
+         "80 % ou mais"
+        ]
+       ],
+       "n": 42,
+       "games": 42,
+       "hits": 12,
+       "break_even": 0.5457,
+       "prob_above": 0.0011,
+       "roi": -0.4812,
+       "economics": {
+        "admitted": 49,
+        "results_confirmed": 36,
+        "wins": 10,
+        "losses": 26,
+        "voids": 0,
+        "imputed_losses": 9,
+        "pending": 3,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 49
+        },
+        "decision_days": 13,
+        "largest_day_share": 0.1556,
+        "se_day_clustered_odds_minus_2pct": 0.1289,
+        "mean_advertised_odds": 1.8236,
+        "resolved_stake_units": 45,
+        "profit_advertised": -26.25,
+        "profit_odds_minus_2pct": -26.625,
+        "roi_advertised": -0.5833,
+        "roi_odds_minus_2pct": -0.5917,
+        "confirmed_hit_rate": 0.2778,
+        "expected_profit": null
+       },
+       "edge": -0.21,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não",
+       "conditions": [
+        [
+         "Antecedência",
+         "mais de 60 min"
+        ],
+        [
+         "Hora (UTC)",
+         "tarde"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
+        ]
+       ],
+       "n": 83,
+       "games": 83,
+       "hits": 28,
+       "break_even": 0.495,
+       "prob_above": 0.003,
+       "roi": -0.3282,
+       "economics": {
+        "admitted": 100,
+        "results_confirmed": 76,
+        "wins": 26,
+        "losses": 50,
+        "voids": 0,
+        "imputed_losses": 15,
+        "pending": 8,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 100
+        },
+        "decision_days": 17,
+        "largest_day_share": 0.1319,
+        "se_day_clustered_odds_minus_2pct": 0.1116,
+        "mean_advertised_odds": 2.0576,
+        "resolved_stake_units": 91,
+        "profit_advertised": -39.59,
+        "profit_odds_minus_2pct": -40.6182,
+        "roi_advertised": -0.4351,
+        "roi_odds_minus_2pct": -0.4464,
+        "confirmed_hit_rate": 0.3421,
+        "expected_profit": null
+       },
+       "edge": -0.1407,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 111
+    },
+    {
+     "match_id": "augsburg-vs-paderborn-20261219",
+     "match": "Augsburg — Paderborn",
+     "league": "German Bundesliga",
+     "family": "Betfair",
+     "type": "BETFAIR",
+     "phase": "pre",
+     "when": "por começar",
+     "kickoff_utc": "2026-12-19T14:30+00:00",
+     "date_utc": "2026-12-17T14:30:28+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "1X2",
+     "selection": "Augsburg",
+     "odds": 1.66,
+     "odds_last": 1.66,
+     "max_mult": 1,
+     "share": 94,
+     "share_last": 94,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 210,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde & Quota de mercado = 80 % ou mais",
+       "conditions": [
+        [
+         "Antecedência",
+         "mais de 60 min"
+        ],
+        [
+         "Hora (UTC)",
+         "tarde"
+        ],
+        [
+         "Quota de mercado",
+         "80 % ou mais"
+        ]
+       ],
+       "n": 42,
+       "games": 42,
+       "hits": 12,
+       "break_even": 0.5457,
+       "prob_above": 0.0011,
+       "roi": -0.4812,
+       "economics": {
+        "admitted": 49,
+        "results_confirmed": 36,
+        "wins": 10,
+        "losses": 26,
+        "voids": 0,
+        "imputed_losses": 9,
+        "pending": 3,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 49
+        },
+        "decision_days": 13,
+        "largest_day_share": 0.1556,
+        "se_day_clustered_odds_minus_2pct": 0.1289,
+        "mean_advertised_odds": 1.8236,
+        "resolved_stake_units": 45,
+        "profit_advertised": -26.25,
+        "profit_odds_minus_2pct": -26.625,
+        "roi_advertised": -0.5833,
+        "roi_odds_minus_2pct": -0.5917,
+        "confirmed_hit_rate": 0.2778,
+        "expected_profit": null
+       },
+       "edge": -0.21,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não",
+       "conditions": [
+        [
+         "Antecedência",
+         "mais de 60 min"
+        ],
+        [
+         "Hora (UTC)",
+         "tarde"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
+        ]
+       ],
+       "n": 83,
+       "games": 83,
+       "hits": 28,
+       "break_even": 0.495,
+       "prob_above": 0.003,
+       "roi": -0.3282,
+       "economics": {
+        "admitted": 100,
+        "results_confirmed": 76,
+        "wins": 26,
+        "losses": 50,
+        "voids": 0,
+        "imputed_losses": 15,
+        "pending": 8,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 100
+        },
+        "decision_days": 17,
+        "largest_day_share": 0.1319,
+        "se_day_clustered_odds_minus_2pct": 0.1116,
+        "mean_advertised_odds": 2.0576,
+        "resolved_stake_units": 91,
+        "profit_advertised": -39.59,
+        "profit_odds_minus_2pct": -40.6182,
+        "roi_advertised": -0.4351,
+        "roi_odds_minus_2pct": -0.4464,
+        "confirmed_hit_rate": 0.3421,
+        "expected_profit": null
+       },
+       "edge": -0.1407,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 111
+    },
+    {
+     "match_id": "elversberg-vs-hamburg-20261219",
+     "match": "Elversberg — Hamburg",
+     "league": "German Bundesliga",
+     "family": "Betfair",
+     "type": "BETFAIR",
+     "phase": "pre",
+     "when": "por começar",
+     "kickoff_utc": "2026-12-19T14:30+00:00",
+     "date_utc": "2026-12-17T14:30:28+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "1X2",
+     "selection": "Elversberg",
+     "odds": 1.87,
+     "odds_last": 1.87,
+     "max_mult": 1,
+     "share": 84,
+     "share_last": 84,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 210,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde & Quota de mercado = 80 % ou mais",
+       "conditions": [
+        [
+         "Antecedência",
+         "mais de 60 min"
+        ],
+        [
+         "Hora (UTC)",
+         "tarde"
+        ],
+        [
+         "Quota de mercado",
+         "80 % ou mais"
+        ]
+       ],
+       "n": 42,
+       "games": 42,
+       "hits": 12,
+       "break_even": 0.5457,
+       "prob_above": 0.0011,
+       "roi": -0.4812,
+       "economics": {
+        "admitted": 49,
+        "results_confirmed": 36,
+        "wins": 10,
+        "losses": 26,
+        "voids": 0,
+        "imputed_losses": 9,
+        "pending": 3,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 49
+        },
+        "decision_days": 13,
+        "largest_day_share": 0.1556,
+        "se_day_clustered_odds_minus_2pct": 0.1289,
+        "mean_advertised_odds": 1.8236,
+        "resolved_stake_units": 45,
+        "profit_advertised": -26.25,
+        "profit_odds_minus_2pct": -26.625,
+        "roi_advertised": -0.5833,
+        "roi_odds_minus_2pct": -0.5917,
+        "confirmed_hit_rate": 0.2778,
+        "expected_profit": null
+       },
+       "edge": -0.21,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não",
+       "conditions": [
+        [
+         "Antecedência",
+         "mais de 60 min"
+        ],
+        [
+         "Hora (UTC)",
+         "tarde"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
+        ]
+       ],
+       "n": 83,
+       "games": 83,
+       "hits": 28,
+       "break_even": 0.495,
+       "prob_above": 0.003,
+       "roi": -0.3282,
+       "economics": {
+        "admitted": 100,
+        "results_confirmed": 76,
+        "wins": 26,
+        "losses": 50,
+        "voids": 0,
+        "imputed_losses": 15,
+        "pending": 8,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 100
+        },
+        "decision_days": 17,
+        "largest_day_share": 0.1319,
+        "se_day_clustered_odds_minus_2pct": 0.1116,
+        "mean_advertised_odds": 2.0576,
+        "resolved_stake_units": 91,
+        "profit_advertised": -39.59,
+        "profit_odds_minus_2pct": -40.6182,
+        "roi_advertised": -0.4351,
+        "roi_odds_minus_2pct": -0.4464,
+        "confirmed_hit_rate": 0.3421,
+        "expected_profit": null
+       },
+       "edge": -0.1407,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 111
     }
    ],
    "counts": {
@@ -10445,9 +10989,9 @@
     "misto": 9,
     "sem evidência": 0,
     "contraditório": 0,
-    "evitar": 9
+    "evitar": 13
    },
-   "generated_utc": "2026-12-17T14:28:03+00:00",
+   "generated_utc": "2026-12-17T14:31:58+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -10460,7 +11004,7 @@
   "track": {
    "by_source": {
     "gerador": {
-     "hypotheses": 24625,
+     "hypotheses": 24649,
      "with_prospective_evidence": 12343,
      "prospective_games": 698076
     },
@@ -10902,7 +11446,7 @@
   },
   "walk_forward": {
    "followed": {
-    "bets": 1476,
+    "bets": 1480,
     "settled": 1249,
     "games": 1249,
     "wins": 576,
@@ -404093,15 +404637,15 @@
    },
    "criteria_sha256": "dedf0eb3dd1ce73dbb999bdd56f6d0108fa3f69fe39bb5156da662b4c84525e0",
    "counts": {
-    "em_observacao": 5002,
+    "em_observacao": 5020,
     "evidencia_insuficiente": 2846,
-    "rejeitada": 16864,
+    "rejeitada": 16870,
     "validada": 0
    },
    "reasons": {
-    "post_signal_condition": 7211,
+    "post_signal_condition": 7215,
     "mixed_pre_live": 5825,
-    "not_known_at_decision": 3677,
+    "not_known_at_decision": 3678,
     "below_observe_minimum": 3550,
     "negative_return": 3480,
     "costs_unknown": 2845,
@@ -404114,8 +404658,8 @@
     "concentrated_in_few_days": 1704,
     "abandoned_by_brain": 1607,
     "not_significant_after_multiplicity": 1536,
-    "no_prospective_results": 1452,
-    "redundant_game_set": 1343,
+    "no_prospective_results": 1470,
+    "redundant_game_set": 1344,
     "experimental_profile": 43,
     "no_prospective_evidence_possible": 22,
     "avoid_hypothesis": 12
@@ -406316,7 +406860,7 @@
    {
     "phase": "pre",
     "level": 1,
-    "signals": 625,
+    "signals": 629,
     "n": 527,
     "hits": 240,
     "hit_rate": 0.4554,
@@ -406435,10 +406979,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5644,
+  "total_bets": 5648,
   "settled_bets": 4347,
-  "committed_games": 2374,
-  "bets_with_fixture": 5626,
+  "committed_games": 2378,
+  "bets_with_fixture": 5630,
   "max_units_per_game": 35,
   "games_with_multiple_units": 840,
   "timed_settlements": 4339,
@@ -445953,6 +446497,34 @@
     "w": null,
     "o": 1.6,
     "t": "TOTALS_FORM"
+   },
+   {
+    "d": "2026-12-17T14:31:58.365194+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.5,
+    "t": "BETFAIR/pre"
+   },
+   {
+    "d": "2026-12-17T14:31:58.365194+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.99,
+    "t": "BETFAIR/pre"
+   },
+   {
+    "d": "2026-12-17T14:31:58.365194+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.66,
+    "t": "BETFAIR/pre"
+   },
+   {
+    "d": "2026-12-17T14:31:58.365194+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.87,
+    "t": "BETFAIR/pre"
    }
   ]
  },
@@ -445989,7 +446561,7 @@
     "days_to_conclusion": 228
    },
    "BETFAIR/pre": {
-    "signals": 625,
+    "signals": 629,
     "with_result": 527,
     "hits": 240,
     "misses": 287,
@@ -446071,7 +446643,7 @@
     "roi_announced_odds": -0.0167,
     "seen_late": 0,
     "by_bot_mark": 671,
-    "per_day": 33.4,
+    "per_day": 33.3,
     "days_to_hint": 0,
     "days_to_conclusion": 0
    },
@@ -446310,7 +446882,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q2 Betfair: sem reforço (sinal único)": {
-   "bets": 364,
+   "bets": 368,
    "settled": 227,
    "matches": 219,
    "wins": 100,
@@ -446378,7 +446950,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q3 Betfair: odd [1.50; 2.50)": {
-   "bets": 512,
+   "bets": 516,
    "settled": 402,
    "matches": 401,
    "wins": 208,
@@ -446446,7 +447018,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q4 Betfair: quota de mercado >= 80 %": {
-   "bets": 301,
+   "bets": 305,
    "settled": 198,
    "matches": 198,
    "wins": 99,
@@ -446480,7 +447052,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q5 Betfair pré-jogo: sinal a mais de 60 min do início": {
-   "bets": 348,
+   "bets": 352,
    "settled": 297,
    "matches": 274,
    "wins": 126,
@@ -446616,7 +447188,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5644,
+   "bets": 5648,
    "settled": 4347,
    "matches": 2046,
    "wins": 2079,
@@ -446651,7 +447223,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 4659,
+  "bets": 4663,
   "settled": 3687,
   "matches": 1912,
   "wins": 1781,
@@ -446726,6 +447298,58 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-17T14:30:28+00:00",
+   "match_id": "elversberg-vs-hamburg-20261219",
+   "group": "BETFAIR/pre/mkt>=10K",
+   "match": "Elversberg — Hamburg",
+   "selection": "Elversberg",
+   "odds": 1.87,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
+  {
+   "date_utc": "2026-12-17T14:30:28+00:00",
+   "match_id": "augsburg-vs-paderborn-20261219",
+   "group": "BETFAIR/pre/mkt>=10K",
+   "match": "Augsburg — Paderborn",
+   "selection": "Augsburg",
+   "odds": 1.66,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
+  {
+   "date_utc": "2026-12-17T14:30:27+00:00",
+   "match_id": "mainz-vs-cologne-20261219",
+   "group": "BETFAIR/pre/mkt>=10K",
+   "match": "Mainz — Cologne",
+   "selection": "Mainz",
+   "odds": 1.99,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
+  {
+   "date_utc": "2026-12-17T14:30:27+00:00",
+   "match_id": "bayer-04-leverkusen-vs-eintracht-frankfurt-20261219",
+   "group": "BETFAIR/pre/mkt>=10K",
+   "match": "Bayer 04 Leverkusen — Eintracht Frankfurt",
+   "selection": "Bayer 04 Leverkusen",
+   "odds": 1.5,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-17T14:10:52+00:00",
    "match_id": "persib-bandung-vs-johor-darul-takzim-20261217",
@@ -447571,67 +448195,6 @@
    ],
    "w": null,
    "settled_by": null,
-   "n_signals": 1,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-16T20:04:49+00:00",
-   "match_id": "liverpool-vs-bournemouth-20261216",
-   "group": "STAKE_LOAD/pre",
-   "match": "Liverpool — Bournemouth",
-   "selection": "Double Chance: Draw or AFC Bournemouth",
-   "odds": 1.74,
-   "ft": [
-    4,
-    2
-   ],
-   "w": null,
-   "settled_by": null,
-   "n_signals": 1,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-16T20:01:16+00:00",
-   "match_id": "monaco-vs-lincoln-red-imps-20261217",
-   "group": "POLYMARKET/pre",
-   "match": "Monaco — Lincoln Red Imps",
-   "selection": "Over 4.5",
-   "odds": 2.27,
-   "ft": null,
-   "w": null,
-   "settled_by": null,
-   "n_signals": 1,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-16T20:01:07+00:00",
-   "match_id": "psv-eindhoven-vs-vitesse-20261216",
-   "group": "STAKE_LOAD/pre",
-   "match": "PSV Eindhoven — Vitesse",
-   "selection": "1st Half - Asian Total: Over 1.5",
-   "odds": 1.57,
-   "ft": [
-    3,
-    0
-   ],
-   "w": null,
-   "settled_by": null,
-   "n_signals": 1,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-16T19:59:28+00:00",
-   "match_id": "bayern-munchen-women-vs-barcelona-women-20261216",
-   "group": "BETFAIR/pre/mkt>=10K",
-   "match": "Bayern Munchen Women — Barcelona Women",
-   "selection": "Barcelona Women",
-   "odds": 1.58,
-   "ft": [
-    4,
-    2
-   ],
-   "w": -1.0,
-   "settled_by": "resultado",
    "n_signals": 1,
    "max_mult": 1
   }
@@ -449312,27 +449875,6 @@
     0
    ]
   },
-  "monaco-vs-lincoln-red-imps-20261217": {
-   "teams": [
-    "Monaco",
-    "Lincoln Red Imps"
-   ],
-   "events": [
-    {
-     "d": "2026-12-16T20:01:16+00:00",
-     "k": "POLYMARKET",
-     "phase": "pre",
-     "selection": "Over 4.5",
-     "odds": 2.27,
-     "share": 96.0,
-     "market": "Asian Total",
-     "total": 13000.0
-    }
-   ],
-   "goals": null,
-   "goals_source": null,
-   "ft": null
-  },
   "arosa-vs-atletico-de-madrid-20261216": {
    "teams": [
     "Arosa",
@@ -450337,6 +450879,94 @@
      "rhythm": 82,
      "bot_over_pct": 79,
      "market": "Asian Total"
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
+  },
+  "bayer-04-leverkusen-vs-eintracht-frankfurt-20261219": {
+   "teams": [
+    "Bayer 04 Leverkusen",
+    "Eintracht Frankfurt"
+   ],
+   "events": [
+    {
+     "d": "2026-12-17T14:30:27+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "1",
+     "odds": 1.5,
+     "mult": 1,
+     "share": 95,
+     "mkt_volume": 22000.0,
+     "market": "1X2"
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
+  },
+  "mainz-vs-cologne-20261219": {
+   "teams": [
+    "Mainz",
+    "Cologne"
+   ],
+   "events": [
+    {
+     "d": "2026-12-17T14:30:27+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "1",
+     "odds": 1.99,
+     "mult": 1,
+     "share": 85,
+     "mkt_volume": 14000.0,
+     "market": "1X2"
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
+  },
+  "augsburg-vs-paderborn-20261219": {
+   "teams": [
+    "Augsburg",
+    "Paderborn"
+   ],
+   "events": [
+    {
+     "d": "2026-12-17T14:30:28+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "1",
+     "odds": 1.66,
+     "mult": 1,
+     "share": 94,
+     "mkt_volume": 12000.0,
+     "market": "1X2"
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
+  },
+  "elversberg-vs-hamburg-20261219": {
+   "teams": [
+    "Elversberg",
+    "Hamburg"
+   ],
+   "events": [
+    {
+     "d": "2026-12-17T14:30:28+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "1",
+     "odds": 1.87,
+     "mult": 1,
+     "share": 84,
+     "mkt_volume": 12000.0,
+     "market": "1X2"
     }
    ],
    "goals": null,
@@ -456572,7 +457202,7 @@
    "day": "2026-12-16"
   },
   {
-   "bets": 32,
+   "bets": 36,
    "settled": 11,
    "wins": 5,
    "units": -1.78,
