@@ -3,13 +3,13 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-17T01:03:22.243898+00:00",
- "messages": 17130,
+ "generated_at_utc": "2026-12-17T01:11:47.970997+00:00",
+ "messages": 17131,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
   "BETFAIR": 4620,
-  "STAKE_LOAD": 2982,
+  "STAKE_LOAD": 2983,
   "OPEN_GAME": 1036,
   "TOTALS_FORM": 393,
   "WEAKENED_LINEUP": 77,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 23739,
+  "versions": 23740,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-17T01:03:22.065687+00:00",
+  "last_collected_at_utc": "2026-12-17T01:09:20.996833+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 635,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 18,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-17T01:03:22.065687+00:00",
+  "collector_last_run_utc": "2026-12-17T01:11:43.158140+00:00",
   "name_review": [
    {
     "bot": [
@@ -489,13 +489,13 @@
   "deleted_by_bot": 0,
   "ended_after_90": 20,
   "hl_vs_bsd_disagreements": 0,
-  "stake_original_seen": 2253,
+  "stake_original_seen": 2254,
   "stake_no_score_after_kickoff": 366,
   "stake_sent_45_after_kickoff": 725,
   "goal_lists": 3307,
   "goal_lists_consistent": 1265
  },
- "unique_bets": 5616,
+ "unique_bets": 5617,
  "settled_bets": 4336,
  "unsettled_market": 974,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -2340,7 +2340,7 @@
    "note": "ok"
   },
   "STAKE_LOAD/live": {
-   "bets": 909,
+   "bets": 910,
    "settled": 460,
    "matches": 311,
    "wins": 229,
@@ -3883,7 +3883,7 @@
    "prob_above_cut": 0.1339
   },
   "STAKE_LOAD": {
-   "signals": 2340,
+   "signals": 2341,
    "with_result": 1331,
    "hits": 637,
    "misses": 654,
@@ -4560,7 +4560,7 @@
    },
    {
     "n": 129,
-    "signals": 257,
+    "signals": 258,
     "hits": 39,
     "misses": 90,
     "hit_rate": 0.3023,
@@ -5452,7 +5452,7 @@
    },
    {
     "n": 332,
-    "signals": 527,
+    "signals": 528,
     "hits": 86,
     "misses": 246,
     "hit_rate": 0.2594,
@@ -5506,8 +5506,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 6510,
-   "eligible": 5598,
+   "total": 6511,
+   "eligible": 5599,
    "excluded": 912,
    "reasons": {
     "no_valid_odds": 685,
@@ -7130,6 +7130,247 @@
   "agenda": {
    "items": [
     {
+     "match_id": "atletico-bucaramanga-vs-independiente-santa-fe-20261217",
+     "match": "Atletico Bucaramanga — Independiente Santa Fe",
+     "league": "Colombian Primera Division",
+     "family": "Stake",
+     "type": "STAKE_LOAD",
+     "phase": "live",
+     "when": "a decorrer",
+     "kickoff_utc": "2026-12-17T00:30+00:00",
+     "date_utc": "2026-12-17T01:07:27+00:00",
+     "minute": null,
+     "score_at_signal": [
+      0,
+      0
+     ],
+     "market": "Match Result",
+     "selection": "Draw",
+     "odds": 3.1,
+     "odds_last": 3.1,
+     "max_mult": 1,
+     "share": null,
+     "share_last": null,
+     "verdict": "misto",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd acima de 3,00",
+     "odds_band_n": 125,
+     "good": [
+      {
+       "id": "Stake | Dia = dia de semana & Faixa de odd = odd acima de 3,00 & Sinal anterior de outro tipo no mesmo jogo = sim",
+       "conditions": [
+        [
+         "Dia",
+         "dia de semana"
+        ],
+        [
+         "Faixa de odd",
+         "odd acima de 3,00"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "sim"
+        ]
+       ],
+       "n": 48,
+       "games": 33,
+       "hits": 19,
+       "break_even": 0.2372,
+       "prob_above": 0.9486,
+       "roi": 0.7859,
+       "economics": {
+        "admitted": 34,
+        "results_confirmed": 18,
+        "wins": 9,
+        "losses": 9,
+        "voids": 0,
+        "imputed_losses": 10,
+        "pending": 6,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 19,
+         "pre": 15
+        },
+        "decision_days": 10,
+        "largest_day_share": 0.1786,
+        "se_day_clustered_odds_minus_2pct": 0.3303,
+        "mean_advertised_odds": 3.5917,
+        "resolved_stake_units": 28,
+        "profit_advertised": 4.35,
+        "profit_odds_minus_2pct": 3.703,
+        "roi_advertised": 0.1554,
+        "roi_odds_minus_2pct": 0.1322,
+        "confirmed_hit_rate": 0.5,
+        "expected_profit": null
+       },
+       "edge": 0.1149,
+       "status": "promissora",
+       "source": "gerador"
+      },
+      {
+       "id": "Stake | Competição = liga & Faixa de odd = odd acima de 3,00 & Golos até ao sinal = nenhum",
+       "conditions": [
+        [
+         "Competição",
+         "liga"
+        ],
+        [
+         "Faixa de odd",
+         "odd acima de 3,00"
+        ],
+        [
+         "Golos até ao sinal",
+         "nenhum"
+        ]
+       ],
+       "n": 13,
+       "games": 13,
+       "hits": 7,
+       "break_even": 0.261,
+       "prob_above": 0.944,
+       "roi": 1.0769,
+       "economics": {
+        "admitted": 27,
+        "results_confirmed": 11,
+        "wins": 7,
+        "losses": 4,
+        "voids": 0,
+        "imputed_losses": 15,
+        "pending": 1,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 27
+        },
+        "decision_days": 12,
+        "largest_day_share": 0.3077,
+        "se_day_clustered_odds_minus_2pct": 0.4189,
+        "mean_advertised_odds": 3.7545,
+        "resolved_stake_units": 26,
+        "profit_advertised": 1.0,
+        "profit_odds_minus_2pct": 0.46,
+        "roi_advertised": 0.0385,
+        "roi_odds_minus_2pct": 0.0177,
+        "confirmed_hit_rate": 0.6364,
+        "expected_profit": null
+       },
+       "edge": 0.1568,
+       "status": "em observação",
+       "source": "gerador"
+      }
+     ],
+     "good_total": 2,
+     "bad": [
+      {
+       "id": "Stake | Sinal anterior de outro tipo no mesmo jogo = sim",
+       "conditions": [
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "sim"
+        ]
+       ],
+       "n": 809,
+       "games": 329,
+       "hits": 388,
+       "break_even": 0.5097,
+       "prob_above": 0.0319,
+       "roi": -0.0232,
+       "economics": {
+        "admitted": 328,
+        "results_confirmed": 192,
+        "wins": 98,
+        "losses": 86,
+        "voids": 8,
+        "imputed_losses": 123,
+        "pending": 11,
+        "quarantined": 2,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 142,
+         "pre": 186
+        },
+        "decision_days": 27,
+        "largest_day_share": 0.1111,
+        "se_day_clustered_odds_minus_2pct": 0.0632,
+        "mean_advertised_odds": 2.0803,
+        "resolved_stake_units": 315,
+        "profit_advertised": -112.68,
+        "profit_odds_minus_2pct": -116.5264,
+        "roi_advertised": -0.3577,
+        "roi_odds_minus_2pct": -0.3699,
+        "confirmed_hit_rate": 0.5326,
+        "expected_profit": null
+       },
+       "edge": -0.0505,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Stake | Hora (UTC) = madrugada & Mercado = outros mercados & Sinal anterior de outro tipo no mesmo jogo = sim",
+       "conditions": [
+        [
+         "Hora (UTC)",
+         "madrugada"
+        ],
+        [
+         "Mercado",
+         "outros mercados"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "sim"
+        ]
+       ],
+       "n": 22,
+       "games": 20,
+       "hits": 6,
+       "break_even": 0.5164,
+       "prob_above": 0.0422,
+       "roi": -0.5719,
+       "economics": {
+        "admitted": 27,
+        "results_confirmed": 11,
+        "wins": 2,
+        "losses": 9,
+        "voids": 0,
+        "imputed_losses": 14,
+        "pending": 2,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 14,
+         "pre": 13
+        },
+        "decision_days": 16,
+        "largest_day_share": 0.16,
+        "se_day_clustered_odds_minus_2pct": 0.1508,
+        "mean_advertised_odds": 2.0491,
+        "resolved_stake_units": 25,
+        "profit_advertised": -20.6,
+        "profit_odds_minus_2pct": -20.678,
+        "roi_advertised": -0.824,
+        "roi_odds_minus_2pct": -0.8271,
+        "confirmed_hit_rate": 0.1818,
+        "expected_profit": null
+       },
+       "edge": -0.1562,
+       "status": "em observação",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 39
+    },
+    {
      "match_id": "monaco-vs-lincoln-red-imps-20261217",
      "match": "Monaco — Lincoln Red Imps",
      "league": "UEFA Conference League",
@@ -8340,143 +8581,6 @@
      "bad_total": 47
     },
     {
-     "match_id": "atletico-bucaramanga-vs-independiente-santa-fe-20261217",
-     "match": "Atletico Bucaramanga — Independiente Santa Fe",
-     "league": "Colombian Primera Division",
-     "family": "Stake",
-     "type": "STAKE_LOAD",
-     "phase": "live",
-     "when": "a decorrer",
-     "kickoff_utc": "2026-12-17T00:30+00:00",
-     "date_utc": "2026-12-17T00:36:59+00:00",
-     "minute": null,
-     "score_at_signal": [
-      0,
-      0
-     ],
-     "market": "Match Result",
-     "selection": "Atlético Bucaramanga",
-     "odds": 2.2,
-     "odds_last": 2.2,
-     "max_mult": 1,
-     "share": null,
-     "share_last": null,
-     "verdict": "evitar",
-     "conflict": false,
-     "validated": false,
-     "odds_band": "odd 2,00 a 3,00",
-     "odds_band_n": 331,
-     "good": [],
-     "good_total": 0,
-     "bad": [
-      {
-       "id": "Stake | Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais",
-       "conditions": [
-        [
-         "Número de apostas",
-         "uma"
-        ],
-        [
-         "Sinal anterior de outro tipo no mesmo jogo",
-         "sim"
-        ],
-        [
-         "Valor da aposta",
-         "10 mil $ ou mais"
-        ]
-       ],
-       "n": 351,
-       "games": 196,
-       "hits": 162,
-       "break_even": 0.5112,
-       "prob_above": 0.0059,
-       "roi": -0.1361,
-       "economics": {
-        "admitted": 220,
-        "results_confirmed": 122,
-        "wins": 53,
-        "losses": 63,
-        "voids": 6,
-        "imputed_losses": 85,
-        "pending": 12,
-        "quarantined": 1,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 114,
-         "pre": 106
-        },
-        "decision_days": 26,
-        "largest_day_share": 0.1014,
-        "se_day_clustered_odds_minus_2pct": 0.0581,
-        "mean_advertised_odds": 2.1425,
-        "resolved_stake_units": 207,
-        "profit_advertised": -93.91,
-        "profit_odds_minus_2pct": -96.0018,
-        "roi_advertised": -0.4537,
-        "roi_odds_minus_2pct": -0.4638,
-        "confirmed_hit_rate": 0.4569,
-        "expected_profit": null
-       },
-       "edge": -0.0883,
-       "status": "abandonada",
-       "source": "gerador"
-      },
-      {
-       "id": "Stake | Número de apostas = uma & Valor da aposta = 10 mil $ ou mais",
-       "conditions": [
-        [
-         "Número de apostas",
-         "uma"
-        ],
-        [
-         "Valor da aposta",
-         "10 mil $ ou mais"
-        ]
-       ],
-       "n": 558,
-       "games": 334,
-       "hits": 267,
-       "break_even": 0.5166,
-       "prob_above": 0.006,
-       "roi": -0.0907,
-       "economics": {
-        "admitted": 369,
-        "results_confirmed": 224,
-        "wins": 115,
-        "losses": 103,
-        "voids": 6,
-        "imputed_losses": 126,
-        "pending": 18,
-        "quarantined": 1,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 164,
-         "pre": 205
-        },
-        "decision_days": 28,
-        "largest_day_share": 0.0886,
-        "se_day_clustered_odds_minus_2pct": 0.0458,
-        "mean_advertised_odds": 2.0208,
-        "resolved_stake_units": 350,
-        "profit_advertised": -124.74,
-        "profit_odds_minus_2pct": -129.0652,
-        "roi_advertised": -0.3564,
-        "roi_odds_minus_2pct": -0.3688,
-        "confirmed_hit_rate": 0.5275,
-        "expected_profit": null
-       },
-       "edge": -0.0681,
-       "status": "abandonada",
-       "source": "gerador"
-      }
-     ],
-     "bad_total": 64
-    },
-    {
      "match_id": "panathinaikos-vs-brighton-20261217",
      "match": "Panathinaikos — Brighton",
      "league": "UEFA Conference League",
@@ -8747,12 +8851,12 @@
    ],
    "counts": {
     "favorável": 0,
-    "misto": 5,
+    "misto": 6,
     "sem evidência": 0,
     "contraditório": 0,
-    "evitar": 3
+    "evitar": 2
    },
-   "generated_utc": "2026-12-17T01:03:22+00:00",
+   "generated_utc": "2026-12-17T01:11:47+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -28887,51 +28991,153 @@
   "llm_total": 98,
   "watch": [
    {
-    "date_utc": "2026-12-17T00:36:59+00:00",
+    "date_utc": "2026-12-17T01:07:27+00:00",
     "match": "Atletico Bucaramanga — Independiente Santa Fe",
     "match_id": "atletico-bucaramanga-vs-independiente-santa-fe-20261217",
     "type": "STAKE_LOAD",
     "market": "Match Result",
     "canonical_match_id": "atletico-bucaramanga-vs-independiente-santa-fe-20261217",
     "period": null,
-    "selection": "Atlético Bucaramanga",
-    "odds": 2.2,
+    "selection": "Draw",
+    "odds": 3.1,
     "kickoff_utc": "2026-12-17T00:30+00:00",
     "phase": "live",
     "finished": false,
     "reasons": [
      {
-      "id": "Stake | Competição = liga & Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00",
+      "id": "Stake | Competição = liga & Faixa de odd = odd acima de 3,00 & Sinal anterior de outro tipo no mesmo jogo = sim",
       "status": "promissora",
-      "n": 142,
-      "games": 93,
-      "hit_rate": 0.5376,
-      "prob_above": 0.9536,
-      "edge": 0.0832,
+      "n": 89,
+      "games": 61,
+      "hit_rate": 0.3933,
+      "prob_above": 0.9875,
+      "edge": 0.1221,
       "edge_ci": [
-       0.0018,
-       0.1639
+       0.0303,
+       0.218
       ],
-      "prob_above_cut": 0.9324,
-      "prudent_rate": 0.5353,
-      "break_even": 0.4486,
+      "prob_above_cut": 0.9837,
+      "prudent_rate": 0.374,
+      "break_even": 0.2463,
       "certified": false
      },
      {
-      "id": "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Número de apostas = uma",
+      "id": "Stake | Marcador no momento = empatado & Número de apostas = uma & Valor da aposta = menos de 10 mil $",
       "status": "promissora",
-      "n": 53,
-      "games": 50,
-      "hit_rate": 0.5472,
-      "prob_above": 0.9131,
-      "edge": 0.0876,
+      "n": 76,
+      "games": 69,
+      "hit_rate": 0.6316,
+      "prob_above": 0.9726,
+      "edge": 0.1062,
       "edge_ci": [
-       -0.0182,
-       0.1922
+       0.0156,
+       0.1931
       ],
-      "prob_above_cut": 0.8886,
-      "prudent_rate": 0.5325,
-      "break_even": 0.445,
+      "prob_above_cut": 0.9583,
+      "prudent_rate": 0.6319,
+      "break_even": 0.5244,
+      "certified": false
+     },
+     {
+      "id": "Stake | Dia = dia de semana & Golos até ao sinal = nenhum & Valor da aposta = menos de 10 mil $",
+      "status": "promissora",
+      "n": 39,
+      "games": 34,
+      "hit_rate": 0.6923,
+      "prob_above": 0.9642,
+      "edge": 0.1324,
+      "edge_ci": [
+       0.012,
+       0.2444
+      ],
+      "prob_above_cut": 0.9516,
+      "prudent_rate": 0.6596,
+      "break_even": 0.5263,
+      "certified": false
+     },
+     {
+      "id": "Stake | Golos até ao sinal = nenhum & Número de apostas = uma & Valor da aposta = menos de 10 mil $",
+      "status": "promissora",
+      "n": 59,
+      "games": 54,
+      "hit_rate": 0.6271,
+      "prob_above": 0.9582,
+      "edge": 0.1063,
+      "edge_ci": [
+       0.0054,
+       0.2026
+      ],
+      "prob_above_cut": 0.9407,
+      "prudent_rate": 0.6285,
+      "break_even": 0.5207,
+      "certified": false
+     },
+     {
+      "id": "Stake | Competição = liga & Faixa de odd = odd acima de 3,00 & Mercado = outros mercados",
+      "status": "promissora",
+      "n": 99,
+      "games": 72,
+      "hit_rate": 0.3636,
+      "prob_above": 0.9571,
+      "edge": 0.0864,
+      "edge_ci": [
+       0.0034,
+       0.174
+      ],
+      "prob_above_cut": 0.9462,
+      "prudent_rate": 0.3357,
+      "break_even": 0.2442,
+      "certified": false
+     },
+     {
+      "id": "Stake | Competição = liga & Dia = dia de semana & Faixa de odd = odd acima de 3,00",
+      "status": "promissora",
+      "n": 43,
+      "games": 31,
+      "hit_rate": 0.4419,
+      "prob_above": 0.9524,
+      "edge": 0.122,
+      "edge_ci": [
+       0.0016,
+       0.2489
+      ],
+      "prob_above_cut": 0.9439,
+      "prudent_rate": 0.3854,
+      "break_even": 0.2607,
+      "certified": false
+     },
+     {
+      "id": "Stake | Dia = dia de semana & Faixa de odd = odd acima de 3,00 & Sinal anterior de outro tipo no mesmo jogo = sim",
+      "status": "promissora",
+      "n": 48,
+      "games": 33,
+      "hit_rate": 0.3958,
+      "prob_above": 0.9486,
+      "edge": 0.1149,
+      "edge_ci": [
+       -0.0008,
+       0.238
+      ],
+      "prob_above_cut": 0.9397,
+      "prudent_rate": 0.3642,
+      "break_even": 0.2372,
+      "certified": false
+     },
+     {
+      "id": "Stake | Competição = liga & Faixa de odd = odd acima de 3,00",
+      "status": "promissora",
+      "n": 104,
+      "games": 76,
+      "hit_rate": 0.3558,
+      "prob_above": 0.9467,
+      "edge": 0.0794,
+      "edge_ci": [
+       -0.0014,
+       0.1647
+      ],
+      "prob_above_cut": 0.9334,
+      "prudent_rate": 0.3321,
+      "break_even": 0.2477,
       "certified": false
      }
     ]
@@ -402973,10 +403179,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5616,
+  "total_bets": 5617,
   "settled_bets": 4336,
   "committed_games": 2357,
-  "bets_with_fixture": 5598,
+  "bets_with_fixture": 5599,
   "max_units_per_game": 35,
   "games_with_multiple_units": 836,
   "timed_settlements": 4328,
@@ -442295,6 +442501,13 @@
     "w": null,
     "o": 2.2,
     "t": "STAKE_LOAD"
+   },
+   {
+    "d": "2026-12-17T01:09:20.996833+00:00",
+    "z": null,
+    "w": null,
+    "o": 3.1,
+    "t": "STAKE_LOAD"
    }
   ]
  },
@@ -442418,7 +442631,7 @@
     "days_to_conclusion": 0
    },
    "STAKE_LOAD": {
-    "signals": 2247,
+    "signals": 2248,
     "with_result": 1276,
     "hits": 614,
     "misses": 625,
@@ -442958,7 +443171,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5616,
+   "bets": 5617,
    "settled": 4336,
    "matches": 2038,
    "wins": 2074,
@@ -442993,7 +443206,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 4632,
+  "bets": 4633,
   "settled": 3679,
   "matches": 1906,
   "wins": 1777,
@@ -443068,6 +443281,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-17T01:07:27+00:00",
+   "match_id": "atletico-bucaramanga-vs-independiente-santa-fe-20261217",
+   "group": "STAKE_LOAD/live",
+   "match": "Atletico Bucaramanga — Independiente Santa Fe",
+   "selection": "Match Result: Draw",
+   "odds": 3.1,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-17T00:36:59+00:00",
    "match_id": "atletico-bucaramanga-vs-independiente-santa-fe-20261217",
@@ -443979,22 +444205,6 @@
    "match": "Real Aviles CF U19 — Gimnastica de Torrelavega U19",
    "selection": "Over 1.5",
    "odds": 1.5,
-   "ft": [
-    0,
-    0
-   ],
-   "w": -1.0,
-   "settled_by": "resultado",
-   "n_signals": 1,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-16T17:33:27+00:00",
-   "match_id": "trival-valderas-u19-vs-union-adarve-u19-20261216",
-   "group": "TOTALS_FORM",
-   "match": "Trival Valderas U19 — Union Adarve U19",
-   "selection": "Over 1.75",
-   "odds": 1.76,
    "ft": [
     0,
     0
@@ -445923,33 +446133,6 @@
    "goals_source": null,
    "ft": null
   },
-  "trival-valderas-u19-vs-union-adarve-u19-20261216": {
-   "teams": [
-    "Trival Valderas U19",
-    "Union Adarve U19"
-   ],
-   "events": [
-    {
-     "d": "2026-12-16T17:33:27+00:00",
-     "k": "TOTALS_FORM",
-     "phase": "live",
-     "selection": "Over 1.75",
-     "odds": 1.76,
-     "minute": 33,
-     "score_at_signal": [
-      0,
-      0
-     ],
-     "market": "Asian Total"
-    }
-   ],
-   "goals": null,
-   "goals_source": null,
-   "ft": [
-    0,
-    0
-   ]
-  },
   "real-aviles-cf-u19-vs-gimnastica-de-torrelavega-u19-20261216": {
    "teams": [
     "Real Aviles CF U19",
@@ -446832,6 +447015,19 @@
      "k": "BETFAIR",
      "phase": "live",
      "mult": 4
+    },
+    {
+     "d": "2026-12-17T01:07:27+00:00",
+     "k": "STAKE_LOAD",
+     "phase": "live",
+     "selection": "Draw",
+     "odds": 3.1,
+     "score_at_signal": [
+      0,
+      0
+     ],
+     "market": "Match Result",
+     "total": 7100.0
     }
    ],
    "goals": null,
@@ -453067,7 +453263,7 @@
    "day": "2026-12-16"
   },
   {
-   "bets": 4,
+   "bets": 5,
    "settled": 1,
    "wins": 0,
    "units": 0.0,
