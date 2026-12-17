@@ -3,12 +3,12 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-17T15:45:22.036152+00:00",
- "messages": 17223,
+ "generated_at_utc": "2026-12-17T15:48:52.252455+00:00",
+ "messages": 17225,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
-  "BETFAIR": 4657,
+  "BETFAIR": 4659,
   "STAKE_LOAD": 2997,
   "OPEN_GAME": 1042,
   "TOTALS_FORM": 394,
@@ -19,10 +19,8 @@
   "None": 4661,
   "TOTALS_FORM_NO_ODDS": 480
  },
- "unparsed": 7670,
+ "unparsed": 7672,
  "unparsed_samples": [
-  "💷 🟨 Betfair · LIVE",
-  "💷💷 🟨 Betfair ×4 · LIVE",
   "💷 🟨 Betfair · LIVE",
   "💷💷 🟨 Betfair ×4 · LIVE",
   "💷 🟨 Betfair · LIVE",
@@ -30,17 +28,19 @@
   "💷 🟨 Betfair · LIVE",
   "💷💷 🟨 Betfair ×2 · LIVE",
   "💷 🟨 Betfair · LIVE",
-  "📊 🟩 Kalshi · 17 dec 2026 19:00"
+  "📊 🟩 Kalshi · 17 dec 2026 19:00",
+  "💷 🟨 Betfair · LIVE",
+  "💷 🟨 Betfair · LIVE"
  ],
  "excluded_first_seen_with_result": 224,
  "excluded_edited_before_seen": 1,
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 23859,
+  "versions": 23861,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-17T15:41:25.543591+00:00",
+  "last_collected_at_utc": "2026-12-17T15:48:52.038612+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 635,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 17,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-17T15:45:09.230181+00:00",
+  "collector_last_run_utc": "2026-12-17T15:48:52.038612+00:00",
   "name_review": [
    {
     "bot": [
@@ -9427,197 +9427,6 @@
      "bad_total": 67
     },
     {
-     "match_id": "al-riyadh-vs-al-ittihad-ksa-20261217",
-     "match": "Al Riyadh — Al Ittihad (ksa)",
-     "league": "Saudi Arabia PRO LEAGUE",
-     "family": "Stake",
-     "type": "STAKE_LOAD",
-     "phase": "live",
-     "when": "a decorrer",
-     "kickoff_utc": "2026-12-17T14:45+00:00",
-     "date_utc": "2026-12-17T15:18:44+00:00",
-     "minute": null,
-     "score_at_signal": [
-      0,
-      2
-     ],
-     "market": "1st Half - Asian Total",
-     "selection": "Over 2.5",
-     "odds": 1.85,
-     "odds_last": 1.85,
-     "max_mult": 1,
-     "share": null,
-     "share_last": null,
-     "verdict": "misto",
-     "conflict": false,
-     "validated": false,
-     "odds_band": "odd 1,50 a 2,00",
-     "odds_band_n": 718,
-     "good": [
-      {
-       "id": "Stake | Faixa de odd = odd 1,50 a 2,00 & Marcador no momento = diferença de 2 ou mais golos & Sinal anterior de outro tipo no mesmo jogo = não",
-       "conditions": [
-        [
-         "Faixa de odd",
-         "odd 1,50 a 2,00"
-        ],
-        [
-         "Marcador no momento",
-         "diferença de 2 ou mais golos"
-        ],
-        [
-         "Sinal anterior de outro tipo no mesmo jogo",
-         "não"
-        ]
-       ],
-       "n": 12,
-       "games": 11,
-       "hits": 9,
-       "break_even": 0.562,
-       "prob_above": 0.8012,
-       "roi": 0.445,
-       "economics": {
-        "admitted": 9,
-        "results_confirmed": 5,
-        "wins": 4,
-        "losses": 1,
-        "voids": 0,
-        "imputed_losses": 2,
-        "pending": 2,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "positive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 9
-        },
-        "decision_days": 5,
-        "largest_day_share": 0.4286,
-        "se_day_clustered_odds_minus_2pct": 0.3581,
-        "mean_advertised_odds": 1.832,
-        "resolved_stake_units": 7,
-        "profit_advertised": 0.54,
-        "profit_odds_minus_2pct": 0.3892,
-        "roi_advertised": 0.0771,
-        "roi_odds_minus_2pct": 0.0556,
-        "confirmed_hit_rate": 0.8,
-        "expected_profit": null
-       },
-       "edge": 0.0869,
-       "status": "em observação",
-       "source": "gerador"
-      }
-     ],
-     "good_total": 1,
-     "bad": [
-      {
-       "id": "Stake | Hora (UTC) = tarde & Mercado = outros mercados",
-       "conditions": [
-        [
-         "Hora (UTC)",
-         "tarde"
-        ],
-        [
-         "Mercado",
-         "outros mercados"
-        ]
-       ],
-       "n": 318,
-       "games": 190,
-       "hits": 133,
-       "break_even": 0.4924,
-       "prob_above": 0.0069,
-       "roi": -0.1577,
-       "economics": {
-        "admitted": 257,
-        "results_confirmed": 123,
-        "wins": 59,
-        "losses": 63,
-        "voids": 1,
-        "imputed_losses": 124,
-        "pending": 8,
-        "quarantined": 2,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 107,
-         "pre": 150
-        },
-        "decision_days": 25,
-        "largest_day_share": 0.1012,
-        "se_day_clustered_odds_minus_2pct": 0.0565,
-        "mean_advertised_odds": 2.2702,
-        "resolved_stake_units": 247,
-        "profit_advertised": -129.83,
-        "profit_odds_minus_2pct": -132.1434,
-        "roi_advertised": -0.5256,
-        "roi_odds_minus_2pct": -0.535,
-        "confirmed_hit_rate": 0.4836,
-        "expected_profit": null
-       },
-       "edge": -0.0868,
-       "status": "abandonada",
-       "source": "gerador"
-      },
-      {
-       "id": "Stake | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = outros mercados",
-       "conditions": [
-        [
-         "Competição",
-         "liga"
-        ],
-        [
-         "Faixa de odd",
-         "odd 1,50 a 2,00"
-        ],
-        [
-         "Mercado",
-         "outros mercados"
-        ]
-       ],
-       "n": 387,
-       "games": 247,
-       "hits": 198,
-       "break_even": 0.5769,
-       "prob_above": 0.0072,
-       "roi": -0.1263,
-       "economics": {
-        "admitted": 308,
-        "results_confirmed": 146,
-        "wins": 80,
-        "losses": 63,
-        "voids": 3,
-        "imputed_losses": 149,
-        "pending": 11,
-        "quarantined": 2,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 125,
-         "pre": 183
-        },
-        "decision_days": 25,
-        "largest_day_share": 0.1153,
-        "se_day_clustered_odds_minus_2pct": 0.0445,
-        "mean_advertised_odds": 1.7527,
-        "resolved_stake_units": 295,
-        "profit_advertised": -154.22,
-        "profit_odds_minus_2pct": -156.9656,
-        "roi_advertised": -0.5228,
-        "roi_odds_minus_2pct": -0.5321,
-        "confirmed_hit_rate": 0.5594,
-        "expected_profit": null
-       },
-       "edge": -0.0761,
-       "status": "abandonada",
-       "source": "gerador"
-      }
-     ],
-     "bad_total": 87
-    },
-    {
      "match_id": "braga-vs-egnatia-20261217",
      "match": "Braga — Egnatia",
      "league": "UEFA Conference League",
@@ -12070,12 +11879,12 @@
    ],
    "counts": {
     "favorável": 0,
-    "misto": 11,
+    "misto": 10,
     "sem evidência": 0,
     "contraditório": 2,
     "evitar": 14
    },
-   "generated_utc": "2026-12-17T15:45:22+00:00",
+   "generated_utc": "2026-12-17T15:48:52+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -452072,6 +451881,12 @@
     },
     {
      "d": "2026-12-17T15:24:58+00:00",
+     "k": "BETFAIR",
+     "phase": "live",
+     "mult": 1
+    },
+    {
+     "d": "2026-12-17T15:47:40+00:00",
      "k": "BETFAIR",
      "phase": "live",
      "mult": 1
