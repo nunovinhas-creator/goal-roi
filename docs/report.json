@@ -3,13 +3,13 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-17T16:13:33.318703+00:00",
- "messages": 17229,
+ "generated_at_utc": "2026-12-17T16:15:32.579482+00:00",
+ "messages": 17230,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
   "BETFAIR": 4662,
-  "STAKE_LOAD": 2997,
+  "STAKE_LOAD": 2998,
   "OPEN_GAME": 1042,
   "TOTALS_FORM": 394,
   "WEAKENED_LINEUP": 77,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 23866,
+  "versions": 23867,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-17T16:13:33.013789+00:00",
+  "last_collected_at_utc": "2026-12-17T16:15:32.351793+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 635,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 17,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-17T16:13:33.013789+00:00",
+  "collector_last_run_utc": "2026-12-17T16:15:32.351793+00:00",
   "name_review": [
    {
     "bot": [
@@ -489,13 +489,13 @@
   "deleted_by_bot": 0,
   "ended_after_90": 20,
   "hl_vs_bsd_disagreements": 0,
-  "stake_original_seen": 2267,
+  "stake_original_seen": 2268,
   "stake_no_score_after_kickoff": 366,
-  "stake_sent_45_after_kickoff": 731,
+  "stake_sent_45_after_kickoff": 732,
   "goal_lists": 3328,
   "goal_lists_consistent": 1275
  },
- "unique_bets": 5654,
+ "unique_bets": 5655,
  "settled_bets": 4352,
  "unsettled_market": 981,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -2340,7 +2340,7 @@
    "note": "ok"
   },
   "STAKE_LOAD/live": {
-   "bets": 919,
+   "bets": 920,
    "settled": 464,
    "matches": 314,
    "wins": 230,
@@ -3884,7 +3884,7 @@
    "prob_above_cut": 0.1433
   },
   "STAKE_LOAD": {
-   "signals": 2354,
+   "signals": 2355,
    "with_result": 1335,
    "hits": 638,
    "misses": 657,
@@ -5428,7 +5428,7 @@
    },
    {
     "n": 1118,
-    "signals": 1577,
+    "signals": 1578,
     "hits": 492,
     "misses": 626,
     "hit_rate": 0.439,
@@ -5507,8 +5507,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 6556,
-   "eligible": 5636,
+   "total": 6557,
+   "eligible": 5637,
    "excluded": 920,
    "reasons": {
     "no_valid_odds": 693,
@@ -9800,6 +9800,141 @@
      "bad_total": 38
     },
     {
+     "match_id": "fk-qarabag-vs-fc-kapaz-20261217",
+     "match": "Fk Qarabag — FC Kapaz",
+     "league": "Azerbaijan Premier League",
+     "family": "Stake",
+     "type": "STAKE_LOAD",
+     "phase": "live",
+     "when": "a decorrer",
+     "kickoff_utc": "2026-12-17T14:30+00:00",
+     "date_utc": "2026-12-17T16:14:26+00:00",
+     "minute": null,
+     "score_at_signal": [
+      1,
+      1
+     ],
+     "market": "Match Result",
+     "selection": "FK Qarabag",
+     "odds": 2.4,
+     "odds_last": 2.4,
+     "max_mult": 1,
+     "share": null,
+     "share_last": null,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 2,00 a 3,00",
+     "odds_band_n": 332,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Stake | Hora (UTC) = tarde & Momento do aviso = mais de 45 min depois do início",
+       "conditions": [
+        [
+         "Hora (UTC)",
+         "tarde"
+        ],
+        [
+         "Momento do aviso",
+         "mais de 45 min depois do início"
+        ]
+       ],
+       "n": 126,
+       "games": 98,
+       "hits": 47,
+       "break_even": 0.5113,
+       "prob_above": 0.0017,
+       "roi": -0.3114,
+       "economics": {
+        "admitted": 109,
+        "results_confirmed": 78,
+        "wins": 30,
+        "losses": 46,
+        "voids": 2,
+        "imputed_losses": 27,
+        "pending": 4,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 109
+        },
+        "decision_days": 23,
+        "largest_day_share": 0.1429,
+        "se_day_clustered_odds_minus_2pct": 0.0835,
+        "mean_advertised_odds": 2.1051,
+        "resolved_stake_units": 105,
+        "profit_advertised": -46.55,
+        "profit_odds_minus_2pct": -47.669,
+        "roi_advertised": -0.4433,
+        "roi_odds_minus_2pct": -0.454,
+        "confirmed_hit_rate": 0.3947,
+        "expected_profit": null
+       },
+       "edge": -0.1404,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Stake | Hora (UTC) = tarde & Momento do aviso = mais de 45 min depois do início & Número de apostas = uma",
+       "conditions": [
+        [
+         "Hora (UTC)",
+         "tarde"
+        ],
+        [
+         "Momento do aviso",
+         "mais de 45 min depois do início"
+        ],
+        [
+         "Número de apostas",
+         "uma"
+        ]
+       ],
+       "n": 102,
+       "games": 86,
+       "hits": 37,
+       "break_even": 0.5085,
+       "prob_above": 0.0025,
+       "roi": -0.2837,
+       "economics": {
+        "admitted": 99,
+        "results_confirmed": 70,
+        "wins": 26,
+        "losses": 41,
+        "voids": 3,
+        "imputed_losses": 25,
+        "pending": 4,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 99
+        },
+        "decision_days": 22,
+        "largest_day_share": 0.1474,
+        "se_day_clustered_odds_minus_2pct": 0.1041,
+        "mean_advertised_odds": 2.1446,
+        "resolved_stake_units": 95,
+        "profit_advertised": -41.83,
+        "profit_odds_minus_2pct": -42.8234,
+        "roi_advertised": -0.4403,
+        "roi_odds_minus_2pct": -0.4508,
+        "confirmed_hit_rate": 0.3881,
+        "expected_profit": null
+       },
+       "edge": -0.1424,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 64
+    },
+    {
      "match_id": "panathinaikos-vs-brighton-20261217",
      "match": "Panathinaikos — Brighton",
      "league": "UEFA Conference League",
@@ -11689,9 +11824,9 @@
     "misto": 9,
     "sem evidência": 0,
     "contraditório": 2,
-    "evitar": 14
+    "evitar": 15
    },
-   "generated_utc": "2026-12-17T16:13:33+00:00",
+   "generated_utc": "2026-12-17T16:15:32+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -12146,7 +12281,7 @@
   },
   "walk_forward": {
    "followed": {
-    "bets": 1484,
+    "bets": 1485,
     "settled": 1249,
     "games": 1249,
     "wins": 576,
@@ -31800,6 +31935,90 @@
   ],
   "llm_total": 98,
   "watch": [
+   {
+    "date_utc": "2026-12-17T16:14:26+00:00",
+    "match": "Fk Qarabag — FC Kapaz",
+    "match_id": "fk-qarabag-vs-fc-kapaz-20261217",
+    "type": "STAKE_LOAD",
+    "market": "Match Result",
+    "canonical_match_id": "fk-qarabag-vs-fc-kapaz-20261217",
+    "period": null,
+    "selection": "FK Qarabag",
+    "odds": 2.4,
+    "kickoff_utc": "2026-12-17T14:30+00:00",
+    "phase": "live",
+    "finished": false,
+    "reasons": [
+     {
+      "id": "Stake | Marcador no momento = empatado & Número de apostas = uma & Valor da aposta = menos de 10 mil $",
+      "status": "promissora",
+      "n": 77,
+      "games": 70,
+      "hit_rate": 0.6234,
+      "prob_above": 0.9665,
+      "edge": 0.1009,
+      "edge_ci": [
+       0.0105,
+       0.1877
+      ],
+      "prob_above_cut": 0.9497,
+      "prudent_rate": 0.6237,
+      "break_even": 0.5218,
+      "certified": false
+     },
+     {
+      "id": "Stake | Competição = liga & Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00",
+      "status": "promissora",
+      "n": 143,
+      "games": 94,
+      "hit_rate": 0.5338,
+      "prob_above": 0.9422,
+      "edge": 0.0776,
+      "edge_ci": [
+       -0.0035,
+       0.158
+      ],
+      "prob_above_cut": 0.9171,
+      "prudent_rate": 0.5301,
+      "break_even": 0.449,
+      "certified": false
+     },
+     {
+      "id": "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Valor da aposta = menos de 10 mil $",
+      "status": "promissora",
+      "n": 36,
+      "games": 35,
+      "hit_rate": 0.5833,
+      "prob_above": 0.9253,
+      "edge": 0.107,
+      "edge_ci": [
+       -0.0151,
+       0.2263
+      ],
+      "prob_above_cut": 0.9064,
+      "prudent_rate": 0.5551,
+      "break_even": 0.4491,
+      "certified": false
+     },
+     {
+      "id": "Stake | Faixa de odd = odd 2,00 a 3,00 & Marcador no momento = empatado & Número de apostas = uma",
+      "status": "promissora",
+      "n": 53,
+      "games": 50,
+      "hit_rate": 0.5472,
+      "prob_above": 0.9131,
+      "edge": 0.0876,
+      "edge_ci": [
+       -0.0182,
+       0.1922
+      ],
+      "prob_above_cut": 0.8886,
+      "prudent_rate": 0.5325,
+      "break_even": 0.445,
+      "certified": false
+     }
+    ]
+   },
    {
     "date_utc": "2026-12-17T14:51:26+00:00",
     "match": "Braga — Egnatia",
@@ -407950,10 +408169,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5654,
+  "total_bets": 5655,
   "settled_bets": 4352,
-  "committed_games": 2382,
-  "bets_with_fixture": 5636,
+  "committed_games": 2383,
+  "bets_with_fixture": 5637,
   "max_units_per_game": 35,
   "games_with_multiple_units": 842,
   "timed_settlements": 4344,
@@ -447538,6 +447757,13 @@
     "w": 0.0,
     "o": 1.71,
     "t": "OPEN_GAME"
+   },
+   {
+    "d": "2026-12-17T16:15:32.351793+00:00",
+    "z": null,
+    "w": null,
+    "o": 2.4,
+    "t": "STAKE_LOAD"
    }
   ]
  },
@@ -447661,7 +447887,7 @@
     "days_to_conclusion": 0
    },
    "STAKE_LOAD": {
-    "signals": 2261,
+    "signals": 2262,
     "with_result": 1280,
     "hits": 615,
     "misses": 628,
@@ -448201,7 +448427,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5654,
+   "bets": 5655,
    "settled": 4352,
    "matches": 2049,
    "wins": 2079,
@@ -448236,7 +448462,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 4669,
+  "bets": 4670,
   "settled": 3692,
   "matches": 1915,
   "wins": 1781,
@@ -448311,6 +448537,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-17T16:14:26+00:00",
+   "match_id": "fk-qarabag-vs-fc-kapaz-20261217",
+   "group": "STAKE_LOAD/live",
+   "match": "Fk Qarabag — FC Kapaz",
+   "selection": "Match Result: FK Qarabag",
+   "odds": 2.4,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-17T15:22:40+00:00",
    "match_id": "bengaluru-fc-vs-east-bengal-club-20261217",
@@ -449188,22 +449427,6 @@
     2
    ],
    "w": -1.0,
-   "settled_by": "resultado",
-   "n_signals": 1,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-16T20:25:49+00:00",
-   "match_id": "leicester-women-vs-charlton-women-20261216",
-   "group": "TOTALS_FORM",
-   "match": "Leicester Women — Charlton Women",
-   "selection": "Over 0.75",
-   "odds": 1.83,
-   "ft": [
-    0,
-    3
-   ],
-   "w": 1.0,
    "settled_by": "resultado",
    "n_signals": 1,
    "max_mult": 1
@@ -450850,46 +451073,6 @@
     5
    ]
   },
-  "leicester-women-vs-charlton-women-20261216": {
-   "teams": [
-    "Leicester Women",
-    "Charlton Women"
-   ],
-   "events": [
-    {
-     "d": "2026-12-16T20:25:49+00:00",
-     "k": "TOTALS_FORM",
-     "phase": "live",
-     "selection": "Over 0.75",
-     "odds": 1.83,
-     "minute": 65,
-     "score_at_signal": [
-      0,
-      0
-     ],
-     "market": "Asian Total"
-    }
-   ],
-   "goals": [
-    [
-     75,
-     "0-1"
-    ],
-    [
-     86,
-     "0-2"
-    ],
-    [
-     88,
-     "0-3"
-    ]
-   ],
-   "goals_source": "bot",
-   "ft": [
-    0,
-    3
-   ]
-  },
   "real-avila-vs-real-madrid-20261217": {
    "teams": [
     "Real Avila",
@@ -452002,6 +452185,48 @@
      "share": 84,
      "mkt_volume": 10000.0,
      "market": "1X2"
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
+  },
+  "fk-qarabag-vs-fc-kapaz-20261217": {
+   "teams": [
+    "Fk Qarabag",
+    "FC Kapaz"
+   ],
+   "events": [
+    {
+     "d": "2026-12-17T15:47:41+00:00",
+     "k": "BETFAIR",
+     "phase": "live",
+     "mult": 1
+    },
+    {
+     "d": "2026-12-17T16:07:23+00:00",
+     "k": "BETFAIR",
+     "phase": "live",
+     "mult": 1
+    },
+    {
+     "d": "2026-12-17T16:10:48+00:00",
+     "k": "BETFAIR",
+     "phase": "live",
+     "mult": 2
+    },
+    {
+     "d": "2026-12-17T16:14:26+00:00",
+     "k": "STAKE_LOAD",
+     "phase": "live",
+     "selection": "FK Qarabag",
+     "odds": 2.4,
+     "score_at_signal": [
+      1,
+      1
+     ],
+     "market": "Match Result",
+     "total": 9600.0
     }
    ],
    "goals": null,
@@ -458237,7 +458462,7 @@
    "day": "2026-12-16"
   },
   {
-   "bets": 42,
+   "bets": 43,
    "settled": 16,
    "wins": 5,
    "units": -5.78,
