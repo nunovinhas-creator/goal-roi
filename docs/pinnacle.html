@@ -1443,7 +1443,10 @@
     }, 60000);
   }
 
-  document.getElementById('bt-future-refresh').addEventListener('click', function () { btRefreshFuture12h(true); });
+  var btFutureRefreshBtn = document.getElementById('bt-future-refresh');
+  if (btFutureRefreshBtn) {
+    btFutureRefreshBtn.addEventListener('click', function () { btRefreshFuture12h(true); });
+  }
   btStartFutureAutoRefresh();
   btLoad();
 })();
