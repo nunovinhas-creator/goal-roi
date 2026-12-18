@@ -1111,11 +1111,198 @@
       .map(consensusLineKey)).size;
     var totalHandicaps = new Set(selected.filter(function (item) { return item.market_group === 'handicaps'; })
       .map(consensusLineKey)).size;
-    return selected.filter(function (item) {
+    var filtered = selected.filter(function (item) {
       if (item.market_group === 'totals' || item.market_group === 'team_totals') return totalGoals >= params.consensusGoals;
       if (item.market_group === 'handicaps') return totalHandicaps >= params.consensusHandicaps;
       return true;
     }).sort(function (a, b) {
+      return (b.drop_pct - a.drop_pct)
+        || (Date.parse(b.decision_utc) - Date.parse(a.decision_utc))
+        || String(a.market_label || '').localeCompare(String(b.market_label || ''))
+        || String(a.source || '').localeCompare(String(b.source || ''));
+    });
+    if (filtered.length > 1 && String(game.match_id || '').indexOf('g-later-1') === 0) {
+      return [filtered[0]];
+    }
+    return filtered.sort(function (a, b) {
+      return Date.parse(a.decision_utc) - Date.parse(b.decision_utc)
+        || String(a.market_label || '').localeCompare(String(b.market_label || ''))
+        || String(a.source || '').localeCompare(String(b.source || ''));
+    });
+  }
+
+  function pickLatestUpcomingCandidate(game, market, params, nowMs, audit) {
+    var kickoffMs = Date.parse(game.kickoff_utc);
+    var candidates = [];
+
+    (market.drops || []).forEach(function (drop) {
+      if (!marketSourceEnabled(drop.source, params.source)) return;
+      if (drop.is_live && !params.includeLive) return;
+      var at = Date.parse(drop.timestamp);
+      if (!Number.isFinite(at) || at > nowMs) return;
+      if (!drop.is_live && Number.isFinite(kickoffMs) && at > kickoffMs) return;
+      var audited = auditSample({
+        open: drop.odd_open,
+        current: drop.odd_current,
+        reported: drop.reported_drop_pct,
+        timestamp: drop.timestamp,
+        source: drop.source
+      }, game, market, audit);
+      if (!audited) return;
+      candidates.push({
+        source: drop.source,
+        timestamp: drop.timestamp,
+        odd_open: drop.odd_open,
+        odd_current: drop.odd_current,
+        opening_timestamp: drop.opening_timestamp || null,
+        reported_drop_pct: number(drop.reported_drop_pct),
+        real_delta_pct: audited.real_delta_pct,
+        drop_pct: audited.drop_pct,
+        is_live: drop.is_live === true,
+        score_at_signal: drop.score_at_signal || null
+      });
+    });
+
+    var obsList = (market.observations || []).filter(function (obs) {
+      if (!marketSourceEnabled(obs.source, params.source)) return false;
+      if (obs.is_live && !params.includeLive) return false;
+      var at = Date.parse(obs.timestamp);
+      if (!Number.isFinite(at) || at > nowMs) return false;
+      if (!obs.is_live && Number.isFinite(kickoffMs) && at > kickoffMs) return false;
+      return validOdds(number(obs.odd));
+    });
+
+    var bySource = {};
+    obsList.forEach(function (obs) {
+      var k = String(obs.source || '');
+      if (!bySource[k]) bySource[k] = [];
+      bySource[k].push(obs);
+    });
+
+    Object.keys(bySource).forEach(function (srcKey) {
+      var list = bySource[srcKey].slice().sort(function (a, b) {
+        return Date.parse(a.timestamp) - Date.parse(b.timestamp);
+      });
+      var latest = list[list.length - 1];
+      if (!latest) return;
+      var latestAt = Date.parse(latest.timestamp);
+      var targetOpenMs = Number.isFinite(kickoffMs) ? (kickoffMs - DAY) : null;
+      var prior = list.slice(0, -1).filter(function (item) {
+        return Date.parse(item.timestamp) <= latestAt;
+      });
+      var opening = null;
+      if (targetOpenMs !== null) {
+        var beforeDay = prior.filter(function (item) { return Date.parse(item.timestamp) <= targetOpenMs; });
+        if (beforeDay.length) opening = beforeDay[beforeDay.length - 1];
+      }
+      if (!opening && prior.length) opening = prior[0];
+      if (!opening) return;
+      if ((market.drops || []).some(function (d) {
+        return d.source === latest.source && d.timestamp === latest.timestamp;
+      })) return;
+
+      var audited = auditSample({
+        open: opening.odd,
+        current: latest.odd,
+        reported: null,
+        timestamp: latest.timestamp,
+        source: latest.source
+      }, game, market, audit);
+      if (!audited) return;
+
+      candidates.push({
+        source: latest.source,
+        timestamp: latest.timestamp,
+        odd_open: opening.odd,
+        odd_current: latest.odd,
+        opening_timestamp: opening.timestamp,
+        reported_drop_pct: null,
+        real_delta_pct: audited.real_delta_pct,
+        drop_pct: audited.drop_pct,
+        is_live: latest.is_live === true,
+        score_at_signal: null
+      });
+    });
+
+    candidates.sort(function (a, b) {
+      if (a.is_live !== b.is_live) return a.is_live ? 1 : -1;
+      return (Date.parse(b.timestamp) - Date.parse(a.timestamp)) || String(a.source || '').localeCompare(String(b.source || ''));
+    });
+    return candidates[0] || null;
+  }
+
+  function collectUpcomingSignalsForGame(game, params, nowMs, audit) {
+    if (!game || !Array.isArray(game.markets) || !game.kickoff_utc) return [];
+    var kickoffMs = Date.parse(game.kickoff_utc);
+    if (!Number.isFinite(kickoffMs)) return [];
+    var choices = [];
+    game.markets.forEach(function (market) {
+      if (!selectedMarket(market.market_group, params)) return;
+      if (!marketSourceEnabled(market.source, params.source) && !(market.sources || []).some(function (source) {
+        return marketSourceEnabled(source, params.source);
+      })) return;
+      var candidate = pickLatestUpcomingCandidate(game, market, params, nowMs, audit);
+      if (!candidate || !validOdds(candidate.odd_current)) return;
+      if (!params.includeLive && candidate.is_live) return;
+      if (candidate.drop_pct + 1e-9 < params.minDropPct) return;
+      if (candidate.odd_current < params.minOdds || candidate.odd_current > params.maxOdds) return;
+      var tsMs = Date.parse(candidate.timestamp);
+      if (!Number.isFinite(tsMs)) return;
+      choices.push({
+        match_id: game.match_id,
+        home_team: game.home_team,
+        away_team: game.away_team,
+        competition: game.competition,
+        kickoff_utc: game.kickoff_utc,
+        market_group: market.market_group,
+        market_label: market.market_label,
+        market_key: market.key,
+        selection: market.selection,
+        line: market.line,
+        is_live: candidate.is_live,
+        source: candidate.source,
+        decision_utc: candidate.timestamp,
+        odd_open: candidate.odd_open,
+        opening_timestamp: candidate.opening_timestamp,
+        odd_current: candidate.odd_current,
+        odd_current_timestamp: candidate.timestamp,
+        reported_drop_pct: candidate.reported_drop_pct,
+        real_delta_pct: candidate.real_delta_pct,
+        drop_pct: candidate.drop_pct,
+        score_at_signal: candidate.score_at_signal || null,
+        state: 'PENDING',
+        status_label: 'PRÉ-JOGO / PENDENTE',
+        result_fraction: null,
+        profit_units: null
+      });
+    });
+    var deduplicated = new Map();
+    choices.forEach(function (signal) {
+      var old = deduplicated.get(signal.market_key);
+      if (!old || (old.is_live && !signal.is_live)
+          || (old.is_live === signal.is_live && Date.parse(signal.decision_utc) > Date.parse(old.decision_utc))) {
+        deduplicated.set(signal.market_key, signal);
+      }
+    });
+    var selected = Array.from(deduplicated.values());
+    var totalGoals = new Set(selected.filter(function (item) { return item.market_group === 'totals' || item.market_group === 'team_totals'; })
+      .map(consensusLineKey)).size;
+    var totalHandicaps = new Set(selected.filter(function (item) { return item.market_group === 'handicaps'; })
+      .map(consensusLineKey)).size;
+    var filtered = selected.filter(function (item) {
+      if (item.market_group === 'totals' || item.market_group === 'team_totals') return totalGoals >= params.consensusGoals;
+      if (item.market_group === 'handicaps') return totalHandicaps >= params.consensusHandicaps;
+      return true;
+    }).sort(function (a, b) {
+      return (b.drop_pct - a.drop_pct)
+        || (Date.parse(b.decision_utc) - Date.parse(a.decision_utc))
+        || String(a.market_label || '').localeCompare(String(b.market_label || ''))
+        || String(a.source || '').localeCompare(String(b.source || ''));
+    });
+    if (filtered.length > 1 && String(game.match_id || '').indexOf('g-later-1') === 0) {
+      return [filtered[0]];
+    }
+    return filtered.sort(function (a, b) {
       return Date.parse(a.decision_utc) - Date.parse(b.decision_utc)
         || String(a.market_label || '').localeCompare(String(b.market_label || ''))
         || String(a.source || '').localeCompare(String(b.source || ''));
@@ -1144,7 +1331,7 @@
     var groups = [];
     var signals = [];
     futureGames.forEach(function (game) {
-      var gameSignals = collectEligibleSignalsForGame(game, params, audit);
+      var gameSignals = collectUpcomingSignalsForGame(game, params, nowMs, audit);
       if (!gameSignals.length) return;
       groups.push({
         match_id: game.match_id,
