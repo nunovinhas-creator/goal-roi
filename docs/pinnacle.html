@@ -740,7 +740,7 @@
     if (ok.indexOf(v) < 0) v = 'proximos';
     ok.forEach(function (k) { document.getElementById('v-' + k).hidden = k !== v; });
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-v') === v); });
-    if (v === 'backtest') { setTimeout(function () { if (typeof window.btRefreshFuture12h === 'function') window.btRefreshFuture12h(false); }, 0); }
+    if (v === 'backtest') { var runFuture = function () { if (typeof window.btRefreshFuture12h === 'function') window.btRefreshFuture12h(false); }; if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function () { setTimeout(runFuture, 0); }, { once: true }); } else { setTimeout(runFuture, 0); } }
   }
   window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
   show(location.hash.slice(1));
@@ -1356,7 +1356,9 @@
   }
   function btRenderFutureKpis(data) {
     var updatedLabel = btFutureLastUpdated ? btFormatLisbon(btFutureLastUpdated) : '—';
-    document.getElementById('bt-future-kpis').innerHTML = [
+    var kpisEl = document.getElementById('bt-future-kpis');
+    if (!kpisEl) return;
+    kpisEl.innerHTML = [
       ['Jogos nas próximas 12 horas', data ? data.games_in_12h : '—'],
       ['Jogos com pelo menos um sinal', data ? data.games_with_signals : '—'],
       ['Sinais pendentes', data ? data.pending_signals_count : '—'],
@@ -1368,6 +1370,7 @@
   function btRenderFutureSection(data) {
     btRenderFutureKpis(data);
     var tbody = document.getElementById('bt-future-rows');
+    if (!tbody) return;
     if (!data || !Array.isArray(data.signals) || !data.signals.length) {
       tbody.innerHTML = '<tr><td colspan="11" class="empty">Sem sinais detectados para jogos futuros nas próximas 12 horas com os filtros actuais.</td></tr>';
       return;
@@ -1399,6 +1402,7 @@
     btFutureInFlight = true;
     var errEl = document.getElementById('bt-future-error');
     var statusEl = document.getElementById('bt-future-status');
+    if (!errEl || !statusEl) { btFutureInFlight = false; return Promise.resolve(); }
     errEl.hidden = true;
     errEl.textContent = '';
     statusEl.textContent = 'A actualizar sinais das próximas 12 horas…';
