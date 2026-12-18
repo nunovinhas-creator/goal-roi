@@ -3,8 +3,8 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-18T21:48:02.316033+00:00",
- "messages": 17738,
+ "generated_at_utc": "2026-12-18T21:52:31.582425+00:00",
+ "messages": 17739,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
@@ -15,7 +15,7 @@
   "WEAKENED_LINEUP": 77,
   "OPEN_GAME_NO_ODDS": 35,
   "FULL_TIME_NOTE": 147,
-  "POLYMARKET": 2592,
+  "POLYMARKET": 2593,
   "None": 4726,
   "TOTALS_FORM_NO_ODDS": 502
  },
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 24606,
+  "versions": 24607,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-18T21:47:48.219625+00:00",
+  "last_collected_at_utc": "2026-12-18T21:52:31.180669+00:00",
   "impossible_ft_observations": 13,
   "hl_results": 651,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 19,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-18T21:47:48.219625+00:00",
+  "collector_last_run_utc": "2026-12-18T21:52:31.180669+00:00",
   "name_review": [
    {
     "bot": [
@@ -495,7 +495,7 @@
   "goal_lists": 3464,
   "goal_lists_consistent": 1314
  },
- "unique_bets": 5873,
+ "unique_bets": 5874,
  "settled_bets": 4500,
  "unsettled_market": 1035,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -1922,7 +1922,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "POLYMARKET/pre": {
-   "bets": 989,
+   "bets": 990,
    "settled": 922,
    "matches": 443,
    "wins": 441,
@@ -3786,7 +3786,7 @@
    "by_bot_mark": 0,
    "per_day": 0.2,
    "days_to_hint": 150,
-   "days_to_conclusion": 1832,
+   "days_to_conclusion": 1833,
    "prudent_rate": 0.5021,
    "prob_above": 0.784,
    "edge": 0.0988,
@@ -3871,7 +3871,7 @@
    "prob_above_cut": 0.8745
   },
   "POLYMARKET": {
-   "signals": 1287,
+   "signals": 1288,
    "with_result": 1211,
    "hits": 592,
    "misses": 619,
@@ -4801,7 +4801,7 @@
    },
    {
     "n": 89,
-    "signals": 304,
+    "signals": 303,
     "hits": 43,
     "misses": 46,
     "hit_rate": 0.4831,
@@ -5098,7 +5098,7 @@
    },
    {
     "n": 693,
-    "signals": 733,
+    "signals": 734,
     "hits": 334,
     "misses": 359,
     "hit_rate": 0.482,
@@ -5427,7 +5427,7 @@
    },
    {
     "n": 2487,
-    "signals": 3523,
+    "signals": 3524,
     "hits": 1390,
     "misses": 1097,
     "hit_rate": 0.5497,
@@ -5531,8 +5531,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 6798,
-   "eligible": 5855,
+   "total": 6799,
+   "eligible": 5856,
    "excluded": 943,
    "reasons": {
     "no_valid_odds": 716,
@@ -7735,6 +7735,247 @@
       }
      ],
      "bad_total": 19
+    },
+    {
+     "match_id": "liverpool-vs-tottenham-20261219",
+     "match": "Liverpool — Tottenham",
+     "league": "England Premier League",
+     "family": "Polymarket",
+     "type": "POLYMARKET",
+     "phase": "pre",
+     "when": "por começar",
+     "kickoff_utc": "2026-12-19T17:30+00:00",
+     "date_utc": "2026-12-18T21:48:15+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "Polymarket",
+     "selection": "AH1(-0.5)",
+     "odds": 1.92,
+     "odds_last": 1.92,
+     "max_mult": 1,
+     "share": 66.0,
+     "share_last": 66.0,
+     "verdict": "misto",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 600,
+     "good": [
+      {
+       "id": "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = sim",
+       "conditions": [
+        [
+         "Faixa de odd",
+         "odd 1,50 a 2,00"
+        ],
+        [
+         "Mercado",
+         "outro mercado"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "sim"
+        ]
+       ],
+       "n": 211,
+       "games": 174,
+       "hits": 133,
+       "break_even": 0.5858,
+       "prob_above": 0.9823,
+       "roi": 0.1487,
+       "economics": {
+        "admitted": 139,
+        "results_confirmed": 128,
+        "wins": 84,
+        "losses": 44,
+        "voids": 0,
+        "imputed_losses": 9,
+        "pending": 2,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 39,
+         "pre": 100
+        },
+        "decision_days": 28,
+        "largest_day_share": 0.1022,
+        "se_day_clustered_odds_minus_2pct": 0.0826,
+        "mean_advertised_odds": 1.7347,
+        "resolved_stake_units": 137,
+        "profit_advertised": 7.52,
+        "profit_odds_minus_2pct": 4.6296,
+        "roi_advertised": 0.0549,
+        "roi_odds_minus_2pct": 0.0338,
+        "confirmed_hit_rate": 0.6562,
+        "expected_profit": null
+       },
+       "edge": 0.0752,
+       "status": "promissora",
+       "source": "gerador"
+      },
+      {
+       "id": "Polymarket | Hora (UTC) = noite & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = sim",
+       "conditions": [
+        [
+         "Hora (UTC)",
+         "noite"
+        ],
+        [
+         "Mercado",
+         "outro mercado"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "sim"
+        ]
+       ],
+       "n": 189,
+       "games": 112,
+       "hits": 98,
+       "break_even": 0.4993,
+       "prob_above": 0.8443,
+       "roi": 0.1783,
+       "economics": {
+        "admitted": 88,
+        "results_confirmed": 87,
+        "wins": 52,
+        "losses": 35,
+        "voids": 0,
+        "imputed_losses": 1,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 33,
+         "pre": 55
+        },
+        "decision_days": 27,
+        "largest_day_share": 0.1136,
+        "se_day_clustered_odds_minus_2pct": 0.1218,
+        "mean_advertised_odds": 2.076,
+        "resolved_stake_units": 88,
+        "profit_advertised": 15.07,
+        "profit_odds_minus_2pct": 13.0086,
+        "roi_advertised": 0.1713,
+        "roi_odds_minus_2pct": 0.1478,
+        "confirmed_hit_rate": 0.5977,
+        "expected_profit": null
+       },
+       "edge": 0.0456,
+       "status": "em observação",
+       "source": "gerador"
+      }
+     ],
+     "good_total": 2,
+     "bad": [
+      {
+       "id": "Polymarket | Dia = dia de semana & Momento = antes do jogo",
+       "conditions": [
+        [
+         "Dia",
+         "dia de semana"
+        ],
+        [
+         "Momento",
+         "antes do jogo"
+        ]
+       ],
+       "n": 433,
+       "games": 213,
+       "hits": 202,
+       "break_even": 0.5053,
+       "prob_above": 0.0927,
+       "roi": -0.1095,
+       "economics": {
+        "admitted": 193,
+        "results_confirmed": 171,
+        "wins": 78,
+        "losses": 93,
+        "voids": 0,
+        "imputed_losses": 19,
+        "pending": 3,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 193
+        },
+        "decision_days": 21,
+        "largest_day_share": 0.1842,
+        "se_day_clustered_odds_minus_2pct": 0.0718,
+        "mean_advertised_odds": 1.9975,
+        "resolved_stake_units": 190,
+        "profit_advertised": -41.95,
+        "profit_odds_minus_2pct": -44.911,
+        "roi_advertised": -0.2208,
+        "roi_odds_minus_2pct": -0.2364,
+        "confirmed_hit_rate": 0.4561,
+        "expected_profit": null
+       },
+       "edge": -0.0443,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Polymarket | Momento = antes do jogo & Quota de mercado = menos de 80 % & Valor da aposta = 10 mil $ ou mais",
+       "conditions": [
+        [
+         "Momento",
+         "antes do jogo"
+        ],
+        [
+         "Quota de mercado",
+         "menos de 80 %"
+        ],
+        [
+         "Valor da aposta",
+         "10 mil $ ou mais"
+        ]
+       ],
+       "n": 387,
+       "games": 233,
+       "hits": 176,
+       "break_even": 0.4922,
+       "prob_above": 0.1009,
+       "roi": -0.1319,
+       "economics": {
+        "admitted": 199,
+        "results_confirmed": 185,
+        "wins": 85,
+        "losses": 100,
+        "voids": 0,
+        "imputed_losses": 14,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 199
+        },
+        "decision_days": 28,
+        "largest_day_share": 0.0955,
+        "se_day_clustered_odds_minus_2pct": 0.0558,
+        "mean_advertised_odds": 2.0955,
+        "resolved_stake_units": 199,
+        "profit_advertised": -35.35,
+        "profit_odds_minus_2pct": -38.623,
+        "roi_advertised": -0.1776,
+        "roi_odds_minus_2pct": -0.1941,
+        "confirmed_hit_rate": 0.4595,
+        "expected_profit": null
+       },
+       "edge": -0.0408,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 23
     },
     {
      "match_id": "bayer-04-leverkusen-vs-eintracht-frankfurt-20261219",
@@ -11878,12 +12119,12 @@
    ],
    "counts": {
     "favorável": 0,
-    "misto": 5,
+    "misto": 6,
     "sem evidência": 0,
     "contraditório": 2,
     "evitar": 23
    },
-   "generated_utc": "2026-12-18T21:48:02+00:00",
+   "generated_utc": "2026-12-18T21:52:31+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -31104,7 +31345,7 @@
    },
    {
     "n": 110,
-    "signals": 116,
+    "signals": 117,
     "hits": 61,
     "misses": 49,
     "hit_rate": 0.5545,
@@ -31153,7 +31394,7 @@
     "mode": "evitar",
     "experimental": false,
     "tradable": true,
-    "open": 6,
+    "open": 7,
     "born_verified": true,
     "game_set": "1351ded6ed388338",
     "prospective": {
@@ -32237,6 +32478,56 @@
   ],
   "llm_total": 98,
   "watch": [
+   {
+    "date_utc": "2026-12-18T21:48:15+00:00",
+    "match": "Liverpool — Tottenham",
+    "match_id": "liverpool-vs-tottenham-20261219",
+    "type": "POLYMARKET",
+    "market": "Polymarket",
+    "canonical_match_id": "liverpool-vs-tottenham-20261219",
+    "period": "regulation",
+    "selection": "AH1(-0.5)",
+    "odds": 1.92,
+    "kickoff_utc": "2026-12-19T17:30+00:00",
+    "phase": "pre",
+    "finished": false,
+    "reasons": [
+     {
+      "id": "Polymarket | Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado & Sinal anterior de outro tipo no mesmo jogo = sim",
+      "status": "promissora",
+      "n": 211,
+      "games": 174,
+      "hit_rate": 0.6303,
+      "prob_above": 0.9823,
+      "edge": 0.0752,
+      "edge_ci": [
+       0.0168,
+       0.1315
+      ],
+      "prob_above_cut": 0.9624,
+      "prudent_rate": 0.6585,
+      "break_even": 0.5858,
+      "certified": false
+     },
+     {
+      "id": "Polymarket | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Mercado = outro mercado",
+      "status": "promissora",
+      "n": 270,
+      "games": 221,
+      "hit_rate": 0.6148,
+      "prob_above": 0.9276,
+      "edge": 0.0467,
+      "edge_ci": [
+       -0.0061,
+       0.0982
+      ],
+      "prob_above_cut": 0.8627,
+      "prudent_rate": 0.6299,
+      "break_even": 0.5863,
+      "certified": false
+     }
+    ]
+   },
    {
     "date_utc": "2026-12-18T19:42:59+00:00",
     "match": "Roma — Juventus",
@@ -447728,7 +448019,7 @@
     "no_executable_prices": 2808,
     "not_certified": 2808,
     "below_confirmation_sample": 2782,
-    "result_coverage": 2706,
+    "result_coverage": 2704,
     "non_positive_return": 1979,
     "below_decision_minimum": 1795,
     "abandoned_by_brain": 1787,
@@ -450040,12 +450331,12 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5873,
+  "total_bets": 5874,
   "settled_bets": 4500,
   "committed_games": 2468,
-  "bets_with_fixture": 5855,
+  "bets_with_fixture": 5856,
   "max_units_per_game": 35,
-  "games_with_multiple_units": 884,
+  "games_with_multiple_units": 885,
   "timed_settlements": 4492,
   "payoff_revisions": 0,
   "priced_at_execution": null,
@@ -491161,6 +491452,13 @@
     "w": null,
     "o": 2.02,
     "t": "STAKE_LOAD"
+   },
+   {
+    "d": "2026-12-18T21:52:31.180669+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.92,
+    "t": "POLYMARKET"
    }
   ]
  },
@@ -491255,7 +491553,7 @@
     "days_to_conclusion": 0
    },
    "POLYMARKET": {
-    "signals": 1269,
+    "signals": 1270,
     "with_result": 1194,
     "hits": 587,
     "misses": 607,
@@ -491279,7 +491577,7 @@
     "roi_announced_odds": -0.0162,
     "seen_late": 0,
     "by_bot_mark": 684,
-    "per_day": 33.0,
+    "per_day": 32.9,
     "days_to_hint": 0,
     "days_to_conclusion": 0
    },
@@ -491824,7 +492122,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5873,
+   "bets": 5874,
    "settled": 4500,
    "matches": 2115,
    "wins": 2145,
@@ -491859,7 +492157,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 4844,
+  "bets": 4845,
   "settled": 3816,
   "matches": 1972,
   "wins": 1838,
@@ -491934,6 +492232,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-18T21:48:15+00:00",
+   "match_id": "liverpool-vs-tottenham-20261219",
+   "group": "POLYMARKET/pre",
+   "match": "Liverpool — Tottenham",
+   "selection": "Polymarket: AH1(-0.5)",
+   "odds": 1.92,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-18T21:34:02+00:00",
    "match_id": "west-brom-vs-sheff-united-20261218",
@@ -492838,22 +493149,6 @@
    "settled_by": "resultado",
    "n_signals": 1,
    "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-18T18:23:43+00:00",
-   "match_id": "bayern-munchen-vs-werder-bremen-20261218",
-   "group": "POLYMARKET/pre",
-   "match": "Bayern Munchen — Werder Bremen",
-   "selection": "Polymarket: AH1(-1.5)",
-   "odds": 1.79,
-   "ft": [
-    2,
-    0
-   ],
-   "w": 1.0,
-   "settled_by": "marca do bot",
-   "n_signals": 2,
-   "max_mult": 1
   }
  ],
  "unsettled": [
@@ -493680,6 +493975,49 @@
     2,
     6
    ]
+  },
+  "liverpool-vs-tottenham-20261219": {
+   "teams": [
+    "Liverpool",
+    "Tottenham"
+   ],
+   "events": [
+    {
+     "d": "2026-12-17T17:30:20+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "1",
+     "odds": 1.91,
+     "mult": 1,
+     "share": 76,
+     "mkt_volume": 50000.0,
+     "market": "1X2"
+    },
+    {
+     "d": "2026-12-18T14:41:36+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "1",
+     "odds": 1.93,
+     "mult": 8,
+     "share": 72,
+     "mkt_volume": 89000.0,
+     "market": "1X2"
+    },
+    {
+     "d": "2026-12-18T21:48:15+00:00",
+     "k": "POLYMARKET",
+     "phase": "pre",
+     "selection": "AH1(-0.5)",
+     "odds": 1.92,
+     "share": 66.0,
+     "market": "Polymarket",
+     "total": 10000.0
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
   },
   "roma-vs-juventus-20261219": {
    "teams": [
@@ -501615,7 +501953,7 @@
    "day": "2026-12-17"
   },
   {
-   "bets": 147,
+   "bets": 148,
    "settled": 77,
    "wins": 30,
    "units": -17.74,
