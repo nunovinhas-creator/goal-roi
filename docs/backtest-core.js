@@ -951,6 +951,105 @@
     };
   }
 
+  function buildQuickProfitSummary(signals, minSamples) {
+    var labels = {
+      '1x2': '1X2',
+      handicaps: 'Handicaps',
+      totals: 'Over/Under golos',
+      team_totals: 'Over/Under golos por equipa',
+      corners: 'Cantos',
+      cards: 'Cartões'
+    };
+    var resolved = (Array.isArray(signals) ? signals : []).filter(function (row) {
+      return row && row.state !== 'PENDING' && row.profit_units != null && Number.isFinite(Number(row.profit_units));
+    });
+    var placed = (Array.isArray(signals) ? signals : []).filter(Boolean);
+    var profit = resolved.reduce(function (sum, row) { return sum + Number(row.profit_units); }, 0);
+    var stakeFor = function (row) {
+      var stake = row.stake_units == null ? 1 : Number(row.stake_units);
+      return Number.isFinite(stake) && stake > 0 ? stake : 0;
+    };
+    var placedStake = placed.reduce(function (sum, row) { return sum + stakeFor(row); }, 0);
+    var resolvedStake = resolved.reduce(function (sum, row) { return sum + stakeFor(row); }, 0);
+    var decisive = resolved.filter(function (row) {
+      return ['WIN', 'LOSS', 'HALF_WIN', 'HALF_LOSS'].includes(row.state);
+    });
+    var winners = decisive.filter(function (row) { return row.state === 'WIN' || row.state === 'HALF_WIN'; }).length;
+    var threshold = Number(minSamples);
+    if (!Number.isFinite(threshold) || threshold < 1) threshold = DEFAULT_PARAMS.kellyMinSamples;
+
+    function summarizeGroups(keyFor, labelFor) {
+      var groups = new Map();
+      resolved.forEach(function (row) {
+        var key = keyFor(row);
+        if (!key) return;
+        var group = groups.get(key);
+        if (!group) {
+          group = {key: key, label: labelFor(row), signals: [], profit_units: 0, wins: 0, decisive: 0};
+          groups.set(key, group);
+        }
+        group.signals.push(row);
+        group.profit_units += Number(row.profit_units);
+        if (['WIN', 'LOSS', 'HALF_WIN', 'HALF_LOSS'].includes(row.state)) {
+          group.decisive++;
+          if (row.state === 'WIN' || row.state === 'HALF_WIN') group.wins++;
+        }
+      });
+      return Array.from(groups.values()).filter(function (group) {
+        return group.profit_units > 0;
+      }).map(function (group) {
+        return {
+          key: group.key,
+          label: group.label,
+          resolved: group.signals.length,
+          hit_rate: group.decisive ? group.wins / group.decisive : null,
+          roi: group.profit_units / group.signals.length,
+          profit_units: group.profit_units
+        };
+      }).sort(function (a, b) {
+        return b.profit_units - a.profit_units || b.resolved - a.resolved || a.label.localeCompare(b.label);
+      }).slice(0, 5);
+    }
+
+    var groups = summarizeGroups(function (row) {
+      return row.market_group || 'other';
+    }, function (row) {
+      return labels[row.market_group] || row.market_group || 'Outros';
+    });
+    var games = summarizeGroups(function (row) {
+      return row.match_id || [row.home_team, row.away_team, row.kickoff_utc].join('|');
+    }, function (row) {
+      return [row.home_team, row.away_team].filter(Boolean).join(' – ') || row.match_id || 'Jogo sem identificação';
+    });
+    var roi = placedStake ? profit / placedStake : null;
+
+    return {
+      resolved: resolved.length,
+      profit_units: profit,
+      roi: roi,
+      yield: resolvedStake ? profit / resolvedStake : null,
+      hit_rate: decisive.length ? winners / decisive.length : null,
+      min_samples: threshold,
+      short_sample: resolved.length < threshold,
+      status: profit < 0 ? 'loss' : profit > 0 && roi > 0 && resolved.length >= threshold ? 'profitable' : 'neutral',
+      groups: groups,
+      games: games
+    };
+  }
+
+  function filterSignalView(signals, profitableOnly) {
+    var visible = (Array.isArray(signals) ? signals : []).filter(function (row) {
+      return row && (!profitableOnly || Number(row.profit_units) > 0);
+    });
+    return {
+      signals: visible,
+      resolved: visible.filter(function (row) {
+        return row.state !== 'PENDING' && row.profit_units != null && Number.isFinite(Number(row.profit_units));
+      }).length,
+      pending: visible.filter(function (row) { return row.state === 'PENDING'; }).length
+    };
+  }
+
   return {
     DEFAULT_PARAMS: DEFAULT_PARAMS,
     MARKET_GROUPS: MARKET_GROUPS,
@@ -958,6 +1057,8 @@
     canonicalTeam: canonicalTeam,
     normalize_feeds: normalize_feeds,
     evaluate_signals: evaluate_signals,
+    buildQuickProfitSummary: buildQuickProfitSummary,
+    filterSignalView: filterSignalView,
     settle: function (signal, game) { return payoff(signal, game); },
     quarterResult: quarterResult,
     timestamp: timestamp,

@@ -135,7 +135,37 @@
   .bt-sim h3 { margin-bottom: 8px; }
   .bt-sim dl { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; margin: 0; font-size: .84rem; }
   .bt-sim dt { color: var(--mut); } .bt-sim dd { margin: 0; font-weight: 650; text-align: right; }
-  .bt-table { min-width: 1120px; }
+  .bt-quick { margin: 14px 0 20px; }
+  .bt-decision { display: grid; grid-template-columns: minmax(180px, .7fr) 2fr; gap: 14px; align-items: center; padding: 18px; border: 1px solid var(--wait); border-radius: 16px; background: var(--wait-bg, var(--card)); }
+  .bt-decision.profitable { border-color: var(--good); background: var(--good-bg); }
+  .bt-decision.loss { border-color: var(--bad); background: var(--bad-bg); }
+  .bt-decision.neutral { border-color: var(--wait); background: var(--wait-bg, var(--card)); }
+  .bt-eyebrow { color: var(--mut); font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 3px; }
+  .bt-decision h3 { font-size: clamp(1.35rem, 3vw, 2rem); margin: 0; }
+  .bt-decision.profitable h3 { color: var(--good); } .bt-decision.loss h3 { color: var(--bad); }
+  .bt-sample-warning { color: var(--mut); font-size: .8rem; margin: 5px 0 0; }
+  .bt-quick-kpis { display: grid; grid-template-columns: repeat(5, minmax(80px, 1fr)); gap: 8px; }
+  .bt-quick-kpi { min-width: 0; padding: 8px 10px; border-left: 1px solid var(--line); }
+  .bt-quick-kpi small { display: block; color: var(--mut); font-size: .72rem; }
+  .bt-quick-kpi strong { display: block; margin-top: 2px; font-size: 1.12rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .bt-profit-matrices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .bt-profit-card { min-width: 0; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+  .bt-profit-card h3 { font-size: .95rem; margin: 0 0 9px; }
+  .bt-profit-card .panel { border-radius: 10px; }
+  .bt-compact-table { font-size: .79rem; }
+  .bt-compact-table th, .bt-compact-table td { padding: 7px 8px; }
+  .bt-compact-table td:not(:first-child), .bt-compact-table th:not(:first-child) { white-space: nowrap; }
+  .bt-table { min-width: 1050px; table-layout: auto; }
+  .bt-table th, .bt-table td { padding: 8px 9px; }
+  .bt-table td { overflow-wrap: anywhere; }
+  .bt-counts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px; }
+  .bt-count-item { padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-size: .82rem; }
+  .bt-count-item strong { display: block; font-size: 1rem; }
+  .bt-profitable-toggle { align-content: end; }
+  .bt-profitable-toggle label { display: flex; align-items: center; gap: 7px; color: var(--ink); }
+  .bt-profitable-toggle input { width: auto; accent-color: var(--mark); }
+  .bt-signal-details { margin-top: 8px; }
+  .bt-signal-details summary { padding: 2px 0; }
   .bt-status { color: var(--mut); font-size: .84rem; margin: 8px 2px; }
   .bt-warn { padding: 10px 12px; border: 1px solid var(--wait); border-radius: 12px; color: var(--ink); background: var(--wait-bg, var(--card)); }
   /* modo escuro: texto escuro sobre os fundos claros de destaque */
@@ -156,6 +186,23 @@
     .bt-markets { grid-column: 1 / -1; }
     .bt-sim { padding: 11px; }
     .bt-table { min-width: 1000px; font-size: .76rem; }
+    .bt-decision { grid-template-columns: 1fr; }
+    .bt-quick-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bt-quick-kpi { border-left: 0; border-top: 1px solid var(--line); padding: 8px 3px; }
+    .bt-profit-matrices { grid-template-columns: 1fr; }
+    .bt-profit-card { padding: 11px; }
+    .bt-count-item { flex: 1 1 120px; }
+  }
+  @media print {
+    @page { size: landscape; }
+    body { max-width: none; padding: 0; }
+    .bt-signal-details:not([open]) > :not(summary) { display: block !important; }
+    .bt-signal-details, .bt-profit-card, .bt-decision { break-inside: avoid; }
+    .bt-table { min-width: 0; width: 100%; font-size: 7pt; }
+    .bt-table th, .bt-table td { padding: 3px 4px; overflow-wrap: anywhere; }
+    .bt-table thead { display: table-header-group; }
+    .bt-table tr { break-inside: avoid; }
+    .panel { overflow: visible; }
   }
 </style>
 </head>
@@ -334,6 +381,20 @@
     </div>
     <p id="bt-status" class="bt-status" role="status" aria-live="polite">A carregar as fontes de histórico…</p>
     <div id="bt-limitation" class="bt-warn" hidden></div>
+    <section class="bt-quick" aria-labelledby="bt-quick-title">
+      <article id="bt-decision" class="bt-decision neutral" aria-live="polite">
+        <div><p class="bt-eyebrow">Decisão rápida</p><h3 id="bt-quick-title">A aguardar resultados</h3><p id="bt-sample-warning" class="bt-sample-warning" hidden></p></div>
+        <div id="bt-quick-kpis" class="bt-quick-kpis"></div>
+      </article>
+      <div class="bt-profit-matrices">
+        <article class="bt-profit-card"><h3>Top 5 mercados / grupos mais lucrativos</h3><div class="panel"><table class="bt-compact-table">
+          <thead><tr><th>Mercado / grupo</th><th>Resolvidos</th><th>Hit Rate</th><th>ROI / P&amp;L (u)</th></tr></thead><tbody id="bt-profitable-groups"></tbody>
+        </table></div></article>
+        <article class="bt-profit-card"><h3>Top 5 jogos mais lucrativos</h3><div class="panel"><table class="bt-compact-table">
+          <thead><tr><th>Jogo</th><th>Sinais resolvidos</th><th>Hit Rate</th><th>P&amp;L (u)</th></tr></thead><tbody id="bt-profitable-games"></tbody>
+        </table></div></article>
+      </div>
+    </section>
     <div class="kpis" id="bt-kpis"></div>
     <h3 class="sub2">Universo observado</h3><div class="kpis" id="bt-universe"></div>
     <h3 class="sub2">Simulações financeiras</h3>
@@ -345,10 +406,14 @@
       <div class="bt-controls">
         <div class="bt-field"><label for="bt-search">Filtrar jogo, liga ou mercado</label><input id="bt-search" type="search" placeholder="Pesquisar"></div>
         <div class="bt-field"><label for="bt-sort">Ordenar resultados</label><select id="bt-sort"><option value="date-asc">Data (mais antiga primeiro)</option><option value="date-desc">Data (mais recente primeiro)</option><option value="drop-desc">Maior queda real</option><option value="odds-asc">Odd actual (crescente)</option><option value="result">Estado da aposta</option></select></div>
+        <div class="bt-field bt-profitable-toggle"><label><input id="bt-profitable-only" type="checkbox"> Apenas lucrativos (P&amp;L &gt; 0)</label></div>
       </div>
     </div>
-    <p id="bt-count" class="countline"></p>
-    <div class="panel"><table class="bt-table"><thead><tr><th>Data / entrada</th><th>Competição</th><th>Jogo</th><th>Fonte</th><th>Sinal</th><th>Mercado</th><th>Odd inicial</th><th>Odd actual</th><th>Queda reportada</th><th>Variação real</th><th>Resultado final</th><th>Estado</th><th>Resultado (u)</th></tr></thead><tbody id="bt-rows"></tbody></table></div>
+    <div id="bt-count" class="bt-counts" aria-live="polite"></div>
+    <details id="bt-signal-details" class="bt-signal-details">
+      <summary>Expandir todos os sinais</summary>
+      <div class="panel"><table class="bt-table"><thead><tr><th>Data / entrada</th><th>Competição</th><th>Jogo</th><th>Origem</th><th>Mercado</th><th>Odd</th><th>Queda</th><th>Resultado</th><th>Estado</th><th>P&amp;L (u)</th></tr></thead><tbody id="bt-rows"></tbody></table></div>
+    </details>
   </section>
 </div>
 
@@ -1071,13 +1136,50 @@
       return '<dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd>';
     }).join('') + '</dl>' + (details ? '<p class="sub" style="margin:10px 0 0">' + esc(details) + '</p>' : '') + '</article>';
   }
+  function btRenderQuickSummary(summary) {
+    var decision = document.getElementById('bt-decision');
+    var stateLabels = {profitable: 'LUCRATIVO', neutral: 'NEUTRO', loss: 'PREJUÍZO'};
+    decision.className = 'bt-decision ' + summary.status;
+    document.getElementById('bt-quick-title').textContent = stateLabels[summary.status];
+    var sampleWarning = document.getElementById('bt-sample-warning');
+    sampleWarning.hidden = !summary.short_sample;
+    sampleWarning.textContent = summary.short_sample
+      ? 'Amostra curta: ' + summary.resolved + ' sinais resolvidos; mínimo configurado: ' + summary.min_samples + '.'
+      : '';
+    document.getElementById('bt-quick-kpis').innerHTML = [
+      ['P&L (u)', (summary.profit_units > 0 ? '+' : '') + btFmt(summary.profit_units)],
+      ['ROI (%)', btPct(summary.roi)],
+      ['Yield (%)', btPct(summary.yield)],
+      ['Hit Rate (%)', pct(summary.hit_rate, 1)],
+      ['Sinais resolvidos', summary.resolved]
+    ].map(function (row) {
+      return '<div class="bt-quick-kpi"><small>' + esc(row[0]) + '</small><strong>' + esc(row[1]) + '</strong></div>';
+    }).join('');
+
+    var noProfit = '<tr><td colspan="4" class="empty">Nenhum grupo/jogo em lucro com os filtros atuais.</td></tr>';
+    document.getElementById('bt-profitable-groups').innerHTML = summary.groups.map(function (row) {
+      return '<tr><td>' + esc(row.label) + '</td><td>' + row.resolved + '</td><td>' + esc(pct(row.hit_rate, 1)) + '</td>' +
+        '<td><span class="pos">' + esc(btPct(row.roi) + ' / +' + btFmt(row.profit_units)) + '</span></td></tr>';
+    }).join('') || noProfit;
+    document.getElementById('bt-profitable-games').innerHTML = summary.games.map(function (row) {
+      return '<tr><td>' + esc(row.label) + '</td><td>' + row.resolved + '</td><td>' + esc(pct(row.hit_rate, 1)) + '</td>' +
+        '<td class="pos">+' + esc(btFmt(row.profit_units)) + '</td></tr>';
+    }).join('') || noProfit;
+  }
   function btRenderRows() {
     if (!btResult) return;
     var query = document.getElementById('bt-search').value.toLowerCase();
     var sort = document.getElementById('bt-sort').value;
-    var rows = btResult.signals.filter(function (row) {
-      return !query || [row.home_team, row.away_team, row.competition, row.market_label, row.source].join(' ').toLowerCase().indexOf(query) >= 0;
+    var matching = btResult.signals.filter(function (row) {
+      return !query || [row.home_team, row.away_team, row.competition, row.market_label, row.market_group, row.source, row.state].join(' ').toLowerCase().indexOf(query) >= 0;
     });
+    btRenderQuickSummary(BacktestCore.buildQuickProfitSummary(matching, Number(document.getElementById('bt-kelly-samples').value)));
+    var view = BacktestCore.filterSignalView(matching, document.getElementById('bt-profitable-only').checked);
+    document.getElementById('bt-count').innerHTML =
+      '<div class="bt-count-item"><strong>' + view.resolved + '</strong>Resolvidos</div>' +
+      '<div class="bt-count-item"><strong>' + view.pending + '</strong>Pendentes / sem resultado</div>' +
+      '<div class="bt-count-item"><strong>' + btResult.universe.audit_only_games + '</strong>Jogos sem sinal avaliável com os filtros actuais</div>';
+    var rows = view.signals;
     rows.sort(function (a, b) {
       if (sort === 'date-desc') return Date.parse(b.kickoff_utc) - Date.parse(a.kickoff_utc);
       if (sort === 'drop-desc') return b.real_delta_pct - a.real_delta_pct;
@@ -1085,9 +1187,9 @@
       if (sort === 'result') return a.state.localeCompare(b.state);
       return Date.parse(a.kickoff_utc) - Date.parse(b.kickoff_utc);
     });
-    document.getElementById('bt-count').textContent = rows.length + ' sinais nesta vista · ' + btResult.signals.length + ' elegíveis no resultado';
+    document.querySelector('#bt-signal-details summary').textContent =
+      (document.getElementById('bt-signal-details').open ? 'Recolher' : 'Expandir') + ' todos os sinais (' + rows.length + ' nesta vista)';
     document.getElementById('bt-rows').innerHTML = rows.map(function (row) {
-      var opening = row.opening_timestamp ? when(row.opening_timestamp) : 'instante não publicado';
       var currentTime = row.odd_current_timestamp ? when(row.odd_current_timestamp) : 'instante não publicado';
       var finalScore = row.home_goals == null || row.away_goals == null ? '—' : row.home_goals + '–' + row.away_goals;
       var units = row.profit_units == null ? '—' : (row.profit_units > 0 ? '+' : '') + btFmt(row.profit_units);
@@ -1097,11 +1199,13 @@
       if (row.line != null) signalLabel += ' ' + line(row.line);
       return '<tr><td title="Entrada observada: ' + esc(currentTime) + '">' + when(row.kickoff_utc) + '<br><span class="muted">' + esc(currentTime) + '</span></td>' +
         '<td>' + esc(row.competition || '—') + '</td><td><b>' + esc(row.home_team) + '</b> – <b>' + esc(row.away_team) + '</b></td>' +
-        '<td>' + esc(row.source) + (row.is_live ? ' · ao vivo' : '') + '</td><td>' + esc(signalLabel) + '</td>' +
-        '<td>' + esc(row.market_label) + '</td><td title="' + esc(opening) + '">' + btFmt(row.odd_open) + '</td><td title="' + esc(currentTime) + '">' + btFmt(row.odd_current) + '</td>' +
-        '<td>' + (row.reported_drop_pct == null ? '—' : btFmt(row.reported_drop_pct) + ' %') + '</td><td class="' + cls(row.real_delta_pct) + '">' + (row.real_delta_pct > 0 ? '+' : '') + btFmt(row.real_delta_pct) + ' %</td>' +
+        '<td>' + esc(row.source) + (row.is_live ? ' · ao vivo' : '') + '</td>' +
+        '<td>' + esc(row.market_label) + '<br><span class="muted">' + esc(signalLabel) + '</span></td>' +
+        '<td>' + btFmt(row.odd_current) + '</td>' +
+        '<td class="' + cls(-row.real_delta_pct) + '">' + btFmt(row.real_delta_pct) + ' %' +
+          (row.reported_drop_pct == null ? '' : '<br><span class="muted">reportada: ' + btFmt(row.reported_drop_pct) + ' %</span>') + '</td>' +
         '<td>' + finalScore + '</td><td>' + esc(btOutcomeLabel(row.state)) + '</td><td class="' + cls(row.profit_units) + '">' + units + '</td></tr>';
-    }).join('') || '<tr><td colspan="13" class="empty">Sem sinais com timestamp de entrada verificável e estes filtros. Os resumos sem timestamp estão contabilizados na auditoria, não são apostas reconstruídas.</td></tr>';
+    }).join('') || '<tr><td colspan="10" class="empty">Sem sinais com timestamp de entrada verificável e estes filtros. Os resumos sem timestamp estão contabilizados na auditoria, não são apostas reconstruídas.</td></tr>';
   }
   function btRun() {
     if (!btNormalized) {
@@ -1118,7 +1222,7 @@
     document.getElementById('bt-status').setAttribute('role', 'status');
     var u = btResult.universe, flat = btResult.flat_stake, kelly = btResult.fractional_kelly;
     document.getElementById('bt-kpis').innerHTML =
-      kpi('Jogos avaliáveis na entrada', u.games_assessable_at_entry, u.audit_only_games + ' sem cronologia verificável') +
+      kpi('Jogos avaliáveis na entrada', u.games_assessable_at_entry, u.audit_only_games + ' sem sinal avaliável com os filtros actuais') +
       kpi('Sinais disparados', u.signals_triggered, u.signals_pending + ' pendentes') +
       kpi('Hit Rate · flat', pct(flat.hit_rate, 1), flat.resolved + ' resolvidos') +
       kpi('ROI · flat', btPct(flat.roi), btFmt(flat.stake_units) + ' u de stake colocada') +
@@ -1207,6 +1311,8 @@
   });
   document.getElementById('bt-search').addEventListener('input', btRenderRows);
   document.getElementById('bt-sort').addEventListener('change', btRenderRows);
+  document.getElementById('bt-profitable-only').addEventListener('change', btRenderRows);
+  document.getElementById('bt-signal-details').addEventListener('toggle', btRenderRows);
   btLoad();
 })();
 </script>

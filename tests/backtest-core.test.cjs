@@ -198,6 +198,111 @@ test('aplica fonte, mercado, queda mínima, odd e consenso', () => {
   assert.equal(evaluate(sameHandicapLine, {consensusHandicaps: 2}).signals.length, 0);
 });
 
+test('resume lucro rápido apenas com sinais resolvidos e limita aos cinco grupos/jogos lucrativos', () => {
+  const signals = [
+    {state: 'WIN', profit_units: 1, stake_units: 1, match_id: 'a', home_team: 'A', away_team: 'B', market_group: '1x2'},
+    {state: 'LOSS', profit_units: -0.5, stake_units: 1, match_id: 'a', home_team: 'A', away_team: 'B', market_group: '1x2'},
+    {state: 'WIN', profit_units: 0.8, stake_units: 1, match_id: 'b', home_team: 'C', away_team: 'D', market_group: 'totals'},
+    {state: 'PENDING', profit_units: null, stake_units: 1, match_id: 'c', home_team: 'E', away_team: 'F', market_group: 'cards'},
+    {state: 'VOID', profit_units: 0, stake_units: 1, match_id: 'c', home_team: 'E', away_team: 'F', market_group: 'cards'}
+  ];
+
+  const summary = core.buildQuickProfitSummary(signals, 2);
+  assert.equal(summary.resolved, 4);
+  assert.equal(summary.profit_units, 1.3);
+  assert.equal(summary.roi, 1.3 / 5);
+  assert.equal(summary.yield, 1.3 / 4);
+  assert.equal(summary.hit_rate, 2 / 3);
+  assert.equal(summary.status, 'profitable');
+  assert.deepEqual(summary.groups.map((group) => group.label), ['Over/Under golos', '1X2']);
+  assert.equal(summary.games.length, 2);
+  assert.equal(summary.games[0].label, 'C – D');
+});
+
+test('ROI inclui a stake pendente enquanto P&L e Yield usam apenas a stake resolvida', () => {
+  const summary = core.buildQuickProfitSummary([
+    {state: 'WIN', profit_units: 1, stake_units: 1},
+    {state: 'PENDING', profit_units: null, stake_units: 1}
+  ], 1);
+
+  assert.equal(summary.profit_units, 1);
+  assert.equal(summary.roi, 0.5);
+  assert.equal(summary.yield, 1);
+  assert.equal(summary.status, 'profitable');
+});
+
+test('assinala amostra curta e prejuízo sem incluir pendentes no P&L', () => {
+  const summary = core.buildQuickProfitSummary([
+    {state: 'LOSS', profit_units: -1, stake_units: 1, match_id: 'a', market_group: 'corners'},
+    {state: 'PENDING', profit_units: null, stake_units: 1, match_id: 'b', market_group: 'cards'}
+  ], 20);
+
+  assert.equal(summary.resolved, 1);
+  assert.equal(summary.profit_units, -1);
+  assert.equal(summary.short_sample, true);
+  assert.equal(summary.status, 'loss');
+  assert.deepEqual(summary.groups, []);
+  assert.deepEqual(summary.games, []);
+});
+
+test('classifica P&L zero e amostra positiva curta como neutros, e aceita o limite exacto', () => {
+  const zero = core.buildQuickProfitSummary([
+    {state: 'PUSH', profit_units: 0, stake_units: 1, match_id: 'push', market_group: '1x2'}
+  ], 1);
+  assert.equal(zero.status, 'neutral');
+  assert.equal(zero.short_sample, false);
+
+  const shortPositive = core.buildQuickProfitSummary([
+    {state: 'WIN', profit_units: 1, stake_units: 1, match_id: 'one', market_group: '1x2'}
+  ], 2);
+  assert.equal(shortPositive.status, 'neutral');
+  assert.equal(shortPositive.short_sample, true);
+
+  const atThreshold = core.buildQuickProfitSummary([
+    {state: 'WIN', profit_units: 1, stake_units: 1, match_id: 'one', market_group: '1x2'},
+    {state: 'LOSS', profit_units: -0.5, stake_units: 1, match_id: 'two', market_group: '1x2'}
+  ], 2);
+  assert.equal(atThreshold.status, 'profitable');
+  assert.equal(atThreshold.short_sample, false);
+});
+
+test('limita as matrizes a cinco linhas e distingue totais de golos por equipa', () => {
+  const groups = ['totals', 'team_totals', '1x2', 'handicaps', 'corners', 'cards', 'other'];
+  const signals = groups.map((market_group, index) => ({
+    state: 'WIN',
+    profit_units: groups.length - index,
+    stake_units: 1,
+    match_id: 'match-' + index,
+    home_team: 'Casa ' + index,
+    away_team: 'Fora ' + index,
+    market_group
+  }));
+  const summary = core.buildQuickProfitSummary(signals, 1);
+
+  assert.equal(summary.groups.length, 5);
+  assert.equal(summary.games.length, 5);
+  assert.equal(summary.groups[0].label, 'Over/Under golos');
+  assert.equal(summary.groups[1].label, 'Over/Under golos por equipa');
+});
+
+test('contadores de sinais acompanham o filtro apenas lucrativos', () => {
+  const signals = [
+    {state: 'WIN', profit_units: 1, stake_units: 1},
+    {state: 'LOSS', profit_units: -1, stake_units: 1},
+    {state: 'PENDING', profit_units: null, stake_units: 1}
+  ];
+
+  const all = core.filterSignalView(signals, false);
+  assert.equal(all.signals.length, 3);
+  assert.equal(all.resolved, 2);
+  assert.equal(all.pending, 1);
+
+  const profitable = core.filterSignalView(signals, true);
+  assert.deepEqual(profitable.signals, [signals[0]]);
+  assert.equal(profitable.resolved, 1);
+  assert.equal(profitable.pending, 0);
+});
+
 test('audita variação real, queda reportada e falta de timestamp', () => {
   const game = makeGame({
     market: {
