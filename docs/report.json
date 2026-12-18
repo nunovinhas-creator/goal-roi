@@ -3,12 +3,12 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-18T13:43:38.337224+00:00",
- "messages": 17478,
+ "generated_at_utc": "2026-12-18T13:47:15.151381+00:00",
+ "messages": 17479,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
-  "BETFAIR": 4775,
+  "BETFAIR": 4776,
   "STAKE_LOAD": 3046,
   "OPEN_GAME": 1051,
   "TOTALS_FORM": 395,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 24200,
+  "versions": 24201,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-18T13:37:13.005675+00:00",
+  "last_collected_at_utc": "2026-12-18T13:47:14.917105+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 651,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 19,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-18T13:43:29.497510+00:00",
+  "collector_last_run_utc": "2026-12-18T13:47:14.917105+00:00",
   "name_review": [
    {
     "bot": [
@@ -495,7 +495,7 @@
   "goal_lists": 3387,
   "goal_lists_consistent": 1291
  },
- "unique_bets": 5740,
+ "unique_bets": 5741,
  "settled_bets": 4424,
  "unsettled_market": 997,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -742,7 +742,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "BETFAIR/pre/mkt>=10K": {
-   "bets": 520,
+   "bets": 521,
    "settled": 455,
    "matches": 415,
    "wins": 211,
@@ -3711,7 +3711,7 @@
    "prob_above_cut": 0.7427
   },
   "BETFAIR/pre": {
-   "signals": 662,
+   "signals": 663,
    "with_result": 553,
    "hits": 252,
    "misses": 301,
@@ -4789,7 +4789,7 @@
    },
    {
     "n": 88,
-    "signals": 298,
+    "signals": 299,
     "hits": 42,
     "misses": 46,
     "hit_rate": 0.4773,
@@ -4843,7 +4843,7 @@
    },
    {
     "n": 233,
-    "signals": 378,
+    "signals": 379,
     "hits": 100,
     "misses": 133,
     "hit_rate": 0.4292,
@@ -5059,7 +5059,7 @@
    },
    {
     "n": 383,
-    "signals": 498,
+    "signals": 499,
     "hits": 163,
     "misses": 220,
     "hit_rate": 0.4256,
@@ -5086,7 +5086,7 @@
    },
    {
     "n": 240,
-    "signals": 310,
+    "signals": 311,
     "hits": 138,
     "misses": 102,
     "hit_rate": 0.575,
@@ -5415,7 +5415,7 @@
    },
    {
     "n": 2440,
-    "signals": 3446,
+    "signals": 3447,
     "hits": 1370,
     "misses": 1070,
     "hit_rate": 0.5523,
@@ -5519,8 +5519,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 6651,
-   "eligible": 5722,
+   "total": 6652,
+   "eligible": 5723,
    "excluded": 929,
    "reasons": {
     "no_valid_odds": 702,
@@ -5536,7 +5536,7 @@
   "exploratory": {
    "scope": "all_signals_not_for_recommendations",
    "counts": {
-    "em observação": 23382,
+    "em observação": 23385,
     "abandonada": 1473,
     "promissora": 252
    },
@@ -6593,11 +6593,11 @@
     }
    ]
   },
-  "hypotheses": 25107,
+  "hypotheses": 25110,
   "tested": 8960,
   "corrected_bar": null,
   "counts": {
-   "em observação": 23338,
+   "em observação": 23341,
    "abandonada": 1662,
    "promissora": 107
   },
@@ -8870,6 +8870,139 @@
      "bad_total": 108
     },
     {
+     "match_id": "telstar-vs-willem-ii-20261218",
+     "match": "Telstar — Willem II",
+     "league": "Dutch Eredivisie",
+     "family": "Betfair",
+     "type": "BETFAIR",
+     "phase": "pre",
+     "when": "por começar",
+     "kickoff_utc": "2026-12-18T19:00+00:00",
+     "date_utc": "2026-12-18T13:46:57+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "1X2",
+     "selection": "Telstar",
+     "odds": 1.74,
+     "odds_last": 1.74,
+     "max_mult": 1,
+     "share": 68,
+     "share_last": 68,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 218,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Betfair | Antecedência = mais de 60 min & Hora (UTC) = tarde & Sinal anterior de outro tipo no mesmo jogo = não",
+       "conditions": [
+        [
+         "Antecedência",
+         "mais de 60 min"
+        ],
+        [
+         "Hora (UTC)",
+         "tarde"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
+        ]
+       ],
+       "n": 87,
+       "games": 87,
+       "hits": 31,
+       "break_even": 0.4961,
+       "prob_above": 0.0063,
+       "roi": -0.291,
+       "economics": {
+        "admitted": 111,
+        "results_confirmed": 80,
+        "wins": 29,
+        "losses": 51,
+        "voids": 0,
+        "imputed_losses": 15,
+        "pending": 15,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 111
+        },
+        "decision_days": 18,
+        "largest_day_share": 0.1263,
+        "se_day_clustered_odds_minus_2pct": 0.1142,
+        "mean_advertised_odds": 2.0524,
+        "resolved_stake_units": 95,
+        "profit_advertised": -37.67,
+        "profit_odds_minus_2pct": -38.8166,
+        "roi_advertised": -0.3965,
+        "roi_odds_minus_2pct": -0.4086,
+        "confirmed_hit_rate": 0.3625,
+        "expected_profit": null
+       },
+       "edge": -0.1254,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não",
+       "conditions": [
+        [
+         "Dia",
+         "dia de semana"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
+        ]
+       ],
+       "n": 216,
+       "games": 203,
+       "hits": 87,
+       "break_even": 0.4878,
+       "prob_above": 0.0079,
+       "roi": -0.1896,
+       "economics": {
+        "admitted": 265,
+        "results_confirmed": 171,
+        "wins": 68,
+        "losses": 103,
+        "voids": 0,
+        "imputed_losses": 66,
+        "pending": 26,
+        "quarantined": 2,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 33,
+         "pre": 232
+        },
+        "decision_days": 20,
+        "largest_day_share": 0.1013,
+        "se_day_clustered_odds_minus_2pct": 0.0828,
+        "mean_advertised_odds": 2.196,
+        "resolved_stake_units": 237,
+        "profit_advertised": -101.45,
+        "profit_odds_minus_2pct": -104.161,
+        "roi_advertised": -0.4281,
+        "roi_odds_minus_2pct": -0.4395,
+        "confirmed_hit_rate": 0.3977,
+        "expected_profit": null
+       },
+       "edge": -0.0823,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 69
+    },
+    {
      "match_id": "brentford-vs-newcastle-united-20261219",
      "match": "Brentford — Newcastle United",
      "league": "England Premier League",
@@ -10631,9 +10764,9 @@
     "misto": 6,
     "sem evidência": 0,
     "contraditório": 0,
-    "evitar": 14
+    "evitar": 15
    },
-   "generated_utc": "2026-12-18T13:43:38+00:00",
+   "generated_utc": "2026-12-18T13:47:15+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -10646,7 +10779,7 @@
   "track": {
    "by_source": {
     "gerador": {
-     "hypotheses": 25009,
+     "hypotheses": 25012,
      "with_prospective_evidence": 12458,
      "prospective_games": 712848
     },
@@ -11088,7 +11221,7 @@
   },
   "walk_forward": {
    "followed": {
-    "bets": 1507,
+    "bets": 1508,
     "settled": 1267,
     "games": 1267,
     "wins": 585,
@@ -27819,7 +27952,7 @@
    },
    {
     "n": 151,
-    "signals": 194,
+    "signals": 195,
     "hits": 60,
     "misses": 91,
     "hit_rate": 0.3974,
@@ -27864,7 +27997,7 @@
     "mode": null,
     "experimental": false,
     "tradable": true,
-    "open": 20,
+    "open": 21,
     "born_verified": true,
     "game_set": "d973f845a4ca5417",
     "prospective": {
@@ -416515,13 +416648,13 @@
    "counts": {
     "em_observacao": 5122,
     "evidencia_insuficiente": 2843,
-    "rejeitada": 17131,
+    "rejeitada": 17134,
     "validada": 0
    },
    "reasons": {
     "post_signal_condition": 7342,
     "mixed_pre_live": 5857,
-    "not_known_at_decision": 3730,
+    "not_known_at_decision": 3732,
     "below_observe_minimum": 3616,
     "negative_return": 3557,
     "costs_unknown": 2842,
@@ -416535,7 +416668,7 @@
     "abandoned_by_brain": 1661,
     "not_significant_after_multiplicity": 1568,
     "no_prospective_results": 1506,
-    "redundant_game_set": 1364,
+    "redundant_game_set": 1365,
     "experimental_profile": 43,
     "no_prospective_evidence_possible": 22,
     "avoid_hypothesis": 12
@@ -418732,7 +418865,7 @@
    {
     "phase": "pre",
     "level": 1,
-    "signals": 649,
+    "signals": 650,
     "n": 546,
     "hits": 247,
     "hit_rate": 0.4524,
@@ -418851,10 +418984,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5740,
+  "total_bets": 5741,
   "settled_bets": 4424,
-  "committed_games": 2412,
-  "bets_with_fixture": 5722,
+  "committed_games": 2413,
+  "bets_with_fixture": 5723,
   "max_units_per_game": 35,
   "games_with_multiple_units": 860,
   "timed_settlements": 4416,
@@ -459041,6 +459174,13 @@
     "w": null,
     "o": 1.91,
     "t": "STAKE_LOAD"
+   },
+   {
+    "d": "2026-12-18T13:47:14.917105+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.74,
+    "t": "BETFAIR/pre"
    }
   ]
  },
@@ -459077,7 +459217,7 @@
     "days_to_conclusion": 234
    },
    "BETFAIR/pre": {
-    "signals": 649,
+    "signals": 650,
     "with_result": 546,
     "hits": 247,
     "misses": 299,
@@ -459188,7 +459328,7 @@
     "roi_announced_odds": -0.0217,
     "seen_late": 0,
     "by_bot_mark": 398,
-    "per_day": 35.5,
+    "per_day": 35.4,
     "days_to_hint": 0,
     "days_to_conclusion": 0
    },
@@ -459398,7 +459538,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q2 Betfair: sem reforço (sinal único)": {
-   "bets": 373,
+   "bets": 374,
    "settled": 233,
    "matches": 224,
    "wins": 100,
@@ -459466,7 +459606,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q3 Betfair: odd [1.50; 2.50)": {
-   "bets": 534,
+   "bets": 535,
    "settled": 419,
    "matches": 418,
    "wins": 214,
@@ -459568,7 +459708,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q5 Betfair pré-jogo: sinal a mais de 60 min do início": {
-   "bets": 367,
+   "bets": 368,
    "settled": 311,
    "matches": 287,
    "wins": 133,
@@ -459704,7 +459844,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5740,
+   "bets": 5741,
    "settled": 4424,
    "matches": 2076,
    "wins": 2114,
@@ -459739,7 +459879,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 4735,
+  "bets": 4736,
   "settled": 3753,
   "matches": 1941,
   "wins": 1812,
@@ -459814,6 +459954,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-18T13:46:57+00:00",
+   "match_id": "telstar-vs-willem-ii-20261218",
+   "group": "BETFAIR/pre/mkt>=10K",
+   "match": "Telstar — Willem II",
+   "selection": "Telstar",
+   "odds": 1.74,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-18T13:09:30+00:00",
    "match_id": "hapoel-jerusalem-vs-hapoel-petach-tikva-20261218",
@@ -460727,22 +460880,6 @@
    "settled_by": "resultado",
    "n_signals": 1,
    "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-17T18:34:20+00:00",
-   "match_id": "wisla-plock-vs-lech-poznan-20261217",
-   "group": "BETFAIR/pre/mkt>=10K",
-   "match": "Wisla Plock — Lech Poznan",
-   "selection": "Lech Poznan",
-   "odds": 1.99,
-   "ft": [
-    1,
-    1
-   ],
-   "w": -1.0,
-   "settled_by": "resultado HL",
-   "n_signals": 2,
-   "max_mult": 2
   }
  ],
  "unsettled": [
@@ -462954,54 +463091,6 @@
     6
    ]
   },
-  "wisla-plock-vs-lech-poznan-20261217": {
-   "teams": [
-    "Wisla Plock",
-    "Lech Poznan"
-   ],
-   "events": [
-    {
-     "d": "2026-12-17T18:34:20+00:00",
-     "k": "BETFAIR",
-     "phase": "pre",
-     "selection": "2",
-     "odds": 1.99,
-     "mult": 1,
-     "share": 80,
-     "mkt_volume": 10000.0,
-     "market": "1X2"
-    },
-    {
-     "d": "2026-12-17T18:50:49+00:00",
-     "k": "BETFAIR",
-     "phase": "pre",
-     "selection": "2",
-     "odds": 1.96,
-     "mult": 2,
-     "share": 84,
-     "mkt_volume": 22000.0,
-     "market": "1X2"
-    },
-    {
-     "d": "2026-12-17T19:07:05+00:00",
-     "k": "BETFAIR",
-     "phase": "live",
-     "mult": 1
-    },
-    {
-     "d": "2026-12-17T19:14:38+00:00",
-     "k": "BETFAIR",
-     "phase": "live",
-     "mult": 4
-    }
-   ],
-   "goals": null,
-   "goals_source": null,
-   "ft": [
-    1,
-    1
-   ]
-  },
   "crewe-vs-salford-city-20261217": {
    "teams": [
     "Crewe",
@@ -463610,6 +463699,28 @@
      "odds": 2.15,
      "market": "1x2",
      "total": 6400.0
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
+  },
+  "telstar-vs-willem-ii-20261218": {
+   "teams": [
+    "Telstar",
+    "Willem II"
+   ],
+   "events": [
+    {
+     "d": "2026-12-18T13:46:57+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "1",
+     "odds": 1.74,
+     "mult": 1,
+     "share": 68,
+     "mkt_volume": 13000.0,
+     "market": "1X2"
     }
    ],
    "goals": null,
@@ -469852,7 +469963,7 @@
    "day": "2026-12-17"
   },
   {
-   "bets": 14,
+   "bets": 15,
    "settled": 3,
    "wins": 1,
    "units": -0.85,
