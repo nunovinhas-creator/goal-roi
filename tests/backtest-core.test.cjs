@@ -551,3 +551,256 @@ test('amostras dos cinco jogos históricos reconciliam apenas os resultados exis
   assert.ok(result.audit.counts.post_cutoff_snapshot >= 1);
   assert.ok(result.audit.counts.stale_snapshot >= 1);
 });
+
+
+test('upcomingSignals12h filtra janela de 12h, exclui iniciados/sem sinal/sem timestamp e ordena/agrupa por jogo', function () {
+  var core = (typeof BacktestCore !== 'undefined') ? BacktestCore : require('../docs/backtest-core.js');
+  var nowMs = Date.parse('2026-06-15T12:00:00Z');
+  var games = [
+    {
+      match_id: 'g-later-1',
+      home_team: 'FC Porto',
+      away_team: 'SL Benfica',
+      competition: 'Liga Portugal',
+      kickoff_utc: '2026-06-15T22:00:00Z',
+      home_goals: null,
+      away_goals: null,
+      markets: [
+        {
+          key: 'totals|over|2.5',
+          market_group: 'totals',
+          market_label: 'Over/Under 2.5',
+          selection: 'over',
+          line: 2.5,
+          source: 'pinnacle',
+          sources: ['pinnacle'],
+          kickoff_utc: '2026-06-15T22:00:00Z',
+          odd_open: 2.0,
+          odd_current: 1.75,
+          observations: [],
+          drops: [
+            {source: 'pinnacle', timestamp: '2026-06-15T14:30:00Z', odd_open: 2.0, odd_current: 1.75, reported_drop_pct: 12.5, is_live: false},
+            {source: 'pinnacle', timestamp: '2026-06-15T09:30:00Z', odd_open: 2.0, odd_current: 1.80, reported_drop_pct: 10.0, is_live: false}
+          ]
+        },
+        {
+          key: '1x2|home|null',
+          market_group: '1x2',
+          market_label: '1X2',
+          selection: 'home',
+          line: null,
+          source: 'pinnapi',
+          sources: ['pinnapi'],
+          kickoff_utc: '2026-06-15T22:00:00Z',
+          odd_open: 2.2,
+          odd_current: 1.9,
+          observations: [],
+          drops: [
+            {source: 'pinnapi', timestamp: '2026-06-15T11:10:00Z', odd_open: 2.2, odd_current: 1.9, reported_drop_pct: 13.6, is_live: false}
+          ]
+        }
+      ]
+    },
+    {
+      match_id: 'g-earlier-1',
+      home_team: 'Sporting CP',
+      away_team: 'SC Braga',
+      competition: 'Liga Portugal',
+      kickoff_utc: '2026-06-15T15:30:00Z',
+      home_goals: null,
+      away_goals: null,
+      markets: [
+        {
+          key: 'totals|over|2.5',
+          market_group: 'totals',
+          market_label: 'Over/Under 2.5',
+          selection: 'over',
+          line: 2.5,
+          source: 'pinnacle',
+          sources: ['pinnacle'],
+          kickoff_utc: '2026-06-15T15:30:00Z',
+          odd_open: 2.0,
+          odd_current: 1.78,
+          observations: [],
+          drops: [
+            {source: 'pinnacle', timestamp: '2026-06-15T09:00:00Z', odd_open: 2.0, odd_current: 1.78, reported_drop_pct: 11.0, is_live: false}
+          ]
+        }
+      ]
+    },
+    {
+      match_id: 'g-outside-13h',
+      home_team: 'Real Madrid',
+      away_team: 'Barcelona',
+      competition: 'La Liga',
+      kickoff_utc: '2026-06-16T01:00:00Z',
+      markets: [
+        {
+          key: 'totals|over|2.5',
+          market_group: 'totals',
+          market_label: 'Over/Under 2.5',
+          selection: 'over',
+          line: 2.5,
+          source: 'pinnacle',
+          sources: ['pinnacle'],
+          kickoff_utc: '2026-06-16T01:00:00Z',
+          odd_open: 2.0,
+          odd_current: 1.7,
+          observations: [],
+          drops: [{source: 'pinnacle', timestamp: '2026-06-15T10:00:00Z', odd_open: 2.0, odd_current: 1.7, is_live: false}]
+        }
+      ]
+    },
+    {
+      match_id: 'g-started',
+      home_team: 'Ajax',
+      away_team: 'PSV',
+      competition: 'Eredivisie',
+      kickoff_utc: '2026-06-15T11:30:00Z',
+      markets: [
+        {
+          key: 'totals|over|2.5',
+          market_group: 'totals',
+          market_label: 'Over/Under 2.5',
+          selection: 'over',
+          line: 2.5,
+          source: 'pinnacle',
+          sources: ['pinnacle'],
+          kickoff_utc: '2026-06-15T11:30:00Z',
+          odd_open: 2.0,
+          odd_current: 1.7,
+          observations: [],
+          drops: [{source: 'pinnacle', timestamp: '2026-06-15T05:00:00Z', odd_open: 2.0, odd_current: 1.7, is_live: false}]
+        }
+      ]
+    },
+    {
+      match_id: 'g-future-no-signal',
+      home_team: 'Lille',
+      away_team: 'Lyon',
+      competition: 'Ligue 1',
+      kickoff_utc: '2026-06-15T18:00:00Z',
+      markets: [
+        {
+          key: 'totals|over|2.5',
+          market_group: 'totals',
+          market_label: 'Over/Under 2.5',
+          selection: 'over',
+          line: 2.5,
+          source: 'pinnacle',
+          sources: ['pinnacle'],
+          kickoff_utc: '2026-06-15T18:00:00Z',
+          odd_open: 2.0,
+          odd_current: 1.96,
+          observations: [],
+          drops: [{source: 'pinnacle', timestamp: '2026-06-15T10:00:00Z', odd_open: 2.0, odd_current: 1.96, reported_drop_pct: 2.0, is_live: false}]
+        }
+      ]
+    },
+    {
+      match_id: 'g-no-timestamp',
+      home_team: 'Celtic',
+      away_team: 'Rangers',
+      competition: 'Premiership',
+      kickoff_utc: '2026-06-15T19:00:00Z',
+      markets: [
+        {
+          key: 'totals|over|2.5',
+          market_group: 'totals',
+          market_label: 'Over/Under 2.5',
+          selection: 'over',
+          line: 2.5,
+          source: 'pinnacle',
+          sources: ['pinnacle'],
+          kickoff_utc: '2026-06-15T19:00:00Z',
+          odd_open: 2.0,
+          odd_current: 1.7,
+          observations: [],
+          drops: [{source: 'pinnacle', timestamp: null, odd_open: 2.0, odd_current: 1.7, is_live: false}]
+        }
+      ]
+    },
+    {
+      match_id: 'g-bad-timestamp',
+      home_team: 'Inter',
+      away_team: 'Milan',
+      competition: 'Serie A',
+      kickoff_utc: '2026-06-15T20:00:00Z',
+      markets: [
+        {
+          key: 'totals|over|2.5',
+          market_group: 'totals',
+          market_label: 'Over/Under 2.5',
+          selection: 'over',
+          line: 2.5,
+          source: 'pinnacle',
+          sources: ['pinnacle'],
+          kickoff_utc: '2026-06-15T20:00:00Z',
+          odd_open: 2.0,
+          odd_current: 1.7,
+          observations: [],
+          drops: [{source: 'pinnacle', timestamp: 'data-invalida', odd_open: 2.0, odd_current: 1.7, is_live: false}]
+        }
+      ]
+    }
+  ];
+
+  var res = core.upcomingSignals12h(games, {minDropPct: 8, minOdds: 1.5, maxOdds: 3.5}, {nowMs: nowMs, windowHours: 12});
+  assert.equal(res.games_in_12h, 5);
+  assert.equal(res.games_with_signals, 2);
+  assert.equal(res.pending_signals_count, 2);
+  assert.equal(res.groups[0].match_id, 'g-earlier-1');
+  assert.equal(res.groups[1].match_id, 'g-later-1');
+  assert.equal(res.groups[1].signals.length, 1);
+  assert.ok(res.signals.every(function (row) { return row.status_label === 'PRÉ-JOGO / PENDENTE' && row.state === 'PENDING'; }));
+});
+
+test('upcomingSignals12h respeita filtros de fonte/mercado/odds/queda, viragem de mês e não altera evaluate_signals', function () {
+  var core = (typeof BacktestCore !== 'undefined') ? BacktestCore : require('../docs/backtest-core.js');
+  var nowMs = Date.parse('2026-05-31T23:30:00Z');
+  var game = {
+    match_id: 'g-month-rollover',
+    home_team: 'Boavista',
+    away_team: 'Vitória SC',
+    competition: 'Liga Portugal',
+    kickoff_utc: '2026-06-01T01:00:00Z',
+    home_goals: 2,
+    away_goals: 1,
+    markets: [
+      {
+        key: 'totals|over|2.5',
+        market_group: 'totals',
+        market_label: 'Over/Under 2.5',
+        selection: 'over',
+        line: 2.5,
+        source: 'pinnapi',
+        sources: ['pinnapi'],
+        kickoff_utc: '2026-06-01T01:00:00Z',
+        odd_open: 2.0,
+        odd_current: 1.75,
+        observations: [],
+        drops: [{source: 'pinnapi', timestamp: '2026-05-31T18:00:00Z', odd_open: 2.0, odd_current: 1.75, reported_drop_pct: 12.5, is_live: false}]
+      }
+    ]
+  };
+
+  var onlyPinnacle = core.upcomingSignals12h([game], {source: 'pinnacle', minDropPct: 8}, {nowMs: nowMs, windowHours: 12});
+  assert.equal(onlyPinnacle.games_with_signals, 0);
+
+  var onlyCorners = core.upcomingSignals12h([game], {source: 'pinnapi', marketTypes: ['corners'], minDropPct: 8}, {nowMs: nowMs, windowHours: 12});
+  assert.equal(onlyCorners.games_with_signals, 0);
+
+  var highDrop = core.upcomingSignals12h([game], {source: 'pinnapi', minDropPct: 20}, {nowMs: nowMs, windowHours: 12});
+  assert.equal(highDrop.games_with_signals, 0);
+
+  var outOfOdds = core.upcomingSignals12h([game], {source: 'pinnapi', marketTypes: ['totals'], minDropPct: 8, minOdds: 1.8, maxOdds: 2.5}, {nowMs: nowMs, windowHours: 12});
+  assert.equal(outOfOdds.games_with_signals, 0);
+
+  var matched = core.upcomingSignals12h([game], {source: 'pinnapi', marketTypes: ['totals'], minDropPct: 8, minOdds: 1.5, maxOdds: 2.0}, {nowMs: nowMs, windowHours: 12});
+  assert.equal(matched.games_with_signals, 1);
+  assert.equal(matched.pending_signals_count, 1);
+
+  var hist = core.evaluate_signals([game], {source: 'pinnapi', marketTypes: ['totals'], minDropPct: 8, minOdds: 1.5, maxOdds: 2.0});
+  assert.equal(hist.signals.length, 1);
+  assert.equal(hist.signals[0].state, 'WIN');
+});
