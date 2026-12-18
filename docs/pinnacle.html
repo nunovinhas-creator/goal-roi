@@ -121,6 +121,23 @@
   .legend dd b { color: var(--ink); }
   .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
   h3.sub2 { margin: 20px 0 8px; font-size: 1rem; }
+  .bt-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .bt-field { display: grid; gap: 5px; min-width: 0; }
+  .bt-field label, .bt-field legend { color: var(--mut); font-size: .76rem; font-weight: 700; }
+  .bt-field input, .bt-field select { width: 100%; min-width: 0; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 9px; padding: 7px 9px; }
+  .bt-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .bt-actions button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 9px; padding: 8px 13px; font-weight: 650; }
+  .bt-actions button.primary { background: var(--mark); color: #101729; border-color: var(--mark); }
+  .bt-markets { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 14px; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; }
+  .bt-markets label { display: flex; align-items: center; gap: 6px; color: var(--ink); font-size: .84rem; }
+  .bt-sims { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .bt-sim { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+  .bt-sim h3 { margin-bottom: 8px; }
+  .bt-sim dl { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; margin: 0; font-size: .84rem; }
+  .bt-sim dt { color: var(--mut); } .bt-sim dd { margin: 0; font-weight: 650; text-align: right; }
+  .bt-table { min-width: 1120px; }
+  .bt-status { color: var(--mut); font-size: .84rem; margin: 8px 2px; }
+  .bt-warn { padding: 10px 12px; border: 1px solid var(--wait); border-radius: 12px; color: var(--ink); background: var(--wait-bg, var(--card)); }
   /* modo escuro: texto escuro sobre os fundos claros de destaque */
   :root[data-theme="dark"] .tabs button[aria-pressed="true"], :root[data-theme="dark"] .frow button[aria-pressed="true"],
   :root[data-theme="dark"] nav.tabsbar a.on, :root[data-theme="dark"] .badge, :root[data-theme="dark"] .dp.l4 { color: #101729; }
@@ -134,6 +151,11 @@
     .frow button { flex: none; padding: 4px 10px; }
     .frow input { min-width: 150px; }
     .games { grid-template-columns: 1fr; }
+    .bt-controls { grid-template-columns: 1fr 1fr; }
+    .bt-field:last-child { grid-column: 1 / -1; }
+    .bt-markets { grid-column: 1 / -1; }
+    .bt-sim { padding: 11px; }
+    .bt-table { min-width: 1000px; font-size: .76rem; }
   }
 </style>
 </head>
@@ -153,6 +175,7 @@
   <a href="#passados" data-v="passados">Jogos começados<span class="n" id="n-passados">·</span></a>
   <a href="#pensador" data-v="pensador">Pensador<span class="n" id="n-pensador">·</span></a>
   <a href="#testes" data-v="testes">Regras e testes</a>
+  <a href="#backtest" data-v="backtest">Backtest</a>
   <a href="#jogos" data-v="jogos">Jogos analisados</a>
   <a href="#equipas" data-v="equipas">Golos por equipa<span class="n" id="n-equipas">·</span></a>
   <a href="#liquidacao" data-v="liquidacao">Liquidação<span class="n" id="n-liquidacao">·</span></a>
@@ -278,6 +301,57 @@
   </section>
 </div>
 
+<!-- 3a. BACKTEST -->
+<div class="view" id="v-backtest" hidden>
+  <section>
+    <h2>Testes / Backtest</h2>
+    <p class="sub">Pré-jogo: entrada seis horas antes do início, usando o snapshot mais recente até ao corte (máximo 120 minutos de idade). Ao vivo: usa a primeira queda elegível com hora depois do pontapé de saída e antes da disponibilidade do resultado; handicaps ao vivo exigem o marcador no instante do sinal. Resumos sem timestamp entram na auditoria, nunca como sinais reconstruídos.</p>
+    <div class="filters" id="bt-filters">
+      <div class="bt-controls">
+        <div class="bt-field"><label for="bt-source">Fonte do sinal</label>
+          <select id="bt-source"><option value="both">Ambos</option><option value="pinnacle">Mercados principais</option><option value="pinnapi">Feed pinnapi</option></select></div>
+        <div class="bt-field"><label for="bt-live">Estado do jogo</label>
+          <select id="bt-live"><option value="pre">Apenas pré-jogo</option><option value="live">Inclui ao vivo</option></select></div>
+        <div class="bt-field"><label for="bt-drop">Queda mínima</label>
+          <select id="bt-drop"><option value="0">0 %</option><option value="5">5 %</option><option value="8" selected>8 %</option><option value="10">10 %</option><option value="12">12 %</option><option value="15">15 %</option><option value="20">20 %</option><option value="custom">Personalizada</option></select>
+          <input id="bt-drop-custom" type="number" min="0" max="100" step="0.1" value="8" aria-label="Queda mínima personalizada" hidden></div>
+        <div class="bt-field"><label for="bt-consensus-goals">Consenso — linhas de golos</label><input id="bt-consensus-goals" type="number" min="1" step="1" value="1"></div>
+        <div class="bt-field"><label for="bt-consensus-handicaps">Consenso — handicaps</label><input id="bt-consensus-handicaps" type="number" min="1" step="1" value="1"></div>
+        <div class="bt-field"><label for="bt-odd-min">Odd mínima</label><input id="bt-odd-min" type="number" min="1.01" step="0.01" value="1.50"></div>
+        <div class="bt-field"><label for="bt-odd-max">Odd máxima</label><input id="bt-odd-max" type="number" min="1.02" step="0.01" value="3.50"></div>
+        <div class="bt-field"><label for="bt-kelly-prob">Kelly — probabilidade mínima</label><input id="bt-kelly-prob" type="number" min="0.01" max="1" step="0.01" value="0.52"></div>
+        <div class="bt-field"><label for="bt-kelly-samples">Kelly — amostra mínima anterior</label><input id="bt-kelly-samples" type="number" min="1" step="1" value="20"></div>
+        <fieldset class="bt-markets"><legend class="muted">Tipos de mercado</legend>
+          <label><input type="checkbox" name="bt-market" value="1x2" checked> 1X2 / Match Odds</label>
+          <label><input type="checkbox" name="bt-market" value="handicaps" checked> Handicaps</label>
+          <label><input type="checkbox" name="bt-market" value="totals" checked> Over/Under golos</label>
+          <label><input type="checkbox" name="bt-market" value="corners" checked> Cantos</label>
+          <label><input type="checkbox" name="bt-market" value="cards" checked> Cartões</label>
+        </fieldset>
+      </div>
+      <div class="bt-actions"><button type="button" class="primary" id="bt-run">Executar backtest</button><button type="button" id="bt-reset">Repor filtros</button>
+        <span class="muted">Stake Kelly: 0,25 Kelly; máximo <input id="bt-kelly-max" type="number" min="0.01" step="0.1" value="5" aria-label="Stake Kelly máxima" style="width:76px"> u.</span></div>
+    </div>
+    <p id="bt-status" class="bt-status" role="status" aria-live="polite">A carregar as fontes de histórico…</p>
+    <div id="bt-limitation" class="bt-warn" hidden></div>
+    <div class="kpis" id="bt-kpis"></div>
+    <h3 class="sub2">Universo observado</h3><div class="kpis" id="bt-universe"></div>
+    <h3 class="sub2">Simulações financeiras</h3>
+    <p class="sub">ROI = lucro líquido / stake total colocada (inclui apostas pendentes no capital exposto); Yield = lucro líquido / stake das apostas resolvidas. Resultados pendentes não são derrotas nem contribuem para o lucro.</p>
+    <div class="bt-sims" id="bt-simulations"></div>
+    <details><summary>Auditoria de quedas e cronologia</summary><p class="sub" id="bt-audit-summary"></p><ul id="bt-audit-list"></ul></details>
+    <h3 class="sub2">Sinais e liquidações</h3>
+    <div class="filters">
+      <div class="bt-controls">
+        <div class="bt-field"><label for="bt-search">Filtrar jogo, liga ou mercado</label><input id="bt-search" type="search" placeholder="Pesquisar"></div>
+        <div class="bt-field"><label for="bt-sort">Ordenar resultados</label><select id="bt-sort"><option value="date-asc">Data (mais antiga primeiro)</option><option value="date-desc">Data (mais recente primeiro)</option><option value="drop-desc">Maior queda real</option><option value="odds-asc">Odd actual (crescente)</option><option value="result">Estado da aposta</option></select></div>
+      </div>
+    </div>
+    <p id="bt-count" class="countline"></p>
+    <div class="panel"><table class="bt-table"><thead><tr><th>Data / entrada</th><th>Competição</th><th>Jogo</th><th>Fonte</th><th>Sinal</th><th>Mercado</th><th>Odd inicial</th><th>Odd actual</th><th>Queda reportada</th><th>Variação real</th><th>Resultado final</th><th>Estado</th><th>Resultado (u)</th></tr></thead><tbody id="bt-rows"></tbody></table></div>
+  </section>
+</div>
+
 <!-- 4. JOGOS ANALISADOS -->
 <div class="view" id="v-jogos" hidden>
   <section>
@@ -356,10 +430,12 @@
   <details id="errbox" hidden><summary>Avisos da recolha</summary><ul id="errors"></ul></details>
 </div>
 
+<script src="backtest-core.js"></script>
 <script>
 (function () {
   var SRC = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/pinnacle-dados/pinnacle.json';
   var LIVE = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/pinnapi-dados/pinnapi.json';
+  var DATA_BASE = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/main/data/';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
   var pct = function (x, d) { return x == null ? '—' : (x * 100).toFixed(d == null ? 1 : d).replace('.', ',') + ' %'; };
   var spct = function (x) { return x == null ? '—' : (x >= 0 ? '+' : '') + pct(x); };
@@ -585,7 +661,7 @@
 
   // ---------------------------------------------------------------- separadores
   function show(v) {
-    var ok = ['proximos', 'passados', 'pensador', 'testes', 'jogos', 'oeye', 'equipas', 'liquidacao', 'estado'];
+    var ok = ['proximos', 'passados', 'pensador', 'testes', 'backtest', 'jogos', 'oeye', 'equipas', 'liquidacao', 'estado'];
     if (ok.indexOf(v) < 0) v = 'proximos';
     ok.forEach(function (k) { document.getElementById('v-' + k).hidden = k !== v; });
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-v') === v); });
@@ -953,6 +1029,185 @@
   }).catch(function () {
     statusParts.hist = '<span>Histórico ainda sem dados.</span>'; status();
   });
+
+  // ---------------------------------------------------------------- testes / backtest
+  var btLoaded = null, btNormalized = null, btResult = null;
+  var btDefaults = {source: 'both', live: false, drop: 8, goals: 1, handicaps: 1, oddMin: 1.5, oddMax: 3.5, kellyMax: 5,
+    markets: ['1x2', 'handicaps', 'totals', 'corners', 'cards']};
+  function btParams() {
+    var minDrop = document.getElementById('bt-drop').value === 'custom'
+      ? Number(document.getElementById('bt-drop-custom').value) : Number(document.getElementById('bt-drop').value);
+    return {
+      source: document.getElementById('bt-source').value,
+      includeLive: document.getElementById('bt-live').value === 'live',
+      minDropPct: minDrop,
+      minOdds: Number(document.getElementById('bt-odd-min').value),
+      maxOdds: Number(document.getElementById('bt-odd-max').value),
+      consensusGoals: Number(document.getElementById('bt-consensus-goals').value),
+      consensusHandicaps: Number(document.getElementById('bt-consensus-handicaps').value),
+      maxStake: Number(document.getElementById('bt-kelly-max').value),
+      kellyMinProbability: Number(document.getElementById('bt-kelly-prob').value),
+      kellyMinSamples: Number(document.getElementById('bt-kelly-samples').value),
+      marketTypes: Array.prototype.map.call(document.querySelectorAll('input[name="bt-market"]:checked'), function (el) { return el.value; })
+    };
+  }
+  function btFmt(value, digits) { return value == null || !Number.isFinite(Number(value)) ? '—' : Number(value).toFixed(digits == null ? 2 : digits).replace('.', ','); }
+  function btPct(value) { return value == null ? '—' : spct(value); }
+  function btOutcomeLabel(state) {
+    return {WIN: 'WIN', LOSS: 'LOSS', HALF_WIN: 'HALF WIN', HALF_LOSS: 'HALF LOSS', PUSH: 'PUSH', VOID: 'VOID', PENDING: 'PENDENTE'}[state] || state;
+  }
+  function btSimHtml(title, stats, details) {
+    var labels = [
+      ['Sinais', stats.n_signals], ['Apostas colocadas', stats.bets], ['Resolvidas', stats.resolved], ['Sem stake', stats.skipped], ['Hit Rate', pct(stats.hit_rate, 1)],
+      ['ROI (stake total)', btPct(stats.roi)],
+      ['Lucro / prejuízo', (stats.profit_units >= 0 ? '+' : '') + btFmt(stats.profit_units) + ' u'],
+      ['Stake total', btFmt(stats.stake_units) + ' u'], ['Yield (stake resolvida)', btPct(stats.yield)],
+      ['Pushes / voids', (stats.pushes || 0) + ' / ' + (stats.voids || 0)],
+      ['Meias vitórias / derrotas', (stats.half_wins || 0) + ' / ' + (stats.half_losses || 0)],
+      ['Max Drawdown', btFmt(stats.max_drawdown) + ' u'], ['Maior sequência de perdas', stats.max_losing_streak]
+    ];
+    if (details) labels.push(['Bankroll final', btFmt(stats.bankroll_final) + ' u']);
+    return '<article class="bt-sim"><h3>' + esc(title) + '</h3><dl>' + labels.map(function (row) {
+      return '<dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd>';
+    }).join('') + '</dl>' + (details ? '<p class="sub" style="margin:10px 0 0">' + esc(details) + '</p>' : '') + '</article>';
+  }
+  function btRenderRows() {
+    if (!btResult) return;
+    var query = document.getElementById('bt-search').value.toLowerCase();
+    var sort = document.getElementById('bt-sort').value;
+    var rows = btResult.signals.filter(function (row) {
+      return !query || [row.home_team, row.away_team, row.competition, row.market_label, row.source].join(' ').toLowerCase().indexOf(query) >= 0;
+    });
+    rows.sort(function (a, b) {
+      if (sort === 'date-desc') return Date.parse(b.kickoff_utc) - Date.parse(a.kickoff_utc);
+      if (sort === 'drop-desc') return b.real_delta_pct - a.real_delta_pct;
+      if (sort === 'odds-asc') return a.odd_current - b.odd_current;
+      if (sort === 'result') return a.state.localeCompare(b.state);
+      return Date.parse(a.kickoff_utc) - Date.parse(b.kickoff_utc);
+    });
+    document.getElementById('bt-count').textContent = rows.length + ' sinais nesta vista · ' + btResult.signals.length + ' elegíveis no resultado';
+    document.getElementById('bt-rows').innerHTML = rows.map(function (row) {
+      var opening = row.opening_timestamp ? when(row.opening_timestamp) : 'instante não publicado';
+      var currentTime = row.odd_current_timestamp ? when(row.odd_current_timestamp) : 'instante não publicado';
+      var finalScore = row.home_goals == null || row.away_goals == null ? '—' : row.home_goals + '–' + row.away_goals;
+      var units = row.profit_units == null ? '—' : (row.profit_units > 0 ? '+' : '') + btFmt(row.profit_units);
+      var signalLabel = typeof row.selection === 'object'
+        ? (row.selection.team === 'home' ? 'Casa ' : 'Fora ') + row.selection.side
+        : row.selection;
+      if (row.line != null) signalLabel += ' ' + line(row.line);
+      return '<tr><td title="Entrada observada: ' + esc(currentTime) + '">' + when(row.kickoff_utc) + '<br><span class="muted">' + esc(currentTime) + '</span></td>' +
+        '<td>' + esc(row.competition || '—') + '</td><td><b>' + esc(row.home_team) + '</b> – <b>' + esc(row.away_team) + '</b></td>' +
+        '<td>' + esc(row.source) + (row.is_live ? ' · ao vivo' : '') + '</td><td>' + esc(signalLabel) + '</td>' +
+        '<td>' + esc(row.market_label) + '</td><td title="' + esc(opening) + '">' + btFmt(row.odd_open) + '</td><td title="' + esc(currentTime) + '">' + btFmt(row.odd_current) + '</td>' +
+        '<td>' + (row.reported_drop_pct == null ? '—' : btFmt(row.reported_drop_pct) + ' %') + '</td><td class="' + cls(row.real_delta_pct) + '">' + (row.real_delta_pct > 0 ? '+' : '') + btFmt(row.real_delta_pct) + ' %</td>' +
+        '<td>' + finalScore + '</td><td>' + esc(btOutcomeLabel(row.state)) + '</td><td class="' + cls(row.profit_units) + '">' + units + '</td></tr>';
+    }).join('') || '<tr><td colspan="13" class="empty">Sem sinais com timestamp de entrada verificável e estes filtros. Os resumos sem timestamp estão contabilizados na auditoria, não são apostas reconstruídas.</td></tr>';
+  }
+  function btRun() {
+    if (!btNormalized) {
+      document.getElementById('bt-status').textContent = 'Ainda não existem dados carregados para executar o backtest.';
+      return;
+    }
+    try {
+      btResult = BacktestCore.evaluate_signals(btNormalized.games, btParams());
+    } catch (error) {
+      document.getElementById('bt-status').textContent = 'Parâmetros inválidos: ' + error.message;
+      document.getElementById('bt-status').setAttribute('role', 'alert');
+      return;
+    }
+    document.getElementById('bt-status').setAttribute('role', 'status');
+    var u = btResult.universe, flat = btResult.flat_stake, kelly = btResult.fractional_kelly;
+    document.getElementById('bt-kpis').innerHTML =
+      kpi('Jogos avaliáveis na entrada', u.games_assessable_at_entry, u.audit_only_games + ' sem cronologia verificável') +
+      kpi('Sinais disparados', u.signals_triggered, u.signals_pending + ' pendentes') +
+      kpi('Hit Rate · flat', pct(flat.hit_rate, 1), flat.resolved + ' resolvidos') +
+      kpi('ROI · flat', btPct(flat.roi), btFmt(flat.stake_units) + ' u de stake colocada') +
+      kpi('P&L · flat', (flat.profit_units >= 0 ? '+' : '') + btFmt(flat.profit_units) + ' u', 'uma unidade por sinal') +
+      kpi('Max Drawdown · flat', btFmt(flat.max_drawdown) + ' u', 'perdas em sequência: ' + flat.max_losing_streak);
+    document.getElementById('bt-universe').innerHTML =
+      kpi('Jogos presentes nos feeds', u.games_total, 'universo publicado, não todos os jogos') +
+      kpi('Com odds utilizáveis', u.games_with_usable_odds, 'abertura e odd actual > 1') +
+      kpi('Sem sinal elegível', u.games_without_eligible_signal, u.games_assessable_at_entry + ' avaliáveis no corte') +
+      kpi('Jogos com sinal resolvido', u.games_with_resolved_signal, u.games_without_result + ' com sinal sem resultado') +
+      kpi('Sinais resolvidos', u.signals_resolved, u.signals_pending + ' ainda em curso/sem resultado');
+    document.getElementById('bt-simulations').innerHTML =
+      btSimHtml('Flat Stake · 1 unidade por sinal', flat, 'ROI usa a stake total colocada; Yield usa a stake das apostas resolvidas.') +
+      btSimHtml('Fractional Kelly · 0,25 Kelly', kelly, 'p = (vitórias passadas + 1) / (sinais resolvidos passados + 2). A Kelly cheia maximiza a média de log(1 + f × retorno) apenas com resultados cuja hora de disponibilidade é anterior à decisão. Stake = bankroll × Kelly × 0,25, limitada ao máximo definido; os limites de amostra e probabilidade são configuráveis acima.');
+    var audit = btResult.audit.counts, normalization = btNormalized.audit;
+    var auditItems = Object.keys(audit).sort().map(function (key) {
+      return '<li><b>' + esc(key.replace(/_/g, ' ')) + ':</b> ' + audit[key] + '</li>';
+    }).join('');
+    var unmatched = normalization.unreconciled_result_samples || [];
+    var unmatchedHtml = normalization.unreconciled_results
+      ? '<li><b>Resultados não reconciliados (' + normalization.unreconciled_results + '; a mostrar até 10):</b><ul>' +
+        unmatched.slice(0, 10).map(function (row) {
+          return '<li>' + esc([row.home_team, row.away_team].filter(Boolean).join(' – ') || row.match_id || 'Jogo sem identificação') +
+            ' · ' + esc(row.competition || 'competição desconhecida') + ' · ' + esc(row.kickoff_utc || 'hora desconhecida') + '</li>';
+        }).join('') + '</ul></li>'
+      : '';
+    document.getElementById('bt-audit-summary').textContent =
+      'Pré-jogo: entrada fixada em 6 h antes do início; último snapshot no máximo 120 minutos antes do corte. Ao vivo: primeira observação elegível posterior ao início e anterior à hora em que o resultado ficou disponível; sem timestamp do resultado a entrada ao vivo é excluída. Handicap ao vivo usa apenas golos marcados após o score capturado na entrada. Queda real = (odd actual / odd inicial − 1) × 100; valores negativos indicam queda. Fontes Pinnacle/pinnapi duplicadas por mercado são reduzidas a um único sinal. ' +
+      'Registos de OddsPapi e pinnapi agregados sem timestamps não podem provar que a odd estava disponível no corte; estão excluídos dos sinais.';
+    document.getElementById('bt-audit-list').innerHTML = auditItems + unmatchedHtml
+      || '<li>Sem inconsistências de odds ou resultados não reconciliados.</li>';
+    var sourceLabel = btNormalized.games.length + ' jogos normalizados; ' + normalization.duplicate_records + ' registos fundidos entre feeds; ' +
+      normalization.unreconciled_results + ' resultados sem correspondência estrita (equipas, competição e hora).';
+    document.getElementById('bt-status').textContent = sourceLabel + ' Universo limitado às selecções publicadas nos feeds Pinnacle e pinnapi.';
+    document.getElementById('bt-limitation').hidden = !(audit.missing_timestamp || audit.insufficient_opening_history || normalization.unreconciled_results);
+    document.getElementById('bt-limitation').textContent =
+      'Limitação estatística: as fichas agregadas do histórico têm odds de abertura/fecho e campos 6 h/2 h, mas não publicam o timestamp individual de cada preço. Estes registos não são convertidos em entradas. Resultados sem jogo compatível aparecem na auditoria e não são atribuídos. Pré-jogo, só snapshots de qualquer feed com timestamp e preço anterior ao corte podem gerar apostas; ao vivo exige uma observação posterior ao início e anterior à disponibilidade do resultado. Resultados de cantos/cartões ficam pendentes se a estatística final não estiver na fonte.';
+    btRenderRows();
+  }
+  function btLoad() {
+    if (btLoaded) return btLoaded;
+    var getJson = function (url) {
+      return fetch(url, {cache: 'no-store'}).then(function (response) {
+        if (!response.ok) throw new Error(url + ' (' + response.status + ')');
+        return response.json();
+      });
+    };
+    btLoaded = Promise.all([
+      getJson(SRC), getJson(LIVE),
+      fetch(DATA_BASE + 'ledger/team_aliases.csv', {cache: 'no-store'}).then(function (response) {
+        if (!response.ok) throw new Error('team_aliases.csv (' + response.status + ')');
+        return response.text();
+      }),
+      getJson(DATA_BASE + 'results_bsd.json'), getJson(DATA_BASE + 'results_hl.json')
+    ]).then(function (data) {
+      btNormalized = BacktestCore.normalize_feeds({pinnacle: data[0], pinnapi: data[1]}, data[2], [data[3], data[4]]);
+      document.getElementById('bt-status').textContent = 'Feeds Pinnacle, pinnapi, aliases e resultados carregados; executar para aplicar os filtros.';
+      btRun();
+      return btNormalized;
+    }).catch(function (error) {
+      document.getElementById('bt-status').textContent = 'Erro ao carregar dados do backtest: ' + error.message + '. Verifique os caminhos relativos e a disponibilidade dos feeds.';
+      document.getElementById('bt-status').setAttribute('role', 'alert');
+      return null;
+    });
+    return btLoaded;
+  }
+  document.getElementById('bt-drop').addEventListener('change', function (event) {
+    document.getElementById('bt-drop-custom').hidden = event.target.value !== 'custom';
+  });
+  document.getElementById('bt-run').addEventListener('click', btRun);
+  document.getElementById('bt-reset').addEventListener('click', function () {
+    document.getElementById('bt-source').value = btDefaults.source;
+    document.getElementById('bt-live').value = btDefaults.live ? 'live' : 'pre';
+    document.getElementById('bt-drop').value = String(btDefaults.drop);
+    document.getElementById('bt-drop-custom').value = String(btDefaults.drop);
+    document.getElementById('bt-drop-custom').hidden = true;
+    document.getElementById('bt-consensus-goals').value = String(btDefaults.goals);
+    document.getElementById('bt-consensus-handicaps').value = String(btDefaults.handicaps);
+    document.getElementById('bt-odd-min').value = String(btDefaults.oddMin);
+    document.getElementById('bt-odd-max').value = String(btDefaults.oddMax);
+    document.getElementById('bt-kelly-max').value = String(btDefaults.kellyMax);
+    document.getElementById('bt-kelly-prob').value = '0.52';
+    document.getElementById('bt-kelly-samples').value = '20';
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="bt-market"]'), function (el) { el.checked = btDefaults.markets.indexOf(el.value) >= 0; });
+    btRun();
+  });
+  document.getElementById('bt-search').addEventListener('input', btRenderRows);
+  document.getElementById('bt-sort').addEventListener('change', btRenderRows);
+  btLoad();
 })();
 </script>
 </body>

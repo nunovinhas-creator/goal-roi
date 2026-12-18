@@ -59,5 +59,40 @@ reader ──► messages.jsonl ──► parser (sinal → aposta) ──► re
 | `pinnapi-dados`, `pinnacle-dados`, `carteiras-dados` | um único commit por publicação, substituído com `--force-with-lease` ([ADR 0002](adr/0002-data-branches-orphan-lease.md)); protegidos contra apagamento |
 | cache do Actions `brain-memory-*` | memória do cérebro entre recolhas ([ADR 0007](adr/0007-brain-memory.md)) |
 
+### Backtest Pinnacle (`docs/pinnacle.html`)
+
+O separador **Backtest** usa o motor independente `docs/backtest-core.js`. Normaliza os feeds publicados nas branches
+`pinnacle-dados` e `pinnapi-dados`, os aliases de `data/ledger/team_aliases.csv` e os resultados BSD/Highlightly.
+Identidade de jogo exige equipas, competição e início compatíveis (até 15 minutos); IDs iguais só são aceites quando
+os dados de equipa/competição/hora disponíveis não entram em conflito. Casos que não passam esta regra não são
+fundidos.
+
+- **Cronologia:** pré-jogo entra seis horas antes do início, pelo snapshot timestampado mais recente até ao corte,
+  com idade máxima de 120 minutos. Snapshots posteriores ou antigos ficam na auditoria, não geram entradas.
+  Ao vivo usa a primeira queda elegível timestampada depois do início e antes de o resultado ficar disponível;
+  sem hora verificável do resultado, a entrada ao vivo é excluída. Handicap ao vivo requer o marcador no instante
+  do sinal e liquida apenas a diferença posterior. Resumos agregados sem timestamps não podem provar uma entrada.
+- **Mercados/liquidação:** 1X2, totais, handicaps asiáticos, cantos e cartões. Linhas de quarto dividem a stake em
+  duas linhas adjacentes; resultados sem score/estatística ficam pendentes. Push e void não são derrotas.
+- **Métricas:** P&L aplica retorno de odds decimais: vitória `stake × (odd − 1)`, derrota `−stake`, meia vitória/
+  derrota `±0,5` do respetivo retorno/perda e push/void `0`. ROI usa lucro líquido sobre toda a stake colocada
+  (incluindo exposição pendente); Yield usa a stake das apostas resolvidas. Kelly fracionada usa apenas resultados
+  cuja disponibilidade é anterior à decisão e é limitada pela probabilidade/amostra mínima e stake máxima configuradas.
+- **Universo:** são contados os jogos presentes nos feeds consultados, não todos os jogos disputados. Um jogo sem
+  snapshot suficiente é separado de um jogo avaliado sem sinal; ausência de resultado permanece pendente.
+
+Os cinco exemplos do pedido estão preservados em `tests/fixtures/backtest-pinnapi-samples.json`, com os registos
+publicados na branch `pinnapi-dados` no commit `9446446e359eca6180b75a41d1b2363eaef4f063`. Nos resultados locais,
+CSKA Sofia–Thun (4–1) e Crvena Zvezda–Trabzonspor (2–1) têm resultado reconciliado; não foi encontrado resultado
+para Braga–Egnatia, Inter Escaldes–AGF ou Jablonec–Iberia 1999. Nenhum dos cinco snapshots passa a política
+pré-jogo de seis horas/idade máxima: um é posterior ao corte e quatro são demasiado antigos. Por isso, esses
+exemplos validam a reconciliação e a auditoria, não uma rentabilidade histórica.
+
+Executar os testes do motor com `node --test tests/backtest-core.test.cjs`. Para abrir a página no checkout,
+servir a raiz do repositório, por exemplo com `python -m http.server 8000`, e visitar
+`http://localhost:8000/docs/pinnacle.html`; o motor é carregado relativamente à página e os dados em `main` usam
+os URLs públicos `raw.githubusercontent.com`, compatíveis com o site estático. A página continua a usar o processo
+normal de publicação do dashboard em GitHub Pages.
+
 Princípios transversais: **regras fixas e auditáveis**, **falhar fechado** (na dúvida, não certificar, não avisar,
 não liquidar) e **nunca reescrever o passado** (registos só acrescentam) — [ADR 0001](adr/0001-fixed-rules-fail-closed.md).
