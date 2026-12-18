@@ -3,13 +3,13 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-18T09:54:26.870332+00:00",
- "messages": 17435,
+ "generated_at_utc": "2026-12-18T10:02:30.702234+00:00",
+ "messages": 17436,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
   "BETFAIR": 4762,
-  "STAKE_LOAD": 3041,
+  "STAKE_LOAD": 3042,
   "OPEN_GAME": 1051,
   "TOTALS_FORM": 395,
   "WEAKENED_LINEUP": 77,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 24148,
+  "versions": 24149,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-18T09:54:26.661476+00:00",
+  "last_collected_at_utc": "2026-12-18T09:58:25.789592+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 651,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 19,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-18T09:54:26.661476+00:00",
+  "collector_last_run_utc": "2026-12-18T10:02:23.710997+00:00",
   "name_review": [
    {
     "bot": [
@@ -489,13 +489,13 @@
   "deleted_by_bot": 0,
   "ended_after_90": 22,
   "hl_vs_bsd_disagreements": 0,
-  "stake_original_seen": 2307,
+  "stake_original_seen": 2308,
   "stake_no_score_after_kickoff": 380,
-  "stake_sent_45_after_kickoff": 755,
+  "stake_sent_45_after_kickoff": 756,
   "goal_lists": 3379,
   "goal_lists_consistent": 1287
  },
- "unique_bets": 5730,
+ "unique_bets": 5731,
  "settled_bets": 4421,
  "unsettled_market": 994,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -2351,7 +2351,7 @@
    "note": "ok"
   },
   "STAKE_LOAD/live": {
-   "bets": 934,
+   "bets": 935,
    "settled": 474,
    "matches": 319,
    "wins": 234,
@@ -3896,7 +3896,7 @@
    "prob_above_cut": 0.1662
   },
   "STAKE_LOAD": {
-   "signals": 2394,
+   "signals": 2395,
    "with_result": 1365,
    "hits": 655,
    "misses": 669,
@@ -5415,7 +5415,7 @@
    },
    {
     "n": 2438,
-    "signals": 3441,
+    "signals": 3442,
     "hits": 1370,
     "misses": 1068,
     "hit_rate": 0.5527,
@@ -5519,8 +5519,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 6639,
-   "eligible": 5712,
+   "total": 6640,
+   "eligible": 5713,
    "excluded": 927,
    "reasons": {
     "no_valid_odds": 700,
@@ -7322,86 +7322,33 @@
      "bad_total": 39
     },
     {
-     "match_id": "persik-kediri-vs-java-united-fc-20261218",
-     "match": "Persik Kediri — Java United FC",
+     "match_id": "pss-sleman-vs-persijap-jepara-20261218",
+     "match": "PSS Sleman — Persijap Jepara",
      "league": "Indonesian Liga 1",
      "family": "Stake",
      "type": "STAKE_LOAD",
      "phase": "live",
      "when": "a decorrer",
      "kickoff_utc": "2026-12-18T08:30+00:00",
-     "date_utc": "2026-12-18T09:31:07+00:00",
+     "date_utc": "2026-12-18T09:56:48+00:00",
      "minute": null,
      "score_at_signal": [
       2,
-      0
+      1
      ],
-     "market": "3rd Team to Score",
-     "selection": "Persik Kediri",
-     "odds": 2.24,
-     "odds_last": 2.24,
+     "market": "Total Goals",
+     "selection": "Over 3.5",
+     "odds": 1.53,
+     "odds_last": 1.53,
      "max_mult": 1,
      "share": null,
      "share_last": null,
      "verdict": "misto",
      "conflict": false,
      "validated": false,
-     "odds_band": "odd 2,00 a 3,00",
-     "odds_band_n": 340,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 738,
      "good": [
-      {
-       "id": "Stake | Golos até ao sinal = 1 ou 2 & Hora (UTC) = manhã & Sinal anterior de outro tipo no mesmo jogo = não",
-       "conditions": [
-        [
-         "Golos até ao sinal",
-         "1 ou 2"
-        ],
-        [
-         "Hora (UTC)",
-         "manhã"
-        ],
-        [
-         "Sinal anterior de outro tipo no mesmo jogo",
-         "não"
-        ]
-       ],
-       "n": 9,
-       "games": 8,
-       "hits": 8,
-       "break_even": 0.5688,
-       "prob_above": 0.8933,
-       "roi": 0.5729,
-       "economics": {
-        "admitted": 4,
-        "results_confirmed": 2,
-        "wins": 2,
-        "losses": 0,
-        "voids": 0,
-        "imputed_losses": 1,
-        "pending": 1,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "positive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 4
-        },
-        "decision_days": 2,
-        "largest_day_share": 0.6667,
-        "se_day_clustered_odds_minus_2pct": 0.5379,
-        "mean_advertised_odds": 1.93,
-        "resolved_stake_units": 3,
-        "profit_advertised": 0.86,
-        "profit_odds_minus_2pct": 0.7828,
-        "roi_advertised": 0.2867,
-        "roi_odds_minus_2pct": 0.2609,
-        "confirmed_hit_rate": 1.0,
-        "expected_profit": null
-       },
-       "edge": 0.1363,
-       "status": "em observação",
-       "source": "gerador"
-      },
       {
        "id": "Stake | Hora (UTC) = manhã & Momento do aviso = mais de 45 min depois do início & Sinal anterior de outro tipo no mesmo jogo = não",
        "conditions": [
@@ -7507,106 +7454,167 @@
        "edge": 0.0916,
        "status": "em observação",
        "source": "gerador"
-      }
-     ],
-     "good_total": 4,
-     "bad": [
-      {
-       "id": "Stake | Momento do aviso = mais de 45 min depois do início",
-       "conditions": [
-        [
-         "Momento do aviso",
-         "mais de 45 min depois do início"
-        ]
-       ],
-       "n": 467,
-       "games": 307,
-       "hits": 213,
-       "break_even": 0.5126,
-       "prob_above": 0.0038,
-       "roi": -0.1275,
-       "economics": {
-        "admitted": 275,
-        "results_confirmed": 194,
-        "wins": 87,
-        "losses": 101,
-        "voids": 6,
-        "imputed_losses": 72,
-        "pending": 9,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 275
-        },
-        "decision_days": 29,
-        "largest_day_share": 0.1015,
-        "se_day_clustered_odds_minus_2pct": 0.0544,
-        "mean_advertised_odds": 2.0076,
-        "resolved_stake_units": 266,
-        "profit_advertised": -93.26,
-        "profit_odds_minus_2pct": -96.5648,
-        "roi_advertised": -0.3506,
-        "roi_odds_minus_2pct": -0.363,
-        "confirmed_hit_rate": 0.4628,
-        "expected_profit": null
-       },
-       "edge": -0.0752,
-       "status": "abandonada",
-       "source": "gerador"
       },
       {
-       "id": "Stake | Competição = liga & Momento do aviso = mais de 45 min depois do início",
+       "id": "Stake | Dia = dia de semana & Hora (UTC) = manhã & Momento do aviso = mais de 45 min depois do início",
        "conditions": [
         [
-         "Competição",
-         "liga"
+         "Dia",
+         "dia de semana"
+        ],
+        [
+         "Hora (UTC)",
+         "manhã"
         ],
         [
          "Momento do aviso",
          "mais de 45 min depois do início"
         ]
        ],
-       "n": 387,
-       "games": 251,
-       "hits": 177,
-       "break_even": 0.5082,
-       "prob_above": 0.006,
-       "roi": -0.1296,
+       "n": 18,
+       "games": 15,
+       "hits": 13,
+       "break_even": 0.5634,
+       "prob_above": 0.8021,
+       "roi": 0.1267,
        "economics": {
-        "admitted": 226,
-        "results_confirmed": 158,
-        "wins": 71,
-        "losses": 82,
-        "voids": 5,
-        "imputed_losses": 62,
-        "pending": 6,
+        "admitted": 10,
+        "results_confirmed": 7,
+        "wins": 5,
+        "losses": 2,
+        "voids": 0,
+        "imputed_losses": 1,
+        "pending": 2,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 10
+        },
+        "decision_days": 5,
+        "largest_day_share": 0.5,
+        "se_day_clustered_odds_minus_2pct": 0.2296,
+        "mean_advertised_odds": 1.8129,
+        "resolved_stake_units": 8,
+        "profit_advertised": 1.35,
+        "profit_odds_minus_2pct": 1.163,
+        "roi_advertised": 0.1687,
+        "roi_odds_minus_2pct": 0.1454,
+        "confirmed_hit_rate": 0.7143,
+        "expected_profit": null
+       },
+       "edge": 0.0802,
+       "status": "em observação",
+       "source": "gerador"
+      }
+     ],
+     "good_total": 3,
+     "bad": [
+      {
+       "id": "Stake | Faixa de odd = odd 1,50 a 2,00 & Momento do aviso = mais de 45 min depois do início",
+       "conditions": [
+        [
+         "Faixa de odd",
+         "odd 1,50 a 2,00"
+        ],
+        [
+         "Momento do aviso",
+         "mais de 45 min depois do início"
+        ]
+       ],
+       "n": 249,
+       "games": 199,
+       "hits": 121,
+       "break_even": 0.5866,
+       "prob_above": 0.0006,
+       "roi": -0.206,
+       "economics": {
+        "admitted": 168,
+        "results_confirmed": 125,
+        "wins": 60,
+        "losses": 61,
+        "voids": 4,
+        "imputed_losses": 40,
+        "pending": 3,
         "quarantined": 0,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
-         "live": 226
+         "live": 168
         },
-        "decision_days": 25,
-        "largest_day_share": 0.1227,
-        "se_day_clustered_odds_minus_2pct": 0.0615,
-        "mean_advertised_odds": 2.0313,
-        "resolved_stake_units": 220,
-        "profit_advertised": -75.62,
-        "profit_odds_minus_2pct": -78.3976,
-        "roi_advertised": -0.3437,
-        "roi_odds_minus_2pct": -0.3564,
-        "confirmed_hit_rate": 0.4641,
+        "decision_days": 28,
+        "largest_day_share": 0.1091,
+        "se_day_clustered_odds_minus_2pct": 0.0461,
+        "mean_advertised_odds": 1.7142,
+        "resolved_stake_units": 165,
+        "profit_advertised": -60.07,
+        "profit_odds_minus_2pct": -62.0786,
+        "roi_advertised": -0.3641,
+        "roi_odds_minus_2pct": -0.3762,
+        "confirmed_hit_rate": 0.4959,
         "expected_profit": null
        },
-       "edge": -0.0778,
+       "edge": -0.1108,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Stake | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Momento do aviso = mais de 45 min depois do início",
+       "conditions": [
+        [
+         "Competição",
+         "liga"
+        ],
+        [
+         "Faixa de odd",
+         "odd 1,50 a 2,00"
+        ],
+        [
+         "Momento do aviso",
+         "mais de 45 min depois do início"
+        ]
+       ],
+       "n": 205,
+       "games": 164,
+       "hits": 100,
+       "break_even": 0.5871,
+       "prob_above": 0.0016,
+       "roi": -0.2328,
+       "economics": {
+        "admitted": 138,
+        "results_confirmed": 101,
+        "wins": 48,
+        "losses": 49,
+        "voids": 4,
+        "imputed_losses": 34,
+        "pending": 3,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 138
+        },
+        "decision_days": 24,
+        "largest_day_share": 0.1333,
+        "se_day_clustered_odds_minus_2pct": 0.0522,
+        "mean_advertised_odds": 1.7102,
+        "resolved_stake_units": 135,
+        "profit_advertised": -50.27,
+        "profit_odds_minus_2pct": -51.8746,
+        "roi_advertised": -0.3724,
+        "roi_odds_minus_2pct": -0.3843,
+        "confirmed_hit_rate": 0.4948,
+        "expected_profit": null
+       },
+       "edge": -0.1114,
        "status": "abandonada",
        "source": "gerador"
       }
      ],
-     "bad_total": 35
+     "bad_total": 67
     },
     {
      "match_id": "frosinone-vs-lazio-20261218",
@@ -9505,7 +9513,7 @@
     "contraditório": 0,
     "evitar": 14
    },
-   "generated_utc": "2026-12-18T09:54:26+00:00",
+   "generated_utc": "2026-12-18T10:02:30+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -9960,7 +9968,7 @@
   },
   "walk_forward": {
    "followed": {
-    "bets": 1502,
+    "bets": 1503,
     "settled": 1266,
     "games": 1266,
     "wins": 585,
@@ -29684,15 +29692,15 @@
   "llm_total": 98,
   "watch": [
    {
-    "date_utc": "2026-12-18T09:31:07+00:00",
-    "match": "Persik Kediri — Java United FC",
-    "match_id": "persik-kediri-vs-java-united-fc-20261218",
+    "date_utc": "2026-12-18T09:56:48+00:00",
+    "match": "PSS Sleman — Persijap Jepara",
+    "match_id": "pss-sleman-vs-persijap-jepara-20261218",
     "type": "STAKE_LOAD",
-    "market": "3rd Team to Score",
-    "canonical_match_id": "persik-kediri-vs-java-united-fc-20261218",
+    "market": "Total Goals",
+    "canonical_match_id": "pss-sleman-vs-persijap-jepara-20261218",
     "period": null,
-    "selection": "Persik Kediri",
-    "odds": 2.24,
+    "selection": "Over 3.5",
+    "odds": 1.53,
     "kickoff_utc": "2026-12-18T08:30+00:00",
     "phase": "live",
     "finished": false,
@@ -29732,23 +29740,6 @@
       "certified": false
      },
      {
-      "id": "Stake | Competição = liga & Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00",
-      "status": "promissora",
-      "n": 150,
-      "games": 100,
-      "hit_rate": 0.5288,
-      "prob_above": 0.9427,
-      "edge": 0.0756,
-      "edge_ci": [
-       -0.0032,
-       0.1538
-      ],
-      "prob_above_cut": 0.9169,
-      "prudent_rate": 0.5285,
-      "break_even": 0.4495,
-      "certified": false
-     },
-     {
       "id": "Stake | Dia = dia de semana & Hora (UTC) = manhã & Número de apostas = uma",
       "status": "promissora",
       "n": 65,
@@ -29780,23 +29771,6 @@
       "prob_above_cut": 0.886,
       "prudent_rate": 0.6537,
       "break_even": 0.5583,
-      "certified": false
-     },
-     {
-      "id": "Stake | Competição = liga & Marcador no momento = diferença de 2 ou mais golos & Número de apostas = uma",
-      "status": "promissora",
-      "n": 42,
-      "games": 35,
-      "hit_rate": 0.6386,
-      "prob_above": 0.8839,
-      "edge": 0.0872,
-      "edge_ci": [
-       -0.0341,
-       0.2019
-      ],
-      "prob_above_cut": 0.8529,
-      "prudent_rate": 0.6269,
-      "break_even": 0.5441,
       "certified": false
      }
     ]
@@ -417517,10 +417491,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5730,
+  "total_bets": 5731,
   "settled_bets": 4421,
-  "committed_games": 2406,
-  "bets_with_fixture": 5712,
+  "committed_games": 2407,
+  "bets_with_fixture": 5713,
   "max_units_per_game": 35,
   "games_with_multiple_units": 858,
   "timed_settlements": 4413,
@@ -457637,6 +457611,13 @@
     "w": null,
     "o": 2.24,
     "t": "STAKE_LOAD"
+   },
+   {
+    "d": "2026-12-18T09:58:25.789592+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.53,
+    "t": "STAKE_LOAD"
    }
   ]
  },
@@ -457760,7 +457741,7 @@
     "days_to_conclusion": 0
    },
    "STAKE_LOAD": {
-    "signals": 2301,
+    "signals": 2302,
     "with_result": 1310,
     "hits": 632,
     "misses": 640,
@@ -457784,7 +457765,7 @@
     "roi_announced_odds": -0.0219,
     "seen_late": 0,
     "by_bot_mark": 396,
-    "per_day": 35.6,
+    "per_day": 35.5,
     "days_to_hint": 0,
     "days_to_conclusion": 0
    },
@@ -458300,7 +458281,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5730,
+   "bets": 5731,
    "settled": 4421,
    "matches": 2074,
    "wins": 2113,
@@ -458335,7 +458316,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 4726,
+  "bets": 4727,
   "settled": 3750,
   "matches": 1939,
   "wins": 1811,
@@ -458410,6 +458391,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-18T09:56:48+00:00",
+   "match_id": "pss-sleman-vs-persijap-jepara-20261218",
+   "group": "STAKE_LOAD/live",
+   "match": "PSS Sleman — Persijap Jepara",
+   "selection": "Total Goals: Over 3.5",
+   "odds": 1.53,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-18T09:31:07+00:00",
    "match_id": "persik-kediri-vs-java-united-fc-20261218",
@@ -459331,19 +459325,6 @@
    "w": null,
    "settled_by": null,
    "n_signals": 3,
-   "max_mult": 4
-  },
-  {
-   "date_utc": "2026-12-17T17:30:21+00:00",
-   "match_id": "osasuna-vs-villarreal-20261219",
-   "group": "BETFAIR/pre/mkt>=10K",
-   "match": "Osasuna — Villarreal",
-   "selection": "Villarreal",
-   "odds": 2.3,
-   "ft": null,
-   "w": null,
-   "settled_by": null,
-   "n_signals": 2,
    "max_mult": 4
   }
  ],
@@ -461469,39 +461450,6 @@
     1
    ]
   },
-  "osasuna-vs-villarreal-20261219": {
-   "teams": [
-    "Osasuna",
-    "Villarreal"
-   ],
-   "events": [
-    {
-     "d": "2026-12-17T17:30:21+00:00",
-     "k": "BETFAIR",
-     "phase": "pre",
-     "selection": "2",
-     "odds": 2.3,
-     "mult": 1,
-     "share": 92,
-     "mkt_volume": 28000.0,
-     "market": "1X2"
-    },
-    {
-     "d": "2026-12-17T19:31:33+00:00",
-     "k": "BETFAIR",
-     "phase": "pre",
-     "selection": "2",
-     "odds": 2.24,
-     "mult": 4,
-     "share": 91,
-     "mkt_volume": 35000.0,
-     "market": "1X2"
-    }
-   ],
-   "goals": null,
-   "goals_source": null,
-   "ft": null
-  },
   "leipzig-vs-dortmund-20261219": {
    "teams": [
     "Leipzig",
@@ -462109,6 +462057,36 @@
      "odds": 2.25,
      "market": "Half Time Result",
      "total": 8100.0
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
+  },
+  "pss-sleman-vs-persijap-jepara-20261218": {
+   "teams": [
+    "PSS Sleman",
+    "Persijap Jepara"
+   ],
+   "events": [
+    {
+     "d": "2026-12-18T08:37:07+00:00",
+     "k": "BETFAIR",
+     "phase": "live",
+     "mult": 1
+    },
+    {
+     "d": "2026-12-18T09:56:48+00:00",
+     "k": "STAKE_LOAD",
+     "phase": "live",
+     "selection": "Over 3.5",
+     "odds": 1.53,
+     "score_at_signal": [
+      2,
+      1
+     ],
+     "market": "Total Goals",
+     "total": 5700.0
     }
    ],
    "goals": null,
@@ -468375,7 +468353,7 @@
    "day": "2026-12-17"
   },
   {
-   "bets": 4,
+   "bets": 5,
    "settled": 0,
    "wins": 0,
    "units": 0.0,
