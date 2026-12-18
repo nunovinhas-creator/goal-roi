@@ -1174,15 +1174,12 @@
       return !query || [row.home_team, row.away_team, row.competition, row.market_label, row.market_group, row.source, row.state].join(' ').toLowerCase().indexOf(query) >= 0;
     });
     btRenderQuickSummary(BacktestCore.buildQuickProfitSummary(matching, Number(document.getElementById('bt-kelly-samples').value)));
-    var resolvedCount = matching.filter(function (row) { return row.state !== 'PENDING' && row.profit_units != null; }).length;
-    var pendingCount = matching.filter(function (row) { return row.state === 'PENDING'; }).length;
+    var view = BacktestCore.filterSignalView(matching, document.getElementById('bt-profitable-only').checked);
     document.getElementById('bt-count').innerHTML =
-      '<div class="bt-count-item"><strong>' + resolvedCount + '</strong>Resolvidos</div>' +
-      '<div class="bt-count-item"><strong>' + pendingCount + '</strong>Pendentes / sem resultado</div>' +
-      '<div class="bt-count-item"><strong>' + btResult.universe.audit_only_games + '</strong>Jogos sem cronologia verificável</div>';
-    var rows = matching.filter(function (row) {
-      return !document.getElementById('bt-profitable-only').checked || Number(row.profit_units) > 0;
-    });
+      '<div class="bt-count-item"><strong>' + view.resolved + '</strong>Resolvidos</div>' +
+      '<div class="bt-count-item"><strong>' + view.pending + '</strong>Pendentes / sem resultado</div>' +
+      '<div class="bt-count-item"><strong>' + btResult.universe.audit_only_games + '</strong>Jogos sem sinal avaliável com os filtros actuais</div>';
+    var rows = view.signals;
     rows.sort(function (a, b) {
       if (sort === 'date-desc') return Date.parse(b.kickoff_utc) - Date.parse(a.kickoff_utc);
       if (sort === 'drop-desc') return b.real_delta_pct - a.real_delta_pct;
@@ -1225,7 +1222,7 @@
     document.getElementById('bt-status').setAttribute('role', 'status');
     var u = btResult.universe, flat = btResult.flat_stake, kelly = btResult.fractional_kelly;
     document.getElementById('bt-kpis').innerHTML =
-      kpi('Jogos avaliáveis na entrada', u.games_assessable_at_entry, u.audit_only_games + ' sem cronologia verificável') +
+      kpi('Jogos avaliáveis na entrada', u.games_assessable_at_entry, u.audit_only_games + ' sem sinal avaliável com os filtros actuais') +
       kpi('Sinais disparados', u.signals_triggered, u.signals_pending + ' pendentes') +
       kpi('Hit Rate · flat', pct(flat.hit_rate, 1), flat.resolved + ' resolvidos') +
       kpi('ROI · flat', btPct(flat.roi), btFmt(flat.stake_units) + ' u de stake colocada') +
