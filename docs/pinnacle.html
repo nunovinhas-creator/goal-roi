@@ -740,6 +740,7 @@
     if (ok.indexOf(v) < 0) v = 'proximos';
     ok.forEach(function (k) { document.getElementById('v-' + k).hidden = k !== v; });
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-v') === v); });
+    if (v === 'backtest') { setTimeout(function () { if (typeof window.btRefreshFuture12h === 'function') window.btRefreshFuture12h(false); }, 0); }
   }
   window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
   show(location.hash.slice(1));
@@ -1230,6 +1231,7 @@
       return;
     }
     document.getElementById('bt-status').setAttribute('role', 'status');
+    if (typeof window.btRefreshFuture12h === 'function') { setTimeout(function () { window.btRefreshFuture12h(false); }, 0); }
     var u = btResult.universe, flat = btResult.flat_stake, kelly = btResult.fractional_kelly;
     document.getElementById('bt-kpis').innerHTML =
       kpi('Jogos avaliáveis na entrada', u.games_assessable_at_entry, u.audit_only_games + ' sem sinal avaliável com os filtros actuais') +
@@ -1341,7 +1343,7 @@
         second: '2-digit'
       }).format(new Date(ms));
     } catch (e) {
-      return when(new Date(ms).toISOString());
+      return esc(new Date(ms).toISOString());
     }
   }
   function btFormatSelection(row) {
@@ -1426,6 +1428,7 @@
       btFutureInFlight = false;
     });
   }
+  window.btRefreshFuture12h = btRefreshFuture12h;
   function btStartFutureAutoRefresh() {
     if (btFutureTimer !== null) {
       clearInterval(btFutureTimer);
