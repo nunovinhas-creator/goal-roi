@@ -363,6 +363,46 @@
   <section>
     <h2>Testes / Backtest</h2>
     <p class="sub">Pré-jogo: entrada seis horas antes do início, usando o snapshot mais recente até ao corte (máximo 120 minutos de idade). Ao vivo: usa a primeira queda elegível com hora depois do pontapé de saída e antes da disponibilidade do resultado; handicaps ao vivo exigem o marcador no instante do sinal. Resumos sem timestamp entram na auditoria, nunca como sinais reconstruídos.</p>
+    <div class="bt-future-box" id="bt-future-box">
+      <div class="bt-future-head">
+        <div>
+          <h3>Sinais — Próximas 12 horas</h3>
+          <p class="sub" id="bt-future-status" style="margin:2px 0 0">A aguardar actualização dos sinais das próximas 12 horas…</p>
+        </div>
+        <div class="bt-future-actions">
+          <button type="button" class="btn" id="bt-future-refresh">Actualizar sinais</button>
+        </div>
+      </div>
+      <p class="warn" id="bt-future-error" role="alert" hidden></p>
+      <div class="bt-future-kpis" id="bt-future-kpis">
+        <div class="bt-future-kpi"><small>Jogos nas próximas 12 horas</small><strong>—</strong></div>
+        <div class="bt-future-kpi"><small>Jogos com pelo menos um sinal</small><strong>—</strong></div>
+        <div class="bt-future-kpi"><small>Sinais pendentes</small><strong>—</strong></div>
+        <div class="bt-future-kpi"><small>Hora da última actualização</small><strong>—</strong></div>
+      </div>
+      <div class="table-wrap">
+        <table class="bt-future-table">
+          <thead>
+            <tr>
+              <th>Início (PT)</th>
+              <th>Competição</th>
+              <th>Jogo</th>
+              <th>Fonte</th>
+              <th>Mercado</th>
+              <th>Seleção</th>
+              <th>Odd actual</th>
+              <th>Variação real</th>
+              <th>Queda reportada</th>
+              <th>Registo (PT)</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="bt-future-rows">
+            <tr><td colspan="11" class="empty">A carregar sinais das próximas 12 horas…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
     <div class="filters" id="bt-filters">
       <div class="bt-controls">
         <div class="bt-field"><label for="bt-source">Fonte do sinal</label>
