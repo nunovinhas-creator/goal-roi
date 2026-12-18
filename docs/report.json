@@ -3,13 +3,13 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-18T13:09:08.452219+00:00",
- "messages": 17474,
+ "generated_at_utc": "2026-12-18T13:11:07.721935+00:00",
+ "messages": 17475,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
   "BETFAIR": 4772,
-  "STAKE_LOAD": 3045,
+  "STAKE_LOAD": 3046,
   "OPEN_GAME": 1051,
   "TOTALS_FORM": 395,
   "WEAKENED_LINEUP": 77,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 24196,
+  "versions": 24197,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-18T13:09:08.094700+00:00",
+  "last_collected_at_utc": "2026-12-18T13:11:07.481894+00:00",
   "impossible_ft_observations": 12,
   "hl_results": 651,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 19,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-18T13:09:08.094700+00:00",
+  "collector_last_run_utc": "2026-12-18T13:11:07.481894+00:00",
   "name_review": [
    {
     "bot": [
@@ -489,13 +489,13 @@
   "deleted_by_bot": 0,
   "ended_after_90": 22,
   "hl_vs_bsd_disagreements": 0,
-  "stake_original_seen": 2311,
+  "stake_original_seen": 2312,
   "stake_no_score_after_kickoff": 381,
-  "stake_sent_45_after_kickoff": 757,
+  "stake_sent_45_after_kickoff": 758,
   "goal_lists": 3387,
   "goal_lists_consistent": 1291
  },
- "unique_bets": 5739,
+ "unique_bets": 5740,
  "settled_bets": 4424,
  "unsettled_market": 997,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -2351,7 +2351,7 @@
    "note": "ok"
   },
   "STAKE_LOAD/live": {
-   "bets": 937,
+   "bets": 938,
    "settled": 476,
    "matches": 321,
    "wins": 235,
@@ -3896,7 +3896,7 @@
    "prob_above_cut": 0.1662
   },
   "STAKE_LOAD": {
-   "signals": 2398,
+   "signals": 2399,
    "with_result": 1367,
    "hits": 656,
    "misses": 670,
@@ -5415,7 +5415,7 @@
    },
    {
     "n": 2440,
-    "signals": 3445,
+    "signals": 3446,
     "hits": 1370,
     "misses": 1070,
     "hit_rate": 0.5523,
@@ -5519,8 +5519,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 6650,
-   "eligible": 5721,
+   "total": 6651,
+   "eligible": 5722,
    "excluded": 929,
    "reasons": {
     "no_valid_odds": 702,
@@ -5536,7 +5536,7 @@
   "exploratory": {
    "scope": "all_signals_not_for_recommendations",
    "counts": {
-    "em observação": 23381,
+    "em observação": 23382,
     "abandonada": 1473,
     "promissora": 252
    },
@@ -6593,11 +6593,11 @@
     }
    ]
   },
-  "hypotheses": 25106,
+  "hypotheses": 25107,
   "tested": 8960,
   "corrected_bar": null,
   "counts": {
-   "em observação": 23337,
+   "em observação": 23338,
    "abandonada": 1662,
    "promissora": 107
   },
@@ -8737,6 +8737,141 @@
      "bad_total": 97
     },
     {
+     "match_id": "hapoel-jerusalem-vs-hapoel-petach-tikva-20261218",
+     "match": "Hapoel Jerusalem — Hapoel Petach-Tikva",
+     "league": "Israel Premier League",
+     "family": "Stake",
+     "type": "STAKE_LOAD",
+     "phase": "live",
+     "when": "a decorrer",
+     "kickoff_utc": "2026-12-18T12:00+00:00",
+     "date_utc": "2026-12-18T13:09:30+00:00",
+     "minute": null,
+     "score_at_signal": [
+      0,
+      1
+     ],
+     "market": "2nd Team to Score",
+     "selection": "Hapoel Jerusalem",
+     "odds": 1.91,
+     "odds_last": 1.91,
+     "max_mult": 1,
+     "share": null,
+     "share_last": null,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 739,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Stake | Faixa de odd = odd 1,50 a 2,00 & Momento do aviso = mais de 45 min depois do início",
+       "conditions": [
+        [
+         "Faixa de odd",
+         "odd 1,50 a 2,00"
+        ],
+        [
+         "Momento do aviso",
+         "mais de 45 min depois do início"
+        ]
+       ],
+       "n": 250,
+       "games": 200,
+       "hits": 121,
+       "break_even": 0.5869,
+       "prob_above": 0.0005,
+       "roi": -0.2103,
+       "economics": {
+        "admitted": 169,
+        "results_confirmed": 126,
+        "wins": 60,
+        "losses": 62,
+        "voids": 4,
+        "imputed_losses": 40,
+        "pending": 3,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 169
+        },
+        "decision_days": 29,
+        "largest_day_share": 0.1084,
+        "se_day_clustered_odds_minus_2pct": 0.0458,
+        "mean_advertised_odds": 1.7127,
+        "resolved_stake_units": 166,
+        "profit_advertised": -61.07,
+        "profit_odds_minus_2pct": -63.0786,
+        "roi_advertised": -0.3679,
+        "roi_odds_minus_2pct": -0.38,
+        "confirmed_hit_rate": 0.4918,
+        "expected_profit": null
+       },
+       "edge": -0.1134,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Stake | Competição = liga & Faixa de odd = odd 1,50 a 2,00 & Momento do aviso = mais de 45 min depois do início",
+       "conditions": [
+        [
+         "Competição",
+         "liga"
+        ],
+        [
+         "Faixa de odd",
+         "odd 1,50 a 2,00"
+        ],
+        [
+         "Momento do aviso",
+         "mais de 45 min depois do início"
+        ]
+       ],
+       "n": 206,
+       "games": 165,
+       "hits": 100,
+       "break_even": 0.5874,
+       "prob_above": 0.0012,
+       "roi": -0.2379,
+       "economics": {
+        "admitted": 139,
+        "results_confirmed": 102,
+        "wins": 48,
+        "losses": 50,
+        "voids": 4,
+        "imputed_losses": 34,
+        "pending": 3,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 139
+        },
+        "decision_days": 25,
+        "largest_day_share": 0.1324,
+        "se_day_clustered_odds_minus_2pct": 0.0518,
+        "mean_advertised_odds": 1.7084,
+        "resolved_stake_units": 136,
+        "profit_advertised": -51.27,
+        "profit_odds_minus_2pct": -52.8746,
+        "roi_advertised": -0.377,
+        "roi_odds_minus_2pct": -0.3888,
+        "confirmed_hit_rate": 0.4898,
+        "expected_profit": null
+       },
+       "edge": -0.1145,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 135
+    },
+    {
      "match_id": "dibba-al-hisn-vs-al-arabi-uae-20261218",
      "match": "Dibba Al-Hisn — Al Arabi (UAE)",
      "league": "UAE Division 1",
@@ -10757,9 +10892,9 @@
     "misto": 6,
     "sem evidência": 0,
     "contraditório": 0,
-    "evitar": 15
+    "evitar": 16
    },
-   "generated_utc": "2026-12-18T13:09:08+00:00",
+   "generated_utc": "2026-12-18T13:11:07+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -10772,7 +10907,7 @@
   "track": {
    "by_source": {
     "gerador": {
-     "hypotheses": 25008,
+     "hypotheses": 25009,
      "with_prospective_evidence": 12458,
      "prospective_games": 712848
     },
@@ -416641,13 +416776,13 @@
    "counts": {
     "em_observacao": 5122,
     "evidencia_insuficiente": 2844,
-    "rejeitada": 17129,
+    "rejeitada": 17130,
     "validada": 0
    },
    "reasons": {
     "post_signal_condition": 7342,
     "mixed_pre_live": 5857,
-    "not_known_at_decision": 3729,
+    "not_known_at_decision": 3730,
     "below_observe_minimum": 3616,
     "negative_return": 3557,
     "costs_unknown": 2843,
@@ -418977,12 +419112,12 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5739,
+  "total_bets": 5740,
   "settled_bets": 4424,
   "committed_games": 2412,
-  "bets_with_fixture": 5721,
+  "bets_with_fixture": 5722,
   "max_units_per_game": 35,
-  "games_with_multiple_units": 859,
+  "games_with_multiple_units": 860,
   "timed_settlements": 4416,
   "payoff_revisions": 0,
   "priced_at_execution": null,
@@ -459160,6 +459295,13 @@
     "w": null,
     "o": 2.15,
     "t": "STAKE_LOAD"
+   },
+   {
+    "d": "2026-12-18T13:11:07.481894+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.91,
+    "t": "STAKE_LOAD"
    }
   ]
  },
@@ -459283,7 +459425,7 @@
     "days_to_conclusion": 0
    },
    "STAKE_LOAD": {
-    "signals": 2305,
+    "signals": 2306,
     "with_result": 1312,
     "hits": 633,
     "misses": 641,
@@ -459823,7 +459965,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5739,
+   "bets": 5740,
    "settled": 4424,
    "matches": 2076,
    "wins": 2114,
@@ -459858,7 +460000,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 4734,
+  "bets": 4735,
   "settled": 3753,
   "matches": 1941,
   "wins": 1812,
@@ -459933,6 +460075,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-18T13:09:30+00:00",
+   "match_id": "hapoel-jerusalem-vs-hapoel-petach-tikva-20261218",
+   "group": "STAKE_LOAD/live",
+   "match": "Hapoel Jerusalem — Hapoel Petach-Tikva",
+   "selection": "2nd Team to Score: Hapoel Jerusalem",
+   "odds": 1.91,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-18T13:03:13+00:00",
    "match_id": "dibba-al-hisn-vs-al-arabi-uae-20261218",
@@ -460849,22 +461004,6 @@
    "settled_by": "resultado HL",
    "n_signals": 2,
    "max_mult": 2
-  },
-  {
-   "date_utc": "2026-12-17T18:30:45+00:00",
-   "match_id": "excelsior-31-vs-nec-nijmegen-20261217",
-   "group": "STAKE_LOAD/pre",
-   "match": "Excelsior 31 — NEC Nijmegen",
-   "selection": "Asian Handicap: NEC (-0.5)",
-   "odds": 1.91,
-   "ft": [
-    3,
-    4
-   ],
-   "w": 1.0,
-   "settled_by": "resultado",
-   "n_signals": 1,
-   "max_mult": 1
   }
  ],
  "unsettled": [
@@ -463065,66 +463204,6 @@
     6
    ]
   },
-  "excelsior-31-vs-nec-nijmegen-20261217": {
-   "teams": [
-    "Excelsior 31",
-    "NEC Nijmegen"
-   ],
-   "events": [
-    {
-     "d": "2026-12-17T18:25:36+00:00",
-     "k": "BETFAIR",
-     "phase": "live",
-     "mult": 1
-    },
-    {
-     "d": "2026-12-17T18:30:45+00:00",
-     "k": "STAKE_LOAD",
-     "phase": "pre",
-     "selection": "NEC (-0.5)",
-     "odds": 1.91,
-     "market": "Asian Handicap",
-     "total": 6200.0
-    },
-    {
-     "d": "2026-12-17T18:32:31+00:00",
-     "k": "BETFAIR",
-     "phase": "live",
-     "mult": 2
-    }
-   ],
-   "goals": [
-    [
-     6,
-     "1-1"
-    ],
-    [
-     18,
-     "2-1"
-    ],
-    [
-     50,
-     "2-2"
-    ],
-    [
-     67,
-     "2-3"
-    ],
-    [
-     70,
-     "3-3"
-    ],
-    [
-     82,
-     "3-4"
-    ]
-   ],
-   "goals_source": "bot",
-   "ft": [
-    3,
-    4
-   ]
-  },
   "wisla-plock-vs-lech-poznan-20261217": {
    "teams": [
     "Wisla Plock",
@@ -463710,6 +463789,19 @@
      ],
      "market": "1st Team to Score",
      "total": 15000.0
+    },
+    {
+     "d": "2026-12-18T13:09:30+00:00",
+     "k": "STAKE_LOAD",
+     "phase": "live",
+     "selection": "Hapoel Jerusalem",
+     "odds": 1.91,
+     "score_at_signal": [
+      0,
+      1
+     ],
+     "market": "2nd Team to Score",
+     "total": 8300.0
     }
    ],
    "goals": null,
@@ -470004,7 +470096,7 @@
    "day": "2026-12-17"
   },
   {
-   "bets": 13,
+   "bets": 14,
    "settled": 3,
    "wins": 1,
    "units": -0.85,
