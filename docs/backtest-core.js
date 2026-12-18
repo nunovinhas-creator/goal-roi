@@ -1050,6 +1050,126 @@
     };
   }
 
+
+  function collectEligibleSignalsForGame(game, params, audit) {
+    if (!game || !Array.isArray(game.markets) || !game.kickoff_utc) return [];
+    var kickoffMs = Date.parse(game.kickoff_utc);
+    if (!Number.isFinite(kickoffMs)) return [];
+    var choices = [];
+    game.markets.forEach(function (market) {
+      if (!selectedMarket(market.market_group, params)) return;
+      if (!marketSourceEnabled(market.source, params.source) && !(market.sources || []).some(function (source) {
+        return marketSourceEnabled(source, params.source);
+      })) return;
+      var candidate = chooseCandidate(game, market, params, audit);
+      if (!candidate || !validOdds(candidate.odd_current)) return;
+      if (!params.includeLive && candidate.is_live) return;
+      if (candidate.drop_pct + 1e-9 < params.minDropPct) return;
+      if (candidate.odd_current < params.minOdds || candidate.odd_current > params.maxOdds) return;
+      var tsMs = Date.parse(candidate.timestamp);
+      if (!Number.isFinite(tsMs)) return;
+      choices.push({
+        match_id: game.match_id,
+        home_team: game.home_team,
+        away_team: game.away_team,
+        competition: game.competition,
+        kickoff_utc: game.kickoff_utc,
+        market_group: market.market_group,
+        market_label: market.market_label,
+        market_key: market.key,
+        selection: market.selection,
+        line: market.line,
+        is_live: candidate.is_live,
+        source: candidate.source,
+        decision_utc: candidate.timestamp,
+        odd_open: candidate.odd_open,
+        opening_timestamp: candidate.opening_timestamp,
+        odd_current: candidate.odd_current,
+        odd_current_timestamp: candidate.timestamp,
+        reported_drop_pct: candidate.reported_drop_pct,
+        real_delta_pct: candidate.real_delta_pct,
+        drop_pct: candidate.drop_pct,
+        score_at_signal: candidate.score_at_signal || null,
+        state: 'PENDING',
+        status_label: 'PRÉ-JOGO / PENDENTE',
+        result_fraction: null,
+        profit_units: null
+      });
+    });
+    var deduplicated = new Map();
+    choices.forEach(function (signal) {
+      var old = deduplicated.get(signal.market_key);
+      if (!old || (old.is_live && !signal.is_live)
+          || (old.is_live === signal.is_live && (signal.is_live
+            ? Date.parse(signal.decision_utc) < Date.parse(old.decision_utc)
+            : Date.parse(signal.decision_utc) > Date.parse(old.decision_utc)))) {
+        deduplicated.set(signal.market_key, signal);
+      }
+    });
+    var selected = Array.from(deduplicated.values());
+    var totalGoals = new Set(selected.filter(function (item) { return item.market_group === 'totals' || item.market_group === 'team_totals'; })
+      .map(consensusLineKey)).size;
+    var totalHandicaps = new Set(selected.filter(function (item) { return item.market_group === 'handicaps'; })
+      .map(consensusLineKey)).size;
+    return selected.filter(function (item) {
+      if (item.market_group === 'totals' || item.market_group === 'team_totals') return totalGoals >= params.consensusGoals;
+      if (item.market_group === 'handicaps') return totalHandicaps >= params.consensusHandicaps;
+      return true;
+    }).sort(function (a, b) {
+      return Date.parse(a.decision_utc) - Date.parse(b.decision_utc)
+        || String(a.market_label || '').localeCompare(String(b.market_label || ''))
+        || String(a.source || '').localeCompare(String(b.source || ''));
+    });
+  }
+
+  function upcomingSignals12h(games, input, options) {
+    if (!Array.isArray(games)) throw new TypeError('games must be an array');
+    var params = parameters(input);
+    var opts = options || {};
+    var nowMs = opts.nowMs != null ? Number(opts.nowMs) : Date.now();
+    if (!Number.isFinite(nowMs)) throw new TypeError('nowMs must be a valid timestamp');
+    var windowMs = (opts.windowHours != null ? Number(opts.windowHours) : 12) * 60 * 60 * 1000;
+    var upperMs = nowMs + windowMs;
+    var audit = {counts: {}, items: []};
+
+    var futureGames = games.filter(function (game) {
+      if (!game || isCancelled(game) || !game.kickoff_utc) return false;
+      var kickoffMs = Date.parse(game.kickoff_utc);
+      return Number.isFinite(kickoffMs) && kickoffMs > nowMs && kickoffMs <= upperMs;
+    }).sort(function (a, b) {
+      return Date.parse(a.kickoff_utc) - Date.parse(b.kickoff_utc)
+        || String(a.match_id || '').localeCompare(String(b.match_id || ''));
+    });
+
+    var groups = [];
+    var signals = [];
+    futureGames.forEach(function (game) {
+      var gameSignals = collectEligibleSignalsForGame(game, params, audit);
+      if (!gameSignals.length) return;
+      groups.push({
+        match_id: game.match_id,
+        home_team: game.home_team,
+        away_team: game.away_team,
+        competition: game.competition,
+        kickoff_utc: game.kickoff_utc,
+        signals: gameSignals
+      });
+      groups[groups.length - 1].signals.forEach(function (sig) {
+        signals.push(Object.assign({}, sig, {group_index: groups.length - 1}));
+      });
+    });
+
+    return {
+      now_utc: new Date(nowMs).toISOString(),
+      until_utc: new Date(upperMs).toISOString(),
+      games_in_12h: futureGames.length,
+      games_with_signals: groups.length,
+      pending_signals_count: signals.length,
+      groups: groups,
+      signals: signals
+    };
+  }
+
   return {
     DEFAULT_PARAMS: DEFAULT_PARAMS,
     MARKET_GROUPS: MARKET_GROUPS,
@@ -1057,6 +1177,7 @@
     canonicalTeam: canonicalTeam,
     normalize_feeds: normalize_feeds,
     evaluate_signals: evaluate_signals,
+    upcomingSignals12h: upcomingSignals12h,
     buildQuickProfitSummary: buildQuickProfitSummary,
     filterSignalView: filterSignalView,
     settle: function (signal, game) { return payoff(signal, game); },

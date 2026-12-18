@@ -121,6 +121,16 @@
   .legend dd b { color: var(--ink); }
   .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
   h3.sub2 { margin: 20px 0 8px; font-size: 1rem; }
+  .bt-future-box { margin: 12px 0 18px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+  .bt-future-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .bt-future-head h3 { margin: 0; font-size: 1rem; }
+  .bt-future-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .bt-future-kpis { display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .bt-future-kpi { padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg, var(--card)); }
+  .bt-future-kpi small { display: block; color: var(--mut); font-size: .74rem; }
+  .bt-future-kpi strong { display: block; margin-top: 3px; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  .bt-future-badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: .72rem; font-weight: 700; border: 1px solid var(--wait); background: var(--wait-bg, transparent); }
+  .bt-future-table { min-width: 1120px; font-size: .8rem; }
   .bt-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
   .bt-field { display: grid; gap: 5px; min-width: 0; }
   .bt-field label, .bt-field legend { color: var(--mut); font-size: .76rem; font-weight: 700; }
@@ -159,7 +169,7 @@
   .bt-table th, .bt-table td { padding: 8px 9px; }
   .bt-table td { overflow-wrap: anywhere; }
   .bt-counts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px; }
-  .bt-count-item { padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-size: .82rem; }
+  .bt-future-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bt-future-table { min-width: 980px; font-size: .75rem; } .bt-count-item { padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-size: .82rem; }
   .bt-count-item strong { display: block; font-size: 1rem; }
   .bt-profitable-toggle { align-content: end; }
   .bt-profitable-toggle label { display: flex; align-items: center; gap: 7px; color: var(--ink); }
@@ -193,7 +203,7 @@
     .bt-profit-card { padding: 11px; }
     .bt-count-item { flex: 1 1 120px; }
   }
-  @media print {
+  @media print { .bt-future-actions, #bt-future-refresh { display: none !important; } .bt-future-table { min-width: 0; width: 100%; font-size: 7pt; }
     @page { size: landscape; }
     body { max-width: none; padding: 0; }
     .bt-signal-details:not([open]) > :not(summary) { display: block !important; }
@@ -1261,6 +1271,7 @@
     document.getElementById('bt-limitation').textContent =
       'Limitação estatística: as fichas agregadas do histórico têm odds de abertura/fecho e campos 6 h/2 h, mas não publicam o timestamp individual de cada preço. Estes registos não são convertidos em entradas. Resultados sem jogo compatível aparecem na auditoria e não são atribuídos. Pré-jogo, só snapshots de qualquer feed com timestamp e preço anterior ao corte podem gerar apostas; ao vivo exige uma observação posterior ao início e anterior à disponibilidade do resultado. Resultados de cantos/cartões ficam pendentes se a estatística final não estiver na fonte.';
     btRenderRows();
+    try { btRenderFutureSection(BacktestCore.upcomingSignals12h(btNormalized.games, btParams(), {nowMs: Date.now(), windowHours: 12})); } catch (e) {}
   }
   function btLoad() {
     if (btLoaded) return btLoaded;
@@ -1313,6 +1324,120 @@
   document.getElementById('bt-sort').addEventListener('change', btRenderRows);
   document.getElementById('bt-profitable-only').addEventListener('change', btRenderRows);
   document.getElementById('bt-signal-details').addEventListener('toggle', btRenderRows);
+
+  var btFutureTimer = null, btFutureInFlight = false, btFutureLastUpdated = null;
+  function btFormatLisbon(isoOrMs) {
+    if (isoOrMs == null || isoOrMs === '') return '—';
+    var ms = typeof isoOrMs === 'number' ? isoOrMs : Date.parse(isoOrMs);
+    if (!Number.isFinite(ms)) return '—';
+    try {
+      return new Intl.DateTimeFormat('pt-PT', {
+        timeZone: 'Europe/Lisbon',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      }).format(new Date(ms));
+    } catch (e) {
+      return when(new Date(ms).toISOString());
+    }
+  }
+  function btFormatSelection(row) {
+    if (!row) return '—';
+    var label = typeof row.selection === 'object' && row.selection
+      ? ((row.selection.team === 'home' ? 'Casa ' : row.selection.team === 'away' ? 'Fora ' : '') + (row.selection.side || ''))
+      : String(row.selection || '—');
+    if (row.line != null && row.line !== '') label += ' ' + line(row.line);
+    return label.trim() || '—';
+  }
+  function btRenderFutureKpis(data) {
+    var updatedLabel = btFutureLastUpdated ? btFormatLisbon(btFutureLastUpdated) : '—';
+    document.getElementById('bt-future-kpis').innerHTML = [
+      ['Jogos nas próximas 12 horas', data ? data.games_in_12h : '—'],
+      ['Jogos com pelo menos um sinal', data ? data.games_with_signals : '—'],
+      ['Sinais pendentes', data ? data.pending_signals_count : '—'],
+      ['Hora da última actualização', updatedLabel]
+    ].map(function (item) {
+      return '<div class="bt-future-kpi"><small>' + esc(item[0]) + '</small><strong>' + esc(String(item[1])) + '</strong></div>';
+    }).join('');
+  }
+  function btRenderFutureSection(data) {
+    btRenderFutureKpis(data);
+    var tbody = document.getElementById('bt-future-rows');
+    if (!data || !Array.isArray(data.signals) || !data.signals.length) {
+      tbody.innerHTML = '<tr><td colspan="11" class="empty">Sem sinais detectados para jogos futuros nas próximas 12 horas com os filtros actuais.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = data.signals.map(function (row, idx) {
+      var isFirstInGame = idx === 0 || data.signals[idx - 1].match_id !== row.match_id;
+      var reportedText = row.reported_drop_pct == null || !Number.isFinite(Number(row.reported_drop_pct))
+        ? '—'
+        : btFmt(row.reported_drop_pct) + ' %';
+      var regTime = row.decision_utc ? btFormatLisbon(row.decision_utc) : '—';
+      var kickoffTime = row.kickoff_utc ? btFormatLisbon(row.kickoff_utc) : '—';
+      return '<tr' + (isFirstInGame && idx > 0 ? ' style="border-top:2px solid var(--line)"' : '') + '>' +
+        '<td>' + esc(kickoffTime) + '</td>' +
+        '<td>' + esc(row.competition || '—') + '</td>' +
+        '<td><b>' + esc(row.home_team || '—') + '</b> – <b>' + esc(row.away_team || '—') + '</b></td>' +
+        '<td>' + esc(row.source || '—') + '</td>' +
+        '<td>' + esc(row.market_label || '—') + '</td>' +
+        '<td>' + esc(btFormatSelection(row)) + '</td>' +
+        '<td>' + esc(btFmt(row.odd_current)) + '</td>' +
+        '<td class="' + cls(-row.real_delta_pct) + '">' + esc(btFmt(row.real_delta_pct)) + ' %</td>' +
+        '<td>' + esc(reportedText) + '</td>' +
+        '<td>' + esc(regTime) + '</td>' +
+        '<td><span class="bt-future-badge">PRÉ-JOGO / PENDENTE</span></td>' +
+        '</tr>';
+    }).join('');
+  }
+  function btRefreshFuture12h(forceReloadFeeds) {
+    if (btFutureInFlight) return Promise.resolve();
+    btFutureInFlight = true;
+    var errEl = document.getElementById('bt-future-error');
+    var statusEl = document.getElementById('bt-future-status');
+    errEl.hidden = true;
+    errEl.textContent = '';
+    statusEl.textContent = 'A actualizar sinais das próximas 12 horas…';
+
+    var sourcePromise;
+    if (forceReloadFeeds || !btNormalized) {
+      btLoaded = null;
+      sourcePromise = btLoad().then(function () { return btNormalized; });
+    } else {
+      sourcePromise = Promise.resolve(btNormalized);
+    }
+
+    return sourcePromise.then(function (norm) {
+      if (!norm || !Array.isArray(norm.games)) {
+        throw new Error('Feeds indisponíveis para calcular os sinais das próximas 12 horas.');
+      }
+      var futureData = BacktestCore.upcomingSignals12h(norm.games, btParams(), {nowMs: Date.now(), windowHours: 12});
+      btFutureLastUpdated = Date.now();
+      btRenderFutureSection(futureData);
+      statusEl.textContent = 'Janela activa (hora de Portugal): ' + btFormatLisbon(futureData.now_utc) + ' até ' + btFormatLisbon(futureData.until_utc) + '.';
+    }).catch(function (error) {
+      btRenderFutureKpis(null);
+      errEl.hidden = false;
+      errEl.textContent = 'Erro ao actualizar sinais das próximas 12 horas: ' + (error && error.message ? error.message : String(error));
+      statusEl.textContent = 'Falha na actualização dos sinais futuros; os resultados históricos do backtest mantêm-se intactos.';
+    }).finally(function () {
+      btFutureInFlight = false;
+    });
+  }
+  function btStartFutureAutoRefresh() {
+    if (btFutureTimer !== null) {
+      clearInterval(btFutureTimer);
+      btFutureTimer = null;
+    }
+    btFutureTimer = setInterval(function () {
+      btRefreshFuture12h(false);
+    }, 60000);
+  }
+
+  document.getElementById('bt-future-refresh').addEventListener('click', function () { btRefreshFuture12h(true); });
+  btStartFutureAutoRefresh();
   btLoad();
 })();
 </script>
