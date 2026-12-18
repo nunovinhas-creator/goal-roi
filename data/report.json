@@ -3,13 +3,13 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-18T23:06:58.125036+00:00",
- "messages": 17747,
+ "generated_at_utc": "2026-12-18T23:11:56.588509+00:00",
+ "messages": 17748,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
   "BETFAIR": 4866,
-  "STAKE_LOAD": 3128,
+  "STAKE_LOAD": 3129,
   "OPEN_GAME": 1079,
   "TOTALS_FORM": 400,
   "WEAKENED_LINEUP": 77,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 24623,
+  "versions": 24624,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-18T23:00:34.941686+00:00",
+  "last_collected_at_utc": "2026-12-18T23:11:56.156178+00:00",
   "impossible_ft_observations": 13,
   "hl_results": 651,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 19,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-18T23:06:47.320713+00:00",
+  "collector_last_run_utc": "2026-12-18T23:11:56.156178+00:00",
   "name_review": [
    {
     "bot": [
@@ -489,13 +489,13 @@
   "deleted_by_bot": 0,
   "ended_after_90": 22,
   "hl_vs_bsd_disagreements": 0,
-  "stake_original_seen": 2382,
+  "stake_original_seen": 2383,
   "stake_no_score_after_kickoff": 390,
   "stake_sent_45_after_kickoff": 787,
   "goal_lists": 3470,
   "goal_lists_consistent": 1316
  },
- "unique_bets": 5879,
+ "unique_bets": 5880,
  "settled_bets": 4506,
  "unsettled_market": 1036,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -2794,7 +2794,7 @@
    "note": "ok"
   },
   "STAKE_LOAD/pre": {
-   "bets": 1397,
+   "bets": 1398,
    "settled": 844,
    "matches": 418,
    "wins": 403,
@@ -3908,7 +3908,7 @@
    "prob_above_cut": 0.1645
   },
   "STAKE_LOAD": {
-   "signals": 2469,
+   "signals": 2470,
    "with_result": 1392,
    "hits": 665,
    "misses": 686,
@@ -4531,7 +4531,7 @@
    },
    {
     "n": 570,
-    "signals": 953,
+    "signals": 954,
     "hits": 302,
     "misses": 268,
     "hit_rate": 0.5299,
@@ -4801,7 +4801,7 @@
    },
    {
     "n": 89,
-    "signals": 303,
+    "signals": 302,
     "hits": 43,
     "misses": 46,
     "hit_rate": 0.4831,
@@ -5452,7 +5452,7 @@
    },
    {
     "n": 1161,
-    "signals": 1651,
+    "signals": 1652,
     "hits": 511,
     "misses": 650,
     "hit_rate": 0.4391,
@@ -5531,8 +5531,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 6804,
-   "eligible": 5861,
+   "total": 6805,
+   "eligible": 5862,
    "excluded": 943,
    "reasons": {
     "no_valid_odds": 716,
@@ -5548,7 +5548,7 @@
   "exploratory": {
    "scope": "all_signals_not_for_recommendations",
    "counts": {
-    "em observação": 23539,
+    "em observação": 23540,
     "abandonada": 1576,
     "promissora": 253
    },
@@ -6605,11 +6605,11 @@
     }
    ]
   },
-  "hypotheses": 25368,
+  "hypotheses": 25369,
   "tested": 9059,
   "corrected_bar": null,
   "counts": {
-   "em observação": 23473,
+   "em observação": 23474,
    "abandonada": 1789,
    "promissora": 106
   },
@@ -12134,6 +12134,140 @@
      "bad_total": 151
     },
     {
+     "match_id": "osasuna-vs-villarreal-20261219",
+     "match": "Osasuna — Villarreal",
+     "league": "Spanish La Liga Primera",
+     "family": "Stake",
+     "type": "STAKE_LOAD",
+     "phase": "pre",
+     "when": "por começar",
+     "kickoff_utc": "2026-12-19T17:30+00:00",
+     "date_utc": "2026-12-18T23:10:29+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "1x2",
+     "selection": "Villareal",
+     "odds": 2.11,
+     "odds_last": 2.11,
+     "max_mult": 1,
+     "share": null,
+     "share_last": null,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 2,00 a 3,00",
+     "odds_band_n": 349,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Stake | Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais",
+       "conditions": [
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "sim"
+        ],
+        [
+         "Valor da aposta",
+         "10 mil $ ou mais"
+        ]
+       ],
+       "n": 476,
+       "games": 246,
+       "hits": 217,
+       "break_even": 0.5153,
+       "prob_above": 0.0037,
+       "roi": -0.0749,
+       "economics": {
+        "admitted": 263,
+        "results_confirmed": 151,
+        "wins": 70,
+        "losses": 73,
+        "voids": 8,
+        "imputed_losses": 100,
+        "pending": 10,
+        "quarantined": 2,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 129,
+         "pre": 134
+        },
+        "decision_days": 28,
+        "largest_day_share": 0.0996,
+        "se_day_clustered_odds_minus_2pct": 0.051,
+        "mean_advertised_odds": 2.1209,
+        "resolved_stake_units": 251,
+        "profit_advertised": -103.6,
+        "profit_odds_minus_2pct": -106.348,
+        "roi_advertised": -0.4127,
+        "roi_odds_minus_2pct": -0.4237,
+        "confirmed_hit_rate": 0.4895,
+        "expected_profit": null
+       },
+       "edge": -0.0842,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Stake | Número de apostas = uma & Sinal anterior de outro tipo no mesmo jogo = sim & Valor da aposta = 10 mil $ ou mais",
+       "conditions": [
+        [
+         "Número de apostas",
+         "uma"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "sim"
+        ],
+        [
+         "Valor da aposta",
+         "10 mil $ ou mais"
+        ]
+       ],
+       "n": 367,
+       "games": 208,
+       "hits": 167,
+       "break_even": 0.5105,
+       "prob_above": 0.0037,
+       "roi": -0.1613,
+       "economics": {
+        "admitted": 233,
+        "results_confirmed": 129,
+        "wins": 55,
+        "losses": 68,
+        "voids": 6,
+        "imputed_losses": 92,
+        "pending": 11,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 123,
+         "pre": 110
+        },
+        "decision_days": 28,
+        "largest_day_share": 0.095,
+        "se_day_clustered_odds_minus_2pct": 0.0581,
+        "mean_advertised_odds": 2.1626,
+        "resolved_stake_units": 221,
+        "profit_advertised": -104.31,
+        "profit_odds_minus_2pct": -106.4738,
+        "roi_advertised": -0.472,
+        "roi_odds_minus_2pct": -0.4818,
+        "confirmed_hit_rate": 0.4472,
+        "expected_profit": null
+       },
+       "edge": -0.0911,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 39
+    },
+    {
      "match_id": "sunderland-vs-crystal-palace-20261220",
      "match": "Sunderland — Crystal Palace",
      "league": "England Premier League",
@@ -12815,9 +12949,9 @@
     "misto": 12,
     "sem evidência": 0,
     "contraditório": 4,
-    "evitar": 17
+    "evitar": 18
    },
-   "generated_utc": "2026-12-18T23:06:58+00:00",
+   "generated_utc": "2026-12-18T23:11:56+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -12830,7 +12964,7 @@
   "track": {
    "by_source": {
     "gerador": {
-     "hypotheses": 25270,
+     "hypotheses": 25271,
      "with_prospective_evidence": 12579,
      "prospective_games": 728768
     },
@@ -31952,7 +32086,7 @@
    },
    {
     "n": 58,
-    "signals": 144,
+    "signals": 145,
     "hits": 26,
     "misses": 32,
     "hit_rate": 0.4386,
@@ -32001,7 +32135,7 @@
     "mode": "evitar",
     "experimental": false,
     "tradable": true,
-    "open": 83,
+    "open": 84,
     "born_verified": true,
     "game_set": "4d8f7b691817f79f",
     "prospective": {
@@ -33194,6 +33328,124 @@
   ],
   "llm_total": 98,
   "watch": [
+   {
+    "date_utc": "2026-12-18T23:10:29+00:00",
+    "match": "Osasuna — Villarreal",
+    "match_id": "osasuna-vs-villarreal-20261219",
+    "type": "STAKE_LOAD",
+    "market": "1x2",
+    "canonical_match_id": "osasuna-vs-villarreal-20261219",
+    "period": null,
+    "selection": "Villareal",
+    "odds": 2.11,
+    "kickoff_utc": "2026-12-19T17:30+00:00",
+    "phase": "pre",
+    "finished": false,
+    "reasons": [
+     {
+      "id": "Stake | Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00 & Momento do aviso = antes do início",
+      "status": "promissora",
+      "n": 91,
+      "games": 57,
+      "hit_rate": 0.573,
+      "prob_above": 0.9788,
+      "edge": 0.1244,
+      "edge_ci": [
+       0.0237,
+       0.2224
+      ],
+      "prob_above_cut": 0.9699,
+      "prudent_rate": 0.5775,
+      "break_even": 0.4503,
+      "certified": false
+     },
+     {
+      "id": "Stake | Dia = dia de semana & Momento do aviso = antes do início & Número de apostas = uma",
+      "status": "promissora",
+      "n": 220,
+      "games": 118,
+      "hit_rate": 0.5851,
+      "prob_above": 0.9786,
+      "edge": 0.0897,
+      "edge_ci": [
+       0.0172,
+       0.1601
+      ],
+      "prob_above_cut": 0.9631,
+      "prudent_rate": 0.614,
+      "break_even": 0.5113,
+      "certified": false
+     },
+     {
+      "id": "Stake | Competição = liga & Dia = dia de semana & Momento do aviso = antes do início",
+      "status": "promissora",
+      "n": 257,
+      "games": 128,
+      "hit_rate": 0.5694,
+      "prob_above": 0.961,
+      "edge": 0.0749,
+      "edge_ci": [
+       0.0051,
+       0.1431
+      ],
+      "prob_above_cut": 0.935,
+      "prudent_rate": 0.6001,
+      "break_even": 0.5197,
+      "certified": false
+     },
+     {
+      "id": "Stake | Dia = dia de semana & Momento do aviso = antes do início",
+      "status": "promissora",
+      "n": 305,
+      "games": 151,
+      "hit_rate": 0.5702,
+      "prob_above": 0.9606,
+      "edge": 0.0693,
+      "edge_ci": [
+       0.0045,
+       0.1327
+      ],
+      "prob_above_cut": 0.9318,
+      "prudent_rate": 0.5955,
+      "break_even": 0.5144,
+      "certified": false
+     },
+     {
+      "id": "Stake | Dia = dia de semana & Momento do aviso = antes do início & Sinal anterior de outro tipo no mesmo jogo = sim",
+      "status": "promissora",
+      "n": 171,
+      "games": 80,
+      "hit_rate": 0.5714,
+      "prob_above": 0.9597,
+      "edge": 0.0921,
+      "edge_ci": [
+       0.0055,
+       0.1756
+      ],
+      "prob_above_cut": 0.9393,
+      "prudent_rate": 0.6147,
+      "break_even": 0.507,
+      "certified": false
+     },
+     {
+      "id": "Stake | Competição = liga & Dia = dia de semana & Faixa de odd = odd 2,00 a 3,00",
+      "status": "promissora",
+      "n": 159,
+      "games": 108,
+      "hit_rate": 0.5176,
+      "prob_above": 0.9158,
+      "edge": 0.0637,
+      "edge_ci": [
+       -0.0123,
+       0.1394
+      ],
+      "prob_above_cut": 0.8803,
+      "prudent_rate": 0.5181,
+      "break_even": 0.4509,
+      "certified": false
+     }
+    ]
+   },
    {
     "date_utc": "2026-12-18T22:58:32+00:00",
     "match": "Vancouver — New England",
@@ -450181,7 +450433,7 @@
    },
    "criteria_sha256": "dedf0eb3dd1ce73dbb999bdd56f6d0108fa3f69fe39bb5156da662b4c84525e0",
    "counts": {
-    "em_observacao": 5189,
+    "em_observacao": 5190,
     "evidencia_insuficiente": 2819,
     "rejeitada": 17349,
     "validada": 0
@@ -450196,13 +450448,13 @@
     "no_executable_prices": 2818,
     "not_certified": 2818,
     "below_confirmation_sample": 2790,
-    "result_coverage": 2704,
+    "result_coverage": 2701,
     "non_positive_return": 1982,
     "below_decision_minimum": 1794,
     "abandoned_by_brain": 1788,
     "concentrated_in_few_days": 1636,
     "not_significant_after_multiplicity": 1564,
-    "no_prospective_results": 1549,
+    "no_prospective_results": 1550,
     "redundant_game_set": 1360,
     "experimental_profile": 43,
     "no_prospective_evidence_possible": 22,
@@ -452508,12 +452760,12 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 5879,
+  "total_bets": 5880,
   "settled_bets": 4506,
   "committed_games": 2470,
-  "bets_with_fixture": 5861,
+  "bets_with_fixture": 5862,
   "max_units_per_game": 35,
-  "games_with_multiple_units": 886,
+  "games_with_multiple_units": 887,
   "timed_settlements": 4498,
   "payoff_revisions": 0,
   "priced_at_execution": null,
@@ -493671,6 +493923,13 @@
     "w": null,
     "o": 14.0,
     "t": "STAKE_LOAD"
+   },
+   {
+    "d": "2026-12-18T23:11:56.156178+00:00",
+    "z": null,
+    "w": null,
+    "o": 2.11,
+    "t": "STAKE_LOAD"
    }
   ]
  },
@@ -493794,7 +494053,7 @@
     "days_to_conclusion": 0
    },
    "STAKE_LOAD": {
-    "signals": 2376,
+    "signals": 2377,
     "with_result": 1337,
     "hits": 642,
     "misses": 657,
@@ -494334,7 +494593,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 5879,
+   "bets": 5880,
    "settled": 4506,
    "matches": 2120,
    "wins": 2149,
@@ -494369,7 +494628,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 4849,
+  "bets": 4850,
   "settled": 3819,
   "matches": 1975,
   "wins": 1840,
@@ -494444,6 +494703,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-18T23:10:29+00:00",
+   "match_id": "osasuna-vs-villarreal-20261219",
+   "group": "STAKE_LOAD/pre",
+   "match": "Osasuna — Villarreal",
+   "selection": "Villareal",
+   "odds": 2.11,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-18T22:58:32+00:00",
    "match_id": "vancouver-vs-new-england-20261219",
@@ -495351,22 +495623,6 @@
    "settled_by": null,
    "n_signals": 1,
    "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-18T18:33:23+00:00",
-   "match_id": "bayern-munchen-vs-werder-bremen-20261218",
-   "group": "STAKE_LOAD/pre",
-   "match": "Bayern Munchen — Werder Bremen",
-   "selection": "1st Half - 1x2: Bayern Munich",
-   "odds": 1.6,
-   "ft": [
-    2,
-    0
-   ],
-   "w": null,
-   "settled_by": null,
-   "n_signals": 1,
-   "max_mult": 1
   }
  ],
  "unsettled": [
@@ -496231,6 +496487,48 @@
      "share": 66.0,
      "market": "Polymarket",
      "total": 10000.0
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
+  },
+  "osasuna-vs-villarreal-20261219": {
+   "teams": [
+    "Osasuna",
+    "Villarreal"
+   ],
+   "events": [
+    {
+     "d": "2026-12-17T17:30:21+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "2",
+     "odds": 2.3,
+     "mult": 1,
+     "share": 92,
+     "mkt_volume": 28000.0,
+     "market": "1X2"
+    },
+    {
+     "d": "2026-12-17T19:31:33+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "2",
+     "odds": 2.24,
+     "mult": 4,
+     "share": 91,
+     "mkt_volume": 35000.0,
+     "market": "1X2"
+    },
+    {
+     "d": "2026-12-18T23:10:29+00:00",
+     "k": "STAKE_LOAD",
+     "phase": "pre",
+     "selection": "Villareal",
+     "odds": 2.11,
+     "market": "1x2",
+     "total": 13000.0
     }
    ],
    "goals": null,
@@ -504237,7 +504535,7 @@
    "day": "2026-12-17"
   },
   {
-   "bets": 153,
+   "bets": 154,
    "settled": 83,
    "wins": 34,
    "units": -15.09,
