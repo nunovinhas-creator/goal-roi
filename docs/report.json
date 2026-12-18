@@ -3,12 +3,12 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-18T19:34:19.226565+00:00",
- "messages": 17666,
+ "generated_at_utc": "2026-12-18T19:41:41.243289+00:00",
+ "messages": 17667,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
-  "BETFAIR": 4842,
+  "BETFAIR": 4843,
   "STAKE_LOAD": 3104,
   "OPEN_GAME": 1064,
   "TOTALS_FORM": 399,
@@ -19,14 +19,14 @@
   "None": 4721,
   "TOTALS_FORM_NO_ODDS": 498
  },
- "unparsed": 7836,
+ "unparsed": 7837,
  "unparsed_samples": [
-  "📊 🟩 Kalshi · LIVE 76' 0:0",
   "📊 🟩 Kalshi · LIVE 80' 0:0",
   "💷💷 🟨 Betfair ×4 · LIVE",
   "💷 🟨 Betfair · LIVE",
   "💷 🟨 Betfair · LIVE",
   "💷💷 🟨 Betfair ×4 · LIVE",
+  "💷 🟨 Betfair · LIVE",
   "💷 🟨 Betfair · LIVE",
   "💷 🟨 Betfair · LIVE",
   "💷 🟨 Betfair · LIVE",
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 24478,
+  "versions": 24479,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-18T19:34:18.906199+00:00",
+  "last_collected_at_utc": "2026-12-18T19:38:17.898806+00:00",
   "impossible_ft_observations": 13,
   "hl_results": 651,
   "hl_vs_bot_disagreements": 3,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 19,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-18T19:34:18.906199+00:00",
+  "collector_last_run_utc": "2026-12-18T19:41:32.754586+00:00",
   "name_review": [
    {
     "bot": [
@@ -9829,274 +9829,6 @@
      "bad_total": 27
     },
     {
-     "match_id": "frosinone-vs-lazio-20261218",
-     "match": "Frosinone — Lazio",
-     "league": "Italian Serie A",
-     "family": "Stake",
-     "type": "STAKE_LOAD",
-     "phase": "live",
-     "when": "a decorrer",
-     "kickoff_utc": "2026-12-18T17:30+00:00",
-     "date_utc": "2026-12-18T19:10:04+00:00",
-     "minute": null,
-     "score_at_signal": [
-      0,
-      6
-     ],
-     "market": "Total Goals",
-     "selection": "Over 6.5",
-     "odds": 1.88,
-     "odds_last": 1.88,
-     "max_mult": 1,
-     "share": null,
-     "share_last": null,
-     "verdict": "evitar",
-     "conflict": false,
-     "validated": false,
-     "odds_band": "odd 1,50 a 2,00",
-     "odds_band_n": 749,
-     "good": [],
-     "good_total": 0,
-     "bad": [
-      {
-       "id": "Stake | Faixa de odd = odd 1,50 a 2,00 & Momento do aviso = mais de 45 min depois do início & Sinal anterior de outro tipo no mesmo jogo = sim",
-       "conditions": [
-        [
-         "Faixa de odd",
-         "odd 1,50 a 2,00"
-        ],
-        [
-         "Momento do aviso",
-         "mais de 45 min depois do início"
-        ],
-        [
-         "Sinal anterior de outro tipo no mesmo jogo",
-         "sim"
-        ]
-       ],
-       "n": 176,
-       "games": 138,
-       "hits": 79,
-       "break_even": 0.5885,
-       "prob_above": 0.0002,
-       "roi": -0.2468,
-       "economics": {
-        "admitted": 115,
-        "results_confirmed": 81,
-        "wins": 37,
-        "losses": 42,
-        "voids": 2,
-        "imputed_losses": 29,
-        "pending": 5,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 115
-        },
-        "decision_days": 26,
-        "largest_day_share": 0.1182,
-        "se_day_clustered_odds_minus_2pct": 0.0638,
-        "mean_advertised_odds": 1.714,
-        "resolved_stake_units": 110,
-        "profit_advertised": -45.53,
-        "profit_odds_minus_2pct": -46.7694,
-        "roi_advertised": -0.4139,
-        "roi_odds_minus_2pct": -0.4252,
-        "confirmed_hit_rate": 0.4684,
-        "expected_profit": null
-       },
-       "edge": -0.1435,
-       "status": "abandonada",
-       "source": "gerador"
-      },
-      {
-       "id": "Stake | Faixa de odd = odd 1,50 a 2,00 & Momento do aviso = mais de 45 min depois do início",
-       "conditions": [
-        [
-         "Faixa de odd",
-         "odd 1,50 a 2,00"
-        ],
-        [
-         "Momento do aviso",
-         "mais de 45 min depois do início"
-        ]
-       ],
-       "n": 258,
-       "games": 204,
-       "hits": 123,
-       "break_even": 0.5875,
-       "prob_above": 0.0003,
-       "roi": -0.2097,
-       "economics": {
-        "admitted": 175,
-        "results_confirmed": 128,
-        "wins": 61,
-        "losses": 63,
-        "voids": 4,
-        "imputed_losses": 40,
-        "pending": 7,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 175
-        },
-        "decision_days": 29,
-        "largest_day_share": 0.1071,
-        "se_day_clustered_odds_minus_2pct": 0.0452,
-        "mean_advertised_odds": 1.7115,
-        "resolved_stake_units": 168,
-        "profit_advertised": -61.37,
-        "profit_odds_minus_2pct": -63.4126,
-        "roi_advertised": -0.3653,
-        "roi_odds_minus_2pct": -0.3775,
-        "confirmed_hit_rate": 0.4919,
-        "expected_profit": null
-       },
-       "edge": -0.1166,
-       "status": "abandonada",
-       "source": "gerador"
-      }
-     ],
-     "bad_total": 114
-    },
-    {
-     "match_id": "helmond-sport-vs-jong-az-alkmaar-20261218",
-     "match": "Helmond Sport — Jong AZ Alkmaar",
-     "league": "Dutch Eerste Divisie",
-     "family": "Betfair",
-     "type": "BETFAIR",
-     "phase": "pre",
-     "when": "a decorrer",
-     "kickoff_utc": "2026-12-18T19:00+00:00",
-     "date_utc": "2026-12-18T19:05:24+00:00",
-     "minute": null,
-     "score_at_signal": null,
-     "market": "1X2",
-     "selection": "Helmond Sport",
-     "odds": 2.36,
-     "odds_last": 2.36,
-     "max_mult": 1,
-     "share": 74,
-     "share_last": 74,
-     "verdict": "evitar",
-     "conflict": false,
-     "validated": false,
-     "odds_band": "odd 2,00 a 3,00",
-     "odds_band_n": 244,
-     "good": [],
-     "good_total": 0,
-     "bad": [
-      {
-       "id": "Betfair | Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não",
-       "conditions": [
-        [
-         "Dia",
-         "dia de semana"
-        ],
-        [
-         "Sinal anterior de outro tipo no mesmo jogo",
-         "não"
-        ]
-       ],
-       "n": 219,
-       "games": 206,
-       "hits": 90,
-       "break_even": 0.4871,
-       "prob_above": 0.0151,
-       "roi": -0.1685,
-       "economics": {
-        "admitted": 275,
-        "results_confirmed": 173,
-        "wins": 70,
-        "losses": 103,
-        "voids": 0,
-        "imputed_losses": 69,
-        "pending": 31,
-        "quarantined": 2,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 33,
-         "pre": 242
-        },
-        "decision_days": 21,
-        "largest_day_share": 0.0992,
-        "se_day_clustered_odds_minus_2pct": 0.0858,
-        "mean_advertised_odds": 2.1972,
-        "resolved_stake_units": 242,
-        "profit_advertised": -101.85,
-        "profit_odds_minus_2pct": -104.653,
-        "roi_advertised": -0.4209,
-        "roi_odds_minus_2pct": -0.4325,
-        "confirmed_hit_rate": 0.4046,
-        "expected_profit": null
-       },
-       "edge": -0.0734,
-       "status": "abandonada",
-       "source": "gerador"
-      },
-      {
-       "id": "Betfair | Dia = dia de semana & Momento = antes do jogo & Sinal anterior de outro tipo no mesmo jogo = não",
-       "conditions": [
-        [
-         "Dia",
-         "dia de semana"
-        ],
-        [
-         "Momento",
-         "antes do jogo"
-        ],
-        [
-         "Sinal anterior de outro tipo no mesmo jogo",
-         "não"
-        ]
-       ],
-       "n": 215,
-       "games": 202,
-       "hits": 89,
-       "break_even": 0.4902,
-       "prob_above": 0.016,
-       "roi": -0.1613,
-       "economics": {
-        "admitted": 231,
-        "results_confirmed": 164,
-        "wins": 68,
-        "losses": 96,
-        "voids": 0,
-        "imputed_losses": 34,
-        "pending": 31,
-        "quarantined": 2,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "pre": 231
-        },
-        "decision_days": 16,
-        "largest_day_share": 0.1162,
-        "se_day_clustered_odds_minus_2pct": 0.0705,
-        "mean_advertised_odds": 2.1174,
-        "resolved_stake_units": 198,
-        "profit_advertised": -63.25,
-        "profit_odds_minus_2pct": -65.945,
-        "roi_advertised": -0.3194,
-        "roi_odds_minus_2pct": -0.3331,
-        "confirmed_hit_rate": 0.4146,
-        "expected_profit": null
-       },
-       "edge": -0.0734,
-       "status": "abandonada",
-       "source": "gerador"
-      }
-     ],
-     "bad_total": 56
-    },
-    {
      "match_id": "dordrecht-vs-den-bosch-20261218",
      "match": "Dordrecht — Den Bosch",
      "league": "Dutch Eerste Divisie",
@@ -10423,19 +10155,19 @@
        "prob_above": 0.0037,
        "roi": -0.1327,
        "economics": {
-        "admitted": 201,
+        "admitted": 202,
         "results_confirmed": 201,
         "wins": 77,
         "losses": 80,
         "voids": 44,
         "imputed_losses": 0,
-        "pending": 0,
+        "pending": 1,
         "quarantined": 0,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
-         "live": 201
+         "live": 202
         },
         "decision_days": 28,
         "largest_day_share": 0.0995,
@@ -10472,19 +10204,19 @@
        "prob_above": 0.005,
        "roi": -0.1231,
        "economics": {
-        "admitted": 207,
+        "admitted": 208,
         "results_confirmed": 206,
         "wins": 78,
         "losses": 81,
         "voids": 47,
         "imputed_losses": 1,
-        "pending": 0,
+        "pending": 1,
         "quarantined": 0,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
-         "live": 207
+         "live": 208
         },
         "decision_days": 28,
         "largest_day_share": 0.0966,
@@ -13092,9 +12824,9 @@
     "misto": 9,
     "sem evidência": 0,
     "contraditório": 2,
-    "evitar": 24
+    "evitar": 22
    },
-   "generated_utc": "2026-12-18T19:34:19+00:00",
+   "generated_utc": "2026-12-18T19:41:41+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -13138,19 +12870,19 @@
      "games": 326,
      "roi": -0.0633,
      "economics": {
-      "admitted": 478,
+      "admitted": 479,
       "results_confirmed": 456,
       "wins": 189,
       "losses": 137,
       "voids": 130,
       "imputed_losses": 19,
-      "pending": 2,
+      "pending": 3,
       "quarantined": 1,
       "scope": "prospective_exploratory",
       "status": "nonpositive_exploratory",
       "stake_per_game": 1,
       "phases": {
-       "live": 478
+       "live": 479
       },
       "decision_days": 31,
       "largest_day_share": 0.0842,
@@ -13241,19 +12973,19 @@
      "games": 246,
      "roi": -0.068,
      "economics": {
-      "admitted": 384,
+      "admitted": 385,
       "results_confirmed": 365,
       "wins": 139,
       "losses": 107,
       "voids": 119,
       "imputed_losses": 16,
-      "pending": 2,
+      "pending": 3,
       "quarantined": 1,
       "scope": "prospective_exploratory",
       "status": "nonpositive_exploratory",
       "stake_per_game": 1,
       "phases": {
-       "live": 384
+       "live": 385
       },
       "decision_days": 31,
       "largest_day_share": 0.0919,
@@ -13275,19 +13007,19 @@
      "games": 238,
      "roi": -0.0933,
      "economics": {
-      "admitted": 350,
+      "admitted": 351,
       "results_confirmed": 336,
       "wins": 128,
       "losses": 110,
       "voids": 98,
       "imputed_losses": 12,
-      "pending": 2,
+      "pending": 3,
       "quarantined": 0,
       "scope": "prospective_exploratory",
       "status": "nonpositive_exploratory",
       "stake_per_game": 1,
       "phases": {
-       "live": 350
+       "live": 351
       },
       "decision_days": 31,
       "largest_day_share": 0.1034,
@@ -13309,19 +13041,19 @@
      "games": 220,
      "roi": -0.0543,
      "economics": {
-      "admitted": 359,
+      "admitted": 360,
       "results_confirmed": 340,
       "wins": 127,
       "losses": 93,
       "voids": 120,
       "imputed_losses": 16,
-      "pending": 2,
+      "pending": 3,
       "quarantined": 1,
       "scope": "prospective_exploratory",
       "status": "nonpositive_exploratory",
       "stake_per_game": 1,
       "phases": {
-       "live": 359
+       "live": 360
       },
       "decision_days": 31,
       "largest_day_share": 0.0927,
@@ -13378,19 +13110,19 @@
      "games": 182,
      "roi": -0.051,
      "economics": {
-      "admitted": 269,
+      "admitted": 270,
       "results_confirmed": 256,
       "wins": 105,
       "losses": 77,
       "voids": 74,
       "imputed_losses": 11,
-      "pending": 2,
+      "pending": 3,
       "quarantined": 0,
       "scope": "prospective_exploratory",
       "status": "nonpositive_exploratory",
       "stake_per_game": 1,
       "phases": {
-       "live": 269
+       "live": 270
       },
       "decision_days": 31,
       "largest_day_share": 0.0899,
@@ -475445,6 +475177,12 @@
     },
     {
      "d": "2026-12-18T19:14:43+00:00",
+     "k": "BETFAIR",
+     "phase": "live",
+     "mult": 1
+    },
+    {
+     "d": "2026-12-18T19:37:16+00:00",
      "k": "BETFAIR",
      "phase": "live",
      "mult": 1
