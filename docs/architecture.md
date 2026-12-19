@@ -71,15 +71,21 @@ fundidos.
   com idade máxima de 120 minutos. Snapshots posteriores ou antigos ficam na auditoria, não geram entradas.
   Ao vivo usa a primeira queda elegível timestampada depois do início e antes de o resultado ficar disponível;
   sem hora verificável do resultado, a entrada ao vivo é excluída. Handicap ao vivo requer o marcador no instante
-  do sinal e liquida apenas a diferença posterior. Resumos agregados sem timestamps não podem provar uma entrada.
+  do sinal e liquida apenas a diferença posterior. Nos resumos agregados, `generated_at_utc` pode identificar
+  a hora do snapshot publicado quando não existe timestamp de mercado; não é tratado como hora individual de cada
+  movimento. Na janela futura, esse snapshot pode ser usado como estado actual se tiver no máximo 120 minutos.
+  No backtest, continua obrigado a ser anterior ao corte de seis horas. Sem timestamp do snapshot, o registo fica
+  excluído e é explicado na auditoria.
 - **Mercados/liquidação:** 1X2, totais, handicaps asiáticos, cantos e cartões. Linhas de quarto dividem a stake em
   duas linhas adjacentes; resultados sem score/estatística ficam pendentes. Push e void não são derrotas.
 - **Métricas:** P&L aplica retorno de odds decimais: vitória `stake × (odd − 1)`, derrota `−stake`, meia vitória/
   derrota `±0,5` do respetivo retorno/perda e push/void `0`. ROI usa lucro líquido sobre toda a stake colocada
   (incluindo exposição pendente); Yield usa a stake das apostas resolvidas. Kelly fracionada usa apenas resultados
   cuja disponibilidade é anterior à decisão e é limitada pela probabilidade/amostra mínima e stake máxima configuradas.
-- **Universo:** são contados os jogos presentes nos feeds consultados, não todos os jogos disputados. Um jogo sem
-  snapshot suficiente é separado de um jogo avaliado sem sinal; ausência de resultado permanece pendente.
+- **Universo/auditoria:** são contados os jogos presentes nos feeds consultados, não todos os jogos disputados.
+  A janela futura apresenta os motivos de exclusão por mercado (timestamp em falta/antigo, histórico de abertura,
+  queda mínima, intervalo de odds, fonte/mercado e consenso) e exemplos de jogos sem sinal. Um jogo sem snapshot
+  suficiente é separado de um jogo avaliado sem sinal; ausência de resultado permanece pendente.
 
 Os cinco exemplos do pedido estão preservados em `tests/fixtures/backtest-pinnapi-samples.json`, com os registos
 publicados na branch `pinnapi-dados` no commit `9446446e359eca6180b75a41d1b2363eaef4f063`. Nos resultados locais,
