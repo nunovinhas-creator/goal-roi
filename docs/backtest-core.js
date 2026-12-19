@@ -1124,8 +1124,16 @@
     var totalHandicaps = new Set(selected.filter(function (item) { return item.market_group === 'handicaps'; })
       .map(consensusLineKey)).size;
     var filtered = selected.filter(function (item) {
-      if (item.market_group === 'totals' || item.market_group === 'team_totals') return totalGoals >= params.consensusGoals;
-      if (item.market_group === 'handicaps') return totalHandicaps >= params.consensusHandicaps;
+      if (item.market_group === 'totals' || item.market_group === 'team_totals') {
+        var goalsPass = totalGoals >= params.consensusGoals;
+        if (!goalsPass) addAudit(audit, 'consensus_not_met', {match_id: game.match_id, market: item.market_label, required: params.consensusGoals, available: totalGoals});
+        return goalsPass;
+      }
+      if (item.market_group === 'handicaps') {
+        var handicapsPass = totalHandicaps >= params.consensusHandicaps;
+        if (!handicapsPass) addAudit(audit, 'consensus_not_met', {match_id: game.match_id, market: item.market_label, required: params.consensusHandicaps, available: totalHandicaps});
+        return handicapsPass;
+      }
       return true;
     }).sort(function (a, b) {
       return (b.drop_pct - a.drop_pct)
@@ -1149,10 +1157,27 @@
 
     (market.drops || []).forEach(function (drop) {
       if (!marketSourceEnabled(drop.source, params.source)) return;
-      if (drop.is_live && !params.includeLive) return;
+      if (drop.is_live && !params.includeLive) {
+        addAudit(audit, 'live_excluded', {match_id: game.match_id, market: market.market_label, source: drop.source});
+        return;
+      }
       var at = Date.parse(drop.timestamp);
-      if (!Number.isFinite(at) || at > nowMs) return;
-      if (!drop.is_live && Number.isFinite(kickoffMs) && at > kickoffMs) return;
+      if (!Number.isFinite(at)) {
+        addAudit(audit, 'missing_timestamp', {match_id: game.match_id, market: market.market_label, source: drop.source});
+        return;
+      }
+      if (at > nowMs) {
+        addAudit(audit, 'future_snapshot_timestamp', {match_id: game.match_id, market: market.market_label, timestamp: drop.timestamp, source: drop.source});
+        return;
+      }
+      if (!drop.is_live && Number.isFinite(kickoffMs) && at > kickoffMs) {
+        addAudit(audit, 'post_kickoff_snapshot', {match_id: game.match_id, market: market.market_label, timestamp: drop.timestamp, source: drop.source});
+        return;
+      }
+      if (!drop.is_live && nowMs - at > params.maxEntryAgeMinutes * 60 * 1000) {
+        addAudit(audit, 'stale_snapshot', {match_id: game.match_id, market: market.market_label, timestamp: drop.timestamp, source: drop.source});
+        return;
+      }
       var audited = auditSample({
         open: drop.odd_open,
         current: drop.odd_current,
@@ -1177,10 +1202,27 @@
 
     var obsList = (market.observations || []).filter(function (obs) {
       if (!marketSourceEnabled(obs.source, params.source)) return false;
-      if (obs.is_live && !params.includeLive) return false;
+      if (obs.is_live && !params.includeLive) {
+        addAudit(audit, 'live_excluded', {match_id: game.match_id, market: market.market_label, source: obs.source});
+        return false;
+      }
       var at = Date.parse(obs.timestamp);
-      if (!Number.isFinite(at) || at > nowMs) return false;
-      if (!obs.is_live && Number.isFinite(kickoffMs) && at > kickoffMs) return false;
+      if (!Number.isFinite(at)) {
+        addAudit(audit, 'missing_timestamp', {match_id: game.match_id, market: market.market_label, source: obs.source});
+        return false;
+      }
+      if (at > nowMs) {
+        addAudit(audit, 'future_snapshot_timestamp', {match_id: game.match_id, market: market.market_label, timestamp: obs.timestamp, source: obs.source});
+        return false;
+      }
+      if (!obs.is_live && Number.isFinite(kickoffMs) && at > kickoffMs) {
+        addAudit(audit, 'post_kickoff_snapshot', {match_id: game.match_id, market: market.market_label, timestamp: obs.timestamp, source: obs.source});
+        return false;
+      }
+      if (!obs.is_live && nowMs - at > params.maxEntryAgeMinutes * 60 * 1000) {
+        addAudit(audit, 'stale_snapshot', {match_id: game.match_id, market: market.market_label, timestamp: obs.timestamp, source: obs.source});
+        return false;
+      }
       return validOdds(number(obs.odd));
     });
 
@@ -1208,7 +1250,10 @@
         if (beforeDay.length) opening = beforeDay[beforeDay.length - 1];
       }
       if (!opening && prior.length) opening = prior[0];
-      if (!opening) return;
+      if (!opening) {
+        addAudit(audit, 'insufficient_opening_history', {match_id: game.match_id, market: market.market_label, source: srcKey, timestamp: latest.timestamp});
+        return;
+      }
       if ((market.drops || []).some(function (d) {
         return d.source === latest.source && d.timestamp === latest.timestamp;
       })) return;
@@ -1254,12 +1299,35 @@
         return marketSourceEnabled(source, params.source);
       })) return;
       var candidate = pickLatestUpcomingCandidate(game, market, params, nowMs, audit);
-      if (!candidate || !validOdds(candidate.odd_current)) return;
-      if (!params.includeLive && candidate.is_live) return;
-      if (candidate.drop_pct + 1e-9 < params.minDropPct) return;
-      if (candidate.odd_current < params.minOdds || candidate.odd_current > params.maxOdds) return;
+      if (!candidate) {
+        if ((market.audit_samples || []).some(function (sample) { return sample.timestamp == null; })) {
+          addAudit(audit, 'missing_timestamp', {match_id: game.match_id, market: market.market_label, source: market.source});
+        } else {
+          addAudit(audit, 'no_eligible_snapshot', {match_id: game.match_id, market: market.market_label, source: market.source});
+        }
+        return;
+      }
+      if (!validOdds(candidate.odd_current)) {
+        addAudit(audit, 'invalid_current_odds', {match_id: game.match_id, market: market.market_label, source: candidate.source});
+        return;
+      }
+      if (!params.includeLive && candidate.is_live) {
+        addAudit(audit, 'live_excluded', {match_id: game.match_id, market: market.market_label, source: candidate.source});
+        return;
+      }
+      if (candidate.drop_pct + 1e-9 < params.minDropPct) {
+        addAudit(audit, 'drop_below_minimum', {match_id: game.match_id, market: market.market_label, source: candidate.source, drop_pct: candidate.drop_pct});
+        return;
+      }
+      if (candidate.odd_current < params.minOdds || candidate.odd_current > params.maxOdds) {
+        addAudit(audit, 'odds_out_of_range', {match_id: game.match_id, market: market.market_label, source: candidate.source, odd: candidate.odd_current});
+        return;
+      }
       var tsMs = Date.parse(candidate.timestamp);
-      if (!Number.isFinite(tsMs)) return;
+      if (!Number.isFinite(tsMs)) {
+        addAudit(audit, 'missing_timestamp', {match_id: game.match_id, market: market.market_label, source: candidate.source});
+        return;
+      }
       choices.push({
         match_id: game.match_id,
         home_team: game.home_team,
@@ -1342,9 +1410,28 @@
 
     var groups = [];
     var signals = [];
+    var audit = {counts: {}, items: []};
+    var gamesWithoutSignals = [];
     futureGames.forEach(function (game) {
-      var gameSignals = collectUpcomingSignalsForGame(game, params, nowMs, audit);
-      if (!gameSignals.length) return;
+      var gameAudit = {counts: {}, items: []};
+      var gameSignals = collectUpcomingSignalsForGame(game, params, nowMs, gameAudit);
+      Object.keys(gameAudit.counts).forEach(function (key) {
+        audit.counts[key] = (audit.counts[key] || 0) + gameAudit.counts[key];
+      });
+      gameAudit.items.forEach(function (item) {
+        if (audit.items.length < 500) audit.items.push(item);
+      });
+      if (!gameSignals.length) {
+        gamesWithoutSignals.push({
+          match_id: game.match_id,
+          home_team: game.home_team,
+          away_team: game.away_team,
+          competition: game.competition,
+          kickoff_utc: game.kickoff_utc,
+          reasons: gameAudit.counts
+        });
+        return;
+      }
       groups.push({
         match_id: game.match_id,
         home_team: game.home_team,
@@ -1365,7 +1452,9 @@
       games_with_signals: groups.length,
       pending_signals_count: signals.length,
       groups: groups,
-      signals: signals
+      signals: signals,
+      games_without_signals: gamesWithoutSignals,
+      audit: audit
     };
   }
 
