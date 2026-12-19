@@ -1205,6 +1205,9 @@
 
     var obsList = (market.observations || []).filter(function (obs) {
       if (!marketSourceEnabled(obs.source, params.source)) return false;
+      if ((market.drops || []).some(function (drop) {
+        return drop.source === obs.source && drop.timestamp === obs.timestamp;
+      })) return false;
       if (obs.is_live && !params.includeLive) {
         addAudit(audit, 'live_excluded', {match_id: game.match_id, market: market.market_label, source: obs.source});
         return false;
