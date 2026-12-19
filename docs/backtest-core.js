@@ -179,9 +179,13 @@
   function feedRows(feed, source) {
     if (!feed || typeof feed !== 'object') return [];
     var rows = [];
+    var feedSnapshotAt = timestamp(feed.generated_at_utc || feed.generated_at || feed.updated_at_utc || feed.updated_at);
     ['games', 'finished', 'upcoming', 'live'].forEach(function (key) {
       if (Array.isArray(feed[key])) rows = rows.concat(feed[key].map(function (row) {
-        return {row: Object.assign({}, row, {api: Array.isArray(row.api) ? row.api.slice() : row.api}), source: source, kind: key};
+        return {row: Object.assign({}, row, {
+          api: Array.isArray(row.api) ? row.api.slice() : row.api,
+          _feed_snapshot_timestamp: feedSnapshotAt
+        }), source: source, kind: key};
       }));
     });
     if (feed.drops_api && Array.isArray(feed.drops_api.rows)) {
@@ -264,7 +268,7 @@
     };
   }
 
-  function summaryMarket(key, value, source) {
+  function summaryMarket(key, value, source, feedSnapshotAt) {
     var parsed = keyParts(key);
     if (!parsed || !value || typeof value !== 'object') return null;
     var open = number(value.o !== undefined ? value.o : value.open);
@@ -274,16 +278,24 @@
       return {timestamp: timestamp(item.timestamp || item.ts || item.at || item.observed_at), odd: number(item.odd || item.price || item.odds),
         source: source, is_live: item.is_live === true};
     }).filter(function (item) { return item.timestamp && item.odd !== null; });
-    var currentAt = timestamp(value.current_at || value.close_at || value.observed_at || value.timestamp);
+    var currentAt = timestamp(value.current_at || value.close_at || value.observed_at || value.timestamp) || timestamp(feedSnapshotAt);
+    var openingAt = timestamp(value.open_at || value.opened_at || value.open_timestamp);
+    var reportedDrop = number(value.drop_pct !== undefined ? value.drop_pct : value.drop);
     if (!observations.length && current !== null && currentAt) observations.push({timestamp: currentAt, odd: current, source: source, is_live: false});
+    var snapshotDrops = open !== null && current !== null && currentAt ? [{
+      timestamp: currentAt, odd_open: open, odd_current: current,
+      reported_drop_pct: reportedDrop, source: source, is_live: false,
+      opening_timestamp: openingAt, score_at_signal: null,
+      timestamp_basis: timestamp(value.current_at || value.close_at || value.observed_at || value.timestamp) ? 'market' : 'feed_generated_at'
+    }] : [];
     return {
       key: marketIdentity(parsed.group, parsed.selection, parsed.line),
       market_group: parsed.group, selection: parsed.selection, line: parsed.line,
       market_label: selectionLabel(parsed.group, parsed.selection, parsed.line), source: source,
       odd_open: open, odd_current: current,
-      opening_timestamp: timestamp(value.open_at || value.opened_at || value.open_timestamp),
-      observations: observations, drops: [],
-      audit_samples: open !== null && current !== null ? [{open: open, current: current, reported: number(value.drop_pct !== undefined ? value.drop_pct : value.drop),
+      opening_timestamp: openingAt,
+      observations: observations, drops: snapshotDrops,
+      audit_samples: open !== null && current !== null ? [{open: open, current: current, reported: reportedDrop,
         timestamp: currentAt, source: source}] : []
     };
   }
@@ -292,20 +304,20 @@
     var additions = [];
     var mk = row.mk && typeof row.mk === 'object' ? row.mk : {};
     Object.keys(mk).forEach(function (key) {
-      var market = summaryMarket(key, mk[key], source);
+      var market = summaryMarket(key, mk[key], source, row._feed_snapshot_timestamp);
       if (market) additions.push(market);
     });
     (row.lines || []).forEach(function (item) {
       var market = summaryMarket('tot|' + item.line + '|' + item.side, {
         o: item.open, c: item.close, drop: item.drop, observations: item.observations,
         open_at: item.open_at, close_at: item.close_at, observed_at: item.observed_at
-      }, source);
+      }, source, row._feed_snapshot_timestamp);
       if (market) additions.push(market);
     });
     (row.moves || []).forEach(function (item) {
       var parsed = keyParts(item.k);
       if (parsed) {
-        var market = summaryMarket(item.k, item, source);
+        var market = summaryMarket(item.k, item, source, row._feed_snapshot_timestamp);
         if (market) additions.push(market);
       }
     });
