@@ -3,12 +3,12 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-19T20:39:35.299034+00:00",
- "messages": 18571,
+ "generated_at_utc": "2026-12-19T20:41:34.019055+00:00",
+ "messages": 18573,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
-  "BETFAIR": 5204,
+  "BETFAIR": 5206,
   "STAKE_LOAD": 3289,
   "OPEN_GAME": 1137,
   "TOTALS_FORM": 419,
@@ -19,10 +19,8 @@
   "None": 4836,
   "TOTALS_FORM_NO_ODDS": 526
  },
- "unparsed": 8184,
+ "unparsed": 8186,
  "unparsed_samples": [
-  "💷💷 🟨 Betfair ×4 · LIVE",
-  "💷 🟨 Betfair · LIVE",
   "📊 🟩 Kalshi · LIVE 22' 0:1",
   "💷 🟨 Betfair · LIVE",
   "💷 🟨 Betfair · LIVE",
@@ -30,6 +28,8 @@
   "💷💷 🟨 Betfair ×2 · LIVE",
   "💷💷 🟨 Betfair ×16 · LIVE",
   "💷💷 🟨 Betfair ×4 · LIVE",
+  "💷 🟨 Betfair · LIVE",
+  "💷💷 🟨 Betfair ×2 · LIVE",
   "💷 🟨 Betfair · LIVE"
  ],
  "excluded_first_seen_with_result": 224,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 25746,
+  "versions": 25748,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-19T20:39:35.119042+00:00",
+  "last_collected_at_utc": "2026-12-19T20:41:33.862959+00:00",
   "impossible_ft_observations": 13,
   "hl_results": 666,
   "hl_vs_bot_disagreements": 4,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 19,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-19T20:39:35.119042+00:00",
+  "collector_last_run_utc": "2026-12-19T20:41:33.862959+00:00",
   "name_review": [
    {
     "bot": [
@@ -10486,140 +10486,6 @@
      "bad_total": 149
     },
     {
-     "match_id": "utrecht-vs-sc-heerenveen-20261219",
-     "match": "Utrecht — SC Heerenveen",
-     "league": "Dutch Eredivisie",
-     "family": "Stake",
-     "type": "STAKE_LOAD",
-     "phase": "pre",
-     "when": "a decorrer",
-     "kickoff_utc": "2026-12-19T20:00+00:00",
-     "date_utc": "2026-12-19T20:09:38+00:00",
-     "minute": null,
-     "score_at_signal": null,
-     "market": "Half Time Heerenveen Total Goals",
-     "selection": "Over 0.5",
-     "odds": 1.87,
-     "odds_last": 1.87,
-     "max_mult": 1,
-     "share": null,
-     "share_last": null,
-     "verdict": "evitar",
-     "conflict": false,
-     "validated": false,
-     "odds_band": "odd 1,50 a 2,00",
-     "odds_band_n": 786,
-     "good": [],
-     "good_total": 0,
-     "bad": [
-      {
-       "id": "Stake | Competição = liga & Dia = fim de semana & Mercado = outros mercados",
-       "conditions": [
-        [
-         "Competição",
-         "liga"
-        ],
-        [
-         "Dia",
-         "fim de semana"
-        ],
-        [
-         "Mercado",
-         "outros mercados"
-        ]
-       ],
-       "n": 427,
-       "games": 220,
-       "hits": 183,
-       "break_even": 0.4986,
-       "prob_above": 0.001,
-       "roi": -0.1817,
-       "economics": {
-        "admitted": 264,
-        "results_confirmed": 128,
-        "wins": 59,
-        "losses": 67,
-        "voids": 2,
-        "imputed_losses": 116,
-        "pending": 17,
-        "quarantined": 3,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 112,
-         "pre": 152
-        },
-        "decision_days": 9,
-        "largest_day_share": 0.1762,
-        "se_day_clustered_odds_minus_2pct": 0.0365,
-        "mean_advertised_odds": 2.2367,
-        "resolved_stake_units": 244,
-        "profit_advertised": -126.17,
-        "profit_odds_minus_2pct": -128.4866,
-        "roi_advertised": -0.5171,
-        "roi_odds_minus_2pct": -0.5266,
-        "confirmed_hit_rate": 0.4683,
-        "expected_profit": null
-       },
-       "edge": -0.1013,
-       "status": "abandonada",
-       "source": "gerador"
-      },
-      {
-       "id": "Stake | Dia = fim de semana & Mercado = outros mercados",
-       "conditions": [
-        [
-         "Dia",
-         "fim de semana"
-        ],
-        [
-         "Mercado",
-         "outros mercados"
-        ]
-       ],
-       "n": 468,
-       "games": 238,
-       "hits": 206,
-       "break_even": 0.4993,
-       "prob_above": 0.0014,
-       "roi": -0.1827,
-       "economics": {
-        "admitted": 296,
-        "results_confirmed": 143,
-        "wins": 67,
-        "losses": 74,
-        "voids": 2,
-        "imputed_losses": 132,
-        "pending": 18,
-        "quarantined": 3,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 125,
-         "pre": 171
-        },
-        "decision_days": 10,
-        "largest_day_share": 0.1636,
-        "se_day_clustered_odds_minus_2pct": 0.0339,
-        "mean_advertised_odds": 2.2183,
-        "resolved_stake_units": 275,
-        "profit_advertised": -143.03,
-        "profit_odds_minus_2pct": -145.6294,
-        "roi_advertised": -0.5201,
-        "roi_odds_minus_2pct": -0.5296,
-        "confirmed_hit_rate": 0.4752,
-        "expected_profit": null
-       },
-       "edge": -0.0949,
-       "status": "abandonada",
-       "source": "gerador"
-      }
-     ],
-     "bad_total": 76
-    },
-    {
      "match_id": "barcelona-vs-real-sociedad-20261219",
      "match": "Barcelona — Real Sociedad",
      "league": "Spanish La Liga Primera",
@@ -12361,9 +12227,9 @@
     "misto": 12,
     "sem evidência": 0,
     "contraditório": 0,
-    "evitar": 17
+    "evitar": 16
    },
-   "generated_utc": "2026-12-19T20:39:35+00:00",
+   "generated_utc": "2026-12-19T20:41:34+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
