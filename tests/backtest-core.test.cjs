@@ -579,8 +579,8 @@ test('upcomingSignals12h filtra janela de 12h, exclui iniciados/sem sinal/sem ti
           odd_current: 1.75,
           observations: [],
           drops: [
-            {source: 'pinnacle', timestamp: '2026-06-15T14:30:00Z', odd_open: 2.0, odd_current: 1.75, reported_drop_pct: 12.5, is_live: false},
-            {source: 'pinnacle', timestamp: '2026-06-15T09:30:00Z', odd_open: 2.0, odd_current: 1.80, reported_drop_pct: 10.0, is_live: false}
+            {source: 'pinnacle', timestamp: '2026-06-15T11:30:00Z', odd_open: 2.0, odd_current: 1.75, reported_drop_pct: 12.5, is_live: false},
+            {source: 'pinnacle', timestamp: '2026-06-15T10:30:00Z', odd_open: 2.0, odd_current: 1.80, reported_drop_pct: 10.0, is_live: false}
           ]
         },
         {
@@ -623,7 +623,7 @@ test('upcomingSignals12h filtra janela de 12h, exclui iniciados/sem sinal/sem ti
           odd_current: 1.78,
           observations: [],
           drops: [
-            {source: 'pinnacle', timestamp: '2026-06-15T09:00:00Z', odd_open: 2.0, odd_current: 1.78, reported_drop_pct: 11.0, is_live: false}
+            {source: 'pinnacle', timestamp: '2026-06-15T11:00:00Z', odd_open: 2.0, odd_current: 1.78, reported_drop_pct: 11.0, is_live: false}
           ]
         }
       ]
