@@ -804,3 +804,71 @@ test('upcomingSignals12h respeita filtros de fonte/mercado/odds/queda, viragem d
   assert.equal(hist.signals.length, 1);
   assert.equal(hist.signals[0].state, 'WIN');
 });
+
+
+test('usa generated_at_utc como timestamp do snapshot agregado, sem ultrapassar o corte do backtest', () => {
+  const feed = {
+    generated_at_utc: '2026-06-15T12:50:00Z',
+    upcoming: [{
+      event_id: 'snapshot-feed',
+      home: 'Home FC',
+      away: 'Away FC',
+      league: 'Test League',
+      kickoff: '2026-06-15T18:00:00Z',
+      moves: [{k: 'tot|2.5|over', o: 2, c: 1.75, drop: 12.5}]
+    }]
+  };
+  const normalized = core.normalize_feeds({pinnapi: feed}, aliases, []);
+  const game = normalized.games[0];
+  assert.equal(game.markets[0].drops[0].timestamp, feed.generated_at_utc);
+
+  const future = core.upcomingSignals12h([game], {source: 'pinnapi', minDropPct: 8}, {
+    nowMs: Date.parse('2026-06-15T13:00:00Z'),
+    windowHours: 12
+  });
+  assert.equal(future.games_with_signals, 1);
+  assert.equal(future.pending_signals_count, 1);
+  assert.equal(future.signals[0].decision_utc, feed.generated_at_utc);
+
+  const historical = core.evaluate_signals([game], {source: 'pinnapi', minDropPct: 8});
+  assert.equal(historical.signals.length, 0);
+  assert.equal(historical.audit.counts.post_cutoff_snapshot, 1);
+});
+
+test('audita snapshots agregados antigos e resumos sem timestamp', () => {
+  const stale = core.normalize_feeds({pinnapi: {
+    generated_at_utc: '2026-06-15T09:00:00Z',
+    upcoming: [{
+      event_id: 'stale-feed',
+      home: 'Home FC',
+      away: 'Away FC',
+      league: 'Test League',
+      kickoff: '2026-06-15T18:00:00Z',
+      moves: [{k: 'tot|2.5|over', o: 2, c: 1.7, drop: 15}]
+    }]
+  }}, aliases, []);
+  const staleResult = core.upcomingSignals12h(stale.games, {source: 'pinnapi'}, {
+    nowMs: Date.parse('2026-06-15T13:00:00Z'),
+    windowHours: 12
+  });
+  assert.equal(staleResult.games_with_signals, 0);
+  assert.equal(staleResult.audit.counts.stale_snapshot, 1);
+  assert.equal(staleResult.games_without_signals[0].home_team, 'Home FC');
+
+  const untimed = core.normalize_feeds({pinnapi: {
+    upcoming: [{
+      event_id: 'untimed-feed',
+      home: 'Home FC',
+      away: 'Away FC',
+      league: 'Test League',
+      kickoff: '2026-06-15T18:00:00Z',
+      moves: [{k: 'tot|2.5|over', o: 2, c: 1.7, drop: 15}]
+    }]
+  }}, aliases, []);
+  const untimedResult = core.upcomingSignals12h(untimed.games, {source: 'pinnapi'}, {
+    nowMs: Date.parse('2026-06-15T13:00:00Z'),
+    windowHours: 12
+  });
+  assert.equal(untimedResult.games_with_signals, 0);
+  assert.equal(untimedResult.audit.counts.missing_timestamp, 1);
+});
