@@ -3,13 +3,13 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-19T20:49:02.632585+00:00",
- "messages": 18577,
+ "generated_at_utc": "2026-12-19T20:53:57.931591+00:00",
+ "messages": 18578,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
   "BETFAIR": 5206,
-  "STAKE_LOAD": 3290,
+  "STAKE_LOAD": 3291,
   "OPEN_GAME": 1137,
   "TOTALS_FORM": 419,
   "WEAKENED_LINEUP": 77,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 25752,
+  "versions": 25753,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-19T20:48:44.697036+00:00",
+  "last_collected_at_utc": "2026-12-19T20:53:57.742002+00:00",
   "impossible_ft_observations": 13,
   "hl_results": 666,
   "hl_vs_bot_disagreements": 4,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 19,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-19T20:48:44.697036+00:00",
+  "collector_last_run_utc": "2026-12-19T20:53:57.742002+00:00",
   "name_review": [
    {
     "bot": [
@@ -489,13 +489,13 @@
   "deleted_by_bot": 0,
   "ended_after_90": 22,
   "hl_vs_bsd_disagreements": 0,
-  "stake_original_seen": 2522,
-  "stake_no_score_after_kickoff": 404,
-  "stake_sent_45_after_kickoff": 819,
+  "stake_original_seen": 2523,
+  "stake_no_score_after_kickoff": 405,
+  "stake_sent_45_after_kickoff": 820,
   "goal_lists": 3631,
   "goal_lists_consistent": 1370
  },
- "unique_bets": 6221,
+ "unique_bets": 6222,
  "settled_bets": 4724,
  "unsettled_market": 1101,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -2818,7 +2818,7 @@
    "note": "ok"
   },
   "STAKE_LOAD/pre": {
-   "bets": 1476,
+   "bets": 1477,
    "settled": 880,
    "matches": 440,
    "wins": 422,
@@ -3827,7 +3827,7 @@
    "by_bot_mark": 0,
    "per_day": 0.2,
    "days_to_hint": 154,
-   "days_to_conclusion": 1879,
+   "days_to_conclusion": 1880,
    "prudent_rate": 0.5021,
    "prob_above": 0.784,
    "edge": 0.0988,
@@ -3949,7 +3949,7 @@
    "prob_above_cut": 0.1763
   },
   "STAKE_LOAD": {
-   "signals": 2609,
+   "signals": 2610,
    "with_result": 1444,
    "hits": 689,
    "misses": 713,
@@ -4707,7 +4707,7 @@
    },
    {
     "n": 137,
-    "signals": 279,
+    "signals": 280,
     "hits": 40,
     "misses": 97,
     "hit_rate": 0.292,
@@ -5518,7 +5518,7 @@
    },
    {
     "n": 353,
-    "signals": 569,
+    "signals": 570,
     "hits": 92,
     "misses": 261,
     "hit_rate": 0.261,
@@ -5573,8 +5573,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 7171,
-   "eligible": 6203,
+   "total": 7172,
+   "eligible": 6204,
    "excluded": 968,
    "reasons": {
     "no_valid_odds": 741,
@@ -5590,7 +5590,7 @@
   "exploratory": {
    "scope": "all_signals_not_for_recommendations",
    "counts": {
-    "em observação": 24053,
+    "em observação": 24061,
     "abandonada": 1815,
     "promissora": 272
    },
@@ -6647,11 +6647,11 @@
     }
    ]
   },
-  "hypotheses": 26140,
+  "hypotheses": 26148,
   "tested": 9390,
   "corrected_bar": null,
   "counts": {
-   "em observação": 23997,
+   "em observação": 24005,
    "abandonada": 2022,
    "promissora": 121
   },
@@ -10375,273 +10375,131 @@
      "league": "Italian Serie A",
      "family": "Stake",
      "type": "STAKE_LOAD",
-     "phase": "live",
+     "phase": "pre",
      "when": "a decorrer",
      "kickoff_utc": "2026-12-19T19:45+00:00",
-     "date_utc": "2026-12-19T20:21:44+00:00",
+     "date_utc": "2026-12-19T20:53:28+00:00",
      "minute": null,
-     "score_at_signal": [
-      0,
-      1
-     ],
-     "market": "Half Time Total Goals",
-     "selection": "Over 1.5",
-     "odds": 2.33,
-     "odds_last": 2.33,
-     "max_mult": 1,
-     "share": null,
-     "share_last": null,
-     "verdict": "evitar",
-     "conflict": false,
-     "validated": false,
-     "odds_band": "odd 2,00 a 3,00",
-     "odds_band_n": 363,
-     "good": [],
-     "good_total": 0,
-     "bad": [
-      {
-       "id": "Stake | Competição = liga & Dia = fim de semana & Mercado = outros mercados",
-       "conditions": [
-        [
-         "Competição",
-         "liga"
-        ],
-        [
-         "Dia",
-         "fim de semana"
-        ],
-        [
-         "Mercado",
-         "outros mercados"
-        ]
-       ],
-       "n": 427,
-       "games": 220,
-       "hits": 183,
-       "break_even": 0.4986,
-       "prob_above": 0.001,
-       "roi": -0.1817,
-       "economics": {
-        "admitted": 264,
-        "results_confirmed": 128,
-        "wins": 59,
-        "losses": 67,
-        "voids": 2,
-        "imputed_losses": 116,
-        "pending": 17,
-        "quarantined": 3,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 112,
-         "pre": 152
-        },
-        "decision_days": 9,
-        "largest_day_share": 0.1762,
-        "se_day_clustered_odds_minus_2pct": 0.0365,
-        "mean_advertised_odds": 2.2367,
-        "resolved_stake_units": 244,
-        "profit_advertised": -126.17,
-        "profit_odds_minus_2pct": -128.4866,
-        "roi_advertised": -0.5171,
-        "roi_odds_minus_2pct": -0.5266,
-        "confirmed_hit_rate": 0.4683,
-        "expected_profit": null
-       },
-       "edge": -0.1013,
-       "status": "abandonada",
-       "source": "gerador"
-      },
-      {
-       "id": "Stake | Dia = fim de semana & Mercado = outros mercados",
-       "conditions": [
-        [
-         "Dia",
-         "fim de semana"
-        ],
-        [
-         "Mercado",
-         "outros mercados"
-        ]
-       ],
-       "n": 468,
-       "games": 238,
-       "hits": 206,
-       "break_even": 0.4993,
-       "prob_above": 0.0014,
-       "roi": -0.1827,
-       "economics": {
-        "admitted": 296,
-        "results_confirmed": 143,
-        "wins": 67,
-        "losses": 74,
-        "voids": 2,
-        "imputed_losses": 132,
-        "pending": 18,
-        "quarantined": 3,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 125,
-         "pre": 171
-        },
-        "decision_days": 10,
-        "largest_day_share": 0.1636,
-        "se_day_clustered_odds_minus_2pct": 0.0339,
-        "mean_advertised_odds": 2.2183,
-        "resolved_stake_units": 275,
-        "profit_advertised": -143.03,
-        "profit_odds_minus_2pct": -145.6294,
-        "roi_advertised": -0.5201,
-        "roi_odds_minus_2pct": -0.5296,
-        "confirmed_hit_rate": 0.4752,
-        "expected_profit": null
-       },
-       "edge": -0.0949,
-       "status": "abandonada",
-       "source": "gerador"
-      }
-     ],
-     "bad_total": 156
-    },
-    {
-     "match_id": "roma-vs-juventus-20261219",
-     "match": "Roma — Juventus",
-     "league": "Italian Serie A",
-     "family": "Stake",
-     "type": "STAKE_LOAD",
-     "phase": "live",
-     "when": "a decorrer",
-     "kickoff_utc": "2026-12-19T19:45+00:00",
-     "date_utc": "2026-12-19T20:21:51+00:00",
-     "minute": null,
-     "score_at_signal": [
-      0,
-      1
-     ],
+     "score_at_signal": null,
      "market": "Match Result",
-     "selection": "Juventus",
-     "odds": 1.76,
-     "odds_last": 1.76,
+     "selection": "AS Roma",
+     "odds": 17.5,
+     "odds_last": 17.5,
      "max_mult": 1,
      "share": null,
      "share_last": null,
      "verdict": "evitar",
      "conflict": false,
      "validated": false,
-     "odds_band": "odd 1,50 a 2,00",
-     "odds_band_n": 787,
+     "odds_band": "odd acima de 3,00",
+     "odds_band_n": 133,
      "good": [],
      "good_total": 0,
      "bad": [
       {
-       "id": "Stake | Competição = liga & Dia = fim de semana & Mercado = outros mercados",
+       "id": "Stake | Momento do aviso = mais de 45 min depois do início & Valor da aposta = 10 mil $ ou mais",
        "conditions": [
         [
-         "Competição",
-         "liga"
+         "Momento do aviso",
+         "mais de 45 min depois do início"
         ],
         [
-         "Dia",
-         "fim de semana"
-        ],
-        [
-         "Mercado",
-         "outros mercados"
+         "Valor da aposta",
+         "10 mil $ ou mais"
         ]
        ],
-       "n": 427,
-       "games": 220,
-       "hits": 183,
-       "break_even": 0.4986,
-       "prob_above": 0.001,
-       "roi": -0.1817,
+       "n": 269,
+       "games": 204,
+       "hits": 112,
+       "break_even": 0.5206,
+       "prob_above": 0.0002,
+       "roi": -0.1759,
        "economics": {
-        "admitted": 264,
-        "results_confirmed": 128,
-        "wins": 59,
-        "losses": 67,
-        "voids": 2,
-        "imputed_losses": 116,
-        "pending": 17,
-        "quarantined": 3,
+        "admitted": 180,
+        "results_confirmed": 124,
+        "wins": 52,
+        "losses": 69,
+        "voids": 3,
+        "imputed_losses": 49,
+        "pending": 6,
+        "quarantined": 1,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
-         "live": 112,
-         "pre": 152
+         "live": 180
         },
-        "decision_days": 9,
-        "largest_day_share": 0.1762,
-        "se_day_clustered_odds_minus_2pct": 0.0365,
-        "mean_advertised_odds": 2.2367,
-        "resolved_stake_units": 244,
-        "profit_advertised": -126.17,
-        "profit_odds_minus_2pct": -128.4866,
-        "roi_advertised": -0.5171,
-        "roi_odds_minus_2pct": -0.5266,
-        "confirmed_hit_rate": 0.4683,
+        "decision_days": 29,
+        "largest_day_share": 0.1214,
+        "se_day_clustered_odds_minus_2pct": 0.0786,
+        "mean_advertised_odds": 2.001,
+        "resolved_stake_units": 173,
+        "profit_advertised": -67.52,
+        "profit_odds_minus_2pct": -69.5596,
+        "roi_advertised": -0.3903,
+        "roi_odds_minus_2pct": -0.4021,
+        "confirmed_hit_rate": 0.4298,
         "expected_profit": null
        },
-       "edge": -0.1013,
+       "edge": -0.1192,
        "status": "abandonada",
        "source": "gerador"
       },
       {
-       "id": "Stake | Dia = fim de semana & Mercado = outros mercados",
+       "id": "Stake | Momento do aviso = mais de 45 min depois do início & Número de apostas = uma & Valor da aposta = 10 mil $ ou mais",
        "conditions": [
         [
-         "Dia",
-         "fim de semana"
+         "Momento do aviso",
+         "mais de 45 min depois do início"
         ],
         [
-         "Mercado",
-         "outros mercados"
+         "Número de apostas",
+         "uma"
+        ],
+        [
+         "Valor da aposta",
+         "10 mil $ ou mais"
         ]
        ],
-       "n": 468,
-       "games": 238,
-       "hits": 206,
-       "break_even": 0.4993,
-       "prob_above": 0.0014,
-       "roi": -0.1827,
+       "n": 225,
+       "games": 177,
+       "hits": 94,
+       "break_even": 0.5179,
+       "prob_above": 0.0004,
+       "roi": -0.1865,
        "economics": {
-        "admitted": 296,
-        "results_confirmed": 143,
-        "wins": 67,
-        "losses": 74,
-        "voids": 2,
-        "imputed_losses": 132,
-        "pending": 18,
-        "quarantined": 3,
+        "admitted": 160,
+        "results_confirmed": 106,
+        "wins": 44,
+        "losses": 59,
+        "voids": 3,
+        "imputed_losses": 48,
+        "pending": 5,
+        "quarantined": 1,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
-         "live": 125,
-         "pre": 171
+         "live": 160
         },
-        "decision_days": 10,
-        "largest_day_share": 0.1636,
-        "se_day_clustered_odds_minus_2pct": 0.0339,
-        "mean_advertised_odds": 2.2183,
-        "resolved_stake_units": 275,
-        "profit_advertised": -143.03,
-        "profit_odds_minus_2pct": -145.6294,
-        "roi_advertised": -0.5201,
-        "roi_odds_minus_2pct": -0.5296,
-        "confirmed_hit_rate": 0.4752,
+        "decision_days": 28,
+        "largest_day_share": 0.1234,
+        "se_day_clustered_odds_minus_2pct": 0.0807,
+        "mean_advertised_odds": 2.0009,
+        "resolved_stake_units": 154,
+        "profit_advertised": -63.26,
+        "profit_odds_minus_2pct": -65.0048,
+        "roi_advertised": -0.4108,
+        "roi_odds_minus_2pct": -0.4221,
+        "confirmed_hit_rate": 0.4272,
         "expected_profit": null
        },
-       "edge": -0.0949,
+       "edge": -0.1235,
        "status": "abandonada",
        "source": "gerador"
       }
      ],
-     "bad_total": 149
+     "bad_total": 74
     },
     {
      "match_id": "utrecht-vs-sc-heerenveen-20261219",
@@ -10916,133 +10774,6 @@
       }
      ],
      "bad_total": 98
-    },
-    {
-     "match_id": "maghreb-fes-vs-horoya-20261219",
-     "match": "Maghreb Fes — Horoya",
-     "league": "Africa CAF Champions League",
-     "family": "Jogo aberto",
-     "type": "OPEN_GAME",
-     "phase": "live",
-     "when": "a decorrer",
-     "kickoff_utc": null,
-     "date_utc": "2026-12-19T20:19:27+00:00",
-     "minute": 60,
-     "score_at_signal": [
-      2,
-      0
-     ],
-     "market": "Asian Total",
-     "selection": "Over 2.75",
-     "odds": 1.82,
-     "odds_last": 1.82,
-     "max_mult": 1,
-     "share": null,
-     "share_last": null,
-     "verdict": "evitar",
-     "conflict": false,
-     "validated": false,
-     "odds_band": "odd 1,50 a 2,00",
-     "odds_band_n": 556,
-     "good": [],
-     "good_total": 0,
-     "bad": [
-      {
-       "id": "Jogo aberto | Golos em falta para ganhar = até 1 golo",
-       "conditions": [
-        [
-         "Golos em falta para ganhar",
-         "até 1 golo"
-        ]
-       ],
-       "n": 708,
-       "games": 708,
-       "hits": 396,
-       "break_even": 0.5955,
-       "prob_above": 0.0096,
-       "roi": -0.0508,
-       "economics": {
-        "admitted": 1006,
-        "results_confirmed": 949,
-        "wins": 390,
-        "losses": 306,
-        "voids": 253,
-        "imputed_losses": 46,
-        "pending": 10,
-        "quarantined": 1,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 1006
-        },
-        "decision_days": 33,
-        "largest_day_share": 0.0824,
-        "se_day_clustered_odds_minus_2pct": 0.025,
-        "mean_advertised_odds": 1.7225,
-        "resolved_stake_units": 995,
-        "profit_advertised": -93.23,
-        "profit_odds_minus_2pct": -105.9054,
-        "roi_advertised": -0.0937,
-        "roi_odds_minus_2pct": -0.1064,
-        "confirmed_hit_rate": 0.5603,
-        "expected_profit": null
-       },
-       "edge": -0.0437,
-       "status": "abandonada",
-       "source": "gerador"
-      },
-      {
-       "id": "Jogo aberto | Confiança indicada pelo bot = menos de 95 % & Golos em falta para ganhar = até 1 golo",
-       "conditions": [
-        [
-         "Confiança indicada pelo bot",
-         "menos de 95 %"
-        ],
-        [
-         "Golos em falta para ganhar",
-         "até 1 golo"
-        ]
-       ],
-       "n": 383,
-       "games": 383,
-       "hits": 210,
-       "break_even": 0.5974,
-       "prob_above": 0.0112,
-       "roi": -0.0713,
-       "economics": {
-        "admitted": 523,
-        "results_confirmed": 497,
-        "wins": 206,
-        "losses": 169,
-        "voids": 122,
-        "imputed_losses": 19,
-        "pending": 7,
-        "quarantined": 0,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "live": 523
-        },
-        "decision_days": 32,
-        "largest_day_share": 0.0872,
-        "se_day_clustered_odds_minus_2pct": 0.0297,
-        "mean_advertised_odds": 1.7168,
-        "resolved_stake_units": 516,
-        "profit_advertised": -53.395,
-        "profit_odds_minus_2pct": -60.0171,
-        "roi_advertised": -0.1035,
-        "roi_odds_minus_2pct": -0.1163,
-        "confirmed_hit_rate": 0.5493,
-        "expected_profit": null
-       },
-       "edge": -0.0577,
-       "status": "abandonada",
-       "source": "gerador"
-      }
-     ],
-     "bad_total": 169
     },
     {
      "match_id": "stade-mouscronnois-vs-sg-tertre-hautrage-20261219",
@@ -12121,9 +11852,9 @@
     "misto": 12,
     "sem evidência": 0,
     "contraditório": 0,
-    "evitar": 15
+    "evitar": 13
    },
-   "generated_utc": "2026-12-19T20:49:02+00:00",
+   "generated_utc": "2026-12-19T20:53:57+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -12136,7 +11867,7 @@
   "track": {
    "by_source": {
     "gerador": {
-     "hypotheses": 26042,
+     "hypotheses": 26050,
      "with_prospective_evidence": 12990,
      "prospective_games": 780114
     },
@@ -511073,7 +510804,7 @@
    },
    "criteria_sha256": "dedf0eb3dd1ce73dbb999bdd56f6d0108fa3f69fe39bb5156da662b4c84525e0",
    "counts": {
-    "em_observacao": 5365,
+    "em_observacao": 5373,
     "evidencia_insuficiente": 2823,
     "rejeitada": 17941,
     "validada": 0
@@ -511093,7 +510824,7 @@
     "non_positive_return": 1940,
     "below_decision_minimum": 1835,
     "not_significant_after_multiplicity": 1669,
-    "no_prospective_results": 1583,
+    "no_prospective_results": 1591,
     "concentrated_in_few_days": 1544,
     "redundant_game_set": 1423,
     "experimental_profile": 44,
@@ -513392,10 +513123,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 6221,
+  "total_bets": 6222,
   "settled_bets": 4724,
   "committed_games": 2603,
-  "bets_with_fixture": 6203,
+  "bets_with_fixture": 6204,
   "max_units_per_game": 35,
   "games_with_multiple_units": 938,
   "timed_settlements": 4716,
@@ -556949,6 +556680,13 @@
     "w": null,
     "o": 1.95,
     "t": "POLYMARKET"
+   },
+   {
+    "d": "2026-12-19T20:53:57.742002+00:00",
+    "z": null,
+    "w": null,
+    "o": 17.5,
+    "t": "STAKE_LOAD"
    }
   ]
  },
@@ -556982,7 +556720,7 @@
     "by_bot_mark": 0,
     "per_day": 1.1,
     "days_to_hint": 0,
-    "days_to_conclusion": 242
+    "days_to_conclusion": 243
    },
    "BETFAIR/pre": {
     "signals": 727,
@@ -557072,7 +556810,7 @@
     "days_to_conclusion": 0
    },
    "STAKE_LOAD": {
-    "signals": 2516,
+    "signals": 2517,
     "with_result": 1389,
     "hits": 666,
     "misses": 684,
@@ -557612,7 +557350,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 6221,
+   "bets": 6222,
    "settled": 4724,
    "matches": 2227,
    "wins": 2254,
@@ -557722,6 +557460,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-19T20:53:28+00:00",
+   "match_id": "roma-vs-juventus-20261219",
+   "group": "STAKE_LOAD/pre",
+   "match": "Roma — Juventus",
+   "selection": "Match Result: AS Roma",
+   "odds": 17.5,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-19T20:47:41+00:00",
    "match_id": "roma-vs-juventus-20261219",
@@ -558522,22 +558273,6 @@
    "match": "Rijeka — Slaven Belupo",
    "selection": "Over 3",
    "odds": 1.94,
-   "ft": [
-    2,
-    1
-   ],
-   "w": 0.0,
-   "settled_by": "resultado",
-   "n_signals": 1,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-19T18:16:39+00:00",
-   "match_id": "kriens-vs-neuchatel-xamax-20261219",
-   "group": "OPEN_GAME",
-   "match": "Kriens — Neuchatel Xamax",
-   "selection": "Over 3",
-   "odds": 1.87,
    "ft": [
     2,
     1
@@ -559990,6 +559725,15 @@
      "share": 65.0,
      "market": "Asian Total",
      "total": 10000.0
+    },
+    {
+     "d": "2026-12-19T20:53:28+00:00",
+     "k": "STAKE_LOAD",
+     "phase": "pre",
+     "selection": "AS Roma",
+     "odds": 17.5,
+     "market": "Match Result",
+     "total": 36000.0
     }
    ],
    "goals": null,
@@ -560629,40 +560373,6 @@
    "ft": [
     1,
     0
-   ]
-  },
-  "kriens-vs-neuchatel-xamax-20261219": {
-   "teams": [
-    "Kriens",
-    "Neuchatel Xamax"
-   ],
-   "events": [
-    {
-     "d": "2026-12-19T18:16:39+00:00",
-     "k": "OPEN_GAME",
-     "phase": "live",
-     "selection": "Over 3",
-     "odds": 1.87,
-     "minute": 59,
-     "score_at_signal": [
-      1,
-      1
-     ],
-     "rhythm": 91,
-     "bot_over_pct": 75,
-     "market": "Asian Total"
-    }
-   ],
-   "goals": [
-    [
-     77,
-     "2-1"
-    ]
-   ],
-   "goals_source": "bot",
-   "ft": [
-    2,
-    1
    ]
   },
   "rijeka-vs-slaven-belupo-20261219": {
@@ -567554,7 +567264,7 @@
    "day": "2026-12-18"
   },
   {
-   "bets": 339,
+   "bets": 340,
    "settled": 197,
    "wins": 92,
    "units": -19.05,
