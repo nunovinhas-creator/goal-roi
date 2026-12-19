@@ -406325,6 +406325,25 @@
   "family": "Stake",
   "source": "gerador"
  },
+ "Stake | Faixa de odd = odd 2,00 a 3,00 & Liga = Dutch Eredivisie & Valor da aposta = 10 mil $ ou mais": {
+  "born_utc": "2026-12-19T20:39:35+00:00",
+  "conditions": [
+   [
+    "Faixa de odd",
+    "odd 2,00 a 3,00"
+   ],
+   [
+    "Liga",
+    "Dutch Eredivisie"
+   ],
+   [
+    "Valor da aposta",
+    "10 mil $ ou mais"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
  "Stake | Faixa de odd = odd 2,00 a 3,00 & Liga = Dutch Eredivisie & Valor da aposta = menos de 10 mil $": {
   "born_utc": "2026-12-06T11:36:45+00:00",
   "conditions": [
@@ -449049,6 +449068,17 @@
   "family": "Stake",
   "source": "gerador"
  },
+ "Stake | Liga = Dutch Eerste Divisie": {
+  "born_utc": "2026-12-19T20:39:35+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "Dutch Eerste Divisie"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
  "Stake | Liga = Dutch Eredivisie": {
   "born_utc": "2026-11-22T10:29:02+00:00",
   "conditions": [
@@ -449180,6 +449210,44 @@
    [
     "Marcador no momento",
     "empatado"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
+ "Stake | Liga = Dutch Eredivisie & Marcador no momento = empatado & Outros sinais no mesmo jogo = jogo com vários tipos de sinal": {
+  "born_utc": "2026-12-19T20:39:35+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "Dutch Eredivisie"
+   ],
+   [
+    "Marcador no momento",
+    "empatado"
+   ],
+   [
+    "Outros sinais no mesmo jogo",
+    "jogo com vários tipos de sinal"
+   ]
+  ],
+  "family": "Stake",
+  "source": "gerador"
+ },
+ "Stake | Liga = Dutch Eredivisie & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = sim": {
+  "born_utc": "2026-12-19T20:39:35+00:00",
+  "conditions": [
+   [
+    "Liga",
+    "Dutch Eredivisie"
+   ],
+   [
+    "Marcador no momento",
+    "empatado"
+   ],
+   [
+    "Sinal anterior de outro tipo no mesmo jogo",
+    "sim"
    ]
   ],
   "family": "Stake",
