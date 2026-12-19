@@ -203,6 +203,59 @@
     .bt-profit-card { padding: 11px; }
     .bt-count-item { flex: 1 1 120px; }
   }
+  /* Sinais futuros: cartões compactos em ecrãs pequenos */
+  @media (max-width: 640px) {
+    #v-backtest, #v-backtest .bt-future-box, #v-backtest .table-wrap {
+      min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box;
+    }
+    #v-backtest { overflow-x: clip; }
+    .bt-future-box { padding: 10px; border-radius: 12px; }
+    .bt-future-head { align-items: flex-start; }
+    .bt-future-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .bt-future-kpi { min-width: 0; padding: 8px; }
+    .bt-future-kpi small { font-size: .68rem; line-height: 1.25; }
+    .bt-future-kpi strong { font-size: .96rem; overflow-wrap: anywhere; }
+    .bt-future-box .table-wrap { overflow: visible; }
+    .bt-future-table, .bt-future-table tbody { display: block; width: 100%; min-width: 0; }
+    .bt-future-table thead { display: none; }
+    .bt-future-table tbody { display: grid; gap: 8px; }
+    .bt-future-table tbody tr {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px 10px; padding: 10px; min-width: 0;
+      border: 1px solid var(--line); border-radius: 11px;
+      background: var(--bg, var(--card)); box-sizing: border-box;
+    }
+    .bt-future-table tbody tr[style] { border-top: 1px solid var(--line) !important; }
+    .bt-future-table tbody td {
+      display: block; min-width: 0; padding: 0; border: 0;
+      font-size: .76rem; line-height: 1.3; overflow-wrap: anywhere;
+    }
+    .bt-future-table tbody td::before {
+      display: block; margin-bottom: 2px; color: var(--mut);
+      font-size: .64rem; font-weight: 750; text-transform: uppercase; letter-spacing: .025em;
+    }
+    .bt-future-table tbody td:nth-child(1)::before { content: "Início (PT)"; }
+    .bt-future-table tbody td:nth-child(2)::before { content: "Competição"; }
+    .bt-future-table tbody td:nth-child(3)::before { content: "Jogo"; }
+    .bt-future-table tbody td:nth-child(4)::before { content: "Fonte"; }
+    .bt-future-table tbody td:nth-child(5)::before { content: "Mercado"; }
+    .bt-future-table tbody td:nth-child(6)::before { content: "Seleção"; }
+    .bt-future-table tbody td:nth-child(7)::before { content: "Odd actual"; }
+    .bt-future-table tbody td:nth-child(8)::before { content: "Variação real"; }
+    .bt-future-table tbody td:nth-child(9)::before { content: "Queda reportada"; }
+    .bt-future-table tbody td:nth-child(10)::before { content: "Registo"; }
+    .bt-future-table tbody td:nth-child(11)::before { content: "Estado"; }
+    .bt-future-table tbody td:nth-child(3) { grid-column: 1 / -1; font-size: .84rem; }
+    .bt-future-table tbody td:nth-child(5), .bt-future-table tbody td:nth-child(6),
+    .bt-future-table tbody td:nth-child(10), .bt-future-table tbody td:nth-child(11) { grid-column: span 2; }
+    .bt-future-table tbody td:nth-child(7), .bt-future-table tbody td:nth-child(8) {
+      font-size: .9rem; font-weight: 750;
+    }
+    .bt-future-table tbody td[colspan] { grid-column: 1 / -1; padding: 8px; }
+    .bt-future-badge { white-space: normal; }
+    #bt-future-audit { padding: 10px; overflow-wrap: anywhere; }
+    #bt-future-audit ul { padding-left: 18px; }
+  }
   @media print { .bt-future-actions, #bt-future-refresh { display: none !important; } .bt-future-table { min-width: 0; width: 100%; font-size: 7pt; }
     @page { size: landscape; }
     body { max-width: none; padding: 0; }
