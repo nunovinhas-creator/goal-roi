@@ -1064,25 +1064,15 @@
 
 
   function collectEligibleSignalsForGame(game, params, audit) {
-    if (!game || !game.kickoff_utc) return [];
-    if (!Array.isArray(game.markets) || !game.markets.length) {
-      addAudit(audit, 'no_market_data', {match_id: game.match_id});
-      return [];
-    }
+    if (!game || !Array.isArray(game.markets) || !game.kickoff_utc) return [];
     var kickoffMs = Date.parse(game.kickoff_utc);
     if (!Number.isFinite(kickoffMs)) return [];
     var choices = [];
     game.markets.forEach(function (market) {
-      if (!selectedMarket(market.market_group, params)) {
-        addAudit(audit, 'market_not_selected', {match_id: game.match_id, market: market.market_label});
-        return;
-      }
+      if (!selectedMarket(market.market_group, params)) return;
       if (!marketSourceEnabled(market.source, params.source) && !(market.sources || []).some(function (source) {
         return marketSourceEnabled(source, params.source);
-      })) {
-        addAudit(audit, 'source_not_selected', {match_id: game.match_id, market: market.market_label, source: market.source});
-        return;
-      }
+      })) return;
       var candidate = chooseCandidate(game, market, params, audit);
       if (!candidate || !validOdds(candidate.odd_current)) return;
       if (!params.includeLive && candidate.is_live) return;
@@ -1301,15 +1291,25 @@
   }
 
   function collectUpcomingSignalsForGame(game, params, nowMs, audit) {
-    if (!game || !Array.isArray(game.markets) || !game.kickoff_utc) return [];
+    if (!game || !game.kickoff_utc) return [];
+    if (!Array.isArray(game.markets) || !game.markets.length) {
+      addAudit(audit, 'no_market_data', {match_id: game.match_id});
+      return [];
+    }
     var kickoffMs = Date.parse(game.kickoff_utc);
     if (!Number.isFinite(kickoffMs)) return [];
     var choices = [];
     game.markets.forEach(function (market) {
-      if (!selectedMarket(market.market_group, params)) return;
+      if (!selectedMarket(market.market_group, params)) {
+        addAudit(audit, 'market_not_selected', {match_id: game.match_id, market: market.market_label});
+        return;
+      }
       if (!marketSourceEnabled(market.source, params.source) && !(market.sources || []).some(function (source) {
         return marketSourceEnabled(source, params.source);
-      })) return;
+      })) {
+        addAudit(audit, 'source_not_selected', {match_id: game.match_id, market: market.market_label, source: market.source});
+        return;
+      }
       var auditCountBefore = Object.keys(audit.counts).reduce(function (sum, key) { return sum + audit.counts[key]; }, 0);
       var candidate = pickLatestUpcomingCandidate(game, market, params, nowMs, audit);
       if (!candidate) {
