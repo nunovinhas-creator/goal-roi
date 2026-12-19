@@ -402,6 +402,10 @@
           </tbody>
         </table>
       </div>
+      <div class="panel" id="bt-future-audit" style="margin-top:12px" aria-live="polite">
+        <h3 style="margin-top:0">Auditoria dos jogos sem sinal</h3>
+        <p class="sub">Aguardando avaliação dos mercados e dos snapshots.</p>
+      </div>
     </div>
     <div class="filters" id="bt-filters">
       <div class="bt-controls">
@@ -1303,7 +1307,7 @@
       : '';
     document.getElementById('bt-audit-summary').textContent =
       'Pré-jogo: entrada fixada em 6 h antes do início; último snapshot no máximo 120 minutos antes do corte. Ao vivo: primeira observação elegível posterior ao início e anterior à hora em que o resultado ficou disponível; sem timestamp do resultado a entrada ao vivo é excluída. Handicap ao vivo usa apenas golos marcados após o score capturado na entrada. Queda real = (odd actual / odd inicial − 1) × 100; valores negativos indicam queda. Fontes Pinnacle/pinnapi duplicadas por mercado são reduzidas a um único sinal. ' +
-      'Registos de OddsPapi e pinnapi agregados sem timestamps não podem provar que a odd estava disponível no corte; estão excluídos dos sinais.';
+      'Nos feeds agregados, generated_at_utc só identifica a hora do snapshot publicado, não a hora individual de cada movimento. Esse timestamp pode validar um snapshot actual na janela futura (até 120 minutos), mas no backtest pré-jogo o snapshot continua obrigado a ser anterior ao corte de 6 horas. Sem hora do snapshot ou com snapshot fora da janela, o registo é excluído e explicado na auditoria.';
     document.getElementById('bt-audit-list').innerHTML = auditItems + unmatchedHtml
       || '<li>Sem inconsistências de odds ou resultados não reconciliados.</li>';
     var sourceLabel = btNormalized.games.length + ' jogos normalizados; ' + normalization.duplicate_records + ' registos fundidos entre feeds; ' +
@@ -1311,7 +1315,7 @@
     document.getElementById('bt-status').textContent = sourceLabel + ' Universo limitado às selecções publicadas nos feeds Pinnacle e pinnapi.';
     document.getElementById('bt-limitation').hidden = !(audit.missing_timestamp || audit.insufficient_opening_history || normalization.unreconciled_results);
     document.getElementById('bt-limitation').textContent =
-      'Limitação estatística: as fichas agregadas do histórico têm odds de abertura/fecho e campos 6 h/2 h, mas não publicam o timestamp individual de cada preço. Estes registos não são convertidos em entradas. Resultados sem jogo compatível aparecem na auditoria e não são atribuídos. Pré-jogo, só snapshots de qualquer feed com timestamp e preço anterior ao corte podem gerar apostas; ao vivo exige uma observação posterior ao início e anterior à disponibilidade do resultado. Resultados de cantos/cartões ficam pendentes se a estatística final não estiver na fonte.';
+      'Limitação estatística: generated_at_utc identifica a publicação do snapshot agregado, não cada movimento individual. Na janela futura, esse snapshot pode ser usado como estado actual se tiver no máximo 120 minutos; no backtest pré-jogo, tem sempre de ser anterior ao corte de 6 horas. Movimentos sem timestamp verificável continuam excluídos. Resultados sem jogo compatível não são atribuídos; ao vivo exige hora posterior ao início e anterior à disponibilidade do resultado.';
     btRenderRows();
     try { btRenderFutureSection(BacktestCore.upcomingSignals12h(btNormalized.games, btParams(), {nowMs: Date.now(), windowHours: 12})); } catch (e) {}
   }
@@ -1407,12 +1411,58 @@
       return '<div class="bt-future-kpi"><small>' + esc(item[0]) + '</small><strong>' + esc(String(item[1])) + '</strong></div>';
     }).join('');
   }
+  function btRenderFutureAudit(data) {
+    var el = document.getElementById('bt-future-audit');
+    if (!el) return;
+    if (!data) {
+      el.innerHTML = '<h3 style="margin-top:0">Auditoria dos jogos sem sinal</h3><p class="sub">Sem dados de auditoria disponíveis.</p>';
+      return;
+    }
+    var labels = {
+      missing_timestamp: 'Timestamp em falta',
+      stale_snapshot: 'Snapshot com mais de 120 minutos',
+      future_snapshot_timestamp: 'Timestamp posterior à actualização',
+      post_kickoff_snapshot: 'Snapshot posterior ao início',
+      insufficient_opening_history: 'Histórico de abertura insuficiente',
+      no_eligible_snapshot: 'Sem snapshot elegível',
+      invalid_current_odds: 'Odd actual inválida',
+      drop_below_minimum: 'Queda inferior ao mínimo',
+      odds_out_of_range: 'Odd fora do intervalo',
+      live_excluded: 'Mercado ao vivo excluído',
+      consensus_not_met: 'Consenso mínimo não atingido',
+      market_not_selected: 'Tipo de mercado não seleccionado',
+      source_not_selected: 'Fonte não seleccionada',
+      no_market_data: 'Sem dados de mercado'
+    };
+    var counts = data.audit && data.audit.counts ? data.audit.counts : {};
+    var entries = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    var summary = entries.length
+      ? '<ul>' + entries.map(function (key) {
+          return '<li><b>' + esc(labels[key] || key.replace(/_/g, ' ')) + ':</b> ' + esc(String(counts[key])) + ' ocorrências</li>';
+        }).join('') + '</ul>'
+      : '<p class="sub">Não foram registadas exclusões por mercado. Confirme se os tipos de mercado seleccionados estão disponíveis nos feeds.</p>';
+    var excluded = Array.isArray(data.games_without_signals) ? data.games_without_signals : [];
+    var examples = excluded.slice(0, 10).map(function (game) {
+      var reasons = Object.keys(game.reasons || {}).sort(function (a, b) { return game.reasons[b] - game.reasons[a]; })
+        .slice(0, 3).map(function (key) {
+          return (labels[key] || key.replace(/_/g, ' ')) + ' (' + game.reasons[key] + ')';
+        }).join('; ');
+      return '<li><b>' + esc([game.home_team, game.away_team].filter(Boolean).join(' – ') || 'Jogo sem identificação') +
+        '</b> · ' + esc(game.competition || 'Competição desconhecida') +
+        (reasons ? '<br><span class="sub">' + esc(reasons) + '</span>' : '<br><span class="sub">Sem mercados avaliáveis com os filtros actuais.</span>') + '</li>';
+    }).join('');
+    el.innerHTML = '<h3 style="margin-top:0">Auditoria dos jogos sem sinal</h3>' +
+      '<p class="sub">' + esc(String(excluded.length)) + ' jogos sem sinal na janela. As contagens abaixo são ocorrências por mercado, não número de jogos únicos.</p>' +
+      summary +
+      (examples ? '<details><summary>Ver até 10 jogos sem sinal</summary><ul>' + examples + '</ul></details>' : '');
+  }
   function btRenderFutureSection(data) {
     btRenderFutureKpis(data);
+    btRenderFutureAudit(data);
     var tbody = document.getElementById('bt-future-rows');
     if (!tbody) return;
     if (!data || !Array.isArray(data.signals) || !data.signals.length) {
-      tbody.innerHTML = '<tr><td colspan="11" class="empty">Sem sinais detectados para jogos futuros nas próximas 12 horas com os filtros actuais.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="11" class="empty">Sem sinais elegíveis. Consulte a auditoria abaixo para identificar os motivos por mercado e por jogo.</td></tr>';
       return;
     }
     tbody.innerHTML = data.signals.map(function (row, idx) {
@@ -1421,6 +1471,7 @@
         ? '—'
         : btFmt(row.reported_drop_pct) + ' %';
       var regTime = row.decision_utc ? btFormatLisbon(row.decision_utc) : '—';
+      var regBasis = row.timestamp_basis === 'feed_generated_at' ? 'Snapshot do feed' : 'Observação do mercado';
       var kickoffTime = row.kickoff_utc ? btFormatLisbon(row.kickoff_utc) : '—';
       return '<tr' + (isFirstInGame && idx > 0 ? ' style="border-top:2px solid var(--line)"' : '') + '>' +
         '<td>' + esc(kickoffTime) + '</td>' +
@@ -1432,7 +1483,7 @@
         '<td>' + esc(btFmt(row.odd_current)) + '</td>' +
         '<td class="' + cls(-row.real_delta_pct) + '">' + esc(btFmt(row.real_delta_pct)) + ' %</td>' +
         '<td>' + esc(reportedText) + '</td>' +
-        '<td>' + esc(regTime) + '</td>' +
+        '<td>' + esc(regTime) + '<br><span class="sub">' + esc(regBasis) + '</span></td>' +
         '<td><span class="bt-future-badge">PRÉ-JOGO / PENDENTE</span></td>' +
         '</tr>';
     }).join('');

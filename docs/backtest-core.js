@@ -179,9 +179,13 @@
   function feedRows(feed, source) {
     if (!feed || typeof feed !== 'object') return [];
     var rows = [];
+    var feedSnapshotAt = timestamp(feed.generated_at_utc || feed.generated_at || feed.updated_at_utc || feed.updated_at);
     ['games', 'finished', 'upcoming', 'live'].forEach(function (key) {
       if (Array.isArray(feed[key])) rows = rows.concat(feed[key].map(function (row) {
-        return {row: Object.assign({}, row, {api: Array.isArray(row.api) ? row.api.slice() : row.api}), source: source, kind: key};
+        return {row: Object.assign({}, row, {
+          api: Array.isArray(row.api) ? row.api.slice() : row.api,
+          _feed_snapshot_timestamp: feedSnapshotAt
+        }), source: source, kind: key};
       }));
     });
     if (feed.drops_api && Array.isArray(feed.drops_api.rows)) {
@@ -264,7 +268,7 @@
     };
   }
 
-  function summaryMarket(key, value, source) {
+  function summaryMarket(key, value, source, feedSnapshotAt) {
     var parsed = keyParts(key);
     if (!parsed || !value || typeof value !== 'object') return null;
     var open = number(value.o !== undefined ? value.o : value.open);
@@ -274,16 +278,24 @@
       return {timestamp: timestamp(item.timestamp || item.ts || item.at || item.observed_at), odd: number(item.odd || item.price || item.odds),
         source: source, is_live: item.is_live === true};
     }).filter(function (item) { return item.timestamp && item.odd !== null; });
-    var currentAt = timestamp(value.current_at || value.close_at || value.observed_at || value.timestamp);
+    var currentAt = timestamp(value.current_at || value.close_at || value.observed_at || value.timestamp) || timestamp(feedSnapshotAt);
+    var openingAt = timestamp(value.open_at || value.opened_at || value.open_timestamp);
+    var reportedDrop = number(value.drop_pct !== undefined ? value.drop_pct : value.drop);
     if (!observations.length && current !== null && currentAt) observations.push({timestamp: currentAt, odd: current, source: source, is_live: false});
+    var snapshotDrops = open !== null && current !== null && currentAt ? [{
+      timestamp: currentAt, odd_open: open, odd_current: current,
+      reported_drop_pct: reportedDrop, source: source, is_live: false,
+      opening_timestamp: openingAt, score_at_signal: null,
+      timestamp_basis: timestamp(value.current_at || value.close_at || value.observed_at || value.timestamp) ? 'market' : 'feed_generated_at'
+    }] : [];
     return {
       key: marketIdentity(parsed.group, parsed.selection, parsed.line),
       market_group: parsed.group, selection: parsed.selection, line: parsed.line,
       market_label: selectionLabel(parsed.group, parsed.selection, parsed.line), source: source,
       odd_open: open, odd_current: current,
-      opening_timestamp: timestamp(value.open_at || value.opened_at || value.open_timestamp),
-      observations: observations, drops: [],
-      audit_samples: open !== null && current !== null ? [{open: open, current: current, reported: number(value.drop_pct !== undefined ? value.drop_pct : value.drop),
+      opening_timestamp: openingAt,
+      observations: observations, drops: snapshotDrops,
+      audit_samples: open !== null && current !== null ? [{open: open, current: current, reported: reportedDrop,
         timestamp: currentAt, source: source}] : []
     };
   }
@@ -292,20 +304,20 @@
     var additions = [];
     var mk = row.mk && typeof row.mk === 'object' ? row.mk : {};
     Object.keys(mk).forEach(function (key) {
-      var market = summaryMarket(key, mk[key], source);
+      var market = summaryMarket(key, mk[key], source, row._feed_snapshot_timestamp);
       if (market) additions.push(market);
     });
     (row.lines || []).forEach(function (item) {
       var market = summaryMarket('tot|' + item.line + '|' + item.side, {
         o: item.open, c: item.close, drop: item.drop, observations: item.observations,
         open_at: item.open_at, close_at: item.close_at, observed_at: item.observed_at
-      }, source);
+      }, source, row._feed_snapshot_timestamp);
       if (market) additions.push(market);
     });
     (row.moves || []).forEach(function (item) {
       var parsed = keyParts(item.k);
       if (parsed) {
-        var market = summaryMarket(item.k, item, source);
+        var market = summaryMarket(item.k, item, source, row._feed_snapshot_timestamp);
         if (market) additions.push(market);
       }
     });
@@ -605,7 +617,8 @@
         odd_current: drop.odd_current, opening_timestamp: drop.opening_timestamp || null,
         reported_drop_pct: number(drop.reported_drop_pct), real_delta_pct: audited.real_delta_pct,
         drop_pct: audited.drop_pct, is_live: drop.is_live === true,
-        score_at_signal: drop.score_at_signal || null
+        score_at_signal: drop.score_at_signal || null,
+        timestamp_basis: drop.timestamp_basis || 'market_observation'
       });
     });
     market.observations.forEach(function (observation) {
@@ -1090,6 +1103,7 @@
         real_delta_pct: candidate.real_delta_pct,
         drop_pct: candidate.drop_pct,
         score_at_signal: candidate.score_at_signal || null,
+        timestamp_basis: candidate.timestamp_basis || 'market_observation',
         state: 'PENDING',
         status_label: 'PRÉ-JOGO / PENDENTE',
         result_fraction: null,
@@ -1112,8 +1126,16 @@
     var totalHandicaps = new Set(selected.filter(function (item) { return item.market_group === 'handicaps'; })
       .map(consensusLineKey)).size;
     var filtered = selected.filter(function (item) {
-      if (item.market_group === 'totals' || item.market_group === 'team_totals') return totalGoals >= params.consensusGoals;
-      if (item.market_group === 'handicaps') return totalHandicaps >= params.consensusHandicaps;
+      if (item.market_group === 'totals' || item.market_group === 'team_totals') {
+        var goalsPass = totalGoals >= params.consensusGoals;
+        if (!goalsPass) addAudit(audit, 'consensus_not_met', {match_id: game.match_id, market: item.market_label, required: params.consensusGoals, available: totalGoals});
+        return goalsPass;
+      }
+      if (item.market_group === 'handicaps') {
+        var handicapsPass = totalHandicaps >= params.consensusHandicaps;
+        if (!handicapsPass) addAudit(audit, 'consensus_not_met', {match_id: game.match_id, market: item.market_label, required: params.consensusHandicaps, available: totalHandicaps});
+        return handicapsPass;
+      }
       return true;
     }).sort(function (a, b) {
       return (b.drop_pct - a.drop_pct)
@@ -1137,10 +1159,27 @@
 
     (market.drops || []).forEach(function (drop) {
       if (!marketSourceEnabled(drop.source, params.source)) return;
-      if (drop.is_live && !params.includeLive) return;
+      if (drop.is_live && !params.includeLive) {
+        addAudit(audit, 'live_excluded', {match_id: game.match_id, market: market.market_label, source: drop.source});
+        return;
+      }
       var at = Date.parse(drop.timestamp);
-      if (!Number.isFinite(at) || at > nowMs) return;
-      if (!drop.is_live && Number.isFinite(kickoffMs) && at > kickoffMs) return;
+      if (!Number.isFinite(at)) {
+        addAudit(audit, 'missing_timestamp', {match_id: game.match_id, market: market.market_label, source: drop.source});
+        return;
+      }
+      if (at > nowMs) {
+        addAudit(audit, 'future_snapshot_timestamp', {match_id: game.match_id, market: market.market_label, timestamp: drop.timestamp, source: drop.source});
+        return;
+      }
+      if (!drop.is_live && Number.isFinite(kickoffMs) && at > kickoffMs) {
+        addAudit(audit, 'post_kickoff_snapshot', {match_id: game.match_id, market: market.market_label, timestamp: drop.timestamp, source: drop.source});
+        return;
+      }
+      if (!drop.is_live && nowMs - at > params.maxEntryAgeMinutes * 60 * 1000) {
+        addAudit(audit, 'stale_snapshot', {match_id: game.match_id, market: market.market_label, timestamp: drop.timestamp, source: drop.source});
+        return;
+      }
       var audited = auditSample({
         open: drop.odd_open,
         current: drop.odd_current,
@@ -1159,16 +1198,37 @@
         real_delta_pct: audited.real_delta_pct,
         drop_pct: audited.drop_pct,
         is_live: drop.is_live === true,
-        score_at_signal: drop.score_at_signal || null
+        score_at_signal: drop.score_at_signal || null,
+        timestamp_basis: drop.timestamp_basis || 'market_observation'
       });
     });
 
     var obsList = (market.observations || []).filter(function (obs) {
       if (!marketSourceEnabled(obs.source, params.source)) return false;
-      if (obs.is_live && !params.includeLive) return false;
+      if ((market.drops || []).some(function (drop) {
+        return drop.source === obs.source && drop.timestamp === obs.timestamp;
+      })) return false;
+      if (obs.is_live && !params.includeLive) {
+        addAudit(audit, 'live_excluded', {match_id: game.match_id, market: market.market_label, source: obs.source});
+        return false;
+      }
       var at = Date.parse(obs.timestamp);
-      if (!Number.isFinite(at) || at > nowMs) return false;
-      if (!obs.is_live && Number.isFinite(kickoffMs) && at > kickoffMs) return false;
+      if (!Number.isFinite(at)) {
+        addAudit(audit, 'missing_timestamp', {match_id: game.match_id, market: market.market_label, source: obs.source});
+        return false;
+      }
+      if (at > nowMs) {
+        addAudit(audit, 'future_snapshot_timestamp', {match_id: game.match_id, market: market.market_label, timestamp: obs.timestamp, source: obs.source});
+        return false;
+      }
+      if (!obs.is_live && Number.isFinite(kickoffMs) && at > kickoffMs) {
+        addAudit(audit, 'post_kickoff_snapshot', {match_id: game.match_id, market: market.market_label, timestamp: obs.timestamp, source: obs.source});
+        return false;
+      }
+      if (!obs.is_live && nowMs - at > params.maxEntryAgeMinutes * 60 * 1000) {
+        addAudit(audit, 'stale_snapshot', {match_id: game.match_id, market: market.market_label, timestamp: obs.timestamp, source: obs.source});
+        return false;
+      }
       return validOdds(number(obs.odd));
     });
 
@@ -1186,6 +1246,9 @@
       var latest = list[list.length - 1];
       if (!latest) return;
       var latestAt = Date.parse(latest.timestamp);
+      if ((market.drops || []).some(function (d) {
+        return d.source === latest.source && d.timestamp === latest.timestamp;
+      })) return;
       var targetOpenMs = Number.isFinite(kickoffMs) ? (kickoffMs - DAY) : null;
       var prior = list.slice(0, -1).filter(function (item) {
         return Date.parse(item.timestamp) <= latestAt;
@@ -1196,11 +1259,10 @@
         if (beforeDay.length) opening = beforeDay[beforeDay.length - 1];
       }
       if (!opening && prior.length) opening = prior[0];
-      if (!opening) return;
-      if ((market.drops || []).some(function (d) {
-        return d.source === latest.source && d.timestamp === latest.timestamp;
-      })) return;
-
+      if (!opening) {
+        addAudit(audit, 'insufficient_opening_history', {match_id: game.match_id, market: market.market_label, source: srcKey, timestamp: latest.timestamp});
+        return;
+      }
       var audited = auditSample({
         open: opening.odd,
         current: latest.odd,
@@ -1220,7 +1282,8 @@
         real_delta_pct: audited.real_delta_pct,
         drop_pct: audited.drop_pct,
         is_live: latest.is_live === true,
-        score_at_signal: null
+        score_at_signal: null,
+        timestamp_basis: 'market_observation'
       });
     });
 
@@ -1232,22 +1295,59 @@
   }
 
   function collectUpcomingSignalsForGame(game, params, nowMs, audit) {
-    if (!game || !Array.isArray(game.markets) || !game.kickoff_utc) return [];
+    if (!game || !game.kickoff_utc) return [];
+    if (!Array.isArray(game.markets) || !game.markets.length) {
+      addAudit(audit, 'no_market_data', {match_id: game.match_id});
+      return [];
+    }
     var kickoffMs = Date.parse(game.kickoff_utc);
     if (!Number.isFinite(kickoffMs)) return [];
     var choices = [];
     game.markets.forEach(function (market) {
-      if (!selectedMarket(market.market_group, params)) return;
+      if (!selectedMarket(market.market_group, params)) {
+        addAudit(audit, 'market_not_selected', {match_id: game.match_id, market: market.market_label});
+        return;
+      }
       if (!marketSourceEnabled(market.source, params.source) && !(market.sources || []).some(function (source) {
         return marketSourceEnabled(source, params.source);
-      })) return;
+      })) {
+        addAudit(audit, 'source_not_selected', {match_id: game.match_id, market: market.market_label, source: market.source});
+        return;
+      }
+      var auditCountBefore = Object.keys(audit.counts).reduce(function (sum, key) { return sum + audit.counts[key]; }, 0);
       var candidate = pickLatestUpcomingCandidate(game, market, params, nowMs, audit);
-      if (!candidate || !validOdds(candidate.odd_current)) return;
-      if (!params.includeLive && candidate.is_live) return;
-      if (candidate.drop_pct + 1e-9 < params.minDropPct) return;
-      if (candidate.odd_current < params.minOdds || candidate.odd_current > params.maxOdds) return;
+      if (!candidate) {
+        var auditCountAfter = Object.keys(audit.counts).reduce(function (sum, key) { return sum + audit.counts[key]; }, 0);
+        if (auditCountAfter === auditCountBefore) {
+          if ((market.audit_samples || []).some(function (sample) { return sample.timestamp == null; })) {
+            addAudit(audit, 'missing_timestamp', {match_id: game.match_id, market: market.market_label, source: market.source});
+          } else {
+            addAudit(audit, 'no_eligible_snapshot', {match_id: game.match_id, market: market.market_label, source: market.source});
+          }
+        }
+        return;
+      }
+      if (!validOdds(candidate.odd_current)) {
+        addAudit(audit, 'invalid_current_odds', {match_id: game.match_id, market: market.market_label, source: candidate.source});
+        return;
+      }
+      if (!params.includeLive && candidate.is_live) {
+        addAudit(audit, 'live_excluded', {match_id: game.match_id, market: market.market_label, source: candidate.source});
+        return;
+      }
+      if (candidate.drop_pct + 1e-9 < params.minDropPct) {
+        addAudit(audit, 'drop_below_minimum', {match_id: game.match_id, market: market.market_label, source: candidate.source, drop_pct: candidate.drop_pct});
+        return;
+      }
+      if (candidate.odd_current < params.minOdds || candidate.odd_current > params.maxOdds) {
+        addAudit(audit, 'odds_out_of_range', {match_id: game.match_id, market: market.market_label, source: candidate.source, odd: candidate.odd_current});
+        return;
+      }
       var tsMs = Date.parse(candidate.timestamp);
-      if (!Number.isFinite(tsMs)) return;
+      if (!Number.isFinite(tsMs)) {
+        addAudit(audit, 'missing_timestamp', {match_id: game.match_id, market: market.market_label, source: candidate.source});
+        return;
+      }
       choices.push({
         match_id: game.match_id,
         home_team: game.home_team,
@@ -1317,7 +1417,6 @@
     if (!Number.isFinite(nowMs)) throw new TypeError('nowMs must be a valid timestamp');
     var windowMs = (opts.windowHours != null ? Number(opts.windowHours) : 12) * 60 * 60 * 1000;
     var upperMs = nowMs + windowMs;
-    var audit = {counts: {}, items: []};
 
     var futureGames = games.filter(function (game) {
       if (!game || isCancelled(game) || !game.kickoff_utc) return false;
@@ -1330,9 +1429,28 @@
 
     var groups = [];
     var signals = [];
+    var audit = {counts: {}, items: []};
+    var gamesWithoutSignals = [];
     futureGames.forEach(function (game) {
-      var gameSignals = collectUpcomingSignalsForGame(game, params, nowMs, audit);
-      if (!gameSignals.length) return;
+      var gameAudit = {counts: {}, items: []};
+      var gameSignals = collectUpcomingSignalsForGame(game, params, nowMs, gameAudit);
+      Object.keys(gameAudit.counts).forEach(function (key) {
+        audit.counts[key] = (audit.counts[key] || 0) + gameAudit.counts[key];
+      });
+      gameAudit.items.forEach(function (item) {
+        if (audit.items.length < 500) audit.items.push(item);
+      });
+      if (!gameSignals.length) {
+        gamesWithoutSignals.push({
+          match_id: game.match_id,
+          home_team: game.home_team,
+          away_team: game.away_team,
+          competition: game.competition,
+          kickoff_utc: game.kickoff_utc,
+          reasons: gameAudit.counts
+        });
+        return;
+      }
       groups.push({
         match_id: game.match_id,
         home_team: game.home_team,
@@ -1353,7 +1471,9 @@
       games_with_signals: groups.length,
       pending_signals_count: signals.length,
       groups: groups,
-      signals: signals
+      signals: signals,
+      games_without_signals: gamesWithoutSignals,
+      audit: audit
     };
   }
 
