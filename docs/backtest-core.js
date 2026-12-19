@@ -1307,12 +1307,16 @@
       if (!marketSourceEnabled(market.source, params.source) && !(market.sources || []).some(function (source) {
         return marketSourceEnabled(source, params.source);
       })) return;
+      var auditCountBefore = Object.keys(audit.counts).reduce(function (sum, key) { return sum + audit.counts[key]; }, 0);
       var candidate = pickLatestUpcomingCandidate(game, market, params, nowMs, audit);
       if (!candidate) {
-        if ((market.audit_samples || []).some(function (sample) { return sample.timestamp == null; })) {
-          addAudit(audit, 'missing_timestamp', {match_id: game.match_id, market: market.market_label, source: market.source});
-        } else {
-          addAudit(audit, 'no_eligible_snapshot', {match_id: game.match_id, market: market.market_label, source: market.source});
+        var auditCountAfter = Object.keys(audit.counts).reduce(function (sum, key) { return sum + audit.counts[key]; }, 0);
+        if (auditCountAfter === auditCountBefore) {
+          if ((market.audit_samples || []).some(function (sample) { return sample.timestamp == null; })) {
+            addAudit(audit, 'missing_timestamp', {match_id: game.match_id, market: market.market_label, source: market.source});
+          } else {
+            addAudit(audit, 'no_eligible_snapshot', {match_id: game.match_id, market: market.market_label, source: market.source});
+          }
         }
         return;
       }
@@ -1406,7 +1410,6 @@
     if (!Number.isFinite(nowMs)) throw new TypeError('nowMs must be a valid timestamp');
     var windowMs = (opts.windowHours != null ? Number(opts.windowHours) : 12) * 60 * 60 * 1000;
     var upperMs = nowMs + windowMs;
-    var audit = {counts: {}, items: []};
 
     var futureGames = games.filter(function (game) {
       if (!game || isCancelled(game) || !game.kickoff_utc) return false;
