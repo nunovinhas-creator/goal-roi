@@ -617,7 +617,8 @@
         odd_current: drop.odd_current, opening_timestamp: drop.opening_timestamp || null,
         reported_drop_pct: number(drop.reported_drop_pct), real_delta_pct: audited.real_delta_pct,
         drop_pct: audited.drop_pct, is_live: drop.is_live === true,
-        score_at_signal: drop.score_at_signal || null
+        score_at_signal: drop.score_at_signal || null,
+        timestamp_basis: drop.timestamp_basis || 'market_observation'
       });
     });
     market.observations.forEach(function (observation) {
