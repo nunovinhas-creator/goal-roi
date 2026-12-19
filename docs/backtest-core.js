@@ -1250,6 +1250,9 @@
       var latest = list[list.length - 1];
       if (!latest) return;
       var latestAt = Date.parse(latest.timestamp);
+      if ((market.drops || []).some(function (d) {
+        return d.source === latest.source && d.timestamp === latest.timestamp;
+      })) return;
       var targetOpenMs = Number.isFinite(kickoffMs) ? (kickoffMs - DAY) : null;
       var prior = list.slice(0, -1).filter(function (item) {
         return Date.parse(item.timestamp) <= latestAt;
@@ -1264,10 +1267,6 @@
         addAudit(audit, 'insufficient_opening_history', {match_id: game.match_id, market: market.market_label, source: srcKey, timestamp: latest.timestamp});
         return;
       }
-      if ((market.drops || []).some(function (d) {
-        return d.source === latest.source && d.timestamp === latest.timestamp;
-      })) return;
-
       var audited = auditSample({
         open: opening.odd,
         current: latest.odd,
