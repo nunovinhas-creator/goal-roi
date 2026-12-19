@@ -1112,6 +1112,7 @@
         real_delta_pct: candidate.real_delta_pct,
         drop_pct: candidate.drop_pct,
         score_at_signal: candidate.score_at_signal || null,
+        timestamp_basis: candidate.timestamp_basis || 'market_observation',
         state: 'PENDING',
         status_label: 'PRÉ-JOGO / PENDENTE',
         result_fraction: null,
@@ -1206,7 +1207,8 @@
         real_delta_pct: audited.real_delta_pct,
         drop_pct: audited.drop_pct,
         is_live: drop.is_live === true,
-        score_at_signal: drop.score_at_signal || null
+        score_at_signal: drop.score_at_signal || null,
+        timestamp_basis: drop.timestamp_basis || 'market_observation'
       });
     });
 
@@ -1286,7 +1288,8 @@
         real_delta_pct: audited.real_delta_pct,
         drop_pct: audited.drop_pct,
         is_live: latest.is_live === true,
-        score_at_signal: null
+        score_at_signal: null,
+        timestamp_basis: 'market_observation'
       });
     });
 
