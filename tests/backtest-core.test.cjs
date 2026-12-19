@@ -829,6 +829,7 @@ test('usa generated_at_utc como timestamp do snapshot agregado, sem ultrapassar 
   assert.equal(future.games_with_signals, 1);
   assert.equal(future.pending_signals_count, 1);
   assert.equal(future.signals[0].decision_utc, feed.generated_at_utc);
+  assert.equal(future.signals[0].timestamp_basis, 'feed_generated_at');
 
   const historical = core.evaluate_signals([game], {source: 'pinnapi', minDropPct: 8});
   assert.equal(historical.signals.length, 0);
