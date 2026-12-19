@@ -1471,6 +1471,7 @@
         ? '—'
         : btFmt(row.reported_drop_pct) + ' %';
       var regTime = row.decision_utc ? btFormatLisbon(row.decision_utc) : '—';
+      var regBasis = row.timestamp_basis === 'feed_generated_at' ? 'Snapshot do feed' : 'Observação do mercado';
       var kickoffTime = row.kickoff_utc ? btFormatLisbon(row.kickoff_utc) : '—';
       return '<tr' + (isFirstInGame && idx > 0 ? ' style="border-top:2px solid var(--line)"' : '') + '>' +
         '<td>' + esc(kickoffTime) + '</td>' +
@@ -1482,7 +1483,7 @@
         '<td>' + esc(btFmt(row.odd_current)) + '</td>' +
         '<td class="' + cls(-row.real_delta_pct) + '">' + esc(btFmt(row.real_delta_pct)) + ' %</td>' +
         '<td>' + esc(reportedText) + '</td>' +
-        '<td>' + esc(regTime) + '</td>' +
+        '<td>' + esc(regTime) + '<br><span class="sub">' + esc(regBasis) + '</span></td>' +
         '<td><span class="bt-future-badge">PRÉ-JOGO / PENDENTE</span></td>' +
         '</tr>';
     }).join('');
