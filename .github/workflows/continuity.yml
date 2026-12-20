@@ -63,7 +63,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
   observe:
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' && vars.GOAL_ROI_SCANGOAL == 'on'   # desligada com a recolha ScanGoal (20/12/2026)
     permissions:
       actions: read
       contents: read

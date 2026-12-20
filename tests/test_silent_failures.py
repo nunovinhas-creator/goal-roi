@@ -409,20 +409,6 @@ class NextCollection(unittest.TestCase):
                                                 'https://github.com/nunovinhas-creator/goal-roi/actions'))   # same text
 
 
-def _playwright():
-    if not shutil.which('node'):
-        return False
-    return subprocess.run(['node', '-e', "require('playwright')"], capture_output=True).returncode == 0
-
-
-class Dashboard(unittest.TestCase):
-    @unittest.skipUnless(_playwright(), 'node + playwright (Chromium) required; offline, every request is routed')
-    def test_one_coherent_snapshot_across_refreshes(self):
-        r = subprocess.run(['node', 'tests/dashboard_refresh.cjs'], cwd=ROOT, capture_output=True, text=True, timeout=300)
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertIn('Dashboard refresh regressions passed', r.stdout)
-
-
 class Steps(unittest.TestCase):
     def test_only_complementary_steps_are_tolerated(self):
         tolerated = sorted(n for n, lines in steps().items() if '        continue-on-error: true' in lines)

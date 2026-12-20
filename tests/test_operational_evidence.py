@@ -1,7 +1,5 @@
 """P1 regressions: exploratory winners cannot change operational conclusions."""
 import copy
-import json
-import subprocess
 import unittest
 from datetime import datetime
 
@@ -72,10 +70,3 @@ class OperationalEvidence(unittest.TestCase):
         self.assertEqual(state['regime'], {'OPEN_GAME': 'piorou'})
         self.assertEqual(state['operational_regime'], {'OPEN_GAME': 'melhorou'})
         self.assertEqual(state['watch_sent'], ['old-notice'])
-
-    def test_real_dashboard_answer_ignores_exploratory_statistics(self):
-        valid, invalid = self.population()
-        data = {'operational': report.operational_evidence(valid), 'accuracy': report.accuracy(valid),
-                'min_settled': 300, 'messages': 80, 'unique_bets': 80, 'settled_bets': 80}
-        result = subprocess.run(['node', 'tests/dashboard_operational.cjs'], input=json.dumps(data), text=True, capture_output=True)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

@@ -19,7 +19,8 @@ concurrency:
 jobs:
   collect:
     # Single writer: only `main` of this repository runs the collector (a dispatch on another ref is a no-op).
-    if: ${{ github.repository == 'nunovinhas-creator/goal-roi' && github.ref == 'refs/heads/main' }}
+    # 20/12/2026: recolha ScanGoal desligada a pedido do Nuno; volta a correr só com a variável GOAL_ROI_SCANGOAL=on.
+    if: ${{ vars.GOAL_ROI_SCANGOAL == 'on' && github.repository == 'nunovinhas-creator/goal-roi' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     # 15 min of normal work + 3 min reserved for the optional BSD recovery tail (hard cap 150 s):
     # a run that fits 15 min without the tail can never be cut because of it.
