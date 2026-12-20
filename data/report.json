@@ -3,14 +3,14 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-20T19:13:01.507847+00:00",
- "messages": 19208,
+ "generated_at_utc": "2026-12-20T19:15:15.813705+00:00",
+ "messages": 19209,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
   "BETFAIR": 5446,
   "STAKE_LOAD": 3419,
-  "OPEN_GAME": 1186,
+  "OPEN_GAME": 1187,
   "TOTALS_FORM": 445,
   "WEAKENED_LINEUP": 77,
   "OPEN_GAME_NO_ODDS": 37,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 26672,
+  "versions": 26674,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-20T19:13:01.273960+00:00",
+  "last_collected_at_utc": "2026-12-20T19:15:15.591680+00:00",
   "impossible_ft_observations": 13,
   "hl_results": 721,
   "hl_vs_bot_disagreements": 5,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 18,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-20T19:13:01.273960+00:00",
+  "collector_last_run_utc": "2026-12-20T19:15:15.591680+00:00",
   "name_review": [
    {
     "bot": [
@@ -494,7 +494,7 @@
   "goal_lists": 3794,
   "goal_lists_consistent": 1442
  },
- "unique_bets": 6492,
+ "unique_bets": 6493,
  "settled_bets": 4957,
  "unsettled_market": 1154,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -1182,7 +1182,7 @@
    "note": "ok"
   },
   "OPEN_GAME": {
-   "bets": 1124,
+   "bets": 1125,
    "settled": 1105,
    "matches": 1105,
    "wins": 460,
@@ -3871,7 +3871,7 @@
    "prob_above_cut": 0.764
   },
   "OPEN_GAME": {
-   "signals": 1185,
+   "signals": 1186,
    "with_result": 1125,
    "hits": 469,
    "misses": 357,
@@ -5501,7 +5501,7 @@
    },
    {
     "n": 2742,
-    "signals": 3902,
+    "signals": 3903,
     "hits": 1535,
     "misses": 1207,
     "hit_rate": 0.5504,
@@ -5605,8 +5605,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 7463,
-   "eligible": 6474,
+   "total": 7464,
+   "eligible": 6475,
    "excluded": 989,
    "reasons": {
     "no_valid_odds": 762,
@@ -5622,7 +5622,7 @@
   "exploratory": {
    "scope": "all_signals_not_for_recommendations",
    "counts": {
-    "em observação": 24499,
+    "em observação": 24502,
     "promissora": 274,
     "abandonada": 1839
    },
@@ -6679,11 +6679,11 @@
     }
    ]
   },
-  "hypotheses": 26612,
+  "hypotheses": 26615,
   "tested": 9727,
   "corrected_bar": null,
   "counts": {
-   "em observação": 24432,
+   "em observação": 24435,
    "abandonada": 2062,
    "promissora": 118
   },
@@ -11494,6 +11494,133 @@
      "bad_total": 100
     },
     {
+     "match_id": "estrela-amadora-vs-maritimo-20261220",
+     "match": "Estrela Amadora — Maritimo",
+     "league": "Portuguese Primeira Liga",
+     "family": "Jogo aberto",
+     "type": "OPEN_GAME",
+     "phase": "live",
+     "when": "a decorrer",
+     "kickoff_utc": null,
+     "date_utc": "2026-12-20T19:15:01+00:00",
+     "minute": 50,
+     "score_at_signal": [
+      1,
+      1
+     ],
+     "market": "Asian Total",
+     "selection": "Over 3",
+     "odds": 1.73,
+     "odds_last": 1.73,
+     "max_mult": 1,
+     "share": null,
+     "share_last": null,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 587,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Jogo aberto | Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado",
+       "conditions": [
+        [
+         "Golos em falta para ganhar",
+         "até 1 golo"
+        ],
+        [
+         "Marcador no momento",
+         "empatado"
+        ]
+       ],
+       "n": 248,
+       "games": 248,
+       "hits": 127,
+       "break_even": 0.596,
+       "prob_above": 0.0026,
+       "roi": -0.1104,
+       "economics": {
+        "admitted": 325,
+        "results_confirmed": 313,
+        "wins": 123,
+        "losses": 119,
+        "voids": 71,
+        "imputed_losses": 12,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 325
+        },
+        "decision_days": 32,
+        "largest_day_share": 0.0831,
+        "se_day_clustered_odds_minus_2pct": 0.0309,
+        "mean_advertised_odds": 1.7195,
+        "resolved_stake_units": 325,
+        "profit_advertised": -48.48,
+        "profit_odds_minus_2pct": -52.4804,
+        "roi_advertised": -0.1492,
+        "roi_odds_minus_2pct": -0.1615,
+        "confirmed_hit_rate": 0.5083,
+        "expected_profit": null
+       },
+       "edge": -0.0872,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Jogo aberto | Marcador no momento = empatado",
+       "conditions": [
+        [
+         "Marcador no momento",
+         "empatado"
+        ]
+       ],
+       "n": 251,
+       "games": 251,
+       "hits": 129,
+       "break_even": 0.5948,
+       "prob_above": 0.0033,
+       "roi": -0.1045,
+       "economics": {
+        "admitted": 331,
+        "results_confirmed": 319,
+        "wins": 126,
+        "losses": 120,
+        "voids": 73,
+        "imputed_losses": 12,
+        "pending": 0,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 331
+        },
+        "decision_days": 32,
+        "largest_day_share": 0.0816,
+        "se_day_clustered_odds_minus_2pct": 0.032,
+        "mean_advertised_odds": 1.7284,
+        "resolved_stake_units": 331,
+        "profit_advertised": -46.16,
+        "profit_odds_minus_2pct": -50.2868,
+        "roi_advertised": -0.1395,
+        "roi_odds_minus_2pct": -0.1519,
+        "confirmed_hit_rate": 0.5122,
+        "expected_profit": null
+       },
+       "edge": -0.0842,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 173
+    },
+    {
      "match_id": "atalanta-vs-napoli-20261220",
      "match": "Atalanta — Napoli",
      "league": "Italian Serie A",
@@ -11900,9 +12027,9 @@
     "misto": 12,
     "sem evidência": 0,
     "contraditório": 4,
-    "evitar": 7
+    "evitar": 8
    },
-   "generated_utc": "2026-12-20T19:13:01+00:00",
+   "generated_utc": "2026-12-20T19:15:15+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -11915,7 +12042,7 @@
   "track": {
    "by_source": {
     "gerador": {
-     "hypotheses": 26514,
+     "hypotheses": 26517,
      "with_prospective_evidence": 13361,
      "prospective_games": 829820
     },
@@ -549700,14 +549827,14 @@
    "counts": {
     "em_observacao": 5441,
     "evidencia_insuficiente": 2965,
-    "rejeitada": 18195,
+    "rejeitada": 18198,
     "validada": 0
    },
    "reasons": {
     "post_signal_condition": 7733,
     "mixed_pre_live": 6080,
     "negative_return": 4163,
-    "not_known_at_decision": 3887,
+    "not_known_at_decision": 3888,
     "below_observe_minimum": 3869,
     "costs_unknown": 2964,
     "no_executable_prices": 2964,
@@ -549720,7 +549847,7 @@
     "not_significant_after_multiplicity": 1813,
     "no_prospective_results": 1572,
     "concentrated_in_few_days": 1528,
-    "redundant_game_set": 1469,
+    "redundant_game_set": 1471,
     "experimental_profile": 46,
     "no_prospective_evidence_possible": 22,
     "avoid_hypothesis": 12
@@ -552052,10 +552179,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 6492,
+  "total_bets": 6493,
   "settled_bets": 4957,
   "committed_games": 2707,
-  "bets_with_fixture": 6474,
+  "bets_with_fixture": 6475,
   "max_units_per_game": 35,
   "games_with_multiple_units": 974,
   "timed_settlements": 4949,
@@ -597506,6 +597633,13 @@
     "w": null,
     "o": 1.87,
     "t": "STAKE_LOAD"
+   },
+   {
+    "d": "2026-12-20T19:15:15.591680+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.73,
+    "t": "OPEN_GAME"
    }
   ]
  },
@@ -597571,7 +597705,7 @@
     "days_to_conclusion": 0
    },
    "OPEN_GAME": {
-    "signals": 1115,
+    "signals": 1116,
     "with_result": 1105,
     "hits": 460,
     "misses": 354,
@@ -598135,7 +598269,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q6 Open game: sinal do minuto 46 em diante": {
-   "bets": 1008,
+   "bets": 1009,
    "settled": 996,
    "matches": 996,
    "wins": 406,
@@ -598169,7 +598303,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 6492,
+   "bets": 6493,
    "settled": 4957,
    "matches": 2336,
    "wins": 2360,
@@ -598204,7 +598338,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 5344,
+  "bets": 5345,
   "settled": 4197,
   "matches": 2175,
   "wins": 2018,
@@ -598279,6 +598413,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-20T19:15:01+00:00",
+   "match_id": "estrela-amadora-vs-maritimo-20261220",
+   "group": "OPEN_GAME",
+   "match": "Estrela Amadora — Maritimo",
+   "selection": "Over 3",
+   "odds": 1.73,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-20T19:12:46+00:00",
    "match_id": "psv-eindhoven-vs-pec-zwolle-20261220",
@@ -599127,19 +599274,6 @@
    ],
    "w": -1.0,
    "settled_by": "resultado",
-   "n_signals": 1,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-20T16:25:34+00:00",
-   "match_id": "aris-salonika-vs-aek-athens-20261220",
-   "group": "BETFAIR/pre/mkt>=10K",
-   "match": "Aris Salonika — AEK Athens",
-   "selection": "AEK Athens",
-   "odds": 1.85,
-   "ft": null,
-   "w": null,
-   "settled_by": null,
    "n_signals": 1,
    "max_mult": 1
   }
@@ -600654,6 +600788,21 @@
      "k": "BETFAIR",
      "phase": "live",
      "mult": 2
+    },
+    {
+     "d": "2026-12-20T19:15:01+00:00",
+     "k": "OPEN_GAME",
+     "phase": "live",
+     "selection": "Over 3",
+     "odds": 1.73,
+     "minute": 50,
+     "score_at_signal": [
+      1,
+      1
+     ],
+     "rhythm": 94,
+     "bot_over_pct": 83,
+     "market": "Asian Total"
     }
    ],
    "goals": null,
@@ -607859,7 +608008,7 @@
    "day": "2026-12-19"
   },
   {
-   "bets": 250,
+   "bets": 251,
    "settled": 167,
    "wins": 75,
    "units": -13.64,
