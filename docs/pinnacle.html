@@ -280,6 +280,7 @@
 </header>
 
 <nav class="tabsbar" id="tabs">
+  <a href="#quedas" data-v="quedas">Quedas múltiplas<span class="n" id="n-quedas">·</span></a>
   <a href="#oeye" data-v="oeye">Pinnacle Overs Eye<span class="n" id="n-oeye">·</span></a>
   <a href="#proximos" data-v="proximos">Próximos jogos<span class="n" id="n-proximos">·</span></a>
   <a href="#passados" data-v="passados">Jogos começados<span class="n" id="n-passados">·</span></a>
@@ -563,6 +564,41 @@
   </section>
 </div>
 
+<!-- QUEDAS MÚLTIPLAS -->
+<div class="view" id="v-quedas" hidden>
+  <section>
+    <h2>Quedas múltiplas</h2>
+    <p class="sub" id="qm-intro">Cada alerta do Telegram «Quedas múltiplas» (≥ 2 mercados a cair ≥ 10 % no mesmo sentido, jogos do dia) é registado
+      com a odd da Pinnacle no momento do envio e liquidado pelo resultado. * = odd de fecho (alertas de 20/12, antes de se guardar a odd do envio).
+      Nada disto está validado.</p>
+    <h2>Regra pré-registada</h2>
+    <p class="sub" id="qm-pre-desc"></p>
+    <div class="kpis" id="qm-pre-kpis"></div>
+    <div class="panel"><table><thead><tr><th>#</th><th>Pernas</th><th>Odd</th><th>Estado</th><th>Lucro (u)</th></tr></thead><tbody id="qm-pre"></tbody></table></div>
+    <h2>Laboratório de múltiplas</h2>
+    <p class="sub">Monta outra regra com os mesmos alertas. Uma perna por jogo (o primeiro grupo que encaixa), múltiplas pela ordem de início.
+      Tudo o que for escolhido aqui depois de ver os resultados é só exploração.</p>
+    <div class="filters"><div class="bt-controls">
+      <div class="bt-field"><label for="qm-over">Queda no Over</label><select id="qm-over"><option value="">Não usar</option><option value="o15" selected>Over 1,5</option><option value="o25">Over 2,5</option></select></div>
+      <div class="bt-field"><label for="qm-under">Queda no Under</label><select id="qm-under"><option value="" selected>Não usar</option><option value="u35">Under 3,5</option><option value="u25">Under 2,5</option></select></div>
+      <div class="bt-field"><label for="qm-home">Queda na casa</label><select id="qm-home"><option value="">Não usar</option><option value="dc" selected>1X</option><option value="dnb">Casa (empate anula)</option><option value="win">Casa vence</option></select></div>
+      <div class="bt-field"><label for="qm-away">Queda em fora</label><select id="qm-away"><option value="" selected>Não usar</option><option value="dc">X2</option><option value="dnb">Fora (empate anula)</option><option value="win">Fora vence</option></select></div>
+      <div class="bt-field"><label for="qm-drop">Queda máxima ≥</label><select id="qm-drop"><option value="0" selected>10 % (todas)</option><option value="12">12 %</option><option value="15">15 %</option><option value="20">20 %</option></select></div>
+      <div class="bt-field"><label for="qm-n">Mercados a cair ≥</label><select id="qm-n"><option value="2" selected>2</option><option value="3">3</option><option value="5">5</option></select></div>
+      <div class="bt-field"><label for="qm-odd">Odd da perna</label><select id="qm-odd"><option value="any" selected>Qualquer</option><option value="1.3">≤ 1,30</option><option value="1.5">≤ 1,50</option><option value="2">≤ 2,00</option><option value="min1.3">≥ 1,30</option></select></div>
+      <div class="bt-field"><label for="qm-size">Tamanho</label><select id="qm-size"><option value="1">Simples</option><option value="2">Dupla</option><option value="3">Tripla</option><option value="4" selected>Quádrupla</option><option value="5">Quíntupla</option></select></div>
+      <div class="bt-field"><label for="qm-period">Período</label><select id="qm-period"><option value="all" selected>Todos os alertas</option><option value="pre">Desde o pré-registo</option></select></div>
+    </div></div>
+    <div class="kpis" id="qm-lab-kpis" style="margin-top:6px"></div>
+    <div class="panel"><table><thead><tr><th>#</th><th>Pernas</th><th>Odd</th><th>Estado</th><th>Lucro (u)</th></tr></thead><tbody id="qm-lab"></tbody></table></div>
+    <h2>Cada aposta isolada</h2>
+    <p class="sub">Todas as apostas de todos os alertas liquidados (simples, 1 u). Acerto comparado com a probabilidade implícita da odd (1/odd).</p>
+    <div class="panel"><table><thead><tr><th>Queda em</th><th>Aposta</th><th>Liquidadas</th><th>Acerto</th><th>Implícito</th><th>ROI</th></tr></thead><tbody id="qm-bets"></tbody></table></div>
+    <h2>Alertas</h2>
+    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Queda</th><th>Resultado</th><th>Apostas</th></tr></thead><tbody id="qm-alerts"></tbody></table></div>
+  </section>
+</div>
+
 <!-- PINNACLE OVERS EYE -->
 <div class="view" id="v-oeye" hidden>
   <section>
@@ -834,7 +870,7 @@
 
   // ---------------------------------------------------------------- separadores
   function show(v) {
-    var ok = ['proximos', 'passados', 'pensador', 'testes', 'backtest', 'jogos', 'oeye', 'equipas', 'liquidacao', 'estado'];
+    var ok = ['proximos', 'passados', 'pensador', 'testes', 'backtest', 'jogos', 'quedas', 'oeye', 'equipas', 'liquidacao', 'estado'];
     if (ok.indexOf(v) < 0) v = 'proximos';
     ok.forEach(function (k) { document.getElementById('v-' + k).hidden = k !== v; });
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-v') === v); });
@@ -1055,12 +1091,147 @@
     renderBrain(L.brain || {});
     renderHit((L.brain || {}).hit);
     renderOE(L.overs_eye || {});
+    renderQM(L.quedas_multiplas || {});
     var R = L.rules || {};
     document.getElementById('live-rules').innerHTML = ['R1', 'R2', 'R3', 'RC'].filter(function (k) { return R[k]; }).map(function (k) { return ruleCard(k, R[k]); }).join('');
   }).catch(function () {
     renderUp();
     document.getElementById('count').textContent = 'A recolha ao vivo ainda não publicou dados.';
   });
+
+  // ---------------------------------------------------------------- Quedas múltiplas
+  var QM = null;
+  var QM_GROUP = {over: 'Over', under: 'Under', home: 'Casa', away: 'Fora'};
+  function qmBetLabel(group, bet) {
+    var list = (QM && QM.bets && QM.bets[group]) || [];
+    for (var i = 0; i < list.length; i++) if (list[i][0] === bet) return list[i][1];
+    return bet;
+  }
+  function qmMarket(k) {
+    var p = k.split('|');
+    if (p[0] === 'tot') return (p[2] === 'over' ? 'Over ' : 'Under ') + p[1].replace('.', ',');
+    if (p[0] === 'ml') return '1X2 ' + (p[1] === 'home' ? 'casa' : 'fora');
+    var line = Number(p[1]); if (p[2] === 'away') line = -line || 0;
+    return 'Handicap ' + (p[2] === 'home' ? 'casa ' : 'fora ') + (line > 0 ? '+' : '') + String(line).replace('.', ',');
+  }
+  var qmMark = function (r) { return r == null ? '<span class="muted">·</span>' : r > 0 ? '✅' : r < 0 ? '❌' : '↩️'; };
+  // retorno de uma perna numa múltipla: ganha = odd, meia ganha = (odd+1)/2, nula = 1, meia perdida = 1/2, perdida = 0
+  var qmLegReturn = function (x) { return x.r === 1 ? x.odd : x.r === 0.5 ? (x.odd + 1) / 2 : x.r === 0 ? 1 : x.r === -0.5 ? 0.5 : 0; };
+  function qmMultiples(legs, size) {
+    var out = [];
+    for (var i = 0; i + size <= legs.length; i += size) {
+      var m = legs.slice(i, i + size), odd = 1, ret = 1;
+      m.forEach(function (x) { odd *= x.odd; if (x.r != null) ret *= qmLegReturn(x); });
+      var full = m.some(function (x) { return x.r === -1; });
+      var pending = !full && m.some(function (x) { return x.r == null; });
+      var state = full ? 'perdida' : pending ? 'por liquidar' : ret > 1 + 1e-9 ? 'ganha' : ret < 1 - 1e-9 ? 'perdida' : 'devolvida';
+      out.push({legs: m, odd: odd, state: state, pl: pending ? null : full ? -1 : ret - 1});
+    }
+    return {multiples: out, open: legs.length % size};
+  }
+  function qmMultiRows(res, empty) {
+    if (!res.multiples.length) return '<tr><td colspan="5" class="empty">' + empty + '</td></tr>';
+    return res.multiples.map(function (m, i) {
+      var legs = m.legs.map(function (x) {
+        return qmMark(x.r) + ' ' + esc(x.home) + ' – ' + esc(x.away) + ' <span class="muted">' + esc(qmBetLabel(x.group, x.bet)) + ' ' + num(x.odd) +
+          (x.ft ? ' · ' + x.ft[0] + '-' + x.ft[1] : '') + '</span>';
+      }).join('<br>');
+      var st = m.state === 'ganha' ? '✅ ganha' : m.state === 'perdida' ? '❌ perdida' : m.state === 'devolvida' ? '↩️ devolvida' : '<span class="muted">por liquidar</span>';
+      return '<tr><td>' + (i + 1) + '</td><td>' + legs + '</td><td>' + num(m.odd) + '</td><td>' + st + '</td><td class="' + cls(m.pl) + '">' +
+        (m.pl == null ? '—' : (m.pl > 0 ? '+' : '') + num(m.pl)) + '</td></tr>';
+    }).join('');
+  }
+  function qmKpis(legs, res) {
+    var settled = legs.filter(function (x) { return x.r != null && x.r !== 0; });
+    var hit = settled.filter(function (x) { return x.r > 0; }).length;
+    var imp = settled.reduce(function (s, x) { return s + 1 / x.odd; }, 0);
+    var done = res.multiples.filter(function (m) { return m.pl != null; });
+    var won = done.filter(function (m) { return m.state === 'ganha'; }).length;
+    var pl = done.reduce(function (s, m) { return s + m.pl; }, 0);
+    return kpi('Pernas', String(legs.length), settled.length + ' liquidadas' + (res.open ? ' · ' + res.open + ' à espera de completar' : '')) +
+      kpi('Acerto por perna', settled.length ? pct(hit / settled.length, 0) : '—', settled.length ? 'implícito ' + pct(imp / settled.length, 0) + ' · ' + hit + '/' + settled.length : 'sem liquidadas') +
+      kpi('Múltiplas ganhas', done.length ? won + ' / ' + done.length : '—', (res.multiples.length - done.length) + ' por liquidar') +
+      kpi('Lucro', done.length ? '<span class="' + cls(pl) + '">' + (pl > 0 ? '+' : '') + num(pl) + ' u</span>' : '—',
+        done.length ? 'em ' + done.length + ' u apostadas · ROI ' + spct(pl / done.length) : '');
+  }
+  function qmLabLegs() {
+    var pick = {over: qmVal('qm-over'), under: qmVal('qm-under'), home: qmVal('qm-home'), away: qmVal('qm-away')};
+    var minDrop = Number(qmVal('qm-drop')), minN = Number(qmVal('qm-n')), oddRule = qmVal('qm-odd'), period = qmVal('qm-period');
+    var since = QM.prereg && QM.prereg.since ? Date.parse(QM.prereg.since) : 0;
+    var seen = {}, legs = [];
+    (QM.rows || []).forEach(function (r) {
+      var bet = pick[r.group];
+      if (!bet || seen[r.eid] || (r.max_drop || 0) < minDrop || r.n < minN) return;
+      if (period === 'pre' && Date.parse(r.at) < since) return;
+      var b = r.bets[bet] || {};
+      if (!b.odd) return;
+      if (oddRule === 'min1.3' ? b.odd < 1.3 : oddRule !== 'any' && b.odd > Number(oddRule)) return;
+      seen[r.eid] = true;
+      legs.push({eid: r.eid, home: r.home, away: r.away, group: r.group, bet: bet, odd: b.odd, r: b.r, ft: r.ft});
+    });
+    return legs;
+  }
+  function qmVal(id) { return document.getElementById(id).value; }
+  function renderQMLab() {
+    if (!QM) return;
+    var legs = qmLabLegs(), res = qmMultiples(legs, Number(qmVal('qm-size')));
+    document.getElementById('qm-lab-kpis').innerHTML = qmKpis(legs, res);
+    document.getElementById('qm-lab').innerHTML = qmMultiRows(res, 'Sem pernas suficientes com estas escolhas.');
+  }
+  ['qm-over', 'qm-under', 'qm-home', 'qm-away', 'qm-drop', 'qm-n', 'qm-odd', 'qm-size', 'qm-period'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', renderQMLab);
+  });
+  function renderQM(Q) {
+    QM = Q;
+    var rows = Q.rows || [], P = Q.prereg || {};
+    var future = rows.filter(function (r) { return !r.ft && Date.parse(r.kickoff) > Date.now(); });
+    document.getElementById('n-quedas').textContent = future.length;
+    // regra pré-registada (calculada no servidor)
+    var byEid = {};
+    (P.legs_list || []).forEach(function (x) { byEid[x.eid] = x; });
+    var preLegs = P.legs_list || [];
+    var preRes = {multiples: (P.multiples || []).map(function (m) {
+      return {legs: m.legs.map(function (e) { return byEid[e]; }), odd: m.odd,
+        state: m.state, pl: m.pl};
+    }), open: P.open_legs || 0};
+    document.getElementById('qm-pre-desc').innerHTML = '<b>' + esc(P.label || '') + '</b> — fixada em ' + (P.since ? when(P.since) : '—') +
+      ', antes de ver os jogos seguintes: queda do lado da casa → 1X; quedas no Over → Over 1,5; uma perna por jogo; quádruplas pela ordem de início, à odd da Pinnacle no alerta. ' +
+      'Escolhida depois de ver o 1.º dia (20/12), por isso só conta a partir daqui.';
+    document.getElementById('qm-pre-kpis').innerHTML = qmKpis(preLegs, preRes);
+    document.getElementById('qm-pre').innerHTML = qmMultiRows(preRes, 'Ainda sem quádruplas desde o pré-registo.');
+    // apostas isoladas
+    var acc = {};
+    rows.forEach(function (r) {
+      Object.keys(r.bets || {}).forEach(function (b) {
+        var x = r.bets[b], k = r.group + '|' + b;
+        if (x.r == null || !x.odd) return;
+        acc[k] = acc[k] || {group: r.group, bet: b, n: 0, dec: 0, hit: 0, imp: 0, pl: 0};
+        var a = acc[k]; a.n++; a.pl += x.pl;
+        if (x.r !== 0) { a.dec++; a.imp += 1 / x.odd; if (x.r > 0) a.hit++; }
+      });
+    });
+    var order = ['over', 'under', 'home', 'away'];
+    var list = Object.keys(acc).map(function (k) { return acc[k]; }).sort(function (a, b) {
+      return order.indexOf(a.group) - order.indexOf(b.group) || (b.dec ? b.hit / b.dec - b.imp / b.dec : -1) - (a.dec ? a.hit / a.dec - a.imp / a.dec : -1);
+    });
+    document.getElementById('qm-bets').innerHTML = list.map(function (a) {
+      var h = a.dec ? a.hit / a.dec : null, i = a.dec ? a.imp / a.dec : null;
+      return '<tr><td>' + QM_GROUP[a.group] + '</td><td>' + esc(qmBetLabel(a.group, a.bet)) + '</td><td>' + a.n + '</td><td class="' + cls(h == null ? null : h - i) + '">' +
+        pct(h, 0) + '</td><td>' + pct(i, 0) + '</td><td class="' + cls(a.pl) + '">' + spct(a.n ? a.pl / a.n : null) + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" class="empty">Ainda sem alertas liquidados.</td></tr>';
+    // alertas (mais recentes primeiro)
+    document.getElementById('qm-alerts').innerHTML = rows.slice().reverse().slice(0, 120).map(function (r) {
+      var bets = Object.keys(r.bets || {}).map(function (b) {
+        var x = r.bets[b];
+        return qmMark(r.ft ? x.r : null) + ' ' + esc(qmBetLabel(r.group, b)) + ' ' + num(x.odd) + (x.src === 'fecho' ? '*' : '');
+      }).join('<br>');
+      return '<tr><td>' + when(r.kickoff) + '</td><td><b>' + esc(r.home) + '</b> – <b>' + esc(r.away) + '</b><br><span class="muted">' + esc(r.league) + '</span></td><td>' +
+        QM_GROUP[r.group] + ' · máx −' + num(r.max_drop, 1) + ' %<br><span class="muted">' + r.markets.map(qmMarket).join(', ') + '</span></td><td>' +
+        (r.ft ? '<b>' + r.ft[0] + '-' + r.ft[1] + '</b>' : '<span class="muted">' + (Date.parse(r.kickoff) > Date.now() ? 'por começar' : 'por liquidar') + '</span>') +
+        '</td><td>' + bets + '</td></tr>';
+    }).join('') || '<tr><td colspan="5" class="empty">Ainda sem alertas.</td></tr>';
+    renderQMLab();
+  }
 
   // ---------------------------------------------------------------- Pinnacle Overs Eye
   function renderOE(E) {
