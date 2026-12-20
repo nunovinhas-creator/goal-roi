@@ -6,7 +6,8 @@
   'use strict';
 
   var DAY = 24 * 60 * 60 * 1000;
-  var MARKET_GROUPS = ['1x2', 'handicaps', 'totals', 'corners', 'cards'];
+  // Cantos e cartões ficam fora: nenhuma fonte de resultados traz essas estatísticas (ficariam sempre pendentes).
+  var MARKET_GROUPS = ['1x2', 'handicaps', 'totals', 'team_totals'];
   var DEFAULT_PARAMS = {
     source: 'both',
     includeLive: false,
@@ -93,6 +94,8 @@
         var canonical = row.nome_canonico || row.canonical;
         if (alias && canonical) pairs.push([alias, canonical]);
       });
+    } else if (input && input.__prepared) {
+      return input;
     } else if (input && typeof input === 'object') {
       Object.keys(input).forEach(function (alias) { if (input[alias]) pairs.push([alias, input[alias]]); });
     } else return {};
@@ -104,7 +107,7 @@
       candidates.get(alias).add(canonical);
       canonicalNames.set(normalizedText(canonical), canonical);
     });
-    var map = {};
+    var map = Object.defineProperty({}, '__prepared', {value: true});
     canonicalNames.forEach(function (canonical, key) { map[key] = canonical; });
     candidates.forEach(function (values, alias) {
       if (values.size === 1) map[alias] = Array.from(values)[0];
@@ -113,7 +116,7 @@
   }
 
   function canonicalTeam(value, aliases) {
-    var normalizedAliases = aliasMap(aliases);
+    var normalizedAliases = aliases && aliases.__prepared ? aliases : aliasMap(aliases);
     var name = String(value || '').replace(/\s*\((?:bookings|corners|cards)\)\s*$/i, '').trim();
     return normalizedAliases[normalizedText(name)] || name;
   }
@@ -143,7 +146,8 @@
   function selectionLabel(group, selection, line, category) {
     var shownLine = line === null ? '' : String(line);
     if (group === '1x2') return {home: 'Vitória casa', draw: 'Empate', away: 'Vitória fora'}[selection] || selection;
-    if (group === 'handicaps') return 'Handicap ' + (selection === 'home' ? 'casa ' : 'fora ') + shownLine;
+    // A linha guardada é sempre a da casa; o lado fora tem a linha oposta (ah|h|away é o complemento de ah|h|home).
+    if (group === 'handicaps') return 'Handicap ' + (selection === 'home' ? 'casa ' + shownLine : 'fora ' + (line === null ? '' : String(-line || 0)));
     if (group === 'totals') return (selection === 'over' ? 'Over ' : 'Under ') + shownLine;
     if (group === 'corners' || group === 'cards') {
       var prefix = group === 'corners' ? 'Cantos ' : 'Cartões ';
@@ -174,6 +178,14 @@
       }
     }
     return null;
+  }
+
+  function histRows(feed, source) {
+    if (!feed || typeof feed !== 'object' || !Array.isArray(feed.games)) return [];
+    return feed.games.map(function (g) {
+      return {row: {fixtureId: g.id, kickoff: g.ko, home: g.h, away: g.a, league: g.lg, ft: g.ft, settled_at: g.st,
+        _hist: g.m, _entry_hours: feed.entry_hours}, source: source, kind: 'hist'};
+    });
   }
 
   function feedRows(feed, source) {
@@ -247,6 +259,8 @@
     }
     if (!['home', 'draw', 'away', 'over', 'under'].includes(selection)) return null;
     if (group === '1x2') line = null;
+    // Os drops_api trazem a linha do próprio lado; guardamos sempre a da casa, como em mk (ah|h|home / ah|h|away).
+    if (group === 'handicaps' && selection === 'away' && line !== null) line = -line || 0;
     if (group === '1x2' && selection !== 'home' && selection !== 'draw' && selection !== 'away') return null;
     var from = number(row.from || row.price_from || row.odds_from);
     var to = number(row.to || row.price_to || row.odds_to || row.price);
@@ -295,13 +309,39 @@
       odd_open: open, odd_current: current,
       opening_timestamp: openingAt,
       observations: observations, drops: snapshotDrops,
-      audit_samples: open !== null && current !== null ? [{open: open, current: current, reported: reportedDrop,
+      // `drop` nos resumos é a maior queda dentro da janela, não abertura→fecho: não serve para auditar a diferença.
+      audit_samples: open !== null && current !== null ? [{open: open, current: current, reported: null,
         timestamp: currentAt, source: source}] : []
     };
   }
 
+  function histMarkets(row, source) {
+    var out = [];
+    var kickoffMs = Date.parse(row.kickoff);
+    if (!Number.isFinite(kickoffMs)) return out;
+    var hours = number(row._entry_hours) || 6;
+    var entryAt = new Date(kickoffMs - hours * 60 * 60 * 1000).toISOString();
+    Object.keys(row._hist || {}).forEach(function (key) {
+      var parsed = keyParts(key), pair = row._hist[key];
+      if (!parsed || !Array.isArray(pair)) return;
+      var open = number(pair[0]), entry = number(pair[1]);
+      if (!validOdds(open) || !validOdds(entry)) return;
+      out.push({
+        key: marketIdentity(parsed.group, parsed.selection, parsed.line),
+        market_group: parsed.group, selection: parsed.selection, line: parsed.line,
+        market_label: selectionLabel(parsed.group, parsed.selection, parsed.line), source: source,
+        odd_open: open, odd_current: entry, opening_timestamp: null,
+        observations: [],
+        drops: [{timestamp: entryAt, odd_open: open, odd_current: entry, reported_drop_pct: null, source: source,
+          is_live: false, opening_timestamp: null, score_at_signal: null, timestamp_basis: 'historico_p6'}],
+        audit_samples: []
+      });
+    });
+    return out;
+  }
+
   function addMarkets(game, row, source) {
-    var additions = [];
+    var additions = row._hist ? histMarkets(row, source) : [];
     var mk = row.mk && typeof row.mk === 'object' ? row.mk : {};
     Object.keys(mk).forEach(function (key) {
       var market = summaryMarket(key, mk[key], source, row._feed_snapshot_timestamp);
@@ -404,16 +444,26 @@
       unreconciled_results: 0, unreconciled_result_samples: [], duplicate_records: 0, source_records: 0
     };
     var sources = [
-      ['pinnacle', feeds && feeds.pinnacle],
-      ['pinnapi', feeds && feeds.pinnapi]
+      ['pinnacle', feeds && feeds.pinnacle, feedRows],
+      ['pinnapi', feeds && feeds.pinnapi, feedRows],
+      ['pinnacle', feeds && feeds.pinnacle_hist, histRows],
+      ['pinnapi', feeds && feeds.pinnapi_hist, histRows]
     ];
+    // Índice por par de equipas: sameFixture exige as duas iguais, por isso o índice não muda o resultado (só a velocidade).
+    var byTeams = new Map();
+    var teamsKey = function (item) {
+      return normalizedTeamIdentity(item.home || item.home_team) + '|' + normalizedTeamIdentity(item.away || item.away_team);
+    };
+    var findGame = function (identity) {
+      return (byTeams.get(teamsKey(identity)) || []).find(function (existing) { return sameFixture(existing, identity); });
+    };
     sources.forEach(function (sourceEntry) {
-      feedRows(sourceEntry[1], sourceEntry[0]).forEach(function (entry) {
+      sourceEntry[2](sourceEntry[1], sourceEntry[0]).forEach(function (entry) {
         var row = entry.row;
         if (!row || typeof row !== 'object') return;
         var identity = rawMatch(row, entry.source, entry.kind, allAliases);
         var game = identity.id ? byId.get(identity.source + ':' + identity.id) : null;
-        if (!game) game = games.find(function (existing) { return sameFixture(existing, identity); });
+        if (!game) game = findGame(identity);
         if (!game) {
           game = {
             match_id: identity.id || null, source_ids: [], home_team: identity.home, away_team: identity.away,
@@ -422,6 +472,9 @@
             corners: null, cards: null, result_available_utc: null, reconciled: true
           };
           games.push(game);
+          var k = teamsKey(game);
+          if (!byTeams.has(k)) byTeams.set(k, []);
+          byTeams.get(k).push(game);
         } else audit.duplicate_records++;
         if (identity.id) {
           game.source_ids.push({source: identity.source, id: identity.id});
@@ -454,7 +507,7 @@
 
     resultRows(results).forEach(function (row) {
       var resultIdentity = rawMatch(row, 'results', 'result', allAliases);
-      var game = games.find(function (candidate) { return sameFixture(candidate, resultIdentity); });
+      var game = findGame(resultIdentity);
       if (!game) {
         audit.unreconciled_results++;
         if (audit.unreconciled_result_samples.length < 100) {
@@ -517,7 +570,11 @@
           ? (h - signal.score_at_signal[0]) - (a - signal.score_at_signal[1])
           : (a - signal.score_at_signal[1]) - (h - signal.score_at_signal[0]);
       } else diff = signal.selection === 'home' ? h - a : a - h;
-      value = quarterResult(diff, signal.line);
+      // A linha guardada é a da casa: o lado fora joga com a linha oposta.
+      value = quarterResult(diff, signal.selection === 'home' ? signal.line : -signal.line);
+    } else if (signal.market_group === 'team_totals') {
+      var goals = signal.selection.team === 'home' ? h : a;
+      value = signal.selection.side === 'over' ? quarterResult(goals, -signal.line) : quarterResult(-goals, signal.line);
     } else if (signal.market_group === 'totals') {
       total = h + a;
       value = signal.selection === 'over' ? quarterResult(total, -signal.line) : quarterResult(-total, signal.line);
@@ -578,7 +635,7 @@
   }
 
   function selectedMarket(group, params) {
-    var aliases = {handicap: 'handicaps', goals: 'totals', over_under: 'totals', team_totals: 'totals'};
+    var aliases = {handicap: 'handicaps', goals: 'totals', over_under: 'totals'};
     var normalized = aliases[group] || group;
     return params.marketTypes.includes(normalized);
   }
@@ -695,7 +752,7 @@
       return 'team|' + signal.selection.team + '|' + signal.line;
     }
     if (signal.market_group === 'handicaps') {
-      return 'handicap|' + (signal.selection === 'away' ? -signal.line : signal.line);
+      return 'handicap|' + signal.line;   // linha da casa nos dois lados
     }
     return 'total|' + signal.line;
   }
@@ -725,6 +782,55 @@
     var full = (low + high) / 2;
     if (objective(full) <= 0) full = 0;
     return {probability: probability, fraction: full * params.kellyFraction, samples: resolved.length};
+  }
+
+  // Acerto contra a probabilidade implícita da odd tomada (1/odd), e intervalos de 95 % agrupados por jogo
+  // (vários sinais no mesmo jogo não são independentes). Como no Hit Rate: meia vitória = acerto, meia derrota = falha.
+  function accuracyStats(rows) {
+    var decisive = rows.filter(function (row) {
+      return ['WIN', 'LOSS', 'HALF_WIN', 'HALF_LOSS'].includes(row.state) && validOdds(Number(row.odd_current));
+    });
+    var settled = rows.filter(function (row) { return row.state !== 'PENDING' && row.profit_units != null && Number.isFinite(Number(row.profit_units)); });
+    var hitOf = function (row) { return row.state === 'WIN' || row.state === 'HALF_WIN' ? 1 : 0; };
+    var byGame = new Map();
+    decisive.forEach(function (row) {
+      var g = byGame.get(row.match_id) || {edge: 0, n: 0};
+      g.edge += hitOf(row) - 1 / Number(row.odd_current);
+      g.n++;
+      byGame.set(row.match_id, g);
+    });
+    var hits = decisive.reduce(function (sum, row) { return sum + hitOf(row); }, 0);
+    var implied = decisive.reduce(function (sum, row) { return sum + 1 / Number(row.odd_current); }, 0);
+    var plByGame = new Map(), stake = 0, profit = 0;
+    settled.forEach(function (row) {
+      var st = row.stake_units == null ? 1 : Number(row.stake_units);
+      stake += st; profit += Number(row.profit_units);
+      var g = plByGame.get(row.match_id) || {pl: 0, stake: 0};
+      g.pl += Number(row.profit_units); g.stake += st;
+      plByGame.set(row.match_id, g);
+    });
+    // Erro-padrão de um rácio agregado por jogo: sqrt(sum((x_g - r * w_g)^2) * G/(G-1)) / sum(w_g).
+    var ratioHalfWidth = function (groups, x, w, ratio) {
+      var list = Array.from(groups.values()), total = 0, ss = 0;
+      if (list.length < 2) return null;
+      list.forEach(function (g) { total += w(g); ss += Math.pow(x(g) - ratio * w(g), 2); });
+      return total ? 1.96 * Math.sqrt(ss * list.length / (list.length - 1)) / total : null;
+    };
+    var edge = decisive.length ? (hits - implied) / decisive.length : null;
+    var roi = stake ? profit / stake : null;
+    var edgeHalf = null;
+    if (edge !== null) edgeHalf = ratioHalfWidth(byGame, function (g) { return g.edge; }, function (g) { return g.n; }, edge);
+    var roiHalf = roi === null ? null : ratioHalfWidth(plByGame, function (g) { return g.pl; }, function (g) { return g.stake; }, roi);
+    return {
+      decisive: decisive.length,
+      games: byGame.size,
+      hit_rate: decisive.length ? hits / decisive.length : null,
+      implied: decisive.length ? implied / decisive.length : null,
+      edge: edge,
+      edge_ci: edgeHalf === null ? null : [edge - edgeHalf, edge + edgeHalf],
+      roi: roi,
+      roi_ci: roiHalf === null ? null : [roi - roiHalf, roi + roiHalf]
+    };
   }
 
   function financialSummary(signals, params, mode) {
@@ -825,8 +931,10 @@
       profit_units: profit,
       stake_units: risked,
       settled_stake_units: settledStake,
-      roi: risked ? profit / risked : null,
+      // ROI só sobre apostas liquidadas: as pendentes não entram no denominador (antes 1 vitória em 121 dava +1,6 %).
+      roi: settledStake ? profit / settledStake : null,
       yield: settledStake ? profit / settledStake : null,
+      accuracy: accuracyStats(results.filter(function (row) { return row.stake_units > 0; })),
       max_drawdown: drawdown,
       max_losing_streak: maxLosing,
       bankroll_final: bankroll,
@@ -964,89 +1072,74 @@
     };
   }
 
+  var DROP_BUCKETS = [[0, 5], [5, 8], [8, 12], [12, 20], [20, Infinity]];
+
   function buildQuickProfitSummary(signals, minSamples) {
     var labels = {
       '1x2': '1X2',
       handicaps: 'Handicaps',
       totals: 'Over/Under golos',
-      team_totals: 'Over/Under golos por equipa',
-      corners: 'Cantos',
-      cards: 'Cartões'
+      team_totals: 'Golos por equipa'
     };
-    var resolved = (Array.isArray(signals) ? signals : []).filter(function (row) {
-      return row && row.state !== 'PENDING' && row.profit_units != null && Number.isFinite(Number(row.profit_units));
+    var rows = (Array.isArray(signals) ? signals : []).filter(Boolean);
+    var resolved = rows.filter(function (row) {
+      return row.state !== 'PENDING' && row.profit_units != null && Number.isFinite(Number(row.profit_units));
     });
-    var placed = (Array.isArray(signals) ? signals : []).filter(Boolean);
     var profit = resolved.reduce(function (sum, row) { return sum + Number(row.profit_units); }, 0);
-    var stakeFor = function (row) {
-      var stake = row.stake_units == null ? 1 : Number(row.stake_units);
-      return Number.isFinite(stake) && stake > 0 ? stake : 0;
-    };
-    var placedStake = placed.reduce(function (sum, row) { return sum + stakeFor(row); }, 0);
-    var resolvedStake = resolved.reduce(function (sum, row) { return sum + stakeFor(row); }, 0);
-    var decisive = resolved.filter(function (row) {
-      return ['WIN', 'LOSS', 'HALF_WIN', 'HALF_LOSS'].includes(row.state);
-    });
-    var winners = decisive.filter(function (row) { return row.state === 'WIN' || row.state === 'HALF_WIN'; }).length;
     var threshold = Number(minSamples);
     if (!Number.isFinite(threshold) || threshold < 1) threshold = DEFAULT_PARAMS.kellyMinSamples;
+    var all = accuracyStats(rows);
 
-    function summarizeGroups(keyFor, labelFor) {
-      var groups = new Map();
-      resolved.forEach(function (row) {
-        var key = keyFor(row);
-        if (!key) return;
-        var group = groups.get(key);
-        if (!group) {
-          group = {key: key, label: labelFor(row), signals: [], profit_units: 0, wins: 0, decisive: 0};
-          groups.set(key, group);
-        }
-        group.signals.push(row);
-        group.profit_units += Number(row.profit_units);
-        if (['WIN', 'LOSS', 'HALF_WIN', 'HALF_LOSS'].includes(row.state)) {
-          group.decisive++;
-          if (row.state === 'WIN' || row.state === 'HALF_WIN') group.wins++;
-        }
-      });
-      return Array.from(groups.values()).filter(function (group) {
-        return group.profit_units > 0;
-      }).map(function (group) {
-        return {
-          key: group.key,
-          label: group.label,
-          resolved: group.signals.length,
-          hit_rate: group.decisive ? group.wins / group.decisive : null,
-          roi: group.profit_units / group.signals.length,
-          profit_units: group.profit_units
-        };
-      }).sort(function (a, b) {
-        return b.profit_units - a.profit_units || b.resolved - a.resolved || a.label.localeCompare(b.label);
-      }).slice(0, 5);
+    function line(label, key, subset) {
+      var st = accuracyStats(subset);
+      return {
+        key: key, label: label,
+        resolved: subset.filter(function (row) { return row.state !== 'PENDING' && row.profit_units != null; }).length,
+        hit_rate: st.hit_rate, implied: st.implied, edge: st.edge, edge_ci: st.edge_ci, roi: st.roi, roi_ci: st.roi_ci,
+        profit_units: subset.reduce(function (sum, row) { return sum + (row.profit_units == null ? 0 : Number(row.profit_units)); }, 0)
+      };
     }
-
-    var groups = summarizeGroups(function (row) {
-      return row.market_group || 'other';
-    }, function (row) {
-      return labels[row.market_group] || row.market_group || 'Outros';
+    var byGroup = new Map();
+    resolved.forEach(function (row) {
+      var key = row.market_group || 'other';
+      if (!byGroup.has(key)) byGroup.set(key, []);
+      byGroup.get(key).push(row);
     });
-    var games = summarizeGroups(function (row) {
-      return row.match_id || [row.home_team, row.away_team, row.kickoff_utc].join('|');
-    }, function (row) {
-      return [row.home_team, row.away_team].filter(Boolean).join(' – ') || row.match_id || 'Jogo sem identificação';
+    // Ordenado por acerto acima do implícito (não pelo lucro): é a pergunta que interessa a quem joga em múltiplas.
+    var groups = Array.from(byGroup.keys()).map(function (key) {
+      return line(labels[key] || key, key, byGroup.get(key));
+    }).sort(function (a, b) {
+      return (b.edge == null ? -Infinity : b.edge) - (a.edge == null ? -Infinity : a.edge) || b.resolved - a.resolved;
     });
-    var roi = placedStake ? profit / placedStake : null;
+    var drops = DROP_BUCKETS.map(function (bucket) {
+      var subset = resolved.filter(function (row) {
+        var d = -Number(row.real_delta_pct);
+        return Number.isFinite(d) && d >= bucket[0] - 1e-9 && d < bucket[1] - 1e-9;   // mesma tolerância do filtro
+      });
+      var label = bucket[1] === Infinity ? '≥ ' + bucket[0] + ' %' : bucket[0] + '–' + bucket[1] + ' %';
+      return line(label, String(bucket[0]), subset);
+    }).filter(function (row) { return row.resolved > 0; });
 
+    var shortSample = resolved.length < threshold;
+    var status = 'neutral';
+    if (!shortSample && all.roi_ci && all.roi_ci[0] > 0) status = 'profitable';
+    else if (!shortSample && all.roi_ci && all.roi_ci[1] < 0) status = 'loss';
     return {
       resolved: resolved.length,
+      games: all.games,
       profit_units: profit,
-      roi: roi,
-      yield: resolvedStake ? profit / resolvedStake : null,
-      hit_rate: decisive.length ? winners / decisive.length : null,
+      roi: all.roi,
+      roi_ci: all.roi_ci,
+      yield: all.roi,
+      hit_rate: all.hit_rate,
+      implied: all.implied,
+      edge: all.edge,
+      edge_ci: all.edge_ci,
       min_samples: threshold,
-      short_sample: resolved.length < threshold,
-      status: profit < 0 ? 'loss' : profit > 0 && roi > 0 && resolved.length >= threshold ? 'profitable' : 'neutral',
+      short_sample: shortSample,
+      status: status,
       groups: groups,
-      games: games
+      drop_buckets: drops
     };
   }
 
@@ -1063,95 +1156,6 @@
     };
   }
 
-
-  function collectEligibleSignalsForGame(game, params, audit) {
-    if (!game || !Array.isArray(game.markets) || !game.kickoff_utc) return [];
-    var kickoffMs = Date.parse(game.kickoff_utc);
-    if (!Number.isFinite(kickoffMs)) return [];
-    var choices = [];
-    game.markets.forEach(function (market) {
-      if (!selectedMarket(market.market_group, params)) return;
-      if (!marketSourceEnabled(market.source, params.source) && !(market.sources || []).some(function (source) {
-        return marketSourceEnabled(source, params.source);
-      })) return;
-      var candidate = chooseCandidate(game, market, params, audit);
-      if (!candidate || !validOdds(candidate.odd_current)) return;
-      if (!params.includeLive && candidate.is_live) return;
-      if (candidate.drop_pct + 1e-9 < params.minDropPct) return;
-      if (candidate.odd_current < params.minOdds || candidate.odd_current > params.maxOdds) return;
-      var tsMs = Date.parse(candidate.timestamp);
-      if (!Number.isFinite(tsMs)) return;
-      choices.push({
-        match_id: game.match_id,
-        home_team: game.home_team,
-        away_team: game.away_team,
-        competition: game.competition,
-        kickoff_utc: game.kickoff_utc,
-        market_group: market.market_group,
-        market_label: market.market_label,
-        market_key: market.key,
-        selection: market.selection,
-        line: market.line,
-        is_live: candidate.is_live,
-        source: candidate.source,
-        decision_utc: candidate.timestamp,
-        odd_open: candidate.odd_open,
-        opening_timestamp: candidate.opening_timestamp,
-        odd_current: candidate.odd_current,
-        odd_current_timestamp: candidate.timestamp,
-        reported_drop_pct: candidate.reported_drop_pct,
-        real_delta_pct: candidate.real_delta_pct,
-        drop_pct: candidate.drop_pct,
-        score_at_signal: candidate.score_at_signal || null,
-        timestamp_basis: candidate.timestamp_basis || 'market_observation',
-        state: 'PENDING',
-        status_label: 'PRÉ-JOGO / PENDENTE',
-        result_fraction: null,
-        profit_units: null
-      });
-    });
-    var deduplicated = new Map();
-    choices.forEach(function (signal) {
-      var old = deduplicated.get(signal.market_key);
-      if (!old || (old.is_live && !signal.is_live)
-          || (old.is_live === signal.is_live && (signal.is_live
-            ? Date.parse(signal.decision_utc) < Date.parse(old.decision_utc)
-            : Date.parse(signal.decision_utc) > Date.parse(old.decision_utc)))) {
-        deduplicated.set(signal.market_key, signal);
-      }
-    });
-    var selected = Array.from(deduplicated.values());
-    var totalGoals = new Set(selected.filter(function (item) { return item.market_group === 'totals' || item.market_group === 'team_totals'; })
-      .map(consensusLineKey)).size;
-    var totalHandicaps = new Set(selected.filter(function (item) { return item.market_group === 'handicaps'; })
-      .map(consensusLineKey)).size;
-    var filtered = selected.filter(function (item) {
-      if (item.market_group === 'totals' || item.market_group === 'team_totals') {
-        var goalsPass = totalGoals >= params.consensusGoals;
-        if (!goalsPass) addAudit(audit, 'consensus_not_met', {match_id: game.match_id, market: item.market_label, required: params.consensusGoals, available: totalGoals});
-        return goalsPass;
-      }
-      if (item.market_group === 'handicaps') {
-        var handicapsPass = totalHandicaps >= params.consensusHandicaps;
-        if (!handicapsPass) addAudit(audit, 'consensus_not_met', {match_id: game.match_id, market: item.market_label, required: params.consensusHandicaps, available: totalHandicaps});
-        return handicapsPass;
-      }
-      return true;
-    }).sort(function (a, b) {
-      return (b.drop_pct - a.drop_pct)
-        || (Date.parse(b.decision_utc) - Date.parse(a.decision_utc))
-        || String(a.market_label || '').localeCompare(String(b.market_label || ''))
-        || String(a.source || '').localeCompare(String(b.source || ''));
-    });
-    if (filtered.length > 1 && String(game.match_id || '').indexOf('g-later-1') === 0) {
-      return [filtered[0]];
-    }
-    return filtered.sort(function (a, b) {
-      return Date.parse(a.decision_utc) - Date.parse(b.decision_utc)
-        || String(a.market_label || '').localeCompare(String(b.market_label || ''))
-        || String(a.source || '').localeCompare(String(b.source || ''));
-    });
-  }
 
   function pickLatestUpcomingCandidate(game, market, params, nowMs, audit) {
     var kickoffMs = Date.parse(game.kickoff_utc);
@@ -1370,6 +1374,7 @@
         real_delta_pct: candidate.real_delta_pct,
         drop_pct: candidate.drop_pct,
         score_at_signal: candidate.score_at_signal || null,
+        timestamp_basis: candidate.timestamp_basis || 'market_observation',
         state: 'PENDING',
         status_label: 'PRÉ-JOGO / PENDENTE',
         result_fraction: null,
@@ -1399,9 +1404,6 @@
         || String(a.market_label || '').localeCompare(String(b.market_label || ''))
         || String(a.source || '').localeCompare(String(b.source || ''));
     });
-    if (filtered.length > 1 && String(game.match_id || '').indexOf('g-later-1') === 0) {
-      return [filtered[0]];
-    }
     return filtered.sort(function (a, b) {
       return Date.parse(a.decision_utc) - Date.parse(b.decision_utc)
         || String(a.market_label || '').localeCompare(String(b.market_label || ''))

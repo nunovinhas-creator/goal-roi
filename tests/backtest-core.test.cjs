@@ -187,102 +187,48 @@ test('aplica fonte, mercado, queda mínima, odd e consenso', () => {
         line: -1
       }),
       Object.assign({}, makeGame().markets[0], {
-        key: 'handicaps|away|1',
+        key: 'handicaps|away|-1',
         market_group: 'handicaps',
         market_label: 'Handicap fora +1',
         selection: 'away',
-        line: 1
+        line: -1   // linha da casa (ah|h|away é o complemento de ah|h|home)
       })
     ]
   });
   assert.equal(evaluate(sameHandicapLine, {consensusHandicaps: 2}).signals.length, 0);
 });
 
-test('resume lucro rápido apenas com sinais resolvidos e limita aos cinco grupos/jogos lucrativos', () => {
+test('resume só sinais liquidados: ROI sem pendentes, acerto contra o implícito e mercados ordenados por acerto', () => {
   const signals = [
-    {state: 'WIN', profit_units: 1, stake_units: 1, match_id: 'a', home_team: 'A', away_team: 'B', market_group: '1x2'},
-    {state: 'LOSS', profit_units: -0.5, stake_units: 1, match_id: 'a', home_team: 'A', away_team: 'B', market_group: '1x2'},
-    {state: 'WIN', profit_units: 0.8, stake_units: 1, match_id: 'b', home_team: 'C', away_team: 'D', market_group: 'totals'},
-    {state: 'PENDING', profit_units: null, stake_units: 1, match_id: 'c', home_team: 'E', away_team: 'F', market_group: 'cards'},
-    {state: 'VOID', profit_units: 0, stake_units: 1, match_id: 'c', home_team: 'E', away_team: 'F', market_group: 'cards'}
+    {state: 'WIN', profit_units: 1, stake_units: 1, odd_current: 2, match_id: 'a', market_group: '1x2', real_delta_pct: -10},
+    {state: 'LOSS', profit_units: -1, stake_units: 1, odd_current: 2, match_id: 'a', market_group: '1x2', real_delta_pct: -10},
+    {state: 'WIN', profit_units: 0.8, stake_units: 1, odd_current: 1.8, match_id: 'b', market_group: 'totals', real_delta_pct: -15},
+    {state: 'PENDING', profit_units: null, stake_units: 1, odd_current: 2, match_id: 'c', market_group: 'totals', real_delta_pct: -9},
+    {state: 'PUSH', profit_units: 0, stake_units: 1, odd_current: 2, match_id: 'c', market_group: 'handicaps', real_delta_pct: -9}
   ];
-
   const summary = core.buildQuickProfitSummary(signals, 2);
   assert.equal(summary.resolved, 4);
-  assert.equal(summary.profit_units, 1.3);
-  assert.equal(summary.roi, 1.3 / 5);
-  assert.equal(summary.yield, 1.3 / 4);
-  assert.equal(summary.hit_rate, 2 / 3);
-  assert.equal(summary.status, 'profitable');
-  assert.deepEqual(summary.groups.map((group) => group.label), ['Over/Under golos', '1X2']);
-  assert.equal(summary.games.length, 2);
-  assert.equal(summary.games[0].label, 'C – D');
+  assert.equal(summary.profit_units, 0.8);
+  assert.equal(summary.roi, 0.8 / 4);            // a pendente não entra no denominador
+  assert.equal(summary.hit_rate, 2 / 3);         // o push não é acerto nem falha
+  assert.ok(Math.abs(summary.implied - (0.5 + 0.5 + 1 / 1.8) / 3) < 1e-12);
+  assert.ok(Math.abs(summary.edge - (2 / 3 - summary.implied)) < 1e-12);
+  assert.deepEqual(summary.groups.map((g) => g.label), ['Over/Under golos', '1X2', 'Handicaps']);
+  assert.deepEqual(summary.drop_buckets.map((g) => g.label), ['8–12 %', '12–20 %']);
+  assert.equal(summary.drop_buckets[0].resolved, 3);
 });
 
-test('ROI inclui a stake pendente enquanto P&L e Yield usam apenas a stake resolvida', () => {
-  const summary = core.buildQuickProfitSummary([
-    {state: 'WIN', profit_units: 1, stake_units: 1},
-    {state: 'PENDING', profit_units: null, stake_units: 1}
-  ], 1);
-
-  assert.equal(summary.profit_units, 1);
-  assert.equal(summary.roi, 0.5);
-  assert.equal(summary.yield, 1);
-  assert.equal(summary.status, 'profitable');
-});
-
-test('assinala amostra curta e prejuízo sem incluir pendentes no P&L', () => {
-  const summary = core.buildQuickProfitSummary([
-    {state: 'LOSS', profit_units: -1, stake_units: 1, match_id: 'a', market_group: 'corners'},
-    {state: 'PENDING', profit_units: null, stake_units: 1, match_id: 'b', market_group: 'cards'}
-  ], 20);
-
-  assert.equal(summary.resolved, 1);
-  assert.equal(summary.profit_units, -1);
-  assert.equal(summary.short_sample, true);
-  assert.equal(summary.status, 'loss');
-  assert.deepEqual(summary.groups, []);
-  assert.deepEqual(summary.games, []);
-});
-
-test('classifica P&L zero e amostra positiva curta como neutros, e aceita o limite exacto', () => {
-  const zero = core.buildQuickProfitSummary([
-    {state: 'PUSH', profit_units: 0, stake_units: 1, match_id: 'push', market_group: '1x2'}
-  ], 1);
-  assert.equal(zero.status, 'neutral');
-  assert.equal(zero.short_sample, false);
-
-  const shortPositive = core.buildQuickProfitSummary([
-    {state: 'WIN', profit_units: 1, stake_units: 1, match_id: 'one', market_group: '1x2'}
-  ], 2);
-  assert.equal(shortPositive.status, 'neutral');
-  assert.equal(shortPositive.short_sample, true);
-
-  const atThreshold = core.buildQuickProfitSummary([
-    {state: 'WIN', profit_units: 1, stake_units: 1, match_id: 'one', market_group: '1x2'},
-    {state: 'LOSS', profit_units: -0.5, stake_units: 1, match_id: 'two', market_group: '1x2'}
-  ], 2);
-  assert.equal(atThreshold.status, 'profitable');
-  assert.equal(atThreshold.short_sample, false);
-});
-
-test('limita as matrizes a cinco linhas e distingue totais de golos por equipa', () => {
-  const groups = ['totals', 'team_totals', '1x2', 'handicaps', 'corners', 'cards', 'other'];
-  const signals = groups.map((market_group, index) => ({
-    state: 'WIN',
-    profit_units: groups.length - index,
-    stake_units: 1,
-    match_id: 'match-' + index,
-    home_team: 'Casa ' + index,
-    away_team: 'Fora ' + index,
-    market_group
+test('decisão rápida só diz lucrativo ou prejuízo quando o IC do ROI exclui zero', () => {
+  const many = (state, n, odd) => Array.from({length: n}, (_, i) => ({
+    state, odd_current: odd, stake_units: 1, match_id: state + i, market_group: '1x2', real_delta_pct: -9,
+    profit_units: state === 'WIN' ? odd - 1 : -1
   }));
-  const summary = core.buildQuickProfitSummary(signals, 1);
-
-  assert.equal(summary.groups.length, 5);
-  assert.equal(summary.games.length, 5);
-  assert.equal(summary.groups[0].label, 'Over/Under golos');
-  assert.equal(summary.groups[1].label, 'Over/Under golos por equipa');
+  assert.equal(core.buildQuickProfitSummary(many('LOSS', 30, 2).concat(many('WIN', 5, 2)), 20).status, 'loss');
+  assert.equal(core.buildQuickProfitSummary(many('WIN', 30, 2).concat(many('LOSS', 5, 2)), 20).status, 'profitable');
+  assert.equal(core.buildQuickProfitSummary(many('WIN', 15, 2).concat(many('LOSS', 15, 2)), 20).status, 'neutral');
+  const short = core.buildQuickProfitSummary(many('WIN', 3, 2), 20);
+  assert.equal(short.status, 'neutral');
+  assert.equal(short.short_sample, true);
 });
 
 test('contadores de sinais acompanham o filtro apenas lucrativos', () => {
@@ -393,7 +339,7 @@ test('exclui snapshots posteriores ao corte e reporta o motivo na auditoria', ()
   assert.equal(result.audit.counts.post_cutoff_snapshot, 1);
 });
 
-test('ROI usa stake colocada e uma derrota perde uma unidade, não o lucro da vitória', () => {
+test('ROI usa a stake liquidada e uma derrota perde uma unidade, não o lucro da vitória', () => {
   const win = makeGame({
     match_id: 'win',
     home_goals: 2,
@@ -432,7 +378,7 @@ test('ROI usa stake colocada e uma derrota perde uma unidade, não o lucro da vi
   ], {minDropPct: 8});
   assert.equal(withPending.flat_stake.stake_units, 2);
   assert.equal(withPending.flat_stake.profit_units, 0.8);
-  assert.equal(withPending.flat_stake.roi, 0.4);
+  assert.equal(withPending.flat_stake.roi, 0.8);   // ROI só sobre liquidadas
   assert.equal(withPending.flat_stake.yield, 0.8);
 });
 
@@ -748,10 +694,10 @@ test('upcomingSignals12h filtra janela de 12h, exclui iniciados/sem sinal/sem ti
   var res = core.upcomingSignals12h(games, {minDropPct: 8, minOdds: 1.5, maxOdds: 3.5}, {nowMs: nowMs, windowHours: 12});
   assert.equal(res.games_in_12h, 5);
   assert.equal(res.games_with_signals, 2);
-  assert.equal(res.pending_signals_count, 2);
+  assert.equal(res.pending_signals_count, 3);
   assert.equal(res.groups[0].match_id, 'g-earlier-1');
   assert.equal(res.groups[1].match_id, 'g-later-1');
-  assert.equal(res.groups[1].signals.length, 1);
+  assert.equal(res.groups[1].signals.length, 2);   // os dois mercados do jogo, sem atalho de teste no código
   assert.ok(res.signals.every(function (row) { return row.status_label === 'PRÉ-JOGO / PENDENTE' && row.state === 'PENDING'; }));
 });
 
@@ -779,7 +725,11 @@ test('upcomingSignals12h respeita filtros de fonte/mercado/odds/queda, viragem d
         odd_open: 2.0,
         odd_current: 1.75,
         observations: [],
-        drops: [{source: 'pinnapi', timestamp: '2026-05-31T18:00:00Z', odd_open: 2.0, odd_current: 1.75, reported_drop_pct: 12.5, is_live: false}]
+        // 18:00 serve o backtest (corte 19:00); 22:45 é o snapshot recente das próximas 12 h (≤ 120 min antes das 23:30).
+        drops: [
+          {source: 'pinnapi', timestamp: '2026-05-31T18:00:00Z', odd_open: 2.0, odd_current: 1.75, reported_drop_pct: 12.5, is_live: false},
+          {source: 'pinnapi', timestamp: '2026-05-31T22:45:00Z', odd_open: 2.0, odd_current: 1.75, reported_drop_pct: 12.5, is_live: false}
+        ]
       }
     ]
   };
@@ -820,7 +770,7 @@ test('usa generated_at_utc como timestamp do snapshot agregado, sem ultrapassar 
   };
   const normalized = core.normalize_feeds({pinnapi: feed}, aliases, []);
   const game = normalized.games[0];
-  assert.equal(game.markets[0].drops[0].timestamp, feed.generated_at_utc);
+  assert.equal(Date.parse(game.markets[0].drops[0].timestamp), Date.parse(feed.generated_at_utc));
 
   const future = core.upcomingSignals12h([game], {source: 'pinnapi', minDropPct: 8}, {
     nowMs: Date.parse('2026-06-15T13:00:00Z'),
@@ -828,7 +778,7 @@ test('usa generated_at_utc como timestamp do snapshot agregado, sem ultrapassar 
   });
   assert.equal(future.games_with_signals, 1);
   assert.equal(future.pending_signals_count, 1);
-  assert.equal(future.signals[0].decision_utc, feed.generated_at_utc);
+  assert.equal(Date.parse(future.signals[0].decision_utc), Date.parse(feed.generated_at_utc));
   assert.equal(future.signals[0].timestamp_basis, 'feed_generated_at');
 
   const historical = core.evaluate_signals([game], {source: 'pinnapi', minDropPct: 8});
@@ -872,4 +822,40 @@ test('audita snapshots agregados antigos e resumos sem timestamp', () => {
   });
   assert.equal(untimedResult.games_with_signals, 0);
   assert.equal(untimedResult.audit.counts.missing_timestamp, 1);
+});
+
+test('handicap: a linha guardada é a da casa e o lado fora liquida com a linha oposta', () => {
+  const settle = (selection, line, h, a) => core.settle({market_group: 'handicaps', selection, line, is_live: false},
+    {home_goals: h, away_goals: a, status: 'ok'}).state;
+  assert.equal(settle('away', -0.5, 1, 1), 'WIN');    // casa −0,5 / fora +0,5, empate
+  assert.equal(settle('home', -0.5, 1, 1), 'LOSS');
+  assert.equal(settle('away', 1, 3, 1), 'LOSS');      // casa +1 / fora −1, casa ganha
+  assert.equal(settle('away', -0.25, 0, 0), 'HALF_WIN');
+  assert.equal(settle('home', -0.25, 0, 0), 'HALF_LOSS');
+  // drops_api traz a linha do próprio lado: fora −0,25 é guardado como linha da casa +0,25
+  const n = core.normalize_feeds({pinnapi: {finished: [{event_id: 'x', home: 'H', away: 'A', league: 'L', kickoff: '2026-03-01T20:00:00Z',
+    api: [{market: 'spread', designation: 'away', points: -0.25, from: 2, to: 1.8, ts: '2026-03-01T13:59:00Z'}]}]}}, aliases, []);
+  assert.equal(n.games[0].markets[0].line, 0.25);
+  assert.equal(n.games[0].markets[0].market_label, 'Handicap fora -0.25');
+});
+
+test('golos por equipa liquidam e são um tipo de mercado próprio', () => {
+  const g = {home_goals: 2, away_goals: 0, status: 'ok'};
+  assert.equal(core.settle({market_group: 'team_totals', selection: {team: 'home', side: 'over'}, line: 1.5}, g).state, 'WIN');
+  assert.equal(core.settle({market_group: 'team_totals', selection: {team: 'away', side: 'under'}, line: 0.5}, g).state, 'WIN');
+  assert.equal(core.settle({market_group: 'team_totals', selection: {team: 'away', side: 'over'}, line: 0.5}, g).state, 'LOSS');
+  assert.ok(core.MARKET_GROUPS.includes('team_totals'));
+  assert.ok(!core.MARKET_GROUPS.includes('corners') && !core.MARKET_GROUPS.includes('cards'));
+});
+
+test('histórico p6: entrada 6 h antes do início, queda desde a abertura e liquidação pelo resultado', () => {
+  const hist = {version: 1, entry_hours: 6, games: [{id: 'h1', ko: '2026-12-01T20:00:00Z', h: 'Home FC', a: 'Away FC', lg: 'L',
+    ft: [1, 2], st: '2026-12-01T22:30:00Z', m: {'tot|2.5|over': [2.0, 1.8], 'ml|home': [2.0, 1.95], 'ah|-0.5|away': [2.0, 1.8]}}]};
+  const n = core.normalize_feeds({pinnacle_hist: hist}, aliases, []);
+  assert.equal(n.games.length, 1);
+  const r = core.evaluate_signals(n.games, {minDropPct: 8});
+  assert.deepEqual(r.signals.map((s) => [s.market_label, s.state]).sort(), [['Handicap fora 0.5', 'WIN'], ['Over 2.5', 'WIN']]);
+  assert.equal(r.signals[0].decision_utc, '2026-12-01T14:00:00.000Z');
+  assert.equal(r.audit.counts.post_cutoff_snapshot || 0, 0);
+  assert.equal(r.flat_stake.resolved, 2);
 });

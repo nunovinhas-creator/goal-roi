@@ -59,10 +59,12 @@ jobs:
           if [ "$MODE" = "settle" ]; then extra="--settle-only"; fi
           if [ "$MODE" = "scores" ]; then extra="--scores $(printf '%d' "$SCORES" 2>/dev/null || echo 0)"; fi
           python3 -u scripts/pinnacle_drops.py --state "$RUNNER_TEMP/pinnacle/pinnacle_estado.json" --out "$RUNNER_TEMP/pinnacle/pinnacle.json" --other "$RUNNER_TEMP/pinnacle/ao_vivo.json" $extra
+      - name: Extracto do histórico para o separador Backtest
+        run: python3 -u scripts/backtest_hist.py --state "$RUNNER_TEMP/pinnacle/pinnacle_estado.json" --source pinnacle --out "$RUNNER_TEMP/pinnacle/pinnacle_hist.json"
       - name: Publicar no ramo pinnacle-dados
         env:
           PUBLISH_NAME: goal-roi-pinnacle
           PUBLISH_EMAIL: goal-roi-pinnacle@users.noreply.github.com
         run: |
           scripts/publish_data_branch.sh pinnacle-dados "$RUNNER_TEMP/pinnacle/lease" "pinnacle: $(date -u +%FT%TZ)" \
-            "$RUNNER_TEMP/pinnacle/pinnacle.json" "$RUNNER_TEMP/pinnacle/pinnacle_estado.json"
+            "$RUNNER_TEMP/pinnacle/pinnacle.json" "$RUNNER_TEMP/pinnacle/pinnacle_estado.json" "$RUNNER_TEMP/pinnacle/pinnacle_hist.json"

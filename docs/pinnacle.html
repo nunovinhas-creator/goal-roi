@@ -415,7 +415,7 @@
 <div class="view" id="v-backtest" hidden>
   <section>
     <h2>Testes / Backtest</h2>
-    <p class="sub">Pré-jogo: entrada seis horas antes do início, usando o snapshot mais recente até ao corte (máximo 120 minutos de idade). Ao vivo: usa a primeira queda elegível com hora depois do pontapé de saída e antes da disponibilidade do resultado; handicaps ao vivo exigem o marcador no instante do sinal. Resumos sem timestamp entram na auditoria, nunca como sinais reconstruídos.</p>
+    <p class="sub">Histórico: jogos liquidados dos ramos pinnacle-dados e pinnapi-dados, com entrada à odd da Pinnacle 6 h antes do início e queda medida desde a abertura da janela. Pré-jogo recente: snapshot mais recente até ao corte das 6 h (máximo 120 minutos de idade). Ao vivo: usa a primeira queda elegível com hora depois do pontapé de saída e antes da disponibilidade do resultado; handicaps ao vivo exigem o marcador no instante do sinal. Resumos sem timestamp entram na auditoria, nunca como sinais reconstruídos.</p>
     <div class="bt-future-box" id="bt-future-box">
       <div class="bt-future-head">
         <div>
@@ -479,8 +479,7 @@
           <label><input type="checkbox" name="bt-market" value="1x2" checked> 1X2 / Match Odds</label>
           <label><input type="checkbox" name="bt-market" value="handicaps" checked> Handicaps</label>
           <label><input type="checkbox" name="bt-market" value="totals" checked> Over/Under golos</label>
-          <label><input type="checkbox" name="bt-market" value="corners" checked> Cantos</label>
-          <label><input type="checkbox" name="bt-market" value="cards" checked> Cartões</label>
+          <label><input type="checkbox" name="bt-market" value="team_totals" checked> Golos por equipa</label>
         </fieldset>
       </div>
       <div class="bt-actions"><button type="button" class="primary" id="bt-run">Executar backtest</button><button type="button" id="bt-reset">Repor filtros</button>
@@ -494,18 +493,18 @@
         <div id="bt-quick-kpis" class="bt-quick-kpis"></div>
       </article>
       <div class="bt-profit-matrices">
-        <article class="bt-profit-card"><h3>Top 5 mercados / grupos mais lucrativos</h3><div class="panel"><table class="bt-compact-table">
-          <thead><tr><th>Mercado / grupo</th><th>Resolvidos</th><th>Hit Rate</th><th>ROI / P&amp;L (u)</th></tr></thead><tbody id="bt-profitable-groups"></tbody>
+        <article class="bt-profit-card"><h3>Por mercado (ordenado por acerto acima do implícito)</h3><div class="panel"><table class="bt-compact-table">
+          <thead><tr><th>Mercado</th><th>Liquidados</th><th>Acerto</th><th>Implícito</th><th>Diferença (IC 95 %)</th><th>ROI</th></tr></thead><tbody id="bt-profitable-groups"></tbody>
         </table></div></article>
-        <article class="bt-profit-card"><h3>Top 5 jogos mais lucrativos</h3><div class="panel"><table class="bt-compact-table">
-          <thead><tr><th>Jogo</th><th>Sinais resolvidos</th><th>Hit Rate</th><th>P&amp;L (u)</th></tr></thead><tbody id="bt-profitable-games"></tbody>
+        <article class="bt-profit-card"><h3>Por tamanho da queda</h3><div class="panel"><table class="bt-compact-table">
+          <thead><tr><th>Queda</th><th>Liquidados</th><th>Acerto</th><th>Implícito</th><th>Diferença (IC 95 %)</th><th>ROI</th></tr></thead><tbody id="bt-profitable-games"></tbody>
         </table></div></article>
       </div>
     </section>
     <div class="kpis" id="bt-kpis"></div>
     <h3 class="sub2">Universo observado</h3><div class="kpis" id="bt-universe"></div>
     <h3 class="sub2">Simulações financeiras</h3>
-    <p class="sub">ROI = lucro líquido / stake total colocada (inclui apostas pendentes no capital exposto); Yield = lucro líquido / stake das apostas resolvidas. Resultados pendentes não são derrotas nem contribuem para o lucro.</p>
+    <p class="sub">ROI = lucro líquido / stake das apostas liquidadas (as pendentes ficam de fora). Acerto comparado com a probabilidade implícita da odd tomada (1/odd); intervalos de 95 % agrupados por jogo.</p>
     <div class="bt-sims" id="bt-simulations"></div>
     <details><summary>Auditoria de quedas e cronologia</summary><p class="sub" id="bt-audit-summary"></p><ul id="bt-audit-list"></ul></details>
     <h3 class="sub2">Sinais e liquidações</h3>
@@ -608,6 +607,8 @@
   var SRC = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/pinnacle-dados/pinnacle.json';
   var LIVE = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/pinnapi-dados/pinnapi.json';
   var DATA_BASE = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/main/data/';
+  var HIST_PIN = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/pinnacle-dados/pinnacle_hist.json';
+  var HIST_API = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/pinnapi-dados/pinnapi_hist.json';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
   var pct = function (x, d) { return x == null ? '—' : (x * 100).toFixed(d == null ? 1 : d).replace('.', ',') + ' %'; };
   var spct = function (x) { return x == null ? '—' : (x >= 0 ? '+' : '') + pct(x); };
@@ -1206,7 +1207,7 @@
   // ---------------------------------------------------------------- testes / backtest
   var btLoaded = null, btNormalized = null, btResult = null;
   var btDefaults = {source: 'both', live: false, drop: 8, goals: 1, handicaps: 1, oddMin: 1.5, oddMax: 3.5, kellyMax: 5,
-    markets: ['1x2', 'handicaps', 'totals', 'corners', 'cards']};
+    markets: ['1x2', 'handicaps', 'totals', 'team_totals']};
   function btParams() {
     var minDrop = document.getElementById('bt-drop').value === 'custom'
       ? Number(document.getElementById('bt-drop-custom').value) : Number(document.getElementById('bt-drop').value);
@@ -1226,15 +1227,21 @@
   }
   function btFmt(value, digits) { return value == null || !Number.isFinite(Number(value)) ? '—' : Number(value).toFixed(digits == null ? 2 : digits).replace('.', ','); }
   function btPct(value) { return value == null ? '—' : spct(value); }
+  function btCi(ci) { return ci ? ' [' + spct(ci[0]) + '; ' + spct(ci[1]) + ']' : ''; }
+  function btPp(value) { return value == null ? '—' : (value >= 0 ? '+' : '') + (value * 100).toFixed(1).replace('.', ',') + ' pp'; }
+  function btPpCi(value, ci) {
+    return btPp(value) + (ci ? ' [' + btPp(ci[0]).replace(' pp', '') + '; ' + btPp(ci[1]).replace(' pp', '') + ']' : '');
+  }
   function btOutcomeLabel(state) {
     return {WIN: 'WIN', LOSS: 'LOSS', HALF_WIN: 'HALF WIN', HALF_LOSS: 'HALF LOSS', PUSH: 'PUSH', VOID: 'VOID', PENDING: 'PENDENTE'}[state] || state;
   }
   function btSimHtml(title, stats, details) {
     var labels = [
       ['Sinais', stats.n_signals], ['Apostas colocadas', stats.bets], ['Resolvidas', stats.resolved], ['Sem stake', stats.skipped], ['Hit Rate', pct(stats.hit_rate, 1)],
-      ['ROI (stake total)', btPct(stats.roi)],
+      ['Acerto / implícito', stats.accuracy ? pct(stats.accuracy.hit_rate, 1) + ' / ' + pct(stats.accuracy.implied, 1) : '—'],
+      ['ROI (liquidadas)', btPct(stats.roi) + btCi(stats.accuracy && stats.accuracy.roi_ci)],
       ['Lucro / prejuízo', (stats.profit_units >= 0 ? '+' : '') + btFmt(stats.profit_units) + ' u'],
-      ['Stake total', btFmt(stats.stake_units) + ' u'], ['Yield (stake resolvida)', btPct(stats.yield)],
+      ['Stake total', btFmt(stats.stake_units) + ' u'],
       ['Pushes / voids', (stats.pushes || 0) + ' / ' + (stats.voids || 0)],
       ['Meias vitórias / derrotas', (stats.half_wins || 0) + ' / ' + (stats.half_losses || 0)],
       ['Max Drawdown', btFmt(stats.max_drawdown) + ' u'], ['Maior sequência de perdas', stats.max_losing_streak]
@@ -1246,33 +1253,33 @@
   }
   function btRenderQuickSummary(summary) {
     var decision = document.getElementById('bt-decision');
-    var stateLabels = {profitable: 'LUCRATIVO', neutral: 'NEUTRO', loss: 'PREJUÍZO'};
+    var stateLabels = {profitable: 'LUCRATIVO', neutral: 'SEM CONCLUSÃO', loss: 'PREJUÍZO'};
     decision.className = 'bt-decision ' + summary.status;
     document.getElementById('bt-quick-title').textContent = stateLabels[summary.status];
     var sampleWarning = document.getElementById('bt-sample-warning');
-    sampleWarning.hidden = !summary.short_sample;
+    sampleWarning.hidden = false;
     sampleWarning.textContent = summary.short_sample
-      ? 'Amostra curta: ' + summary.resolved + ' sinais resolvidos; mínimo configurado: ' + summary.min_samples + '.'
-      : '';
+      ? 'Amostra curta: ' + summary.resolved + ' sinais liquidados; mínimo configurado: ' + summary.min_samples + '.'
+      : 'Lucrativo/prejuízo só quando o IC 95 % do ROI (agrupado por jogo) fica todo acima/abaixo de zero.';
     document.getElementById('bt-quick-kpis').innerHTML = [
+      ['Acerto', pct(summary.hit_rate, 1)],
+      ['Implícito (1/odd)', pct(summary.implied, 1)],
+      ['Acerto − implícito', btPp(summary.edge), summary.edge_ci ? 'IC 95 %: ' + btPpCi(null, summary.edge_ci).replace('— ', '') : ''],
+      ['ROI (liquidadas)', btPct(summary.roi), summary.roi_ci ? 'IC 95 %:' + btCi(summary.roi_ci) : ''],
       ['P&L (u)', (summary.profit_units > 0 ? '+' : '') + btFmt(summary.profit_units)],
-      ['ROI (%)', btPct(summary.roi)],
-      ['Yield (%)', btPct(summary.yield)],
-      ['Hit Rate (%)', pct(summary.hit_rate, 1)],
-      ['Sinais resolvidos', summary.resolved]
+      ['Liquidados / jogos', summary.resolved + ' / ' + summary.games]
     ].map(function (row) {
-      return '<div class="bt-quick-kpi"><small>' + esc(row[0]) + '</small><strong>' + esc(row[1]) + '</strong></div>';
+      return '<div class="bt-quick-kpi"><small>' + esc(row[0]) + '</small><strong>' + esc(row[1]) + '</strong>' +
+        (row[2] ? '<small>' + esc(row[2]) + '</small>' : '') + '</div>';
     }).join('');
-
-    var noProfit = '<tr><td colspan="4" class="empty">Nenhum grupo/jogo em lucro com os filtros atuais.</td></tr>';
-    document.getElementById('bt-profitable-groups').innerHTML = summary.groups.map(function (row) {
+    var empty = '<tr><td colspan="6" class="empty">Sem sinais liquidados com os filtros actuais.</td></tr>';
+    var rowHtml = function (row) {
       return '<tr><td>' + esc(row.label) + '</td><td>' + row.resolved + '</td><td>' + esc(pct(row.hit_rate, 1)) + '</td>' +
-        '<td><span class="pos">' + esc(btPct(row.roi) + ' / +' + btFmt(row.profit_units)) + '</span></td></tr>';
-    }).join('') || noProfit;
-    document.getElementById('bt-profitable-games').innerHTML = summary.games.map(function (row) {
-      return '<tr><td>' + esc(row.label) + '</td><td>' + row.resolved + '</td><td>' + esc(pct(row.hit_rate, 1)) + '</td>' +
-        '<td class="pos">+' + esc(btFmt(row.profit_units)) + '</td></tr>';
-    }).join('') || noProfit;
+        '<td>' + esc(pct(row.implied, 1)) + '</td><td class="' + cls(row.edge) + '">' + esc(btPpCi(row.edge, row.edge_ci)) + '</td>' +
+        '<td class="' + cls(row.roi) + '">' + esc(btPct(row.roi)) + '</td></tr>';
+    };
+    document.getElementById('bt-profitable-groups').innerHTML = summary.groups.map(rowHtml).join('') || empty;
+    document.getElementById('bt-profitable-games').innerHTML = summary.drop_buckets.map(rowHtml).join('') || empty;
   }
   function btRenderRows() {
     if (!btResult) return;
@@ -1333,8 +1340,8 @@
     document.getElementById('bt-kpis').innerHTML =
       kpi('Jogos avaliáveis na entrada', u.games_assessable_at_entry, u.audit_only_games + ' sem sinal avaliável com os filtros actuais') +
       kpi('Sinais disparados', u.signals_triggered, u.signals_pending + ' pendentes') +
-      kpi('Hit Rate · flat', pct(flat.hit_rate, 1), flat.resolved + ' resolvidos') +
-      kpi('ROI · flat', btPct(flat.roi), btFmt(flat.stake_units) + ' u de stake colocada') +
+      kpi('Acerto · flat', pct(flat.hit_rate, 1), 'implícito ' + pct(flat.accuracy && flat.accuracy.implied, 1) + ' · ' + flat.resolved + ' liquidados') +
+      kpi('ROI · flat', btPct(flat.roi), 'só apostas liquidadas' + btCi(flat.accuracy && flat.accuracy.roi_ci)) +
       kpi('P&L · flat', (flat.profit_units >= 0 ? '+' : '') + btFmt(flat.profit_units) + ' u', 'uma unidade por sinal') +
       kpi('Max Drawdown · flat', btFmt(flat.max_drawdown) + ' u', 'perdas em sequência: ' + flat.max_losing_streak);
     document.getElementById('bt-universe').innerHTML =
@@ -1344,7 +1351,7 @@
       kpi('Jogos com sinal resolvido', u.games_with_resolved_signal, u.games_without_result + ' com sinal sem resultado') +
       kpi('Sinais resolvidos', u.signals_resolved, u.signals_pending + ' ainda em curso/sem resultado');
     document.getElementById('bt-simulations').innerHTML =
-      btSimHtml('Flat Stake · 1 unidade por sinal', flat, 'ROI usa a stake total colocada; Yield usa a stake das apostas resolvidas.') +
+      btSimHtml('Flat Stake · 1 unidade por sinal', flat, 'ROI sobre a stake das apostas liquidadas; IC 95 % agrupado por jogo.') +
       btSimHtml('Fractional Kelly · 0,25 Kelly', kelly, 'p = (vitórias passadas + 1) / (sinais resolvidos passados + 2). A Kelly cheia maximiza a média de log(1 + f × retorno) apenas com resultados cuja hora de disponibilidade é anterior à decisão. Stake = bankroll × Kelly × 0,25, limitada ao máximo definido; os limites de amostra e probabilidade são configuráveis acima.');
     var audit = btResult.audit.counts, normalization = btNormalized.audit;
     var auditItems = Object.keys(audit).sort().map(function (key) {
@@ -1359,14 +1366,15 @@
         }).join('') + '</ul></li>'
       : '';
     document.getElementById('bt-audit-summary').textContent =
-      'Pré-jogo: entrada fixada em 6 h antes do início; último snapshot no máximo 120 minutos antes do corte. Ao vivo: primeira observação elegível posterior ao início e anterior à hora em que o resultado ficou disponível; sem timestamp do resultado a entrada ao vivo é excluída. Handicap ao vivo usa apenas golos marcados após o score capturado na entrada. Queda real = (odd actual / odd inicial − 1) × 100; valores negativos indicam queda. Fontes Pinnacle/pinnapi duplicadas por mercado são reduzidas a um único sinal. ' +
+      'Histórico: entrada à odd da Pinnacle 6 h antes do início (p6 dos ramos de dados), queda = abertura da janela → 6 h. Pré-jogo recente: entrada fixada em 6 h antes do início; último snapshot no máximo 120 minutos antes do corte. Ao vivo: primeira observação elegível posterior ao início e anterior à hora em que o resultado ficou disponível; sem timestamp do resultado a entrada ao vivo é excluída. Handicap ao vivo usa apenas golos marcados após o score capturado na entrada. Queda real = (odd actual / odd inicial − 1) × 100; valores negativos indicam queda. Fontes Pinnacle/pinnapi duplicadas por mercado são reduzidas a um único sinal. ' +
       'Nos feeds agregados, generated_at_utc só identifica a hora do snapshot publicado, não a hora individual de cada movimento. Esse timestamp pode validar um snapshot actual na janela futura (até 120 minutos), mas no backtest pré-jogo o snapshot continua obrigado a ser anterior ao corte de 6 horas. Sem hora do snapshot ou com snapshot fora da janela, o registo é excluído e explicado na auditoria.';
     document.getElementById('bt-audit-list').innerHTML = auditItems + unmatchedHtml
       || '<li>Sem inconsistências de odds ou resultados não reconciliados.</li>';
-    var sourceLabel = btNormalized.games.length + ' jogos normalizados; ' + normalization.duplicate_records + ' registos fundidos entre feeds; ' +
-      normalization.unreconciled_results + ' resultados sem correspondência estrita (equipas, competição e hora).';
-    document.getElementById('bt-status').textContent = sourceLabel + ' Universo limitado às selecções publicadas nos feeds Pinnacle e pinnapi.';
-    document.getElementById('bt-limitation').hidden = !(audit.missing_timestamp || audit.insufficient_opening_history || normalization.unreconciled_results);
+    var histInfo = (btNormalized.hist || []).map(function (h) { return h.source + ': ' + h.games + ' jogos'; }).join(', ');
+    var sourceLabel = btNormalized.games.length + ' jogos normalizados' + (histInfo ? ' (histórico ' + histInfo + ')' : ' (histórico indisponível)') +
+      '; ' + normalization.duplicate_records + ' registos fundidos entre fontes.';
+    document.getElementById('bt-status').textContent = sourceLabel + ' Universo limitado aos jogos das recolhas Pinnacle (OddsPapi) e pinnapi.';
+    document.getElementById('bt-limitation').hidden = !(audit.missing_timestamp || audit.insufficient_opening_history);
     document.getElementById('bt-limitation').textContent =
       'Limitação estatística: generated_at_utc identifica a publicação do snapshot agregado, não cada movimento individual. Na janela futura, esse snapshot pode ser usado como estado actual se tiver no máximo 120 minutos; no backtest pré-jogo, tem sempre de ser anterior ao corte de 6 horas. Movimentos sem timestamp verificável continuam excluídos. Resultados sem jogo compatível não são atribuídos; ao vivo exige hora posterior ao início e anterior à disponibilidade do resultado.';
     btRenderRows();
@@ -1386,10 +1394,14 @@
         if (!response.ok) throw new Error('team_aliases.csv (' + response.status + ')');
         return response.text();
       }),
-      getJson(DATA_BASE + 'results_bsd.json'), getJson(DATA_BASE + 'results_hl.json')
+      // Histórico liquidado (extracto leve, scripts/backtest_hist.py). Opcional: sem ele o separador mostra só os feeds.
+      getJson(HIST_PIN).catch(function () { return null; }),
+      getJson(HIST_API).catch(function () { return null; })
     ]).then(function (data) {
-      btNormalized = BacktestCore.normalize_feeds({pinnacle: data[0], pinnapi: data[1]}, data[2], [data[3], data[4]]);
-      document.getElementById('bt-status').textContent = 'Feeds Pinnacle, pinnapi, aliases e resultados carregados; executar para aplicar os filtros.';
+      btNormalized = BacktestCore.normalize_feeds({pinnacle: data[0], pinnapi: data[1], pinnacle_hist: data[3], pinnapi_hist: data[4]}, data[2], []);
+      btNormalized.hist = [['OddsPapi', data[3]], ['pinnapi', data[4]]].filter(function (h) { return h[1] && Array.isArray(h[1].games); })
+        .map(function (h) { return {source: h[0], games: h[1].games.length}; });
+      document.getElementById('bt-status').textContent = 'Feeds e histórico carregados; executar para aplicar os filtros.';
       btRun();
       return btNormalized;
     }).catch(function (error) {
@@ -1553,7 +1565,7 @@
 
     var sourcePromise;
     if (forceReloadFeeds || !btNormalized) {
-      btLoaded = null;
+      if (forceReloadFeeds) btLoaded = null;   // sem forçar, reaproveita o carregamento em curso (antes descarregava tudo 2×)
       sourcePromise = btLoad().then(function () { return btNormalized; });
     } else {
       sourcePromise = Promise.resolve(btNormalized);
