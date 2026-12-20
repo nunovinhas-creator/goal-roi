@@ -3,13 +3,13 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-20T10:11:41.094592+00:00",
- "messages": 18681,
+ "generated_at_utc": "2026-12-20T10:20:19.894623+00:00",
+ "messages": 18683,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
   "BETFAIR": 5243,
-  "STAKE_LOAD": 3319,
+  "STAKE_LOAD": 3321,
   "OPEN_GAME": 1144,
   "TOTALS_FORM": 425,
   "WEAKENED_LINEUP": 77,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 25934,
+  "versions": 25936,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-20T10:11:40.900956+00:00",
+  "last_collected_at_utc": "2026-12-20T10:20:10.189884+00:00",
   "impossible_ft_observations": 13,
   "hl_results": 721,
   "hl_vs_bot_disagreements": 5,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 18,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-20T10:11:40.900956+00:00",
+  "collector_last_run_utc": "2026-12-20T10:20:10.189884+00:00",
   "name_review": [
    {
     "bot": [
@@ -488,13 +488,13 @@
   "deleted_by_bot": 0,
   "ended_after_90": 22,
   "hl_vs_bsd_disagreements": 0,
-  "stake_original_seen": 2549,
+  "stake_original_seen": 2551,
   "stake_no_score_after_kickoff": 416,
   "stake_sent_45_after_kickoff": 828,
   "goal_lists": 3672,
   "goal_lists_consistent": 1383
  },
- "unique_bets": 6279,
+ "unique_bets": 6281,
  "settled_bets": 4786,
  "unsettled_market": 1127,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -2825,7 +2825,7 @@
    "note": "ok"
   },
   "STAKE_LOAD/pre": {
-   "bets": 1502,
+   "bets": 1504,
    "settled": 894,
    "matches": 447,
    "wins": 429,
@@ -3963,7 +3963,7 @@
    "prob_above_cut": 0.1679
   },
   "STAKE_LOAD": {
-   "signals": 2636,
+   "signals": 2638,
    "with_result": 1462,
    "hits": 698,
    "misses": 722,
@@ -4100,7 +4100,7 @@
    "by_bot_mark": 0,
    "per_day": 0.3,
    "days_to_hint": 67,
-   "days_to_conclusion": 1016,
+   "days_to_conclusion": 1017,
    "prudent_rate": 0.4814,
    "prob_above": 0.3886,
    "edge": -0.0314,
@@ -4559,7 +4559,7 @@
    },
    {
     "n": 604,
-    "signals": 1022,
+    "signals": 1024,
     "hits": 322,
     "misses": 282,
     "hit_rate": 0.5333,
@@ -5482,7 +5482,7 @@
    },
    {
     "n": 2654,
-    "signals": 3774,
+    "signals": 3776,
     "hits": 1481,
     "misses": 1173,
     "hit_rate": 0.549,
@@ -5587,8 +5587,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 7231,
-   "eligible": 6261,
+   "total": 7233,
+   "eligible": 6263,
    "excluded": 970,
    "reasons": {
     "no_valid_odds": 743,
@@ -12380,6 +12380,140 @@
      "bad_total": 50
     },
     {
+     "match_id": "nec-nijmegen-vs-ado-den-haag-20261220",
+     "match": "NEC Nijmegen — ADO Den Haag",
+     "league": "Dutch Eredivisie",
+     "family": "Stake",
+     "type": "STAKE_LOAD",
+     "phase": "pre",
+     "when": "por começar",
+     "kickoff_utc": "2026-12-20T11:15+00:00",
+     "date_utc": "2026-12-20T10:18:03+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "1st Half - 1x2",
+     "selection": "NEC Nijmegen",
+     "odds": 1.87,
+     "odds_last": 1.87,
+     "max_mult": 1,
+     "share": null,
+     "share_last": null,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 800,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Stake | Competição = liga & Dia = fim de semana & Mercado = outros mercados",
+       "conditions": [
+        [
+         "Competição",
+         "liga"
+        ],
+        [
+         "Dia",
+         "fim de semana"
+        ],
+        [
+         "Mercado",
+         "outros mercados"
+        ]
+       ],
+       "n": 438,
+       "games": 226,
+       "hits": 187,
+       "break_even": 0.4988,
+       "prob_above": 0.0007,
+       "roi": -0.1837,
+       "economics": {
+        "admitted": 270,
+        "results_confirmed": 131,
+        "wins": 60,
+        "losses": 69,
+        "voids": 2,
+        "imputed_losses": 116,
+        "pending": 20,
+        "quarantined": 3,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 113,
+         "pre": 157
+        },
+        "decision_days": 9,
+        "largest_day_share": 0.1741,
+        "se_day_clustered_odds_minus_2pct": 0.0368,
+        "mean_advertised_odds": 2.2305,
+        "resolved_stake_units": 247,
+        "profit_advertised": -127.06,
+        "profit_odds_minus_2pct": -129.4188,
+        "roi_advertised": -0.5144,
+        "roi_odds_minus_2pct": -0.524,
+        "confirmed_hit_rate": 0.4651,
+        "expected_profit": null
+       },
+       "edge": -0.103,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Stake | Dia = fim de semana & Mercado = outros mercados",
+       "conditions": [
+        [
+         "Dia",
+         "fim de semana"
+        ],
+        [
+         "Mercado",
+         "outros mercados"
+        ]
+       ],
+       "n": 480,
+       "games": 245,
+       "hits": 210,
+       "break_even": 0.4994,
+       "prob_above": 0.0008,
+       "roi": -0.1889,
+       "economics": {
+        "admitted": 303,
+        "results_confirmed": 147,
+        "wins": 68,
+        "losses": 77,
+        "voids": 2,
+        "imputed_losses": 132,
+        "pending": 21,
+        "quarantined": 3,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 126,
+         "pre": 177
+        },
+        "decision_days": 10,
+        "largest_day_share": 0.1613,
+        "se_day_clustered_odds_minus_2pct": 0.0336,
+        "mean_advertised_odds": 2.211,
+        "resolved_stake_units": 279,
+        "profit_advertised": -144.92,
+        "profit_odds_minus_2pct": -147.5616,
+        "roi_advertised": -0.5194,
+        "roi_odds_minus_2pct": -0.5289,
+        "confirmed_hit_rate": 0.469,
+        "expected_profit": null
+       },
+       "edge": -0.0983,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 37
+    },
+    {
      "match_id": "fiorentina-vs-bologna-20261220",
      "match": "Fiorentina — Bologna",
      "league": "Italian Serie A",
@@ -14518,268 +14652,138 @@
      "bad_total": 54
     },
     {
-     "match_id": "schalke-vs-borussia-monchengladbach-20261220",
-     "match": "Schalke — Borussia Monchengladbach",
-     "league": "German Bundesliga",
-     "family": "Betfair",
-     "type": "BETFAIR",
+     "match_id": "westerlo-vs-gent-20261220",
+     "match": "Westerlo — Gent",
+     "league": "Belgian First Division B",
+     "family": "Stake",
+     "type": "STAKE_LOAD",
      "phase": "pre",
      "when": "por começar",
-     "kickoff_utc": "2026-12-20T18:30+00:00",
-     "date_utc": "2026-12-18T20:24:30+00:00",
+     "kickoff_utc": "2026-12-20T18:15+00:00",
+     "date_utc": "2026-12-20T10:18:03+00:00",
      "minute": null,
      "score_at_signal": null,
-     "market": "1X2",
-     "selection": "Schalke",
-     "odds": 2.28,
-     "odds_last": 2.34,
-     "max_mult": 2,
-     "share": 87,
-     "share_last": 56,
+     "market": "Draw No Bet",
+     "selection": "Gent",
+     "odds": 1.67,
+     "odds_last": 1.67,
+     "max_mult": 1,
+     "share": null,
+     "share_last": null,
      "verdict": "evitar",
      "conflict": false,
      "validated": false,
-     "odds_band": "odd 2,00 a 3,00",
-     "odds_band_n": 272,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 800,
      "good": [],
      "good_total": 0,
      "bad": [
       {
-       "id": "Betfair | Antecedência = mais de 60 min & Competição = liga & Quota de mercado = 80 % ou mais",
+       "id": "Stake | Competição = liga & Dia = fim de semana & Mercado = outros mercados",
        "conditions": [
-        [
-         "Antecedência",
-         "mais de 60 min"
-        ],
         [
          "Competição",
          "liga"
         ],
         [
-         "Quota de mercado",
-         "80 % ou mais"
-        ]
-       ],
-       "n": 117,
-       "games": 117,
-       "hits": 51,
-       "break_even": 0.5485,
-       "prob_above": 0.0095,
-       "roi": -0.2087,
-       "economics": {
-        "admitted": 138,
-        "results_confirmed": 109,
-        "wins": 49,
-        "losses": 60,
-        "voids": 0,
-        "imputed_losses": 18,
-        "pending": 10,
-        "quarantined": 1,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "pre": 138
-        },
-        "decision_days": 19,
-        "largest_day_share": 0.126,
-        "se_day_clustered_odds_minus_2pct": 0.0656,
-        "mean_advertised_odds": 1.816,
-        "resolved_stake_units": 127,
-        "profit_advertised": -40.11,
-        "profit_odds_minus_2pct": -41.8478,
-        "roi_advertised": -0.3158,
-        "roi_odds_minus_2pct": -0.3295,
-        "confirmed_hit_rate": 0.4495,
-        "expected_profit": null
-       },
-       "edge": -0.1037,
-       "status": "abandonada",
-       "source": "gerador"
-      },
-      {
-       "id": "Betfair | Antecedência = mais de 60 min & Quota de mercado = 80 % ou mais",
-       "conditions": [
-        [
-         "Antecedência",
-         "mais de 60 min"
-        ],
-        [
-         "Quota de mercado",
-         "80 % ou mais"
-        ]
-       ],
-       "n": 130,
-       "games": 130,
-       "hits": 59,
-       "break_even": 0.5493,
-       "prob_above": 0.0178,
-       "roi": -0.1785,
-       "economics": {
-        "admitted": 162,
-        "results_confirmed": 126,
-        "wins": 58,
-        "losses": 68,
-        "voids": 0,
-        "imputed_losses": 25,
-        "pending": 10,
-        "quarantined": 1,
-        "scope": "prospective_exploratory",
-        "status": "nonpositive_exploratory",
-        "stake_per_game": 1,
-        "phases": {
-         "pre": 162
-        },
-        "decision_days": 22,
-        "largest_day_share": 0.106,
-        "se_day_clustered_odds_minus_2pct": 0.0615,
-        "mean_advertised_odds": 1.8625,
-        "resolved_stake_units": 151,
-        "profit_advertised": -46.24,
-        "profit_odds_minus_2pct": -48.3352,
-        "roi_advertised": -0.3062,
-        "roi_odds_minus_2pct": -0.3201,
-        "confirmed_hit_rate": 0.4603,
-        "expected_profit": null
-       },
-       "edge": -0.0887,
-       "status": "abandonada",
-       "source": "gerador"
-      }
-     ],
-     "bad_total": 98
-    },
-    {
-     "match_id": "atalanta-vs-napoli-20261220",
-     "match": "Atalanta — Napoli",
-     "league": "Italian Serie A",
-     "family": "Betfair",
-     "type": "BETFAIR",
-     "phase": "pre",
-     "when": "por começar",
-     "kickoff_utc": "2026-12-20T19:45+00:00",
-     "date_utc": "2026-12-18T19:45:12+00:00",
-     "minute": null,
-     "score_at_signal": null,
-     "market": "1X2",
-     "selection": "Atalanta",
-     "odds": 2.6,
-     "odds_last": 2.58,
-     "max_mult": 8,
-     "share": 71,
-     "share_last": 67,
-     "verdict": "evitar",
-     "conflict": false,
-     "validated": false,
-     "odds_band": "odd 2,00 a 3,00",
-     "odds_band_n": 272,
-     "good": [],
-     "good_total": 0,
-     "bad": [
-      {
-       "id": "Betfair | Antecedência = mais de 60 min & Dia = dia de semana & Sinal anterior de outro tipo no mesmo jogo = não",
-       "conditions": [
-        [
-         "Antecedência",
-         "mais de 60 min"
-        ],
-        [
          "Dia",
-         "dia de semana"
+         "fim de semana"
         ],
         [
-         "Sinal anterior de outro tipo no mesmo jogo",
-         "não"
+         "Mercado",
+         "outros mercados"
         ]
        ],
-       "n": 172,
-       "games": 163,
-       "hits": 71,
-       "break_even": 0.4916,
-       "prob_above": 0.0214,
-       "roi": -0.192,
+       "n": 438,
+       "games": 226,
+       "hits": 187,
+       "break_even": 0.4988,
+       "prob_above": 0.0007,
+       "roi": -0.1837,
        "economics": {
-        "admitted": 183,
-        "results_confirmed": 151,
-        "wins": 64,
-        "losses": 87,
-        "voids": 0,
-        "imputed_losses": 19,
-        "pending": 10,
+        "admitted": 270,
+        "results_confirmed": 131,
+        "wins": 60,
+        "losses": 69,
+        "voids": 2,
+        "imputed_losses": 116,
+        "pending": 20,
         "quarantined": 3,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
-         "pre": 183
+         "live": 113,
+         "pre": 157
         },
-        "decision_days": 15,
-        "largest_day_share": 0.1118,
-        "se_day_clustered_odds_minus_2pct": 0.0748,
-        "mean_advertised_odds": 2.1133,
-        "resolved_stake_units": 170,
-        "profit_advertised": -45.39,
-        "profit_odds_minus_2pct": -47.8822,
-        "roi_advertised": -0.267,
-        "roi_odds_minus_2pct": -0.2817,
-        "confirmed_hit_rate": 0.4238,
+        "decision_days": 9,
+        "largest_day_share": 0.1741,
+        "se_day_clustered_odds_minus_2pct": 0.0368,
+        "mean_advertised_odds": 2.2305,
+        "resolved_stake_units": 247,
+        "profit_advertised": -127.06,
+        "profit_odds_minus_2pct": -129.4188,
+        "roi_advertised": -0.5144,
+        "roi_odds_minus_2pct": -0.524,
+        "confirmed_hit_rate": 0.4651,
         "expected_profit": null
        },
-       "edge": -0.0766,
+       "edge": -0.103,
        "status": "abandonada",
        "source": "gerador"
       },
       {
-       "id": "Betfair | Antecedência = mais de 60 min & Competição = liga",
+       "id": "Stake | Dia = fim de semana & Mercado = outros mercados",
        "conditions": [
         [
-         "Antecedência",
-         "mais de 60 min"
+         "Dia",
+         "fim de semana"
         ],
         [
-         "Competição",
-         "liga"
+         "Mercado",
+         "outros mercados"
         ]
        ],
-       "n": 289,
-       "games": 270,
-       "hits": 122,
-       "break_even": 0.484,
-       "prob_above": 0.0263,
-       "roi": -0.137,
+       "n": 480,
+       "games": 245,
+       "hits": 210,
+       "break_even": 0.4994,
+       "prob_above": 0.0008,
+       "roi": -0.1889,
        "economics": {
-        "admitted": 329,
-        "results_confirmed": 264,
-        "wins": 114,
-        "losses": 150,
-        "voids": 0,
-        "imputed_losses": 36,
-        "pending": 25,
-        "quarantined": 4,
+        "admitted": 303,
+        "results_confirmed": 147,
+        "wins": 68,
+        "losses": 77,
+        "voids": 2,
+        "imputed_losses": 132,
+        "pending": 21,
+        "quarantined": 3,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
-         "pre": 329
+         "live": 126,
+         "pre": 177
         },
-        "decision_days": 29,
-        "largest_day_share": 0.0967,
-        "se_day_clustered_odds_minus_2pct": 0.0558,
-        "mean_advertised_odds": 2.1583,
-        "resolved_stake_units": 300,
-        "profit_advertised": -72.37,
-        "profit_odds_minus_2pct": -76.9226,
-        "roi_advertised": -0.2412,
-        "roi_odds_minus_2pct": -0.2564,
-        "confirmed_hit_rate": 0.4318,
+        "decision_days": 10,
+        "largest_day_share": 0.1613,
+        "se_day_clustered_odds_minus_2pct": 0.0336,
+        "mean_advertised_odds": 2.211,
+        "resolved_stake_units": 279,
+        "profit_advertised": -144.92,
+        "profit_odds_minus_2pct": -147.5616,
+        "roi_advertised": -0.5194,
+        "roi_odds_minus_2pct": -0.5289,
+        "confirmed_hit_rate": 0.469,
         "expected_profit": null
        },
-       "edge": -0.0577,
+       "edge": -0.0983,
        "status": "abandonada",
        "source": "gerador"
       }
      ],
-     "bad_total": 79
+     "bad_total": 49
     }
    ],
    "counts": {
@@ -14787,9 +14791,9 @@
     "misto": 19,
     "sem evidência": 0,
     "contraditório": 2,
-    "evitar": 22
+    "evitar": 24
    },
-   "generated_utc": "2026-12-20T10:11:41+00:00",
+   "generated_utc": "2026-12-20T10:20:19+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -15244,7 +15248,7 @@
   },
   "walk_forward": {
    "followed": {
-    "bets": 1639,
+    "bets": 1641,
     "settled": 1363,
     "games": 1363,
     "wins": 635,
@@ -35503,6 +35507,106 @@
   ],
   "llm_total": 98,
   "watch": [
+   {
+    "date_utc": "2026-12-20T10:18:03+00:00",
+    "match": "NEC Nijmegen — ADO Den Haag",
+    "match_id": "nec-nijmegen-vs-ado-den-haag-20261220",
+    "type": "STAKE_LOAD",
+    "market": "1st Half - 1x2",
+    "canonical_match_id": "nec-nijmegen-vs-ado-den-haag-20261220",
+    "period": null,
+    "selection": "NEC Nijmegen",
+    "odds": 1.87,
+    "kickoff_utc": "2026-12-20T11:15+00:00",
+    "phase": "pre",
+    "finished": false,
+    "reasons": [
+     {
+      "id": "Stake | Hora (UTC) = manhã & Número de apostas = uma & Valor da aposta = menos de 10 mil $",
+      "status": "promissora",
+      "n": 51,
+      "games": 48,
+      "hit_rate": 0.69,
+      "prob_above": 0.964,
+      "edge": 0.1148,
+      "edge_ci": [
+       0.0103,
+       0.2123
+      ],
+      "prob_above_cut": 0.9482,
+      "prudent_rate": 0.6741,
+      "break_even": 0.558,
+      "certified": false
+     },
+     {
+      "id": "Stake | Hora (UTC) = manhã & Sinal anterior de outro tipo no mesmo jogo = não & Valor da aposta = menos de 10 mil $",
+      "status": "promissora",
+      "n": 37,
+      "games": 35,
+      "hit_rate": 0.7083,
+      "prob_above": 0.9636,
+      "edge": 0.1292,
+      "edge_ci": [
+       0.0114,
+       0.237
+      ],
+      "prob_above_cut": 0.9498,
+      "prudent_rate": 0.6922,
+      "break_even": 0.5615,
+      "certified": false
+     },
+     {
+      "id": "Stake | Competição = liga & Hora (UTC) = manhã",
+      "status": "promissora",
+      "n": 146,
+      "games": 105,
+      "hit_rate": 0.6119,
+      "prob_above": 0.9601,
+      "edge": 0.0809,
+      "edge_ci": [
+       0.0051,
+       0.1542
+      ],
+      "prob_above_cut": 0.9353,
+      "prudent_rate": 0.6256,
+      "break_even": 0.5433,
+      "certified": false
+     }
+    ]
+   },
+   {
+    "date_utc": "2026-12-20T10:18:03+00:00",
+    "match": "Westerlo — Gent",
+    "match_id": "westerlo-vs-gent-20261220",
+    "type": "STAKE_LOAD",
+    "market": "Draw No Bet",
+    "canonical_match_id": "westerlo-vs-gent-20261220",
+    "period": null,
+    "selection": "Gent",
+    "odds": 1.67,
+    "kickoff_utc": "2026-12-20T18:15+00:00",
+    "phase": "pre",
+    "finished": false,
+    "reasons": [
+     {
+      "id": "Stake | Competição = liga & Hora (UTC) = manhã",
+      "status": "promissora",
+      "n": 146,
+      "games": 105,
+      "hit_rate": 0.6119,
+      "prob_above": 0.9601,
+      "edge": 0.0809,
+      "edge_ci": [
+       0.0051,
+       0.1542
+      ],
+      "prob_above_cut": 0.9353,
+      "prudent_rate": 0.6256,
+      "break_even": 0.5433,
+      "certified": false
+     }
+    ]
+   },
    {
     "date_utc": "2026-12-20T10:10:24+00:00",
     "match": "Sporting Gijon — Leganes",
@@ -529503,10 +529607,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 6279,
+  "total_bets": 6281,
   "settled_bets": 4786,
-  "committed_games": 2631,
-  "bets_with_fixture": 6261,
+  "committed_games": 2633,
+  "bets_with_fixture": 6263,
   "max_units_per_game": 35,
   "games_with_multiple_units": 947,
   "timed_settlements": 4778,
@@ -573466,6 +573570,20 @@
     "w": null,
     "o": 1.89,
     "t": "STAKE_LOAD"
+   },
+   {
+    "d": "2026-12-20T10:20:10.189884+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.67,
+    "t": "STAKE_LOAD"
+   },
+   {
+    "d": "2026-12-20T10:20:10.189884+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.87,
+    "t": "STAKE_LOAD"
    }
   ]
  },
@@ -573589,7 +573707,7 @@
     "days_to_conclusion": 0
    },
    "STAKE_LOAD": {
-    "signals": 2543,
+    "signals": 2545,
     "with_result": 1407,
     "hits": 675,
     "misses": 693,
@@ -573673,7 +573791,7 @@
     "by_bot_mark": 0,
     "per_day": 0.3,
     "days_to_hint": 67,
-    "days_to_conclusion": 1016
+    "days_to_conclusion": 1017
    }
   },
   "regime": [
@@ -574129,7 +574247,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 6279,
+   "bets": 6281,
    "settled": 4786,
    "matches": 2255,
    "wins": 2280,
@@ -574164,7 +574282,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 5171,
+  "bets": 5173,
   "settled": 4055,
   "matches": 2100,
   "wins": 1951,
@@ -574239,6 +574357,32 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-20T10:18:03+00:00",
+   "match_id": "nec-nijmegen-vs-ado-den-haag-20261220",
+   "group": "STAKE_LOAD/pre",
+   "match": "NEC Nijmegen — ADO Den Haag",
+   "selection": "1st Half - 1x2: NEC Nijmegen",
+   "odds": 1.87,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
+  {
+   "date_utc": "2026-12-20T10:18:03+00:00",
+   "match_id": "westerlo-vs-gent-20261220",
+   "group": "STAKE_LOAD/pre",
+   "match": "Westerlo — Gent",
+   "selection": "Draw No Bet: Gent",
+   "odds": 1.67,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-20T10:10:24+00:00",
    "match_id": "sporting-gijon-vs-leganes-20261220",
@@ -575080,38 +575224,6 @@
    ],
    "w": null,
    "settled_by": null,
-   "n_signals": 1,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-19T20:47:41+00:00",
-   "match_id": "roma-vs-juventus-20261219",
-   "group": "POLYMARKET/live",
-   "match": "Roma — Juventus",
-   "selection": "Over 3.5",
-   "odds": 1.95,
-   "ft": [
-    0,
-    3
-   ],
-   "w": -1.0,
-   "settled_by": "resultado",
-   "n_signals": 1,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-19T20:45:44+00:00",
-   "match_id": "barcelona-vs-real-sociedad-20261219",
-   "group": "POLYMARKET/live",
-   "match": "Barcelona — Real Sociedad",
-   "selection": "Polymarket: AH2(+0.5)",
-   "odds": 10.0,
-   "ft": [
-    3,
-    0
-   ],
-   "w": -1.0,
-   "settled_by": "marca do bot",
    "n_signals": 1,
    "max_mult": 1
   }
@@ -577745,6 +577857,46 @@
      "odds": 1.89,
      "market": "1x2",
      "total": 30000.0
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
+  },
+  "westerlo-vs-gent-20261220": {
+   "teams": [
+    "Westerlo",
+    "Gent"
+   ],
+   "events": [
+    {
+     "d": "2026-12-20T10:18:03+00:00",
+     "k": "STAKE_LOAD",
+     "phase": "pre",
+     "selection": "Gent",
+     "odds": 1.67,
+     "market": "Draw No Bet",
+     "total": 11000.0
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
+  },
+  "nec-nijmegen-vs-ado-den-haag-20261220": {
+   "teams": [
+    "NEC Nijmegen",
+    "ADO Den Haag"
+   ],
+   "events": [
+    {
+     "d": "2026-12-20T10:18:03+00:00",
+     "k": "STAKE_LOAD",
+     "phase": "pre",
+     "selection": "NEC Nijmegen",
+     "odds": 1.87,
+     "market": "1st Half - 1x2",
+     "total": 5100.0
     }
    ],
    "goals": null,
@@ -584001,7 +584153,7 @@
    "day": "2026-12-19"
   },
   {
-   "bets": 37,
+   "bets": 39,
    "settled": 7,
    "wins": 2,
    "units": -3.91,
