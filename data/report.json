@@ -3,13 +3,13 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-20T06:05:43.592679+00:00",
- "messages": 18636,
+ "generated_at_utc": "2026-12-20T06:19:29.988251+00:00",
+ "messages": 18637,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
   "BETFAIR": 5225,
-  "STAKE_LOAD": 3306,
+  "STAKE_LOAD": 3307,
   "OPEN_GAME": 1144,
   "TOTALS_FORM": 420,
   "WEAKENED_LINEUP": 77,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 25881,
+  "versions": 25882,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-20T06:00:36.573114+00:00",
+  "last_collected_at_utc": "2026-12-20T06:13:59.722333+00:00",
   "impossible_ft_observations": 13,
   "hl_results": 721,
   "hl_vs_bot_disagreements": 5,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 18,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-20T06:05:33.813175+00:00",
+  "collector_last_run_utc": "2026-12-20T06:19:18.403068+00:00",
   "name_review": [
    {
     "bot": [
@@ -488,13 +488,13 @@
   "deleted_by_bot": 0,
   "ended_after_90": 22,
   "hl_vs_bsd_disagreements": 0,
-  "stake_original_seen": 2537,
+  "stake_original_seen": 2538,
   "stake_no_score_after_kickoff": 414,
   "stake_sent_45_after_kickoff": 827,
   "goal_lists": 3668,
   "goal_lists_consistent": 1381
  },
- "unique_bets": 6253,
+ "unique_bets": 6254,
  "settled_bets": 4780,
  "unsettled_market": 1125,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -2824,7 +2824,7 @@
    "note": "ok"
   },
   "STAKE_LOAD/pre": {
-   "bets": 1491,
+   "bets": 1492,
    "settled": 894,
    "matches": 447,
    "wins": 429,
@@ -3836,7 +3836,7 @@
    "by_bot_mark": 0,
    "per_day": 0.2,
    "days_to_hint": 155,
-   "days_to_conclusion": 1898,
+   "days_to_conclusion": 1899,
    "prudent_rate": 0.5021,
    "prob_above": 0.784,
    "edge": 0.0988,
@@ -3910,7 +3910,7 @@
    "by_bot_mark": 0,
    "per_day": 0.8,
    "days_to_hint": 0,
-   "days_to_conclusion": 346,
+   "days_to_conclusion": 347,
    "prudent_rate": 0.8029,
    "prob_above": 0.9184,
    "edge": 0.0914,
@@ -3958,7 +3958,7 @@
    "prob_above_cut": 0.1768
   },
   "STAKE_LOAD": {
-   "signals": 2624,
+   "signals": 2625,
    "with_result": 1462,
    "hits": 698,
    "misses": 722,
@@ -4581,7 +4581,7 @@
    },
    {
     "n": 604,
-    "signals": 1013,
+    "signals": 1014,
     "hits": 322,
     "misses": 282,
     "hit_rate": 0.5333,
@@ -5502,7 +5502,7 @@
    },
    {
     "n": 1228,
-    "signals": 1748,
+    "signals": 1749,
     "hits": 539,
     "misses": 689,
     "hit_rate": 0.4379,
@@ -5582,8 +5582,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 7204,
-   "eligible": 6235,
+   "total": 7205,
+   "eligible": 6236,
    "excluded": 969,
    "reasons": {
     "no_valid_odds": 742,
@@ -8465,6 +8465,292 @@
       }
      ],
      "bad_total": 34
+    },
+    {
+     "match_id": "sunderland-vs-crystal-palace-20261220",
+     "match": "Sunderland — Crystal Palace",
+     "league": "England Premier League",
+     "family": "Stake",
+     "type": "STAKE_LOAD",
+     "phase": "pre",
+     "when": "por começar",
+     "kickoff_utc": "2026-12-20T14:00+00:00",
+     "date_utc": "2026-12-20T06:13:57+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "Asian Total",
+     "selection": "Under 2.25",
+     "odds": 2.04,
+     "odds_last": 2.04,
+     "max_mult": 1,
+     "share": null,
+     "share_last": null,
+     "verdict": "misto",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 2,00 a 3,00",
+     "odds_band_n": 368,
+     "good": [
+      {
+       "id": "Stake | Mercado = golos (total asiático) & Momento do aviso = antes do início & Número de apostas = uma",
+       "conditions": [
+        [
+         "Mercado",
+         "golos (total asiático)"
+        ],
+        [
+         "Momento do aviso",
+         "antes do início"
+        ],
+        [
+         "Número de apostas",
+         "uma"
+        ]
+       ],
+       "n": 175,
+       "games": 119,
+       "hits": 97,
+       "break_even": 0.5287,
+       "prob_above": 0.8965,
+       "roi": 0.1594,
+       "economics": {
+        "admitted": 116,
+        "results_confirmed": 105,
+        "wins": 61,
+        "losses": 37,
+        "voids": 7,
+        "imputed_losses": 10,
+        "pending": 1,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 116
+        },
+        "decision_days": 25,
+        "largest_day_share": 0.1217,
+        "se_day_clustered_odds_minus_2pct": 0.0763,
+        "mean_advertised_odds": 1.8957,
+        "resolved_stake_units": 115,
+        "profit_advertised": 8.255,
+        "profit_odds_minus_2pct": 6.0099,
+        "roi_advertised": 0.0718,
+        "roi_odds_minus_2pct": 0.0523,
+        "confirmed_hit_rate": 0.6224,
+        "expected_profit": null
+       },
+       "edge": 0.0558,
+       "status": "em observação",
+       "source": "gerador"
+      },
+      {
+       "id": "Stake | Competição = liga & Mercado = golos (total asiático) & Momento do aviso = antes do início",
+       "conditions": [
+        [
+         "Competição",
+         "liga"
+        ],
+        [
+         "Mercado",
+         "golos (total asiático)"
+        ],
+        [
+         "Momento do aviso",
+         "antes do início"
+        ]
+       ],
+       "n": 205,
+       "games": 135,
+       "hits": 116,
+       "break_even": 0.5309,
+       "prob_above": 0.8924,
+       "roi": 0.1334,
+       "economics": {
+        "admitted": 128,
+        "results_confirmed": 116,
+        "wins": 69,
+        "losses": 39,
+        "voids": 8,
+        "imputed_losses": 11,
+        "pending": 1,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 128
+        },
+        "decision_days": 22,
+        "largest_day_share": 0.1339,
+        "se_day_clustered_odds_minus_2pct": 0.0801,
+        "mean_advertised_odds": 1.8906,
+        "resolved_stake_units": 127,
+        "profit_advertised": 11.3,
+        "profit_odds_minus_2pct": 8.764,
+        "roi_advertised": 0.089,
+        "roi_odds_minus_2pct": 0.069,
+        "confirmed_hit_rate": 0.6389,
+        "expected_profit": null
+       },
+       "edge": 0.0517,
+       "status": "em observação",
+       "source": "gerador"
+      },
+      {
+       "id": "Stake | Dia = fim de semana & Mercado = golos (total asiático) & Momento do aviso = antes do início",
+       "conditions": [
+        [
+         "Dia",
+         "fim de semana"
+        ],
+        [
+         "Mercado",
+         "golos (total asiático)"
+        ],
+        [
+         "Momento do aviso",
+         "antes do início"
+        ]
+       ],
+       "n": 117,
+       "games": 85,
+       "hits": 66,
+       "break_even": 0.536,
+       "prob_above": 0.8604,
+       "roi": 0.1435,
+       "economics": {
+        "admitted": 77,
+        "results_confirmed": 69,
+        "wins": 43,
+        "losses": 24,
+        "voids": 2,
+        "imputed_losses": 7,
+        "pending": 1,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 77
+        },
+        "decision_days": 8,
+        "largest_day_share": 0.2237,
+        "se_day_clustered_odds_minus_2pct": 0.1016,
+        "mean_advertised_odds": 1.8752,
+        "resolved_stake_units": 76,
+        "profit_advertised": 5.93,
+        "profit_odds_minus_2pct": 4.3914,
+        "roi_advertised": 0.078,
+        "roi_odds_minus_2pct": 0.0578,
+        "confirmed_hit_rate": 0.6418,
+        "expected_profit": null
+       },
+       "edge": 0.0556,
+       "status": "em observação",
+       "source": "gerador"
+      }
+     ],
+     "good_total": 6,
+     "bad": [
+      {
+       "id": "Stake | Competição = liga & Dia = fim de semana",
+       "conditions": [
+        [
+         "Competição",
+         "liga"
+        ],
+        [
+         "Dia",
+         "fim de semana"
+        ]
+       ],
+       "n": 584,
+       "games": 295,
+       "hits": 265,
+       "break_even": 0.5093,
+       "prob_above": 0.0053,
+       "roi": -0.1168,
+       "economics": {
+        "admitted": 319,
+        "results_confirmed": 189,
+        "wins": 93,
+        "losses": 91,
+        "voids": 5,
+        "imputed_losses": 110,
+        "pending": 17,
+        "quarantined": 3,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 105,
+         "pre": 214
+        },
+        "decision_days": 10,
+        "largest_day_share": 0.1773,
+        "se_day_clustered_odds_minus_2pct": 0.0514,
+        "mean_advertised_odds": 2.1238,
+        "resolved_stake_units": 299,
+        "profit_advertised": -114.94,
+        "profit_odds_minus_2pct": -118.4712,
+        "roi_advertised": -0.3844,
+        "roi_odds_minus_2pct": -0.3962,
+        "confirmed_hit_rate": 0.5054,
+        "expected_profit": null
+       },
+       "edge": -0.0734,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Stake | Dia = fim de semana",
+       "conditions": [
+        [
+         "Dia",
+         "fim de semana"
+        ]
+       ],
+       "n": 656,
+       "games": 323,
+       "hits": 305,
+       "break_even": 0.5133,
+       "prob_above": 0.0067,
+       "roi": -0.1109,
+       "economics": {
+        "admitted": 348,
+        "results_confirmed": 204,
+        "wins": 102,
+        "losses": 97,
+        "voids": 5,
+        "imputed_losses": 123,
+        "pending": 18,
+        "quarantined": 3,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 115,
+         "pre": 233
+        },
+        "decision_days": 10,
+        "largest_day_share": 0.1682,
+        "se_day_clustered_odds_minus_2pct": 0.049,
+        "mean_advertised_odds": 2.1096,
+        "resolved_stake_units": 327,
+        "profit_advertised": -127.47,
+        "profit_odds_minus_2pct": -131.3106,
+        "roi_advertised": -0.3898,
+        "roi_odds_minus_2pct": -0.4016,
+        "confirmed_hit_rate": 0.5126,
+        "expected_profit": null
+       },
+       "edge": -0.0681,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 29
     },
     {
      "match_id": "sunderland-vs-crystal-palace-20261220",
@@ -11855,12 +12141,12 @@
    ],
    "counts": {
     "favorável": 0,
-    "misto": 11,
+    "misto": 12,
     "sem evidência": 0,
     "contraditório": 2,
     "evitar": 13
    },
-   "generated_utc": "2026-12-20T06:05:43+00:00",
+   "generated_utc": "2026-12-20T06:19:29+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -32583,6 +32869,56 @@
   ],
   "llm_total": 98,
   "watch": [
+   {
+    "date_utc": "2026-12-20T06:13:57+00:00",
+    "match": "Sunderland — Crystal Palace",
+    "match_id": "sunderland-vs-crystal-palace-20261220",
+    "type": "STAKE_LOAD",
+    "market": "Asian Total",
+    "canonical_match_id": "sunderland-vs-crystal-palace-20261220",
+    "period": null,
+    "selection": "Under 2.25",
+    "odds": 2.04,
+    "kickoff_utc": "2026-12-20T14:00+00:00",
+    "phase": "pre",
+    "finished": false,
+    "reasons": [
+     {
+      "id": "Stake | Hora (UTC) = manhã & Número de apostas = uma & Valor da aposta = menos de 10 mil $",
+      "status": "promissora",
+      "n": 51,
+      "games": 48,
+      "hit_rate": 0.69,
+      "prob_above": 0.964,
+      "edge": 0.1148,
+      "edge_ci": [
+       0.0103,
+       0.2123
+      ],
+      "prob_above_cut": 0.9482,
+      "prudent_rate": 0.6741,
+      "break_even": 0.558,
+      "certified": false
+     },
+     {
+      "id": "Stake | Competição = liga & Hora (UTC) = manhã",
+      "status": "promissora",
+      "n": 146,
+      "games": 105,
+      "hit_rate": 0.6119,
+      "prob_above": 0.9601,
+      "edge": 0.0809,
+      "edge_ci": [
+       0.0051,
+       0.1542
+      ],
+      "prob_above_cut": 0.9353,
+      "prudent_rate": 0.6256,
+      "break_even": 0.5433,
+      "certified": false
+     }
+    ]
+   },
    {
     "date_utc": "2026-12-20T05:18:05+00:00",
     "match": "Celta Vigo — Atletico de Madrid",
@@ -524705,10 +525041,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 6253,
+  "total_bets": 6254,
   "settled_bets": 4780,
   "committed_games": 2612,
-  "bets_with_fixture": 6235,
+  "bets_with_fixture": 6236,
   "max_units_per_game": 35,
   "games_with_multiple_units": 945,
   "timed_settlements": 4772,
@@ -568486,6 +568822,13 @@
     "w": null,
     "o": 2.13,
     "t": "POLYMARKET"
+   },
+   {
+    "d": "2026-12-20T06:13:59.722333+00:00",
+    "z": null,
+    "w": null,
+    "o": 2.04,
+    "t": "STAKE_LOAD"
    }
   ]
  },
@@ -568575,7 +568918,7 @@
     "roi_announced_odds": -0.0385,
     "seen_late": 0,
     "by_bot_mark": 0,
-    "per_day": 20.9,
+    "per_day": 20.8,
     "days_to_hint": 0,
     "days_to_conclusion": 0
    },
@@ -568609,7 +568952,7 @@
     "days_to_conclusion": 0
    },
    "STAKE_LOAD": {
-    "signals": 2531,
+    "signals": 2532,
     "with_result": 1407,
     "hits": 675,
     "misses": 693,
@@ -569149,7 +569492,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 6253,
+   "bets": 6254,
    "settled": 4780,
    "matches": 2250,
    "wins": 2279,
@@ -569184,7 +569527,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 5148,
+  "bets": 5149,
   "settled": 4050,
   "matches": 2095,
   "wins": 1950,
@@ -569259,6 +569602,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-20T06:13:57+00:00",
+   "match_id": "sunderland-vs-crystal-palace-20261220",
+   "group": "STAKE_LOAD/pre",
+   "match": "Sunderland — Crystal Palace",
+   "selection": "Under 2.25",
+   "odds": 2.04,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-20T05:18:05+00:00",
    "match_id": "celta-vigo-vs-atletico-de-madrid-20261220",
@@ -570166,22 +570522,6 @@
    "settled_by": "marca do bot",
    "n_signals": 1,
    "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-19T19:54:40+00:00",
-   "match_id": "st-pierre-milizac-vs-paris-saint-germain-20261219",
-   "group": "STAKE_LOAD/pre",
-   "match": "St-Pierre Milizac — Paris Saint Germain",
-   "selection": "1st Half - Asian Total: Over 2.5",
-   "odds": 2.03,
-   "ft": [
-    0,
-    6
-   ],
-   "w": null,
-   "settled_by": null,
-   "n_signals": 1,
-   "max_mult": 1
   }
  ],
  "unsettled": [
@@ -571012,6 +571352,69 @@
     0,
     3
    ]
+  },
+  "sunderland-vs-crystal-palace-20261220": {
+   "teams": [
+    "Sunderland",
+    "Crystal Palace"
+   ],
+   "events": [
+    {
+     "d": "2026-12-18T14:00:56+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "X",
+     "odds": 3.45,
+     "mult": 1,
+     "share": 73,
+     "mkt_volume": 18000.0,
+     "market": "1X2"
+    },
+    {
+     "d": "2026-12-19T12:50:25+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "X",
+     "odds": 3.4,
+     "mult": 2,
+     "share": 49,
+     "mkt_volume": 33000.0,
+     "market": "1X2"
+    },
+    {
+     "d": "2026-12-19T18:50:13+00:00",
+     "k": "POLYMARKET",
+     "phase": "pre",
+     "selection": "AH2(-0.5)",
+     "odds": 3.12,
+     "share": 21.0,
+     "market": "Polymarket",
+     "total": 12000.0
+    },
+    {
+     "d": "2026-12-19T19:06:26+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "X",
+     "odds": 3.4,
+     "mult": 4,
+     "share": 50,
+     "mkt_volume": 64000.0,
+     "market": "1X2"
+    },
+    {
+     "d": "2026-12-20T06:13:57+00:00",
+     "k": "STAKE_LOAD",
+     "phase": "pre",
+     "selection": "Under 2.25",
+     "odds": 2.04,
+     "market": "Asian Total",
+     "total": 8000.0
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
   },
   "celta-vigo-vs-atletico-de-madrid-20261220": {
    "teams": [
@@ -572011,72 +572414,6 @@
    "ft": [
     1,
     1
-   ]
-  },
-  "st-pierre-milizac-vs-paris-saint-germain-20261219": {
-   "teams": [
-    "St-Pierre Milizac",
-    "Paris Saint Germain"
-   ],
-   "events": [
-    {
-     "d": "2026-12-19T19:50:10+00:00",
-     "k": "STAKE_LOAD",
-     "phase": "pre",
-     "selection": "Over 5.5",
-     "odds": 1.98,
-     "market": "Asian Total",
-     "total": 14000.0
-    },
-    {
-     "d": "2026-12-19T19:52:30+00:00",
-     "k": "STAKE_LOAD",
-     "phase": "pre",
-     "selection": "Over 5.5",
-     "odds": 1.98,
-     "market": "Asian Total",
-     "total": 27000.0
-    },
-    {
-     "d": "2026-12-19T19:54:40+00:00",
-     "k": "STAKE_LOAD",
-     "phase": "pre",
-     "selection": "Over 2.5",
-     "odds": 2.03,
-     "market": "1st Half - Asian Total",
-     "total": 9500.0
-    }
-   ],
-   "goals": [
-    [
-     15,
-     "0-1"
-    ],
-    [
-     36,
-     "0-2"
-    ],
-    [
-     53,
-     "0-3"
-    ],
-    [
-     83,
-     "0-4"
-    ],
-    [
-     85,
-     "0-5"
-    ],
-    [
-     89,
-     "0-6"
-    ]
-   ],
-   "goals_source": "bot",
-   "ft": [
-    0,
-    6
    ]
   },
   "charleroi-vs-genk-20261219": {
@@ -578846,7 +579183,7 @@
    "day": "2026-12-19"
   },
   {
-   "bets": 11,
+   "bets": 12,
    "settled": 1,
    "wins": 1,
    "units": 0.75,
