@@ -3,12 +3,12 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-20T07:38:19.364446+00:00",
- "messages": 18644,
+ "generated_at_utc": "2026-12-20T07:52:10.616715+00:00",
+ "messages": 18645,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
-  "BETFAIR": 5229,
+  "BETFAIR": 5230,
   "STAKE_LOAD": 3308,
   "OPEN_GAME": 1144,
   "TOTALS_FORM": 422,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 25892,
+  "versions": 25893,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-20T07:38:08.734145+00:00",
+  "last_collected_at_utc": "2026-12-20T07:51:59.057707+00:00",
   "impossible_ft_observations": 13,
   "hl_results": 721,
   "hl_vs_bot_disagreements": 5,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 18,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-20T07:38:08.734145+00:00",
+  "collector_last_run_utc": "2026-12-20T07:51:59.057707+00:00",
   "name_review": [
    {
     "bot": [
@@ -494,7 +494,7 @@
   "goal_lists": 3669,
   "goal_lists_consistent": 1382
  },
- "unique_bets": 6258,
+ "unique_bets": 6259,
  "settled_bets": 4782,
  "unsettled_market": 1125,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -744,7 +744,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "BETFAIR/pre/mkt>=10K": {
-   "bets": 591,
+   "bets": 592,
    "settled": 516,
    "matches": 476,
    "wins": 243,
@@ -3775,7 +3775,7 @@
    "prob_above_cut": 0.7427
   },
   "BETFAIR/pre": {
-   "signals": 745,
+   "signals": 746,
    "with_result": 617,
    "hits": 285,
    "misses": 332,
@@ -4610,7 +4610,7 @@
    },
    {
     "n": 271,
-    "signals": 333,
+    "signals": 334,
     "hits": 135,
     "misses": 136,
     "hit_rate": 0.4982,
@@ -4745,7 +4745,7 @@
    },
    {
     "n": 103,
-    "signals": 325,
+    "signals": 326,
     "hits": 51,
     "misses": 52,
     "hit_rate": 0.4951,
@@ -4799,7 +4799,7 @@
    },
    {
     "n": 260,
-    "signals": 413,
+    "signals": 414,
     "hits": 114,
     "misses": 146,
     "hit_rate": 0.4385,
@@ -4934,7 +4934,7 @@
    },
    {
     "n": 427,
-    "signals": 553,
+    "signals": 554,
     "hits": 186,
     "misses": 241,
     "hit_rate": 0.4356,
@@ -5096,7 +5096,7 @@
    },
    {
     "n": 330,
-    "signals": 429,
+    "signals": 430,
     "hits": 152,
     "misses": 178,
     "hit_rate": 0.4606,
@@ -5150,7 +5150,7 @@
    },
    {
     "n": 552,
-    "signals": 676,
+    "signals": 677,
     "hits": 256,
     "misses": 296,
     "hit_rate": 0.4638,
@@ -5504,7 +5504,7 @@
    },
    {
     "n": 1228,
-    "signals": 1751,
+    "signals": 1752,
     "hits": 539,
     "misses": 689,
     "hit_rate": 0.4379,
@@ -5584,8 +5584,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 7209,
-   "eligible": 6240,
+   "total": 7210,
+   "eligible": 6241,
    "excluded": 969,
    "reasons": {
     "no_valid_odds": 742,
@@ -9424,6 +9424,296 @@
      "bad_total": 32
     },
     {
+     "match_id": "adelaide-united-vs-newcastle-jets-20261220",
+     "match": "Adelaide United — Newcastle Jets",
+     "league": "Australian A-League",
+     "family": "Betfair",
+     "type": "BETFAIR",
+     "phase": "pre",
+     "when": "por começar",
+     "kickoff_utc": "2026-12-20T08:00+00:00",
+     "date_utc": "2026-12-20T07:51:25+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "1X2",
+     "selection": "Adelaide United",
+     "odds": 2.34,
+     "odds_last": 2.34,
+     "max_mult": 1,
+     "share": 48,
+     "share_last": 48,
+     "verdict": "misto",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 2,00 a 3,00",
+     "odds_band_n": 271,
+     "good": [
+      {
+       "id": "Betfair | Antecedência = 60 min ou menos & Dia = fim de semana & Hora (UTC) = manhã",
+       "conditions": [
+        [
+         "Antecedência",
+         "60 min ou menos"
+        ],
+        [
+         "Dia",
+         "fim de semana"
+        ],
+        [
+         "Hora (UTC)",
+         "manhã"
+        ]
+       ],
+       "n": 21,
+       "games": 21,
+       "hits": 12,
+       "break_even": 0.4431,
+       "prob_above": 0.8339,
+       "roi": 0.3562,
+       "economics": {
+        "admitted": 12,
+        "results_confirmed": 10,
+        "wins": 6,
+        "losses": 4,
+        "voids": 0,
+        "imputed_losses": 0,
+        "pending": 2,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 12
+        },
+        "decision_days": 3,
+        "largest_day_share": 0.6,
+        "se_day_clustered_odds_minus_2pct": 0.486,
+        "mean_advertised_odds": 2.368,
+        "resolved_stake_units": 10,
+        "profit_advertised": 5.05,
+        "profit_odds_minus_2pct": 4.749,
+        "roi_advertised": 0.505,
+        "roi_odds_minus_2pct": 0.4749,
+        "confirmed_hit_rate": 0.6,
+        "expected_profit": null
+       },
+       "edge": 0.0869,
+       "status": "em observação",
+       "source": "gerador"
+      },
+      {
+       "id": "Betfair | Hora (UTC) = manhã & Quota de mercado = menos de 80 % & Seleção = equipa da casa",
+       "conditions": [
+        [
+         "Hora (UTC)",
+         "manhã"
+        ],
+        [
+         "Quota de mercado",
+         "menos de 80 %"
+        ],
+        [
+         "Seleção",
+         "equipa da casa"
+        ]
+       ],
+       "n": 34,
+       "games": 34,
+       "hits": 19,
+       "break_even": 0.4732,
+       "prob_above": 0.8109,
+       "roi": 0.2491,
+       "economics": {
+        "admitted": 34,
+        "results_confirmed": 29,
+        "wins": 15,
+        "losses": 14,
+        "voids": 0,
+        "imputed_losses": 1,
+        "pending": 2,
+        "quarantined": 2,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 34
+        },
+        "decision_days": 12,
+        "largest_day_share": 0.2,
+        "se_day_clustered_odds_minus_2pct": 0.3066,
+        "mean_advertised_odds": 2.3024,
+        "resolved_stake_units": 30,
+        "profit_advertised": 4.73,
+        "profit_odds_minus_2pct": 4.0354,
+        "roi_advertised": 0.1577,
+        "roi_odds_minus_2pct": 0.1345,
+        "confirmed_hit_rate": 0.5172,
+        "expected_profit": null
+       },
+       "edge": 0.0662,
+       "status": "em observação",
+       "source": "gerador"
+      },
+      {
+       "id": "Betfair | Hora (UTC) = manhã & Seleção = equipa da casa & Tamanho do mercado = 10 mil $ ou mais",
+       "conditions": [
+        [
+         "Hora (UTC)",
+         "manhã"
+        ],
+        [
+         "Seleção",
+         "equipa da casa"
+        ],
+        [
+         "Tamanho do mercado",
+         "10 mil $ ou mais"
+        ]
+       ],
+       "n": 41,
+       "games": 41,
+       "hits": 23,
+       "break_even": 0.4862,
+       "prob_above": 0.8062,
+       "roi": 0.2139,
+       "economics": {
+        "admitted": 37,
+        "results_confirmed": 30,
+        "wins": 15,
+        "losses": 15,
+        "voids": 0,
+        "imputed_losses": 1,
+        "pending": 4,
+        "quarantined": 2,
+        "scope": "prospective_exploratory",
+        "status": "positive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "pre": 37
+        },
+        "decision_days": 12,
+        "largest_day_share": 0.2258,
+        "se_day_clustered_odds_minus_2pct": 0.2844,
+        "mean_advertised_odds": 2.292,
+        "resolved_stake_units": 31,
+        "profit_advertised": 4.19,
+        "profit_odds_minus_2pct": 3.4862,
+        "roi_advertised": 0.1352,
+        "roi_odds_minus_2pct": 0.1125,
+        "confirmed_hit_rate": 0.5,
+        "expected_profit": null
+       },
+       "edge": 0.0601,
+       "status": "em observação",
+       "source": "gerador"
+      }
+     ],
+     "good_total": 3,
+     "bad": [
+      {
+       "id": "Betfair | Dia = fim de semana & Faixa de odd = odd 2,00 a 3,00",
+       "conditions": [
+        [
+         "Dia",
+         "fim de semana"
+        ],
+        [
+         "Faixa de odd",
+         "odd 2,00 a 3,00"
+        ]
+       ],
+       "n": 139,
+       "games": 136,
+       "hits": 52,
+       "break_even": 0.4259,
+       "prob_above": 0.1143,
+       "roi": -0.1207,
+       "economics": {
+        "admitted": 130,
+        "results_confirmed": 97,
+        "wins": 38,
+        "losses": 59,
+        "voids": 0,
+        "imputed_losses": 22,
+        "pending": 10,
+        "quarantined": 1,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 9,
+         "pre": 121
+        },
+        "decision_days": 10,
+        "largest_day_share": 0.1933,
+        "se_day_clustered_odds_minus_2pct": 0.0859,
+        "mean_advertised_odds": 2.3664,
+        "resolved_stake_units": 119,
+        "profit_advertised": -29.14,
+        "profit_odds_minus_2pct": -30.9372,
+        "roi_advertised": -0.2449,
+        "roi_odds_minus_2pct": -0.26,
+        "confirmed_hit_rate": 0.3918,
+        "expected_profit": null
+       },
+       "edge": -0.0485,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Betfair | Faixa de odd = odd 2,00 a 3,00 & Sinal anterior de outro tipo no mesmo jogo = não",
+       "conditions": [
+        [
+         "Faixa de odd",
+         "odd 2,00 a 3,00"
+        ],
+        [
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
+        ]
+       ],
+       "n": 196,
+       "games": 192,
+       "hits": 77,
+       "break_even": 0.4373,
+       "prob_above": 0.1184,
+       "roi": -0.0785,
+       "economics": {
+        "admitted": 224,
+        "results_confirmed": 153,
+        "wins": 61,
+        "losses": 92,
+        "voids": 0,
+        "imputed_losses": 56,
+        "pending": 15,
+        "quarantined": 0,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 22,
+         "pre": 202
+        },
+        "decision_days": 30,
+        "largest_day_share": 0.0766,
+        "se_day_clustered_odds_minus_2pct": 0.0742,
+        "mean_advertised_odds": 2.3067,
+        "resolved_stake_units": 209,
+        "profit_advertised": -67.82,
+        "profit_odds_minus_2pct": -70.6436,
+        "roi_advertised": -0.3245,
+        "roi_odds_minus_2pct": -0.338,
+        "confirmed_hit_rate": 0.3987,
+        "expected_profit": null
+       },
+       "edge": -0.0408,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 21
+    },
+    {
      "match_id": "aberdeen-vs-celtic-20261220",
      "match": "Aberdeen — Celtic",
      "league": "Scottish Premiership",
@@ -12279,12 +12569,12 @@
    ],
    "counts": {
     "favorável": 0,
-    "misto": 12,
+    "misto": 13,
     "sem evidência": 0,
     "contraditório": 2,
     "evitar": 14
    },
-   "generated_utc": "2026-12-20T07:38:19+00:00",
+   "generated_utc": "2026-12-20T07:52:10+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -12757,7 +13047,7 @@
     "roi_cut": -0.0125
    },
    "not_reconstructible": {
-    "bets": 344,
+    "bets": 345,
     "settled": 203,
     "games": 203,
     "wins": 103,
@@ -33013,6 +33303,39 @@
   ],
   "llm_total": 98,
   "watch": [
+   {
+    "date_utc": "2026-12-20T07:51:25+00:00",
+    "match": "Adelaide United — Newcastle Jets",
+    "match_id": "adelaide-united-vs-newcastle-jets-20261220",
+    "type": "BETFAIR",
+    "market": "1X2",
+    "canonical_match_id": "adelaide-united-vs-newcastle-jets-20261220",
+    "period": null,
+    "selection": "1",
+    "odds": 2.34,
+    "kickoff_utc": "2026-12-20T08:00+00:00",
+    "phase": "pre",
+    "finished": false,
+    "reasons": [
+     {
+      "id": "Betfair | Antecedência = 60 min ou menos & Dia = fim de semana & Seleção = equipa da casa",
+      "status": "promissora",
+      "n": 80,
+      "games": 80,
+      "hit_rate": 0.6125,
+      "prob_above": 0.9506,
+      "edge": 0.0861,
+      "edge_ci": [
+       0.0003,
+       0.1692
+      ],
+      "prob_above_cut": 0.9268,
+      "prudent_rate": 0.6017,
+      "break_even": 0.5157,
+      "certified": false
+     }
+    ]
+   },
    {
     "date_utc": "2026-12-20T06:13:57+00:00",
     "match": "Sunderland — Crystal Palace",
@@ -525763,7 +526086,7 @@
    {
     "phase": "pre",
     "level": 1,
-    "signals": 732,
+    "signals": 733,
     "n": 610,
     "hits": 280,
     "hit_rate": 0.459,
@@ -525882,10 +526205,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 6258,
+  "total_bets": 6259,
   "settled_bets": 4782,
-  "committed_games": 2616,
-  "bets_with_fixture": 6240,
+  "committed_games": 2617,
+  "bets_with_fixture": 6241,
   "max_units_per_game": 35,
   "games_with_multiple_units": 945,
   "timed_settlements": 4774,
@@ -569698,6 +570021,13 @@
     "w": null,
     "o": 2.06,
     "t": "BETFAIR/pre"
+   },
+   {
+    "d": "2026-12-20T07:51:59.057707+00:00",
+    "z": null,
+    "w": null,
+    "o": 2.34,
+    "t": "BETFAIR/pre"
    }
   ]
  },
@@ -569734,7 +570064,7 @@
     "days_to_conclusion": 245
    },
    "BETFAIR/pre": {
-    "signals": 732,
+    "signals": 733,
     "with_result": 610,
     "hits": 280,
     "misses": 330,
@@ -570055,7 +570385,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q2 Betfair: sem reforço (sinal único)": {
-   "bets": 408,
+   "bets": 409,
    "settled": 260,
    "matches": 251,
    "wins": 114,
@@ -570123,7 +570453,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q3 Betfair: odd [1.50; 2.50)": {
-   "bets": 599,
+   "bets": 600,
    "settled": 470,
    "matches": 469,
    "wins": 243,
@@ -570259,7 +570589,7 @@
    "note": "ok"
   },
   "Q5 Betfair pré-jogo: sinal a 60 min ou menos": {
-   "bets": 333,
+   "bets": 334,
    "settled": 271,
    "matches": 260,
    "wins": 135,
@@ -570361,7 +570691,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 6258,
+   "bets": 6259,
    "settled": 4782,
    "matches": 2252,
    "wins": 2279,
@@ -570471,6 +570801,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-20T07:51:25+00:00",
+   "match_id": "adelaide-united-vs-newcastle-jets-20261220",
+   "group": "BETFAIR/pre/mkt>=10K",
+   "match": "Adelaide United — Newcastle Jets",
+   "selection": "Adelaide United",
+   "odds": 2.34,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-20T07:11:13+00:00",
    "match_id": "thun-vs-sion-20261220",
@@ -571372,19 +571715,6 @@
    "settled_by": null,
    "n_signals": 1,
    "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-19T20:00:08+00:00",
-   "match_id": "athletic-bilbao-vs-real-betis-20261221",
-   "group": "BETFAIR/pre/mkt>=10K",
-   "match": "Athletic Bilbao — Real Betis",
-   "selection": "Athletic Bilbao",
-   "odds": 1.96,
-   "ft": null,
-   "w": null,
-   "settled_by": null,
-   "n_signals": 2,
-   "max_mult": 4
   }
  ],
  "unsettled": [
@@ -573348,39 +573678,6 @@
     3
    ]
   },
-  "athletic-bilbao-vs-real-betis-20261221": {
-   "teams": [
-    "Athletic Bilbao",
-    "Real Betis"
-   ],
-   "events": [
-    {
-     "d": "2026-12-19T20:00:08+00:00",
-     "k": "BETFAIR",
-     "phase": "pre",
-     "selection": "1",
-     "odds": 1.96,
-     "mult": 1,
-     "share": 84,
-     "mkt_volume": 31000.0,
-     "market": "1X2"
-    },
-    {
-     "d": "2026-12-19T22:27:51+00:00",
-     "k": "BETFAIR",
-     "phase": "pre",
-     "selection": "1",
-     "odds": 1.94,
-     "mult": 4,
-     "share": 82,
-     "mkt_volume": 39000.0,
-     "market": "1X2"
-    }
-   ],
-   "goals": null,
-   "goals_source": null,
-   "ft": null
-  },
   "chelsea-vs-aston-villa-20261221": {
    "teams": [
     "Chelsea",
@@ -573907,6 +574204,28 @@
      "mult": 1,
      "share": 92,
      "mkt_volume": 10000.0,
+     "market": "1X2"
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
+  },
+  "adelaide-united-vs-newcastle-jets-20261220": {
+   "teams": [
+    "Adelaide United",
+    "Newcastle Jets"
+   ],
+   "events": [
+    {
+     "d": "2026-12-20T07:51:25+00:00",
+     "k": "BETFAIR",
+     "phase": "pre",
+     "selection": "1",
+     "odds": 2.34,
+     "mult": 1,
+     "share": 48,
+     "mkt_volume": 17000.0,
      "market": "1X2"
     }
    ],
@@ -580164,7 +580483,7 @@
    "day": "2026-12-19"
   },
   {
-   "bets": 16,
+   "bets": 17,
    "settled": 3,
    "wins": 1,
    "units": -1.25,
