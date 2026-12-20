@@ -3,14 +3,14 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-20T05:05:45.609605+00:00",
- "messages": 18630,
+ "generated_at_utc": "2026-12-20T05:13:38.083822+00:00",
+ "messages": 18631,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
   "BETFAIR": 5224,
   "STAKE_LOAD": 3306,
-  "OPEN_GAME": 1143,
+  "OPEN_GAME": 1144,
   "TOTALS_FORM": 420,
   "WEAKENED_LINEUP": 77,
   "OPEN_GAME_NO_ODDS": 36,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 25873,
+  "versions": 25874,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-20T05:05:45.370008+00:00",
+  "last_collected_at_utc": "2026-12-20T05:13:26.324153+00:00",
   "impossible_ft_observations": 13,
   "hl_results": 721,
   "hl_vs_bot_disagreements": 5,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 18,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-20T05:05:45.370008+00:00",
+  "collector_last_run_utc": "2026-12-20T05:13:26.324153+00:00",
   "name_review": [
    {
     "bot": [
@@ -494,7 +494,7 @@
   "goal_lists": 3666,
   "goal_lists_consistent": 1380
  },
- "unique_bets": 6251,
+ "unique_bets": 6252,
  "settled_bets": 4779,
  "unsettled_market": 1124,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -1180,7 +1180,7 @@
    "note": "ok"
   },
   "OPEN_GAME": {
-   "bets": 1081,
+   "bets": 1082,
    "settled": 1062,
    "matches": 1062,
    "wins": 440,
@@ -3836,7 +3836,7 @@
    "by_bot_mark": 0,
    "per_day": 0.2,
    "days_to_hint": 155,
-   "days_to_conclusion": 1896,
+   "days_to_conclusion": 1897,
    "prudent_rate": 0.5021,
    "prob_above": 0.784,
    "edge": 0.0988,
@@ -3847,7 +3847,7 @@
    "prob_above_cut": 0.764
   },
   "OPEN_GAME": {
-   "signals": 1142,
+   "signals": 1143,
    "with_result": 1082,
    "hits": 449,
    "misses": 347,
@@ -5477,7 +5477,7 @@
    },
    {
     "n": 2650,
-    "signals": 3759,
+    "signals": 3760,
     "hits": 1479,
     "misses": 1171,
     "hit_rate": 0.5492,
@@ -5582,8 +5582,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 7201,
-   "eligible": 6233,
+   "total": 7202,
+   "eligible": 6234,
    "excluded": 968,
    "reasons": {
     "no_valid_odds": 741,
@@ -9824,138 +9824,139 @@
      "bad_total": 48
     },
     {
-     "match_id": "okinawa-sv-vs-criacao-shinjuku-20261220",
-     "match": "Okinawa SV — Criacao Shinjuku",
+     "match_id": "minebea-mitsumi-vs-briobecca-urayasu-20261220",
+     "match": "Minebea Mitsumi — Briobecca Urayasu",
      "league": "Japanese Football League",
-     "family": "Stake",
-     "type": "STAKE_LOAD",
-     "phase": "pre",
+     "family": "Jogo aberto",
+     "type": "OPEN_GAME",
+     "phase": "live",
      "when": "a decorrer",
-     "kickoff_utc": "2026-12-20T04:00+00:00",
-     "date_utc": "2026-12-20T04:37:43+00:00",
-     "minute": null,
-     "score_at_signal": null,
-     "market": "1st Half - Asian Total",
-     "selection": "Over 1.5",
-     "odds": 3.2,
-     "odds_last": 3.2,
+     "kickoff_utc": null,
+     "date_utc": "2026-12-20T05:11:04+00:00",
+     "minute": 52,
+     "score_at_signal": [
+      1,
+      1
+     ],
+     "market": "Asian Total",
+     "selection": "Over 3",
+     "odds": 1.75,
+     "odds_last": 1.75,
      "max_mult": 1,
      "share": null,
      "share_last": null,
      "verdict": "evitar",
      "conflict": false,
      "validated": false,
-     "odds_band": "odd acima de 3,00",
-     "odds_band_n": 133,
+     "odds_band": "odd 1,50 a 2,00",
+     "odds_band_n": 563,
      "good": [],
      "good_total": 0,
      "bad": [
       {
-       "id": "Stake | Competição = liga & Dia = fim de semana & Mercado = outros mercados",
+       "id": "Jogo aberto | Golos em falta para ganhar = até 1 golo & Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não",
        "conditions": [
         [
-         "Competição",
-         "liga"
+         "Golos em falta para ganhar",
+         "até 1 golo"
         ],
         [
-         "Dia",
-         "fim de semana"
+         "Marcador no momento",
+         "empatado"
         ],
         [
-         "Mercado",
-         "outros mercados"
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
         ]
        ],
-       "n": 438,
-       "games": 226,
-       "hits": 187,
-       "break_even": 0.4988,
+       "n": 175,
+       "games": 175,
+       "hits": 84,
+       "break_even": 0.5991,
        "prob_above": 0.0007,
-       "roi": -0.1837,
+       "roi": -0.1537,
        "economics": {
-        "admitted": 267,
-        "results_confirmed": 131,
-        "wins": 60,
-        "losses": 69,
-        "voids": 2,
-        "imputed_losses": 116,
-        "pending": 17,
-        "quarantined": 3,
+        "admitted": 217,
+        "results_confirmed": 217,
+        "wins": 81,
+        "losses": 89,
+        "voids": 47,
+        "imputed_losses": 0,
+        "pending": 0,
+        "quarantined": 0,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
-         "live": 112,
-         "pre": 155
+         "live": 217
         },
-        "decision_days": 9,
-        "largest_day_share": 0.1741,
-        "se_day_clustered_odds_minus_2pct": 0.0368,
-        "mean_advertised_odds": 2.2305,
-        "resolved_stake_units": 247,
-        "profit_advertised": -127.06,
-        "profit_odds_minus_2pct": -129.4188,
-        "roi_advertised": -0.5144,
-        "roi_odds_minus_2pct": -0.524,
-        "confirmed_hit_rate": 0.4651,
+        "decision_days": 29,
+        "largest_day_share": 0.0922,
+        "se_day_clustered_odds_minus_2pct": 0.0382,
+        "mean_advertised_odds": 1.7124,
+        "resolved_stake_units": 217,
+        "profit_advertised": -34.47,
+        "profit_odds_minus_2pct": -37.1306,
+        "roi_advertised": -0.1588,
+        "roi_odds_minus_2pct": -0.1711,
+        "confirmed_hit_rate": 0.4765,
         "expected_profit": null
        },
-       "edge": -0.103,
+       "edge": -0.1169,
        "status": "abandonada",
        "source": "gerador"
       },
       {
-       "id": "Stake | Dia = fim de semana & Mercado = outros mercados",
+       "id": "Jogo aberto | Marcador no momento = empatado & Sinal anterior de outro tipo no mesmo jogo = não",
        "conditions": [
         [
-         "Dia",
-         "fim de semana"
+         "Marcador no momento",
+         "empatado"
         ],
         [
-         "Mercado",
-         "outros mercados"
+         "Sinal anterior de outro tipo no mesmo jogo",
+         "não"
         ]
        ],
-       "n": 480,
-       "games": 245,
-       "hits": 210,
-       "break_even": 0.4994,
-       "prob_above": 0.0008,
-       "roi": -0.1889,
+       "n": 178,
+       "games": 178,
+       "hits": 86,
+       "break_even": 0.5973,
+       "prob_above": 0.001,
+       "roi": -0.1444,
        "economics": {
-        "admitted": 300,
-        "results_confirmed": 147,
-        "wins": 68,
-        "losses": 77,
-        "voids": 2,
-        "imputed_losses": 132,
-        "pending": 18,
-        "quarantined": 3,
+        "admitted": 223,
+        "results_confirmed": 222,
+        "wins": 82,
+        "losses": 90,
+        "voids": 50,
+        "imputed_losses": 1,
+        "pending": 0,
+        "quarantined": 0,
         "scope": "prospective_exploratory",
         "status": "nonpositive_exploratory",
         "stake_per_game": 1,
         "phases": {
-         "live": 125,
-         "pre": 175
+         "live": 223
         },
-        "decision_days": 10,
-        "largest_day_share": 0.1613,
-        "se_day_clustered_odds_minus_2pct": 0.0336,
-        "mean_advertised_odds": 2.211,
-        "resolved_stake_units": 279,
-        "profit_advertised": -144.92,
-        "profit_odds_minus_2pct": -147.5616,
-        "roi_advertised": -0.5194,
-        "roi_odds_minus_2pct": -0.5289,
-        "confirmed_hit_rate": 0.469,
+        "decision_days": 29,
+        "largest_day_share": 0.0897,
+        "se_day_clustered_odds_minus_2pct": 0.0372,
+        "mean_advertised_odds": 1.7238,
+        "resolved_stake_units": 223,
+        "profit_advertised": -35.1,
+        "profit_odds_minus_2pct": -37.808,
+        "roi_advertised": -0.1574,
+        "roi_odds_minus_2pct": -0.1695,
+        "confirmed_hit_rate": 0.4767,
         "expected_profit": null
        },
-       "edge": -0.0983,
+       "edge": -0.1123,
        "status": "abandonada",
        "source": "gerador"
       }
      ],
-     "bad_total": 58
+     "bad_total": 164
     },
     {
      "match_id": "fiorentina-vs-bologna-20261220",
@@ -11699,7 +11700,7 @@
     "contraditório": 2,
     "evitar": 14
    },
-   "generated_utc": "2026-12-20T05:05:45+00:00",
+   "generated_utc": "2026-12-20T05:13:38+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -12163,7 +12164,7 @@
     "roi_cut": -0.0714
    },
    "skipped": {
-    "bets": 640,
+    "bets": 641,
     "settled": 508,
     "games": 508,
     "wins": 289,
@@ -31843,7 +31844,7 @@
    },
    {
     "n": 160,
-    "signals": 242,
+    "signals": 243,
     "hits": 92,
     "misses": 68,
     "hit_rate": 0.5683,
@@ -31892,7 +31893,7 @@
     "mode": "refinar",
     "experimental": false,
     "tradable": false,
-    "open": 0,
+    "open": 1,
     "born_verified": true,
     "game_set": "a4f89109fc7309aa",
     "prospective": null,
@@ -524226,10 +524227,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 6251,
+  "total_bets": 6252,
   "settled_bets": 4779,
-  "committed_games": 2611,
-  "bets_with_fixture": 6233,
+  "committed_games": 2612,
+  "bets_with_fixture": 6234,
   "max_units_per_game": 35,
   "games_with_multiple_units": 944,
   "timed_settlements": 4771,
@@ -567993,6 +567994,13 @@
     "w": null,
     "o": 2.5,
     "t": "BETFAIR/pre"
+   },
+   {
+    "d": "2026-12-20T05:13:26.324153+00:00",
+    "z": null,
+    "w": null,
+    "o": 1.75,
+    "t": "OPEN_GAME"
    }
   ]
  },
@@ -568058,7 +568066,7 @@
     "days_to_conclusion": 0
    },
    "OPEN_GAME": {
-    "signals": 1072,
+    "signals": 1073,
     "with_result": 1062,
     "hits": 440,
     "misses": 344,
@@ -568082,7 +568090,7 @@
     "roi_announced_odds": -0.0392,
     "seen_late": 0,
     "by_bot_mark": 0,
-    "per_day": 20.9,
+    "per_day": 20.8,
     "days_to_hint": 0,
     "days_to_conclusion": 0
    },
@@ -568622,7 +568630,7 @@
    "note": "sem conclusão (<300 liquidadas)"
   },
   "Q6 Open game: sinal do minuto 46 em diante": {
-   "bets": 965,
+   "bets": 966,
    "settled": 953,
    "matches": 953,
    "wins": 386,
@@ -568656,7 +568664,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 6251,
+   "bets": 6252,
    "settled": 4779,
    "matches": 2249,
    "wins": 2278,
@@ -568691,7 +568699,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 5146,
+  "bets": 5147,
   "settled": 4049,
   "matches": 2094,
   "wins": 1949,
@@ -568766,6 +568774,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-20T05:11:04+00:00",
+   "match_id": "minebea-mitsumi-vs-briobecca-urayasu-20261220",
+   "group": "OPEN_GAME",
+   "match": "Minebea Mitsumi — Briobecca Urayasu",
+   "selection": "Over 3",
+   "odds": 1.75,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-20T05:03:56+00:00",
    "match_id": "getafe-vs-levante-20261220",
@@ -569672,22 +569693,6 @@
    "w": null,
    "settled_by": null,
    "n_signals": 1,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-19T19:50:10+00:00",
-   "match_id": "st-pierre-milizac-vs-paris-saint-germain-20261219",
-   "group": "STAKE_LOAD/pre",
-   "match": "St-Pierre Milizac — Paris Saint Germain",
-   "selection": "Over 5.5",
-   "odds": 1.98,
-   "ft": [
-    0,
-    6
-   ],
-   "w": 1.0,
-   "settled_by": "resultado",
-   "n_signals": 2,
    "max_mult": 1
   }
  ],
@@ -571985,6 +571990,32 @@
      "odds": 3.2,
      "market": "1st Half - Asian Total",
      "total": 7900.0
+    }
+   ],
+   "goals": null,
+   "goals_source": null,
+   "ft": null
+  },
+  "minebea-mitsumi-vs-briobecca-urayasu-20261220": {
+   "teams": [
+    "Minebea Mitsumi",
+    "Briobecca Urayasu"
+   ],
+   "events": [
+    {
+     "d": "2026-12-20T05:11:04+00:00",
+     "k": "OPEN_GAME",
+     "phase": "live",
+     "selection": "Over 3",
+     "odds": 1.75,
+     "minute": 52,
+     "score_at_signal": [
+      1,
+      1
+     ],
+     "rhythm": 81,
+     "bot_over_pct": 79,
+     "market": "Asian Total"
     }
    ],
    "goals": null,
@@ -578241,7 +578272,7 @@
    "day": "2026-12-19"
   },
   {
-   "bets": 9,
+   "bets": 10,
    "settled": 0,
    "wins": 0,
    "units": 0.0,
