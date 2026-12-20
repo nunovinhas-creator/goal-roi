@@ -3,12 +3,12 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-20T07:52:10.616715+00:00",
- "messages": 18645,
+ "generated_at_utc": "2026-12-20T07:56:45.939447+00:00",
+ "messages": 18647,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
-  "BETFAIR": 5230,
+  "BETFAIR": 5231,
   "STAKE_LOAD": 3308,
   "OPEN_GAME": 1144,
   "TOTALS_FORM": 422,
@@ -16,13 +16,11 @@
   "OPEN_GAME_NO_ODDS": 36,
   "FULL_TIME_NOTE": 147,
   "POLYMARKET": 2716,
-  "None": 4845,
+  "None": 4846,
   "TOTALS_FORM_NO_ODDS": 527
  },
- "unparsed": 8203,
+ "unparsed": 8205,
  "unparsed_samples": [
-  "💷💷 🟨 Betfair ×4 · LIVE",
-  "💷 🟨 Betfair · LIVE",
   "💷💷 🟨 Betfair ×2 · LIVE",
   "📊 🟩 Kalshi · 20 dec 2026 14:30",
   "📊 🟩 Kalshi · 20 dec 2026 17:00",
@@ -30,17 +28,19 @@
   "📊 🟩 Kalshi · 20 dec 2026 18:15",
   "📊 🟩 Kalshi · 20 dec 2026 17:00",
   "📊 🟩 Kalshi · 20 dec 2026 21:15",
-  "📊 🟩 Kalshi · 20 dec 2026 11:00"
+  "📊 🟩 Kalshi · 20 dec 2026 11:00",
+  "📊 🟩 Kalshi · 20 dec 2026 14:30",
+  "💷 🟨 Betfair · LIVE"
  ],
  "excluded_first_seen_with_result": 224,
  "excluded_edited_before_seen": 1,
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 25893,
+  "versions": 25895,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-20T07:51:59.057707+00:00",
+  "last_collected_at_utc": "2026-12-20T07:56:45.542956+00:00",
   "impossible_ft_observations": 13,
   "hl_results": 721,
   "hl_vs_bot_disagreements": 5,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 18,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-20T07:51:59.057707+00:00",
+  "collector_last_run_utc": "2026-12-20T07:56:45.542956+00:00",
   "name_review": [
    {
     "bot": [
@@ -5601,7 +5601,7 @@
   "exploratory": {
    "scope": "all_signals_not_for_recommendations",
    "counts": {
-    "em observação": 24081,
+    "em observação": 24094,
     "abandonada": 1861,
     "promissora": 271
    },
@@ -6658,11 +6658,11 @@
     }
    ]
   },
-  "hypotheses": 26213,
+  "hypotheses": 26226,
   "tested": 9500,
   "corrected_bar": null,
   "counts": {
-   "em observação": 24033,
+   "em observação": 24046,
    "abandonada": 2060,
    "promissora": 120
   },
@@ -12574,7 +12574,7 @@
     "contraditório": 2,
     "evitar": 14
    },
-   "generated_utc": "2026-12-20T07:52:10+00:00",
+   "generated_utc": "2026-12-20T07:56:45+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -12587,7 +12587,7 @@
   "track": {
    "by_source": {
     "gerador": {
-     "hypotheses": 26115,
+     "hypotheses": 26128,
      "with_prospective_evidence": 13096,
      "prospective_games": 792607
     },
@@ -523889,16 +523889,16 @@
    },
    "criteria_sha256": "dedf0eb3dd1ce73dbb999bdd56f6d0108fa3f69fe39bb5156da662b4c84525e0",
    "counts": {
-    "em_observacao": 5376,
+    "em_observacao": 5379,
     "evidencia_insuficiente": 2861,
-    "rejeitada": 17965,
+    "rejeitada": 17975,
     "validada": 0
    },
    "reasons": {
-    "post_signal_condition": 7635,
+    "post_signal_condition": 7643,
     "mixed_pre_live": 6027,
     "negative_return": 4124,
-    "not_known_at_decision": 3848,
+    "not_known_at_decision": 3849,
     "below_observe_minimum": 3818,
     "costs_unknown": 2860,
     "no_executable_prices": 2860,
@@ -523910,8 +523910,8 @@
     "below_decision_minimum": 1848,
     "not_significant_after_multiplicity": 1679,
     "concentrated_in_few_days": 1581,
-    "no_prospective_results": 1558,
-    "redundant_game_set": 1418,
+    "no_prospective_results": 1561,
+    "redundant_game_set": 1419,
     "experimental_profile": 44,
     "no_prospective_evidence_possible": 22,
     "avoid_hypothesis": 12
@@ -574156,6 +574156,12 @@
      "odds": 2.3,
      "market": "1st Half - Asian Total",
      "total": 25000.0
+    },
+    {
+     "d": "2026-12-20T07:56:39+00:00",
+     "k": "BETFAIR",
+     "phase": "live",
+     "mult": 1
     }
    ],
    "goals": null,
