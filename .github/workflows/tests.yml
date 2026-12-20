@@ -20,6 +20,8 @@ jobs:
       - name: Vulnerabilidades conhecidas nas dependências fixadas
         run: pip-audit -r requirements.txt --strict
       - run: node --test ops/continuity/watchdog.test.mjs
+      - name: Motor do separador Backtest (docs/backtest-core.js)
+        run: node --test tests/backtest-core.test.cjs
       - name: Install Chromium for the offline dashboard regressions
         run: |
           npm install --prefix "$RUNNER_TEMP/browser-tests" --no-audit --no-fund playwright@1.56.1
