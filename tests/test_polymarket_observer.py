@@ -910,6 +910,8 @@ class ProductionIsolation(unittest.TestCase):
     def test_production_workflow_untouched(self):
         self.assertNotIn(self.MARKER, self.original)
         self.assertNotIn('polymarket', self.original.lower())
+        # 20/12/2026: recolha desligada por interruptor (job só corre com vars.GOAL_ROI_SCANGOAL == 'on').
+        # Pin anterior 91929b638e2cfcbb5841c3d52817099a850ec69b3d660a08263be630ed81bb63.
         # 16/12/2026: P10 — memória do cérebro guardada logo depois do relatório e depois das leituras rápidas (cache/restore
         # + cache/save), para a recolha seguinte a encontrar. Pin anterior 0f036bf8b9e5509bff792c82387ab6f02f23a91101abc47c4b325b8b92903a2a.
         # 15/12/2026: P10 — passo actions/cache da memória do cérebro e GOAL_ROI_BRAIN_MEMORY nos passos Report e Fast reads.
@@ -926,7 +928,7 @@ class ProductionIsolation(unittest.TestCase):
         # e1a6e5c4e00e6274581fea425e59eb2b14f3b6639e647de589c7bb5fde36287c (PR #116),
         # a91ece0e0090ec858928bb16636a7bdacb9a2bc72535fabd4039d6278d7d957c
         self.assertEqual(hashlib.sha256(self.original.encode()).hexdigest(),
-                         '91929b638e2cfcbb5841c3d52817099a850ec69b3d660a08263be630ed81bb63')
+                         'c6408cf6dadc487057f794eb55b6c4e71c6b73641ce37731ca25900042f2ecc8')
 
     def test_patch_only_adds_gated_bounded_non_blocking_steps(self):
         blocks, names = self.blocks(self.patched)
