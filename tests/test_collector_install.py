@@ -195,7 +195,7 @@ class WorkflowInstall(unittest.TestCase):
         self.assertIn('    timeout-minutes: 4', text)
         self.assertIn('timeout --signal=TERM --kill-after=3s 180s', text)
         self.assertEqual(re.findall(r'uses: ([^\s#]+)', text), ['actions/checkout@' + CHECKOUT_SHA])
-        self.assertEqual(set(re.findall(r'secrets\.([A-Z_]+)', text)), {'TG_BOT_TOKEN', 'TG_CHAT_ID'})
+        self.assertEqual(set(re.findall(r'secrets\.([A-Z_]+)', text)), set())
         self.assertNotIn('dropping-odds', self.text)
         self.assertNotIn('scangoal-write', text)
         self.assertNotIn('pull_request_target', text)
