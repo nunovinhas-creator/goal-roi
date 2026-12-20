@@ -15,6 +15,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   estudo:
+    # 20/12/2026: estudo das carteiras parado a pedido do Nuno (prejuízo); volta só com GOAL_ROI_CARTEIRAS=on.
+    if: vars.GOAL_ROI_CARTEIRAS == 'on'
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     steps:

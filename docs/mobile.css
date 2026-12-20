@@ -1,0 +1,65 @@
+/* Vista de telemóvel (Android), partilhada por pinnacle.html, veredito.html e index.html — 20/12/2026.
+   Até 640 px: cabeçalho compacto, separadores numa fila que desliza, números em 2 colunas, controlos com
+   48 px de toque e tabelas transformadas em cartões (cada célula com o nome da coluna, posto por mobile.js). */
+:root { -webkit-tap-highlight-color: transparent; }
+html { scroll-padding-top: 64px; }
+body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+@media (max-width: 640px) {
+  body { padding: 10px 10px calc(18px + env(safe-area-inset-bottom)) !important; font-size: 15px; }
+  .back { margin-bottom: 8px; }
+  h1 { font-size: 1.55rem; }
+  h2 { font-size: 1.12rem; margin-top: 4px; }
+  section { margin-top: 18px; }
+  section > p.sub, p.sub { font-size: .84rem; line-height: 1.45; }
+
+  /* cabeçalho */
+  .head { border-radius: 16px; padding: 14px 16px !important; }
+  .head h1 { font-size: 1.6rem !important; }
+  .head p { font-size: .86rem; margin-top: 6px; }
+  .head svg { display: none; }
+  .head .status { gap: 4px 12px; margin-top: 10px; font-size: .76rem; }
+
+  /* separadores: uma fila que desliza, sempre à vista */
+  nav.tabsbar { margin: 10px -10px 0; padding: 8px 10px; gap: 6px; scroll-snap-type: x proximity; scrollbar-width: none;
+    background: var(--bg, #0b1220); border-bottom: 1px solid var(--line); }
+  nav.tabsbar::-webkit-scrollbar { display: none; }
+  nav.tabsbar a { scroll-snap-align: start; padding: 0 14px; font-size: .9rem; border-radius: 99px; min-height: 44px;
+    display: inline-flex !important; flex-direction: row !important; flex-wrap: nowrap; align-items: center; gap: 0; white-space: nowrap; }
+  nav.tabsbar a .n { display: inline-block !important; margin: 0 0 0 6px !important; }
+
+  /* números */
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; margin-top: 12px; }
+  .kpi { padding: 10px 12px; border-radius: 12px; }
+  .kpi strong { font-size: 1.22rem; overflow-wrap: anywhere; }
+  .kpi small { font-size: .72rem; line-height: 1.35; }
+
+  /* controlos com área de toque */
+  .filters { padding: 10px; border-radius: 14px; }
+  .bt-controls { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
+  .bt-field select, .bt-field input, select, input[type="text"], input[type="search"], input[type="number"] {
+    min-height: 44px; font-size: 16px; }   /* 16 px evita o zoom automático do Chrome em Android */
+  button { min-height: 40px; }
+  .tabs button, .frow button { padding: 8px 13px; font-size: .86rem; }
+  .bt-actions button { flex: 1 1 auto; min-height: 44px; }
+  details { padding: 10px 12px; }
+  summary { min-height: 32px; display: flex; align-items: center; }
+
+  /* tabelas → cartões */
+  .panel, .scroll { overflow: visible !important; background: transparent !important; border: 0 !important; }
+  table.m-cards, table.m-cards tbody, table.m-cards tr, table.m-cards td { display: block; width: 100%; min-width: 0 !important; }
+  table.m-cards { font-size: .88rem; }
+  table.m-cards thead { display: none; }
+  table.m-cards tr { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; margin: 0 0 8px; }
+  /* rótulo à esquerda em posição absoluta: o conteúdo da célula (texto, <b>, <br>) continua a fluir normalmente */
+  table.m-cards td { border: 0 !important; padding: 5px 0 5px 32% !important; position: relative; overflow-wrap: anywhere; white-space: normal !important; }
+  table.m-cards td * { white-space: normal !important; }
+  table.m-cards td::before { content: attr(data-label); position: absolute; left: 0; top: 6px; width: 29%; color: var(--mut);
+    font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; line-height: 1.3; }
+  table.m-cards td[data-label=""], table.m-cards td:not([data-label]), table.m-cards td[colspan] { padding-left: 0 !important; }
+  table.m-cards td[data-label=""]::before, table.m-cards td:not([data-label])::before, table.m-cards td[colspan]::before { content: none; }
+  table.m-cards td.empty { padding: 10px 0 !important; }
+  table.m-cards tr:has(td.empty) { background: transparent; border-style: dashed; }
+  /* 1.ª célula (jogo/data) como título do cartão */
+  table.m-cards td:first-child { font-weight: 650; }
+}

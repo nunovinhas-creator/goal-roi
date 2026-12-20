@@ -1,350 +1,114 @@
 <!doctype html>
-<html lang="pt-PT">
+<html lang="pt-PT" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101a32">
-<meta name="description" content="Monitorização de sinais de futebol, resultados históricos e investigação prospetiva.">
-<title>Goal-ROI · Análise de sinais de futebol</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="Quedas de odds da Pinnacle: alertas, testes e veredito.">
+<title>Goal-ROI</title>
 <link rel="stylesheet" href="dashboard.css">
-<script defer src="dashboard.js"></script>
+<!-- 20/12/2026: a página inicial deixou de ser o painel dos sinais do bot (recolha desligada); é a entrada para as
+     ferramentas que continuam a correr. Pensada primeiro para o telemóvel. -->
+<style>
+  body { max-width: 760px; margin: 0 auto; padding: clamp(12px, 3vw, 28px); }
+  .head { background: var(--hero); color: #fff; border-radius: 20px; padding: 18px 20px; }
+  .head h1 { font-size: 1.9rem; letter-spacing: -.04em; }
+  .head h1 span { color: #a6baff; }
+  .head p { color: #dfe7ff; margin-top: 6px; font-size: .92rem; }
+  .head .status { margin-top: 10px; font-size: .8rem; color: #c9d5f5; }
+  .head .status b { color: #fff; }
+  h2 { font-size: 1.05rem; margin: 22px 2px 10px; color: var(--mut); text-transform: uppercase; letter-spacing: .05em; }
+  .cards { display: grid; gap: 10px; }
+  a.card { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; text-decoration: none; color: var(--ink);
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; min-height: 64px; }
+  a.card:active { transform: scale(.99); }
+  a.card.main { border-color: var(--mark); box-shadow: 0 0 0 1px var(--mark) inset; }
+  .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-bg); }
+  .ico svg { width: 24px; height: 24px; fill: none; stroke: var(--mark); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card b { display: block; font-size: 1.02rem; }
+  .card small { display: block; color: var(--mut); font-size: .82rem; margin-top: 2px; line-height: 1.35; }
+  .card .go { color: var(--mut); font-size: 1.3rem; }
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .kpi small { color: var(--mut); display: block; font-size: .74rem; }
+  .kpi strong { display: block; font-size: 1.3rem; margin-top: 2px; letter-spacing: -.02em; }
+  .kpi em { display: block; font-style: normal; color: var(--mut); font-size: .74rem; margin-top: 2px; }
+  .pos { color: var(--good); } .neg { color: var(--bad); }
+  .note { color: var(--mut); font-size: .8rem; margin: 18px 2px 0; line-height: 1.45; }
+</style>
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
-<a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
-<div class="shell">
-  <div class="rail">
-    <a class="brand" href="#overview">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M6 17l5-5 4 3 7-8m-5 0h5v5M6 22h16"/></svg></span>
-      <span>Goal<span class="brand-accent">-ROI</span></span>
-    </a>
-    <nav aria-label="Navegação principal">
-    <a href="#overview" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Visão geral</span></a>
-    <a href="#sinais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg><span>Sinais</span></a>
-    <a href="#resultados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 4 2 5-6"/></svg><span>Resultados</span></a>
-    <a href="#laboratorio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7 15h10"/></svg><span>Laboratório</span></a>
-    <a href="pinnacle.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11zM9 15l2 2 4-4"/></svg><span>Drops Pinnacle</span></a>
-    <a href="carteiras.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM3 7l2-3h14l2 3M16 13h2"/></svg><span>Carteiras</span></a>
-    <a href="veredito.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4"/></svg><span>Veredito</span></a>
-    <a href="#metodologia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16M3 4h5a4 4 0 0 1 4 2 4 4 0 0 1 4-2h5v15h-5a5 5 0 0 0-4 2 5 5 0 0 0-4-2H3z"/></svg><span>Metodologia</span></a>
-    </nav>
-  </div>
-  <div class="workspace">
-    <header class="topbar">
-      <span class="current-view" id="current-view">Visão geral</span>
-      <div class="top-actions">
-        <span class="fresh" id="fresh" role="status"><i aria-hidden="true"></i><span>A carregar…</span></span>
-        <button type="button" class="theme" id="theme" aria-label="Modo escuro" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1z"/></svg>
-        </button>
-      </div>
-    </header>
-    <main id="conteudo" tabindex="-1" aria-busy="true">
-      <div class="load-state" id="load-state" role="status" hidden>
-        <span id="load-message"></span>
-        <button type="button" class="more" id="retry">Tentar novamente</button>
-      </div>
-      <div id="collection-warning" class="collection-warning" role="status" hidden>
-        <strong>Dados desatualizados</strong>
-        <p>Última recolha: <time id="collection-time"></time> (Lisboa). Confirme as odds e a disponibilidade dos sinais.</p>
-      </div>
-<section id="overview" class="view" aria-labelledby="overview-title">
-  <div class="hero">
-    <div class="hero-copy">
-      <h1 id="overview-title" tabindex="-1">GOAL<span>-ROI</span></h1>
-      <p>Analisamos sinais de futebol, acompanhamos os resultados e medimos se existe vantagem real.</p>
-    </div>
-    <div class="pitch" aria-hidden="true"><i></i><b></b></div>
-  </div>
-  <dl class="metrics" aria-label="Indicadores do relatório">
-    <div class="metric"><dt>Apostas acompanhadas</dt><dd id="metric-tracked">—</dd></div>
-    <div class="metric"><dt>Apostas com resultado</dt><dd id="metric-settled">—</dd></div>
-    <div class="metric"><dt>ROI histórico</dt><dd id="metric-roi">—</dd><dd class="metric-note" id="metric-roi-note">À odd anunciada</dd></div>
-    <div class="metric"><dt>Validação científica</dt><dd id="metric-science" class="metric-state">—</dd><dd class="metric-note" id="metric-science-note">Certificação das táticas</dd></div>
-  </dl>
-  <div class="finding">
-    <span class="finding-mark" aria-hidden="true">i</span>
-    <p id="overview-conclusion">A carregar o relatório…</p>
-    <a href="#metodologia">Como avaliamos <span aria-hidden="true">→</span></a>
-  </div>
-  <div class="section-label"><h2>Ferramentas de análise</h2></div>
-  <div class="overview-links">
-    <a class="jump-card" href="#sinais"><span><strong>Sinais agora</strong><span id="overview-signals">A carregar…</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
-    <a class="jump-card" href="#resultados"><span><strong>Explorar resultados</strong><span>Saldo e simulador</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
-    <a class="jump-card" href="pinnacle.html#backtest"><span><strong>Backtest</strong><span>Testar quedas de odds com dados históricos</span></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
-  </div>
-</section>
-<section id="sinais" class="view" aria-labelledby="agendah" hidden>
-  <div class="view-head">
-    <h1 id="agendah" tabindex="-1">Sinais agora</h1>
-    <p>Agenda de sinais em acompanhamento. Horas de Lisboa.</p>
-  </div>
-  <div class="filterbar" aria-label="Filtros da agenda">
-    <fieldset class="phase-picker"><legend class="sr-only">Momento do jogo</legend>
-      <label><input type="radio" name="signal-phase" value="" checked><span>Todos</span></label>
-      <label><input type="radio" name="signal-phase" value="por começar"><span>Pré-jogo</span></label>
-      <label><input type="radio" name="signal-phase" value="a decorrer"><span>Ao vivo</span></label>
-    </fieldset>
-    <label>Origem <select id="signal-source"><option value="">Todas</option></select></label>
-    <label>Estado <select id="signal-status"><option value="">Todos</option></select></label>
-  </div>
-  <div class="agenda-meta"><p id="signal-count" role="status"></p><p id="agendafresh" class="note"></p></div>
-  <div id="agendalist" class="signal-list"></div>
-  <div id="agendacounts" class="facts"></div>
-  <details class="disclosure"><summary>Como ler a agenda</summary>
-    <div class="disclosure-body"><p class="note" id="agendanote">A agenda mostra sinais disponíveis no relatório.</p><p class="note">Favorável e misto descrevem indícios. Sinais contraditórios apontam para seleções diferentes no mesmo jogo e mercado.</p></div>
-  </details>
-</section>
-<section id="resultados" class="view" aria-labelledby="results-title" hidden>
-  <div class="view-head">
-    <h1 id="results-title" tabindex="-1">Resultados</h1>
-    <p>Histórico à odd anunciada, com uma unidade por aposta.</p>
-  </div>
-  <div class="result-feature">
-    <figure class="surface balance">
-      <figcaption><h2>Como evoluiu o saldo?</h2><div class="chart-total" id="balance-total">—</div><p class="note" id="balance-note"></p></figcaption>
-      <div id="chart"><div class="tip" id="tip" aria-hidden="true"></div></div>
-      <div class="chart-controls" id="chart-controls" hidden>
-        <label for="chart-position">Consultar aposta no gráfico</label><input id="chart-position" type="range" min="1" value="1" step="1" aria-describedby="chart-point">
-        <output id="chart-point" for="chart-position"></output>
-      </div>
-    </figure>
-    <figure class="surface">
-      <figcaption><h2>Como se repartem os resultados?</h2><p class="note">Apostas acompanhadas no histórico.</p></figcaption>
-      <div id="results-outcomes"></div>
-    </figure>
-  </div>
-  <div class="result-grid">
-    <figure class="surface">
-      <figcaption><h2>Como varia o ROI por origem?</h2><p class="note">Grupos do relatório, à odd anunciada. N indica apostas liquidadas.</p></figcaption>
-      <div id="results-groups"></div>
-    </figure>
-    <figure class="surface">
-      <figcaption><h2>Quanto pesa uma odd mais baixa?</h2><p class="note">A mesma amostra com três preços. As reduções são cenários históricos.</p></figcaption>
-      <div id="results-odds"></div>
-    </figure>
-  </div>
-  <div class="section-label"><h2>Risco e incerteza</h2></div>
-  <div class="duo" id="risk"></div>
-<details class="disclosure" id="simulador">
-  <summary>Simulador de banca</summary>
-  <div class="disclosure-body">
-<p class="note">Simulação histórica a preços anunciados, sem custos e sem prova de preço executável. A stake fica reservada até à liquidação comprovada. Uma correção do resultado só altera o saldo a partir do instante em que foi conhecida. Não demonstra rentabilidade.</p>
-<p class="note" id="sim-evidence"></p>
-<div class="panel">
-  <div class="sim">
-    <label>Banca inicial (€)<input type="number" id="simbank" value="1000" min="10" step="10"></label>
-    <label>Regra<select id="simmode"><option value="flat">Valor fixo por aposta</option><option value="pct">Percentagem da banca</option></select></label>
-    <label><span id="simvallabel">Valor por aposta (€)</span><input type="number" id="simval" value="10" min="0.1" step="0.1"></label>
-    <label>Odd simulada<select id="simcut"><option value="0">A anunciada</option><option value="0.02">2 % abaixo</option><option value="0.05">5 % abaixo</option></select></label>
-  </div>
-  <fieldset class="sim-group"><legend>Tipos de sinal a incluir</legend><div class="simtypes" id="simtypes" role="group" aria-label="Tipos de sinal a incluir"></div></fieldset>
-  <dl class="simout" id="simout"></dl>
-  <p class="note" id="sim-exposure"></p>
-  <div id="simchart"></div>
+<header class="head">
+  <h1>Goal<span>-ROI</span></h1>
+  <p>Quedas de odds da Pinnacle: alertas no Telegram, testes e veredito.</p>
+  <div class="status" id="status">A carregar…</div>
+</header>
+
+<h2>Hoje</h2>
+<div class="kpis" id="kpis">
+  <div class="kpi"><small>Alertas de hoje</small><strong>—</strong></div>
+  <div class="kpi"><small>Regra pré-registada</small><strong>—</strong></div>
 </div>
-  </div>
-</details>
-<details class="disclosure" id="dados-resultados">
-  <summary>Ver dados completos</summary>
-  <div class="disclosure-body">
 
-<h3>Resultados por grupo</h3>
-<p class="note">O limiar histórico por grupo é de <span id="minset">300</span> apostas liquidadas. As colunas “odd −2 %” e “odd −5 %” mostram o que sobra com odds inferiores à anunciada.</p>
-<div class="panel wrap" tabindex="0" role="region" aria-labelledby="table-groups"><table><caption class="sr-only" id="table-groups">Resultados por grupo</caption><thead><tr><th scope="col">Grupo</th><th scope="col">Liquidadas</th><th scope="col">Ganhas</th><th scope="col">Odd média</th><th scope="col">Saldo</th><th scope="col">ROI</th><th scope="col">Entre</th><th scope="col">Odd −2 %</th><th scope="col">Odd −5 %</th></tr></thead><tbody id="groups"></tbody></table></div>
-<h3>Dia a dia</h3>
-<div class="panel wrap" tabindex="0" role="region" aria-labelledby="table-daily"><table><caption class="sr-only" id="table-daily">Resultados por dia</caption><thead><tr><th scope="col">Dia</th><th scope="col">Apostas</th><th scope="col">Com resultado</th><th scope="col">Ganhas</th><th scope="col">Saldo do dia</th></tr></thead><tbody id="daily"></tbody></table></div>
-<h3>Últimas apostas</h3>
-<p class="note">Clica numa aposta para ver todos os sinais desse jogo por ordem, com os golos.</p>
-<div class="panel">
-  <div class="filters" id="filters" role="group" aria-label="Filtrar apostas"></div>
-  <div id="recent"></div>
+<h2>Ferramentas</h2>
+<div class="cards" role="navigation" aria-label="Ferramentas">
+  <a class="card main" href="pinnacle.html#quedas">
+    <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 6l6 6 4-4 8 8M15 16h6v-6"/></svg></span>
+    <span><b>Quedas múltiplas</b><small>Alertas do Telegram, liquidados; regra pré-registada e laboratório de múltiplas</small></span><span class="go">›</span></a>
+  <a class="card" href="pinnacle.html#pensador">
+    <span class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span>
+    <span><b>Pensador</b><small>Padrões de acerto nos movimentos de odds</small></span><span class="go">›</span></a>
+  <a class="card" href="pinnacle.html#backtest">
+    <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"/></svg></span>
+    <span><b>Backtest</b><small>Histórico completo à odd de 6 h antes do jogo</small></span><span class="go">›</span></a>
+  <a class="card" href="pinnacle.html#equipas">
+    <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10z"/></svg></span>
+    <span><b>Golos por equipa</b><small>Quedas nos golos de cada equipa e o que costuma acontecer</small></span><span class="go">›</span></a>
+  <a class="card" href="veredito.html">
+    <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4"/></svg></span>
+    <span><b>Veredito</b><small>Teste estatístico das estratégias (CLV, PBO)</small></span><span class="go">›</span></a>
+  <a class="card" href="pinnacle.html#estado">
+    <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+    <span><b>Estado e liquidação</b><small>Recolhas, quotas e jogos por liquidar</small></span><span class="go">›</span></a>
 </div>
-  </div>
-</details>
-</section>
-<section id="laboratorio" class="view" aria-labelledby="lab-title" hidden>
-  <div class="view-head">
-    <h1 id="lab-title" tabindex="-1">Laboratório</h1>
-    <p>Hipóteses em teste, evolução da evidência e propostas do modelo de linguagem.</p>
-  </div>
-  <div class="lab-summary surface">
-    <h2>Estado das hipóteses</h2>
-    <div id="braincounts" class="lab-counts"></div>
-    <p class="note" id="lab-overlap"></p>
-  </div>
-  <div class="lab-overview">
-    <div class="surface"><h2>Avaliação ao longo do tempo</h2><div id="lab-study"></div><a href="#estudo-chronologico">Ver estudo <span aria-hidden="true">→</span></a></div>
-    <div class="surface"><h2>Propostas do modelo de linguagem</h2><div id="lab-llm"></div><a href="#prospetivo">Ver acompanhamento <span aria-hidden="true">→</span></a></div>
-  </div>
-<details class="disclosure" id="estrategias">
-  <summary>Quadro de estratégias</summary>
-  <div class="disclosure-body">
-<div class="board">
-  <p id="strategy-verdict"></p>
-  <p class="note" id="strategy-note"></p>
-  <ul id="strategy-counts"></ul>
-  <h3>Lista curta congelada (só jogos futuros)</h3><ul id="strategy-shortlist"></ul>
-  <h3 class="gap">Evidência insuficiente — as que merecem continuar em observação</h3><ul id="strategy-insufficient"></ul>
-  <h3 class="gap">Motivos de rejeição ou bloqueio mais frequentes</h3><ul id="strategy-reasons"></ul>
-</div>
-  </div>
-</details>
-<details class="disclosure" id="taticas">
-  <summary>Ranking de táticas</summary>
-  <div class="disclosure-body">
-<div class="board">
 
-  <p class="note" id="boardnote"></p>
-  <div class="boardgrid">
-    <div><h3>Melhores táticas até agora</h3><ol id="best"></ol></div>
-    <div><h3>Em aberto neste momento</h3><div id="boardopen"></div><h3 class="gap">A evitar</h3><ul id="avoid"></ul></div>
-  </div>
-  <p class="note" id="boardllm"></p>
-</div>
-  </div>
-</details>
-<details class="disclosure" id="hipoteses">
-  <summary>Hipóteses em teste</summary>
-  <div class="disclosure-body">
-<p class="note" id="brainnote"></p>
-<p class="note">Clica no título de uma coluna para ordenar; clica outra vez para inverter.</p>
+<p class="note">Nada disto está validado: são medições. As tácticas que davam prejuízo claro (regras R1–RC, Over provável,
+  carteiras Polymarket e os sinais do bot) foram retiradas a 20/12/2026.</p>
 
-<div class="panel wrap" tabindex="0" role="region" aria-labelledby="table-hyps"><table><caption class="sr-only" id="table-hyps">Hipóteses em teste</caption><thead><tr><th scope="col">Sinal</th><th scope="col" style="text-align:left">Hipótese</th><th scope="col">Jogos</th><th scope="col">Acerto</th><th scope="col">Precisa</th><th scope="col">Prob. acima do mínimo</th><th scope="col">Vantagem em pontos (intervalo de 90 %)</th><th scope="col">ROI</th><th scope="col">Estado</th></tr></thead><tbody id="hyps"></tbody></table><button type="button" class="more" id="hypsmore" hidden></button></div>
-  </div>
-</details>
-<details class="disclosure" id="estudo-chronologico">
-  <summary>Estudo cronológico (walk-forward)</summary>
-  <div class="disclosure-body">
-<p class="note" id="wfnote"></p>
-<div class="panel wrap" tabindex="0" role="region" aria-labelledby="table-wf"><table><caption class="sr-only" id="table-wf">Estudo cronológico</caption><thead><tr><th scope="col" style="text-align:left">Sinais com odd</th><th scope="col">Apostas</th><th scope="col">Com resultado</th><th scope="col">Ganhas</th><th scope="col">Saldo</th><th scope="col">ROI</th><th scope="col">ROI com odd −2 %</th></tr></thead><tbody id="wf"></tbody></table></div>
-  </div>
-</details>
-<details class="disclosure" id="propostas">
-  <summary>Propostas da LLM</summary>
-  <div class="disclosure-body">
-<p class="note" id="llmnote"></p>
-<div class="panel wrap" tabindex="0" role="region" aria-labelledby="table-llm"><table><caption class="sr-only" id="table-llm">Propostas da LLM</caption><thead><tr><th scope="col">Sinal</th><th scope="col" style="text-align:left">Hipótese e motivo</th><th scope="col">Proposta em</th><th scope="col">Resultados desde então</th><th scope="col">Acerto</th><th scope="col">Estado</th></tr></thead><tbody id="llm"></tbody></table></div>
-  </div>
-</details>
-<details class="disclosure" id="prospetivo">
-  <summary>Acompanhamento prospetivo da LLM</summary>
-  <div class="disclosure-body">
-    <p class="note" id="prospective-note"></p>
-    <div class="panel wrap" tabindex="0" role="region" aria-labelledby="table-prospective">
-      <table>
-        <caption id="table-prospective" class="sr-only">Acompanhamento prospetivo das propostas da LLM</caption>
-        <thead><tr><th scope="col">Hipótese</th><th scope="col">Jogos independentes</th><th scope="col">Resultados confirmados</th><th scope="col">Perdas imputadas</th><th scope="col">Pendentes</th><th scope="col">ROI à odd anunciada</th><th scope="col">ROI com odd −2%</th></tr></thead>
-        <tbody id="prospective"></tbody>
-      </table>
-    </div>
-  </div>
-</details>
-<details class="disclosure" id="notas">
-  <summary>Notas do investigador</summary>
-  <div class="disclosure-body">
-<p class="note">Observações escritas pelo modelo de linguagem sobre uma hipótese concreta. O texto é opinião do modelo; os números ao lado vêm dos dados.</p>
-<div class="panel" id="notes"></div>
-  </div>
-</details>
-<details class="disclosure" id="entradas">
-  <summary>Entradas Betfair e reforços</summary>
-  <div class="disclosure-body">
-<p class="note">Sinais Betfair. Cada linha simula entrar só quando o sinal chega a esse reforço, à odd desse momento.</p>
-<div class="panel wrap" tabindex="0" role="region" aria-labelledby="table-entry"><table><caption class="sr-only" id="table-entry">Entradas e reforços</caption><thead><tr><th scope="col">Momento</th><th scope="col" style="text-align:left">Entrada</th><th scope="col">Resultados</th><th scope="col">Acerto</th><th scope="col">Precisa</th><th scope="col">Prob. acima do mínimo</th><th scope="col">ROI</th></tr></thead><tbody id="entry"></tbody></table></div>
-  </div>
-</details>
-<details class="disclosure" id="sinais-hipoteses">
-  <summary>Sinais que encaixam nas hipóteses</summary>
-  <div class="disclosure-body">
-<p class="note">Sinais ainda apostáveis (ao vivo: até 30 minutos depois do sinal; antes do jogo: até ao início) que encaixam numa hipótese promissora, forte ou confirmada. São indícios para observar, não recomendações.</p>
-<div class="panel" id="watch"></div>
-  </div>
-</details>
-<details class="disclosure" id="exploracao">
-  <summary>Leitura exploratória dos dados</summary>
-  <div class="disclosure-body">
-<p class="note">Inclui sinais inelegíveis. Estas observações não alimentam o veredito principal nem os avisos de comportamento.</p>
-<ul class="says" id="says"></ul>
-
-<h3>Acerto por tipo — estatísticas exploratórias</h3>
-<p class="note">Inclui sinais inelegíveis e sinais sem odd. Não constitui conclusão operacional.</p>
-<p class="note">Para dar lucro, um sinal tem de acertar mais vezes do que a odd exige. O ponto mostra a taxa de acerto medida; a faixa mostra onde o valor real pode estar; o traço vertical é o mínimo necessário.</p>
-<div class="legend"><span><i class="k-dot"></i>taxa de acerto medida</span><span><i class="k-band"></i>margem de incerteza (95 %)</span><span><i class="k-tick"></i>mínimo para não perder dinheiro</span></div>
-<div class="sig" id="signals"></div>
-  </div>
-</details>
-<details class="disclosure" id="faixas-odd">
-  <summary>Movimento e faixas de odd</summary>
-  <div class="disclosure-body">
-<h3>Movimento da odd — exploratório</h3>
-<p class="note">Quando o bot reforça um sinal Betfair, traz a odd mais recente. Se a odd desce depois do primeiro sinal, o mercado concordou com ele. É um indicador mais rápido do que esperar pelos resultados.</p>
-<div class="duo" id="move"></div>
-
-<h3>Acerto por faixa de odd — exploratório</h3>
-<p class="note">Todos os sinais com odd, agrupados por faixa. O traço é a taxa que a própria odd exige; o ponto é o que aconteceu.</p>
-<div class="sig" id="calib"></div>
-  </div>
-</details>
-<details class="disclosure" id="comportamento">
-  <summary>Confiança do bot e mudanças de comportamento</summary>
-  <div class="disclosure-body">
-<h3>Confiança indicada pelo bot — exploratório</h3>
-<p class="note">Nos sinais de jogo aberto o bot indica uma percentagem “Over”. Aqui compara-se essa percentagem com o que aconteceu. <span id="nextgoal"></span></p>
-<div class="panel wrap" tabindex="0" role="region" aria-labelledby="table-conf"><table><caption class="sr-only" id="table-conf">Confiança do bot</caption><thead><tr><th scope="col">Confiança indicada</th><th scope="col">Resultados</th><th scope="col">Média indicada</th><th scope="col">Acerto real</th><th scope="col">A odd exige</th></tr></thead><tbody id="conf"></tbody></table></div>
-
-<h3>Mudanças de comportamento — exploratório</h3>
-<p class="note">Compara os últimos 40 resultados de cada tipo com os anteriores. Inclui sinais inelegíveis; esta tabela não gera alertas operacionais.</p>
-<div class="panel wrap" tabindex="0" role="region" aria-labelledby="table-regime"><table><caption class="sr-only" id="table-regime">Mudanças de comportamento</caption><thead><tr><th scope="col">Sinal</th><th scope="col">Resultados</th><th scope="col">Acerto antes</th><th scope="col">Acerto recente</th><th scope="col">ROI antes</th><th scope="col">ROI recente</th><th scope="col">Estado</th></tr></thead><tbody id="regime"></tbody></table></div>
-  </div>
-</details>
-<details class="disclosure" id="segmentos">
-  <summary>Segmentos e perguntas em teste</summary>
-  <div class="disclosure-body">
-<p class="note" id="segnote"></p>
-<div class="panel wrap" tabindex="0" role="region" aria-labelledby="table-segs"><table><caption class="sr-only" id="table-segs">Segmentos</caption><thead><tr><th scope="col">Sinal</th><th scope="col">Corte</th><th scope="col">Resultados</th><th scope="col">Acerto</th><th scope="col">Precisa</th><th scope="col">Prob. acima do mínimo</th><th scope="col">ROI</th></tr></thead><tbody id="segs"></tbody></table></div><h3>Perguntas em teste (exploratório)</h3>
-<p class="note">Cortes escritos antes de haver dados. Servem para escolher o que testar a seguir; não contam como conclusão.</p>
-<div class="wrap" tabindex="0" role="region" aria-labelledby="table-questions"><table><caption class="sr-only" id="table-questions">Perguntas em teste</caption><thead><tr><th scope="col">Pergunta</th><th scope="col">Liquidadas</th><th scope="col">Ganhas</th><th scope="col">Odd média</th><th scope="col">ROI</th><th scope="col">Entre</th></tr></thead><tbody id="questions"></tbody></table></div>
-  </div>
-</details>
-</section>
-<section id="metodologia" class="view" aria-labelledby="method-title" hidden>
-  <div class="view-head">
-    <h1 id="method-title" tabindex="-1">Metodologia e transparência</h1>
-    <p>Da origem do sinal ao resultado e à validação científica.</p>
-  </div>
-  <div class="method-grid">
-    <article class="surface"><h2>De onde vêm os sinais?</h2><p>O sistema acompanha avisos de futebol, como volume na Betfair ou Polymarket, apostas de valor elevado na Stake e sinais de jogo aberto.</p></article>
-    <article class="surface"><h2>Como sabemos o resultado?</h2><p>O sistema guarda o aviso e a sua hora. Cruza o resultado de fontes como Highlightly e BSD com o mercado e a seleção. Apostas podem ser ganhas, perdidas, devolvidas ou ficar por liquidar.</p></article>
-    <article class="surface"><h2>Como calculamos o ROI?</h2><p>Dividimos o saldo líquido pelo total apostado nas apostas liquidadas. O histórico usa uma unidade por aposta e a primeira odd anunciada. A odd disponível pode ser menor.</p></article>
-    <article class="surface"><h2>O que significa a amostra?</h2><p>Uma amostra pequena varia mais com o acaso. Várias hipóteses podem usar os mesmos jogos. O laboratório identifica essa sobreposição.</p></article>
-    <article class="surface"><h2>Histórico e validação prospetiva</h2><p>O histórico descreve o que aconteceu. Os testes prospetivos avaliam decisões registadas antes dos resultados. A certificação segue um protocolo próprio.</p><p id="method-cert" class="note"></p><p><a href="#hipoteses">Ver critérios de certificação</a></p></article>
-    <article class="surface"><h2>Quais são as limitações?</h2><p>Há jogos sem resultado verificável, sinais lidos tarde e mercados que o resultado final não resolve. Odds anunciadas e execução real podem divergir.</p></article>
-  </div>
-  <div class="export surface"><div><h2>Dados para auditoria</h2><p class="note">Apostas em CSV e relatório original em JSON.</p></div><div><a class="button" href="bets.csv" download>Descarregar CSV</a><a class="button" href="report.json">Abrir JSON</a></div></div>
-<details class="disclosure" id="evidencia-operacional">
-  <summary>Evidência operacional elegível</summary>
-  <div class="disclosure-body">
-<p id="answer" class="note"></p><p id="answer2" class="note"></p><div class="facts" id="facts"></div>
-  </div>
-</details>
-<details class="disclosure" id="qualidade">
-  <summary>Controlo de qualidade dos dados</summary>
-  <div class="disclosure-body">
-<dl class="qc" id="qc"></dl><div id="names"></div>
-  </div>
-</details>
-<details class="disclosure" id="por-liquidar">
-  <summary>Jogos por liquidar</summary>
-  <div class="disclosure-body">
-<p class="note" id="unsnote"></p>
-<div class="panel wrap" tabindex="0" role="region" aria-labelledby="table-uns"><table><caption class="sr-only" id="table-uns">Jogos por liquidar</caption><thead><tr><th scope="col" style="text-align:left">Jogo</th><th scope="col" style="text-align:left">Competição</th><th scope="col">Sinal</th><th scope="col" style="text-align:left">Motivo</th><th scope="col">Resultado</th></tr></thead><tbody id="uns"></tbody></table></div>
-  </div>
-</details>
-</section>
-    </main>
-    <footer>Medição independente.</footer>
-  </div>
-</div>
-<noscript>Ative o JavaScript para consultar os resultados. <a href="bets.csv">Descarregar apostas em CSV</a></noscript>
+<script>
+(function () {
+  'use strict';
+  var LIVE = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/pinnapi-dados/pinnapi.json';
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
+  var pct = function (x) { return x == null ? '—' : Math.round(x * 100) + ' %'; };
+  var num = function (x) { return Number(x).toFixed(2).replace('.', ','); };
+  var day = function (d) { return d.toLocaleDateString('pt-PT', {timeZone: 'Europe/Lisbon'}); };
+  var when = function (iso) { var d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleString('pt-PT', {timeZone: 'Europe/Lisbon', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}); };
+  function kpi(t, v, sub) { return '<div class="kpi"><small>' + esc(t) + '</small><strong>' + v + '</strong>' + (sub ? '<em>' + esc(sub) + '</em>' : '') + '</div>'; }
+  fetch(LIVE + '?t=' + Date.now(), {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (L) {
+    document.getElementById('status').innerHTML = 'Última recolha: <b>' + when(L.generated_at_utc) + '</b>';
+    var Q = L.quedas_multiplas || {}, rows = Q.rows || [], P = Q.prereg || {};
+    var today = day(new Date());
+    var todayRows = rows.filter(function (r) { return day(new Date(r.kickoff)) === today; });
+    var games = {};
+    todayRows.forEach(function (r) { games[r.eid] = r; });
+    var nGames = Object.keys(games).length;
+    var future = todayRows.filter(function (r) { return Date.parse(r.kickoff) > Date.now(); });
+    var legs = (P.legs_list || []).filter(function (x) { return x.r != null && x.r !== 0; });
+    var hit = legs.filter(function (x) { return x.r > 0; }).length;
+    var multis = (P.multiples || []).filter(function (m) { return m.pl != null; });
+    var won = multis.filter(function (m) { return m.state === 'ganha'; }).length;
+    var pl = multis.reduce(function (s, m) { return s + m.pl; }, 0);
+    document.getElementById('kpis').innerHTML =
+      kpi('Alertas de hoje', String(nGames), future.length + ' grupos ainda por começar') +
+      kpi('Regra pré-registada', multis.length ? won + ' / ' + multis.length : '—', multis.length ? 'quádruplas ganhas' : 'à espera da 1.ª quádrupla') +
+      kpi('Acerto por perna', legs.length ? pct(hit / legs.length) : '—', legs.length + ' pernas liquidadas') +
+      kpi('Lucro da regra', multis.length ? '<span class="' + (pl > 0 ? 'pos' : pl < 0 ? 'neg' : '') + '">' + (pl > 0 ? '+' : '') + num(pl) + ' u</span>' : '—', 'desde ' + (P.since ? when(P.since) : '—'));
+  }).catch(function () {
+    document.getElementById('status').textContent = 'A recolha ao vivo ainda não publicou dados.';
+  });
+})();
+</script>
 </body>
 </html>
