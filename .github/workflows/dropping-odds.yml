@@ -46,8 +46,6 @@ jobs:
           GOAL_ROI_DROPPING_ODDS_MAX_AGE_MIN: ${{ vars.GOAL_ROI_DROPPING_ODDS_MAX_AGE_MIN }}
           GOAL_ROI_DROPPING_ODDS_ON_SINCE: ${{ vars.GOAL_ROI_DROPPING_ODDS_ON_SINCE }}
           GOAL_ROI_DROPPING_ODDS_ON_UNTIL: ${{ vars.GOAL_ROI_DROPPING_ODDS_ON_UNTIL }}
-          TG_BOT_TOKEN: ${{ vars.GOAL_ROI_DROPPING_ODDS == 'on' && secrets.TG_BOT_TOKEN || '' }}
-          TG_CHAT_ID: ${{ vars.GOAL_ROI_DROPPING_ODDS == 'on' && secrets.TG_CHAT_ID || '' }}
           ANCHOR_CHECKPOINT: ${{ github.event_name == 'workflow_dispatch' && inputs.anchor_checkpoint || '' }}
           COLLECTOR_RUN_ID: ${{ github.event.workflow_run.id || '' }}
           INITIALIZE: ${{ github.event_name == 'workflow_dispatch' && inputs.initialize }}
