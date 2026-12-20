@@ -3,13 +3,13 @@
   "name": "goal-roi/report",
   "version": 2
  },
- "generated_at_utc": "2026-12-20T08:45:54.640315+00:00",
- "messages": 18656,
+ "generated_at_utc": "2026-12-20T08:50:35.422285+00:00",
+ "messages": 18657,
  "types": {
   "SERVICE": 11,
   "GOAL_BREWING": 182,
   "BETFAIR": 5236,
-  "STAKE_LOAD": 3309,
+  "STAKE_LOAD": 3310,
   "OPEN_GAME": 1144,
   "TOTALS_FORM": 422,
   "WEAKENED_LINEUP": 77,
@@ -37,10 +37,10 @@
  "excluded_burst": 20,
  "excluded_low_odds": 2,
  "audit": {
-  "versions": 25905,
+  "versions": 25906,
   "edits_changing_signal": 9,
   "bot_mark_disagreements": 0,
-  "last_collected_at_utc": "2026-12-20T08:31:29.772628+00:00",
+  "last_collected_at_utc": "2026-12-20T08:50:35.144292+00:00",
   "impossible_ft_observations": 13,
   "hl_results": 721,
   "hl_vs_bot_disagreements": 5,
@@ -54,7 +54,7 @@
   "goal_minutes_inconsistent": 18,
   "manual_results": 0,
   "manual_vs_other_disagreements": 0,
-  "collector_last_run_utc": "2026-12-20T08:45:43.126975+00:00",
+  "collector_last_run_utc": "2026-12-20T08:50:35.144292+00:00",
   "name_review": [
    {
     "bot": [
@@ -488,13 +488,13 @@
   "deleted_by_bot": 0,
   "ended_after_90": 22,
   "hl_vs_bsd_disagreements": 0,
-  "stake_original_seen": 2540,
+  "stake_original_seen": 2541,
   "stake_no_score_after_kickoff": 415,
   "stake_sent_45_after_kickoff": 827,
   "goal_lists": 3670,
   "goal_lists_consistent": 1382
  },
- "unique_bets": 6262,
+ "unique_bets": 6263,
  "settled_bets": 4782,
  "unsettled_market": 1126,
  "first_signal_utc": "2026-11-11T13:26:30+00:00",
@@ -2824,7 +2824,7 @@
    "note": "ok"
   },
   "STAKE_LOAD/pre": {
-   "bets": 1494,
+   "bets": 1495,
    "settled": 894,
    "matches": 447,
    "wins": 429,
@@ -3960,7 +3960,7 @@
    "prob_above_cut": 0.1768
   },
   "STAKE_LOAD": {
-   "signals": 2627,
+   "signals": 2628,
    "with_result": 1462,
    "hits": 698,
    "misses": 722,
@@ -4556,7 +4556,7 @@
    },
    {
     "n": 604,
-    "signals": 1015,
+    "signals": 1016,
     "hits": 322,
     "misses": 282,
     "hit_rate": 0.5333,
@@ -5504,7 +5504,7 @@
    },
    {
     "n": 1228,
-    "signals": 1753,
+    "signals": 1754,
     "hits": 539,
     "misses": 689,
     "hit_rate": 0.4379,
@@ -5584,8 +5584,8 @@
   "evidence_scope": "eligible_bets_only",
   "status_rules": "chronological_eprocess_v3",
   "eligibility": {
-   "total": 7213,
-   "eligible": 6244,
+   "total": 7214,
+   "eligible": 6245,
    "excluded": 969,
    "reasons": {
     "no_valid_odds": 742,
@@ -5601,7 +5601,7 @@
   "exploratory": {
    "scope": "all_signals_not_for_recommendations",
    "counts": {
-    "em observação": 24094,
+    "em observação": 24103,
     "abandonada": 1861,
     "promissora": 271
    },
@@ -6658,11 +6658,11 @@
     }
    ]
   },
-  "hypotheses": 26226,
+  "hypotheses": 26235,
   "tested": 9500,
   "corrected_bar": null,
   "counts": {
-   "em observação": 24046,
+   "em observação": 24055,
    "abandonada": 2060,
    "promissora": 120
   },
@@ -11886,6 +11886,140 @@
      "bad_total": 144
     },
     {
+     "match_id": "celta-vigo-vs-atletico-de-madrid-20261220",
+     "match": "Celta Vigo — Atletico de Madrid",
+     "league": "Spanish La Liga Primera",
+     "family": "Stake",
+     "type": "STAKE_LOAD",
+     "phase": "pre",
+     "when": "por começar",
+     "kickoff_utc": "2026-12-20T15:15+00:00",
+     "date_utc": "2026-12-20T08:50:05+00:00",
+     "minute": null,
+     "score_at_signal": null,
+     "market": "1x2",
+     "selection": "Atletico Madrid",
+     "odds": 2.0,
+     "odds_last": 2.0,
+     "max_mult": 1,
+     "share": null,
+     "share_last": null,
+     "verdict": "evitar",
+     "conflict": false,
+     "validated": false,
+     "odds_band": "odd 2,00 a 3,00",
+     "odds_band_n": 368,
+     "good": [],
+     "good_total": 0,
+     "bad": [
+      {
+       "id": "Stake | Competição = liga & Dia = fim de semana & Mercado = outros mercados",
+       "conditions": [
+        [
+         "Competição",
+         "liga"
+        ],
+        [
+         "Dia",
+         "fim de semana"
+        ],
+        [
+         "Mercado",
+         "outros mercados"
+        ]
+       ],
+       "n": 438,
+       "games": 226,
+       "hits": 187,
+       "break_even": 0.4988,
+       "prob_above": 0.0007,
+       "roi": -0.1837,
+       "economics": {
+        "admitted": 267,
+        "results_confirmed": 131,
+        "wins": 60,
+        "losses": 69,
+        "voids": 2,
+        "imputed_losses": 116,
+        "pending": 17,
+        "quarantined": 3,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 112,
+         "pre": 155
+        },
+        "decision_days": 9,
+        "largest_day_share": 0.1741,
+        "se_day_clustered_odds_minus_2pct": 0.0368,
+        "mean_advertised_odds": 2.2305,
+        "resolved_stake_units": 247,
+        "profit_advertised": -127.06,
+        "profit_odds_minus_2pct": -129.4188,
+        "roi_advertised": -0.5144,
+        "roi_odds_minus_2pct": -0.524,
+        "confirmed_hit_rate": 0.4651,
+        "expected_profit": null
+       },
+       "edge": -0.103,
+       "status": "abandonada",
+       "source": "gerador"
+      },
+      {
+       "id": "Stake | Dia = fim de semana & Mercado = outros mercados",
+       "conditions": [
+        [
+         "Dia",
+         "fim de semana"
+        ],
+        [
+         "Mercado",
+         "outros mercados"
+        ]
+       ],
+       "n": 480,
+       "games": 245,
+       "hits": 210,
+       "break_even": 0.4994,
+       "prob_above": 0.0008,
+       "roi": -0.1889,
+       "economics": {
+        "admitted": 300,
+        "results_confirmed": 147,
+        "wins": 68,
+        "losses": 77,
+        "voids": 2,
+        "imputed_losses": 132,
+        "pending": 18,
+        "quarantined": 3,
+        "scope": "prospective_exploratory",
+        "status": "nonpositive_exploratory",
+        "stake_per_game": 1,
+        "phases": {
+         "live": 125,
+         "pre": 175
+        },
+        "decision_days": 10,
+        "largest_day_share": 0.1613,
+        "se_day_clustered_odds_minus_2pct": 0.0336,
+        "mean_advertised_odds": 2.211,
+        "resolved_stake_units": 279,
+        "profit_advertised": -144.92,
+        "profit_odds_minus_2pct": -147.5616,
+        "roi_advertised": -0.5194,
+        "roi_odds_minus_2pct": -0.5289,
+        "confirmed_hit_rate": 0.469,
+        "expected_profit": null
+       },
+       "edge": -0.0983,
+       "status": "abandonada",
+       "source": "gerador"
+      }
+     ],
+     "bad_total": 47
+    },
+    {
      "match_id": "thun-vs-sion-20261220",
      "match": "Thun — Sion",
      "league": "Swiss Super League",
@@ -12957,9 +13091,9 @@
     "misto": 14,
     "sem evidência": 0,
     "contraditório": 2,
-    "evitar": 15
+    "evitar": 16
    },
-   "generated_utc": "2026-12-20T08:45:54+00:00",
+   "generated_utc": "2026-12-20T08:50:35+00:00",
    "rules": {
     "min_results": 8,
     "good": 0.8,
@@ -12972,7 +13106,7 @@
   "track": {
    "by_source": {
     "gerador": {
-     "hypotheses": 26128,
+     "hypotheses": 26137,
      "with_prospective_evidence": 13096,
      "prospective_games": 792607
     },
@@ -33688,6 +33822,56 @@
   ],
   "llm_total": 98,
   "watch": [
+   {
+    "date_utc": "2026-12-20T08:50:05+00:00",
+    "match": "Celta Vigo — Atletico de Madrid",
+    "match_id": "celta-vigo-vs-atletico-de-madrid-20261220",
+    "type": "STAKE_LOAD",
+    "market": "1x2",
+    "canonical_match_id": "celta-vigo-vs-atletico-de-madrid-20261220",
+    "period": null,
+    "selection": "Atletico Madrid",
+    "odds": 2.0,
+    "kickoff_utc": "2026-12-20T15:15+00:00",
+    "phase": "pre",
+    "finished": false,
+    "reasons": [
+     {
+      "id": "Stake | Faixa de odd = odd 2,00 a 3,00 & Mercado = outros mercados & Momento do aviso = antes do início",
+      "status": "promissora",
+      "n": 84,
+      "games": 64,
+      "hit_rate": 0.5602,
+      "prob_above": 0.967,
+      "edge": 0.1072,
+      "edge_ci": [
+       0.0113,
+       0.2015
+      ],
+      "prob_above_cut": 0.9537,
+      "prudent_rate": 0.5544,
+      "break_even": 0.4439,
+      "certified": false
+     },
+     {
+      "id": "Stake | Competição = liga & Hora (UTC) = manhã",
+      "status": "promissora",
+      "n": 146,
+      "games": 105,
+      "hit_rate": 0.6119,
+      "prob_above": 0.9601,
+      "edge": 0.0809,
+      "edge_ci": [
+       0.0051,
+       0.1542
+      ],
+      "prob_above_cut": 0.9353,
+      "prudent_rate": 0.6256,
+      "break_even": 0.5433,
+      "certified": false
+     }
+    ]
+   },
    {
     "date_utc": "2026-12-20T08:25:49+00:00",
     "match": "Fiorentina — Bologna",
@@ -524374,13 +524558,13 @@
    },
    "criteria_sha256": "dedf0eb3dd1ce73dbb999bdd56f6d0108fa3f69fe39bb5156da662b4c84525e0",
    "counts": {
-    "em_observacao": 5379,
+    "em_observacao": 5380,
     "evidencia_insuficiente": 2862,
-    "rejeitada": 17974,
+    "rejeitada": 17982,
     "validada": 0
    },
    "reasons": {
-    "post_signal_condition": 7643,
+    "post_signal_condition": 7650,
     "mixed_pre_live": 6027,
     "negative_return": 4124,
     "not_known_at_decision": 3849,
@@ -524395,8 +524579,8 @@
     "below_decision_minimum": 1848,
     "not_significant_after_multiplicity": 1680,
     "concentrated_in_few_days": 1582,
-    "no_prospective_results": 1561,
-    "redundant_game_set": 1419,
+    "no_prospective_results": 1562,
+    "redundant_game_set": 1420,
     "experimental_profile": 44,
     "no_prospective_evidence_possible": 22,
     "avoid_hypothesis": 12
@@ -526690,10 +526874,10 @@
  },
  "simulation": {
   "basis": "one_advertised_unit_per_historical_bet",
-  "total_bets": 6262,
+  "total_bets": 6263,
   "settled_bets": 4782,
   "committed_games": 2618,
-  "bets_with_fixture": 6244,
+  "bets_with_fixture": 6245,
   "max_units_per_game": 35,
   "games_with_multiple_units": 946,
   "timed_settlements": 4774,
@@ -570534,6 +570718,13 @@
     "w": null,
     "o": 2.0,
     "t": "POLYMARKET"
+   },
+   {
+    "d": "2026-12-20T08:50:35.144292+00:00",
+    "z": null,
+    "w": null,
+    "o": 2.0,
+    "t": "STAKE_LOAD"
    }
   ]
  },
@@ -570657,7 +570848,7 @@
     "days_to_conclusion": 0
    },
    "STAKE_LOAD": {
-    "signals": 2534,
+    "signals": 2535,
     "with_result": 1407,
     "hits": 675,
     "misses": 693,
@@ -571197,7 +571388,7 @@
    "note": "ok"
   },
   "Q7 Todas as apostas (referência)": {
-   "bets": 6262,
+   "bets": 6263,
    "settled": 4782,
    "matches": 2252,
    "wins": 2279,
@@ -571232,7 +571423,7 @@
   }
  },
  "reference_decidable": {
-  "bets": 5155,
+  "bets": 5156,
   "settled": 4052,
   "matches": 2097,
   "wins": 1950,
@@ -571307,6 +571498,19 @@
   "status": "descriptive_only"
  },
  "recent_bets": [
+  {
+   "date_utc": "2026-12-20T08:50:05+00:00",
+   "match_id": "celta-vigo-vs-atletico-de-madrid-20261220",
+   "group": "STAKE_LOAD/pre",
+   "match": "Celta Vigo — Atletico de Madrid",
+   "selection": "Atletico Madrid",
+   "odds": 2.0,
+   "ft": null,
+   "w": null,
+   "settled_by": null,
+   "n_signals": 1,
+   "max_mult": 1
+  },
   {
    "date_utc": "2026-12-20T08:25:49+00:00",
    "match_id": "fiorentina-vs-bologna-20261220",
@@ -572194,22 +572398,6 @@
    "match": "Almeria — Valladolid",
    "selection": "Half Time UD Almería Total Goals: Over 0.5",
    "odds": 1.87,
-   "ft": [
-    1,
-    3
-   ],
-   "w": null,
-   "settled_by": null,
-   "n_signals": 1,
-   "max_mult": 1
-  },
-  {
-   "date_utc": "2026-12-19T20:07:23+00:00",
-   "match_id": "almeria-vs-valladolid-20261219",
-   "group": "STAKE_LOAD/pre",
-   "match": "Almeria — Valladolid",
-   "selection": "Half Time Next Team To Score: UD Almería",
-   "odds": 2.35,
    "ft": [
     1,
     3
@@ -573160,6 +573348,15 @@
      "share": 100.0,
      "market": "Polymarket",
      "total": 10000.0
+    },
+    {
+     "d": "2026-12-20T08:50:05+00:00",
+     "k": "STAKE_LOAD",
+     "phase": "pre",
+     "selection": "Atletico Madrid",
+     "odds": 2.0,
+     "market": "1x2",
+     "total": 53000.0
     }
    ],
    "goals": null,
@@ -581094,7 +581291,7 @@
    "day": "2026-12-19"
   },
   {
-   "bets": 20,
+   "bets": 21,
    "settled": 3,
    "wins": 1,
    "units": -1.25,
