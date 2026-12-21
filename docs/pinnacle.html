@@ -277,12 +277,13 @@
 
 <header class="head">
   <h1>Drops <span>Pinnacle</span></h1>
-  <p>Quedas de odds da Pinnacle: o alerta «Quedas múltiplas», o pensador e o backtest.</p>
+  <p>Quedas de odds da Pinnacle: o alerta «Overs altos», as quedas múltiplas, o pensador e o backtest.</p>
   <div class="status" id="status">A carregar…</div>
   <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M5 20 L55 45 L85 35 L130 80 L195 110"/><path d="M160 110 H195 V75"/></svg>
 </header>
 
 <nav class="tabsbar" id="tabs">
+  <a href="#overs" data-v="overs">Overs altos<span class="n" id="n-overs">·</span></a>
   <a href="#quedas" data-v="quedas">Quedas múltiplas<span class="n" id="n-quedas">·</span></a>
   <a href="#pensador" data-v="pensador">Pensador<span class="n" id="n-pensador">·</span></a>
   <a href="#backtest" data-v="backtest">Backtest</a>
@@ -484,11 +485,23 @@
 </div>
 
 <!-- QUEDAS MÚLTIPLAS -->
+<!-- ALERTA EM VIGOR (21/12/2026) -->
+<div class="view" id="v-overs" hidden>
+  <section>
+    <h2>Overs altos</h2>
+    <p class="sub">É o único alerta do Telegram. Sai quando caem 10 % ou mais pelo menos 3 linhas Over do mesmo jogo e a mais baixa é 2,75 ou superior. Só jogos do próprio dia, uma mensagem por jogo.
+      Nos jogos até 19/12 deu Over 2,5 em 68 % dos casos, tanto como a odd já indicava. Serve para escolher jogos, mas ainda não provou dar lucro.</p>
+    <div class="kpis" id="oa-kpis"></div>
+    <h2>Alertas</h2>
+    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Linhas a cair</th><th>Over 2,5</th><th>Resultado</th></tr></thead><tbody id="oa-rows"></tbody></table></div>
+  </section>
+</div>
+
 <div class="view" id="v-quedas" hidden>
   <section>
     <h2>Quedas múltiplas</h2>
-    <p class="sub" id="qm-intro">Cada alerta do Telegram «Quedas múltiplas» (≥ 2 mercados a cair ≥ 10 % no mesmo sentido, jogos do dia) é registado
-      com a odd da Pinnacle no momento do envio e liquidado pelo resultado. * = odd de fecho (alertas de 20/12, antes de se guardar a odd do envio).
+    <p class="sub" id="qm-intro">Cada jogo do dia com ≥ 2 mercados a cair ≥ 10 % no mesmo sentido é registado
+      com a odd da Pinnacle nesse momento. Desde 21/12 já não vai para o Telegram. Cada registo é guardado e liquidado pelo resultado. * = odd de fecho (alertas de 20/12, antes de se guardar a odd do envio).
       Nada disto está validado.</p>
     <h2>Regra pré-registada</h2>
     <p class="sub" id="qm-pre-desc"></p>
@@ -703,8 +716,8 @@
 
   // ---------------------------------------------------------------- separadores
   function show(v) {
-    var ok = ['quedas', 'pensador', 'backtest', 'equipas', 'jogos', 'liquidacao', 'estado'];
-    if (ok.indexOf(v) < 0) v = 'quedas';
+    var ok = ['overs', 'quedas', 'pensador', 'backtest', 'equipas', 'jogos', 'liquidacao', 'estado'];
+    if (ok.indexOf(v) < 0) v = 'overs';
     ok.forEach(function (k) { document.getElementById('v-' + k).hidden = k !== v; });
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-v') === v); });
     if (v === 'backtest') { var runFuture = function () { if (typeof window.btRefreshFuture12h === 'function') window.btRefreshFuture12h(false); }; if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function () { setTimeout(runFuture, 0); }, { once: true }); } else { setTimeout(runFuture, 0); } }
@@ -752,10 +765,27 @@
     }).join('') || '<tr><td colspan="6" class="empty">Ainda sem escolhas.</td></tr>';
     renderBrain(L.brain || {});
     renderHit((L.brain || {}).hit);
+    renderOA(L.overs_altos || {});
     renderQM(L.quedas_multiplas || {});
   }).catch(function () {
     statusParts.live = '<span>A recolha ao vivo ainda não publicou dados.</span>'; status();
   });
+
+  // ---------------------------------------------------------------- Overs altos (alerta em vigor)
+  function renderOA(O) {
+    var rows = O.rows || [], s = O.summary || {}, soon = rows.filter(function (r) { return !r.ft && Date.parse(r.kickoff) > Date.now(); });
+    document.getElementById('n-overs').textContent = soon.length;
+    document.getElementById('oa-kpis').innerHTML = kpi('Alertas enviados', rows.length, soon.length + ' por começar') +
+      kpi('Deu Over 2,5', pct(s.hit, 0), (s.hits || 0) + ' de ' + (s.settled || 0) + ' com resultado', s.hit) +
+      kpi('A Pinnacle dava', pct(s.fair, 0), s.priced ? 'nesses ' + s.priced + ' com odd, acertou ' + pct(s.hit_priced, 0) : 'ainda sem jogos com odd', s.fair) +
+      kpi('Rendimento a 1 unidade', '<span class="' + cls(s.roi) + '">' + spct(s.roi) + '</span>', 'Over 2,5 à odd do alerta');
+    document.getElementById('oa-rows').innerHTML = rows.slice(0, 150).map(function (r) {
+      return '<tr><td>' + when(r.kickoff) + '</td><td><b>' + esc(r.home) + '</b> – <b>' + esc(r.away) + '</b><br><span class="muted">' + esc(r.league) + '</span></td><td>' +
+        r.lines.map(line).join(' · ') + '</td><td>' + (r.odd ? num(r.odd) : '<span class="muted">sem odd</span>') + '</td><td>' +
+        (r.ft ? '<b class="' + (r.hit ? 'pos' : 'neg') + '">' + r.ft[0] + '-' + r.ft[1] + '</b> ' + (r.hit ? 'deu' : 'não deu') :
+          '<span class="muted">' + (Date.parse(r.kickoff) > Date.now() ? 'por começar' : 'por liquidar') + '</span>') + '</td></tr>';
+    }).join('') || '<tr><td colspan="5" class="empty">Ainda não saiu nenhum alerta com esta regra.</td></tr>';
+  }
 
   // ---------------------------------------------------------------- Quedas múltiplas
   var QM = null;
