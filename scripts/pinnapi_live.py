@@ -35,6 +35,7 @@ import results_sportscore as rss  # noqa: E402
 import team_totals as tt  # noqa: E402
 import alerta_over_provavel as over_prov  # noqa: E402
 import alerta_quedas_multiplas as quedas  # noqa: E402
+import alerta_overs_altos as overs_altos  # noqa: E402
 
 BASE = 'https://pinnapi.com'
 STATE_VERSION = 1
@@ -457,6 +458,7 @@ def public(state, now):
         'brain': br.public(state),
         'overs_eye': over_prov.public(state, now),
         'quedas_multiplas': quedas.public(state, now),
+        'overs_altos': overs_altos.public(state, now),
         'markets': {'closed_with_cards': sum(1 for g in ok.values() if g.get('mk')),
                     'keys_per_game': round(sum(len(g.get('mk') or {}) for g in ok.values()) / max(1, len(ok)), 1),
                     'ah_sign_check': mkt.check_ah_sign([g['mk'] for g in ok.values() if g.get('mk')])},
@@ -544,6 +546,7 @@ def settle_mark(state, mark, result):
             if p.get('telegram') == mark:
                 p['telegram'] = result
     quedas.settle_mark(state, mark, result)
+    overs_altos.settle_mark(state, mark, result)
     over = (state.get('over_provavel') or {}).get('sent') or {}
     for eid, x in list(over.items()):
         if x.get('status') == mark:
@@ -650,14 +653,15 @@ def main():
     else:
         enabled = bool(tg_token and tg_chat)
         send = lambda text: th.send(tg_token, tg_chat, text)  # noqa: E731
-    if enabled:
-        # 20/12/2026: o único alerta no Telegram é "Quedas múltiplas". O cérebro e o Over provável continuam a correr
-        # (página), mas já não enviam; a Condição A e o aviso de liquidação já tinham saído a 14/12.
+    # 21/12/2026: o único alerta no Telegram é "Overs altos". As quedas múltiplas continuam registadas para a página, sem
+    # mensagem; o cérebro, o Over provável, a Condição A e o aviso de liquidação já não enviavam.
+    alerts = [('quedas múltiplas', quedas, quedas.silent)] + ([('overs altos', overs_altos, send)] if enabled else [])
+    for name, module, how in alerts:
         try:
-            quedas.notify(state, now, send)
-        except Exception as e:                                 # um erro no Telegram nunca estraga a recolha
-            state['errors'].append({'at': pd.iso(now), 'error': ('quedas múltiplas: %s' % type(e).__name__)})
-        save()
+            module.notify(state, now, how)
+        except Exception as e:                                 # um erro num alerta nunca estraga a recolha
+            state['errors'].append({'at': pd.iso(now), 'error': '%s: %s' % (name, type(e).__name__)})
+    save()
     Path(a.out).write_text(json.dumps(public(state, now), ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(public(state, now)['counts']))
 

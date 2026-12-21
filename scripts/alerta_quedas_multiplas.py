@@ -1,6 +1,7 @@
-"""Alerta Telegram "Quedas múltiplas" — várias quedas no mesmo jogo, no mesmo sentido (pedido de 20/12/2026).
+"""Registo "Quedas múltiplas" — várias quedas no mesmo jogo, no mesmo sentido (pedido de 20/12/2026).
 
-Substitui todos os alertas anteriores (cérebro e Over provável deixaram de ir para o Telegram).
+Foi o alerta do Telegram a 20 e 21/12. Desde 21/12 só regista (send = `silent`), para a regra pré-registada e o
+laboratório de múltiplas continuarem a ser medidos; o alerta em vigor está em alerta_overs_altos.py.
 
 Grupos (cada um precisa de pelo menos MIN_MARKETS mercados a cair, cada queda >= DROP_MIN %):
   - Golos Over:  linhas Over dos totais (ex.: Over 2,5 e Over 3,25)
@@ -26,6 +27,7 @@ DROP_MIN = 10.0         # % por mercado (escolhido a 20/12: ~76 jogos num doming
 MIN_MARKETS = 2         # mercados a cair no mesmo sentido
 KEEP_DAYS = 30
 GROUPS = ('over', 'under', 'home', 'away')
+SILENT = 'registado'     # estado dos grupos registados sem mensagem
 
 # Apostas medidas em cada grupo (odd da Pinnacle no momento do alerta; linha de handicap = linha da casa).
 BETS = {
@@ -108,6 +110,11 @@ def message(ev, groups):
         if g in groups:
             rows.append('Queda: ' + ', '.join(label(k) for k, _ in groups[g]))
     return '\n'.join(rows)
+
+
+def silent(text):
+    """'send' sem Telegram: o grupo fica registado com a odd do momento."""
+    return SILENT
 
 
 def notify(state, now, send):
@@ -197,7 +204,7 @@ def rows(state):
         ft = _score(g)
         mk = g.get('mk') or {}
         for snd in rec.get('sends') or []:
-            if snd.get('status') != 'entregue':
+            if snd.get('status') not in ('entregue', SILENT):
                 continue
             lead = None
             ko, at = pd.utc(rec.get('kickoff')), pd.utc(snd.get('at'))

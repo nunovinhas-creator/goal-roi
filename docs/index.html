@@ -53,9 +53,12 @@
 
 <h2>Ferramentas</h2>
 <div class="cards" role="navigation" aria-label="Ferramentas">
-  <a class="card main" href="pinnacle.html#quedas">
+  <a class="card main" href="pinnacle.html#overs">
+    <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 18l6-6 4 4 8-8M15 8h6v6"/></svg></span>
+    <span><b>Overs altos</b><small>O alerta do Telegram e os resultados</small></span><span class="go">›</span></a>
+  <a class="card" href="pinnacle.html#quedas">
     <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 6l6 6 4-4 8 8M15 16h6v-6"/></svg></span>
-    <span><b>Quedas múltiplas</b><small>Alertas do Telegram, liquidados; regra pré-registada e laboratório de múltiplas</small></span><span class="go">›</span></a>
+    <span><b>Quedas múltiplas</b><small>Registo sem Telegram; regra pré-registada e laboratório de múltiplas</small></span><span class="go">›</span></a>
   <a class="card" href="pinnacle.html#pensador">
     <span class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span>
     <span><b>Pensador</b><small>Padrões de acerto nos movimentos de odds</small></span><span class="go">›</span></a>
@@ -88,9 +91,9 @@
   function kpi(t, v, sub) { return '<div class="kpi"><small>' + esc(t) + '</small><strong>' + v + '</strong>' + (sub ? '<em>' + esc(sub) + '</em>' : '') + '</div>'; }
   fetch(LIVE + '?t=' + Date.now(), {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (L) {
     document.getElementById('status').innerHTML = 'Última recolha: <b>' + when(L.generated_at_utc) + '</b>';
-    var Q = L.quedas_multiplas || {}, rows = Q.rows || [], P = Q.prereg || {};
+    var P = (L.quedas_multiplas || {}).prereg || {};
     var today = day(new Date());
-    var todayRows = rows.filter(function (r) { return day(new Date(r.kickoff)) === today; });
+    var todayRows = ((L.overs_altos || {}).rows || []).filter(function (r) { return day(new Date(r.kickoff)) === today; });
     var games = {};
     todayRows.forEach(function (r) { games[r.eid] = r; });
     var nGames = Object.keys(games).length;
@@ -101,7 +104,7 @@
     var won = multis.filter(function (m) { return m.state === 'ganha'; }).length;
     var pl = multis.reduce(function (s, m) { return s + m.pl; }, 0);
     document.getElementById('kpis').innerHTML =
-      kpi('Alertas de hoje', String(nGames), future.length + ' grupos ainda por começar') +
+      kpi('Alertas de hoje', String(nGames), future.length + ' por começar') +
       kpi('Regra pré-registada', multis.length ? won + ' / ' + multis.length : '—', multis.length ? 'quádruplas ganhas' : 'à espera da 1.ª quádrupla') +
       kpi('Acerto por perna', legs.length ? pct(hit / legs.length) : '—', legs.length + ' pernas liquidadas') +
       kpi('Lucro da regra', multis.length ? '<span class="' + (pl > 0 ? 'pos' : pl < 0 ? 'neg' : '') + '">' + (pl > 0 ? '+' : '') + num(pl) + ' u</span>' : '—', 'desde ' + (P.since ? when(P.since) : '—'));
