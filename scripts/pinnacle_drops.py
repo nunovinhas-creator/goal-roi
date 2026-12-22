@@ -116,7 +116,8 @@ class Client:
                 err = json.loads(e.read().decode('utf-8')).get('error') or {}
             except (ValueError, AttributeError):
                 err = {}
-            raise ApiError(e.code, err.get('code') or 'HTTP_%s' % e.code, err.get('message') or '', err.get('retryMs')) from None
+            raise ApiError(e.code, err.get('code') or 'HTTP_%s' % e.code, str(err.get('message') or '').replace(self.key, '***'),
+                           err.get('retryMs')) from None
         finally:
             if path not in ('historical-odds', 'account'):
                 usage = self.state.setdefault('usage', {})
@@ -744,7 +745,7 @@ def wanted(g):
 HL_HIST_PER_RUN, HL_HIST_FLOOR = 12, 40
 
 
-def spend_scores(state, client, now, n, *, reserve=10, log=print):
+def spend_scores(state, client, now, n, *, reserve=10, log=print, carimbar=True):
     """Pedido pontual do Nuno: até `n` pedidos /v4/scores já, sem o limite diário, só dentro da quota do mês (com
     reserva). Primeiro jogos com regra, depois a amostra de controlo, depois o resto pedido; os mais antigos primeiro."""
     lim, used = account_quota(client.get('account'))
@@ -777,8 +778,9 @@ def spend_scores(state, client, now, n, *, reserve=10, log=print):
             continue
         g['goals'], g['ft'], g['ft_source'], g['ft_match'] = res[0], res[1], 'oddspapi', 'scores'
         got += 1
-    import settlement as st
-    st.stamp_settled(state['games'].values(), now)
+    if carimbar:                 # na recolha separada, a hora da liquidação é posta por quem publica
+        import settlement as st
+        st.stamp_settled(state['games'].values(), now)
     log('OddsPapi /scores: %d resultados em %d pedidos (quota do mês: %s de %s)' % (got, asked, state['usage']['used'],
                                                                                     state['usage'].get('limit')))
     return got
@@ -808,7 +810,8 @@ def settle_only(state, now, *, bsd=None, llm=None, other=None, hl=None, espn=Non
 
 
 def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixtures, deadline, log=print, bsd=None,
-        llm=None, other=None, espn=None):
+        llm=None, other=None, espn=None, settle=True):
+    """`settle=False`: recolha separada (oddspapi_recolha.py). Só pede à OddsPapi; liquida quem publica."""
     month = now.strftime('%Y-%m')
     if state['usage'].get('month') != month:
         state['usage'] = {'month': month, 'used': 0}
@@ -840,7 +843,7 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
         except (ApiError, urllib.error.URLError, ValueError) as e:
             state.setdefault('errors', []).append({'at': iso(now), 'error': 'markets: %s' % str(e)[:120]})
     # 0) liquidar primeiro (grátis e rápido), antes da recolha longa do histórico
-    if bsd is not None or llm is not None or other:
+    if settle and (bsd is not None or llm is not None or other):
         liquidar(state, now, bsd=bsd, llm=llm, other=other, espn=espn, log=log)
     catalog = state['catalog'] or {}
     mkc = state.get('mk_catalog') or {}
@@ -932,7 +935,7 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
             g['score_wanted'] = wanted(g)
 
     # 2) jogos novos desta execução: primeira tentativa já (todos os jogos; o cérebro aprende com todos)
-    if bsd is not None or llm is not None or other:
+    if settle and (bsd is not None or llm is not None or other):
         liquidar(state, now, bsd=bsd, llm=llm, other=other, espn=espn, log=log)
 
     # 3) resultados pela OddsPapi (quota), só para o que as fontes grátis não deram em 24 h (ou esgotou a escada):
@@ -940,7 +943,7 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
     def stuck(g):
         first = utc(g.get('settle_first'))
         return g.get('settle_state') == 'sem_resultado' or (first is not None and now - first >= dt.timedelta(hours=24)) \
-            or (bsd is None and llm is None and not other)
+            or (settle and bsd is None and llm is None and not other)
     pending = [g for g in state['games'].values() if g.get('status') == 'ok' and g.get('goals') is None and g.get('score_wanted')
                and not g.get('ft_conflict') and stuck(g)]
     pending.sort(key=lambda g: (not any(r != 'B0' for r in g.get('rules') or {}), g['kickoff']))
@@ -959,8 +962,9 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
             g['score_wanted'] = False
             continue
         g['goals'], g['ft'], g['ft_source'] = res[0], res[1], 'oddspapi'
-    import settlement as st
-    st.stamp_settled(state['games'].values(), now)
+    if settle:
+        import settlement as st
+        st.stamp_settled(state['games'].values(), now)
     return state
 
 
@@ -969,13 +973,9 @@ def main():
     cli.add_argument('--state', required=True)
     cli.add_argument('--out', required=True)
     cli.add_argument('--other', help='pinnapi_estado.json do ao vivo (só leitura: resultados, conflitos e limite do LLM)')
-    cli.add_argument('--settle-only', action='store_true', help='só liquidar (sem pedidos à OddsPapi)')
-    cli.add_argument('--scores', type=int, default=0, help='gastar já até N pedidos /scores da quota do mês')
     a = cli.parse_args()
-    key = os.environ.get('ODDSPAPI_API_KEY', '').strip()
     state = load_state(a.state)
     now = dt.datetime.now(dt.timezone.utc)
-    env = lambda k, d: os.environ.get(k) or d
     other = None
     if a.other:
         try:
@@ -991,35 +991,14 @@ def main():
     import results_espn
     import results_sportscore as rss
     espn = results_espn.ESPN(state, now)               # sem chave
-    if a.scores > 0 and key:                 # pedido pontual: só /scores (e /account), nada mais
-        try:
-            spend_scores(state, Client(key, state), now, a.scores)
-        except (ApiError, urllib.error.URLError, ValueError) as e:
-            state.setdefault('errors', []).append({'at': iso(now), 'error': ('scores: %s' % e)[:200].replace(key, '***')})
-            print('erro em /scores: %s' % str(e)[:200].replace(key, '***'))
-    elif a.settle_only:
-        try:
-            hl_key = os.environ.get('HIGHLIGHTLY_KEY', '').strip()
-            import results_extra as rx
-            settle_only(state, now, bsd=BSD(token) if token else None, llm=llm, other=other, hl=rx.HL(hl_key) if hl_key else None,
-                        espn=espn, ss=rss.SportScore(state, now, per_run=150))
-        except (urllib.error.URLError, ValueError, RuntimeError, TimeoutError, OSError) as e:
-            state.setdefault('errors', []).append({'at': iso(now), 'error': ('liquidação: %s' % e)[:200]})
-            print('erro na liquidação: %s' % str(e)[:200])
-    elif key:
-        client = Client(key, state)
-        try:
-            run(state, client, now, bsd=BSD(token) if token else None, llm=llm, other=other, espn=espn,
-                limit=int(env('ODDSPAPI_MONTHLY_LIMIT', 250)), reserve=int(env('ODDSPAPI_RESERVE', 10)),
-                backfill_from=dt.date.fromisoformat(env('PINNACLE_BACKFILL_FROM', '2026-11-01')),
-                max_days=int(env('PINNACLE_MAX_DAYS', 2)), max_fixtures=int(env('PINNACLE_MAX_FIXTURES', 250)),
-                deadline=time.monotonic() + 60 * float(env('PINNACLE_MINUTES', 75)))
-        except (ApiError, urllib.error.URLError, ValueError, RuntimeError) as e:
-            state.setdefault('errors', []).append({'at': iso(now), 'error': ('%s' % e)[:200].replace(key, '***')})
-            print('erro: %s' % str(e)[:200])
-    else:
-        state.setdefault('errors', []).append({'at': iso(now), 'error': 'ODDSPAPI_API_KEY em falta'})
-        print('ODDSPAPI_API_KEY em falta: só republica o estado')
+    try:
+        hl_key = os.environ.get('HIGHLIGHTLY_KEY', '').strip()
+        import results_extra as rx
+        settle_only(state, now, bsd=BSD(token) if token else None, llm=llm, other=other, hl=rx.HL(hl_key) if hl_key else None,
+                    espn=espn, ss=rss.SportScore(state, now, per_run=150))
+    except (urllib.error.URLError, ValueError, RuntimeError, TimeoutError, OSError) as e:
+        state.setdefault('errors', []).append({'at': iso(now), 'error': ('liquidação: %s' % e)[:200]})
+        print('erro na liquidação: %s' % str(e)[:200])
     state['errors'] = state.get('errors', [])[-50:]
     Path(a.state).write_text(json.dumps(state, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     Path(a.out).write_text(json.dumps(public(state, now), ensure_ascii=False, indent=1), encoding='utf-8')

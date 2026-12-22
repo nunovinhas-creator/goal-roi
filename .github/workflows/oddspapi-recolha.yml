@@ -1,0 +1,80 @@
+name: OddsPapi — recolha
+run-name: ${{ inputs.mode == 'scores' && 'OddsPapi — /scores' || 'OddsPapi — histórico' }}
+# O único workflow que recebe a chave OddsPapi. Não pode escrever no repositório: deixa a entrega num artefacto e o
+# pinnacle-drops.yml, que não recebe a chave, junta-a e publica.
+# A chave está no ambiente `oddspapi`, limitado ao ramo main. Isso não chega: outro workflow com `contents: write` pode
+# mudar os scripts no main (mas não os workflows). Por isso só corre código com o SHA-256 fixado aqui, numa pasta limpa.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'full = histórico; scores = só resultados pagos'
+        type: choice
+        options: [full, scores]
+        default: full
+      scores:
+        description: 'só no modo scores: quantos pedidos /scores gastar já (quota do mês, reserva de 10)'
+        type: string
+        default: '0'
+  schedule:
+    - cron: '17 6,14 * * *'   # duas vezes por dia, como antes
+permissions: {}
+concurrency:
+  group: oddspapi-recolha
+  cancel-in-progress: false
+jobs:
+  recolher:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    environment: oddspapi
+    permissions:
+      contents: read
+      actions: read       # ver se a recolha anterior já foi junta
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Código verificado
+        env:
+          # mudar um destes ficheiros obriga a mudar o hash na mesma PR (tests/test_oddspapi_separada.py)
+          CODIGO: |
+            52c5c45501cb1f15b19b2fae4351bed390b034e52e3f8dcd8f82a3ff420b03aa  oddspapi_recolha.py
+            52e5cebbf9620a28ab20fbc2ce0d1ba7e9e428b5f3119eeb970e35b4981b95bd  pinnacle_delta.py
+            bcda293635bce03127ba96e596194cae6267044db269e817493df8b444fe6aa5  pinnacle_drops.py
+        run: |
+          mkdir "$RUNNER_TEMP/codigo"
+          cd scripts
+          printf '%s' "$CODIGO" | sha256sum --check --strict
+          printf '%s' "$CODIGO" | while read -r _ f; do cp -- "$f" "$RUNNER_TEMP/codigo/"; done
+      - name: Estado publicado
+        run: |
+          git fetch -q --depth 1 origin pinnacle-dados
+          git show FETCH_HEAD:pinnacle_estado.json > "$RUNNER_TEMP/estado.json"
+      - name: Parar se a recolha anterior ainda não foi junta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # uma recolha nova partiria de um estado sem a anterior e repetia os mesmos pedidos
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/oddspapi-recolha.yml/runs?branch=main&status=success&per_page=20" > "$RUNNER_TEMP/runs.json"
+          falta=$(python3 "$RUNNER_TEMP/codigo/pinnacle_delta.py" pendentes --state "$RUNNER_TEMP/estado.json" --horas 24 < "$RUNNER_TEMP/runs.json")
+          if [ -n "$falta" ]; then echo "::error::recolha por juntar: $falta. Nenhum pedido feito à OddsPapi."; exit 1; fi
+      - name: Recolher (o único passo com a chave)
+        env:
+          ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
+          ODDSPAPI_MONTHLY_LIMIT: ${{ vars.ODDSPAPI_MONTHLY_LIMIT }}
+          PINNACLE_BACKFILL_FROM: ${{ vars.PINNACLE_BACKFILL_FROM }}
+          MODE: ${{ inputs.mode || 'full' }}
+          SCORES: ${{ inputs.scores || '0' }}
+        run: |
+          extra=""
+          if [ "$MODE" = "scores" ]; then extra="--scores $(printf '%d' "$SCORES" 2>/dev/null || echo 0)"; fi
+          cd "$RUNNER_TEMP/codigo"
+          python3 -E -s -u oddspapi_recolha.py --state "$RUNNER_TEMP/estado.json" --delta "$RUNNER_TEMP/entrega.json" $extra
+      - name: Entregar
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: entrega-oddspapi
+          path: ${{ runner.temp }}/entrega.json
+          if-no-files-found: error
+          retention-days: 7

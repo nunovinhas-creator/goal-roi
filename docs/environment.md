@@ -36,13 +36,13 @@ chats. Os outros valores, quando não são os de omissão, estão escritos nos w
 | `BSD_MAX_REQUESTS` | Pedidos BSD por execução | `12` | `results_bsd` |
 | `BSD_MIN_INTERVAL_MIN` | Minutos mínimos entre recolhas BSD | `50` | `results_bsd` |
 | `PINNAPI_KEY` 🔒 | Odds Pinnacle ao vivo (pinnapi) | — | `scripts/pinnapi_live.py` |
-| `ODDSPAPI_API_KEY` 🔒 | Odds Pinnacle (OddsPapi) para o teste das quedas | — | `scripts/pinnacle_drops.py` |
-| `ODDSPAPI_MONTHLY_LIMIT` | Pedidos OddsPapi por mês | `250` | `scripts/pinnacle_drops.py` |
-| `ODDSPAPI_RESERVE` | Pedidos guardados de reserva no mês | `10` | `scripts/pinnacle_drops.py` |
-| `PINNACLE_BACKFILL_FROM` | Primeiro dia do histórico Pinnacle | `2026-11-01` | `scripts/pinnacle_drops.py` |
-| `PINNACLE_MAX_DAYS` | Dias de histórico recolhidos por execução | `2` | `scripts/pinnacle_drops.py` |
-| `PINNACLE_MAX_FIXTURES` | Jogos por execução | `250` | `scripts/pinnacle_drops.py` |
-| `PINNACLE_MINUTES` | Tempo máximo da recolha (minutos) | `75` | `scripts/pinnacle_drops.py` |
+| `ODDSPAPI_API_KEY` 🔒 | Histórico de odds da OddsPapi. Segredo do ambiente `oddspapi` (só o ramo `main`), nunca do repositório; só o `oddspapi-recolha.yml` o recebe | — | `scripts/oddspapi_recolha.py` |
+| `ODDSPAPI_MONTHLY_LIMIT` | Pedidos OddsPapi por mês | `250` | `scripts/oddspapi_recolha.py` |
+| `ODDSPAPI_RESERVE` | Pedidos guardados de reserva no mês | `10` | `scripts/oddspapi_recolha.py` |
+| `PINNACLE_BACKFILL_FROM` | Primeiro dia do histórico Pinnacle | `2026-11-01` | `scripts/oddspapi_recolha.py` |
+| `PINNACLE_MAX_DAYS` | Dias de histórico recolhidos por execução | `2` | `scripts/oddspapi_recolha.py` |
+| `PINNACLE_MAX_FIXTURES` | Jogos por execução | `250` | `scripts/oddspapi_recolha.py` |
+| `PINNACLE_MINUTES` | Tempo máximo da recolha (minutos) | `75` | `scripts/oddspapi_recolha.py` |
 | `SCANGOAL_RECENT` | Mensagens do bot relidas por execução | `400` | `reader` |
 
 ## Cérebro, investigador e relatório

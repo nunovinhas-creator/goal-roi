@@ -120,7 +120,8 @@ class WorkflowInstall(unittest.TestCase):
         initializer = 'initialize-workers-ai-budget.yml'
         self.assertEqual(sorted(p.name for p in workflows.iterdir()),
                          ['carteiras.yml', 'collect.yml', 'continuity.yml', 'dropping-odds.yml', 'fase1-auditoria.yml', initializer,
-                          'pinnacle-drops.yml', 'pinnapi-live.yml', 'pinnapi-probe.yml', 'polymarket-rehearsal.yml', 'tests.yml'])
+                          'oddspapi-recolha.yml', 'pinnacle-drops.yml', 'pinnapi-live.yml', 'pinnapi-probe.yml', 'polymarket-rehearsal.yml',
+                          'tests.yml'])
         rehearsal = (workflows/'polymarket-rehearsal.yml').read_text(encoding='utf-8')
         self.assertIn('permissions:\n  contents: read\njobs:', rehearsal)
         self.assertIn('persist-credentials: false', rehearsal)
@@ -174,8 +175,8 @@ class WorkflowInstall(unittest.TestCase):
 
     def test_pinnacle_drops_workflow_is_isolated(self):
         text = (ROOT/'.github/workflows/pinnacle-drops.yml').read_text(encoding='utf-8')
-        self.assertEqual(re.findall(r'secrets\.[A-Z_]+', text), ['secrets.ODDSPAPI_API_KEY', 'secrets.BSD_API_KEY',
-                                                                  'secrets.HIGHLIGHTLY_KEY', 'secrets.CLOUDFLARE_ACCOUNT_ID', 'secrets.MASTER_BRAIN_LLM_API_KEY'])
+        self.assertEqual(re.findall(r'secrets\.[A-Z_]+', text), ['secrets.BSD_API_KEY', 'secrets.HIGHLIGHTLY_KEY',
+                                                                  'secrets.CLOUDFLARE_ACCOUNT_ID', 'secrets.MASTER_BRAIN_LLM_API_KEY'])
         self.assertNotIn('pull_request_target', text)
         self.assertIn('  group: pinnacle-drops\n', text)
         self.assertEqual(re.findall(r'git push[^\n]*', text), [])                           # só pela publicação com lease
