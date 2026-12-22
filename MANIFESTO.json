@@ -1,0 +1,56 @@
+{
+ "manifesto_versao": 1,
+ "criado_utc": "2026-12-22T11:28:39Z",
+ "ficheiro": {
+  "nome": "cross-market-series-2026-12-22.jsonl.gz",
+  "bytes": 6085764,
+  "sha256": "2354098efb3d2aeb64a284b99a6816bb864f2e538ddefb4b124774212ccd0102",
+  "bytes_descomprimido": 56129800,
+  "sha256_descomprimido": "65eae9905174621221744a14c1d51da110ba404d77d22200cec6b639820967f7",
+  "formato": "JSON Lines em gzip, uma linha por jogo, UTF-8"
+ },
+ "conteudo": {
+  "jogos": 4264,
+  "jogos_distintos": 4264,
+  "selecoes": 163079,
+  "selecoes_por_familia": {
+   "ml": 10491,
+   "ah": 63912,
+   "tot": 66418,
+   "tt": 22258
+  },
+  "observacoes_mk": 1113132,
+  "observacoes_lines": 216677,
+  "nota_lines": "`lines` repete os totais 1,5 a 4,5 com os dois lados na mesma linha; não somar a `mk`",
+  "primeiro_inicio": "2026-12-08T17:30:00Z",
+  "ultimo_inicio": "2026-12-23T12:25:00Z",
+  "primeira_observacao": "2026-12-08T17:25:26.282578Z",
+  "ultima_observacao": "2026-12-22T10:45:36.600426Z",
+  "jogos_com_last_seen": 89
+ },
+ "origem": {
+  "repositorio": "nunovinhas-creator/goal-roi",
+  "ramo": "pinnapi-dados",
+  "ficheiro": "pinnapi_estado.json (campo events)",
+  "fornecedor": "pinnapi.com, odds pré-jogo da Pinnacle, recolha própria (scripts/pinnapi_live.py)",
+  "metodo": "leitura das versões anteriores do ramo pelo respetivo commit; para cada jogo ficou a versão mais recente em que ainda estava em aberto. Nenhum preço foi estimado, corrigido ou preenchido.",
+  "recuperado_em": "2026-12-22",
+  "versoes_publicadas_na_origem": 1425,
+  "versoes_lidas": 185,
+  "falhas_de_leitura": 0,
+  "lista_de_versoes": "versoes_lidas.json"
+ },
+ "significado_dos_campos": {
+  "mk": "{mercado: [[hora, odd], ...]}: só há registo quando a odd MUDOU. A ausência de registo não prova que a odd continuava disponível.",
+  "hora": "hora UTC da recolha, não da alteração na Pinnacle",
+  "first_seen": "primeira fotografia em que o jogo foi visto",
+  "last_seen, gone": "só existem desde 22/12/2026 10:13 UTC (PR #248)",
+  "_v, _sha": "hora e commit da versão de onde veio a série",
+  "_n": "número de registos (mk + lines)"
+ },
+ "validacao": {
+  "fichas_iguais_ao_estado_publicado": "159154 de 159221",
+  "fechos_iguais_ao_arquivo": "36685 de 36740",
+  "observacoes_posteriores_ao_inicio": 0
+ }
+}
