@@ -5,12 +5,12 @@ desta pasta é um protótipo; o código de produção não muda neste ramo.
 
 ## Resumo
 
-- **Três ficheiros chegam aos 100 MiB em Janeiro**, não só os dois estados: `pinnacle_estado.json` (4 a 7/01),
+- **Três ficheiros chegam aos 100 MiB em Janeiro**, não só os dois estados: `pinnacle_estado.json` (6 a 12/01),
   `pinnapi_estado.json` (20 a 23/01) e `closes_archive.jsonl` (24 a 27/01).
 - **Solução:** guardar cada um em partes por dia, com um índice. O maior ficheiro passa de 54 para 10 MiB. Os programas
   continuam a ler e a escrever o ficheiro inteiro na máquina da execução; só mudam a leitura do ramo e a publicação.
 - **Passagem em duas fases, com uma variável.** Voltar atrás é mudar a variável, enquanto o ficheiro inteiro couber no GitHub.
-- **Datas:** fase A até 28/12, fase B a 2/01 e o mais tardar a 3/01.
+- **Datas:** fase A até 28/12, fase B a 30 ou 31/12 e o mais tardar a 3/01.
 
 Se nada for feito, o GitHub recusa a publicação, o ramo fica como está e as execuções ficam vermelhas. Não se apagam dados
 publicados, mas as entregas da recolha só duram 7 dias. Travão de emergência: desactivar `oddspapi-recolha`, que pára o
@@ -43,16 +43,17 @@ o cérebro e o ledger usam-nos.
 | Fase | O que se faz | O que fica no ramo | Voltar atrás |
 |---|---|---|---|
 | **A** (PR, até 28/12) | Ler as duas formas; escrever as duas | Inteiro + partes | `ESTADO_FORMATO=inteiro`, ou reverter a PR |
-| **B** (2/01, máximo 3/01) | `ESTADO_FORMATO=partes`, sem PR | Marcador + partes | `ESTADO_FORMATO=duplo` ou `inteiro` |
+| **B** (30 ou 31/12, máximo 3/01) | `ESTADO_FORMATO=partes`, sem PR | Marcador + partes | `ESTADO_FORMATO=duplo` ou `inteiro` |
 
 `ESTADO_FORMATO` é uma variável do repositório (Settings → Secrets and variables → Actions → Variables). Vazia, vale `duplo`.
 
-**Condições para passar à fase B:** pelo menos 3 dias de execuções verdes na fase A, com a primeira recolha de Janeiro já
-junta, e nenhuma execução criada antes da PR da fase A ainda na fila.
+**Condições para passar à fase B:** 3 dias de execuções verdes na fase A e nenhuma execução criada antes da PR da fase A ainda na
+fila. Não se espera pela primeira recolha de Janeiro.
 
-**Limite do regresso.** Voltar ao ficheiro inteiro só é possível enquanto ele tiver menos de 95 MiB: para a OddsPapi, até
-cerca de 4/01. Depois disso, volta-se atrás no código mas não no formato. Os dados não ficam presos: `estado_partes.py ler` dá
-sempre o ficheiro inteiro, com o SHA-256 conferido.
+**Limite do regresso.** Voltar ao ficheiro inteiro só é possível enquanto ele tiver menos de 95 MiB, porque a barreira recusa
+publicar acima disso. Para a OddsPapi, esse dia cai entre 5 e 9/01; para a pinnapi, entre 18 e 21/01; para os fechos, entre 22 e
+25/01. Depois disso, volta-se atrás no código mas não no formato. Os dados não ficam presos: `estado_partes.py ler` dá sempre o
+ficheiro inteiro, com o SHA-256 conferido.
 
 **O risco principal são as execuções antigas na fila.** O `pinnapi-live` pede sempre a seguinte, que pode ter o código de
 antes. Sem cuidado, essa execução não encontrava o estado, começava do zero e publicava um estado vazio, porque a barreira de hoje trata um
@@ -116,7 +117,7 @@ intervalo vai do ritmo médio ao máximo (OddsPapi com 250 jogos todos os dias; 
 
 | MiB, sem comprimir | Hoje | 22/03/2027 | 22/12/2027 | Chega a 100 MiB |
 |---|---|---|---|---|
-| OddsPapi, total | 54 | 196 a 277 | 578 a 877 | 4 a 7/01 |
+| OddsPapi, total | 54 | 196 a 277 | 578 a 877 | 6 a 12/01 |
 | pinnapi, total | 39 | 213 a 229 | 743 a 809 | 20 a 23/01 |
 | Fechos, total | 16 | 226 a 249 | 867 a 960 | 24 a 27/01 |
 | **Maior ficheiro com partes** | **10** | **cerca de 20** | **cerca de 72** | não chega em 12 meses |
@@ -125,7 +126,7 @@ intervalo vai do ritmo médio ao máximo (OddsPapi com 250 jogos todos os dias; 
 - O maior ficheiro passa a ser `topo/brain.json`, com as escolhas do cérebro: cerca de 72 MiB daqui a 12 meses. O aviso aos 50 MiB dá
   meses para o dividir.
 - **A OddsPapi não cresce até 1/01.** A quota de Dezembro está gasta (240 de 250, com reserva de 10). Em Janeiro recolhe até 4 dias
-  de jogos por dia até recuperar o atraso, e por isso chega ao limite tão depressa.
+  de jogos por dia até recuperar o atraso (01 a 08/11 e os dias desde 18/12), e por isso chega ao limite tão depressa.
 - Pressupostos: recolha para trás até 01/11 (a variável `PINNACLE_BACKFILL_FROM` está vazia na recolha de 22/12) e as mesmas ligas.
   Pausas de campeonatos baixam os números.
 

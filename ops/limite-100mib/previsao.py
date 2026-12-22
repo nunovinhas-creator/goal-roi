@@ -52,6 +52,14 @@ def odds_em(d, r):
     return o_resto + sum(v[1] for v in o.values()) + max(0, (d - dia('2026-11-01')).days - len(cheios))*r
 
 
+def odds_no_calendario(d, r):
+    """Até a recolha apanhar o calendário: a quota de Dezembro acabou, nada até 01/01; depois 4 dias de jogos por dia.
+
+    Em atraso: 01 a 08/11 (8 dias, ainda por recolher) e de 18/12 até à véspera de `d`."""
+    atraso = 8 + (d - dia('2026-12-18')).days
+    return o_resto + sum(v[1] for v in o.values()) + r*min(max(0, 4*(d - dia('2026-12-31')).days), atraso)
+
+
 def api_em(d, r):
     return a_resto + sum(v[1] for v in a.values()) + (d - HOJE).days*(r + p_med)
 
@@ -62,16 +70,14 @@ def fechos_em(d, r):
 
 print('ritmos por dia: OddsPapi %.2f MB (alto %.2f), pinnapi %.2f + %.2f de escolhas (alto %.2f), fechos %.2f MB' % (
     o_med/1e6, o_max/1e6, a_med/1e6, p_med/1e6, a_max/1e6, f_med/1e6))
-print('%-22s %8s %16s %16s   %s' % ('MiB', '22/12/26', '22/03/27', '22/12/27', 'chega a 100 MiB'))
+print('%-22s %8s %16s %16s   %s' % ('MiB', '22/12/26', '22/03/27', '22/12/27', '95 MiB (barreira) | 100 MiB (GitHub)'))
 for nome, fn, m, x in (('pinnacle_estado.json', odds_em, o_med, o_max), ('pinnapi_estado.json', api_em, a_med, a_max),
                        ('closes_archive.jsonl', fechos_em, f_med, f_med*a_max/a_med)):
     v = [fn(d, r)/MIB for d in (dia('2027-03-22'), dia('2027-12-22')) for r in (m, x)]
-    lim = [next(HOJE + dt.timedelta(days=i) for i in range(1, 999)
-                if (fn(HOJE + dt.timedelta(days=i), r) if fn is not odds_em else
-                    # a quota de dezembro acabou: nada até 01/01; depois 4 dias de jogos por dia até apanhar o calendário
-                    odds_em(dia('2026-12-18'), r) + r*min(max(0, 4*(HOJE + dt.timedelta(days=i) - dia('2026-12-31')).days),
-                                                         (HOJE + dt.timedelta(days=i) - dia('2026-12-18')).days + 8)) > 100*MIB) for r in (x, m)]
-    print('%-22s %8.0f %7.0f a %5.0f %7.0f a %6.0f   %s a %s' % (nome, (D/nome).stat().st_size/MIB, v[0], v[1], v[2], v[3], *[z.strftime('%d/%m') for z in lim]))
+    quando = lambda mib, r: next(d for d in (HOJE + dt.timedelta(days=i) for i in range(1, 999))
+                                 if (odds_no_calendario if fn is odds_em else fn)(d, r) > mib*MIB)
+    lim = ' | '.join('%s a %s' % tuple(quando(mib, r).strftime('%d/%m') for r in (x, m)) for mib in (95, 100))
+    print('%-22s %8.0f %7.0f a %5.0f %7.0f a %6.0f   %s' % (nome, (D/nome).stat().st_size/MIB, v[0], v[1], v[2], v[3], lim))
 print('maior dia de jogos: OddsPapi %.1f MiB, pinnapi %.1f MiB; maior dia de fechos %.1f MiB; maior topo %.1f MiB' % (
     max(v[1] for v in o.values())/MIB, max(v[1] for v in a.values())/MIB, max(v[1] for v in f.values())/MIB, tam(api['drops_archive'])/MIB))
 print('brain.json %.0f MiB e thinker.json %.0f MiB em 22/12/27' % tuple((tam(api[k])*(1 + 365/14))/MIB for k in ('brain', 'thinker')))
