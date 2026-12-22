@@ -152,8 +152,11 @@ def trim_windows(lines, cov):
 def close_records(ev, kickoff, now):
     """Última fotografia antes do início de TODOS os resultados de cada mercado (1X2, handicap, totais), com a hora.
 
-    Uma linha por evento+mercado+linha. complete=False quando falta algum resultado do mercado antes do início."""
-    groups = {}
+    Uma linha por evento+mercado+linha. complete=False quando falta algum resultado do mercado antes do início.
+    Duas horas diferentes: `ts_photo`/`min_before_ko` = última vez que a odd MUDOU; `last_seen`/`seen_before_ko` = última
+    fotografia em que todos os resultados do mercado ainda vinham (None = não se sabe). Um fecho com `min_before_ko` alto
+    e `seen_before_ko` baixo é uma odd parada; com os dois altos, a linha foi retirada ou deixou de ser recolhida."""
+    groups, seen = {}, {}
     for k, rows in (ev.get('mk') or {}).items():
         p = k.split('|')
         if p[0] not in CLOSE_MARKETS:
@@ -164,9 +167,11 @@ def close_records(ev, kickoff, now):
         before = sorted((r for r in rows if pd.utc(r[0]) and pd.utc(r[0]) < kickoff), key=lambda r: pd.utc(r[0]))
         if before:
             groups.setdefault((p[0], line), {})[side] = before[-1]
+            seen.setdefault((p[0], line), []).append(pd.utc(mkt.seen_at(ev, k)))
     out = []
     for (market, line), sides in sorted(groups.items(), key=lambda x: (x[0][0], str(x[0][1]))):
         ts = max(pd.utc(r[0]) for r in sides.values())
+        last = None if None in seen[(market, line)] else min(seen[(market, line)])
         out.append({'key': '%s|%s|%s' % (ev['event_id'], market, '' if line is None else line),
                     'event_id': str(ev['event_id']), 'market': market, 'line': None if line is None else float(line),
                     'home': ev.get('home'), 'away': ev.get('away'), 'league': ev.get('league'),
@@ -174,6 +179,8 @@ def close_records(ev, kickoff, now):
                     'outcomes': {s: sides[s][1] for s in CLOSE_MARKETS[market] if s in sides},
                     'ts_by_outcome': {s: sides[s][0] for s in CLOSE_MARKETS[market] if s in sides},
                     'ts_photo': pd.iso(ts), 'min_before_ko': round((kickoff - ts).total_seconds() / 60, 1),
+                    'last_seen': last and pd.iso(last),
+                    'seen_before_ko': last and round((kickoff - last).total_seconds() / 60, 1),
                     'complete': all(s in sides for s in CLOSE_MARKETS[market]), 'archived_at': pd.iso(now)})
     return out
 
@@ -204,7 +211,10 @@ def close_finished(state, now, closes=None):
                                'away': ev['away'], 'league': ev['league'], 'coverage_h': cov,
                                'lines': trim_windows(lines, cov), 'rules': fired, 'signals': signals,
                                'mk': mkt.close_card(ev, kickoff, cov, MIN_COVERAGE_H),
-                               'goals': None, 'score_wanted': True, 'obs_done': True, 'added_at': pd.iso(now)}
+                               'goals': None, 'score_wanted': True, 'obs_done': True, 'added_at': pd.iso(now),
+                               'last_seen': ev.get('last_seen')}
+        if ev.get('gone'):                          # odds de `mk` que já não eram oferecidas na última fotografia
+            state['games'][eid]['gone'] = ev['gone']
         closed += 1
     return closed
 
