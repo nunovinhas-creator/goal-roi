@@ -14,6 +14,10 @@ import json
 import os
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fontes  # noqa: E402
 
 VERSION = 1
 ENTRY_HOURS = 6
@@ -61,6 +65,7 @@ def game_row(g):
         'lg': g.get('league') or '',
         'ft': ft,
         'st': g.get('settled_at'),
+        'fr': g.get('ft_source'),
         'm': markets,
     }
 
@@ -75,6 +80,7 @@ def build(state, source):
         'source': source,
         'generated_at_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'entry_hours': ENTRY_HOURS,
+        'fonte': dict(fontes.meta('oddspapi' if source == 'pinnacle' else 'pinnapi'), resultados='por jogo, em fr'),
         'note': 'Jogos liquidados; m = {mercado: [odd de abertura da janela, odd 6 h antes do início]} da Pinnacle.',
         'games': rows,
     }

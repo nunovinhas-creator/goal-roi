@@ -237,7 +237,7 @@
     .bt-future-table tbody td:nth-child(1)::before { content: "Início (PT)"; }
     .bt-future-table tbody td:nth-child(2)::before { content: "Competição"; }
     .bt-future-table tbody td:nth-child(3)::before { content: "Jogo"; }
-    .bt-future-table tbody td:nth-child(4)::before { content: "Fonte"; }
+    .bt-future-table tbody td:nth-child(4)::before { content: "Dados · casa"; }
     .bt-future-table tbody td:nth-child(5)::before { content: "Mercado"; }
     .bt-future-table tbody td:nth-child(6)::before { content: "Seleção"; }
     .bt-future-table tbody td:nth-child(7)::before { content: "Odd actual"; }
@@ -267,6 +267,9 @@
     .bt-table tr { break-inside: avoid; }
     .panel { overflow: visible; }
   }
+  .fontes { margin: 0 0 12px; padding: 8px 12px; border-left: 3px solid var(--line); color: var(--mut); font-size: .78rem; line-height: 1.45; }
+  .fontes p { margin: 0; } .fontes a { color: inherit; } .fontes details { margin: 4px 0 0; padding: 0; border: 0; background: none; }
+  .fontes summary { cursor: pointer; font-size: .75rem; font-weight: 500; padding: 4px 0; } .fontes ul { margin: 2px 0 0; padding-left: 18px; }
 </style>
 <meta name="theme-color" content="#0b1220">
 <link rel="stylesheet" href="mobile.css">
@@ -295,6 +298,7 @@
 
 <!-- 2. PENSADOR -->
 <div class="view" id="v-pensador" hidden>
+  <div class="fontes" data-fontes="oddspapi pinnapi" data-campos="abertura fecho resultados"></div>
   <section id="hitbrain">
     <h2>Padrões de acerto — se as odds mexem assim, normalmente acontece aquilo</h2>
     <p class="sub">Procura, em <b>todos os mercados</b> (Over/Under 1,5/2,5/3,5, 1X2, handicap, golos de cada equipa), o que <b>acerta mais</b> do que a média dessa aposta depois de certos movimentos da Pinnacle, vistos 6 h ou 2 h antes do jogo — mesmo que o movimento seja noutro mercado: nível da odd, favorito, deslocações de 1X2/handicap/golos, ecos entre mercados e <b>quedas de preço em qualquer linha Under ou Over</b>. Não exige bater a odd. Ordenados por quanto o padrão sobe o acerto no pior caso. Um padrão entra se, mesmo no pior caso razoável (limite inferior a 95 %), acertar mais do que a média; fica <b>registado</b> e só é <b>confirmado</b> com os 60 jogos seguintes. Os confirmados vão para o Telegram; os em teste aparecem só aqui. Acertar mais não é ganhar dinheiro: estes jogos têm odds mais baixas.</p>
@@ -334,9 +338,10 @@
 
 <!-- 3a. BACKTEST -->
 <div class="view" id="v-backtest" hidden>
+  <div class="fontes" data-fontes="oddspapi pinnapi" data-campos="abertura resultados"></div>
   <section>
     <h2>Testes / Backtest</h2>
-    <p class="sub">Histórico: jogos liquidados dos ramos pinnacle-dados e pinnapi-dados, com entrada à odd da Pinnacle 6 h antes do início e queda medida desde a abertura da janela. Pré-jogo recente: snapshot mais recente até ao corte das 6 h (máximo 120 minutos de idade). Ao vivo: usa a primeira queda elegível com hora depois do pontapé de saída e antes da disponibilidade do resultado; handicaps ao vivo exigem o marcador no instante do sinal. Resumos sem timestamp entram na auditoria, nunca como sinais reconstruídos.</p>
+    <p class="sub">Histórico: jogos liquidados da OddsPapi e da pinnapi, com entrada à odd da Pinnacle 6 h antes do início e queda medida desde a abertura da janela. Pré-jogo recente: snapshot mais recente até ao corte das 6 h (máximo 120 minutos de idade). Ao vivo: usa a primeira queda elegível com hora depois do pontapé de saída e antes da disponibilidade do resultado; handicaps ao vivo exigem o marcador no instante do sinal. Resumos sem timestamp entram na auditoria, nunca como sinais reconstruídos.</p>
     <div class="bt-future-box" id="bt-future-box">
       <div class="bt-future-head">
         <div>
@@ -361,7 +366,7 @@
               <th>Início (PT)</th>
               <th>Competição</th>
               <th>Jogo</th>
-              <th>Fonte</th>
+              <th>Dados · casa</th>
               <th>Mercado</th>
               <th>Seleção</th>
               <th>Odd actual</th>
@@ -383,8 +388,8 @@
     </div>
     <div class="filters" id="bt-filters">
       <div class="bt-controls">
-        <div class="bt-field"><label for="bt-source">Fonte do sinal</label>
-          <select id="bt-source"><option value="both">Ambos</option><option value="pinnacle">Mercados principais</option><option value="pinnapi">Feed pinnapi</option></select></div>
+        <div class="bt-field"><label for="bt-source">Fonte dos dados</label>
+          <select id="bt-source"><option value="both">As duas</option><option value="pinnacle">OddsPapi (histórico)</option><option value="pinnapi">pinnapi (ao vivo)</option></select></div>
         <div class="bt-field"><label for="bt-live">Estado do jogo</label>
           <select id="bt-live"><option value="pre">Apenas pré-jogo</option><option value="live">Inclui ao vivo</option></select></div>
         <div class="bt-field"><label for="bt-drop">Queda mínima</label>
@@ -439,21 +444,23 @@
     <div id="bt-count" class="bt-counts" aria-live="polite"></div>
     <details id="bt-signal-details" class="bt-signal-details">
       <summary>Expandir todos os sinais</summary>
-      <div class="panel"><table class="bt-table"><thead><tr><th>Data / entrada</th><th>Competição</th><th>Jogo</th><th>Origem</th><th>Mercado</th><th>Odd</th><th>Queda</th><th>Resultado</th><th>Estado</th><th>P&amp;L (u)</th></tr></thead><tbody id="bt-rows"></tbody></table></div>
+      <div class="panel"><table class="bt-table"><thead><tr><th>Data / entrada</th><th>Competição</th><th>Jogo</th><th>Dados · casa</th><th>Mercado</th><th>Odd</th><th>Queda</th><th>Resultado</th><th>Estado</th><th>P&amp;L (u)</th></tr></thead><tbody id="bt-rows"></tbody></table></div>
     </details>
   </section>
 </div>
 
 <!-- 4. JOGOS ANALISADOS -->
 <div class="view" id="v-jogos" hidden>
+  <div class="fontes" data-fontes="oddspapi" data-campos="abertura fecho resultados"></div>
   <section>
-    <p class="sub">Histórico OddsPapi: os 150 jogos mais recentes em que alguma regra disparou. Quedas de 4 % ou mais: <span class="chip u">U</span> Under, <span class="chip o">O</span> Over.</p>
+    <p class="sub">Os 150 jogos mais recentes em que alguma regra disparou. Quedas de 4 % ou mais: <span class="chip u">U</span> Under, <span class="chip o">O</span> Over.</p>
     <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Quedas (24 h)</th><th>Regras</th><th>Over 2.5 fecho</th><th>Resultado</th></tr></thead><tbody id="games"></tbody></table></div>
   </section>
 </div>
 
 <!-- 4a. GOLOS POR EQUIPA -->
 <div class="view" id="v-equipas" hidden>
+  <div class="fontes" data-fontes="oddspapi pinnapi" data-campos="abertura fecho resultados"></div>
   <section>
     <h2>Quedas nos golos por equipa</h2>
     <p class="sub">Quando cai o Over de golos de uma equipa (Casa Over 1,5/2,5/3,5, Fora Over 1,5/2,5): o jogo dá Over 2,5? O favorito vence?<br>
@@ -475,18 +482,20 @@
 
 <!-- 4b. LIQUIDAÇÃO -->
 <div class="view" id="v-liquidacao" hidden>
+  <div class="fontes" data-fontes="oddspapi pinnapi" data-campos="resultados"></div>
   <section>
     <h2>Liquidação dos resultados</h2>
     <p class="sub">Ligas principais (lista fixa de 09/12): Liga Portugal e Liga Portugal 2, Premier League, Championship, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Brasileirão. Tempo contado desde que o jogo entra no estado. Tentativas por jogo: no fim do jogo e depois a +1, 2, 4, 8, 16, 24, 48, 72 h e 7 dias.</p>
     <div id="liq-blocks"></div>
     <h2>Ligas principais por liquidar há mais de 12 h</h2>
-    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Horas</th><th>Motivo</th><th>Fonte</th></tr></thead><tbody id="liq-late"></tbody></table></div>
+    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Horas</th><th>Motivo</th><th>Nomes parecidos</th></tr></thead><tbody id="liq-late"></tbody></table></div>
   </section>
 </div>
 
 <!-- QUEDAS MÚLTIPLAS -->
 <!-- ALERTA EM VIGOR (21/12/2026) -->
 <div class="view" id="v-overs" hidden>
+  <div class="fontes" data-fontes="pinnapi" data-campos="abertura resultados"></div>
   <section>
     <h2>Overs altos</h2>
     <p class="sub">É o único alerta do Telegram. Sai quando caem 10 % ou mais pelo menos 3 linhas Over do mesmo jogo e a mais baixa é 2,75 ou superior. Só jogos do próprio dia, uma mensagem por jogo.
@@ -498,6 +507,7 @@
 </div>
 
 <div class="view" id="v-quedas" hidden>
+  <div class="fontes" data-fontes="pinnapi" data-campos="abertura fecho resultados"></div>
   <section>
     <h2>Quedas múltiplas</h2>
     <p class="sub" id="qm-intro">Cada jogo do dia com ≥ 2 mercados a cair ≥ 10 % no mesmo sentido é registado
@@ -533,6 +543,7 @@
 
 <!-- 5. ESTADO E MÉTODO -->
 <div class="view" id="v-estado" hidden>
+  <div class="fontes" data-fontes="oddspapi pinnapi" data-campos="abertura fecho resultados"></div>
   <section>
     <h2>Recolhas</h2>
     <div class="kpis" id="state-kpis" style="margin-top:6px"></div>
@@ -546,6 +557,7 @@
       <li><b>Regras:</b> R1 Under cai ≥ 8 % → Over 2.5; R2 quedas nos dois sentidos → Over 2.5; R3 Over 2.5/3.5 cai 5–8 % → esse Over; RC combinada; B0 controlo (25 % dos jogos por sorteio).</li>
       <li><b>Cérebro:</b> hipóteses (uma ou duas condições × 15 apostas, incluindo Over/Under 1,5/2,5/3,5 × 6 h/2 h), só em ligas com ≥ 70 % de resultados; probabilidade implícita pelo método de potência; vantagem = acerto − implícito (teste binomial). Registo com data e confirmação só com os 80 jogos seguintes, Holm a 5 % sobre tudo o que foi registado; despromoção ao vivo.</li>
       <li><b>Pensador simples:</b> 144 padrões nas linhas de golos; só aprende com jogos anteriores ao dia; cada escolha fica gravada antes do envio e é liquidada depois.</li>
+      <li><b>1xBet:</b> a OddsPapi fornece também as odds da 1xBet nos mesmos jogos. Ficam guardadas para comparar com a Pinnacle e não entram em nenhum cálculo desta página.</li>
       <li>Nada disto está validado. Rentabilidade não demonstrada.</li>
     </ul>
   </details>
@@ -554,6 +566,7 @@
 </div>
 
 <script src="backtest-core.js"></script>
+<script src="fontes.js"></script>
 <script>
 (function () {
   var SRC = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/pinnacle-dados/pinnacle.json';
@@ -561,6 +574,7 @@
   var DATA_BASE = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/main/data/';
   var HIST_PIN = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/pinnacle-dados/pinnacle_hist.json';
   var HIST_API = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/pinnapi-dados/pinnapi_hist.json';
+  Fontes.preencher(document);
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
   var pct = function (x, d) { return x == null ? '—' : (x * 100).toFixed(d == null ? 1 : d).replace('.', ',') + ' %'; };
   var spct = function (x) { return x == null ? '—' : (x >= 0 ? '+' : '') + pct(x); };
@@ -590,7 +604,7 @@
     }
     var over = g.goals >= 3;
     return '<b>' + g.ft[0] + '–' + g.ft[1] + '</b> <span class="chip ' + (over ? 'o' : 'u') + '">' + (over ? 'Over' : 'Under') + ' 2.5</span>' +
-      (g.ft_source ? '<br><span class="muted" style="font-size:.75rem">' + esc((g.ft_source === 'bsd' ? 'BSD' : g.ft_source === 'highlightly' ? 'Highlightly' : g.ft_source === 'espn' ? 'ESPN' : g.ft_source === 'sportscore' ? 'SportScore' : 'OddsPapi') + (g.ft_match === 'aproximada' ? ' · nome aproximado' : g.ft_match === 'llm' ? ' · confirmado pelo LLM' : String(g.ft_match || '').indexOf('outro:') === 0 ? ' · via ' + g.ft_match.slice(6) : '')) + '</span>' : '');
+      (g.ft_source ? '<br><span class="muted" style="font-size:.75rem">' + esc(Fontes.resultado(g.ft_source, g.ft_match)) + '</span>' : '');
   }
 
 
@@ -605,7 +619,7 @@
     var f = b.fontes || {};
     var src = Object.keys(f).sort(function (x, y) { return f[y] - f[x]; }).map(function (x) { return esc(x) + ' ' + f[x]; }).join(' · ');
     return '<h3>' + esc(title) + ' — ' + (b.liquidados || 0) + ' de ' + (b.jogos || 0) + ' liquidados (' + pct(b.jogos ? b.liquidados / b.jogos : null, 0) + ')</h3>' +
-      '<div class="kpis">' + k('6h') + k('24h') + k('72h') + '</div><p class="sub">' + mot + '</p>' + (src ? '<p class="sub">Fontes: ' + src + '</p>' : '');
+      '<div class="kpis">' + k('6h') + k('24h') + k('72h') + '</div><p class="sub">' + mot + '</p>' + (src ? '<p class="sub">Origem dos resultados: ' + src + '</p>' : '');
   }
   function renderLiq() {
     var html = '';
@@ -710,7 +724,7 @@
       });
     };
     mk('tt-th', [[3, 'Queda ≥ 3 %'], [5, '≥ 5 %'], [8, '≥ 8 %'], [10, '≥ 10 %']], 'th');
-    mk('tt-src', [['all', 'Histórico + ao vivo'], ['hist', 'Só histórico'], ['live', 'Só ao vivo']], 'src');
+    mk('tt-src', [['all', 'OddsPapi + pinnapi'], ['hist', 'Só OddsPapi (histórico)'], ['live', 'Só pinnapi (ao vivo)']], 'src');
   }
   ttButtons();
 
@@ -1019,7 +1033,7 @@
   });
 
   // ---------------------------------------------------------------- testes / backtest
-  var btLoaded = null, btNormalized = null, btResult = null;
+  var btLoaded = null, btNormalized = null, btResult = null, btOrigem = {};   // btOrigem: jogo -> origem do resultado
   var btDefaults = {source: 'both', live: false, drop: 8, goals: 1, handicaps: 1, oddMin: 1.5, oddMax: 3.5, kellyMax: 5,
     markets: ['1x2', 'handicaps', 'totals', 'team_totals']};
   function btParams() {
@@ -1100,7 +1114,7 @@
     var query = document.getElementById('bt-search').value.toLowerCase();
     var sort = document.getElementById('bt-sort').value;
     var matching = btResult.signals.filter(function (row) {
-      return !query || [row.home_team, row.away_team, row.competition, row.market_label, row.market_group, row.source, row.state].join(' ').toLowerCase().indexOf(query) >= 0;
+      return !query || [row.home_team, row.away_team, row.competition, row.market_label, row.market_group, Fontes.etiqueta(row.source), row.state].join(' ').toLowerCase().indexOf(query) >= 0;
     });
     btRenderQuickSummary(BacktestCore.buildQuickProfitSummary(matching, Number(document.getElementById('bt-kelly-samples').value)));
     var view = BacktestCore.filterSignalView(matching, document.getElementById('bt-profitable-only').checked);
@@ -1128,12 +1142,12 @@
       if (row.line != null) signalLabel += ' ' + line(row.line);
       return '<tr><td title="Entrada observada: ' + esc(currentTime) + '">' + when(row.kickoff_utc) + '<br><span class="muted">' + esc(currentTime) + '</span></td>' +
         '<td>' + esc(row.competition || '—') + '</td><td><b>' + esc(row.home_team) + '</b> – <b>' + esc(row.away_team) + '</b></td>' +
-        '<td>' + esc(row.source) + (row.is_live ? ' · ao vivo' : '') + '</td>' +
+        '<td>' + esc(Fontes.etiqueta(row.source)) + (row.is_live ? ' · ao vivo' : '') + '</td>' +
         '<td>' + esc(row.market_label) + '<br><span class="muted">' + esc(signalLabel) + '</span></td>' +
         '<td>' + btFmt(row.odd_current) + '</td>' +
         '<td class="' + cls(-row.real_delta_pct) + '">' + btFmt(row.real_delta_pct) + ' %' +
           (row.reported_drop_pct == null ? '' : '<br><span class="muted">reportada: ' + btFmt(row.reported_drop_pct) + ' %</span>') + '</td>' +
-        '<td>' + finalScore + '</td><td>' + esc(btOutcomeLabel(row.state)) + '</td><td class="' + cls(row.profit_units) + '">' + units + '</td></tr>';
+        '<td>' + finalScore + (finalScore !== '—' && btOrigem[row.match_id] ? '<br><span class="muted" style="font-size:.72rem">' + esc(Fontes.resultado(btOrigem[row.match_id])) + '</span>' : '') + '</td><td>' + esc(btOutcomeLabel(row.state)) + '</td><td class="' + cls(row.profit_units) + '">' + units + '</td></tr>';
     }).join('') || '<tr><td colspan="10" class="empty">Sem sinais com timestamp de entrada verificável e estes filtros. Os resumos sem timestamp estão contabilizados na auditoria, não são apostas reconstruídas.</td></tr>';
   }
   function btRun() {
@@ -1187,7 +1201,7 @@
     var histInfo = (btNormalized.hist || []).map(function (h) { return h.source + ': ' + h.games + ' jogos'; }).join(', ');
     var sourceLabel = btNormalized.games.length + ' jogos normalizados' + (histInfo ? ' (histórico ' + histInfo + ')' : ' (histórico indisponível)') +
       '; ' + normalization.duplicate_records + ' registos fundidos entre fontes.';
-    document.getElementById('bt-status').textContent = sourceLabel + ' Universo limitado aos jogos das recolhas Pinnacle (OddsPapi) e pinnapi.';
+    document.getElementById('bt-status').textContent = sourceLabel + ' Universo limitado aos jogos recolhidos da OddsPapi e da pinnapi.';
     document.getElementById('bt-limitation').hidden = !(audit.missing_timestamp || audit.insufficient_opening_history);
     document.getElementById('bt-limitation').textContent =
       'Limitação estatística: generated_at_utc identifica a publicação do snapshot agregado, não cada movimento individual. Na janela futura, esse snapshot pode ser usado como estado actual se tiver no máximo 120 minutos; no backtest pré-jogo, tem sempre de ser anterior ao corte de 6 horas. Movimentos sem timestamp verificável continuam excluídos. Resultados sem jogo compatível não são atribuídos; ao vivo exige hora posterior ao início e anterior à disponibilidade do resultado.';
@@ -1213,6 +1227,8 @@
       getJson(HIST_API).catch(function () { return null; })
     ]).then(function (data) {
       btNormalized = BacktestCore.normalize_feeds({pinnacle: data[0], pinnapi: data[1], pinnacle_hist: data[3], pinnapi_hist: data[4]}, data[2], []);
+      btOrigem = {};
+      [data[3], data[4]].forEach(function (h) { ((h && h.games) || []).forEach(function (g) { if (g.fr) btOrigem[g.id] = btOrigem[String(g.id).replace('pinnapi-', '')] = g.fr; }); });
       btNormalized.hist = [['OddsPapi', data[3]], ['pinnapi', data[4]]].filter(function (h) { return h[1] && Array.isArray(h[1].games); })
         .map(function (h) { return {source: h[0], games: h[1].games.length}; });
       document.getElementById('bt-status').textContent = 'Feeds e histórico carregados; executar para aplicar os filtros.';
@@ -1356,7 +1372,7 @@
         '<td>' + esc(kickoffTime) + '</td>' +
         '<td>' + esc(row.competition || '—') + '</td>' +
         '<td><b>' + esc(row.home_team || '—') + '</b> – <b>' + esc(row.away_team || '—') + '</b></td>' +
-        '<td>' + esc(row.source || '—') + '</td>' +
+        '<td>' + esc(Fontes.etiqueta(row.source)) + '</td>' +
         '<td>' + esc(row.market_label || '—') + '</td>' +
         '<td>' + esc(btFormatSelection(row)) + '</td>' +
         '<td>' + esc(btFmt(row.odd_current)) + '</td>' +
