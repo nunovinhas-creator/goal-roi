@@ -10,7 +10,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-import estado_partes as ep
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'scripts'))
+import estado_partes as ep  # noqa: E402
 
 
 def folhas(x):
@@ -46,7 +47,7 @@ def main():
             real, pasta, volta = Path(t)/nome, Path(t)/ep.raiz(nome), Path(t)/'volta'
             real.write_bytes(b)
             cli = [sys.executable, '-I', str(Path(ep.__file__))]
-            subprocess.run([*cli, 'separar', str(real), str(pasta)], check=True)
+            subprocess.run([*cli, 'preparar', 'duplo', t], check=True)
             subprocess.run([*cli, 'ler', t, nome, str(volta)], check=True)
             assert volta.read_bytes() == b, 'bytes diferentes'
             fs = [p for p in pasta.rglob('*') if p.is_file()]

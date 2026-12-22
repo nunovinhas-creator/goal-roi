@@ -11,6 +11,6 @@ público. Quem consegue escrever num repositório consegue ler os segredos do re
 4. Só corre ao lado da chave código com o SHA-256 fixado no próprio workflow, copiado para uma pasta limpa. Os outros
    workflows com `contents: write` podiam mudar um script no `main`, mas o `GITHUB_TOKEN` não pode mudar workflows.
 
-**Consequências.** Mudar `pinnacle_drops.py`, `pinnacle_delta.py` ou `oddspapi_recolha.py` obriga a mudar o hash na mesma PR
+**Consequências.** Mudar `pinnacle_drops.py`, `pinnacle_delta.py`, `oddspapi_recolha.py` ou `estado_partes.py` obriga a mudar o hash na mesma PR
 (`tests/test_oddspapi_separada.py` falha se faltar). Uma publicação falhada já não perde a recolha. Quem pode mudar
 workflows no `main` continua a poder chegar à chave: nenhuma separação dentro do repositório evita isso.

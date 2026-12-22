@@ -34,9 +34,9 @@ jobs:
           : > "$RUNNER_TEMP/pinnacle/lease"   # SHA lido agora; a publicação recusa se o ramo mudar entretanto
           git fetch -q --depth 1 origin pinnacle-dados
           git rev-parse FETCH_HEAD > "$RUNNER_TEMP/pinnacle/lease"
-          git show FETCH_HEAD:pinnacle_estado.json > "$RUNNER_TEMP/pinnacle/pinnacle_estado.json"
+          python3 -I scripts/estado_partes.py ler FETCH_HEAD pinnacle_estado.json "$RUNNER_TEMP/pinnacle/pinnacle_estado.json"
           if git fetch -q --depth 1 origin pinnapi-dados 2>/dev/null; then   # ao vivo, só leitura (resultados e LLM)
-            git show FETCH_HEAD:pinnapi_estado.json > "$RUNNER_TEMP/pinnacle/ao_vivo.json" || true
+            python3 -I scripts/estado_partes.py ler FETCH_HEAD pinnapi_estado.json "$RUNNER_TEMP/pinnacle/ao_vivo.json" || true
           fi
       - name: Juntar as recolhas OddsPapi por publicar
         env:
@@ -65,6 +65,7 @@ jobs:
         env:
           PUBLISH_NAME: goal-roi-pinnacle
           PUBLISH_EMAIL: goal-roi-pinnacle@users.noreply.github.com
+          ESTADO_FORMATO: ${{ vars.ESTADO_FORMATO }}
         run: |
           scripts/publish_data_branch.sh pinnacle-dados "$RUNNER_TEMP/pinnacle/lease" "pinnacle: $(date -u +%FT%TZ)" \
             "$RUNNER_TEMP/pinnacle/pinnacle.json" "$RUNNER_TEMP/pinnacle/pinnacle_estado.json" "$RUNNER_TEMP/pinnacle/pinnacle_hist.json"

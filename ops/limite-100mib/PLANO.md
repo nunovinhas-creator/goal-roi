@@ -1,7 +1,7 @@
 # Tarefa 3 — limite de 100 MiB por ficheiro no GitHub
 
-Plano e ensaios de 22/12/2026, sobre `preparacao/fontes` (#252). Nada foi integrado nem publicado nos ramos de dados. O código
-desta pasta é um protótipo; o código de produção não muda neste ramo.
+Plano aprovado em 22/12/2026, sobre `preparacao/fontes` (#252). A fase A está feita neste ramo; os ensaios abaixo correm o código final
+(`scripts/estado_partes.py` e os workflows tal como estão). Nada foi publicado nos ramos de dados.
 
 ## Resumo
 
@@ -60,7 +60,7 @@ antes. Sem cuidado, essa execução não encontrava o estado, começava do zero 
 ficheiro ausente como novo. É por isso que a fase A mantém o ficheiro inteiro e a fase B deixa um marcador, que a barreira antiga recusa.
 
 **Ensaio** (`ensaio_passagem.py`): repositório local com os dois ramos reais, os passos tirados dos workflows, as duas
-publicações ao mesmo tempo, sem rede nem chaves.
+publicações ao mesmo tempo, sem rede nem chaves. «Antigo» é o commit `c659d1e`.
 
 | Etapa | OddsPapi | pinnapi |
 |---|---|---|
@@ -91,7 +91,7 @@ encontra os mesmos jogos, campos e valores, comparados um a um.
 | pinnapi, 13/12 | 1 459 | 31 126 | 1 168 312 | `82c75b3cf331` igual |
 
 - 7 estragos por ficheiro (parte apagada, cortada ou alterada, jogo retirado, índice estragado): todos recusados.
-- `test_estado_partes.py`: a barreira recusa um jogo perdido, um fecho perdido e um fecho alterado, nas 9 combinações de formato
+- `tests/test_estado_partes.py`: a barreira recusa um jogo perdido, um fecho perdido e um fecho alterado, nas 9 combinações de formato
   publicado e novo. Aceita jogos e fechos a mais. Passa em 3.12.3 e 3.11.
 - Isto fica em produção: cada publicação junta as partes e compara com o original antes do commit.
 
@@ -172,25 +172,25 @@ da OddsPapi, guardadas e sem uso em nenhum cálculo.
 - Hoje foi um dia sem recolha nova. Com recolha, cada dia de jogos da OddsPapi acrescenta cerca de 0,4 MiB, em qualquer formato.
 - Os dois ramos juntos, comprimidos: cerca de 20 MiB hoje, 120 em 3 meses e 400 em 12. O `pinnapi-live` descarrega os dois em cada execução.
 
-## O que muda na PR da fase A
+## O que muda na fase A
 
 | Ficheiro | Mudança |
 |---|---|
-| `scripts/estado_partes.py` | Novo, a partir deste protótipo |
+| `scripts/estado_partes.py` | Novo: separa, junta e verifica |
 | `scripts/publish_data_branch.sh` | Separa e verifica antes do commit; mesmos argumentos |
-| `scripts/check_data_publication.py` | Substituído por `estado_partes.py verificar` |
+| `scripts/check_data_publication.py` | Substituído por `estado_partes.py verificar`, que também recusa a falta de um ficheiro já publicado |
 | `pinnacle-drops.yml`, `pinnapi-live.yml` | `git show REF:NOME` passa a `estado_partes.py ler REF NOME`; recebem `ESTADO_FORMATO` |
 | `pinnapi-live.yml` | Se o próprio estado não se ler, pára antes de gastar pedidos (hoje segue com um estado vazio até à barreira) |
 | `oddspapi-recolha.yml` | A mesma leitura; `estado_partes.py` entra nos ficheiros com SHA-256 fixado |
 | `scripts/build_ledger.py` | Lê as duas formas |
-| Testes, ADR 0002, `architecture.md`, `runbooks.md` | Actualizados |
+| `oddspapi_recolha.py`, `pinnacle_drops.py` | Commit à parte: vermelho se a conta não for lida e nada for recolhido |
+| Testes, ADR 0002, 0005 e 0009, `architecture.md`, `environment.md`, `runbooks.md` | Actualizados |
 
 O ramo `cross-market-lab`, em espera, lê o ficheiro inteiro: na fase B tem de passar a usar `estado_partes.py ler`.
 
 ## Por confirmar
 
 - Os tempos de descarga e de envio no GitHub real.
-- A suite completa com a mudança aplicada: só se corre na PR da fase A.
 - Os ensaios correram sem rede e sem chaves: não há pedidos à OddsPapi, à pinnapi nem ao Telegram.
 
 ## Repetir os ensaios
@@ -199,10 +199,10 @@ Em Python 3.12.3, com os ficheiros dos ramos de dados numa pasta `D` e os ramos 
 `ledger-fonte-*` já descarregados (`git fetch origin …`):
 
 ```
-python3 -m unittest discover -s ops/limite-100mib
+python3 -m unittest discover -s tests -p test_estado_partes.py
 python3 ops/limite-100mib/ensaio_perdas.py D/pinnacle_estado.json D/pinnapi_estado.json D/closes_archive.jsonl
 PY=python3 ops/limite-100mib/ensaio_ledger.sh PASTA_TEMPORARIA
-python3 ops/limite-100mib/ensaio_passagem.py . PASTA_TEMPORARIA
+python3 ops/limite-100mib/ensaio_passagem.py . PASTA_TEMPORARIA c659d1e      # c659d1e: o código antes das partes
 python3 ops/limite-100mib/previsao.py D
 python3 ops/limite-100mib/ensaio_tempos.py D/pinnacle_estado.json=pinnacle_estado.json 3.65
 python3 ops/limite-100mib/ensaio_calculo.py D 3.65 8.4

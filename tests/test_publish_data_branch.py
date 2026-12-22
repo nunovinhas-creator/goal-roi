@@ -72,7 +72,7 @@ class PublishDataBranch(unittest.TestCase):
     # ------------------------------------------------------------------ o que já está publicado não pode desaparecer
     def state(self, *ids, name='pinnapi_estado.json'):
         path = self.tmp / name
-        path.write_text(json.dumps({'version': 1, 'games': {i: {'goals': 2} for i in ids}}))
+        path.write_text(json.dumps({'version': 1, 'games': {i: {'goals': 2} for i in ids}}, separators=(',', ':')))
         return path
 
     def assert_blocked(self, result, sha, reason):
@@ -86,6 +86,8 @@ class PublishDataBranch(unittest.TestCase):
     def test_state_may_grow_but_never_lose_published_games(self):
         for name in ('pinnapi_estado.json', 'pinnacle_estado.json'):
             with self.subTest(name):
+                self.lease.write_text('')
+                self.git('push', '-q', 'origin', '--delete', 'dados') if name.startswith('pinnacle') else None
                 self.assertEqual(self.publish(self.lease, self.state('a', 'b', name=name)).returncode, 0)
                 grown = self.publish(self.lease, self.state('a', 'b', 'c', name=name))
                 self.assertEqual(grown.returncode, 0, grown.stderr)
@@ -114,19 +116,20 @@ class PublishDataBranch(unittest.TestCase):
         path = self.state('a', 'b')
         self.assertEqual(self.publish(self.lease, path).returncode, 0)
         path.write_text('')
-        path.write_text(json.dumps(pinnapi_live.load_state(path)))
+        path.write_text(json.dumps(pinnapi_live.load_state(path), separators=(',', ':')))
         self.assert_blocked(self.publish(self.lease, path), self.lease.read_text().strip(), 'perdia 2 de 2 jogos')
 
     def test_closes_archive_is_append_only(self):
         state, closes = self.state('a'), self.tmp / 'closes_archive.jsonl'
         self.assertEqual(self.publish(self.lease, state).returncode, 0)
-        closes.write_text('{"key":"1"}\n{"key":"2"}\n')
+        linhas = lambda *ks: ''.join('{"archived_at":"2026-12-2%sT10:00:00Z","key":"%s"}\n' % (min(i, 2), k) for i, k in enumerate(ks))
+        closes.write_text(linhas('1', '2'))
         first = self.publish(self.lease, state, closes)                   # ficheiro novo num ramo que já existe
         self.assertEqual(first.returncode, 0, first.stderr)
-        closes.write_text('{"key":"1"}\n{"key":"2"}\n{"key":"3"}\n')
+        closes.write_text(linhas('1', '2', '3'))
         self.assertEqual(self.publish(self.lease, state, closes).returncode, 0)
         sha = self.lease.read_text().strip()
-        for broken in ('', '{"key":"1"}\n{"key":"3"}\n', '{"key":"1"}\n{"key":"X"}\n{"key":"3"}\n{"key":"4"}\n'):
+        for broken in ('', linhas('1', '3'), linhas('1', 'X', '3', '4')):
             with self.subTest(broken):
                 closes.write_text(broken)
                 self.assert_blocked(self.publish(self.lease, state, closes), sha, 'só pode crescer')
@@ -146,6 +149,33 @@ class PublishDataBranch(unittest.TestCase):
         self.assertEqual(self.git('ls-remote', 'origin', 'refs/heads/dados').split()[0], sha)
         ok = self.publish(self.lease, plain_file(plain, '{"v": 2}'))
         self.assertEqual(ok.returncode, 0, ok.stderr)
+
+    def test_formats_and_the_way_back(self):
+        """duplo -> partes -> inteiro: o mesmo estado, sem perda, e uma perda é recusada em qualquer deles."""
+        import sys
+        sys.path.insert(0, str(SCRIPT.parent))
+        self.addCleanup(sys.path.remove, str(SCRIPT.parent))
+        import estado_partes as ep
+        path = self.state('a', 'b')
+        for formato in ('', 'partes', 'inteiro', 'partes', 'duplo'):
+            with self.subTest(formato):
+                self.env['ESTADO_FORMATO'] = formato                       # variável do repositório vazia = duplo
+                r = self.publish(self.lease, path)
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                sha = self.lease.read_text().strip()
+                nomes = self.git('ls-tree', '-r', '--name-only', sha).split()
+                self.assertEqual('pinnapi_estado/indice.json' in nomes, formato != 'inteiro')
+                self.assertEqual(ep.e_marcador(self.git('show', sha + ':pinnapi_estado.json').encode()), formato == 'partes')
+                self.assertEqual(ep.ler(ep.Ref(sha, self.ws), 'pinnapi_estado.json'), path.read_bytes())
+                self.assert_blocked(self.publish(self.lease, self.state('a')), sha, 'perdia 1 de 2 jogos')
+                self.state('a', 'b')
+        self.env['ESTADO_FORMATO'] = 'outro'
+        self.assert_blocked(self.publish(self.lease, path), sha, 'ESTADO_FORMATO desconhecido')
+
+    def test_a_published_file_cannot_be_left_out(self):
+        self.assertEqual(self.publish(self.lease, self.state('a')).returncode, 0)
+        sha = self.lease.read_text().strip()
+        self.assert_blocked(self.publish(self.lease, plain_file(self.tmp / 'pinnapi.json', '{}')), sha, 'não vai nesta publicação')
 
 
 def plain_file(path, text):

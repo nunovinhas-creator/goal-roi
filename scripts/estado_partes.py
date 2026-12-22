@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""PROTÓTIPO (Tarefa 3): estados e arquivo de fechos em partes por dia, sem ficheiros perto dos 100 MiB do GitHub.
+"""Estados e arquivo de fechos nos ramos de dados: em partes por dia, porque o GitHub recusa ficheiros de 100 MiB.
 
-    estado_partes.py separar FICHEIRO PASTA            # FICHEIRO.json|.jsonl inteiro -> PASTA/indice.json + partes
     estado_partes.py ler ORIGEM NOME SAIDA             # ORIGEM = ref do git ou pasta; aceita partes ou o ficheiro inteiro
-    estado_partes.py marcador NOME SAIDA               # ficheiro pequeno que faz o código antigo recusar publicar
-    estado_partes.py verificar SHA PASTA               # barreira: PASTA é tudo o que vai ser publicado
+    estado_partes.py preparar FORMATO PASTA            # PASTA com os ficheiros inteiros -> as formas que vão para o ramo
+    estado_partes.py verificar SHA PASTA               # barreira: PASTA é tudo o que vai ser publicado; SHA '' = ramo novo
+
+FORMATO (docs/adr/0009): duplo = inteiro + partes; partes = marcador + partes; inteiro = só o ficheiro inteiro, para voltar
+atrás. O marcador fica no lugar do ficheiro inteiro e faz o código anterior às partes recusar publicar.
 
 NOME: pinnacle_estado.json, pinnapi_estado.json ou closes_archive.jsonl. As partes ficam em NOME sem extensão:
   indice.json          ordem dos jogos, SHA-256 de cada parte e do ficheiro inteiro
@@ -14,7 +16,12 @@ NOME: pinnacle_estado.json, pinnapi_estado.json ou closes_archive.jsonl. As part
 
 Os programas continuam a ler e a escrever o ficheiro inteiro: só mudam a leitura do ramo e a publicação. As partes guardam
 os bytes originais, sem voltar a escrever o JSON; `ler` só entrega o ficheiro se o SHA-256 do inteiro for o mesmo.
-Só biblioteca padrão. Não usa a rede.
+
+Barreira: o que está publicado não pode desaparecer. Um estado vazio ou ilegível faz `load_state` recomeçar do zero sem erro,
+e o ramo não tem histórico. Os jogos publicados têm de continuar todos e o arquivo só pode crescer. Na dúvida (a versão
+publicada não se lê), não se publica. Uma poda de jogos feita de propósito tem de alterar esta regra na mesma PR.
+
+Só biblioteca padrão e sem rede: corre também no oddspapi-recolha.yml, com o SHA-256 fixado.
 """
 import hashlib
 import json
@@ -25,6 +32,7 @@ import sys
 from pathlib import Path
 
 FORMATO = 2
+FORMAS = ('duplo', 'partes', 'inteiro')
 AVISO, LIMITE = 50 * 2**20, 95 * 2**20      # o GitHub avisa aos 50 MiB e recusa aos 100 MiB
 ESTADOS = ('pinnacle_estado.json', 'pinnapi_estado.json')
 ARQUIVO = 'closes_archive.jsonl'
@@ -35,6 +43,10 @@ _ler = json.JSONDecoder().raw_decode
 
 class Erro(Exception):
     pass
+
+
+class Falta(Erro):
+    """O ramo ou o ficheiro não existe (diferente de existir e estar estragado)."""
 
 
 def sha(b):
@@ -120,7 +132,12 @@ def separar_arquivo(inteiro):
 
 def separar(nome, inteiro):
     """-> {caminho: bytes}, já com indice.json. Confirma que juntar as partes dá exactamente o ficheiro inteiro."""
-    partes, extra = (separar_arquivo if nome == ARQUIVO else separar_estado)(inteiro)
+    try:
+        partes, extra = (separar_arquivo if nome == ARQUIVO else separar_estado)(inteiro)
+    except (ValueError, LookupError, TypeError, AttributeError, RuntimeError) as e:
+        raise Erro('%s novo: vazio, cortado ou com um formato inesperado (%s)' % (nome, type(e).__name__)) from e
+    except Erro as e:
+        raise Erro('%s novo: %s' % (nome, e)) from e
     indice = {'formato': FORMATO, 'nome': nome, 'bytes': len(inteiro), 'sha256': sha(inteiro),
               'partes': {k: {'bytes': len(v), 'sha256': sha(v)} for k, v in sorted(partes.items())}, **extra}
     partes['indice.json'] = compacto(indice)
@@ -179,10 +196,11 @@ def git(*args, **kw):
 
 class Ref:
     """Ficheiros de um commit, lidos com um só `git cat-file --batch`."""
-    def __init__(self, ref):
-        r = git('ls-tree', '-r', '--full-tree', '-z', ref)
+    def __init__(self, ref, raiz_git='.'):
+        self.raiz = str(raiz_git)
+        r = git('-C', self.raiz, 'ls-tree', '-r', '--full-tree', '-z', ref)
         if r.returncode:
-            raise Erro('não consegui ler %s' % ref)
+            raise Falta('não consegui ler a versão publicada (%s)' % ref)
         self.blobs = {ln.split('\t', 1)[1]: ln.split()[2] for ln in r.stdout.decode().split('\0') if ln}
         self.p = None
 
@@ -190,7 +208,7 @@ class Ref:
         return k in self.blobs
 
     def __call__(self, k):
-        self.p = self.p or subprocess.Popen(['git', 'cat-file', '--batch'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        self.p = self.p or subprocess.Popen(['git', '-C', self.raiz, 'cat-file', '--batch'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         self.p.stdin.write(self.blobs[k].encode() + b'\n')
         self.p.stdin.flush()
         n = int(self.p.stdout.readline().split()[2])
@@ -224,7 +242,7 @@ def ler(origem, nome):
     if base + 'indice.json' in origem:
         return juntar(lambda k: origem(base + k))
     if nome not in origem:
-        raise Erro('%s não existe nesta origem' % nome)
+        raise Falta('%s não existe nesta origem' % nome)
     b = origem(nome)
     if e_marcador(b):
         raise Erro('%s é um marcador e as partes não estão no ramo' % nome)
@@ -264,11 +282,12 @@ def verificar_um(nome, velho, novo):
     if nome == ARQUIVO:
         if em_partes(novo) and em_partes(velho):
             antes = json.loads(velho(base + 'indice.json'))['partes']
+            ultimo = max(antes, default='')
             for k in sorted(antes):
                 igual = ind['partes'].get(k, {}).get('sha256') == antes[k]['sha256']
-                if not igual and not (k == max(antes) and partes.get(k, b'').startswith(velho(base + k))):
+                if not igual and not (k == ultimo and partes.get(k, b'').startswith(velho(base + k))):
                     raise Erro('%s: o arquivo só pode crescer (%s mudou)' % (nome, k))
-            if any(k < max(antes) and k not in antes for k in partes):
+            if any(k < ultimo and k not in antes for k in partes):
                 raise Erro('%s: o arquivo só pode crescer no fim' % nome)
             return '%s: %d -> %d dias' % (nome, len(antes), len(partes))
         a = ler(velho, nome)
@@ -286,12 +305,19 @@ def verificar_um(nome, velho, novo):
 
 def verificar(commit, pasta):
     """Mensagens, ou Erro. `pasta` é exactamente o que vai para o ramo."""
-    velho, novo, out = Ref(commit), Pasta(pasta), []
+    novo, out = Pasta(pasta), []
     for p in sorted(Path(pasta).rglob('*')):
         if p.is_file() and p.stat().st_size > LIMITE:
             raise Erro('%s tem %.1f MiB: o GitHub recusa a partir de 100' % (p.name, p.stat().st_size / 2**20))
         if p.is_file() and p.stat().st_size > AVISO:
             out.append('::warning::%s já tem %.1f MiB' % (p.name, p.stat().st_size / 2**20))
+    vigiados = [n for n in (*ESTADOS, ARQUIVO) if n in novo or raiz(n) + '/indice.json' in novo]
+    try:
+        velho = Ref(commit) if commit else ()
+    except Erro:
+        if vigiados:
+            raise
+        return out                                 # carteiras-dados: só ficheiros sem regra, e o commit não está no clone
     for nome in (*ESTADOS, ARQUIVO):
         base = raiz(nome) + '/indice.json'
         publicado, vai = (nome in velho or base in velho), (nome in novo or base in novo)
@@ -299,32 +325,46 @@ def verificar(commit, pasta):
             raise Erro('%s: está no ramo e não vai nesta publicação' % nome)
         if vai and nome in novo and base in novo and not e_marcador(novo(nome)) and ler(novo, nome) != novo(nome):
             raise Erro('%s: o ficheiro inteiro e as partes não são iguais' % nome)
-        if publicado:
-            out.append('publicação: ' + verificar_um(nome, velho, novo))
+        if vai and base not in novo and nome != ARQUIVO:
+            ids(ler(novo, nome), nome + ' novo')
+        if vai:
+            out.append('publicação: ' + (verificar_um(nome, velho, novo) if publicado else nome + ': ficheiro novo no ramo'))
     return out
+
+
+def escrever(partes, destino):
+    shutil.rmtree(destino, ignore_errors=True)
+    for k, v in partes.items():
+        (Path(destino) / k).parent.mkdir(parents=True, exist_ok=True)
+        (Path(destino) / k).write_bytes(v)
+
+
+def preparar(formato, pasta):
+    if formato not in FORMAS:
+        raise Erro('ESTADO_FORMATO desconhecido: %s (usar %s)' % (formato, ', '.join(FORMAS)))
+    for f in (Path(pasta) / n for n in (*ESTADOS, ARQUIVO)):
+        if formato != 'inteiro' and f.is_file():
+            escrever(separar(f.name, f.read_bytes()), f.with_suffix(''))
+            if formato == 'partes':
+                f.write_bytes(marcador(f.name))
 
 
 def main(argv):
     acao, *a = argv or ['']
     try:
-        if acao == 'separar' and len(a) == 2:
-            partes = separar(Path(a[0]).name, Path(a[0]).read_bytes())
-            shutil.rmtree(a[1], ignore_errors=True)
-            for k, v in partes.items():
-                (Path(a[1]) / k).parent.mkdir(parents=True, exist_ok=True)
-                (Path(a[1]) / k).write_bytes(v)
+        if acao == 'preparar' and len(a) == 2:
+            preparar(*a)
         elif acao == 'ler' and len(a) == 3:
             b = ler(abrir(a[0]), a[1])             # só escreve depois de conferir tudo
             Path(a[2]).write_bytes(b)
-        elif acao == 'marcador' and len(a) == 2:
-            Path(a[1]).write_bytes(marcador(a[0]))
         elif acao == 'verificar' and len(a) == 2:
             print('\n'.join(verificar(*a)))
         else:
             print(__doc__, file=sys.stderr)
             return 2
     except (Erro, OSError, ValueError, KeyError) as e:
-        print('::error title=Estado em partes::%s' % e)
+        titulo = 'Estado ilegível' if acao == 'ler' else 'Publicação bloqueada'
+        print('::error title=%s::%s.%s' % (titulo, e, '' if acao == 'ler' else ' O ramo fica como estava.'))
         return 1
     return 0
 

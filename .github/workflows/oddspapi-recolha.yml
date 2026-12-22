@@ -39,7 +39,8 @@ jobs:
         env:
           # mudar um destes ficheiros obriga a mudar o hash na mesma PR (tests/test_oddspapi_separada.py)
           CODIGO: |
-            0600d408b3a557d60b18fc0969d2791026f9953d57c86bef301550de5574c220  oddspapi_recolha.py
+            a98856e2a9616156caa2e05a2c415a57c4b45f6873180358a3c3c7cce4f2011b  estado_partes.py
+            0ffb9fd295363c6d92867ef638a20c158f9f8de07ac58bedf6c191055a94d786  oddspapi_recolha.py
             52e5cebbf9620a28ab20fbc2ce0d1ba7e9e428b5f3119eeb970e35b4981b95bd  pinnacle_delta.py
             d1cd91bc035459c9f83b6f8b7bab01e3229ebfd1662355e654164b96658105c3  pinnacle_drops.py
         run: |
@@ -50,7 +51,7 @@ jobs:
       - name: Estado publicado
         run: |
           git fetch -q --depth 1 origin pinnacle-dados
-          git show FETCH_HEAD:pinnacle_estado.json > "$RUNNER_TEMP/estado.json"
+          python3 -I "$RUNNER_TEMP/codigo/estado_partes.py" ler FETCH_HEAD pinnacle_estado.json "$RUNNER_TEMP/estado.json"
       - name: Parar se a recolha anterior ainda não foi junta
         env:
           GH_TOKEN: ${{ github.token }}

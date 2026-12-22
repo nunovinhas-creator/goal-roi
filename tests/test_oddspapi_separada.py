@@ -66,7 +66,7 @@ class Fronteira(unittest.TestCase):
         self.assertIn("    if: github.ref == 'refs/heads/main'\n", RECOLHA)
         self.assertIn('    environment: oddspapi\n', RECOLHA)
         self.assertEqual(re.findall(r'secrets\.\w+', RECOLHA), ['secrets.ODDSPAPI_API_KEY'])
-        for proibido in ('pull_request', 'workflow_run', 'actions/cache', 'pip install', 'npm ', 'publish_data_branch', 'git push'):
+        for proibido in ('pull_request', 'workflow_run', 'actions/cache', 'pip install', 'npm ', 'publish_data_branch', 'git push', 'scripts/estado_partes'):
             self.assertNotIn(proibido, RECOLHA)
         self.assertEqual([x.split('@')[0] for x in re.findall(r'uses: (\S+)', RECOLHA)], ['actions/checkout', 'actions/upload-artifact'])
         for x in re.findall(r'uses: \S+@(\S+)', RECOLHA):
@@ -78,7 +78,7 @@ class Fronteira(unittest.TestCase):
 
     def test_pinned_hashes_match_the_files(self):
         linhas, _ = codigo()
-        self.assertEqual([f for _, f in linhas], ['oddspapi_recolha.py', 'pinnacle_delta.py', 'pinnacle_drops.py'])
+        self.assertEqual([f for _, f in linhas], ['estado_partes.py', 'oddspapi_recolha.py', 'pinnacle_delta.py', 'pinnacle_drops.py'])
         for h, f in linhas:
             self.assertEqual(hashlib.sha256((ROOT/'scripts'/f).read_bytes()).hexdigest(), h,
                              '%s mudou: atualizar o hash em oddspapi-recolha.yml nesta PR' % f)
@@ -116,10 +116,10 @@ class Ataques(unittest.TestCase):
 
     def test_clean_repository_passes(self):
         self.assertEqual(self.verificar().returncode, 0)
-        self.assertEqual(sorted(p.name for p in (self.tmp/'runner/codigo').iterdir()), ['oddspapi_recolha.py', 'pinnacle_delta.py', 'pinnacle_drops.py'])
+        self.assertEqual(sorted(p.name for p in (self.tmp/'runner/codigo').iterdir()), ['estado_partes.py', 'oddspapi_recolha.py', 'pinnacle_delta.py', 'pinnacle_drops.py'])
 
     def test_altered_or_missing_script_stops_before_the_key(self):
-        for f in ('oddspapi_recolha.py', 'pinnacle_delta.py', 'pinnacle_drops.py'):
+        for f in ('estado_partes.py', 'oddspapi_recolha.py', 'pinnacle_delta.py', 'pinnacle_drops.py'):
             with self.subTest(f):
                 alvo = self.tmp/'repo/scripts'/f
                 bom = alvo.read_bytes()

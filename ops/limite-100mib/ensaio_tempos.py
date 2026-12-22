@@ -11,7 +11,8 @@ import tempfile
 import time
 from pathlib import Path
 
-import estado_partes as ep
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'scripts'))
+import estado_partes as ep  # noqa: E402
 
 
 def aumentar(b, nome, x):
@@ -58,7 +59,7 @@ def main():
         ler = ("import json,sys;json.loads(open(sys.argv[1],encoding='utf-8').read())" if nome != ep.ARQUIVO else
                "import json,sys;{json.loads(x)['key'] for x in open(sys.argv[1],encoding='utf-8').read().splitlines()}")
         r.append(medir('abrir como hoje', sys.executable, '-c', ler, str(f)))
-        r.append(medir('separar', *py, 'separar', str(f), str(Path(t)/ep.raiz(nome))))
+        r.append(medir('separar', *py, 'preparar', 'duplo', t))
         r.append(medir('ler', *py, 'ler', t, nome, str(Path(t)/'volta')))
         fs = [p for p in (Path(t)/ep.raiz(nome)).rglob('*') if p.is_file()]
         r.append('maior parte %.1f MiB em %d' % (max(p.stat().st_size for p in fs)/2**20, len(fs)))

@@ -5,7 +5,7 @@
 Lê o estado publicado, faz os pedidos à OddsPapi e escreve só o que mudou. Não liquida, não publica e não usa outras
 chaves: isso é da publicação (pinnacle-drops.yml), que não recebe esta. Antes de escrever, procura a chave na entrega.
 Se a conta não for lida (chave recusada, por exemplo) e nada for recolhido, termina com erro; se algo foi, entrega e avisa.
-Corre a partir de uma pasta só com este ficheiro, pinnacle_drops.py e pinnacle_delta.py, com os hashes confirmados.
+Corre a partir de uma pasta só com os ficheiros de hash fixado no workflow; dos outros três, importa pinnacle_drops e pinnacle_delta.
 """
 import argparse
 import base64

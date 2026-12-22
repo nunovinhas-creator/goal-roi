@@ -12,7 +12,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-import estado_partes as ep
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'scripts'))
+import estado_partes as ep  # noqa: E402
 
 repo, lista = sys.argv[1], [x for x in json.load(open(sys.argv[2])) if len(sys.argv) < 4 or x[1] == sys.argv[3]]
 formatos = sys.argv[4:] or ('atual', 'duplo', 'partes')
