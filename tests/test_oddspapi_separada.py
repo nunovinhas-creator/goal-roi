@@ -227,6 +227,33 @@ class Entrega(unittest.TestCase):
         self.assertEqual(pdelta.pendentes(runs, {'recolhas': ['4', '5']}, NOW, 24), [])
         self.assertEqual(pdelta.pendentes(None, {}, NOW, 24), [])
 
+    def test_the_workflow_step_applies_the_delivery(self):
+        """O passo tal como está no workflow, com um `gh` simulado. O argparse do Python 3.12.3 (o do runner) recusa ID=FICHEIRO
+        depois de --state; o 3.13 aceita. Por isso se corre o comando do ficheiro e não uma cópia dele."""
+        tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        antes = {'games': {'a': {'x': 1}}, 'days_done': [], 'errors': [], 'usage': {'month': '2026-12', 'used': 3}}
+        depois = copy.deepcopy(antes)
+        depois['games']['b'] = {'x': 2}
+        estado = tmp/'pinnacle/pinnacle_estado.json'
+        estado.parent.mkdir()
+        estado.write_text(json.dumps(antes), encoding='utf-8')
+        (tmp/'entrega.json').write_text(json.dumps(pdelta.diferencas(antes, depois)), encoding='utf-8')
+        runs = [{'id': 77, 'created_at': pd.iso(dt.datetime.now(dt.timezone.utc)), 'conclusion': 'success', 'head_branch': 'main'}]
+        (tmp/'lista.json').write_text(json.dumps({'workflow_runs': runs}), encoding='utf-8')
+        (tmp/'bin').mkdir()
+        gh = tmp/'bin/gh'
+        gh.write_text('#!/bin/sh\nif [ "$1" = api ]; then cat "$RUNNER_TEMP/lista.json"; exit; fi\n'
+                      'mkdir -p "$RUNNER_TEMP/entrega-$3" && cp "$RUNNER_TEMP/entrega.json" "$RUNNER_TEMP/entrega-$3/"\n', encoding='utf-8')
+        gh.chmod(0o755)
+        (tmp/'bin/python3').symlink_to(sys.executable)
+        (tmp/'env').touch()
+        env = {'PATH': '%s:%s' % (tmp/'bin', os.environ['PATH']), 'RUNNER_TEMP': str(tmp), 'GITHUB_ENV': str(tmp/'env'), 'GITHUB_REPOSITORY': 'x/y'}
+        texto = (WF/'pinnacle-drops.yml').read_text(encoding='utf-8')
+        r = subprocess.run(['bash', '-e', '-o', 'pipefail', '-c', passo(texto, 'Juntar as recolhas OddsPapi por publicar')], cwd=ROOT, env=env, capture_output=True, text=True)
+        self.assertEqual((r.returncode, (tmp/'env').read_text()), (0, ''), r.stderr)
+        final = json.loads(estado.read_text(encoding='utf-8'))
+        self.assertEqual((sorted(final['games']), final['recolhas']), (['a', 'b'], ['77']))
+
 
 class Equivalencia(unittest.TestCase):
     """O mesmo dia de jogos pelo caminho antigo (tudo junto) e pelo novo (recolher, entregar, liquidar)."""
