@@ -37,7 +37,7 @@ def linhas(resposta, catalogo):
             rows = []
             for lista in (((m.get('outcomes') or {}).get(oid) or {}).get('players') or {}).values():
                 for r in lista or []:
-                    campos.update(r)
+                    campos.update(r.keys())
                     rows.append([r.get('createdAt'), r.get('price'), r.get('limit'), r.get('active')])
             if rows:
                 out[meta['prefix'] + '|' + lado] = sorted(rows, key=lambda r: str(r[0]))

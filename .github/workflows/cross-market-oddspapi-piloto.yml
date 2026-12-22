@@ -1,10 +1,10 @@
 name: Cross-Market Lab — piloto OddsPapi
-# Isolado, só neste ramo. Corre uma vez quando muda a lista de jogos do piloto. Não escreve em ramos, não envia avisos e
+# Isolado, só neste ramo. Corre quando muda a lista de jogos ou o script do piloto. Não escreve em ramos, não envia avisos e
 # não toca nos colectores. As séries saem cifradas (termos da OddsPapi: sem redistribuição; o repositório é público).
 on:
   push:
     branches: [cross-market-lab]
-    paths: ['cross_market/piloto_jogos.json']
+    paths: ['cross_market/piloto_jogos.json', 'cross_market/oddspapi_piloto.py']
 permissions:
   contents: read
   actions: read
