@@ -60,7 +60,7 @@ antes. Sem cuidado, essa execução não encontrava o estado, começava do zero 
 ficheiro ausente como novo. É por isso que a fase A mantém o ficheiro inteiro e a fase B deixa um marcador, que a barreira antiga recusa.
 
 **Ensaio** (`ensaio_passagem.py`): repositório local com os dois ramos reais, os passos tirados dos workflows, as duas
-publicações ao mesmo tempo, sem rede nem chaves. «Antigo» é o commit `c659d1e`.
+publicações ao mesmo tempo, sem rede nem chaves. «Antigo» é o commit `c659d1e`, o último da #252.
 
 | Etapa | OddsPapi | pinnapi |
 |---|---|---|
@@ -72,6 +72,7 @@ publicações ao mesmo tempo, sem rede nem chaves. «Antigo» é o commit `c659d
 | B: execução antiga atrasada | **pára, ramo intacto** | **pára, ramo intacto** |
 | B: recolha antiga atrasada | **pára sem pedidos à OddsPapi** | — |
 | B: a seguinte continua | publica | publica |
+| Recolha nova, em todas as etapas | lê o estado; sem rede, fica vermelha | — |
 | Regresso ao inteiro, e depois código antigo | publica | publica |
 
 No fim das 10 etapas: 7 765 e 4 226 jogos, os mesmos do início, sem nenhum campo mudado; o arquivo de fechos começa pelos mesmos bytes.
@@ -139,8 +140,8 @@ intervalo vai do ritmo médio ao máximo (OddsPapi com 250 jogos todos os dias; 
 
 | Passo de publicar | Hoje | Fase A | Fase B |
 |---|---|---|---|
-| OddsPapi | 3 a 9 | 15 a 17 | 2 a 4 |
-| pinnapi (primeira das duas) | 4 a 5 | 9 a 11 | 2 a 3 |
+| OddsPapi | 3 a 9 | 15 a 18 | 3 a 4 |
+| pinnapi (primeira das duas) | 4 a 6 | 10 a 11 | 2 a 3 |
 
 - Juntar as partes ao ler demora 0,5 s (OddsPapi), 0,4 s (pinnapi) e 0,1 s (fechos).
 - **Descarregar o ramo:** igual a hoje se o servidor tiver os dados compactados (1,9 contra 2,7 s na OddsPapi). Se não tiver, mais 10 a
@@ -188,9 +189,15 @@ da OddsPapi, guardadas e sem uso em nenhum cálculo.
 
 O ramo `cross-market-lab`, em espera, lê o ficheiro inteiro: na fase B tem de passar a usar `estado_partes.py ler`.
 
+## Resultado com o código final
+
+- Suite completa: 1 677 testes em Python 3.12.3 e 3.11, sem falhas nem testes saltados.
+- Passagem (10 etapas), perdas e ledger repetidos em 3.12.3 com os scripts e os workflows deste ramo: todos passam.
+
 ## Por confirmar
 
-- Os tempos de descarga e de envio no GitHub real.
+- Os tempos de descarga e de envio no GitHub real. No ensaio, ler um ramo em partes chegou a demorar 23 a 33 s, porque o servidor local
+  tem os objectos soltos. Se no GitHub também for assim, vê-se logo nas primeiras execuções da fase A, com o regresso à mão.
 - Os ensaios correram sem rede e sem chaves: não há pedidos à OddsPapi, à pinnapi nem ao Telegram.
 
 ## Repetir os ensaios
@@ -202,7 +209,7 @@ Em Python 3.12.3, com os ficheiros dos ramos de dados numa pasta `D` e os ramos 
 python3 -m unittest discover -s tests -p test_estado_partes.py
 python3 ops/limite-100mib/ensaio_perdas.py D/pinnacle_estado.json D/pinnapi_estado.json D/closes_archive.jsonl
 PY=python3 ops/limite-100mib/ensaio_ledger.sh PASTA_TEMPORARIA
-python3 ops/limite-100mib/ensaio_passagem.py . PASTA_TEMPORARIA c659d1e      # c659d1e: o código antes das partes
+python3 ops/limite-100mib/ensaio_passagem.py . PASTA_TEMPORARIA c659d1e      # ou o commit do main anterior a esta PR
 python3 ops/limite-100mib/previsao.py D
 python3 ops/limite-100mib/ensaio_tempos.py D/pinnacle_estado.json=pinnacle_estado.json 3.65
 python3 ops/limite-100mib/ensaio_calculo.py D 3.65 8.4
