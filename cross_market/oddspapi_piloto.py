@@ -1,8 +1,8 @@
 """Cross-Market Lab — piloto OddsPapi (22/12/2026). Isolado: só lê, não escreve em nenhum ramo, não toca na produção.
 
 Pede /v4/historical-odds (Pinnacle) dos jogos de piloto_jogos.json e guarda, por selecção do tempo regulamentar, as
-linhas [createdAt, price, limit, active] tal como vêm. As séries saem só num ficheiro que o workflow cifra: os termos da
-OddsPapi não permitem redistribuir os dados e este repositório é público. No registo aparecem apenas contagens.
+linhas [createdAt, price, limit, active] tal como vêm. O ficheiro fica no disco temporário da execução e apaga-se com ela:
+os termos da OddsPapi não permitem redistribuir os dados e este repositório é público. No registo só aparecem contagens.
 
 Travões: pára se o contador de pedidos da conta subir (o histórico é suposto não gastar quota), se houver 429
 persistentes ou se 5 pedidos seguidos falharem. A chave nunca é impressa.
