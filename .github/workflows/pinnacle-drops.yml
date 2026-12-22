@@ -1,33 +1,28 @@
 name: Drops Pinnacle — teste das regras de quedas
-run-name: ${{ inputs.mode == 'settle' && 'Liquidação Pinnacle' || inputs.mode == 'scores' && 'Liquidação Pinnacle (OddsPapi /scores)' || 'Drops Pinnacle — histórico' }}
-# Separado do resto do Goal-ROI. Só lê a OddsPapi (histórico de odds da Pinnacle, grátis; fixtures e resultados com quota)
-# e a BSD (resultados, grátis).
-# Estado e relatório vão para o ramo `pinnacle-dados` (não toca em main nem em data/).
-# Dois modos: `full` (histórico + liquidação, 2×/dia) e `settle` (só liquidação, ~1 min, pedido de hora a hora pela
-# cadeia do pinnapi-live através de scripts/pinnacle_dispatch.py; nunca chama a OddsPapi).
+run-name: Liquidação Pinnacle
+# Publica o ramo `pinnacle-dados` (não toca em main nem em data/): junta as recolhas da OddsPapi, liquida e publica.
+# Não recebe a chave OddsPapi nem faz pedidos à OddsPapi: isso é só do oddspapi-recolha.yml, que não pode escrever.
+# Corre quando uma recolha termina e de hora a hora, a pedido da cadeia do pinnapi-live (scripts/pinnacle_dispatch.py).
+# Se a publicação falhar, a entrega fica 7 dias num artefacto e a execução seguinte junta-a: nenhum pedido se repete.
 on:
   workflow_dispatch:
-    inputs:
-      mode:
-        description: 'full = histórico e liquidação; settle = só liquidação'
-        type: choice
-        options: [full, settle, scores]
-        default: full
-      scores:
-        description: 'só no modo scores: quantos pedidos /scores gastar já (quota do mês, reserva de 10)'
-        type: string
-        default: '0'
-  schedule:
-    - cron: '17 6,14 * * *'   # duas vezes por dia (jogos de ontem + reler o arquivo com todos os mercados)
+  workflow_run:
+    workflows: ['OddsPapi — recolha']
+    types: [completed]
+    branches: [main]
 permissions:
   contents: write
+  actions: read        # descarregar as entregas da recolha
 concurrency:
   group: pinnacle-drops
   cancel-in-progress: false
 jobs:
   drops:
+    if: >-
+      github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -36,29 +31,33 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/pinnacle"
           : > "$RUNNER_TEMP/pinnacle/lease"   # SHA lido agora; a publicação recusa se o ramo mudar entretanto
-          if git fetch -q --depth 1 origin pinnacle-dados 2>/dev/null; then
-            git rev-parse FETCH_HEAD > "$RUNNER_TEMP/pinnacle/lease"
-            git show FETCH_HEAD:pinnacle_estado.json > "$RUNNER_TEMP/pinnacle/pinnacle_estado.json" || true
-          fi
+          git fetch -q --depth 1 origin pinnacle-dados
+          git rev-parse FETCH_HEAD > "$RUNNER_TEMP/pinnacle/lease"
+          git show FETCH_HEAD:pinnacle_estado.json > "$RUNNER_TEMP/pinnacle/pinnacle_estado.json"
           if git fetch -q --depth 1 origin pinnapi-dados 2>/dev/null; then   # ao vivo, só leitura (resultados e LLM)
             git show FETCH_HEAD:pinnapi_estado.json > "$RUNNER_TEMP/pinnacle/ao_vivo.json" || true
           fi
-      - name: Histórico Pinnacle e resultados
+      - name: Juntar as recolhas OddsPapi por publicar
         env:
-          ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          estado="$RUNNER_TEMP/pinnacle/pinnacle_estado.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/oddspapi-recolha.yml/runs?branch=main&status=success&per_page=30" > "$RUNNER_TEMP/runs.json" \
+            || { echo '{}' > "$RUNNER_TEMP/runs.json"; echo "ENTREGA_FALHOU=lista de recolhas" >> "$GITHUB_ENV"; }
+          for id in $(python3 scripts/pinnacle_delta.py pendentes --state "$estado" --horas 160 < "$RUNNER_TEMP/runs.json"); do
+            if gh run download "$id" --repo "$GITHUB_REPOSITORY" --name entrega-oddspapi --dir "$RUNNER_TEMP/entrega-$id" \
+               && python3 scripts/pinnacle_delta.py aplicar --state "$estado" "$id=$RUNNER_TEMP/entrega-$id/entrega.json"; then :
+            else
+              echo "ENTREGA_FALHOU=recolha $id" >> "$GITHUB_ENV"   # a liquidação segue; a execução seguinte volta a tentar
+            fi
+          done
+      - name: Liquidar
+        env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
           HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           MASTER_BRAIN_LLM_API_KEY: ${{ secrets.MASTER_BRAIN_LLM_API_KEY }}
-          ODDSPAPI_MONTHLY_LIMIT: ${{ vars.ODDSPAPI_MONTHLY_LIMIT }}
-          PINNACLE_BACKFILL_FROM: ${{ vars.PINNACLE_BACKFILL_FROM }}
-          MODE: ${{ inputs.mode || 'full' }}
-          SCORES: ${{ inputs.scores || '0' }}
-        run: |
-          extra=""
-          if [ "$MODE" = "settle" ]; then extra="--settle-only"; fi
-          if [ "$MODE" = "scores" ]; then extra="--scores $(printf '%d' "$SCORES" 2>/dev/null || echo 0)"; fi
-          python3 -u scripts/pinnacle_drops.py --state "$RUNNER_TEMP/pinnacle/pinnacle_estado.json" --out "$RUNNER_TEMP/pinnacle/pinnacle.json" --other "$RUNNER_TEMP/pinnacle/ao_vivo.json" $extra
+        run: python3 -u scripts/pinnacle_drops.py --state "$RUNNER_TEMP/pinnacle/pinnacle_estado.json" --out "$RUNNER_TEMP/pinnacle/pinnacle.json" --other "$RUNNER_TEMP/pinnacle/ao_vivo.json"
       - name: Extracto do histórico para o separador Backtest
         run: python3 -u scripts/backtest_hist.py --state "$RUNNER_TEMP/pinnacle/pinnacle_estado.json" --source pinnacle --out "$RUNNER_TEMP/pinnacle/pinnacle_hist.json"
       - name: Publicar no ramo pinnacle-dados
@@ -68,3 +67,6 @@ jobs:
         run: |
           scripts/publish_data_branch.sh pinnacle-dados "$RUNNER_TEMP/pinnacle/lease" "pinnacle: $(date -u +%FT%TZ)" \
             "$RUNNER_TEMP/pinnacle/pinnacle.json" "$RUNNER_TEMP/pinnacle/pinnacle_estado.json" "$RUNNER_TEMP/pinnacle/pinnacle_hist.json"
+      - name: Assinalar uma entrega por juntar
+        if: env.ENTREGA_FALHOU != ''
+        run: echo "::error::por juntar — $ENTREGA_FALHOU. A entrega fica 7 dias no artefacto." && exit 1

@@ -71,7 +71,7 @@ jobs:
           [ -s "$RUNNER_TEMP/pinnapi/pinnapi_hist.json" ] || echo '{"version":1,"source":"pinnapi","games":[]}' > "$RUNNER_TEMP/pinnapi/pinnapi_hist.json"
           scripts/publish_data_branch.sh pinnapi-dados "$RUNNER_TEMP/pinnapi/lease" "pinnapi: envios $(date -u +%FT%TZ)" \
             "$RUNNER_TEMP/pinnapi/pinnapi.json" "$RUNNER_TEMP/pinnapi/pinnapi_estado.json" "$RUNNER_TEMP/pinnapi/closes_archive.jsonl" "$RUNNER_TEMP/pinnapi/pinnapi_hist.json"
-      # Histórico completo (OddsPapi) se não correu há mais de 11 h; senão, liquidação de hora a hora (~1 min).
+      # Recolha OddsPapi se não correu há mais de 11 h; senão, liquidação de hora a hora (~1 min).
       # scripts/pinnacle_dispatch.py nunca pede com outra execução à espera (o GitHub cancelaria a que estava à espera).
       - name: Histórico Pinnacle e liquidação de hora a hora
         if: always() && github.ref == 'refs/heads/main'
@@ -80,10 +80,15 @@ jobs:
         run: |
           # o script vem do commit desta execução (a publicação já não mexe na pasta de trabalho, mas fica explícito)
           git show "$GITHUB_SHA:scripts/pinnacle_dispatch.py" > "$RUNNER_TEMP/pinnacle_dispatch.py"
-          mode=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pinnacle-drops.yml/runs?per_page=30" | python3 "$RUNNER_TEMP/pinnacle_dispatch.py" || echo none)
-          echo "pinnacle-drops: $mode"
-          if [ "$mode" = "full" ] || [ "$mode" = "settle" ]; then
-            gh workflow run pinnacle-drops.yml --ref main --repo "$GITHUB_REPOSITORY" -f mode="$mode" || true
+          for w in pinnacle-drops oddspapi-recolha; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$w.yml/runs?per_page=30" > "$RUNNER_TEMP/$w.json" || true
+          done
+          mode=$(python3 "$RUNNER_TEMP/pinnacle_dispatch.py" "$RUNNER_TEMP/pinnacle-drops.json" "$RUNNER_TEMP/oddspapi-recolha.json" || echo none)
+          echo "pedido: $mode"
+          if [ "$mode" = "full" ]; then
+            gh workflow run oddspapi-recolha.yml --ref main --repo "$GITHUB_REPOSITORY" -f mode=full || true
+          elif [ "$mode" = "settle" ]; then
+            gh workflow run pinnacle-drops.yml --ref main --repo "$GITHUB_REPOSITORY" || true
           fi
       # Cadeia (como na recolha do ScanGoal): espera e pede a execução seguinte. Uma execução nova que chegue entretanto
       # fica à espera no mesmo grupo de concorrência; nunca há duas a correr ao mesmo tempo.

@@ -1,7 +1,9 @@
+import contextlib
 import datetime as dt
 import io
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -212,33 +214,35 @@ class SettleOnly(unittest.TestCase):
 class Dispatch(unittest.TestCase):
     NOW = dt.datetime(2026, 12, 9, 12, tzinfo=UTC)
 
-    def run_(self, mins_ago, status='completed', title='Drops Pinnacle — histórico'):
-        return {'created_at': pd.iso(self.NOW - dt.timedelta(minutes=mins_ago)), 'status': status, 'display_title': title}
+    def run_(self, mins_ago, status='completed'):
+        return {'created_at': pd.iso(self.NOW - dt.timedelta(minutes=mins_ago)), 'status': status}
 
     def test_full_when_history_old_and_nothing_waiting(self):
-        self.assertEqual(disp.decide([self.run_(12 * 60)], self.NOW), 'full')
-        self.assertEqual(disp.decide([], self.NOW), 'full')
+        self.assertEqual(disp.decide([], [self.run_(12 * 60)], self.NOW), 'full')
+        self.assertEqual(disp.decide([], [], self.NOW), 'full')
+        for status in ('queued', 'in_progress'):
+            self.assertNotEqual(disp.decide([], [self.run_(12 * 60, status)], self.NOW), 'full')
 
     def test_settle_hourly_only_when_idle(self):
-        runs = [self.run_(60, title='Liquidação Pinnacle'), self.run_(5 * 60)]
-        self.assertEqual(disp.decide(runs, self.NOW), 'settle')
-        self.assertEqual(disp.decide([self.run_(30, title='Liquidação Pinnacle'), self.run_(5 * 60)], self.NOW), 'none')
-        self.assertEqual(disp.decide([self.run_(70, 'in_progress'), self.run_(5 * 60)], self.NOW), 'none')
+        full = [self.run_(5 * 60)]
+        self.assertEqual(disp.decide([self.run_(60)], full, self.NOW), 'settle')
+        self.assertEqual(disp.decide([self.run_(30)], full, self.NOW), 'none')
+        self.assertEqual(disp.decide([self.run_(70, 'in_progress')], full, self.NOW), 'none')
+        self.assertEqual(disp.decide([self.run_(70, 'queued')], full, self.NOW), 'none')
 
-    def test_never_requests_while_one_is_waiting(self):
-        runs = [self.run_(2, 'queued'), self.run_(12 * 60)]
-        self.assertEqual(disp.decide(runs, self.NOW), 'none')
+    def test_settle_is_not_held_by_a_running_collection(self):
+        self.assertEqual(disp.decide([self.run_(60)], [self.run_(50, 'in_progress')], self.NOW), 'settle')
 
-    def test_full_may_queue_behind_a_running_settle(self):
-        runs = [self.run_(1, 'in_progress', 'Liquidação Pinnacle'), self.run_(12 * 60)]
-        self.assertEqual(disp.decide(runs, self.NOW), 'full')
-
-    def test_bad_input(self):
-        sys.stdin = io.StringIO('não é json')
-        try:
-            disp.main()
-        finally:
-            sys.stdin = sys.__stdin__
+    def test_bad_input_asks_for_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            bom, mau = Path(d)/'bom.json', Path(d)/'mau.json'
+            bom.write_text('{"workflow_runs": []}')
+            mau.write_text('{"message": "Not Found"}')
+            for args in ([], [str(bom)], [str(bom), str(mau)], [str(mau), str(bom)], [str(bom), str(Path(d)/'falta.json')]):
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    disp.main(args)
+                self.assertEqual(out.getvalue().strip(), 'none', args)
 
 
 if __name__ == '__main__':

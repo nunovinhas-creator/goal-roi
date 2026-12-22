@@ -145,3 +145,17 @@ ramo chegou vazio ou cortado?) e a última alteração a `load_state` ou a `STAT
 
 **Não fazer.** Retirar a verificação para desbloquear: o ramo não tem histórico e a versão boa seria apagada. Uma poda
 de jogos feita de propósito altera a regra em `scripts/check_data_publication.py`, na mesma PR.
+
+---
+
+## 6. Recolha OddsPapi por juntar
+
+**Sintoma.** `pinnacle-drops` a vermelho com «por juntar», ou `oddspapi-recolha` a vermelho com «recolha por juntar».
+
+**Efeito.** A liquidação continua. A recolha seguinte não faz pedidos enquanto a anterior não estiver junta (24 h).
+
+**Recuperar.** Correr o `pinnacle-drops` à mão: volta a tentar todas as entregas das últimas 160 h. Se o artefacto tiver
+sido apagado, a recolha volta a arrancar sozinha ao fim de 24 h e pede outra vez esses dias.
+
+**«Código verificado» a vermelho.** Um dos três ficheiros mudou sem o hash. Se não foi uma PR tua, tratar como
+alteração não autorizada: ver o último commit desse ficheiro antes de atualizar o hash.

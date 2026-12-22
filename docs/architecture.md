@@ -13,7 +13,8 @@ As decisões de fundo estão em [`docs/adr/`](adr/README.md); as variáveis de a
 | `continuity.yml` | de 15 em 15 min e depois de cada recolha | Repõe a cadeia de recolhas se parar | — |
 | `dropping-odds.yml` | depois de cada recolha | Piloto de avisos de quedas de odds (handicap) | `main` (diário próprio) |
 | `pinnapi-live.yml` | de 20 em 20 min (`:09, :29, :49`) | Odds Pinnacle pré-jogo; cérebro dos drops e Over provável; avisos Telegram em duas fases ([ADR 0004](adr/0004-pinnapi-two-phase-telegram.md)) | `pinnapi-dados` |
-| `pinnacle-drops.yml` | 06:17 e 14:17 UTC | Teste das regras de quedas Pinnacle (OddsPapi) | `pinnacle-dados` |
+| `oddspapi-recolha.yml` | 06:17 e 14:17 UTC | Pede o histórico à OddsPapi. Único com a chave; não pode escrever ([ADR 0005](adr/0005-oddspapi-recolha-separada.md)) | — (artefacto de 7 dias) |
+| `pinnacle-drops.yml` | quando a recolha termina e de hora a hora | Junta a recolha, liquida e publica. Sem a chave OddsPapi | `pinnacle-dados` |
 | `carteiras.yml` | de hora a hora (`:23`) | Estudo das carteiras Polymarket | `carteiras-dados` |
 | `tests.yml` | cada push e PR | `ruff`, `pip-audit`, testes | — |
 | outros (`fase1-auditoria`, `initialize-workers-ai-budget`, `pinnapi-probe`, `polymarket-rehearsal`) | à mão | auditorias e preparação | — |
