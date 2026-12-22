@@ -91,7 +91,7 @@ chats. Os outros valores, quando não são os de omissão, estão escritos nos w
 | Variável | Para quê | Omissão |
 |---|---|---|
 | `PUBLISH_NAME` / `PUBLISH_EMAIL` | Autor do commit de dados | `goal-roi-data` |
-| `ESTADO_FORMATO` | Forma dos estados e do arquivo de fechos nos ramos de dados: `duplo`, `partes` ou `inteiro` ([ADR 0009](adr/0009-estados-em-partes.md)). Variável do repositório | `duplo` |
+| `ESTADO_FORMATO` | Forma dos estados e do arquivo de fechos nos ramos de dados: `duplo`, `partes` ou `inteiro` ([ADR 0009](adr/0009-estados-em-partes.md)). Variável do repositório; vazia, a passagem a `partes` é automática aos 80 MiB | `duplo` |
 
 ## Workflows (só lidas por passos de shell ou scripts de CI)
 

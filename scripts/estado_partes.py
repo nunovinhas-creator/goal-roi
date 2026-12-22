@@ -6,7 +6,7 @@
     estado_partes.py verificar SHA PASTA               # barreira: PASTA é tudo o que vai ser publicado; SHA '' = ramo novo
 
 FORMATO (docs/adr/0009): duplo = inteiro + partes; partes = marcador + partes; inteiro = só o ficheiro inteiro, para voltar
-atrás. O marcador fica no lugar do ficheiro inteiro e faz o código anterior às partes recusar publicar.
+atrás. Em duplo, um ficheiro acima de 80 MiB passa sozinho a marcador + partes: ninguém tem de se lembrar de mudar a variável. O marcador fica no lugar do ficheiro inteiro e faz o código anterior às partes recusar publicar.
 
 NOME: pinnacle_estado.json, pinnapi_estado.json ou closes_archive.jsonl. As partes ficam em NOME sem extensão:
   indice.json          ordem dos jogos, SHA-256 de cada parte e do ficheiro inteiro
@@ -34,6 +34,7 @@ from pathlib import Path
 FORMATO = 2
 FORMAS = ('duplo', 'partes', 'inteiro')
 AVISO, LIMITE = 50 * 2**20, 95 * 2**20      # o GitHub avisa aos 50 MiB e recusa aos 100 MiB
+SO_PARTES = 80 * 2**20                      # em duplo, acima disto o ficheiro inteiro deixa de ir para o ramo
 ESTADOS = ('pinnacle_estado.json', 'pinnapi_estado.json')
 ARQUIVO = 'closes_archive.jsonl'
 DIA = re.compile(r'\d{4}-\d\d-\d\d')
@@ -344,9 +345,12 @@ def preparar(formato, pasta):
         raise Erro('ESTADO_FORMATO desconhecido: %s (usar %s)' % (formato, ', '.join(FORMAS)))
     for f in (Path(pasta) / n for n in (*ESTADOS, ARQUIVO)):
         if formato != 'inteiro' and f.is_file():
+            grande = f.stat().st_size > SO_PARTES
             escrever(separar(f.name, f.read_bytes()), f.with_suffix(''))
-            if formato == 'partes':
+            if formato == 'partes' or grande:
                 f.write_bytes(marcador(f.name))
+                if formato == 'duplo':
+                    print('::notice::%s passou dos %d MiB: vai só em partes' % (f.name, SO_PARTES // 2**20))
 
 
 def main(argv):

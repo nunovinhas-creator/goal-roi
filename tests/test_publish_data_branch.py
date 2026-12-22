@@ -172,6 +172,29 @@ class PublishDataBranch(unittest.TestCase):
         self.env['ESTADO_FORMATO'] = 'outro'
         self.assert_blocked(self.publish(self.lease, path), sha, 'ESTADO_FORMATO desconhecido')
 
+    def test_a_big_file_goes_to_parts_by_itself(self):
+        """Sem mexer na variável: aos 80 MiB o ficheiro inteiro sai do ramo, e continua a ler-se e a voltar atrás."""
+        import sys
+        sys.path.insert(0, str(SCRIPT.parent))
+        self.addCleanup(sys.path.remove, str(SCRIPT.parent))
+        import estado_partes as ep
+        path = self.state('a', 'b')
+        pequeno = path.read_bytes()
+        grande = pequeno[:-1] + b',"cheio":"' + b'x' * (ep.SO_PARTES - len(pequeno)) + b'"}'
+        self.assertGreater(len(grande), ep.SO_PARTES)
+        for conteudo, formato, marcador in ((pequeno, '', False), (grande, '', True), (grande, '', True), (grande, 'inteiro', False), (pequeno, 'duplo', False)):
+            with self.subTest(formato=formato, bytes=len(conteudo)):
+                self.env['ESTADO_FORMATO'] = formato
+                path.write_bytes(conteudo)
+                r = self.publish(self.lease, path)
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                sha = self.lease.read_text().strip()
+                self.assertEqual(ep.e_marcador(self.git('show', sha + ':pinnapi_estado.json').encode()), marcador)
+                self.assertEqual('vai só em partes' in r.stdout, marcador)
+                self.assertEqual(ep.ler(ep.Ref(sha, self.ws), 'pinnapi_estado.json'), conteudo)
+        path.write_bytes(grande.replace(b'"a":', b'"z":'))
+        self.assert_blocked(self.publish(self.lease, path), sha, 'perdia 1 de 2 jogos')
+
     def test_a_published_file_cannot_be_left_out(self):
         self.assertEqual(self.publish(self.lease, self.state('a')).returncode, 0)
         sha = self.lease.read_text().strip()
