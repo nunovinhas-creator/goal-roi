@@ -107,6 +107,7 @@ def main(piloto, series):
     lag, casos = [], C()
     verdade, parada = collections.defaultdict(C), collections.defaultdict(C)
     fecho, verd_ini = C(), C()
+    controlo, princ, difs, dur = C(), collections.defaultdict(C), collections.defaultdict(list), collections.defaultdict(list)
     for r in ok:
         j = info[r['fixtureId']]
         real = seg(j['inicio_oddspapi'])
@@ -154,6 +155,21 @@ def main(piloto, series):
                 act[(d, familia(k))]['activa' if e and e[3] else 'inactiva' if e else 'ainda sem registo'] += 1
         com_todos += bons == 5
         est5[j['estrato']] += bons == 5
+        # quanto dura uma inactividade nas últimas 24 h: suspensão que volta ou retirada até ao início
+        for k, s in sx.items():
+            ini = None
+            for x in s.r:
+                if x[0] >= ko:
+                    break
+                if x[0] < ko - 86400:
+                    continue
+                if not x[3] and ini is None:
+                    ini = x[0]
+                elif x[3] and ini is not None:
+                    dur['volta'].append((x[0] - ini) / 60)
+                    ini = None
+            if ini is not None:
+                dur['até ao início'].append((ko - ini) / 60)
         # limite de aposta na linha mais equilibrada
         for d in (360, 60, 1):
             for f in FAM:
@@ -200,6 +216,33 @@ def main(piloto, series):
         if not e:
             continue
         visto = sorted({seg(a) for rows in e['mk'].values() for a, _ in rows if seg(a) < ko})   # instantes em que ESTE jogo foi visto
+        # linha principal de cada família no último instante em que o jogo foi visto antes de cada momento
+        own = collections.defaultdict(dict)
+        for k, rows in e['mk'].items():
+            own[mercado(k)][k.rsplit('|', 1)[1]] = [(seg(a), o) for a, o in rows if seg(a) < ko]
+        for d in MOMENTOS + (0,):
+            t = ko - d * 60 - (d == 0)
+            i = bisect.bisect_right(visto, t) - 1
+            if i < 0:
+                continue
+            g = visto[i]
+            for f in FAM:
+                c = []
+                for m, ld in own.items():
+                    if familia(m + '|x') != f or set(ld) != set(LADOS[f]):
+                        continue
+                    v = [[x for x in ld[z] if x[0] <= g] for z in LADOS[f]]
+                    if all(v):
+                        pr = [1 / x[-1][1] for x in v]
+                        c.append((abs(pr[0] / sum(pr) - .5), m, [x / sum(pr) for x in pr], max(x[-1][0] for x in v)))
+                if not c:
+                    continue
+                _, m, po, mudou = min(c)
+                pa = activos(sx, m, g)
+                nome = 'mudou agora' if mudou == g else 'não mudou'
+                princ[(f, nome)]['sem mercado activo' if pa is None else 'igual (<= 0,1 pp)' if max(abs(a - b) for a, b in zip(pa, po)) <= .001 else 'diferente'] += 1
+                if d == 0 and activos(sx, m, ko - 1):
+                    difs[f].append(100 * max(abs(a - b) for a, b in zip(activos(sx, m, ko - 1), po)))
         for k, rows in e['mk'].items():
             s = sx.get(k)
             rr = [(seg(a), o) for a, o in rows if seg(a) < ko]
@@ -207,6 +250,9 @@ def main(piloto, series):
                 casos['selecção só na recolha própria'] += 1
                 continue
             casos['selecção nas duas'] += 1
+            for a, _ in rr[1:]:                            # a recolha própria prova que a odd estava à venda neste instante
+                x = s.em(a)
+                controlo['activa' if x and x[3] else 'inactiva' if x else 'sem registo'] += 1
             for a, b in zip(rr, rr[1:]):
                 x = s.em(b[0])
                 if x and igual(x[1], b[1]):
@@ -256,6 +302,10 @@ def main(piloto, series):
                       '% atraso <= 20,5 min': pct(sum(x <= 1230 for x in lag), len(lag))})
     out('verdade_por_idade', {k: dict(v, n=sum(v.values()), **{'% inalterada': pct(v['inalterada'], sum(v.values()))}) for k, v in sorted(verdade.items())})
     out('odd_que_nao_mudou', {str(k): dict(v) for k, v in sorted(parada.items(), key=str)})
+    out('controlo_active', dict(controlo, **{'% activa': pct(controlo['activa'], sum(controlo.values()))}))
+    out('linha_principal', {'%s, %s' % k: v for k, v in sorted(princ.items())})
+    out('inactividade_min', {k: {'n': len(v), 'p10,p50,p90': q(v, .1, .5, .9)} for k, v in dur.items()})
+    out('fecho_dif_pp', {f: {'n': len(v), 'p50,p90': q(v, .5, .9)} for f, v in difs.items()})
     out('fecho', {'recolha própria vs OddsPapi na hora marcada': fecho, 'hora marcada vs real': verd_ini})
 
 
