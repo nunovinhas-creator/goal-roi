@@ -46,6 +46,7 @@ class Fontes(unittest.TestCase):
     def test_no_raw_engine_names_on_the_page(self):
         self.assertNotRegex(PAGE, r'esc\(row\.source')
         self.assertNotIn('Mercados principais</option>', PAGE)
+        self.assertNotRegex(PAGE, r'Pinnacle\s*(/|e a|ou a?)\s*pinnapi')          # a Pinnacle é a casa, não um fornecedor
 
     def test_result_origin(self):
         self.assertEqual(node("[F.resultado('bsd'), F.resultado('espn', 'outro:ao vivo'), F.resultado('sportscore', 'aproximada'), F.resultado(null)]"),
@@ -56,6 +57,8 @@ class Fontes(unittest.TestCase):
         self.assertIn('pinnapi', so)
         self.assertNotIn('OddsPapi):', so)
         self.assertNotIn('Fecho', so)
+        self.assertIn('Como se mede a abertura<', so)             # não promete o que a área não mostra
+        self.assertIn('Como se medem a abertura e o fecho<', node("F.bloco('pinnapi', 'abertura fecho')"))
         self.assertEqual(node("F.bloco('oddspapi pinnapi', 'abertura fecho')").count('<li>'), 4)
 
     def test_backtest_extract_carries_source_and_result_origin(self):

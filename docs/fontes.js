@@ -9,7 +9,7 @@
     oddspapi: {
       dados: 'OddsPapi', url: 'https://oddspapi.io/', casa: 'Pinnacle',
       abertura: 'preço em vigor 24 h antes do início ou, se não havia, o primeiro dessas 24 h',
-      fecho: 'último preço antes da hora real de início indicada pela OddsPapi'
+      fecho: 'último preço antes da hora real de início indicada pela OddsPapi ou, sem ela, da hora marcada'
     },
     pinnapi: {
       dados: 'pinnapi', url: 'https://pinnapi.com/', casa: 'Pinnacle',
@@ -45,7 +45,7 @@
       return (tem('abertura') ? '<li><b>Abertura (' + FONTES[k].dados + '):</b> ' + FONTES[k].abertura + '.</li>' : '') +
         (tem('fecho') ? '<li><b>Fecho (' + FONTES[k].dados + '):</b> ' + FONTES[k].fecho + '.</li>' : '');
     }).join('');
-    return '<p>' + html + '</p>' + (como ? '<details><summary>Como se medem a abertura e o fecho</summary><ul>' + como + '</ul></details>' : '');
+    return '<p>' + html + '</p>' + (como ? '<details><summary>Como se mede' + (tem('abertura') && tem('fecho') ? 'm a abertura e o fecho' : tem('abertura') ? ' a abertura' : ' o fecho') + '</summary><ul>' + como + '</ul></details>' : '');
   }
   function preencher(doc) {
     Array.prototype.forEach.call(doc.querySelectorAll('[data-fontes]'), function (el) {

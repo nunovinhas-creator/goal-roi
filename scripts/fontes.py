@@ -7,7 +7,7 @@ FONTES = {
     'oddspapi': {
         'dados': 'OddsPapi', 'url': 'https://oddspapi.io/', 'casa': 'Pinnacle',
         'abertura': 'preço em vigor 24 h antes do início ou, se não havia, o primeiro dessas 24 h',
-        'fecho': 'último preço antes da hora real de início indicada pela OddsPapi',
+        'fecho': 'último preço antes da hora real de início indicada pela OddsPapi ou, sem ela, da hora marcada',
     },
     'pinnapi': {
         'dados': 'pinnapi', 'url': 'https://pinnapi.com/', 'casa': 'Pinnacle',
