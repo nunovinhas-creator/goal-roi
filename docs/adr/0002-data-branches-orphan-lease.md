@@ -14,3 +14,10 @@ substituição do commit único).
 
 **Consequências.** Uma corrida entre execuções falha em vez de perder dados. Duas publicações na mesma execução
 encadeiam o lease ([0004](0004-pinnapi-two-phase-telegram.md)).
+
+**Atualização (22/12/2026).** O lease protege contra corridas, mas não olha para o conteúdo: com o ficheiro de estado vazio
+ou ilegível, `load_state` recomeça do zero sem erro, e publicá-lo apagava todos os jogos sem versão anterior no ramo.
+Antes do commit, `scripts/check_data_publication.py` compara com o SHA do lease: `pinnapi_estado.json` e
+`pinnacle_estado.json` não podem perder jogos já publicados, e `closes_archive.jsonl` só pode crescer. Se falhar, não se
+publica nada. Uma poda de jogos feita de propósito tem de alterar essa regra na mesma PR
+([runbook 5](../runbooks.md#5-publicação-bloqueada)).
