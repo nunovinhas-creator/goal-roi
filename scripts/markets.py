@@ -91,6 +91,28 @@ def record(ev, snap, ts):
         rows = mk.setdefault(k, [])
         if not rows or rows[-1][1] != v:
             rows.append([ts, v])
+    mark_seen(ev, snap, ts)
+
+
+def mark_seen(ev, snap, ts):
+    """Hora em que cada odd foi vista pela última vez, mudasse ou não: a série `mk` só diz quando mudou.
+
+    ev['last_seen'] = última fotografia com o jogo. ev['gone'] = {chave: hora}, só para as seleções que já não vinham
+    nessa fotografia (a Pinnacle retira linhas e mantém o jogo), com a última em que vinham; None = não se sabe (retirada
+    antes de 22/12/2026, quando isto não se gravava). Uma linha que volta sai de `gone`."""
+    gone = ev.setdefault('gone', {})
+    for k in ev.get('mk') or {}:
+        if k in snap:
+            gone.pop(k, None)
+        elif k not in gone:
+            gone[k] = ev.get('last_seen')
+    ev['last_seen'] = ts
+
+
+def seen_at(ev, key):
+    """Hora (ISO) da última fotografia em que a seleção `key` vinha, ou None se não se sabe."""
+    gone = ev.get('gone') or {}
+    return gone[key] if key in gone else ev.get('last_seen')
 
 
 def close_card(ev, kickoff, coverage_h, min_cov=None):

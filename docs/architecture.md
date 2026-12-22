@@ -59,6 +59,19 @@ reader ──► messages.jsonl ──► parser (sinal → aposta) ──► re
 | `pinnapi-dados`, `pinnacle-dados`, `carteiras-dados` | um único commit por publicação, substituído com `--force-with-lease` ([ADR 0002](adr/0002-data-branches-orphan-lease.md)); protegidos contra apagamento; os dois da Pinnacle não publicam se fossem perder jogos ou fechos |
 | cache do Actions `brain-memory-*` | memória do cérebro entre recolhas ([ADR 0007](adr/0007-brain-memory.md)) |
 
+### Horas do fecho Pinnacle (`pinnapi-dados`)
+
+As odds só são gravadas quando mudam. Por isso há duas horas em cada linha de `closes_archive.jsonl`:
+
+| Campo | Significado |
+|---|---|
+| `ts_photo`, `min_before_ko` | última vez que a odd **mudou** antes do início |
+| `last_seen`, `seen_before_ko` | última fotografia em que a linha ainda era **oferecida** (`null` = não se sabe) |
+
+`min_before_ko` alto com `seen_before_ko` baixo é uma odd parada, e o fecho é bom. Com os dois altos, a linha foi retirada
+ou deixou de ser recolhida, e não serve de fecho para a CLV. No estado, cada jogo tem `last_seen` e, se houver, `gone`
+(seleções de `mk` já retiradas e a última hora em que foram vistas). Só existe em jogos fechados depois de 22/12/2026.
+
 ### Backtest Pinnacle (`docs/pinnacle.html`)
 
 O separador **Backtest** usa o motor independente `docs/backtest-core.js`. Normaliza os feeds publicados nas branches

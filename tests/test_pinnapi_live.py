@@ -252,6 +252,68 @@ class ClosesArchive(unittest.TestCase):
         self.assertFalse(ml['complete'])
         self.assertNotIn('away', ml['outcomes'])
 
+    def test_unchanged_odds_are_seen_until_the_last_photo(self):
+        st = pl.load_state('/nonexistent')
+        api = FakeApi(st)
+        api.events = [self.ev(2.10)]
+        for minutes in (300, 40, 20):                                # a odd nunca muda
+            self.run_at(st, api, KICK - dt.timedelta(minutes=minutes))
+        api.events = []                                              # o jogo começou: sai da lista
+        self.run_at(st, api, KICK + dt.timedelta(minutes=5))
+        closes = []
+        self.run_at(st, api, KICK + dt.timedelta(hours=4), closes)
+        for r in closes:
+            self.assertEqual((r['min_before_ko'], r['seen_before_ko']), (300.0, 20.0), r['key'])
+            self.assertEqual(r['last_seen'], pl.pd.iso(KICK - dt.timedelta(minutes=20)))
+        game = st['games']['1']
+        self.assertEqual(game['last_seen'], pl.pd.iso(KICK - dt.timedelta(minutes=20)))
+        self.assertNotIn('gone', game)
+
+    def test_withdrawn_line_is_not_reported_as_fresh(self):
+        st = pl.load_state('/nonexistent')
+        api = FakeApi(st)
+        without = self.ev(2.10)
+        del without['periods']['num_0']['totals']['3.5']
+        for minutes, e in ((300, self.ev(2.10)), (120, without), (100, self.ev(2.10)), (80, self.ev(2.10)), (60, without), (20, without)):
+            api.events = [e]                                         # retirada, volta, e é retirada de vez
+            self.run_at(st, api, KICK - dt.timedelta(minutes=minutes))
+        closes = []
+        self.run_at(st, api, KICK + dt.timedelta(hours=4), closes)
+        by = {r['key']: r['seen_before_ko'] for r in closes}
+        self.assertEqual(by, {'1|ah|-0.5': 20.0, '1|ml|': 20.0, '1|tot|2.5': 20.0, '1|tot|3.5': 80.0})
+        self.assertEqual(st['games']['1']['gone'], {k: pl.pd.iso(KICK - dt.timedelta(minutes=80)) for k in ('tot|3.5|over', 'tot|3.5|under')})
+
+    def test_missed_photos_do_not_refresh_last_seen(self):
+        st = pl.load_state('/nonexistent')
+        api = FakeApi(st)
+        api.events = [self.ev(2.10)]
+        self.run_at(st, api, KICK - dt.timedelta(minutes=90))
+        api.events = []                                              # fotografias sem o jogo
+        self.run_at(st, api, KICK - dt.timedelta(minutes=20))
+        closes = []
+        self.run_at(st, api, KICK + dt.timedelta(hours=4), closes)
+        self.assertEqual({r['seen_before_ko'] for r in closes}, {90.0})
+
+    def test_state_from_before_last_seen_existed(self):
+        st = pl.load_state('/nonexistent')
+        api = FakeApi(st)
+        api.events = [self.ev(2.10)]
+        self.run_at(st, api, KICK - dt.timedelta(minutes=300))
+        for k in ('last_seen', 'gone'):
+            del st['events']['1'][k]                                 # estado gravado pelo código anterior
+        old = json.loads(json.dumps(st))
+        closes = []
+        self.run_at(old, FakeApi(old), KICK + dt.timedelta(hours=4), closes)
+        self.assertEqual({(r['last_seen'], r['seen_before_ko']) for r in closes}, {(None, None)})   # não se inventa
+        without = self.ev(2.10)
+        del without['periods']['num_0']['totals']['3.5']
+        api.events = [without]
+        self.run_at(st, api, KICK - dt.timedelta(minutes=20))
+        closes = []
+        self.run_at(st, api, KICK + dt.timedelta(hours=4), closes)
+        by = {r['key']: r['seen_before_ko'] for r in closes}
+        self.assertEqual((by['1|tot|2.5'], by['1|tot|3.5']), (20.0, None))
+
     def test_append_only_never_rewrites(self):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
