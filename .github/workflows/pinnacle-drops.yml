@@ -2,7 +2,8 @@ name: Drops Pinnacle — teste das regras de quedas
 run-name: Liquidação Pinnacle
 # Publica o ramo `pinnacle-dados` (não toca em main nem em data/): junta as recolhas da OddsPapi, liquida e publica.
 # Não recebe a chave OddsPapi nem faz pedidos à OddsPapi: isso é só do oddspapi-recolha.yml, que não pode escrever.
-# Corre quando uma recolha termina e de hora a hora, a pedido da cadeia do pinnapi-live (scripts/pinnacle_dispatch.py).
+# Corre de hora a hora, a pedido da cadeia do pinnapi-live (scripts/pinnacle_dispatch.py), e quando termina uma recolha do
+# agendamento. O GitHub não encadeia `workflow_run` numa recolha pedida com o GITHUB_TOKEN: essa é junta na hora seguinte.
 # Se a publicação falhar, a entrega fica 7 dias num artefacto e a execução seguinte junta-a: nenhum pedido se repete.
 on:
   workflow_dispatch:
@@ -46,7 +47,7 @@ jobs:
             || { echo '{}' > "$RUNNER_TEMP/runs.json"; echo "ENTREGA_FALHOU=lista de recolhas" >> "$GITHUB_ENV"; }
           for id in $(python3 scripts/pinnacle_delta.py pendentes --state "$estado" --horas 160 < "$RUNNER_TEMP/runs.json"); do
             if gh run download "$id" --repo "$GITHUB_REPOSITORY" --name entrega-oddspapi --dir "$RUNNER_TEMP/entrega-$id" \
-               && python3 scripts/pinnacle_delta.py aplicar --state "$estado" "$id=$RUNNER_TEMP/entrega-$id/entrega.json"; then :
+               && python3 scripts/pinnacle_delta.py aplicar "$id=$RUNNER_TEMP/entrega-$id/entrega.json" --state "$estado"; then :
             else
               echo "ENTREGA_FALHOU=recolha $id" >> "$GITHUB_ENV"   # a liquidação segue; a execução seguinte volta a tentar
             fi
