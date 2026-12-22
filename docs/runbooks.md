@@ -129,3 +129,19 @@ dispositivos ou por uso simultâneo em dois sítios).
 3. Correr o workflow `collect` à mão (Actions → collect → Run workflow) e confirmar que a recolha volta a trazer
    mensagens.
 4. Não usar a mesma sessão em dois sítios ao mesmo tempo (`SESSION_IN_USE`, `AUTH_KEY_DUPLICATED`).
+
+---
+
+## 5. Publicação bloqueada
+
+**Sintoma.** `pinnapi-live` ou `pinnacle-drops` fica a vermelho no passo de publicação, com «Publicação bloqueada» e o
+motivo. O novo estado perdia jogos já publicados, ou o arquivo de fechos encolhia. O ramo fica com a última versão boa.
+
+**Efeito.** Perde-se essa ronda. No `pinnapi-live`, se o bloqueio for na primeira publicação, os avisos dessa ronda não
+são enviados. A ronda seguinte arranca na mesma e parte da versão boa.
+
+**Recuperar.** Um caso isolado não pede nada. Se se repetir, ver no registo o passo «Estado anterior» (o ficheiro lido do
+ramo chegou vazio ou cortado?) e a última alteração a `load_state` ou a `STATE_VERSION`.
+
+**Não fazer.** Retirar a verificação para desbloquear: o ramo não tem histórico e a versão boa seria apagada. Uma poda
+de jogos feita de propósito altera a regra em `scripts/check_data_publication.py`, na mesma PR.

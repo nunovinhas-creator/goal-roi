@@ -1,4 +1,6 @@
-"""D8: data branches are published without blind force pushes and without touching the working tree."""
+"""D8: data branches are published without blind force pushes and without touching the working tree.
+22/12/2026: nor can a publication drop games or closes that are already published."""
+import json
 import os
 import shutil
 import subprocess
@@ -66,6 +68,89 @@ class PublishDataBranch(unittest.TestCase):
 
     def test_requires_files(self):
         self.assertEqual(self.publish(self.lease).returncode, 2)
+
+    # ------------------------------------------------------------------ o que já está publicado não pode desaparecer
+    def state(self, *ids, name='pinnapi_estado.json'):
+        path = self.tmp / name
+        path.write_text(json.dumps({'version': 1, 'games': {i: {'goals': 2} for i in ids}}))
+        return path
+
+    def assert_blocked(self, result, sha, reason):
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn('::error title=Publicação bloqueada::', result.stdout)
+        self.assertIn(reason, result.stdout)
+        self.git('fetch', '-q', 'origin', 'dados')
+        self.assertEqual(self.git('rev-parse', 'FETCH_HEAD'), sha)       # o ramo fica como estava
+        self.assertEqual(self.lease.read_text().strip(), sha)
+
+    def test_state_may_grow_but_never_lose_published_games(self):
+        for name in ('pinnapi_estado.json', 'pinnacle_estado.json'):
+            with self.subTest(name):
+                self.assertEqual(self.publish(self.lease, self.state('a', 'b', name=name)).returncode, 0)
+                grown = self.publish(self.lease, self.state('a', 'b', 'c', name=name))
+                self.assertEqual(grown.returncode, 0, grown.stderr)
+                self.assertIn('2 -> 3 jogos', grown.stdout)
+                sha = self.lease.read_text().strip()
+                self.assert_blocked(self.publish(self.lease, self.state('a', 'c', 'd', name=name)), sha, 'perdia 1 de 3 jogos')
+                self.assert_blocked(self.publish(self.lease, self.state(name=name)), sha, 'perdia 3 de 3 jogos')
+
+    def test_unreadable_state_is_not_published(self):
+        path = self.state('a')
+        self.assertEqual(self.publish(self.lease, path).returncode, 0)
+        sha = self.lease.read_text().strip()
+        for broken in ('', '{"version": 1, "games": {"a"', '{"version": 1}', '[]'):
+            with self.subTest(broken):
+                path.write_text(broken)
+                self.assert_blocked(self.publish(self.lease, path), sha, 'pinnapi_estado.json novo')
+        path.unlink()
+        self.assert_blocked(self.publish(self.lease, path), sha, 'pinnapi_estado.json')
+
+    def test_empty_state_from_load_state_is_blocked(self):
+        """O caso real: ficheiro de estado vazio -> load_state recomeça do zero sem erro."""
+        import sys
+        sys.path.insert(0, str(SCRIPT.parent))
+        self.addCleanup(sys.path.remove, str(SCRIPT.parent))
+        import pinnapi_live
+        path = self.state('a', 'b')
+        self.assertEqual(self.publish(self.lease, path).returncode, 0)
+        path.write_text('')
+        path.write_text(json.dumps(pinnapi_live.load_state(path)))
+        self.assert_blocked(self.publish(self.lease, path), self.lease.read_text().strip(), 'perdia 2 de 2 jogos')
+
+    def test_closes_archive_is_append_only(self):
+        state, closes = self.state('a'), self.tmp / 'closes_archive.jsonl'
+        self.assertEqual(self.publish(self.lease, state).returncode, 0)
+        closes.write_text('{"key":"1"}\n{"key":"2"}\n')
+        first = self.publish(self.lease, state, closes)                   # ficheiro novo num ramo que já existe
+        self.assertEqual(first.returncode, 0, first.stderr)
+        closes.write_text('{"key":"1"}\n{"key":"2"}\n{"key":"3"}\n')
+        self.assertEqual(self.publish(self.lease, state, closes).returncode, 0)
+        sha = self.lease.read_text().strip()
+        for broken in ('', '{"key":"1"}\n{"key":"3"}\n', '{"key":"1"}\n{"key":"X"}\n{"key":"3"}\n{"key":"4"}\n'):
+            with self.subTest(broken):
+                closes.write_text(broken)
+                self.assert_blocked(self.publish(self.lease, state, closes), sha, 'só pode crescer')
+
+    def test_unknown_published_version_blocks_guarded_files_only(self):
+        """carteiras.yml só lê o SHA (ls-remote), sem descarregar o commit: os ficheiros sem regra continuam a publicar."""
+        plain, guarded = self.tmp / 'carteiras.json', self.state('a')
+        self.assertEqual(self.publish(self.lease, plain_file(plain, '{"v": 1}'), guarded).returncode, 0)
+        sha = self.lease.read_text().strip()
+        other = self.tmp / 'other'
+        self.git('init', '-q', str(other), cwd=self.tmp)                  # clone sem o commit publicado
+        self.ws = other
+        self.git('remote', 'add', 'origin', str(self.tmp / 'remote.git'))
+        blocked = self.publish(self.lease, guarded)
+        self.assertEqual(blocked.returncode, 1)
+        self.assertIn('não consegui ler a versão publicada', blocked.stdout)
+        self.assertEqual(self.git('ls-remote', 'origin', 'refs/heads/dados').split()[0], sha)
+        ok = self.publish(self.lease, plain_file(plain, '{"v": 2}'))
+        self.assertEqual(ok.returncode, 0, ok.stderr)
+
+
+def plain_file(path, text):
+    path.write_text(text)
+    return path
 
 
 if __name__ == '__main__':

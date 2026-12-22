@@ -7,11 +7,16 @@
 # LEASE_FILE guarda o SHA que o ramo tinha quando o estado foi lido. O push usa --force-with-lease com esse SHA:
 # se outra execução publicou entretanto, o push é recusado em vez de apagar o trabalho dela. Vazio ou ausente = o ramo
 # ainda não existia. Depois de publicar, LEASE_FILE passa a ter o SHA novo (para uma segunda publicação na mesma execução).
+# Antes do commit, scripts/check_data_publication.py compara os estados e o arquivo de fechos com os desse SHA: se fossem
+# perder jogos ou fechos já publicados, não publica nada e o ramo fica como estava.
 set -euo pipefail
 branch=$1 lease_file=$2 message=$3
 shift 3
 [ "$#" -gt 0 ] || { echo "publish_data_branch: sem ficheiros" >&2; exit 2; }
 expected=$(cat "$lease_file" 2>/dev/null || true)
+if [ -n "$expected" ]; then
+  python3 -I "$(dirname "$0")/check_data_publication.py" "$expected" "$@"
+fi
 gitdir=$(git rev-parse --absolute-git-dir)
 stage=$(mktemp -d)
 index=$(mktemp -u)
