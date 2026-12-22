@@ -182,6 +182,65 @@ class Chave(unittest.TestCase):
         self.assertEqual(self.correr({'version': 1, 'games': {'g1': {}}}, nunca, key='')[:2], (1, None))
 
 
+class ContaNaoLida(unittest.TestCase):
+    """Sem a conta não se sabe se a chave vale: se nada foi recolhido, a execução tem de ficar vermelha."""
+
+    def correr(self, recusados=(), *args, usados=0, conta=None):
+        api = base.FakeApi(count=usados)
+
+        def opener(req, timeout=None):
+            caminho = urllib.parse.urlparse(req.full_url).path.rsplit('/', 1)[-1]
+            if caminho in recusados:
+                raise urllib.error.HTTPError(req.full_url, 401, 'x', {}, io.BytesIO(json.dumps(
+                    {'error': {'code': 'UNAUTHORIZED', 'message': 'chave recusada ' + KEY}}).encode()))
+            if caminho == 'account' and conta is not None:
+                return io.BytesIO(json.dumps(conta).encode())
+            return api(urllib.request.Request(req.full_url.replace(KEY, 'k')), timeout)
+
+        # jogo já publicado que a recolha recalcula (score_wanted) sem pedir nada: não conta como recolhido
+        velho = {'fixtureId': 'v', 'status': 'ok', 'goals': None, 'kickoff': '2026-12-01T10:00:00Z', 'rules': {'R1': {'line': 2.5, 'odds': 2}},
+                 'score_wanted': '--scores' in args, 'lines': [{'d6': None}], 'mk': {}, 'x1_tried': True}
+        estado = dict(pd.load_state('/nonexistent'), games={'v': velho}, account={'request_limit': 250, 'request_count': 1},
+                      usage={'month': '2026-12', 'used': usados})
+        cliente, out = pd.Client, io.StringIO()
+        relogio = mock.Mock(wraps=dt, datetime=mock.Mock(wraps=dt.datetime, now=lambda tz: NOW))
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(out), mock.patch.object(rec, 'dt', relogio), \
+                mock.patch.object(pd, 'Client', lambda key, st: cliente(key, st, opener=opener, sleep=lambda x: None)), \
+                mock.patch.dict(os.environ, {'ODDSPAPI_API_KEY': KEY, 'PINNACLE_BACKFILL_FROM': '2026-12-06'}):
+            s, e = Path(d)/'s.json', Path(d)/'e.json'
+            s.write_text(json.dumps(estado))
+            rc = rec.main(['--state', str(s), '--delta', str(e), *args])
+            entrega = json.loads(e.read_text()) if e.exists() else None
+        self.assertNotIn(KEY, out.getvalue())
+        return rc, entrega, out.getvalue()
+
+    def test_refused_key_ends_red_without_a_delivery(self):
+        tudo = ('account', 'markets', 'fixtures', 'historical-odds', 'scores')
+        for nome, caso in {'chave recusada': dict(recusados=tudo), 'quota gasta e conta recusada': dict(recusados=('account',), usados=240),
+                           'conta sem subscrição activa': dict(conta={'subscriptions': []}, usados=240),
+                           'só o histórico recusado': dict(recusados=('account', 'historical-odds'))}.items():
+            with self.subTest(nome):
+                rc, entrega, log = self.correr(**caso)
+                self.assertEqual((rc, entrega), (1, None), log)
+                self.assertIn('::error::a conta da OddsPapi não foi lida e nada foi recolhido', log)
+        self.assertEqual(self.correr(tudo, '--scores', '1')[:2], (1, None))
+
+    def test_collected_days_are_delivered_with_a_warning(self):
+        rc, entrega, log = self.correr(('account',))
+        self.assertEqual((rc, entrega['days_done'], sorted(entrega['jogos'])), (0, ['2026-12-06'], ['idA', 'idB', 'v']), log)
+        self.assertIn('::warning::a conta da OddsPapi não foi lida; seguem na mesma 1 dias', log)
+        self.assertIsNone(entrega['topo']['set']['account']['request_limit'])
+
+    def test_account_read_stays_green_even_with_nothing_to_collect(self):
+        for args in ((), ('--scores', '1')):                     # quota do mês gasta: caso normal no fim do mês
+            rc, entrega, log = self.correr((), *args, usados=240)
+            self.assertEqual((rc, entrega['days_done']), (0, []), log)
+            self.assertNotIn('::', log)
+        rc, entrega, log = self.correr((), '--scores', '1')
+        self.assertEqual((rc, entrega['jogos']['v']['set']['goals']), (0, 4), log)
+        self.assertNotIn('::', log)
+
+
 class Entrega(unittest.TestCase):
     def test_delivery_rebuilds_the_state_and_repeating_it_changes_nothing(self):
         antes = {'version': 1, 'games': {'a': {'x': 1, 'y': 2}, 'b': {'x': 1}}, 'days_done': ['1'], 'errors': [], 'usage': {'month': '2026-12', 'used': 3}, 'velho': 1}

@@ -39,9 +39,9 @@ jobs:
         env:
           # mudar um destes ficheiros obriga a mudar o hash na mesma PR (tests/test_oddspapi_separada.py)
           CODIGO: |
-            52c5c45501cb1f15b19b2fae4351bed390b034e52e3f8dcd8f82a3ff420b03aa  oddspapi_recolha.py
+            0600d408b3a557d60b18fc0969d2791026f9953d57c86bef301550de5574c220  oddspapi_recolha.py
             52e5cebbf9620a28ab20fbc2ce0d1ba7e9e428b5f3119eeb970e35b4981b95bd  pinnacle_delta.py
-            ace2877ccb2ac4ba96ee03f59803f312c8eece12e8f6885fe0965f4c36ec34f4  pinnacle_drops.py
+            d1cd91bc035459c9f83b6f8b7bab01e3229ebfd1662355e654164b96658105c3  pinnacle_drops.py
         run: |
           mkdir "$RUNNER_TEMP/codigo"
           cd scripts
