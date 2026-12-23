@@ -68,6 +68,12 @@ async function abre(browser, mundo, aparelho, opcoes = {gl: false}) {
 const mundo = o => Object.assign(structuredClone(FIXO), o);
 const pronto = page => page.waitForSelector('html[data-pronto="1"]', {state: 'attached', timeout: 60000});
 const emWebGL = page => page.waitForSelector('html[data-cena="webgl"]', {state: 'attached', timeout: 60000}); // depois de compilada
+// O relógio simulado só se mexe parado: se um salto apanhasse um passo em tempo real a meio, o fim desse passo punha-o para trás
+const para = async page => {
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 1000));
+  await new Promise(r => setTimeout(r, 100));
+};
+const salta = async (page, quanto) => { await para(page); await page.clock.fastForward(quanto); await page.clock.resume(); };
 const texto = (page, s) => page.locator(s).innerText();
 const foto = async (page, nome) => { if (SHOTS) { fs.mkdirSync(SHOTS, {recursive: true}); await page.screenshot({path: path.join(SHOTS, nome + '.png')}); } };
 const ate = async (faz, serve, que) => {
@@ -107,14 +113,14 @@ const TESTES = {
     // 3 min depois: o GitHub já dá uma execução nova dos testes
     m.runs.workflow_runs.unshift({path: '.github/workflows/tests.yml', status: 'in_progress', conclusion: null, run_started_at: '2026-12-23T12:06:30Z',
       created_at: '2026-12-23T12:06:30Z', updated_at: '2026-12-23T12:06:30Z', html_url: 'https://github.com/nunovinhas-creator/goal-roi/actions/runs/1'});
-    await page.clock.fastForward('03:00');
+    await salta(page, '03:00');
     await ate(() => texto(page, '#lista'), t => /12:06\s*Testes\s*Começou a trabalhar/.test(t), 'execução nova');
     // e a recolha seguinte publica: a página passa a contar o que acabou de chegar, mesmo que o GitHub responda a meio da leitura
     m.compasso = 300;
     m.vivo.generated_at_utc = '2026-12-23T12:23:10Z';
     m.vivo.drops_api = {at: '2026-12-23T12:23:00Z', rows: [{category: 'golos', market: 'total', designation: 'over', points: 4.5, from: 2.1, to: 1.9, drop_pct: 9.5,
       ts: Date.parse('2026-12-23T12:21:00Z'), is_live: false, event_id: 1642282846, league: 'Turkey - Cup', home: 'Erzurumspor'}].concat(m.vivo.drops_api.rows)};
-    await page.clock.fastForward('20:00');
+    await salta(page, '20:00');
     await ate(() => texto(page, '#estado'), t => /Odds lidas às 12:23/.test(t), 'recolha nova');
     await ate(() => texto(page, '#lista'), t => /12:21\s*Erzurumspor – Antalyaspor\s*Mais de 4,5: odd de 2,10 para 1,90/.test(t), 'queda nova');
     return [ctx, erros];
@@ -127,6 +133,7 @@ const TESTES = {
       const S = VisaoOlimpo.estado, c = VisaoOlimpo.camara;
       return {filme: S.filme, longe: Math.hypot(c.x, c.z), dist: c.dist, yaw: c.yaw, legenda: S.chamada && S.chamada.tit, num: S.chamada && S.chamada.num};
     });
+    await para(page);
     let v = await ve();
     assert.equal(v.filme, true);
     for (let i = 0; i < 40 && !(v.longe > 120 && v.dist < 700 && v.legenda); i++) { await page.clock.runFor(700); v = await ve(); }
@@ -195,6 +202,7 @@ const TESTES = {
       ({ctx, page, erros} = await abre(b, mundo(), {viewport: {width: 900, height: 560}, deviceScaleFactor: dpr}, Object.assign({conta: true}, opcoes)));
       await pronto(page);
       if (opcoes.gl !== false) await emWebGL(page);
+      await para(page);
       await page.clock.runFor(1500);
       const r = await page.evaluate(() => {
         const t = document.getElementById('tela'), c = document.getElementById('cena');
@@ -217,7 +225,7 @@ const TESTES = {
       return {modo: document.documentElement.dataset.cena, nivel: S.nivel, tela: t.width, cena: c.width};
     });
     // o relógio salta 130 ms de imagem para imagem, como se a placa gráfica não chegasse
-    await page.clock.pauseAt(new Date(Date.parse(FIXO.agora) + 8000));
+    await para(page);
     const passou = [];
     for (let i = 0; i < 400; i++) {
       await page.clock.fastForward(130);
