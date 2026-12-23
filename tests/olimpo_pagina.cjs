@@ -51,12 +51,13 @@ async function abre(browser, mundo, aparelho, opcoes = {gl: false}) {
     const u = r.request().url();
     pedidos.push(u);
     if (mundo.semRede) return r.abort();
+    const tarde = (n, f) => setTimeout(() => f().catch(() => {}), n * (mundo.compasso || 0)); // a página pode já ter fechado
     if (u.endsWith('/pinnapi-dados/pinnapi.json')) return json(r, mundo.vivo);
-    if (u.endsWith('/cross-market-painel-dados/cross_market.json')) return json(r, mundo.lab);
+    if (u.endsWith('/cross-market-painel-dados/cross_market.json')) return tarde(3, () => json(r, mundo.lab));
     if (u.startsWith('https://api.github.com/repos/nunovinhas-creator/goal-roi/')) {
       if (mundo.limite) return r.fulfill({status: 403, headers: {'access-control-allow-origin': '*', 'access-control-expose-headers': 'x-ratelimit-reset',
         'x-ratelimit-reset': String(Date.parse(FIXO.agora) / 1000 + 1500)}, body: '{}'});
-      return json(r, u.includes('/actions/runs') ? mundo.runs : mundo.pulls);
+      return tarde(1, () => json(r, u.includes('/actions/runs') ? mundo.runs : mundo.pulls));
     }
     erros.push('pedido inesperado: ' + u);
     return r.abort();
@@ -108,7 +109,8 @@ const TESTES = {
       created_at: '2026-12-23T12:06:30Z', updated_at: '2026-12-23T12:06:30Z', html_url: 'https://github.com/nunovinhas-creator/goal-roi/actions/runs/1'});
     await page.clock.fastForward('03:00');
     await ate(() => texto(page, '#lista'), t => /12:06\s*Testes\s*Começou a trabalhar/.test(t), 'execução nova');
-    // e a recolha seguinte publica: a página passa a contar o que acabou de chegar
+    // e a recolha seguinte publica: a página passa a contar o que acabou de chegar, mesmo que o GitHub responda a meio da leitura
+    m.compasso = 300;
     m.vivo.generated_at_utc = '2026-12-23T12:23:10Z';
     m.vivo.drops_api = {at: '2026-12-23T12:23:00Z', rows: [{category: 'golos', market: 'total', designation: 'over', points: 4.5, from: 2.1, to: 1.9, drop_pct: 9.5,
       ts: Date.parse('2026-12-23T12:21:00Z'), is_live: false, event_id: 1642282846, league: 'Turkey - Cup', home: 'Erzurumspor'}].concat(m.vivo.drops_api.rows)};

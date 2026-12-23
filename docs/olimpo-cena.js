@@ -22,17 +22,22 @@ uniform float uPl;   // 0 em 3D, 1 em plano
 uniform vec3 uPal[8];
 const float TAU = 6.2831853;
 const float VARRE = .55; // rotação do radar, em radianos por segundo
+// Escritas por extenso para darem o mesmo em todas as placas: pow() com base negativa e smoothstep() com os limites
+// trocados não têm resultado definido, e no Windows (Direct3D) podem sair manchas
+float quad(float x) { return x * x; }
+float passa(float a, float b, float x) { float t = clamp((x - a) / (b - a), 0., 1.); return t * t * (3. - 2. * t); }
+float angulo(float y, float x) { return atan(y, abs(x) + abs(y) < 1e-6 ? 1e-6 : x); }
 vec3 mundo(float a) { // a cor de cada direção do mundo, de oeste para leste
   float t = fract((a + 2.2) / TAU) * 8.;
   int i = int(t);
-  return mix(uPal[i], uPal[(i + 1) % 8], smoothstep(0., 1., fract(t)));
+  return mix(uPal[i & 7], uPal[(i + 1) & 7], passa(0., 1., fract(t)));
 }
 vec3 altura(float h) { // a cor da encosta, do sopé ao cume
-  vec3 c = mix(vec3(.10, .28, 1.), vec3(.04, .82, 1.), smoothstep(0., .22, h));
-  c = mix(c, vec3(.52, .30, 1.), smoothstep(.22, .46, h));
-  c = mix(c, vec3(1., .22, .62), smoothstep(.46, .68, h));
-  c = mix(c, vec3(1., .52, .18), smoothstep(.68, .86, h));
-  return mix(c, vec3(1., .90, .62), smoothstep(.86, 1., h));
+  vec3 c = mix(vec3(.10, .28, 1.), vec3(.04, .82, 1.), passa(0., .22, h));
+  c = mix(c, vec3(.52, .30, 1.), passa(.22, .46, h));
+  c = mix(c, vec3(1., .22, .62), passa(.46, .68, h));
+  c = mix(c, vec3(1., .52, .18), passa(.68, .86, h));
+  return mix(c, vec3(1., .90, .62), passa(.86, 1., h));
 }
 float sorte(uint n, uint k) {
   n = (n ^ 61u) ^ (n >> 16); n += k * 374761393u; n = (n ^ (n >> 13)) * 1274126177u; n ^= n >> 16;
@@ -70,19 +75,19 @@ void main() {
   float t = uTela.w * .014;
   vec3 q = d * 1.9 + vec3(0., t, 0.);
   float w = nuvem(q + nuvem(q * 1.4 - t) * 1.7);
-  float a = smoothstep(.36, .80, w), b = smoothstep(.40, .82, nuvem(q * 1.15 + vec3(5.2, 1.3 - t, 8.1) + w)), c = smoothstep(.50, .88, nuvem(q * .95 + vec3(-3.7, 9.2, 2.4) + w * 1.5));
+  float a = passa(.36, .80, w), b = passa(.40, .82, nuvem(q * 1.15 + vec3(5.2, 1.3 - t, 8.1) + w)), c = passa(.50, .88, nuvem(q * .95 + vec3(-3.7, 9.2, 2.4) + w * 1.5));
   vec3 cor = vec3(.010, .010, .030) + a * a * vec3(.01, .20, .34) + b * b * vec3(.32, .04, .46) + c * c * vec3(.50, .10, .14);
-  cor *= 1.15 + .95 * smoothstep(-.55, .5, d.y);
+  cor *= 1.15 + .95 * passa(-.55, .5, d.y);
   o = vec4(cor, 1.);
 }`;
 
-  const FUNDO = `uniform sampler2D uTex; in vec2 vP; out vec4 o; void main() { o = vec4(texture(uTex, vP).rgb, 1.); }`;
+  const FUNDO = `uniform sampler2D uTex; in vec2 vP; out vec4 o; void main() { o = vec4(textureLod(uTex, vP, 0.).rgb, 1.); }`;
 
   const ESTRELAS_V = `
 out vec3 vC;
 void main() {
   uint i = uint(gl_VertexID);
-  float u = sorte(i, 1u) * 2. - 1., a = sorte(i, 2u) * TAU, r = sqrt(1. - u * u);
+  float u = sorte(i, 1u) * 2. - 1., a = sorte(i, 2u) * TAU, r = sqrt(max(0., 1. - u * u));
   vec3 d = vec3(cos(a) * r, u, sin(a) * r);
   float X = d.x * uRot.x - d.z * uRot.y, Z = d.x * uRot.y + d.z * uRot.x, f = -(d.y * uRot.w + Z * uRot.z);
   vec2 t = vec2(uLen.z + 640. * X / f, uLen.w - 640. * (d.y * uRot.z - Z * uRot.w) / f);
@@ -111,17 +116,17 @@ void main() {
   vec3 olho = uCam + para * uLen.y;
   float dist = -olho.y / dir.y;
   vec2 q0 = olho.xz + dir.xz * dist;
-  float r = length(q0), a = atan(q0.y, q0.x), T = uTela.w, fw = clamp(length(vec2(dFdx(r), dFdy(r))), .4, 14.);
+  float r = length(q0), a = angulo(q0.y, q0.x), T = uTela.w, fw = clamp(length(vec2(dFdx(r), dFdy(r))), .4, 14.);
   o = vec4(0.);
   if (dist < 0. || r > 758.) return;
   vec3 m = mundo(a), cor = vec3(0.);
   // poeira de galáxia: roda mais depressa junto ao centro (duas fases cruzadas, para nunca se enrolar)
-  float faixa = smoothstep(170., 260., r) * smoothstep(690., 470., r), n;
+  float faixa = passa(170., 260., r) * passa(690., 470., r), n;
   if (uSimples < .5) {
     float f1 = fract(T / 18.), f2 = fract(T / 18. + .5), w = abs(f1 * 2. - 1.), v = 1.5 * pow(220. / max(r, 140.), 1.3);
     n = .5 + (mix(nevoa(gira(q0, -v * f1) / 74.), nevoa(gira(q0, -v * f2) / 74. + 31.), w) - .5) * 1.35;
   } else n = n2(gira(q0, -T * .04) / 58.) * .7 + n2(gira(q0, -T * .05) / 21.) * .3;
-  cor += m * pow(smoothstep(.40, .90, n), 2.0) * faixa * .34;
+  cor += m * quad(passa(.40, .90, n)) * faixa * .34;
   cor += m * faixa * .012;
   // anéis do tempo: quentes junto ao centro, frios ao longe
   for (int i = 0; i < ${ANEIS}; i++) {
@@ -131,19 +136,19 @@ void main() {
     cor += c * (traco(d, fw * .9) * (i == 0 ? 1.0 : .50) + traco(d, 6.) * .035);
     // marcas a rodar, cada anel com a sua cadência
     float N = 36. + 18. * float(i), sent = (i & 1) == 0 ? 1. : -1., q = fract(a / TAU * N + sent * T * (.9 - .1 * float(i)));
-    float marca = smoothstep(.10, .05, abs(q - .5)) * smoothstep(3.5, 5., d) * smoothstep(12., 10.5, d);
-    float arco = smoothstep(.0, .02, fract(a / TAU * 3. - sent * T * .045 + k)) * step(fract(a / TAU * 3. - sent * T * .045 + k), .42);
+    float marca = passa(.10, .05, abs(q - .5)) * passa(3.5, 5., d) * passa(12., 10.5, d);
+    float arco = passa(.0, .02, fract(a / TAU * 3. - sent * T * .045 + k)) * step(fract(a / TAU * 3. - sent * T * .045 + k), .42);
     cor += c * marca * (.25 + .75 * arco) * .8;
   }
   // raios ténues e escala de fora
   float raioK = abs(fract(a / TAU * 24.) - .5) * TAU / 24. * r;
   cor += m * traco(TAU / 48. * r - raioK, fw * 1.1) * .10 * faixa;
   float R = uAneis[${ANEIS - 1}] + 34., e = fract(a / TAU * 144. - T * .5);
-  cor += vec3(.62, .45, 1.) * smoothstep(.14, .08, abs(e - .5)) * smoothstep(R - 5., R - 4., r) * smoothstep(R + 5., R + 4., r) * .55;
+  cor += vec3(.62, .45, 1.) * passa(.14, .08, abs(e - .5)) * passa(R - 5., R - 4., r) * passa(R + 5., R + 4., r) * .55;
   // radar
   float at = fract((T * VARRE - a) / TAU);
   float raia = pow(1. - at, 11.) * .20 + traco(min(at, 1. - at) * TAU * r, fw * 1.3 + .6) * .55;
-  cor += mix(vec3(.15, .95, 1.), m, .45) * raia * smoothstep(182., 230., r) * smoothstep(uAneis[${ANEIS - 1}] + 6., uAneis[${ANEIS - 1}] - 60., r);
+  cor += mix(vec3(.15, .95, 1.), m, .45) * raia * passa(182., 230., r) * passa(uAneis[${ANEIS - 1}] + 6., uAneis[${ANEIS - 1}] - 60., r);
   // ondas de choque
   for (int i = 0; i < ${ONDAS}; i++) {
     float dt = T - uOndas[i].z;
@@ -151,7 +156,7 @@ void main() {
     float d = length(q0 - uOndas[i].xy) - dt * 250.;
     cor += uOndaCor[i] * uOndas[i].w * (traco(d, 5.) * 1.1 + traco(d + 26., 26.) * .30) * exp(-dt * 1.5);
   }
-  o = vec4(cor * smoothstep(758., 700., r), 0.);
+  o = vec4(cor * passa(758., 700., r), 0.);
 }`;
 
   const SERRA_V = `${LENTE}
@@ -162,7 +167,7 @@ void main() { vH = aP.y; vA = aP.w; vW = vec3(aP.x, aP.y * (1. - uPl * .999), aP
 uniform vec4 uBandas[${BANDAS}]; // início, cor
 uniform float uAlt, uFoco;
 in vec3 vW; in float vH, vA; out vec4 o;
-float risco(float x, float g) { return 1. - smoothstep(g * .35, g * 1.45, abs(fract(x - .5) - .5) / max(fwidth(x), 1e-4)); }
+float risco(float x, float g) { return 1. - passa(g * .35, g * 1.45, abs(fract(x - .5) - .5) / max(fwidth(x), 1e-4)); }
 void main() {
   float h = clamp(vH / uAlt, 0., 1.), T = uTela.w;
   vec3 c = altura(h), N = cross(dFdx(vW), dFdy(vW)), V = vec3(uRot.y * uRot.z, uRot.w, uRot.x * uRot.z);
@@ -170,9 +175,9 @@ void main() {
   float fino = risco(vH / 9.6, 1.), forte = risco(vH / 38.4, 1.7), mer = risco(vA * 48., .9);
   // energia a subir pelas veias
   float id = floor(vA * 32.), k = sorte(uint(id), 7u), p = fract(h * 1.15 - T * (.09 + .13 * k) + k * 9.);
-  float lv = fract(vA * 32.) - .5, veia = (exp(-pow(lv * 26., 2.)) + exp(-pow(lv * 7., 2.)) * .14) * exp(-(1. - p) * 8.) * step(.35, sorte(uint(id), 3u));
+  float lv = fract(vA * 32.) - .5, veia = (exp(-quad(lv * 26.)) + exp(-quad(lv * 7.)) * .14) * exp(-(1. - p) * 8.) * step(.35, sorte(uint(id), 3u));
   // plano de leitura que sobe sem parar, e as bandas que cada fotografia das odds acende
-  float y0 = mod(T * 44., uAlt * 1.5) - 20., banda = exp(-pow((vH - y0) / 5., 2.)) + .30 * exp(-max(y0 - vH, 0.) / 26.) * step(vH, y0);
+  float y0 = mod(T * 44., uAlt * 1.5) - 20., banda = exp(-quad((vH - y0) / 5.)) + .30 * exp(-max(y0 - vH, 0.) / 26.) * step(vH, y0);
   float malha = n2(vec2(vA * 256., vH * .22 - T * 1.3));
   vec3 cor = c * (fino * .34 + forte * .62 + mer * .07 + rim * .26 + .018 + banda * (.16 + malha * .30) + malha * rim * .16);
   cor += mix(c, vec3(1.), .45) * veia * 1.0;
@@ -180,9 +185,9 @@ void main() {
     float dt = T - uBandas[i].x;
     if (dt < 0. || dt > 2.4) continue;
     float y = dt / 1.9 * (uAlt + 50.) - 20.;
-    cor += uBandas[i].yzw * (exp(-pow((vH - y) / 5., 2.)) * .8 + (fino * .9 + malha * .22) * exp(-pow((vH - y + 24.) / 30., 2.)));
+    cor += uBandas[i].yzw * (exp(-quad((vH - y) / 5.)) * .8 + (fino * .9 + malha * .22) * exp(-quad((vH - y + 24.) / 30.)));
   }
-  float sopro = .93 + .07 * sin(T * 7. + vH * .5), corpo = smoothstep(0., 30., vH);
+  float sopro = .93 + .07 * sin(T * 7. + vH * .5), corpo = passa(0., 30., vH);
   o = vec4(cor * sopro * uFoco * mix(corpo, 1., uPl), .90 * corpo * (1. - uPl));
 }`;
 
@@ -213,8 +218,8 @@ void main() {
     float p = fract(vU.x * vG.x - T * vG.z + vF.w), en = exp(-(1. - p) * 8.5);
     i = .22 + en * 1.5; c = mix(c, vec3(1.), en * .40);
   } else if (vF.z < 1.5) { // cometa
-    float q = vU.z, k = max(0., (q - .84) / .16); i = q * q * 1.7 + smoothstep(.74, .92, q) * 2.6; c = mix(c, vec3(1.), smoothstep(.60, .92, q) * .85);
-    redondo = max(1. - k * k, 1e-3); i *= smoothstep(0., .3, redondo); // cabeça redonda
+    float q = vU.z, k = max(0., (q - .84) / .16); i = q * q * 1.7 + passa(.74, .92, q) * 2.6; c = mix(c, vec3(1.), passa(.60, .92, q) * .85);
+    redondo = max(1. - k * k, 1e-3); i *= passa(0., .3, redondo); // cabeça redonda
   } else { // coluna de luz de um jogo em curso
     float r = textureLod(uRuido, vec2(vU.x * .30 - T * .16, vF.w), 0.).r; i = pow(max(0., 1. - vU.x), 1.6) * (.45 + 1.1 * r);
   }
@@ -227,38 +232,38 @@ layout(location = 0) in vec4 aP; layout(location = 1) in vec4 aC; layout(locatio
 out vec3 vC, vH; flat out vec4 vX; flat out vec2 vY; // tipo, calor, vida, fase | tempo jogado, um píxel
 void main() {
   float s; gl_Position = lente(aP.xyz, s);
-  float q = fract((uTela.w * VARRE - atan(aP.z, aP.x)) / TAU), ping = aC.w < 1.5 ? exp(-q * 15.) : 0.;
+  float q = fract((uTela.w * VARRE - angulo(aP.z, aP.x)) / TAU), ping = aC.w < 1.5 ? exp(-q * 15.) : 0.;
   gl_PointSize = clamp(aP.w * clamp(s, .5, 2.6) * (1. + aH.w * (aC.w > 3.5 ? .25 : .5) + ping * .35) * uTela.z, 1., 1000.);
   vC = aC.rgb; vH = aH.rgb; vX = vec4(aC.w, aH.w, aX.x * (1. + ping * 1.1), aX.y); vY = vec2(aX.z, 2. / gl_PointSize);
 }`;
   const ORBE_F = `
 uniform float uFraco;
 in vec3 vC, vH; flat in vec4 vX; flat in vec2 vY; out vec4 o;
-float aro(float d, float r, float g) { return 1. - smoothstep(g - .5, g + .5, abs(d - r) / vY.y); } // traço de 2g píxeis
+float aro(float d, float r, float g) { return 1. - passa(g - .5, g + .5, abs(d - r) / vY.y); } // traço de 2g píxeis
 void main() {
   vec2 p = gl_PointCoord * 2. - 1.; float d = length(p), T = uTela.w; if (d > 1.) discard;
-  vec3 c = vec3(0.); float fim = 1. - smoothstep(.72, 1., d);
+  vec3 c = vec3(0.); float fim = 1. - passa(.72, 1., d);
   if (vX.x < 1.5) { // jogo por começar ou em curso: estrela com a cor da sua zona
     float tr = .86 + .14 * sin(T * (1.6 + 2. * vX.w) + vX.w * 40.);
     float cruz = exp(-abs(p.x) * 34.) * exp(-abs(p.y) * 5.) + exp(-abs(p.y) * 34.) * exp(-abs(p.x) * 5.);
     c = vC * (exp(-d * d * 15.) * .70 + exp(-d * 6.0) * .22 + cruz * .55) * tr + mix(vC, vec3(1.), .78) * exp(-d * d * 120.) * 2.4;
     if (vX.x > .5) { // em curso: o arco verde é o tempo jogado
-      float t = fract(atan(p.x, -p.y) / TAU);
-      c += vec3(.20, 1., .58) * (aro(d, .42, .9) * (t < vY.x ? 1.5 : .28) + exp(-pow((d - .42) * 9., 2.)) * .16);
+      float t = fract(angulo(p.x, -p.y) / TAU);
+      c += vec3(.20, 1., .58) * (aro(d, .42, .9) * (t < vY.x ? 1.5 : .28) + exp(-quad((d - .42) * 9.)) * .16);
     }
   } else if (vX.x < 2.5) { c = vC * (aro(d, .42, .6) * .62 + exp(-d * d * 9.) * .10); } // à espera de resultado
   else if (vX.x < 3.5) { c = vC * (aro(d, .44, .6) * .55 + exp(-d * d * 26.) * 1.1 + exp(-d * d * 8.) * .12); } // com resultado
   else if (vX.x < 4.5) { // país: um planeta com três arcos a rodar
-    float g = fract(atan(p.y, p.x) / TAU * 3. + T * (vX.w > .5 ? .30 : -.30) + vX.w);
+    float g = fract(angulo(p.y, p.x) / TAU * 3. + T * (vX.w > .5 ? .30 : -.30) + vX.w);
     c = vC * (aro(d, .29, .85) * 1.25 + aro(d, .46, .5) * step(g, .56) * .75 + exp(-d * d * 9.) * .16);
   }
   else if (vX.x < 5.5) { c = vC * (exp(-d * d * 9.) * .42 + exp(-d * 6.) * .16) * (.88 + .12 * sin(T * 2.1 + vX.w * 20.)); } // máquina
   else { // cume
-    float a = atan(p.y, p.x), r1 = pow(.5 + .5 * cos(a * 4. + T * .22), 26.), r2 = pow(.5 + .5 * cos(a * 6. - T * .31), 34.), b = .9 + .1 * sin(T * 1.7);
+    float a = angulo(p.y, p.x), r1 = pow(max(0., .5 + .5 * cos(a * 4. + T * .22)), 26.), r2 = pow(max(0., .5 + .5 * cos(a * 6. - T * .31)), 34.), b = .9 + .1 * sin(T * 1.7);
     float anam = exp(-abs(p.y) * 70.) * exp(-abs(p.x) * 2.2);
     c = vec3(1., .78, .42) * (exp(-d * 7.5) * .75 + r1 * exp(-d * 5.2) * .75) * b + vec3(.45, .72, 1.) * (r2 * exp(-d * 6.) * .45 + anam * .55) + vec3(1., .96, .88) * exp(-d * d * 300.) * 4.;
   }
-  c += (vH * (exp(-d * 5.8) * .8 + exp(-pow((d - .66) * 13., 2.)) * .32) + exp(-d * d * 80.) * .6) * vX.y * (vX.x > 5.5 ? .16 : vX.x > 3.5 ? .5 : 1.);
+  c += (vH * (exp(-d * 5.8) * .8 + exp(-quad((d - .66) * 13.)) * .32) + exp(-d * d * 80.) * .6) * vX.y * (vX.x > 5.5 ? .16 : vX.x > 3.5 ? .5 : 1.);
   o = vec4(c * vX.z * fim * uFraco, 0.);
 }`;
 
@@ -318,7 +323,7 @@ void main() {
       vec2 A = vR[i].xy, B = vR[i].zw; float det = A.x * B.y - A.y * B.x, m = .03 * length(A) * length(B);
       if (abs(det) < m) det = det < 0. ? -m : m;
       vec2 gc = vec2(B.y, -B.x) / det, gs = vec2(-A.y, A.x) / det; float x = dot(p, gc), y = dot(p, gs), f = max(length(vec2(x, y)), 1e-4);
-      float dist = (f - 1.) * f / max(length(x * gc + y * gs), 1e-6), de = T * (1.1 + .3 * float(i)) * (i == 1 ? -1. : 1.), u = mod(atan(y, x) - de, TAU), fim = de + 5.35;
+      float dist = (f - 1.) * f / max(length(x * gc + y * gs), 1e-6), de = T * (1.1 + .3 * float(i)) * (i == 1 ? -1. : 1.), u = mod(angulo(y, x) - de, TAU), fim = de + 5.35;
       vec3 a = i == 0 ? vec3(.33, .86, 1.) : i == 1 ? vec3(1., .36, .67) : vec3(1., .80, .33);
       poe(a, max(traco(dist, 1.6 * K), .10 * exp(-dist * dist / (14. * K * K))) * step(u, 5.35));
       poe(vec3(1.), cheio(length(p - A * cos(fim) - B * sin(fim)) - 2.2 * K));
@@ -327,9 +332,9 @@ void main() {
     float r = (5. + vD.y * (15. + vD.z * 20.)) * E; poe(c, traco(d - r, (1.7 * (1. - vD.y) + .5) * K) * pow(1. - vD.y, 1.6));
   }
   if (fora > 0.) {
-    float a = atan(p.x, -p.y) / TAU, r = fora + 3.5 * K; a = fract(a);
+    float a = angulo(p.x, -p.y) / TAU, r = fora + 3.5 * K; a = fract(a);
     if (vD.z >= 0.) poe(falha ? vec3(1., .33, .38) : vec3(1., .84, .47), traco(d - r, 2. * K) * clamp((vD.z - a) * TAU * r + .5, 0., 1.)); // até ao próximo ciclo
-    if (lida) poe(vec3(.25, .94, .63), traco(d - r - 4. * K, 1.8 * K) * step(fract(atan(p.y, p.x) / TAU * 3. - T * 1.146), .525));
+    if (lida) poe(vec3(.25, .94, .63), traco(d - r - 4. * K, 1.8 * K) * step(fract(angulo(p.y, p.x) / TAU * 3. - T * 1.146), .525));
   }
   o *= vC.a;
   o.rgb = -log(1. - min(o.rgb, .955)) * .8; // o contrário do tom do filme, para a cor sair como foi pedida
@@ -344,13 +349,13 @@ void main() {
   vec3 c;
   if (a1 < .60) { // disco: vem de fora para dentro em espiral, como os jogos
     f = fract(a2 - T * (.005 + .007 * a3)); r = mix(204., 610., f); g = a4 * TAU + T * .045 + 5.2 * pow(1. - f, 1.7);
-    y = (a5 - .5) * mix(8., 38., f); c = mundo(g); al = smoothstep(0., .07, f) * smoothstep(1., .84, f) * (.16 + .84 * a6 * a6 * a6); tam = 2.2 + 3.6 * a6 * a6;
+    y = (a5 - .5) * mix(8., 38., f); c = mundo(g); al = passa(0., .07, f) * passa(1., .84, f) * (.16 + .84 * a6 * a6 * a6); tam = 2.2 + 3.6 * a6 * a6;
   } else if (a1 < .84) { // faíscas que sobem a encosta
     f = fract(a2 + T * (.03 + .05 * a3)); y = f * (uAlt + 4.); r = 180. * pow(1. - min(y, uAlt - 1.) / uAlt, 1.24) * 1.06 + 6. + 14. * a5 * (1. - f); g = a4 * TAU + f * 2.4 + T * .10;
-    c = altura(f); al = smoothstep(0., .1, f) * (.25 + .75 * a6); tam = 2.4 + 2.6 * a6;
+    c = altura(f); al = passa(0., .1, f) * (.25 + .75 * a6); tam = 2.4 + 2.6 * a6;
   } else if (a1 < .90) { // jorro do cume, em hélice
     f = fract(a2 + T * (.05 + .07 * a3)); y = uAlt + 10. + f * 260.; r = 3. + 70. * pow(f, 1.5) * (.35 + .65 * a5); g = floor(a4 * 3.) / 3. * TAU + T * .9 + f * 7. + (a5 - .5) * .7;
-    c = mix(vec3(1., .72, .34), mix(vec3(1., .30, .72), vec3(.36, .60, 1.), f), smoothstep(.0, .5, f)); al = pow(1. - f, 1.8) * .75; tam = 2.4 + 2.6 * a6;
+    c = mix(vec3(1., .72, .34), mix(vec3(1., .30, .72), vec3(.36, .60, 1.), f), passa(.0, .5, f)); al = pow(1. - f, 1.8) * .75; tam = 2.4 + 2.6 * a6;
   } else { // remoinho por baixo do mundo: os jogos que acabaram
     f = fract(a2 + T * .045); y = -16. - f * 165.; r = mix(196., 20., pow(f, .7)); g = a4 * TAU + f * 8. + T * .28;
     c = vec3(.25, 1., .66); al = sin(f * 3.1416) * .55; tam = 2.6;
@@ -365,26 +370,26 @@ void main() {
 `; // um píxel sem número espalhava-se pelo brilho todo
   const DESCE = `${LIMPA}uniform sampler2D uTex; uniform vec2 uPx; uniform float uCorte; in vec2 vP; out vec4 o;
 void main() {
-  vec3 c = limpa(texture(uTex, vP).rgb) * 4.;
-  c += limpa(texture(uTex, vP + uPx).rgb) + limpa(texture(uTex, vP - uPx).rgb) + limpa(texture(uTex, vP + vec2(uPx.x, -uPx.y)).rgb) + limpa(texture(uTex, vP + vec2(-uPx.x, uPx.y)).rgb);
+  vec3 c = limpa(textureLod(uTex, vP, 0.).rgb) * 4.;
+  c += limpa(textureLod(uTex, vP + uPx, 0.).rgb) + limpa(textureLod(uTex, vP - uPx, 0.).rgb) + limpa(textureLod(uTex, vP + vec2(uPx.x, -uPx.y), 0.).rgb) + limpa(textureLod(uTex, vP + vec2(-uPx.x, uPx.y), 0.).rgb);
   o = vec4(max(c / 8. - uCorte, 0.), 1.);
 }`;
   const SOBE = `uniform sampler2D uTex; uniform vec2 uPx; in vec2 vP; out vec4 o;
 void main() {
   vec2 a = vec2(uPx.x, 0.), b = vec2(0., uPx.y);
-  vec3 c = texture(uTex, vP + a * 2.).rgb + texture(uTex, vP - a * 2.).rgb + texture(uTex, vP + b * 2.).rgb + texture(uTex, vP - b * 2.).rgb;
-  c += 2. * (texture(uTex, vP + a + b).rgb + texture(uTex, vP + a - b).rgb + texture(uTex, vP - a + b).rgb + texture(uTex, vP - a - b).rgb);
+  vec3 c = textureLod(uTex, vP + a * 2., 0.).rgb + textureLod(uTex, vP - a * 2., 0.).rgb + textureLod(uTex, vP + b * 2., 0.).rgb + textureLod(uTex, vP - b * 2., 0.).rgb;
+  c += 2. * (textureLod(uTex, vP + a + b, 0.).rgb + textureLod(uTex, vP + a - b, 0.).rgb + textureLod(uTex, vP - a + b, 0.).rgb + textureLod(uTex, vP - a - b, 0.).rgb);
   o = vec4(c / 12., 1.);
 }`;
   const FILME = `${LIMPA}uniform sampler2D uCena, uBrilho; uniform float uForca, uNitidez; in vec2 vP; out vec4 o;
 vec3 tom(vec3 c) { return 1. - exp(-c * 1.25); }
 void main() {
   vec2 px = 1. / vec2(textureSize(uCena, 0)), c = vP - .5; float r2 = dot(c, c);
-  vec3 m = limpa(texture(uCena, vP).rgb), b = texture(uBrilho, vP).rgb * uForca;
+  vec3 m = limpa(textureLod(uCena, vP, 0.).rgb), b = textureLod(uBrilho, vP, 0.).rgb * uForca;
   vec3 cor = tom(m + b);
   if (uNitidez > 0.) { // realça as arestas finas
-    vec3 v = tom(limpa(texture(uCena, vP + vec2(px.x, 0.)).rgb) + b) + tom(limpa(texture(uCena, vP - vec2(px.x, 0.)).rgb) + b)
-           + tom(limpa(texture(uCena, vP + vec2(0., px.y)).rgb) + b) + tom(limpa(texture(uCena, vP - vec2(0., px.y)).rgb) + b);
+    vec3 v = tom(limpa(textureLod(uCena, vP + vec2(px.x, 0.), 0.).rgb) + b) + tom(limpa(textureLod(uCena, vP - vec2(px.x, 0.), 0.).rgb) + b)
+           + tom(limpa(textureLod(uCena, vP + vec2(0., px.y), 0.).rgb) + b) + tom(limpa(textureLod(uCena, vP - vec2(0., px.y), 0.).rgb) + b);
     cor = clamp(cor + (cor - v * .25) * uNitidez, 0., 1.);
   }
   cor = mix(vec3(dot(cor, vec3(.30, .55, .15))), cor, 1.18); // cor mais viva

@@ -122,6 +122,7 @@
     iFila: 0,
     prox: 0,
     dadosAte: 0,
+    contadoAte: 0, // até que hora já se deu por contado o que chegou
     plano: 0,
     planoAlvo: 0,
     sel: null,
@@ -2759,8 +2760,9 @@
     estados();
   }
   function refaz(primeira) {
-    const antes = S.dadosAte;
+    const antes = S.contadoAte;
     junta();
+    S.contadoAte = S.dadosAte;
     arruma(agora(), primeira);
     enche();
     filtros();
@@ -2826,17 +2828,12 @@
       S.ghEspera = v ? v * 1000 : Date.now() + 5 * MIN;
     });
   }
+  // As duas leituras entram juntas: se o GitHub respondesse a meio, dava-se por contado o que ainda não apareceu
   function dados() {
-    return Promise.all([
-      ler(CFG.vivo).then(x => {
-        S.V = x;
-      }),
-      ler(CFG.lab)
-        .then(x => {
-          S.L = x;
-        })
-        .catch(() => {})
-    ]);
+    return Promise.all([ler(CFG.vivo), ler(CFG.lab).catch(() => null)]).then(r => {
+      S.V = r[0];
+      S.L = r[1] || S.L;
+    });
   }
   function falhou(e) {
     const p = $('estado');
