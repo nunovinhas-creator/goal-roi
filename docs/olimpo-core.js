@@ -433,20 +433,30 @@
       });
     });
 
-    // 5. Avarias das fontes
+    // 5. Avarias das fontes: as do mesmo minuto contam-se numa só linha
+    const avarias = new Map();
     (V.errors || []).forEach(e => {
-      const s = String(e.error || ''),
-        f = Object.keys(FONTES).find(k => s.toLowerCase().includes(k)) || (/pinn/i.test(s) ? 'pinnacle' : 'recolha');
+      const x = String(e.error || ''),
+        t = ms(e.at),
+        limite = /429/.test(x),
+        f = Object.keys(FONTES).find(k => x.toLowerCase().includes(k)) || (/pinn/i.test(x) ? 'pinnacle' : 'recolha'),
+        c = f + '|' + limite + '|' + Math.round(t / MIN),
+        a = avarias.get(c);
+      if (a) a.n++;
+      else avarias.set(c, {t: t, f: f, limite: limite, n: 1});
+    });
+    avarias.forEach(a =>
       por({
-        t: ms(e.at),
+        t: a.t,
         g: 'robo',
         erro: true,
-        de: f,
+        n: a.n,
+        de: a.f,
         forca: 0.6,
-        txt: /429/.test(s) ? 'Limite de pedidos atingido' : 'Pedido falhado',
-        det: /429/.test(s) ? '' : s.replace(/https?:\S+/g, '').slice(0, 90)
-      });
-    });
+        txt: a.limite ? 'Limite de pedidos atingido' : a.n > 1 ? a.n + ' pedidos falhados' : 'Pedido falhado',
+        det: ''
+      })
+    );
 
     // 6. GitHub: execuções e código
     ((gh || {}).runs || []).forEach(r => {
@@ -454,7 +464,7 @@
       if (!m) return;
       const mau = r.resultado && !/^(success|skipped|neutral|cancelled)$/.test(r.resultado);
       if (!m.ciclo) por({t: r.ini, g: 'robo', de: m.id, para: 'olimpo', forca: 0.5, txt: 'Começou a trabalhar', det: ''});
-      if (mau) por({t: r.fim, g: 'robo', erro: true, de: m.id, forca: 0.9, txt: 'Falhou', det: ''});
+      if (mau) por({t: r.fim, g: 'robo', erro: true, n: 1, de: m.id, forca: 0.9, txt: 'Falhou', det: ''});
     });
     ((gh || {}).prs || []).forEach(p =>
       por({t: p.t, g: 'robo', de: 'codigo', para: 'olimpo', forca: 0.8, txt: 'PR #' + p.n + (p.integrada ? ' integrada' : ' aberta'), det: p.titulo})

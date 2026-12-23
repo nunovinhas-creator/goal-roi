@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXO = json.loads((ROOT/'tests/fixtures/olimpo.json').read_text('utf-8'))
 PAGE = (ROOT/'docs/olimpo.html').read_text('utf-8')
 JS = (ROOT/'docs/olimpo.js').read_text('utf-8')
+CENA = (ROOT/'docs/olimpo-cena.js').read_text('utf-8')
 MIN, H = 60000, 3600000
 
 
@@ -126,6 +127,14 @@ class Contas(unittest.TestCase):
         self.assertEqual(casos['nada'][2], 'Sem execuções nas últimas horas.')
         self.assertEqual(casos['incerto'][2], 'Estado por confirmar no GitHub.')
 
+    def test_failures_of_the_same_minute_are_one_line(self):
+        d = json.loads(json.dumps(FIXO))
+        hora = '2026-12-23T11:23:%02dZ'
+        d['vivo']['errors'] = [{'at': hora % i, 'error': 'ESPN 2026-12-%d: OSError' % (15 + i)} for i in range(4)] + [
+            {'at': hora % 9, 'error': 'Highlightly HTTP 429'}, {'at': '2026-12-23T10:00:00Z', 'error': 'https://x.test/y?chave=1 falhou'}]
+        r = {(e['de'], e['txt'], e['n'], e['det']) for e in node('E.filter(e => e.erro)', d)}
+        self.assertEqual(r, {('espn', '4 pedidos falhados', 4, ''), ('highlightly', 'Limite de pedidos atingido', 1, ''), ('recolha', 'Pedido falhado', 1, '')})
+
     def test_words(self):
         self.assertEqual(node("['tot|2.75', 'tot|3|under', 'ml', 'ml|away', 'ah|-0.5', 'ah|1.5|away', 'tt|home|0.5', 'tt|away|2.5|under', 'btts|no', 'dc|x2'].map(O.mercado)"), [
             'Mais de 2,75', 'Menos de 3', 'Vitória da casa', 'Vitória de fora', 'Handicap casa −0,5', 'Handicap fora −1,5', 'Casa mais de 0,5', 'Fora menos de 2,5',
@@ -154,10 +163,12 @@ class Contas(unittest.TestCase):
 class Pagina(unittest.TestCase):
     def test_reads_only_what_is_public(self):
         """Só lê os ramos publicados e a API pública do GitHub: sem chaves, sem escrita, sem HTML feito à mão."""
-        codigo = re.sub(r'http://www\.w3\.org/2000/svg', '', JS)
+        codigo = re.sub(r'http://www\.w3\.org/2000/svg', '', JS + CENA)
         self.assertEqual(set(re.findall(r'https?://[^\'"\s]+', codigo)), {
             'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/', 'https://api.github.com/repos/nunovinhas-creator/goal-roi/'})
-        self.assertNotRegex(codigo, r"(?i)authorization|bearer|token|method:|XMLHttpRequest|sendBeacon|innerHTML|insertAdjacentHTML|document\.write|localStorage")
+        self.assertNotRegex(codigo, r"(?i)authorization|bearer|token|method:|XMLHttpRequest|sendBeacon|innerHTML|insertAdjacentHTML|document\.write|sessionStorage|indexedDB|cookie")
+        # no navegador fica só o nível de detalhe a que o aparelho chegou
+        self.assertEqual(sorted(re.findall(r'localStorage[^,)]*', codigo)), ['localStorage.getItem(MEMORIA', 'localStorage.setItem(MEMORIA'])
         self.assertEqual(len(re.findall(r'\bfetch\(', codigo)), 1)
 
     @unittest.skipUnless(shutil.which('node'), 'node indisponível')
@@ -168,7 +179,7 @@ class Pagina(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('node'), 'node indisponível')
     def test_the_bot_name_is_never_shown(self):
-        self.assertNotRegex(PAGE + JS, r'(?i)scan\s*goal')
+        self.assertNotRegex(PAGE + JS + CENA, r'(?i)scan\s*goal')
         self.assertEqual(node("['ScanGoal', '@scangoal_bot', 'Scan Goal ao vivo', 'scan-goal'].map(O.limpo)"), ['bot', 'bot', 'bot ao vivo', 'bot'])
         d = json.loads(json.dumps(FIXO))
         d['pulls'][0]['title'] = 'Desliga a recolha ScanGoal'
@@ -176,7 +187,8 @@ class Pagina(unittest.TestCase):
 
     def test_says_provider_and_bookmaker_and_never_promises(self):
         self.assertIn('data-fontes="pinnapi"', PAGE)
-        self.assertLess(PAGE.index('src="fontes.js"'), PAGE.index('src="olimpo.js"'))
+        for antes in ('fontes.js', 'olimpo-core.js', 'olimpo-cena.js'):
+            self.assertLess(PAGE.index('src="%s"' % antes), PAGE.index('src="olimpo.js"'))
         self.assertIn('Odds da Pinnacle', JS)
         self.assertIn('nenhuma estratégia está validada', JS)
         self.assertNotRegex((PAGE + JS).lower(), 'lucrativ|garantid')

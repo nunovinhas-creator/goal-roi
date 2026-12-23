@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="olimpo.css">
 </head>
 <body>
+<canvas id="cena" aria-hidden="true"></canvas>
 <canvas id="tela" tabindex="0" role="img" aria-label="Grafo animado: jogos, robôs, fontes e decisões do goal-roi. A lista ao lado diz o mesmo em texto."></canvas>
 
 <header class="topo">
@@ -19,7 +20,7 @@
 
 <div class="cmd">
   <div class="par" role="group" aria-label="Vista">
-    <button type="button" id="v3d" aria-pressed="true">3D</button><button type="button" id="vplano" aria-pressed="false">Plano</button>
+    <button type="button" id="vfilme" aria-pressed="true">Filme</button><button type="button" id="v3d" aria-pressed="false">3D</button><button type="button" id="vplano" aria-pressed="false">Plano</button>
   </div>
   <button type="button" id="centrar">Centrar</button>
   <button type="button" id="ler" aria-expanded="false">Como ler</button>
@@ -58,6 +59,7 @@
 
 <script src="fontes.js"></script>
 <script src="olimpo-core.js"></script>
+<script src="olimpo-cena.js"></script>
 <script src="olimpo.js"></script>
 </body>
 </html>
