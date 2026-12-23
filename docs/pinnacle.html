@@ -522,7 +522,7 @@
     <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Maiores quedas</th><th>Mais de 2,5</th></tr></thead><tbody id="uh-watch"></tbody></table></div>
     <h2>Análise</h2>
     <p class="sub">A regra foi escolhida com os jogos de 20 a 23/12, depois de testar vários cortes, e pode ter saído bem por acaso. O teste só usa jogos desde 24/12, sem mexer na regra até haver 50 com resultado.</p>
-    <div class="panel"><table><thead><tr><th>Quando apareceu a queda</th><th>Mais de 1,5 (20–23/12)</th><th>Mais de 2,5 (20–23/12)</th><th>Mais de 1,5 (teste)</th><th>Mais de 2,5 (teste)</th></tr></thead><tbody id="uh-origin"></tbody></table></div>
+    <div class="panel"><table><thead><tr><th>Queda</th><th>Aposta</th><th>20–23/12</th><th>Teste</th></tr></thead><tbody id="uh-origin"></tbody></table></div>
     <h2>Jogos do teste</h2>
     <p class="sub">«Contrário» marca os jogos que também tiveram quedas para menos golos.</p>
     <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Linhas a cair</th><th>Mais de 2,5</th><th>Resultado</th></tr></thead><tbody id="uh-rows"></tbody></table></div>
@@ -849,8 +849,8 @@
       return '<tr>' + game(r) + '<td>' + r.lines.map(function (l) { return '<span class="chip o">' + line(l[0]) + ' −' + num(l[1], 1) + ' %</span>'; }).join(' ') + '</td>' + odd(r) + '</tr>';
     }).join('') || '<tr><td colspan="4" class="empty">Nenhum jogo perto de entrar.</td></tr>';
     var cell = function (x, i) { return '<td>' + (x && x[0] ? rate(x[i], x[0]) : '—') + '</td>'; };
-    document.getElementById('uh-origin').innerHTML = [['Na última hora', 'ultima'], ['Mais cedo', 'antes']].map(function (b) {
-      return '<tr><td><b>' + b[0] + '</b></td>' + cell(O[b[1]], 1) + cell(O[b[1]], 2) + cell(T[b[1]], 1) + cell(T[b[1]], 2) + '</tr>';
+    document.getElementById('uh-origin').innerHTML = [['Na última hora', 'ultima', 2], ['Mais cedo', 'antes', 2], ['Na última hora', 'ultima', 1], ['Mais cedo', 'antes', 1]].map(function (b) {
+      return '<tr><td><b>' + b[0] + '</b></td><td>Mais de ' + (b[2] === 2 ? '2,5' : '1,5') + '</td>' + cell(O[b[1]], b[2]) + cell(T[b[1]], b[2]) + '</tr>';
     }).join('');
     document.getElementById('uh-rows').innerHTML = past.slice(0, 200).map(function (r) {
       return '<tr>' + game(r) + '<td>' + r.lines.map(line).join(' · ') + '</td>' + odd(r) + '<td>' +
