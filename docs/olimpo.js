@@ -518,7 +518,8 @@
     F = 900,
     D = 950,
     cx = 0,
-    cy = 0;
+    cy = 0,
+    eixo = 0; // a que distância fica o eixo da montanha, para lá do ponto para onde a câmara olha
   function lente() {
     const tele = 1 + S.plano * 3,
       p = mistura(cam.pitch, Math.PI / 2, suave(S.plano));
@@ -528,6 +529,7 @@
     sP = Math.sin(p);
     F = 900 * tele;
     D = cam.dist * tele;
+    eixo = -cam.x * sY - cam.z * cY;
     const R = palco(),
       k = cx ? 0.16 : 1;
     cx += (R.x - cx) * k;
@@ -556,7 +558,8 @@
     n.s = s;
     n.posto = true;
     n.d = d;
-    n.Z = Z;
+    n.Z = Z - eixo; // à frente (positivo) ou atrás da montanha, olhe a câmara para onde olhar
+    n.fundo = d - eixo * cP;
     return n;
   }
   const distBase = () => {
@@ -1485,10 +1488,11 @@
             pena = true;
           } else pena = false;
         }
-        const base = (lado ? 0.64 : mistura(0.14, 0.64, pl)) * (0.6 + (0.4 * i) / N) * foco;
+        const mestra = i % 4 === 0, // uma curva em cada quatro é mais forte, como num mapa
+          base = (lado ? (mestra ? 1 : 0.74) : mistura(0.16, 0.7, pl)) * (0.72 + (0.28 * i) / N) * foco;
         g.globalAlpha = Math.min(1, base + luz * (lado ? 0.8 : 0.4));
         g.strokeStyle = luz > 0.25 ? css(lc, 1) : css(c.cor, 1);
-        g.lineWidth = luz > 0.25 ? 1 + luz * 1.2 : fino(1);
+        g.lineWidth = luz > 0.25 ? 1 + luz * 1.2 : mestra && lado ? 1.7 : fino(1);
         g.stroke();
       }
     });
@@ -1532,7 +1536,7 @@
   }
 
   function desenhaNo(n, tm) {
-    const a = some(n) * prende(0.62 + (n.d + 420) / 1500, 0.5, 1),
+    const a = some(n) * prende(0.62 + (n.fundo + 420) / 1500, 0.5, 1),
       s = n.s,
       x = n.sx,
       y = n.sy,
@@ -1995,8 +1999,8 @@
             : n.def
               ? S.plano > 0.5 || S.sel
                 ? 1
-                : prende(1 + n.d / 150, 0.42, 1)
-              : prende(0.8 + n.d / 900, 0.5, 1));
+                : prende(1 + n.fundo / 150, 0.42, 1)
+              : prende(0.8 + n.fundo / 900, 0.5, 1));
       poe(n.lc, n.lx, n.ly);
     });
     // horas nos anéis, do lado de quem olha

@@ -244,6 +244,22 @@ const TESTES = {
     assert.equal(await page.evaluate(() => document.documentElement.dataset.cena), '2d');
     assert.equal(await page.locator('#cena').isHidden(), true);
     await ate(() => texto(page, '#estado'), t => /^Em direto/.test(t), 'estado');
+    // com a câmara virada para um jogo, a frente da montanha continua a ser a frente: a curva do sopé desenha-se com força
+    const forca = await page.evaluate(() => new Promise(ok => {
+      const S = VisaoOlimpo.estado, c = VisaoOlimpo.camara, P = CanvasRenderingContext2D.prototype, {beginPath, lineTo, stroke} = P, fim = S.quadros + 5;
+      let m = 0, linhas = 0;
+      S.entrada = -1e9;
+      Object.assign(c, {x: Math.sin(c.yaw) * 330, z: Math.cos(c.yaw) * 330, parado: 1e12});
+      P.beginPath = function () { linhas = 0; return beginPath.call(this); };
+      P.lineTo = function (x, y) { linhas++; return lineTo.call(this, x, y); };
+      P.stroke = function (...x) {
+        if (linhas > 10 && this.canvas.id === 'tela' && this.strokeStyle === '#1a48ff') m = Math.max(m, this.globalAlpha); // traços vazios não contam
+        return stroke.apply(this, x);
+      };
+      const f = () => { if (S.quadros < fim) return requestAnimationFrame(f); Object.assign(P, {beginPath, lineTo, stroke}); ok(m); };
+      f();
+    }));
+    assert.ok(forca > 0.5, 'montanha apagada de perto: ' + forca);
     await foto(page, '2d');
     return [ctx, erros];
   },
