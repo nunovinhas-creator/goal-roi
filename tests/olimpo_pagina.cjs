@@ -149,36 +149,43 @@ const TESTES = {
     return [ctx, erros];
   },
 
-  async 'cena em WebGL2 com muitas cores e sem falhas'(b) {
+  async 'WebGL2: a cena tem muitas cores e nenhuma falha'(b) {
     // com menos movimento a cena fica parada: a imagem é sempre a mesma, por mais lenta que seja a máquina
     const {ctx, page, erros} = await abre(b, mundo(), {viewport: {width: 900, height: 560}, reducedMotion: 'reduce'}, {nivel: 3, relogioReal: true});
     await pronto(page);
     await emWebGL(page);
-    await page.evaluate(() => new Promise(ok => { let n = 0; const f = () => (++n > 8 ? ok() : requestAnimationFrame(f)); f(); }));
-    // lê a imagem logo a seguir a ser desenhada, em ponto pequeno
-    const r = await page.evaluate(() => new Promise(ok => requestAnimationFrame(() => {
-      const c = document.createElement('canvas');
-      c.width = 90; c.height = 56;
-      const x = c.getContext('2d', {willReadFrequently: true});
-      x.drawImage(document.getElementById('cena'), 0, 0, 90, 56);
-      const d = x.getImageData(0, 0, 90, 56).data, tons = new Array(12).fill(0);
-      let preto = 0;
-      for (let i = 0; i < d.length; i += 4) {
-        const a = Math.max(d[i], d[i + 1], d[i + 2]), m = Math.min(d[i], d[i + 1], d[i + 2]), k = a - m;
-        if (a <= 2) preto++;
-        if (a < 50 || k < a * 0.35) continue;
-        const h = a === d[i] ? ((d[i + 1] - d[i + 2]) / k + 6) % 6 : a === d[i + 1] ? (d[i + 2] - d[i]) / k + 2 : (d[i] - d[i + 1]) / k + 4;
-        tons[Math.floor(h * 2) % 12]++;
-      }
-      ok({preto: preto / (d.length / 4), tons});
-    })));
+    // lê a imagem em ponto pequeno, num quadro em que a página acabou de desenhar: depois disso o navegador limpa-a
+    const r = await page.evaluate(() => new Promise(ok => {
+      const S = VisaoOlimpo.estado, fim = S.quadros + 8;
+      let antes = S.quadros;
+      const f = () => {
+        const novo = S.quadros !== antes;
+        antes = S.quadros;
+        if (!novo || S.quadros < fim) return requestAnimationFrame(f);
+        const c = document.createElement('canvas');
+        c.width = 90; c.height = 56;
+        const x = c.getContext('2d', {willReadFrequently: true});
+        x.drawImage(document.getElementById('cena'), 0, 0, 90, 56);
+        const d = x.getImageData(0, 0, 90, 56).data, tons = new Array(12).fill(0);
+        let preto = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          const a = Math.max(d[i], d[i + 1], d[i + 2]), m = Math.min(d[i], d[i + 1], d[i + 2]), k = a - m;
+          if (a <= 2) preto++;
+          if (a < 50 || k < a * 0.35) continue;
+          const h = a === d[i] ? ((d[i + 1] - d[i + 2]) / k + 6) % 6 : a === d[i + 1] ? (d[i + 2] - d[i]) / k + 2 : (d[i] - d[i + 1]) / k + 4;
+          tons[Math.floor(h * 2) % 12]++;
+        }
+        ok({preto: preto / (d.length / 4), tons});
+      };
+      requestAnimationFrame(f);
+    }));
     assert.ok(r.preto < 0.05, 'zonas pretas: ' + r.preto);
     assert.ok(r.tons.filter(n => n > 12).length >= 5, 'poucas cores: ' + r.tons);
     await foto(page, 'webgl');
     return [ctx, erros];
   },
 
-  async 'a imagem tem sempre os píxeis do ecrã e nenhum texto fica a meio de um'(b) {
+  async 'WebGL2: a imagem tem sempre os píxeis do ecrã e nenhum texto fica a meio de um'(b) {
     // o detalhe mínimo, com e sem WebGL2, num ecrã normal e com o Windows a 125 %
     let ctx, page, erros;
     for (const [opcoes, dpr] of [[{nivel: 4}, 1], [{gl: false, nivel: 3}, 1], [{gl: false, nivel: 3}, 1.25]]) {
@@ -199,7 +206,7 @@ const TESTES = {
     return [ctx, erros];
   },
 
-  async 'um aparelho lento perde efeitos, nunca nitidez'(b) {
+  async 'WebGL2: um aparelho lento perde efeitos, nunca nitidez'(b) {
     const {ctx, page, erros} = await abre(b, mundo(), {viewport: {width: 640, height: 400}}, {});
     await pronto(page);
     await emWebGL(page);
@@ -210,7 +217,7 @@ const TESTES = {
     // o relógio salta 130 ms de imagem para imagem, como se a placa gráfica não chegasse
     await page.clock.pauseAt(new Date(Date.parse(FIXO.agora) + 8000));
     const passou = [];
-    for (let i = 0; i < 90; i++) {
+    for (let i = 0; i < 400; i++) {
       await page.clock.fastForward(130);
       const v = await ve();
       assert.equal(v.tela, 640);
@@ -294,18 +301,22 @@ const TESTES = {
 
 (async () => {
   await new Promise(r => servidor.listen(0, '127.0.0.1', r));
-  const browser = await chromium.launch({args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
+  // A placa gráfica simulada só serve os testes da cena: no resto, faria o desenho em 2D passar por ela, muito devagar
+  const normal = await chromium.launch({args: ['--no-sandbox']});
+  const comWebGL = await chromium.launch({args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-accelerated-2d-canvas',
+    '--disable-gpu-compositing', '--disable-gpu-rasterization']});
   let mau = 0;
   for (const [nome, corre] of Object.entries(TESTES)) {
     const t0 = Date.now();
     try {
-      const [ctx, erros] = await corre(browser);
+      const [ctx, erros] = await corre(nome.startsWith('WebGL2: ') ? comWebGL : normal);
       assert.deepEqual(erros, []);
       await ctx.close();
       console.log('ok - ' + nome + ' (' + Math.round((Date.now() - t0) / 1000) + ' s)');
     } catch (e) { mau++; console.log('FALHOU - ' + nome + '\n' + (e.stack || e)); }
   }
-  await browser.close();
+  await normal.close();
+  await comWebGL.close();
   servidor.close();
   process.exit(mau ? 1 : 0);
 })();
