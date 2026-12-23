@@ -166,7 +166,9 @@ class Pagina(unittest.TestCase):
         codigo = re.sub(r'http://www\.w3\.org/2000/svg', '', JS + CENA)
         self.assertEqual(set(re.findall(r'https?://[^\'"\s]+', codigo)), {
             'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/', 'https://api.github.com/repos/nunovinhas-creator/goal-roi/'})
-        self.assertNotRegex(codigo, r"(?i)authorization|bearer|token|method:|XMLHttpRequest|sendBeacon|innerHTML|insertAdjacentHTML|document\.write|localStorage")
+        self.assertNotRegex(codigo, r"(?i)authorization|bearer|token|method:|XMLHttpRequest|sendBeacon|innerHTML|insertAdjacentHTML|document\.write|sessionStorage|indexedDB|cookie")
+        # no navegador fica só o nível de detalhe a que o aparelho chegou
+        self.assertEqual(sorted(re.findall(r'localStorage[^,)]*', codigo)), ['localStorage.getItem(MEMORIA', 'localStorage.setItem(MEMORIA'])
         self.assertEqual(len(re.findall(r'\bfetch\(', codigo)), 1)
 
     @unittest.skipUnless(shutil.which('node'), 'node indisponível')

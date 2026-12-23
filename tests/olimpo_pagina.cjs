@@ -28,6 +28,19 @@ async function abre(browser, mundo, aparelho, opcoes = {gl: false}) {
   page.on('pageerror', e => erros.push(e.message));
   page.on('console', m => { if ((m.type() === 'error' && !/Failed to load resource/.test(m.text())) || /Visão do Olimpo/.test(m.text())) erros.push('consola: ' + m.text()); });
   await page.addInitScript(o => { window.OLIMPO = o; }, opcoes);
+  if (opcoes.conta) await page.addInitScript(() => {
+    // conta as imagens postas no grafo ao tamanho certo e em píxeis inteiros, e as outras
+    const de = CanvasRenderingContext2D.prototype.drawImage;
+    window.certas = window.tortas = 0;
+    CanvasRenderingContext2D.prototype.drawImage = function (i, ...x) {
+      if (this.canvas.id === 'tela') {
+        const m = this.getTransform(), oito = x.length === 8, [X, Y, w, h] = oito ? x.slice(4) : [x[0], x[1], x[2] ?? i.width, x[3] ?? i.height];
+        const certa = [m.a * X + m.e, m.d * Y + m.f].every(Number.isInteger) && !m.b && !m.c && m.a * w === (oito ? x[2] : i.width) && m.d * h === (oito ? x[3] : i.height);
+        window[certa ? 'certas' : 'tortas']++;
+      }
+      return de.call(this, i, ...x);
+    };
+  });
   if (opcoes.semWebGL) await page.addInitScript(() => {
     const de = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (t, ...x) { return t === 'webgl2' ? null : de.call(this, t, ...x); };
@@ -53,6 +66,7 @@ async function abre(browser, mundo, aparelho, opcoes = {gl: false}) {
 }
 const mundo = o => Object.assign(structuredClone(FIXO), o);
 const pronto = page => page.waitForSelector('html[data-pronto="1"]', {state: 'attached', timeout: 60000});
+const emWebGL = page => page.waitForSelector('html[data-cena="webgl"]', {state: 'attached', timeout: 60000}); // depois de compilada
 const texto = (page, s) => page.locator(s).innerText();
 const foto = async (page, nome) => { if (SHOTS) { fs.mkdirSync(SHOTS, {recursive: true}); await page.screenshot({path: path.join(SHOTS, nome + '.png')}); } };
 const ate = async (faz, serve, que) => {
@@ -105,7 +119,7 @@ const TESTES = {
   },
 
   async 'a câmara de cinema vai aos jogos e larga quando lhe mexem'(b) {
-    const {ctx, page, erros} = await abre(b, mundo());
+    const {ctx, page, erros} = await abre(b, mundo(), {viewport: {width: 900, height: 560}});
     await pronto(page);
     const ve = () => page.evaluate(() => {
       const S = VisaoOlimpo.estado, c = VisaoOlimpo.camara;
@@ -113,22 +127,22 @@ const TESTES = {
     });
     let v = await ve();
     assert.equal(v.filme, true);
-    for (let i = 0; i < 40 && !(v.longe > 120 && v.legenda); i++) { await page.clock.runFor(700); v = await ve(); }
+    for (let i = 0; i < 40 && !(v.longe > 120 && v.dist < 700 && v.legenda); i++) { await page.clock.runFor(700); v = await ve(); }
     assert.ok(v.longe > 120 && v.dist < 700, 'a câmara não saiu do centro: ' + JSON.stringify(v));
     assert.match(v.legenda, / – /);
     assert.match(v.num, /→|pp|a \d|\d/);
     await foto(page, 'filme');
     // um arrasto pára-a; «3D» entrega o comando
-    await page.mouse.move(30, 470);
+    await page.mouse.move(30, 400);
     await page.mouse.down();
-    await page.mouse.move(120, 480, {steps: 4});
+    await page.mouse.move(120, 410, {steps: 4});
     await page.mouse.up();
     const a = await ve();
-    await page.clock.runFor(2500);
+    await page.clock.runFor(1200);
     const d = await ve();
     assert.ok(Math.abs(a.yaw - d.yaw) < 0.01 && Math.abs(a.dist - d.dist) < 1, 'a câmara não largou');
     await page.click('#v3d');
-    await page.clock.runFor(20000);
+    await page.clock.runFor(3000);
     v = await ve();
     assert.equal(v.filme, false);
     assert.ok(v.longe < 1, 'em 3D a câmara não devia sair do centro');
@@ -136,10 +150,11 @@ const TESTES = {
   },
 
   async 'cena em WebGL2 com muitas cores e sem falhas'(b) {
-    const {ctx, page, erros} = await abre(b, mundo(), {viewport: {width: 900, height: 560}}, {nivel: 3, relogioReal: true});
+    // com menos movimento a cena fica parada: a imagem é sempre a mesma, por mais lenta que seja a máquina
+    const {ctx, page, erros} = await abre(b, mundo(), {viewport: {width: 900, height: 560}, reducedMotion: 'reduce'}, {nivel: 3, relogioReal: true});
     await pronto(page);
-    assert.equal(await page.evaluate(() => document.documentElement.dataset.cena), 'webgl');
-    await page.waitForTimeout(3500);
+    await emWebGL(page);
+    await page.evaluate(() => new Promise(ok => { let n = 0; const f = () => (++n > 8 ? ok() : requestAnimationFrame(f)); f(); }));
     // lê a imagem logo a seguir a ser desenhada, em ponto pequeno
     const r = await page.evaluate(() => new Promise(ok => requestAnimationFrame(() => {
       const c = document.createElement('canvas');
@@ -160,6 +175,57 @@ const TESTES = {
     assert.ok(r.preto < 0.05, 'zonas pretas: ' + r.preto);
     assert.ok(r.tons.filter(n => n > 12).length >= 5, 'poucas cores: ' + r.tons);
     await foto(page, 'webgl');
+    return [ctx, erros];
+  },
+
+  async 'a imagem tem sempre os píxeis do ecrã e nenhum texto fica a meio de um'(b) {
+    // o detalhe mínimo, com e sem WebGL2, num ecrã normal e com o Windows a 125 %
+    let ctx, page, erros;
+    for (const [opcoes, dpr] of [[{nivel: 4}, 1], [{gl: false, nivel: 3}, 1], [{gl: false, nivel: 3}, 1.25]]) {
+      if (ctx) { assert.deepEqual(erros, []); await ctx.close(); }
+      ({ctx, page, erros} = await abre(b, mundo(), {viewport: {width: 900, height: 560}, deviceScaleFactor: dpr}, Object.assign({conta: true}, opcoes)));
+      await pronto(page);
+      if (opcoes.gl !== false) await emWebGL(page);
+      await page.clock.runFor(1500);
+      const r = await page.evaluate(() => {
+        const t = document.getElementById('tela'), c = document.getElementById('cena');
+        return {tela: [t.width, t.height], cena: [c.width, c.height], certas: window.certas, tortas: window.tortas};
+      });
+      assert.deepEqual(r.tela, [900 * dpr, 560 * dpr]);
+      if (opcoes.gl !== false) assert.deepEqual(r.cena, r.tela);
+      assert.ok(r.certas > 500, 'nada desenhado: ' + JSON.stringify(r));
+      assert.equal(r.tortas, 0, 'imagens ampliadas ou fora dos píxeis');
+    }
+    return [ctx, erros];
+  },
+
+  async 'um aparelho lento perde efeitos, nunca nitidez'(b) {
+    const {ctx, page, erros} = await abre(b, mundo(), {viewport: {width: 640, height: 400}}, {});
+    await pronto(page);
+    await emWebGL(page);
+    const ve = () => page.evaluate(() => {
+      const S = VisaoOlimpo.estado, t = document.getElementById('tela'), c = document.getElementById('cena');
+      return {modo: document.documentElement.dataset.cena, nivel: S.nivel, tela: t.width, cena: c.width};
+    });
+    // o relógio salta 130 ms de imagem para imagem, como se a placa gráfica não chegasse
+    await page.clock.pauseAt(new Date(Date.parse(FIXO.agora) + 8000));
+    const passou = [];
+    for (let i = 0; i < 90; i++) {
+      await page.clock.fastForward(130);
+      const v = await ve();
+      assert.equal(v.tela, 640);
+      if (v.modo === 'webgl') assert.equal(v.cena, 640);
+      const k = v.modo + v.nivel;
+      if (passou.at(-1) !== k) passou.push(k);
+      if (v.modo === '2d' && v.nivel === 3) break;
+    }
+    assert.ok(passou.includes('webgl4') && passou.at(-1) === '2d3', 'degraus: ' + passou);
+    assert.deepEqual(passou, passou.slice().sort((x, y) => (x[0] === y[0] ? x.localeCompare(y) : x[0] === 'w' ? -1 : 1)), 'só devia descer: ' + passou);
+    // na visita seguinte começa um degrau acima do último, já em 2D
+    await page.reload();
+    await pronto(page);
+    const v = await ve();
+    assert.deepEqual([v.modo, v.nivel, v.tela], ['2d', 2, 640]);
     return [ctx, erros];
   },
 
@@ -231,11 +297,12 @@ const TESTES = {
   const browser = await chromium.launch({args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
   let mau = 0;
   for (const [nome, corre] of Object.entries(TESTES)) {
+    const t0 = Date.now();
     try {
       const [ctx, erros] = await corre(browser);
       assert.deepEqual(erros, []);
       await ctx.close();
-      console.log('ok - ' + nome);
+      console.log('ok - ' + nome + ' (' + Math.round((Date.now() - t0) / 1000) + ' s)');
     } catch (e) { mau++; console.log('FALHOU - ' + nome + '\n' + (e.stack || e)); }
   }
   await browser.close();

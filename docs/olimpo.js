@@ -3,7 +3,8 @@
    Cada cometa, onda ou legenda é um acontecimento com hora; a luz que varre a montanha de baixo a cima é uma fotografia
    nova das odds; o anel dos robôs é o tempo até ao próximo ciclo; os jogos aproximam-se do centro à medida que falta
    menos para começarem. O céu, a poeira e a câmara são cenário, e a página diz isso.
-   Só lê ficheiros públicos: não escreve, não pede odds e não envia nada. */
+   Só lê ficheiros públicos: não escreve, não pede odds e não envia nada. No navegador guarda só o nível de detalhe a que o
+   aparelho chegou, para começar logo por aí na visita seguinte. */
 (function () {
   'use strict';
   const O = window.Olimpo,
@@ -23,7 +24,6 @@
   );
   const $ = id => document.getElementById(id),
     tela = $('tela'),
-    g = tela.getContext('2d'),
     fita = $('fita'),
     q = fita.getContext('2d');
   const calmo = window.matchMedia('(prefers-reduced-motion: reduce)'),
@@ -137,9 +137,11 @@
     grupos: {},
     W: 0,
     H: 0,
-    dpr: 1,
-    qual: 1,
+    dpr: 1, // píxeis do ecrã por ponto, tal e qual: o desenho nunca é ampliado
+    gl: false, // a cena está a ser desenhada em WebGL2
+    semGL: false, // a placa gráfica não chega: fica tudo em 2D
     nivel: CFG.nivel || 0, // 0 é o detalhe todo; sobe quando o aparelho não acompanha
+    quadros: 0, // imagens já desenhadas
     pronto: false,
     demoT0: 0,
     abriu: performance.now(),
@@ -227,8 +229,9 @@
   } catch {
     cena = null;
   }
-  const emGL = () => !!cena && !cena.perdida();
-  document.documentElement.dataset.cena = cena ? 'webgl' : '2d';
+  const emGL = () => S.gl,
+    g = tela.getContext('2d', {alpha: !!cena}); // sem cena por baixo, a tela é opaca: menos trabalho para o navegador
+  document.documentElement.dataset.cena = '2d';
 
   // ---------------------------------------------------------------- nós
   function no(o) {
@@ -250,6 +253,7 @@
         foc: 1,
         rot: 0,
         tapa: 0, // 1 quando a montanha o esconde
+        giro: 0,
         tom: COR.marmore,
         fase: sorte(o.id, 11),
         sx: 0,
@@ -642,7 +646,7 @@
     amortece('x', n ? n.x * 0.93 : 0, 1.2, dt);
     amortece('y', n ? n.y + 24 : P.y, 1.2, dt);
     amortece('z', n ? n.z * 0.93 : 0, 1.2, dt);
-    amortece('dist', Math.max(360, base * P.dist), 1.3, dt);
+    amortece('dist', n ? prende(base * P.dist, 370, 480) : base * P.dist, 1.3, dt); // de perto vê-se o jogo em qualquer ecrã
     amortece('pitch', P.pitch + 0.045 * Math.sin(tm / 2700), 1.4, dt);
     if (n) {
       cine.rumo += P.giro * dt;
@@ -839,92 +843,161 @@
   }
 
   // ---------------------------------------------------------------- pintura
-  const sprites = new Map();
-  function brilho(cor) {
-    cor = cor.map(x => Math.min(255, Math.round(x / 16) * 16)); // poucas cores diferentes: cada uma é uma imagem guardada
-    const k = cor.join();
-    let c = sprites.get(k);
+  // Desenhos pequenos que se repetem ficam guardados como imagem, ao tamanho exacto, e assentam em píxeis inteiros
+  const selos = new Map(),
+    grosso = cor => cor.map(x => Math.min(255, Math.round(x / 16) * 16)), // poucas cores diferentes, para poucas imagens
+    meio = r => Math.round(r * 2) / 2;
+  function selo(k, R, faz) {
+    let c = selos.get(k);
     if (c) return c;
+    if (selos.size > 1500) selos.clear();
     c = document.createElement('canvas');
-    c.width = c.height = 96;
-    const x = c.getContext('2d'),
-      r = x.createRadialGradient(48, 48, 0, 48, 48, 48),
-      w = [Math.min(255, cor[0] + 90), Math.min(255, cor[1] + 90), Math.min(255, cor[2] + 90)];
-    r.addColorStop(0, css(w, 1));
-    r.addColorStop(0.13, css(w, 0.95));
-    r.addColorStop(0.2, css(cor, 0.55));
-    r.addColorStop(0.42, css(cor, 0.16));
-    r.addColorStop(1, css(cor, 0));
-    x.fillStyle = r;
-    x.fillRect(0, 0, 96, 96);
-    sprites.set(k, c);
+    c.width = c.height = 2 * Math.ceil(R * S.dpr) + 1;
+    const x = c.getContext('2d');
+    x.setTransform(S.dpr, 0, 0, S.dpr, c.width / 2, c.height / 2);
+    x.lineCap = 'round';
+    faz(x);
+    selos.set(k, c);
     return c;
   }
-  const letras = new Map();
-  function letreiro(txt, tam, peso, cor) {
-    const k = txt + '|' + tam + '|' + peso + '|' + cor;
+  function carimba(c, x, y) {
+    const e = S.dpr;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.drawImage(c, Math.round(x * e - c.width / 2), Math.round(y * e - c.height / 2));
+    g.setTransform(e, 0, 0, e, 0, 0);
+  }
+  function brilho(cor, r) {
+    const p = r < 14 ? 1 : r < 40 ? 2 : 8;
+    r = Math.max(1, Math.round(r / p)) * p;
+    cor = grosso(cor);
+    return selo('b' + cor + '|' + r, r, x => {
+      const f = x.createRadialGradient(0, 0, 0, 0, 0, r),
+        w = cor.map(v => Math.min(255, v + 90));
+      f.addColorStop(0, css(w, 1));
+      f.addColorStop(0.13, css(w, 0.95));
+      f.addColorStop(0.2, css(cor, 0.55));
+      f.addColorStop(0.42, css(cor, 0.16));
+      f.addColorStop(1, css(cor, 0));
+      x.fillStyle = f;
+      x.fillRect(-r, -r, 2 * r, 2 * r);
+    });
+  }
+  const bola = (x, r, cor) => {
+      x.fillStyle = cor;
+      x.beginPath();
+      x.arc(0, 0, r, 0, TAU);
+      x.fill();
+    },
+    roda_ = (x, r, cor, w, de, ate) => {
+      x.strokeStyle = cor;
+      x.lineWidth = w;
+      x.beginPath();
+      x.arc(0, 0, r, de || 0, ate == null ? TAU : ate);
+      x.stroke();
+    };
+  const LETRA = 'px Jura, "Segoe UI", system-ui, sans-serif',
+    letras = new Map();
+  // Cada texto é uma imagem guardada, feita ao tamanho exacto do ecrã. «modo»: contorno escuro (nomes), nada, ou luz à volta.
+  function letreiro(txt, tam, peso, cor, modo) {
+    const k = txt + '|' + tam + '|' + peso + '|' + cor + '|' + (modo || '');
     let c = letras.get(k);
     if (c) return c;
     if (letras.size > 700) letras.clear();
-    const f = peso + ' ' + tam + 'px Jura, "Segoe UI", system-ui, sans-serif',
-      e = S.dpr;
+    const f = peso + ' ' + tam + LETRA,
+      e = S.dpr,
+      m = modo === 'luz' ? 14 : 5;
     c = document.createElement('canvas');
     let x = c.getContext('2d');
     x.font = f;
-    const w = Math.ceil(x.measureText(txt).width) + 10,
-      h = Math.ceil(tam * 1.5) + 6;
-    c.width = w * e;
-    c.height = h * e;
+    c.width = Math.ceil((x.measureText(txt).width + 2 * m) * e);
+    c.height = Math.ceil((tam * 1.5 + 2 * m - 4) * e);
+    c.w = c.width / e;
+    c.h = c.height / e;
+    c.m = m;
     x = c.getContext('2d');
     x.scale(e, e);
     x.font = f;
-    x.textBaseline = 'middle';
     x.lineJoin = 'round';
-    x.lineWidth = 4;
-    x.strokeStyle = 'rgba(4,9,20,.82)';
-    x.strokeText(txt, 5, h / 2);
+    const y = Math.round((c.h / 2 + tam * 0.34) * e) / e; // a linha de base também assenta num píxel inteiro
+    if (!modo) {
+      x.lineWidth = 4;
+      x.strokeStyle = 'rgba(4,6,20,.86)';
+      x.strokeText(txt, m, y);
+    } else if (modo === 'luz') {
+      x.shadowColor = cor;
+      x.shadowBlur = 11 * e;
+    }
     x.fillStyle = cor;
-    x.fillText(txt, 5, h / 2);
-    c.w = w;
-    c.h = h;
+    x.fillText(txt, m, y);
     letras.set(k, c);
     return c;
   }
+  // Põe um texto no ecrã sem o ampliar nem o deixar a meio de um píxel; «parte» mostra só o início (o texto a ser escrito)
+  function poe(c, x, y, parte) {
+    const e = S.dpr,
+      w = parte == null ? c.width : Math.round(c.width * prende(parte, 0, 1));
+    if (w < 1) return;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.drawImage(c, 0, 0, w, c.height, Math.round(x * e), Math.round(y * e), w, c.height);
+    g.setTransform(e, 0, 0, e, 0, 0);
+  }
   let fundo = null;
   function pintaFundo() {
+    if (emGL()) {
+      fundo = null;
+      return;
+    }
     fundo = document.createElement('canvas');
-    fundo.width = Math.max(1, (S.W / 2) | 0);
-    fundo.height = Math.max(1, (S.H / 2) | 0);
-    const x = fundo.getContext('2d'),
-      w = fundo.width,
-      h = fundo.height,
+    fundo.width = tela.width;
+    fundo.height = tela.height;
+    // nebulosas: manchas de cor, feitas em ponto pequeno porque são difusas
+    const c = document.createElement('canvas'),
+      w = (c.width = Math.max(1, (S.W / 4) | 0)),
+      h = (c.height = Math.max(1, (S.H / 4) | 0)),
+      x = c.getContext('2d'),
       p = palco();
     let r = x.createLinearGradient(0, 0, 0, h);
-    r.addColorStop(0, '#07041a');
-    r.addColorStop(0.5, '#0a0a26');
-    r.addColorStop(1, '#05040f');
+    r.addColorStop(0, '#05031a');
+    r.addColorStop(0.5, '#080822');
+    r.addColorStop(1, '#04030d');
     x.fillStyle = r;
     x.fillRect(0, 0, w, h);
-    // nebulosas: manchas largas de cor
+    x.globalCompositeOperation = 'lighter';
     [
-      [0.16, 0.2, 0.5, '150,40,190'],
-      [0.8, 0.14, 0.46, '30,110,190'],
-      [0.62, 0.62, 0.5, '20,120,140'],
-      [0.12, 0.82, 0.42, '190,50,110'],
-      [p.x / S.W, p.y / S.H - 0.18, 0.3, '255,190,110']
-    ].forEach(m => {
-      const R = m[2] * Math.max(w, h);
-      r = x.createRadialGradient(m[0] * w, m[1] * h, 0, m[0] * w, m[1] * h, R);
-      r.addColorStop(0, 'rgba(' + m[3] + ',.30)');
-      r.addColorStop(0.5, 'rgba(' + m[3] + ',.10)');
-      r.addColorStop(1, 'rgba(' + m[3] + ',0)');
-      x.fillStyle = r;
-      x.fillRect(0, 0, w, h);
+      [0.14, 0.22, 0.2, '150,34,200'],
+      [0.8, 0.16, 0.2, '22,104,200'],
+      [0.6, 0.66, 0.24, '10,120,140'],
+      [0.1, 0.8, 0.2, '200,44,104'],
+      [0.42, 0.1, 0.16, '80,40,200'],
+      [p.x / S.W, p.y / S.H - 0.2, 0.1, '255,170,80']
+    ].forEach((m, k) => {
+      for (let i = 0; i < 12; i++) {
+        const a = sorte('n' + k, i) * TAU,
+          d = Math.sqrt(sorte('d' + k, i)) * m[2] * 1.3,
+          X = (m[0] + Math.cos(a) * d) * w,
+          Y = m[1] * h + Math.sin(a) * d * w * 0.55,
+          R = m[2] * w * (0.25 + 0.75 * sorte('r' + k, i));
+        r = x.createRadialGradient(X, Y, 0, X, Y, R);
+        r.addColorStop(0, 'rgba(' + m[3] + ',.11)');
+        r.addColorStop(0.5, 'rgba(' + m[3] + ',.04)');
+        r.addColorStop(1, 'rgba(' + m[3] + ',0)');
+        x.fillStyle = r;
+        x.fillRect(X - R, Y - R, 2 * R, 2 * R);
+      }
     });
+    // passar por metade do tamanho apaga o tracejado que o navegador põe nos degradês
+    const m = document.createElement('canvas'),
+      f = fundo.getContext('2d', {alpha: false});
+    m.width = Math.max(1, w >> 1);
+    m.height = Math.max(1, h >> 1);
+    m.getContext('2d').drawImage(c, 0, 0, m.width, m.height);
+    f.imageSmoothingQuality = 'high';
+    f.drawImage(m, 0, 0, fundo.width, fundo.height);
   }
   const T = {},
     B1 = {},
-    B2 = {};
+    B2 = {},
+    fino = w => (S.dpr < 1.5 ? 1 / S.dpr : w); // num ecrã normal, os traços têm um píxel certo: mais nítidos e mais rápidos
   function anelDisco(r, y, a) {
     g.globalAlpha = a;
     g.beginPath();
@@ -950,22 +1023,46 @@
     );
   }
   const some = n => n.vida * (0.2 + 0.8 * n.foc);
+  // «n» arcos iguais à volta de um ponto, num só traço
+  function arcos(x, y, r, de, n, l) {
+    g.beginPath();
+    for (let k = 0; k < n; k++) {
+      const w = de + (k * TAU) / n;
+      g.moveTo(x + Math.cos(w) * r, y + Math.sin(w) * r);
+      g.arc(x, y, r, w, w + l);
+    }
+    g.stroke();
+  }
 
   function pinta(tm) {
+    S.quadros++;
     if (emGL()) pintaGL(tm);
     else pinta2D(tm);
   }
 
-  // ---------------------------------------------------------------- com WebGL2: a cena por baixo, contornos e nomes por cima
+  // ---------------------------------------------------------------- detalhe
+  // A imagem tem sempre a resolução do ecrã. Para aliviar um aparelho lento tiram-se efeitos e imagens por segundo, nunca
+  // nitidez. Só há duas excepções, e só na cena, nunca nos textos: ecrãs muito densos, onde «denso» é o máximo de píxeis
+  // por ponto, e ecrãs enormes, onde «teto» é o máximo de píxeis ao todo (um ecrã de 1920 × 1080 cabe em todos).
+  // «alvo» é o tempo por imagem, em ms, a partir do qual se desce um degrau.
   const NIVEIS = [
-    {escala: 1.5, poeira: 6200, estrelas: 1500},
-    {escala: 1, poeira: 4200, estrelas: 1000},
-    {escala: 0.75, poeira: 2600, estrelas: 700},
-    {escala: 0.55, poeira: 1400, estrelas: 400},
-    {escala: 0.4, poeira: 700, estrelas: 250}
-  ];
-  const nivel = () => NIVEIS[S.nivel],
-    MAX_FITAS = 1500,
+      {denso: 2, teto: 9e6, poeira: 6200, estrelas: 1500, brilho: 6, simples: 0, nomes: 60, alvo: 23},
+      {denso: 1.75, teto: 6e6, poeira: 3400, estrelas: 1000, brilho: 6, simples: 0, nomes: 60, alvo: 27},
+      {denso: 1.5, teto: 4e6, poeira: 1800, estrelas: 700, brilho: 5, simples: 1, nomes: 48, alvo: 36},
+      {denso: 1.5, teto: 3e6, poeira: 900, estrelas: 450, brilho: 4, simples: 1, nomes: 40, alvo: 44, calma: true},
+      {denso: 1.25, teto: 2.2e6, poeira: 300, estrelas: 250, brilho: 3, simples: 2, nomes: 32, alvo: 70, calma: true}
+    ],
+    NIVEIS_2D = [
+      {estrelas: 260, curvas: 1, decisoes: true, cauda: 12, nomes: 60, alvo: 27},
+      {estrelas: 180, curvas: 1, decisoes: true, cauda: 8, nomes: 48, alvo: 36},
+      {estrelas: 90, curvas: 2, decisoes: false, cauda: 6, nomes: 40, alvo: 48, calma: true},
+      {estrelas: 0, curvas: 3, decisoes: false, cauda: 4, nomes: 32, alvo: 1e9, calma: true}
+    ];
+  const niveis = () => (emGL() ? NIVEIS : NIVEIS_2D),
+    nivel = () => niveis()[Math.min(S.nivel, niveis().length - 1)];
+
+  // ---------------------------------------------------------------- com WebGL2: a cena por baixo, máquinas e nomes por cima
+  const MAX_FITAS = 1500,
     MAX_ORBES = 900;
   const FITAS = C ? new Float32Array(C.FITA * MAX_FITAS) : null,
     ORBES = C ? new Float32Array(C.ORBE * MAX_ORBES) : null,
@@ -973,7 +1070,8 @@
     ONDA_COR = C ? new Float32Array(C.ONDAS * 3) : null,
     BANDAS = C ? new Float32Array(C.BANDAS * 4) : null;
   let nFitas = 0,
-    nOrbes = 0;
+    nOrbes = 0,
+    nIcones = 0;
   // modo 0: ligação com energia a correr; 1: cometa; 2: coluna de luz
   function feixe(a, b, cor, alfa, o) {
     if (nFitas >= MAX_FITAS || alfa < 0.008) return;
@@ -1001,13 +1099,59 @@
       nFitas++ * C.FITA
     );
   }
-  function orbe(n, y, tam, cor, tipo, vida) {
-    if (nOrbes >= MAX_ORBES || vida < 0.008) return;
+  function orbe(n, y, tam, cor, tipo, vida, tempo) {
+    if (nOrbes >= MAX_ORBES - 60 || vida < 0.008) return;
     const h = n.cor || cor;
     ORBES.set(
-      [n.x, y, n.z, tam, cor[0] / 255, cor[1] / 255, cor[2] / 255, tipo, h[0] / 255, h[1] / 255, h[2] / 255, Math.min(1.1, n.calor), vida, n.fase],
+      [
+        n.x,
+        y,
+        n.z,
+        tam,
+        cor[0] / 255,
+        cor[1] / 255,
+        cor[2] / 255,
+        tipo,
+        h[0] / 255,
+        h[1] / 255,
+        h[2] / 255,
+        Math.min(1.1, n.calor),
+        vida,
+        n.fase,
+        tempo || 0
+      ],
       nOrbes++ * C.ORBE
     );
+  }
+  // Máquinas e ondas de acontecimentos: vão a seguir aos orbes, na mesma lista
+  const ICONE = {fonte: 0, robo: 1, cerebro: 2, centro: 3, onda: 4};
+  function icone(n, tipo, cor, vida, giro, volta, marcas) {
+    if (nOrbes + nIcones >= MAX_ORBES || vida < 0.02) return;
+    ORBES.set(
+      [n.x, n.y, n.z, 0, cor[0] / 255, cor[1] / 255, cor[2] / 255, ICONE[tipo], giro, 0, 0, 0, vida, volta, marcas],
+      (nOrbes + nIcones++) * C.ORBE
+    );
+  }
+  function icones(tm) {
+    nIcones = 0;
+    S.nos
+      .filter(n => n.def)
+      .sort((a, b) => a.d - b.d)
+      .forEach(n => {
+        const e = n.est || {},
+          cor = n.calor > 0.08 && n.cor ? n.cor : e.mau && n.tipo === 'robo' ? COR.erro : n.tom,
+          volta = (n.tipo === 'robo' || n.tipo === 'cerebro') && e.volta != null ? e.volta : -1;
+        icone(
+          n,
+          n.tipo,
+          cor,
+          some(n) * (1 - 0.86 * n.tapa),
+          n.giro,
+          volta,
+          volta >= 0 || n.tipo === 'robo' ? (e.trabalha ? 1 : 0) + (e.mau ? 2 : 0) : 0
+        );
+      });
+    S.ondas.forEach(o => icone(o.n, 'onda', o.cor, o.n.vida, prende((tm - o.t0) / 900, 0, 1), o.f, 0));
   }
   const TOPO = {x: 0, y: 0, z: 0};
   function luzes(tm) {
@@ -1063,7 +1207,7 @@
       if (n.tipo === 'jogo') {
         const base = 3.4 + Math.sqrt(Math.min(n.j.n, 16)) * 0.95;
         if (n.f === 'por começar') orbe(n, n.y, base * 10.5, n.tom, 0, v * mistura(1.05, 0.75, prende(n.h / 24, 0, 1)) * S.cheio);
-        else if (n.f === 'em curso') orbe(n, n.y, base * 12, n.tom, 1, v);
+        else if (n.f === 'em curso') orbe(n, n.y, base * 11, n.tom, 1, v, prende((-n.h * 60) / 115, 0, 1));
         else orbe(n, n.y, base * 5.4, n.f === 'com resultado' ? COR.jogo : n.tom, n.f === 'com resultado' ? 3 : 2, v);
       } else if (n.tipo === 'pais') orbe(n, n.y, (3.6 + Math.sqrt(n.p ? n.p.n : 1) * 1.5) * 7, n.tom, 4, v);
       else if (n.tipo === 'centro') orbe(n, n.y, 330, n.tom, 6, v * (0.9 + n.calor * 0.3));
@@ -1089,7 +1233,13 @@
       pl = suave(S.plano),
       t = tm / 1000;
     lente();
+    S.nos.forEach(n => {
+      if (n.vida < 0.01) return;
+      projecta(n, n.x, n.y, n.z);
+      if (n.tipo !== 'centro') n.tapa += ((pl < 0.6 && n.y > -1 && n.sx > -40 && n.sx < p.w + 40 && tapado(n) ? 1 : 0) - n.tapa) * 0.14;
+    });
     luzes(tm);
+    icones(tm);
     ONDAS.fill(0);
     S.choques.forEach((c, i) => {
       ONDAS.set([c.x, c.z, c.t0 / 1000, c.f], i * 4);
@@ -1112,8 +1262,11 @@
       nFitas: nFitas,
       orbes: ORBES,
       nOrbes: nOrbes,
+      nIcones: nIcones,
       poeira: nivel().poeira,
-      estrelas: nivel().estrelas
+      estrelas: nivel().estrelas,
+      brilho: nivel().brilho,
+      simples: nivel().simples
     });
     const e = S.dpr;
     g.setTransform(e, 0, 0, e, 0, 0);
@@ -1122,16 +1275,7 @@
     g.clearRect(0, 0, S.W, S.H);
     g.lineCap = 'round';
     g.lineJoin = 'round';
-    S.nos.forEach(n => {
-      if (n.vida < 0.01) return;
-      projecta(n, n.x, n.y, n.z);
-      if (n.tipo !== 'centro') n.tapa += ((pl < 0.6 && n.y > -1 && n.sx > -40 && n.sx < p.w + 40 && tapado(n) ? 1 : 0) - n.tapa) * 0.14;
-    });
-    S.nos
-      .filter(n => n.vida > 0.01 && (n.tipo !== 'jogo' || n.f === 'em curso' || n === S.sel))
-      .sort((a, b) => a.d - b.d)
-      .forEach(n => desenhaNo(n, tm));
-    ondas(tm);
+    if (S.sel) mira(S.sel, tm);
     rotulos(tm);
     legendaDeCinema(tm);
   }
@@ -1141,7 +1285,7 @@
     const c = S.chamada;
     S.caixa = null;
     if (!c) return;
-    const u = tm - c.t0,
+    const u = Math.max(0, tm - c.t0),
       n = c.n,
       p = palco(),
       tel = S.W < 820;
@@ -1149,35 +1293,35 @@
       S.chamada = null;
       return;
     }
-    const fim = calmo.matches ? c.dur : c.dur - 500,
+    const quieto = calmo.matches,
       a = Math.min(1, u / 200) * prende((c.dur - u) / 500, 0, 1),
       abre = suave(prende(u / 380, 0, 1)),
-      escreve = (t, de) => (calmo.matches || u > fim ? t : t.slice(0, Math.max(0, Math.floor((u - de) / 17))));
-    const tit = c.tit.length > 34 && tel ? c.tit.slice(0, 33) + '…' : c.tit,
-      tt = tel ? 14 : 16,
-      tn = tel ? 19 : 23,
-      letra = (peso, tam) => peso + ' ' + tam + 'px Jura, "Segoe UI", system-ui, sans-serif';
-    g.font = letra(700, tt);
-    let w = g.measureText(tit).width;
-    g.font = letra(700, tn);
-    w = Math.max(w, g.measureText(c.num).width, 120) + 16;
-    const topo = tel ? 128 : 172,
+      escreve = (de, t) => (quieto ? 1 : prende((u - de) / (120 + t.w * 1.9), 0, 1)),
+      tt = tel ? 14 : 17,
+      tn = tel ? 20 : 25,
+      cor = css(c.cor, 1),
+      T1 = letreiro(c.tit.length > 34 && tel ? c.tit.slice(0, 33) + '…' : c.tit, tt, 700, '#ffffff', 'liso'),
+      T2 = letreiro(c.sub, tel ? 12 : 14, S.dpr < 1.5 ? 700 : 500, '#d3d5f2', 'liso'),
+      T3 = letreiro(c.num, tn, 700, css(entre(c.cor, [255, 255, 255], 0.22), 1), 'luz'),
+      w = Math.max(T1.w, T2.w, T3.w - 18, 120) + 10,
+      topo = tel ? 128 : 172,
       base = tel ? p.y + p.h / 2 - 40 : S.H - 190,
       lado = n.sx + 40 + w < p.w - 8 ? 1 : n.sx - 40 - w > 8 ? -1 : n.sx < p.w / 2 ? 1 : -1,
       ex = n.sx + lado * 36,
-      ey = prende(n.sy - 62, topo, base),
-      x0 = prende(lado > 0 ? ex : ex - w, 8, Math.max(8, p.w - w - 8)),
-      cor = css(c.cor, 1),
-      sobra = lado > 0 ? x0 : x0 + w;
-    S.caixa = [x0 - 6, ey - tt - 16, w + 12, tt + tn + 44];
+      px = v => Math.round(v * S.dpr) / S.dpr,
+      ey = px(prende(n.sy - 62, topo, base)),
+      x0 = px(prende(lado > 0 ? ex : ex - w, 8, Math.max(8, p.w - w - 8))),
+      sobra = lado > 0 ? x0 : x0 + w,
+      alto = tt + tn + 42;
+    S.caixa = [x0 - 6, ey - tt - 16, w + 12, alto + 6];
     g.globalCompositeOperation = 'source-over';
     // fundo suave, para se ler por cima do brilho
     const f = g.createLinearGradient(x0, 0, x0 + w, 0);
-    f.addColorStop(lado > 0 ? 0 : 1, 'rgba(6,5,22,.86)');
-    f.addColorStop(lado > 0 ? 1 : 0, 'rgba(6,5,22,.30)');
+    f.addColorStop(lado > 0 ? 0 : 1, 'rgba(6,5,22,.90)');
+    f.addColorStop(lado > 0 ? 1 : 0, 'rgba(6,5,22,.44)');
     g.globalAlpha = a * abre;
     g.fillStyle = f;
-    g.fillRect(lado > 0 ? x0 : x0 + w * (1 - abre), ey - tt - 12, w * abre, tt + tn + 38);
+    g.fillRect(lado > 0 ? x0 : x0 + w * (1 - abre), ey - tt - 12, w * abre, alto);
     // linha do jogo até ao texto
     g.globalAlpha = a;
     g.strokeStyle = cor;
@@ -1185,47 +1329,39 @@
     g.beginPath();
     g.moveTo(n.sx + lado * 11, n.sy - 11);
     g.lineTo(mistura(n.sx + lado * 11, sobra, abre), mistura(n.sy - 11, ey, abre));
-    if (abre > 0.6) g.lineTo(sobra + lado * w * suave((abre - 0.6) / 0.4), ey);
     g.stroke();
-    // mira no jogo
-    const v = calmo.matches ? 0 : tm / 420;
-    for (let k = 0; k < 3; k++) {
-      g.beginPath();
-      g.arc(n.sx, n.sy, 15 + 9 * (1 - abre), v + (k * TAU) / 3, v + (k * TAU) / 3 + 1.25);
-      g.stroke();
+    if (abre > 0.6) {
+      const l = w * suave((abre - 0.6) / 0.4);
+      g.fillStyle = cor;
+      g.fillRect(lado > 0 ? x0 : x0 + w - l, ey, l, Math.max(1, Math.round(1.5 * S.dpr)) / S.dpr);
     }
-    g.textBaseline = 'alphabetic';
-    g.textAlign = 'left';
-    g.fillStyle = '#ffffff';
-    g.font = letra(700, tt);
-    g.fillText(escreve(tit, 260), x0 + 8, ey - 8);
-    g.fillStyle = 'rgba(226,228,255,.82)';
-    g.font = letra(500, tel ? 12 : 13);
-    g.fillText(escreve(c.sub, 620), x0 + 8, ey + 18);
-    g.shadowColor = cor;
-    g.shadowBlur = 14;
-    g.fillStyle = cor;
-    g.font = letra(700, tn);
-    g.fillText(escreve(c.num, 900), x0 + 8, ey + 20 + tn);
-    g.shadowBlur = 0;
+    // mira no jogo
+    const v = quieto ? 0 : tm / 420;
+    arcos(n.sx, n.sy, 15 + 9 * (1 - abre), v, 3, 1.25);
+    poe(T1, x0 + 3, ey - 3 - T1.h / 2 - tt / 2, escreve(260, T1));
+    poe(T2, x0 + 3, ey + 13 - T2.h / 2, escreve(620, T2));
+    poe(T3, x0 + 8 - T3.m, ey + 21 + tn / 2 - T3.h / 2, escreve(900, T3));
     g.globalAlpha = 1;
   }
 
   // ---------------------------------------------------------------- sem WebGL2: tudo em 2D
   function pinta2D(tm) {
-    const e = S.dpr * S.qual,
+    const e = S.dpr,
       p = palco(),
-      pl = suave(S.plano);
-    g.setTransform(e, 0, 0, e, 0, 0);
-    g.globalCompositeOperation = 'source-over';
+      pl = suave(S.plano),
+      N = nivel();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalCompositeOperation = 'copy';
     g.globalAlpha = 1;
-    g.drawImage(fundo, 0, 0, S.W, S.H);
+    g.drawImage(fundo, 0, 0);
+    g.globalCompositeOperation = 'source-over';
+    g.setTransform(e, 0, 0, e, 0, 0);
     g.lineCap = 'round';
     g.lineJoin = 'round';
     lente();
     // estrelas
     g.fillStyle = '#dfe9f5';
-    for (let i = 0; i < ESTRELAS.length; i++) {
+    for (let i = 0; i < N.estrelas; i++) {
       const s = ESTRELAS[i],
         X = s[0] * cY - s[2] * sY,
         Z = s[0] * sY + s[2] * cY,
@@ -1241,17 +1377,17 @@
       if (n.vida > 0.01) projecta(n, n.x, n.y, n.z);
     });
     // o mundo: anéis do tempo que falta, quentes junto ao centro e frios ao longe
-    g.lineWidth = 1.2;
+    g.lineWidth = fino(1.2);
     [1, 3, 6, 12, 24].forEach((h, i) => {
       g.strokeStyle = css(entre([255, 107, 140], [77, 148, 255], i / 4), 1);
-      anelDisco(raio(h), 0, 0.42);
+      anelDisco(raio(h), 0, 0.5);
     });
     g.strokeStyle = '#ffbd4d';
     g.lineWidth = 1.6;
-    anelDisco(raio(0), 0, 0.62);
+    anelDisco(raio(0), 0, 0.7);
     if (pl < 0.98) {
       g.strokeStyle = '#8fa3bd';
-      g.lineWidth = 1;
+      g.lineWidth = fino(1);
       anelDisco(176, -40, 0.1 * (1 - pl));
       anelDisco(122, -104, 0.12 * (1 - pl));
       anelDisco(60, -158, 0.12 * (1 - pl));
@@ -1275,8 +1411,10 @@
 
   function montanha(tm, pl) {
     const X = [],
-      N = CURVAS.length;
-    CURVAS.forEach((c, i) => {
+      salto = nivel().curvas,
+      curvas = salto > 1 ? CURVAS.filter((c, i) => (CURVAS.length - 1 - i) % salto === 0 || !i) : CURVAS,
+      N = curvas.length;
+    curvas.forEach((c, i) => {
       const o = {l: 1e9, r: -1e9, ly: 0, ry: 0, q: new Float32Array((PTS + 1) * 3)};
       const y = c.y * (1 - pl * 0.999);
       for (let k = 0; k <= PTS; k++) {
@@ -1309,18 +1447,21 @@
       for (let i = 0; i < N; i++) g.lineTo(X[i].r, X[i].ry);
       g.closePath();
       const a = X[N - 1].ly,
-        b = Math.max(X[0].ly, X[0].ry) + (60 * X[0].r) / 900,
+        b = Math.max(X[0].ly, X[0].ry) + (60 * X[0].r) / 900;
+      let f = 'rgba(9,14,38,.84)';
+      if (salto < 2) {
         f = g.createLinearGradient(0, a, 0, b);
-      f.addColorStop(0, 'rgba(44,62,78,.96)');
-      f.addColorStop(0.3, 'rgba(14,32,54,.93)');
-      f.addColorStop(0.72, 'rgba(8,20,38,.72)');
-      f.addColorStop(1, 'rgba(6,14,28,0)');
+        f.addColorStop(0, 'rgba(54,44,78,.96)');
+        f.addColorStop(0.3, 'rgba(18,24,58,.93)');
+        f.addColorStop(0.72, 'rgba(8,16,40,.76)');
+        f.addColorStop(1, 'rgba(6,10,28,0)');
+      }
       g.globalAlpha = 1 - pl;
       g.fillStyle = f;
       g.fill();
     }
     const foco = S.foco ? 0.55 : 1;
-    CURVAS.forEach((c, i) => {
+    curvas.forEach((c, i) => {
       let luz = 0,
         lc = null;
       S.bandas.forEach(b => {
@@ -1332,7 +1473,7 @@
         }
       });
       const o = X[i].q;
-      for (let lado = 0; lado < 2; lado++) {
+      for (let lado = salto > 1 && pl < 0.5 ? 1 : 0; lado < 2; lado++) {
         g.beginPath();
         let pena = false;
         for (let k = 0; k < PTS; k++) {
@@ -1346,252 +1487,272 @@
         const base = (lado ? 0.64 : mistura(0.14, 0.64, pl)) * (0.6 + (0.4 * i) / N) * foco;
         g.globalAlpha = Math.min(1, base + luz * (lado ? 0.8 : 0.4));
         g.strokeStyle = luz > 0.25 ? css(lc, 1) : css(c.cor, 1);
-        g.lineWidth = (lado ? 1.05 : 0.8) + luz * 1.2;
+        g.lineWidth = luz > 0.25 ? 1 + luz * 1.2 : fino(1);
         g.stroke();
       }
     });
   }
 
   function fios(tm, atras) {
-    const faz = (l, cor, a, w, sobe) => {
-      const m = (l.a.Z + l.b.Z) / 2 < 0;
-      if (m !== atras) return;
-      const v = Math.min(l.a.vida, l.b.vida),
-        foc = S.foco ? (S.sel === l.a || S.sel === l.b || S.sobre === l.a || S.sobre === l.b ? 3.2 : 0.16) : 1,
-        al = a * v * foc;
-      if (al < 0.012) return;
-      g.globalAlpha = Math.min(0.85, al);
-      g.strokeStyle = cor;
-      g.lineWidth = w;
-      g.beginPath();
-      if (sobe == null) {
-        g.moveTo(l.a.sx, l.a.sy);
-        g.lineTo(l.b.sx, l.b.sy);
-      } else
-        for (let k = 0; k <= 12; k++) {
-          curva(l.a, l.b, sobe, k / 12, T);
-          if (k) g.lineTo(T.sx, T.sy);
-          else g.moveTo(T.sx, T.sy);
-        }
-      g.stroke();
-    };
+    const foco = l => (S.foco ? (S.sel === l.a || S.sel === l.b || S.sobre === l.a || S.sobre === l.b ? 3.2 : 0.16) : 1),
+      m = {}, // linhas com a mesma cor e a mesma força fazem-se de uma vez: poupa centenas de traços
+      junta = (l, cor, a, w, sobe) => {
+        if ((l.a.Z + l.b.Z) / 2 < 0 !== atras) return;
+        const al = Math.min(0.85, a * Math.min(l.a.vida, l.b.vida) * foco(l));
+        if (al < 0.012) return;
+        const f = Math.max(1, Math.round(al * 16)),
+          k = cor + w + '|' + f;
+        (m[k] || (m[k] = {cor: cor, a: f / 16, w: w, l: []})).l.push([l, sobe]);
+      };
     S.din.forEach(n => {
       if (n.tipo === 'jogo' && n.hub && (n.f === 'por começar' || n.f === 'em curso' || S.plano > 0.5))
-        faz({a: n, b: n.hub}, css(n.tom, 1), n.f === 'por começar' ? 0.42 : 0.2, 1);
+        junta({a: n, b: n.hub}, css(n.tom, 1), n.f === 'por começar' ? 0.42 : 0.2, 1);
     });
-    S.fios.forEach(l => faz(l, css(l.a.tom, 1), l.forte ? 0.34 : 0.12, 0.9, 20));
-    S.circuito.forEach(l => faz(l, css(l.a.tom, 1), 0.5, 1.2, 12));
+    if (nivel().decisoes || S.foco) S.fios.forEach(l => junta(l, css(l.a.tom, 1), l.forte ? 0.34 : 0.12, 0.9, 20));
+    S.circuito.forEach(l => junta(l, css(l.a.tom, 1), 0.5, 1.2, 12));
+    Object.keys(m).forEach(k => {
+      const o = m[k];
+      g.globalAlpha = o.a;
+      g.strokeStyle = o.cor;
+      g.lineWidth = fino(o.w);
+      g.beginPath();
+      o.l.forEach(x => {
+        const l = x[0];
+        g.moveTo(l.a.sx, l.a.sy);
+        if (x[1] == null) g.lineTo(l.b.sx, l.b.sy);
+        else
+          for (let i = 1; i <= 12; i++) {
+            curva(l.a, l.b, x[1], i / 12, T);
+            g.lineTo(T.sx, T.sy);
+          }
+      });
+      g.stroke();
+    });
   }
 
   function desenhaNo(n, tm) {
-    const gl = emGL(),
-      a = some(n) * (gl ? 1 - 0.86 * n.tapa : prende(0.62 + (n.d + 420) / 1500, 0.5, 1)),
+    const a = some(n) * prende(0.62 + (n.d + 420) / 1500, 0.5, 1),
       s = n.s,
       x = n.sx,
-      y = n.sy;
+      y = n.sy,
+      q_ = prende(n.calor, 0, 1.2);
     if (a < 0.02 || x < -80 || y < -80 || x > S.W + 80 || y > S.H + 80) return;
-    const q_ = prende(n.calor, 0, 1.2);
     if (n.tipo === 'jogo') {
-      const base = (3.4 + Math.sqrt(Math.min(n.j.n, 16)) * 0.95) * prende(s, 0.45, 2.4);
+      const base = (3.4 + Math.sqrt(Math.min(n.j.n, 16)) * 0.95) * prende(s, 0.45, 2.4),
+        corre = n.f === 'em curso';
       g.globalCompositeOperation = 'lighter';
-      if (n.f === 'por começar' || n.f === 'em curso') {
-        const r = base * 2.9;
-        g.globalAlpha = a * (n.f === 'em curso' ? 1 : mistura(1, 0.72, prende(n.h / 24, 0, 1)) * S.cheio);
-        if (!gl) g.drawImage(brilho(n.tom), x - r, y - r, r * 2, r * 2);
-        if (n.f === 'em curso') {
-          const f = prende((-n.h * 60) / 115, 0, 1),
-            rr = base * 1.55 + 2;
-          g.globalCompositeOperation = 'source-over';
-          g.lineWidth = 1.5;
-          g.globalAlpha = a * 0.3;
-          g.strokeStyle = '#40f0a0';
-          g.beginPath();
-          g.arc(x, y, rr, 0, TAU);
-          g.stroke();
-          g.globalAlpha = a;
-          g.beginPath();
-          g.arc(x, y, rr, -Math.PI / 2, -Math.PI / 2 + f * TAU);
-          g.stroke();
-        }
-      } else if (!gl) {
+      if (n.f === 'por começar' || corre) {
+        g.globalAlpha = a * (corre ? 1 : mistura(1, 0.72, prende(n.h / 24, 0, 1)) * S.cheio);
+        carimba(brilho(n.tom, base * 2.9), x, y);
         g.globalCompositeOperation = 'source-over';
-        const dado = n.f === 'com resultado',
-          r = Math.max(1.7, base * 0.52);
-        g.globalAlpha = a * (dado ? 0.8 : 0.55);
-        g.strokeStyle = dado ? '#40f0a0' : css(entre(n.tom, [159, 176, 196], 0.5), 1);
-        g.lineWidth = 1.1;
-        g.beginPath();
-        g.arc(x, y, r, 0, TAU);
-        g.stroke();
-        if (dado) {
-          g.fillStyle = '#40f0a0';
-          g.globalAlpha = a * 0.5;
-          g.fill();
+        if (corre) {
+          // o arco verde é o tempo jogado
+          const f = Math.round(prende((-n.h * 60) / 115, 0, 1) * 40),
+            r = meio(base * 1.55 + 2);
+          g.globalAlpha = a;
+          carimba(
+            selo('c' + r + '|' + f, r + 2, c => {
+              roda_(c, r, 'rgba(64,240,160,.3)', 1.5);
+              if (f) roda_(c, r, '#40f0a0', 1.5, -Math.PI / 2, -Math.PI / 2 + (f / 40) * TAU);
+            }),
+            x,
+            y
+          );
         }
+      } else {
+        const dado = n.f === 'com resultado',
+          r = meio(Math.max(1.7, base * 0.52)),
+          cor = dado ? '#40f0a0' : css(grosso(entre(n.tom, [159, 176, 196], 0.5)), 1);
+        g.globalCompositeOperation = 'source-over';
+        g.globalAlpha = a * (dado ? 0.8 : 0.55);
+        carimba(
+          selo('r' + cor + r, r + 2, c => {
+            if (dado) bola(c, r, 'rgba(64,240,160,.5)');
+            roda_(c, r, cor, 1.1);
+          }),
+          x,
+          y
+        );
       }
-      if (q_ > 0.03 && n.cor && !gl) {
+      if (q_ > 0.03 && n.cor) {
         g.globalCompositeOperation = 'lighter';
-        const r = base * (2.6 + q_ * 2.8);
         g.globalAlpha = Math.min(1, a * q_);
-        g.drawImage(brilho(n.cor), x - r, y - r, r * 2, r * 2);
+        carimba(brilho(n.cor, base * (2.6 + q_ * 2.8)), x, y);
       }
     } else if (n.tipo === 'pais') {
-      const r = (3.6 + Math.sqrt(n.p ? n.p.n : 1) * 1.5) * prende(s, 0.55, 1.8);
+      const r = meio((3.6 + Math.sqrt(n.p ? n.p.n : 1) * 1.5) * prende(s, 0.55, 1.8)),
+        cor = css(grosso(n.tom), 1);
       g.globalCompositeOperation = 'source-over';
-      g.globalAlpha = a * 0.9;
-      g.fillStyle = 'rgba(8,8,30,.72)';
-      g.beginPath();
-      g.arc(x, y, r, 0, TAU);
-      g.fill();
-      g.lineWidth = 1.4;
-      g.strokeStyle = css(n.tom, 1);
-      g.stroke();
-      // três arcos a rodar, um planeta por país
-      const v = calmo.matches ? 0 : (tm / 1000) * (n.fase > 0.5 ? 0.7 : -0.7) + n.fase * TAU;
-      g.globalAlpha = a * 0.55;
-      g.lineWidth = 1;
-      for (let k = 0; k < 3; k++) {
-        g.beginPath();
-        g.arc(x, y, r + 3.6 * prende(s, 0.7, 1.5), v + (k * TAU) / 3, v + (k * TAU) / 3 + 1.2);
-        g.stroke();
+      g.globalAlpha = a;
+      carimba(
+        selo('p' + cor + r, r + 2, c => {
+          bola(c, r, 'rgba(8,8,30,.7)');
+          roda_(c, r, cor, 1.4);
+        }),
+        x,
+        y
+      );
+      if (nivel().curvas < 2) {
+        // três arcos a rodar, um planeta por país
+        g.globalAlpha = a * 0.55;
+        g.strokeStyle = cor;
+        g.lineWidth = 1;
+        arcos(x, y, r + 3.6 * prende(s, 0.7, 1.5), calmo.matches ? 0 : (tm / 1000) * (n.fase > 0.5 ? 0.7 : -0.7) + n.fase * TAU, 3, 1.2);
       }
       if (q_ > 0.03 && n.cor) {
         g.globalAlpha = a * q_ * 0.8;
         g.strokeStyle = css(n.cor, 1);
-        g.beginPath();
-        g.arc(x, y, r + 7, 0, TAU);
-        g.stroke();
+        g.lineWidth = 1;
+        arcos(x, y, r + 7, 0, 1, TAU);
       }
     } else maquina(n, tm, a, prende(s, 0.74, 1.7), q_);
     g.globalCompositeOperation = 'source-over';
-    if (n === S.sel) {
-      g.globalAlpha = 1;
-      g.strokeStyle = '#ffd98a';
-      g.lineWidth = 1.6;
-      const r = (n.tipo === 'centro' ? 30 : n.def ? 21 : 13) * prende(s, 0.8, 1.6),
-        v = calmo.matches ? 0 : tm / 1000;
-      for (let k = 0; k < 4; k++) {
-        const w = (k * Math.PI) / 2 + 0.35 + v * 0.6;
-        g.beginPath();
-        g.arc(x, y, r, w, w + 0.86);
-        g.stroke();
-      }
-      g.lineWidth = 1;
-      g.globalAlpha = 0.7;
-      for (let k = 0; k < 3; k++) {
-        const w = (k * TAU) / 3 - v * 1.1;
-        g.beginPath();
-        g.arc(x, y, r + 7, w, w + 0.7);
-        g.stroke();
-      }
-    }
+    if (n === S.sel) mira(n, tm);
+  }
+  // Marca do que está escolhido
+  function mira(n, tm) {
+    if (n.vida < 0.05) return;
+    const s = prende(n.s, 0.8, 1.6),
+      r = (n.tipo === 'centro' ? 30 : n.def ? 21 : 13) * s,
+      v = calmo.matches ? 0 : tm / 1000;
+    g.globalAlpha = 1;
+    g.strokeStyle = '#ffd98a';
+    g.lineWidth = 1.6;
+    arcos(n.sx, n.sy, r, 0.35 + v * 0.6, 4, 0.86);
+    g.lineWidth = 1;
+    g.globalAlpha = 0.7;
+    arcos(n.sx, n.sy, r + 7, -v * 1.1, 3, 0.7);
   }
 
   function maquina(n, tm, a, s, q_) {
     const x = n.sx,
       y = n.sy,
       t = tm / 1000,
-      cor = q_ > 0.08 && n.cor ? n.cor : null,
+      cor = grosso(q_ > 0.08 && n.cor ? n.cor : n.tom),
       roda = calmo.matches ? 0 : t,
+      passo_ = (v, lados, n) => ((Math.floor((v / (TAU / lados)) * n) % n) + n) % n, // volta em «n» passos entre dois vértices
       luz = (r, c, f) => {
-        if (emGL()) return; // o brilho vem da cena
         g.globalCompositeOperation = 'lighter';
         g.globalAlpha = Math.min(1, a * f);
-        g.drawImage(brilho(c), x - r, y - r, r * 2, r * 2);
+        carimba(brilho(c, r), x, y);
         g.globalCompositeOperation = 'source-over';
       };
     if (n.tipo === 'centro') {
-      const r = 58 * s * (1 + q_ * 0.35);
+      const r = Math.round((58 * s * (1 + q_ * 0.35)) / 6) * 6;
       giroscopio(tm, n, a);
-      if (emGL()) return;
-      luz(r * 1.5, COR.ouro, 0.5 + q_ * 0.4);
-      luz(r * 0.62, COR.marmore, 1);
       g.globalCompositeOperation = 'lighter';
-      g.strokeStyle = '#ffe9b8';
-      for (let k = 0; k < 8; k++) {
-        const w = (k * Math.PI) / 4,
-          l = r * (k % 2 ? 0.5 : 0.98),
-          f = g.createLinearGradient(x, y, x + Math.cos(w) * l, y + Math.sin(w) * l);
-        f.addColorStop(0, 'rgba(255,233,184,.95)');
-        f.addColorStop(1, 'rgba(255,233,184,0)');
-        g.strokeStyle = f;
-        g.globalAlpha = a * 0.85;
-        g.lineWidth = k % 2 ? 1 : 1.6;
-        g.beginPath();
-        g.moveTo(x, y);
-        g.lineTo(x + Math.cos(w) * l, y + Math.sin(w) * l);
-        g.stroke();
-      }
+      g.globalAlpha = a;
+      carimba(
+        selo('cume' + r, r * 1.5, c => {
+          const halo = (R, k, f) => {
+            const l = c.createRadialGradient(0, 0, 0, 0, 0, R),
+              w = k.map(v => Math.min(255, v + 90));
+            l.addColorStop(0, css(w, f));
+            l.addColorStop(0.13, css(w, 0.95 * f));
+            l.addColorStop(0.2, css(k, 0.55 * f));
+            l.addColorStop(0.42, css(k, 0.16 * f));
+            l.addColorStop(1, css(k, 0));
+            bola(c, R, l);
+          };
+          c.globalCompositeOperation = 'lighter';
+          halo(r * 1.5, COR.ouro, 0.6);
+          halo(r * 0.62, COR.marmore, 1);
+          for (let k = 0; k < 8; k++) {
+            const w = (k * Math.PI) / 4,
+              l = r * (k % 2 ? 0.5 : 0.98),
+              f = c.createLinearGradient(0, 0, Math.cos(w) * l, Math.sin(w) * l);
+            f.addColorStop(0, 'rgba(255,233,184,.85)');
+            f.addColorStop(1, 'rgba(255,233,184,0)');
+            c.strokeStyle = f;
+            c.lineWidth = k % 2 ? 1 : 1.6;
+            c.beginPath();
+            c.moveTo(0, 0);
+            c.lineTo(Math.cos(w) * l, Math.sin(w) * l);
+            c.stroke();
+          }
+        }),
+        x,
+        y
+      );
       g.globalCompositeOperation = 'source-over';
       return;
     }
+    const e = n.est || {};
     if (n.tipo === 'fonte') {
-      const r = 9 * s;
+      const r = meio(9 * s),
+        k = passo_(n.giro, 6, 12);
+      luz(r * (1.4 + q_), cor, 0.8);
       g.globalAlpha = a;
-      g.fillStyle = 'rgba(8,8,30,.8)';
-      g.strokeStyle = css(cor || n.tom, 1);
-      g.lineWidth = 1.6;
-      g.beginPath();
-      for (let k = 0; k < 6; k++) {
-        const w = (k * TAU) / 6 + Math.PI / 6 + roda * (0.22 + q_ * 1.2);
-        if (k) g.lineTo(x + Math.cos(w) * r, y + Math.sin(w) * r);
-        else g.moveTo(x + Math.cos(w) * r, y + Math.sin(w) * r);
-      }
-      g.closePath();
-      g.fill();
-      g.stroke();
-      luz(r * (1.4 + q_), cor || n.tom, 0.8);
+      carimba(
+        selo('f' + cor + r + '|' + k, r + 2, c => {
+          c.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const w = (i * TAU) / 6 + Math.PI / 6 + (k * TAU) / 72;
+            c.lineTo(Math.cos(w) * r, Math.sin(w) * r);
+          }
+          c.closePath();
+          c.fillStyle = 'rgba(8,8,30,.8)';
+          c.fill();
+          c.strokeStyle = css(cor, 1);
+          c.lineWidth = 1.6;
+          c.lineJoin = 'round';
+          c.stroke();
+        }),
+        x,
+        y
+      );
     } else if (n.tipo === 'robo') {
-      const r = 9.5 * s,
-        e = n.est || {};
+      const r = meio(9.5 * s),
+        tom = e.mau ? COR.erro : grosso(n.tom),
+        k = passo_(roda * (e.trabalha ? 3 : 0.5), 4, 12);
+      if (q_ > 0.08 && n.cor) luz(r * (1.4 + q_), cor, q_);
       g.globalAlpha = a;
-      g.fillStyle = 'rgba(8,8,30,.8)';
-      g.beginPath();
-      g.arc(x, y, r, 0, TAU);
-      g.fill();
-      g.lineWidth = 1.3;
-      g.strokeStyle = css(e.mau ? COR.erro : n.tom, 0.75);
-      g.stroke();
-      // o núcleo roda; depressa, se estiver a trabalhar
-      g.fillStyle = css(e.mau ? COR.erro : entre(n.tom, [255, 255, 255], 0.45), 1);
-      g.beginPath();
-      for (let k = 0; k < 4; k++) {
-        const w = (k * TAU) / 4 + roda * (e.trabalha ? 3 : 0.5);
-        g.lineTo(x + Math.cos(w) * r * 0.44, y + Math.sin(w) * r * 0.44);
-      }
-      g.fill();
+      carimba(
+        selo('o' + tom + r + '|' + k, r + 2, c => {
+          bola(c, r, 'rgba(8,8,30,.8)');
+          roda_(c, r, css(tom, 0.8), 1.4);
+          // o núcleo roda; depressa, se estiver a trabalhar
+          c.beginPath();
+          for (let i = 0; i < 4; i++) {
+            const w = (i * TAU) / 4 + (k * TAU) / 48;
+            c.lineTo(Math.cos(w) * r * 0.46, Math.sin(w) * r * 0.46);
+          }
+          c.fillStyle = css(entre(tom, [255, 255, 255], 0.45), 1);
+          c.fill();
+        }),
+        x,
+        y
+      );
       volta(x, y, r, e, a, t);
-      if (cor) luz(r * (1.4 + q_), cor, q_);
     } else {
-      const r = 6.5 * s;
-      luz(r * (2.5 + q_), cor || n.tom, 0.95);
+      const r = meio(6.5 * s),
+        k = passo_(n.giro * 0.6, 6, 12);
+      luz(r * (2.5 + q_), cor, 0.95);
       // átomo: as órbitas rodam e cada eletrão corre na sua
-      const c = css(entre(cor || n.tom, [255, 255, 255], 0.25), 1),
-        v = roda * (0.35 + q_ * 1.1);
-      g.lineWidth = 1.2;
-      [0, 1, 2].forEach(k => {
-        const w = (k * Math.PI) / 3 + v * 0.6,
-          u = roda * (1.6 + k * 0.45) + k * 2.1,
+      g.globalAlpha = a;
+      carimba(
+        selo('a' + cor + r + '|' + k, r * 2.15 + 2, c => {
+          c.strokeStyle = css(entre(cor, [255, 255, 255], 0.25), 0.8);
+          c.lineWidth = 1.2;
+          for (let i = 0; i < 3; i++) {
+            c.beginPath();
+            c.ellipse(0, 0, r * 2.15, r * 0.82, (i * Math.PI) / 3 + (k * TAU) / 72, 0, TAU);
+            c.stroke();
+          }
+          bola(c, r * 0.42, css(entre(cor, [255, 255, 255], 0.75), 1));
+        }),
+        x,
+        y
+      );
+      const ponto = selo('e', 3, c => bola(c, 1.6, '#fff'));
+      for (let i = 0; i < 3; i++) {
+        const w = (i * Math.PI) / 3 + n.giro * 0.6,
+          u = roda * (1.6 + i * 0.45) + i * 2.1,
           ex = Math.cos(u) * r * 2.15,
           ey = Math.sin(u) * r * 0.82;
-        g.globalAlpha = a * 0.75;
-        g.strokeStyle = c;
-        g.beginPath();
-        g.ellipse(x, y, r * 2.15, r * 0.82, w, 0, TAU);
-        g.stroke();
-        g.globalAlpha = a;
-        g.fillStyle = '#fff';
-        g.beginPath();
-        g.arc(x + ex * Math.cos(w) - ey * Math.sin(w), y + ex * Math.sin(w) + ey * Math.cos(w), 1.5 * prende(s, 0.8, 1.5), 0, TAU);
-        g.fill();
-      });
-      if (emGL()) {
-        g.fillStyle = css(entre(n.tom, [255, 255, 255], 0.7), 1);
-        g.beginPath();
-        g.arc(x, y, r * 0.42, 0, TAU);
-        g.fill();
+        carimba(ponto, x + ex * Math.cos(w) - ey * Math.sin(w), y + ex * Math.sin(w) + ey * Math.cos(w));
       }
-      if (n.est && n.est.volta != null) volta(x, y, r * 2.5, n.est, a, t);
+      if (e.volta != null) volta(x, y, r * 2.5, e, a, t);
     }
   }
   // Três aros a rodar à volta do cume, como uma esfera armilar
@@ -1621,9 +1782,6 @@
         else g.moveTo(T.sx, T.sy);
       }
       g.strokeStyle = css(o.cor, 1);
-      g.globalAlpha = a * 0.16;
-      g.lineWidth = 6;
-      g.stroke();
       g.globalAlpha = a * 0.95;
       g.lineWidth = 1.5;
       g.stroke();
@@ -1649,12 +1807,7 @@
       g.globalAlpha = a;
       g.strokeStyle = '#40f0a0';
       g.lineWidth = 1.8;
-      const v = calmo.matches ? 0 : t * 2.4;
-      for (let k = 0; k < 3; k++) {
-        g.beginPath();
-        g.arc(x, y, r + 7.5, v + (k * TAU) / 3, v + (k * TAU) / 3 + 1.1);
-        g.stroke();
-      }
+      arcos(x, y, r + 7.5, calmo.matches ? 0 : t * 2.4, 3, 1.1);
     }
   }
 
@@ -1675,7 +1828,7 @@
     g.globalCompositeOperation = 'lighter';
     S.cometas.forEach(c => {
       const h = cabeca(c, tm),
-        n = S.qual < 1 ? 7 : 12,
+        n = nivel().cauda,
         l = 0.26,
         foc = S.foco && !S.foco.has(c.b) && !S.foco.has(c.a) ? 0.2 : 1;
       let ant = curva(c.a, c.b, c.sobe, h, B1),
@@ -1698,15 +1851,14 @@
         out = ant;
         ant = p;
       }
-      const r = (5 + c.forca * 8) * ps;
       g.globalAlpha = foc;
-      g.drawImage(brilho(c.cor), px - r, py - r, r * 2, r * 2);
+      carimba(brilho(c.cor, (5 + c.forca * 8) * ps), px, py);
     });
     g.globalCompositeOperation = 'source-over';
   }
   function ondas(tm) {
     S.ondas.forEach(o => {
-      const u = (tm - o.t0) / 900,
+      const u = prende((tm - o.t0) / 900, 0, 1), // pode ter nascido depois da hora deste quadro
         r = (5 + u * (15 + o.f * 20)) * prende(o.n.s, 0.6, 1.8);
       g.globalAlpha = Math.pow(1 - u, 1.6) * o.n.vida;
       g.strokeStyle = css(o.cor, 1);
@@ -1766,13 +1918,14 @@
       }
       return true;
     };
-    const max = tel ? 26 : 60;
+    const max = tel ? 26 : nivel().nomes,
+      largo = S.dpr < 1.5; // com um só píxel por ponto, letras maiores e cheias: as finas desaparecem
     let k = 0;
     L.forEach(o => {
       const n = o[1];
       if (k >= max && o[0] < 300) return;
       const grande = n === S.sel || n === S.sobre;
-      let tam = n.def ? (tel ? 12 : 13) : n.tipo === 'pais' ? (tel ? 11.5 : 12.5) : 12,
+      let tam = n.def ? (tel ? 12 : 14) : n.tipo === 'pais' ? (tel ? 11.5 : 13) : tel ? 12 : 13,
         txt = n.nome,
         cor =
           n.tipo === 'pais'
@@ -1789,7 +1942,7 @@
       if (grande) tam += 1;
       const cabe = tel ? 24 : 34;
       if (txt.length > cabe && !grande) txt = txt.slice(0, cabe - 1) + '…';
-      const c = letreiro(txt, tam, n.def || grande ? 700 : 500, cor),
+      const c = letreiro(txt, tam, n.def || grande || largo ? 700 : 500, cor),
         dy = (n.tipo === 'centro' ? -46 : n.def ? 15 : 9) * prende(n.s, 0.8, 1.5),
         x0 = n.sx - c.w / 2;
       const lado = l =>
@@ -1843,7 +1996,7 @@
                 ? 1
                 : prende(1 + n.d / 150, 0.42, 1)
               : prende(0.8 + n.d / 900, 0.5, 1));
-      g.drawImage(n.lc, n.lx, n.ly, n.lc.w, n.lc.h);
+      poe(n.lc, n.lx, n.ly);
     });
     // horas nos anéis, do lado de quem olha
     if (!S.foco)
@@ -1855,47 +2008,58 @@
         projecta(T, wx * cY + wz * sY, 0, -wx * sY + wz * cY);
         T.x = 0;
         if (T.sx > p.w - 10 || T.sy > S.H - 120) return;
-        const c = letreiro(h + ' h', 11.5, 700, '#b9b4ff'),
+        const c = letreiro(h + ' h', tel ? 11.5 : 13, 700, '#c8c4ff'),
           x = T.sx - c.w / 2,
           y = T.sy - c.h / 2;
         if (!livre(x, y, c.w, c.h)) return;
         g.globalAlpha = 0.95;
-        g.drawImage(c, x, y, c.w, c.h);
+        poe(c, x, y);
       });
     S.frases = S.frases.filter(f => tm - f.t0 < 1700);
     S.frases.forEach(f => {
-      const u = (tm - f.t0) / 1700,
+      const u = prende((tm - f.t0) / 1700, 0, 1),
         k = S.frases.filter(o => o.n === f.n && o.t0 > f.t0).length;
       f.sobe = (f.sobe || 0) + (k * 16 - (f.sobe || 0)) * 0.25;
-      const c = letreiro(f.txt, 13, 700, css(f.cor, 1));
+      const c = letreiro(f.txt, tel ? 13 : 14, 700, css(entre(f.cor, [255, 255, 255], 0.2), 1));
+      const x = f.n.sx - c.w / 2,
+        y = f.n.sy - 30 - f.sobe - u * 14 - c.h / 2;
+      if (f.desvio == null) {
+        // nasce acima do primeiro nome que lhe calhar no caminho
+        f.desvio = 0;
+        while (f.desvio < 60 && !livre(x, y - f.desvio, c.w, c.h)) f.desvio += 12;
+      }
       g.globalAlpha = Math.min(1, (1 - u) * 2) * f.n.vida;
-      g.drawImage(c, f.n.sx - c.w / 2, f.n.sy - 30 - f.sobe - u * 14 - c.h / 2, c.w, c.h);
+      poe(c, x, y - f.desvio);
     });
     g.globalAlpha = 1;
   }
 
   // ---------------------------------------------------------------- linha do tempo
   let barras = null;
-  const largFita = {w: 0, h: 0};
+  const largFita = {w: 0, h: 0},
+    exacto = new Map(); // tamanho de cada tela em píxeis do ecrã, dito pelo navegador
   const xDe = t => {
     const a = S.ref - HORAS_ATRAS * H;
     return ((t - a) / ((HORAS_ATRAS + HORAS_FRENTE) * H)) * largFita.w;
   };
   function fazFita() {
     const r = fita.getBoundingClientRect(),
-      e = S.dpr;
-    largFita.w = r.width;
-    largFita.h = r.height;
-    fita.width = r.width * e;
-    fita.height = r.height * e;
+      e = S.dpr,
+      t0 = exacto.get(fita);
+    fita.width = t0 ? t0[0] : Math.round(r.width * e);
+    fita.height = t0 ? t0[1] : Math.round(r.height * e);
+    largFita.w = fita.width / e;
+    largFita.h = fita.height / e;
     S.ref = relogio();
+    fitaDe = '';
     barras = document.createElement('canvas');
     barras.width = fita.width;
     barras.height = fita.height;
     const x = barras.getContext('2d');
     x.scale(e, e);
-    const w = r.width,
-      h = r.height - 16,
+    const w = largFita.w,
+      px = v => Math.round(v * e) / e, // barras e riscos começam e acabam em píxeis inteiros
+      h = px(largFita.h - 16),
       passo_ = 15 * MIN,
       n = (HORAS_ATRAS + HORAS_FRENTE) * 4,
       ini = S.ref - HORAS_ATRAS * H,
@@ -1920,48 +2084,65 @@
       let y = h;
       ord.forEach(k => {
         if (!c[k]) return;
-        const a = (alto * c[k]) / c.s;
+        const a = (alto * c[k]) / c.s,
+          x0 = px(i * lw),
+          y1 = px(y);
         y -= a;
         x.globalAlpha = fut ? 0.38 : 0.92;
         x.fillStyle = css(COR[k], 1);
-        x.fillRect(i * lw + 0.4, y, Math.max(1, lw - 1), Math.max(0.8, a - 0.3));
+        x.fillRect(
+          x0,
+          Math.min(px(y), y1 - 1 / e),
+          Math.max(1 / e, px((i + 1) * lw) - x0 - Math.max(1, Math.round(e * 0.8)) / e),
+          Math.max(1 / e, y1 - px(y))
+        );
       });
     });
     x.globalAlpha = 1;
     x.fillStyle = 'rgba(160,196,228,.3)';
     x.fillRect(0, h, w, 1);
-    x.font = '500 11px Jura, system-ui';
-    x.fillStyle = '#9fb0c4';
+    x.font = (e < 1.5 ? '700 12px' : '500 11px') + ' Jura, system-ui';
+    x.fillStyle = '#b4b2dc';
     x.textBaseline = 'alphabetic';
-    x.textAlign = 'center';
     const cada = w < 520 ? 6 : 3;
     for (let t = Math.ceil(ini / H) * H; t < ini + (HORAS_ATRAS + HORAS_FRENTE) * H; t += H) {
       const hh = O.horaDe(t),
         z = Number(hh.slice(0, 2));
       if (z % cada) continue;
-      const px = ((t - ini) / passo_) * lw;
-      if (px < 16 || px > w - 16) continue;
-      x.fillRect(px, h, 1, 3);
-      x.fillText(z + ' h', px, r.height - 2);
+      const xh = px(((t - ini) / passo_) * lw);
+      if (xh < 16 || xh > w - 16) continue;
+      x.fillRect(xh, h, 1, 3);
+      x.fillText(z + ' h', px(xh - x.measureText(z + ' h').width / 2), px(largFita.h - 2));
     }
   }
+  let fitaDe = '';
   function pintaFita() {
     if (!barras) return;
     const e = S.dpr,
-      h = largFita.h - 16;
+      px = v => Math.round(v * e) / e,
+      h = px(largFita.h - 16),
+      chave = [
+        fita.width,
+        S.ref,
+        S.modo,
+        px(xDe(relogio())),
+        S.modo === 'rever' ? px(xDe(S.t)) : [S.fila.length > 0, S.filaDe, S.dadosAte, S.marca]
+      ].join();
+    if (chave === fitaDe) return; // nada mudou de sítio
+    fitaDe = chave;
     q.setTransform(1, 0, 0, 1, 0, 0);
     q.clearRect(0, 0, fita.width, fita.height);
     q.drawImage(barras, 0, 0);
     q.scale(e, e);
     const xa = xDe(relogio());
     q.fillStyle = '#ffd98a';
-    q.fillRect(xa - 0.75, 0, 1.5, h + 2);
+    q.fillRect(px(xa) - 1, 0, 2, h + 2);
     if (S.modo === 'rever') {
       const x = xDe(S.t);
       q.fillStyle = 'rgba(237,240,234,.1)';
       q.fillRect(0, 0, x, h);
       q.fillStyle = '#edf0ea';
-      q.fillRect(x - 1, 0, 2, h + 2);
+      q.fillRect(px(x) - 1, 0, 2, h + 2);
       q.beginPath();
       q.arc(x, 4, 4.5, 0, TAU);
       q.fill();
@@ -1972,7 +2153,7 @@
       q.fillRect(a, 0, Math.max(3, b - a), h);
       if (S.marca) {
         q.fillStyle = '#edf0ea';
-        q.fillRect(xDe(S.marca) - 0.75, 0, 1.5, h);
+        q.fillRect(px(xDe(S.marca)) - 1, 0, 2, h);
       }
     }
   }
@@ -3050,42 +3231,118 @@
 
   // ---------------------------------------------------------------- ciclo
   function mede(manter) {
+    const t = exacto.get(tela);
     S.W = window.innerWidth;
     S.H = window.innerHeight;
-    S.dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const e = S.dpr * (emGL() ? 1 : S.qual);
-    tela.width = Math.round(S.W * e);
-    tela.height = Math.round(S.H * e);
-    if (emGL()) cena.mede(S.W, S.H, Math.min(window.devicePixelRatio || 1, nivel().escala));
+    const dpr = Math.min(window.devicePixelRatio || 1, S.nivel > 2 ? 2 : 3);
+    if (t && dpr === window.devicePixelRatio) {
+      tela.width = t[0];
+      tela.height = t[1];
+    } else {
+      tela.width = Math.round(S.W * dpr);
+      tela.height = Math.round(S.H * dpr);
+    }
+    S.dpr = tela.width / S.W;
+    document.documentElement.toggleAttribute('data-leve', !!nivel().calma);
+    if (emGL()) {
+      const n = nivel(),
+        f = Math.min(1, S.dpr > 1.6 ? n.denso / S.dpr : 1, Math.sqrt(n.teto / (tela.width * tela.height)));
+      cena.mede(S.W, S.H, Math.round(tela.width * f), Math.round(tela.height * f));
+    }
     letras.clear();
+    selos.clear();
     pintaFundo();
     if (!manter && !S.sel) cam.dist = distBase();
     if (S.pronto) fazFita();
+  }
+  // Com o Windows a 125 % ou o navegador com zoom, largura × píxeis por ponto pode falhar por um píxel e a imagem sai
+  // esticada: onde o navegador diz o tamanho exacto, usa-se esse.
+  if (window.ResizeObserver) {
+    let espera = 0;
+    const v = new ResizeObserver(l => {
+      let mudou = false;
+      l.forEach(o => {
+        const b = o.devicePixelContentBoxSize && o.devicePixelContentBoxSize[0],
+          conta = o.contentRect.width * window.devicePixelRatio;
+        exacto.delete(o.target);
+        if (!b || Math.abs(b.inlineSize - conta) > 2) return; // um aparelho simulado responde como se fosse outro ecrã
+        exacto.set(o.target, [b.inlineSize, b.blockSize]);
+        if (o.target.width !== b.inlineSize || o.target.height !== b.blockSize) mudou = true;
+      });
+      clearTimeout(espera);
+      if (mudou) espera = setTimeout(() => mede(true), 120);
+    });
+    [tela, fita].forEach(o => {
+      try {
+        v.observe(o, {box: 'device-pixel-content-box'});
+      } catch {
+        // navegador sem esta medida: fica a conta normal
+      }
+    });
   }
   function entra(u) {
     cam.pitch = mistura(1.25, 0.37, u);
     cam.dist = distBase() * mistura(1.9, 1, u);
     cam.yaw = mistura(-2.1, -0.55, u);
   }
-  // O aparelho não acompanha: menos detalhe, o mesmo movimento. Se baixar não ajudar, o limite é outro (poupança de
-  // bateria, por exemplo) e volta-se ao detalhe anterior.
-  const ajuste = {espera: 0, antes: 0, fixo: CFG.nivel != null};
+  // Quem desenha: a cena em WebGL2 assim que estiver compilada, se a placa gráfica chegar; senão, 2D
+  function modoDeDesenho() {
+    const gl = !!cena && !S.semGL && !cena.perdida() && cena.pronta();
+    if (gl === S.gl) return;
+    S.gl = gl;
+    document.documentElement.dataset.cena = gl ? 'webgl' : '2d';
+    mede(true);
+  }
+  // O aparelho não acompanha: menos efeitos, a mesma nitidez. Se baixar não ajudar e o ritmo for o de um navegador a meio
+  // gás (30 imagens por segundo certas, para poupar bateria), o limite é outro e volta-se ao detalhe anterior.
+  const ajuste = {espera: 0, antes: 0, fixo: CFG.nivel != null, gl: 0},
+    MEMORIA = 'olimpo-detalhe';
+  function degrau(n) {
+    S.nivel = n;
+    lento = 0;
+    modoDeDesenho();
+    mede(true);
+    try {
+      window.localStorage.setItem(MEMORIA, [S.semGL ? '2d' : 'gl', n, Date.now()].join(' '));
+    } catch {
+      // sem memória no navegador: começa sempre pelo detalhe todo
+    }
+  }
   function adapta(tm) {
-    if (ajuste.fixo || document.hidden || tm - S.arranque < 4000 || tm < ajuste.espera) return;
-    const gl = emGL(),
-      muda = d => {
-        if (gl) S.nivel += d;
-        else S.qual = prende(S.qual - d * 0.2, 0.5, 1);
-        mede(true);
-      };
-    if (ajuste.antes && lento > ajuste.antes * 0.88) {
+    if (ajuste.fixo || document.hidden || tm - S.arranque < 1500 || tm < ajuste.espera) return;
+    const n = nivel(),
+      ultimo = niveis().length - 1,
+      antes = ajuste.antes;
+    ajuste.antes = 0;
+    if (antes && S.nivel && !n.calma && lento > antes * 0.88 && lento < 37) {
       ajuste.fixo = true;
-      muda(-1);
-    } else if (lento > (gl ? 25 : 32) && (gl ? S.nivel < NIVEIS.length - 1 : S.qual > 0.55)) {
-      ajuste.antes = lento;
-      ajuste.espera = tm + 2500;
-      muda(1);
-    } else ajuste.antes = 0;
+      degrau(S.nivel - 1);
+    } else if (ajuste.gl && lento > ajuste.gl) {
+      // em 2D ainda é mais lento: volta à cena, no mínimo
+      ajuste.fixo = true;
+      S.semGL = false;
+      degrau(NIVEIS.length - 1);
+    } else if (lento > n.alvo) {
+      ajuste.espera = tm + 1800;
+      if (S.nivel < ultimo) {
+        ajuste.antes = lento;
+        degrau(Math.min(ultimo, S.nivel + (lento > n.alvo * 1.9 ? 2 : 1)));
+      } else if (S.gl) {
+        ajuste.gl = lento;
+        S.semGL = true;
+        degrau(1);
+      }
+    }
+  }
+  // Na visita seguinte começa um degrau acima daquele em que ficou, para poder voltar a subir; ao fim de três dias esquece
+  try {
+    const m = ((CFG.nivel == null && window.localStorage.getItem(MEMORIA)) || '').split(' ');
+    if (m.length === 3 && Date.now() - m[2] < 72 * H) {
+      S.semGL = m[0] === '2d';
+      S.nivel = prende(Number(m[1]) - 1 || 0, 0, 4);
+    }
+  } catch {
+    // idem
   }
   let ult = 0,
     lento = 0,
@@ -3093,9 +3350,11 @@
     larguraAnt = 0;
   function quadro(tm) {
     requestAnimationFrame(quadro);
-    // poupa bateria: no telemóvel, ao fim de dois minutos sem lhe tocarem, passa a 30 imagens por segundo
+    // 30 imagens por segundo: num aparelho lento e, para poupar bateria, no telemóvel ao fim de dois minutos sem lhe tocarem
     const poupa = S.W < 820 && tm - S.ultToque > 120000;
-    if (tm - ult < (poupa ? 25 : 13)) return;
+    if (tm - ult < (poupa || nivel().calma ? 25 : 13)) return;
+    modoDeDesenho();
+    if (S.gl && cena.ocupada()) return; // a placa ainda vai nos quadros anteriores: não se empilha mais trabalho
     if (!S.pronto) {
       // sem dados ainda: a montanha vista de cima, de onde parte a entrada
       ult = tm;
@@ -3105,12 +3364,8 @@
     }
     const dt = Math.min(400, tm - ult || 16);
     ult = tm;
-    lento = lento * 0.95 + dt * 0.05;
+    lento = lento ? lento + (Math.min(dt, 250) - lento) * (1 - Math.exp(-dt / 700)) : dt;
     if (!poupa) adapta(tm);
-    if (cena && cena.perdida() && document.documentElement.dataset.cena === 'webgl') {
-      document.documentElement.dataset.cena = '2d';
-      mede(true);
-    }
     anda(tm, dt);
     if (tm - S.estrutura > (S.modo === 'rever' ? 90 : 900)) {
       S.estrutura = tm;
@@ -3130,6 +3385,7 @@
     S.nos.forEach(n => {
       n.vida += (n.alvo - n.vida) * kv;
       n.calor *= Math.exp(-dt / 1900);
+      if (n.def && !calmo.matches) n.giro += (dt / 1000) * ((n.tipo === 'fonte' ? 0.22 : 0.35) + Math.min(n.calor, 1.2) * 1.2);
       n.foc += ((S.foco && !S.foco.has(n) ? (S.sel ? 0 : 0.3) : 1) - n.foc) * kf;
     });
     const v = cam.voo;

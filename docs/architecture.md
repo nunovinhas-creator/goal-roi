@@ -85,13 +85,16 @@ Grafo animado do que o projeto está a fazer. É só uma leitura: não pede odds
 | robôs a trabalhar, falhas e PR | API pública do GitHub, sem chave | cerca de 2,5 min |
 
 - `docs/olimpo-core.js` faz as contas (jogos, acontecimentos com hora, estado dos robôs) e corre também em node. `docs/olimpo.js` trata da
-  câmara, dos símbolos, dos nomes e do painel. `docs/olimpo-cena.js` desenha a cena em WebGL2 (céu, montanha, disco, ligações, partículas).
-  Sem bibliotecas. Num aparelho sem WebGL2, `olimpo.js` desenha tudo em 2D.
+  câmara, dos nomes e do painel. `docs/olimpo-cena.js` desenha a cena em WebGL2 (céu, montanha, disco, ligações, jogos, máquinas,
+  partículas). Sem bibliotecas. Num aparelho sem WebGL2, `olimpo.js` desenha tudo em 2D.
 - Cada cometa, onda ou legenda é um acontecimento de um destes ficheiros. O céu, a poeira, os varrimentos e a câmara são cenário, e a
   página diz isso em «Como ler».
 - «Filme» é a câmara automática: os planos estão em `PLANOS` e a ordem em `GUIAO` (`olimpo.js`). Está desligada para quem pede menos
   movimento no aparelho.
-- O detalhe adapta-se: se as imagens se atrasam, `NIVEIS` baixa a resolução e as partículas, não o movimento.
+- A imagem tem sempre a resolução do ecrã. Se o aparelho não acompanha, a página desce em `NIVEIS` (e, sem placa gráfica à altura, em
+  `NIVEIS_2D`): tira partículas, brilho e imagens por segundo, nunca nitidez. Só a cena, e só em ecrãs muito densos ou maiores do que
+  1920 × 1080, pode levar menos píxeis. Os textos e os ícones assentam sempre em píxeis inteiros (`poe`, `carimba`), e um teste conta
+  as falhas. O nível a que se chegou fica guardado no navegador (`olimpo-detalhe`) durante três dias.
 - Um robô, uma fonte ou um cérebro novo entra na lista `MAQUINA` de `olimpo-core.js`, com as ligações em `CIRCUITO` e uma frase em `FAZ`
   (`olimpo.js`). Os testes falham se a lista tiver um workflow que já não existe.
 - O GitHub aceita 60 pedidos por hora por ligação sem chave, e a página faz cerca de 28. Se o limite for atingido, a página avisa e o
