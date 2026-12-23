@@ -115,7 +115,8 @@ def sup_de(total, alvo, tipo, linha=0.0):
 
 # ------------------------------------------------------------------ leitura do jogo a uma hora
 class Jogo:
-    def __init__(self, e):
+    def __init__(self, e, visto=False):
+        """visto=True (só para mostrar): a última fotografia do jogo também confirma as linhas que ainda vinham nela."""
         self.id, self.inicio = str(e.get('event_id')), ts(e['starts'])
         self.casa, self.fora, self.liga = e.get('home'), e.get('away'), e.get('league')
         self.s, self.provas = {}, {}
@@ -136,7 +137,19 @@ class Jogo:
             m, lado = k.rsplit('|', 1)
             self.mercados.setdefault(m, {})[lado] = k
         self.instantes = sorted({t for v in self.provas.values() for t in v})
-        self.saidas = {k: (ts(v) if v else None) for k, v in (e.get('gone') or {}).items()}
+        self.saidas = {k: (ts(v) if v else 0.0) for k, v in (e.get('gone') or {}).items()}      # última hora em que vinham
+        if visto and e.get('last_seen'):
+            u = min(ts(e['last_seen']), self.inicio - 1)
+            for k in self.provas:
+                if k not in self.saidas and u >= self.provas[k][-1]:
+                    self.provas[k].append(u)
+
+    def retirada(self, k, t):
+        """A linha já tinha desaparecido a t? Só se sabe desde 22/12/2026; sem registo, considera-se que vinha."""
+        if k not in self.saidas or self.saidas[k] >= t:
+            return False
+        i = bisect.bisect_right(self.instantes, self.saidas[k] + 1)
+        return i < len(self.instantes) and self.instantes[i] <= t
 
     def odd(self, k, t):
         """(odd em vigor em t, hora da última mudança, nº de mudanças até t) ou None."""
@@ -154,7 +167,7 @@ class Jogo:
         """Mercado a t: {'p': prob. sem margem do 1.º lado, 'odds', 'idade' (min), 'parada' (min), 'n', 'margem'}."""
         lados = self.mercados.get(mercado) or {}
         ordem = ('home', 'draw', 'away') if mercado == 'ml' else ('home', 'away') if mercado.startswith('ah') else ('over', 'under')
-        if any(x not in lados for x in ordem):
+        if any(x not in lados or self.retirada(lados[x], t) for x in ordem):
             return None
         o = [self.odd(lados[x], t) for x in ordem]
         if any(x is None for x in o):

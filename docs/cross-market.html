@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="Cross-Market Lab: como os mercados de um jogo se movem entre si, golos esperados e o teste de seis estratégias.">
+<title>Cross-Market Lab</title>
+<link rel="stylesheet" href="dashboard.css">
+<style>
+  :root { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --zero: #7f8fae; }
+  body { max-width: 1080px; margin: 0 auto; padding: clamp(14px, 3vw, 32px); }
+  .back { display: inline-block; margin-bottom: 14px; font-size: .9rem; }
+  .head { background: var(--hero); color: #fff; border: 1px solid var(--line); border-radius: 22px; padding: clamp(18px, 3vw, 32px); }
+  .head h1 { font-size: clamp(1.8rem, 4.6vw, 2.8rem); letter-spacing: -.045em; }
+  .head h1 span { color: #a6baff; }
+  .head p { color: #dfe7ff; margin-top: 8px; max-width: 60ch; }
+  .head .status { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: .82rem; color: #c9d5f5; }
+  .head .status b { color: #fff; }
+  nav.tabsbar { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; overflow-x: auto; margin: 16px -4px 0; padding: 8px 4px; background: rgba(16,23,41,.92); backdrop-filter: blur(8px); }
+  nav.tabsbar a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--ink); font-size: .9rem; text-decoration: none; }
+  nav.tabsbar a.on { background: var(--mark); border-color: var(--mark); color: #101729; font-weight: 650; }
+  section { margin-top: 26px; }
+  section > h2, .bloco > h2 { margin-bottom: 4px; }
+  p.sub { color: var(--mut); font-size: .88rem; margin-bottom: 12px; max-width: 72ch; }
+  .fontes { margin-top: 16px; color: var(--mut); font-size: .82rem; }
+  .fontes details { margin-top: 6px; }
+  .painel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 12px; }
+  .painel h3 { margin-bottom: 4px; }
+  .painel h3 + .sub { margin-bottom: 10px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; margin-top: 14px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .kpi small { display: block; color: var(--mut); font-size: .76rem; }
+  .kpi strong { display: block; font-size: 1.45rem; letter-spacing: -.03em; margin-top: 2px; }
+  .kpi em { display: block; font-style: normal; color: var(--mut); font-size: .74rem; margin-top: 2px; line-height: 1.35; }
+  .veredito { border-left: 5px solid var(--bad) !important; }
+  .veredito p + p { margin-top: 8px; }
+  .veredito h2 { margin-bottom: 8px; }
+  .classe { display: inline-block; border-radius: 99px; padding: 3px 10px; font-size: .74rem; font-weight: 700; letter-spacing: .03em; white-space: nowrap; background: var(--none-bg); }
+  .classe.REJEITADA { background: var(--bad-bg); color: var(--bad); }
+  .classe.PROMISSORA, .classe.SHADOW { background: var(--wait-bg); color: var(--wait); }
+  .classe.VALIDADA { background: var(--good-bg); color: var(--good); }
+  .chip { display: inline-block; border: 1px solid var(--line); border-radius: 99px; padding: 2px 9px; font-size: .76rem; background: var(--none-bg); margin: 2px 4px 2px 0; }
+  .muted { color: var(--mut); }
+  .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .duo .painel { margin-top: 0; }
+  /* intervalo de cada estratégia: ponto = média, barra = intervalo a 95 % */
+  .ic { margin-top: 12px; }
+  .ic .rot { display: flex; justify-content: space-between; gap: 8px; font-size: .84rem; }
+  .ic .rot span:last-child { color: var(--mut); white-space: nowrap; }
+  .ic .via { position: relative; height: 22px; }
+  .ic .via i { position: absolute; top: 10px; height: 2px; background: var(--s1); }
+  .ic .via b { position: absolute; top: 6px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--s1); box-shadow: 0 0 0 2px var(--card); }
+  .ic .via u { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--zero); }
+  .eixo { position: relative; height: 18px; font-size: .72rem; color: var(--mut); }
+  .eixo span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+  .filtros label { flex: 1 1 150px; font-size: .76rem; color: var(--mut); min-width: 0; }
+  .filtros select, .filtros input { display: block; width: 100%; min-height: 44px; margin-top: 3px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 16px; }
+  .opcoes { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .opcoes button, .mais { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--ink); font-size: .84rem; }
+  .opcoes button[aria-pressed="true"] { background: var(--mark); border-color: var(--mark); color: #101729; font-weight: 650; }
+  .mais { width: 100%; margin-top: 10px; min-height: 46px; }
+  /* gráficos */
+  .graf { position: relative; margin-top: 8px; touch-action: pan-y; }
+  .graf svg { display: block; width: 100%; overflow: visible; }
+  .graf text { fill: var(--mut); font-size: 11px; }
+  .graf .gr { stroke: var(--line); stroke-width: 1; }
+  .graf .z { stroke: var(--zero); stroke-width: 1; }
+  .graf path { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .graf .mira { stroke: var(--mut); stroke-width: 1; }
+  .dica { position: absolute; z-index: 3; pointer-events: none; min-width: 130px; max-width: 230px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--rail); color: var(--ink); font-size: .78rem; line-height: 1.45; }
+  .leg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .8rem; margin-top: 8px; }
+  .leg span, .dica span { display: inline-flex; align-items: center; gap: 6px; }
+  .leg i, .dica i { flex: none; width: 14px; height: 3px; border-radius: 2px; }
+  /* matriz */
+  .matriz { display: grid; grid-template-columns: minmax(66px, 1.1fr) repeat(5, minmax(0, 1fr)); gap: 2px; margin-top: 10px; font-size: .78rem; }
+  .matriz > div { min-height: 46px; border-radius: 6px; display: grid; place-content: center; text-align: center; padding: 3px 2px; line-height: 1.2; }
+  .matriz .t { color: var(--mut); font-size: .7rem; }
+  .matriz .l { justify-content: start; text-align: left; }
+  .matriz .c { background: #2b3650; border: 0; color: var(--ink); cursor: pointer; }
+  .matriz .c b, .matriz .c small { display: block; }
+  .matriz .c b { font-size: .82rem; }
+  .matriz .c small { color: inherit; font-size: .68rem; opacity: .85; }
+  .matriz .c[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .matriz .v { color: var(--mut); }
+  /* jogos */
+  .jogos { display: grid; gap: 8px; margin-top: 10px; }
+  .jogo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; width: 100%; text-align: left; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); }
+  .jogo b { overflow-wrap: anywhere; }
+  .jogo small { color: var(--mut); font-size: .78rem; }
+  .jogo .h { font-weight: 650; white-space: nowrap; text-align: right; }
+  .barra { height: 6px; border-radius: 99px; background: var(--track); overflow: hidden; margin-top: 4px; }
+  .barra i { display: block; height: 100%; border-radius: 99px; background: var(--s1); }
+  .parc { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; font-size: .84rem; margin-top: 9px; }
+  .parc .barra { grid-column: 1 / -1; }
+  .scroll { overflow-x: auto; }
+  /* tabelas curtas que cabem no telemóvel sem passar a cartões */
+  .grelha { display: grid; margin-top: 8px; font-size: .84rem; }
+  .grelha > div { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; border-bottom: 1px solid var(--line); }
+  .grelha > div:last-child { border-bottom: 0; }
+  .grelha span { padding: 8px 8px 8px 0; min-width: 0; overflow-wrap: anywhere; }
+  .grelha > div:first-child span { color: var(--mut); font-size: .74rem; font-weight: 600; align-self: end; }
+  .merc { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 1px 10px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+  .merc:last-of-type { border-bottom: 0; }
+  .merc i { width: 14px; height: 3px; border-radius: 2px; margin-top: 10px; }
+  .merc small { grid-column: 2 / -1; color: var(--mut); font-size: .79rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--mut); font-size: .76rem; font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  details.painel summary { cursor: pointer; font-weight: 650; }
+  details.painel ul { margin: 8px 0 0; padding-left: 18px; color: var(--mut); font-size: .87rem; }
+  details.painel li + li { margin-top: 5px; }
+  .est { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); margin-top: 10px; }
+  .est button { text-align: left; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: grid; gap: 6px; }
+  .est button[aria-pressed="true"] { border-color: var(--mark); box-shadow: 0 0 0 1px var(--mark) inset; }
+  .est .topo { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+  .est dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: .84rem; margin: 0; }
+  .est dt { color: var(--mut); } .est dd { margin: 0; text-align: right; }
+  .aviso { background: var(--wait-bg); color: var(--wait); border-radius: 12px; padding: 10px 14px; font-size: .84rem; margin-top: 10px; }
+  @media (max-width: 640px) { .painel { padding: 14px 12px !important; background: var(--card) !important; border: 1px solid var(--line) !important; overflow: visible !important; }
+    .painel table.m-cards tr { background: var(--bg); } .matriz { font-size: .72rem; } .matriz .c b { font-size: .76rem; } }
+</style>
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<a class="back" href="index.html">‹ Início</a>
+<header class="head">
+  <h1>Cross-Market <span>Lab</span></h1>
+  <p>Quando a Pinnacle muda uma odd de um jogo, as outras odds desse jogo seguem? E dá para ganhar dinheiro com isso?</p>
+  <div class="status"><span>Dados: <b>pinnapi</b></span><span>Casa: <b>Pinnacle</b></span></div>
+  <div class="status" id="status" style="margin-top:4px">A carregar…</div>
+</header>
+<nav class="tabsbar" id="tabs" aria-label="Áreas do Lab">
+  <a href="#resumo">Resumo</a><a href="#jogos">Jogos</a><a href="#estrategias">Estratégias</a><a href="#sinais">Sinais</a><a href="#echo">Echo</a><a href="#metodo">Método</a>
+</nav>
+<main id="area" style="padding:0"></main>
+<div class="fontes" data-fontes="pinnapi" data-campos="fecho resultados"></div>
+<noscript><p class="aviso">Esta página precisa de JavaScript para ler os dados.</p></noscript>
+
+<script src="fontes.js"></script>
+<script src="cross-market.js"></script>
+<script src="mobile.js" defer></script>
+<script>
+(function () {
+  'use strict';
+  var VIVO = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/cross-market-painel-dados/cross_market.json';
+  var L = window.Lab, $ = function (id) { return document.getElementById(id); }, area = $('area'), dec = L.decimal, sin = L.sinal;
+  var FAM = ['tot', 'tt_home', 'tt_away', 'ml', 'ah'], COR = {tot: 'var(--s1)', tt_home: 'var(--s2)', tt_away: 'var(--s3)', ml: 'var(--s4)', ah: 'var(--s5)'};
+  var CURTO = {tot: 'Total', tt_home: 'Golos casa', tt_away: 'Golos fora', ml: '1X2', ah: 'Handicap'};
+  var D = null, V = null, erroVivo = false, S = [];
+  var est = {e: 'E', per: 'v', ordem: 'hora', q: '', jogo: null, janela: 24, modo: 'var', h: 60, mp: 'v', cel: null, n: 20, nj: 15, filtros: {}};
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+  function data(x, op) { var d = new Date(x); return isNaN(d) ? '—' : d.toLocaleString('pt-PT', Object.assign({timeZone: 'Europe/Lisbon'}, op)); }
+  function quando(x) { return data(x, {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}); }
+  function horas(x) { return data(x, {hour: '2-digit', minute: '2-digit'}); }
+  function dia(x) { return data(x, {day: '2-digit', month: '2-digit', year: 'numeric'}); }
+  function pct(x, c) { return x == null ? '—' : dec(x, c == null ? 1 : c) + '\u00a0%'; }
+  function spct(x, c) { return x == null ? '—' : sin(x, c == null ? 1 : c) + '\u00a0%'; }
+  function ic(v, c) { return v ? 'de ' + sin(v[0], c == null ? 1 : c) + ' a ' + sin(v[1], c == null ? 1 : c) + ' %' : 'amostra pequena de mais para um intervalo'; }
+  function grelha(cols, cab, linhas) {
+    var l = function (r, papel) { return '<div role="row">' + r.map(function (c) { return '<span role="' + papel + '">' + c + '</span>'; }).join('') + '</div>'; };
+    return '<div class="grelha" role="table" style="grid-template-columns:' + cols + '">' + l(cab, 'columnheader') + linhas.map(function (r) { return l(r, 'cell'); }).join('') + '</div>';
+  }
+  function kpi(t, v, sub) { return '<div class="kpi"><small>' + t + '</small><strong>' + v + '</strong>' + (sub ? '<em>' + sub + '</em>' : '') + '</div>'; }
+  function classe(c) { return '<span class="classe ' + c.split(' ')[0] + '">' + (c === 'REJEITADA' ? '✕ ' : c === 'VALIDADA' ? '✓ ' : '○ ') + c + '</span>'; }
+  function opcoes(id, lista, actual) { return '<div class="opcoes" id="' + id + '">' + lista.map(function (o) { return '<button type="button" data-v="' + o[0] + '" aria-pressed="' + (String(o[0]) === String(actual)) + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
+  function escolha(id, rotulo, lista, actual) { return '<label>' + rotulo + '<select id="' + id + '">' + lista.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(actual) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>'; }
+  function ouvir(id, f) { var el = $(id); if (el) el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'click', function (ev) { var b = el.tagName === 'SELECT' ? el : ev.target.closest('button'); if (b) f(b.tagName === 'SELECT' ? b.value : b.dataset.v); }); }
+
+  // ---------------------------------------------------------------- gráfico de linhas com mira
+  // o: {series: [{nome, cor, p: [[x, y], ...]}], x: texto do x, y: texto do y, degraus, h, x0, x1, marcas, rotulo}
+  function grafico(el, o) {
+    var W = Math.max(260, el.clientWidth), H = o.h || 210, m = {l: 44, r: 8, t: 8, b: 22}, ys = [], xs = {};
+    o.series.forEach(function (s) { s.p.forEach(function (p) { ys.push(p[1]); xs[p[0]] = 1; }); });
+    if (!ys.length) { el.innerHTML = '<p class="muted">Sem dados neste intervalo.</p>'; return; }
+    var a = Math.min.apply(0, ys.concat(o.zero ? [0] : [])), b = Math.max.apply(0, ys.concat(o.zero ? [0] : [])), f = Math.max((b - a) * .08, o.minimo || .5);
+    a -= f; b += f;
+    var gx = Object.keys(xs).map(Number).sort(function (p, q) { return p - q; }), x0 = o.x0 == null ? gx[0] : o.x0, x1 = o.x1 == null ? gx[gx.length - 1] : o.x1;
+    if (x1 === x0) x1 = x0 + 1;
+    var X = function (v) { return m.l + (W - m.l - m.r) * (v - x0) / (x1 - x0); }, Y = function (v) { return m.t + (H - m.t - m.b) * (1 - (v - a) / (b - a)); };
+    var svg = L.divisoes(a, b, 4).map(function (v) { return '<line class="' + (v === 0 && o.zero ? 'z' : 'gr') + '" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text x="' + (m.l - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + o.y(v, true) + '</text>'; }).join('');
+    svg += (o.marcas || [x0, (x0 + x1) / 2, x1]).map(function (v, i, t) { return '<text x="' + X(v) + '" y="' + (H - 5) + '" text-anchor="' + (i === 0 ? 'start' : i === t.length - 1 ? 'end' : 'middle') + '">' + o.x(v) + '</text>'; }).join('');
+    o.series.forEach(function (s) {
+      var d = '', ant = null;
+      s.p.forEach(function (p) { d += ant == null ? 'M' + X(p[0]) + ' ' + Y(p[1]) : (o.degraus ? 'H' + X(p[0]) + 'V' + Y(p[1]) : 'L' + X(p[0]) + ' ' + Y(p[1])); ant = p; });
+      if (ant && o.degraus) d += 'H' + X(x1);
+      svg += '<path d="' + d + '" style="stroke:' + s.cor + '"/>';
+      if (s.p.length === 1 && !o.degraus) svg += '<circle cx="' + X(ant[0]) + '" cy="' + Y(ant[1]) + '" r="4" style="fill:' + s.cor + '"/>';
+    });
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" height="' + H + '" role="img" aria-label="' + esc(o.rotulo) + '">' + svg + '<g class="m"></g></svg><div class="dica" hidden></div>' +
+      (o.series.length > 1 ? '<div class="leg">' + o.series.map(function (s) { return '<span><i style="background:' + s.cor + '"></i>' + esc(s.nome) + '</span>'; }).join('') + '</div>' : '');
+    var dica = el.querySelector('.dica'), mira = el.querySelector('.m'), svgEl = el.querySelector('svg');
+    function mostra(ev) {
+      var r = svgEl.getBoundingClientRect(), v = x0 + (x1 - x0) * ((ev.clientX - r.left) * W / r.width - m.l) / (W - m.l - m.r);
+      var x = o.degraus ? Math.max(x0, Math.min(x1, v)) : gx.reduce(function (p, q) { return Math.abs(q - v) < Math.abs(p - v) ? q : p; });
+      var linhas = o.series.map(function (s) {
+        var p = o.degraus ? s.p.filter(function (q) { return q[0] <= x; }).pop() : s.p.filter(function (q) { return q[0] === x; })[0];
+        return p ? {s: s, p: p} : null;
+      }).filter(Boolean);
+      if (!linhas.length) return esconde();
+      mira.innerHTML = '<line class="mira" x1="' + X(x) + '" x2="' + X(x) + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/>' + linhas.map(function (l) { return '<circle cx="' + X(x) + '" cy="' + Y(l.p[1]) + '" r="4" style="fill:' + l.s.cor + ';stroke:var(--card);stroke-width:2"/>'; }).join('');
+      dica.innerHTML = '<b>' + o.x(x, true) + '</b><br>' + linhas.map(function (l) { return '<span><i style="background:' + l.s.cor + '"></i>' + (o.series.length > 1 ? esc(l.s.nome) + ' ' : '') + '<b>' + o.y(l.p[1]) + '</b></span>'; }).join('<br>') + (o.extra ? '<br>' + o.extra(linhas[0].p) : '');
+      dica.hidden = false;
+      var px = X(x) * r.width / W;
+      dica.style.top = '4px'; dica.style.left = Math.max(0, px > r.width / 2 ? px - dica.offsetWidth - 12 : px + 12) + 'px';
+    }
+    function esconde() { dica.hidden = true; mira.innerHTML = ''; }
+    svgEl.addEventListener('pointermove', mostra); svgEl.addEventListener('pointerdown', mostra); svgEl.addEventListener('pointerleave', esconde);
+  }
+
+  // ---------------------------------------------------------------- Resumo
+  function intervalos(campo, a, b, texto) {
+    var pos = function (v) { return Math.max(0, Math.min(100, 100 * (v - a) / (b - a))); };
+    return Object.keys(D.validacao).map(function (k) {
+      var v = D.validacao[k], i = v[campo + '_ic'];
+      return '<div class="ic" title="' + esc(D.protocolo.estrategias[k].nome + ': ' + spct(v[campo]) + ', ' + ic(i)) + '"><div class="rot"><span>' + esc(D.protocolo.estrategias[k].nome) + '</span><span>' + spct(v[campo]) + ' · ' + (campo === 'roi' ? v.n_res : v.n) + ' ' + texto + '</span></div>' +
+        '<div class="via"><u style="left:' + pos(0) + '%"></u><i style="left:' + pos(i[0]) + '%;width:' + (pos(i[1]) - pos(i[0])) + '%"></i><b style="left:' + pos(v[campo]) + '%"></b></div></div>';
+    }).join('') + '<div class="eixo">' + L.divisoes(a, b, campo === 'clv' ? 6 : 4).map(function (v) { return '<span style="left:' + Math.max(4, Math.min(95, pos(v))) + '%">' + (v === 0 ? '0' : sin(v, 0) + '%') + '</span>'; }).join('') + '</div>';
+  }
+  function totais() {
+    var n = 0, c = 0, r = 0, l = 0;
+    Object.keys(D.validacao).forEach(function (k) { var v = D.validacao[k]; n += v.n; c += v.n * v.clv; r += v.n_res; l += v.n_res * v.roi; });
+    return {sombra: Object.keys(D.classificacao).filter(function (k) { return D.classificacao[k] === 'SHADOW TEST'; }).length, n: n, clv: c / n, res: r, roi: l / r, rejeitadas: Object.keys(D.classificacao).filter(function (k) { return D.classificacao[k] === 'REJEITADA'; }).length, todas: Object.keys(D.classificacao).length};
+  }
+  function resumo() {
+    var t = totais(), T = (V || {}).teste, h, ref = Object.keys(D.referencia).map(function (k) { return D.referencia[k]; });
+    var positivas = Object.keys(D.validacao).filter(function (k) { return D.validacao[k].roi > 0 && D.classificacao[k] === 'REJEITADA'; }).map(function (k) { return esc(D.protocolo.estrategias[k].nome); });
+    var medidos = T ? Object.keys(T.estrategias).map(function (k) { return T.estrategias[k].medidos; }) : [0];
+    h = '<section class="painel veredito"><h2>' + (t.rejeitadas === t.todas ? 'Nenhuma das seis estratégias passou' : t.rejeitadas + ' de ' + t.todas + ' estratégias rejeitadas') + '</h2>' +
+      '<p>Foram afinadas com os jogos de 8 a 14/12 e testadas uma só vez nos de 15 a 21/12. Em ' + L.inteiro(t.n) + ' sinais, o preço apostado ficou em média ' + pct(-t.clv) + ' abaixo do valor justo no fecho.</p>' +
+      '<p>Apostar nos mesmos jogos sem sinal nenhum dava entre ' + pct(-Math.max.apply(0, ref)) + ' e ' + pct(-Math.min.apply(0, ref)) + ' abaixo. É a margem da casa: os sinais quase não acrescentam informação.</p></section>' +
+      '<div class="kpis">' + kpi('Jogos analisados', L.inteiro(D.amostra.jogos), D.amostra.treino + ' no treino, ' + D.amostra.validacao + ' na validação') +
+      kpi('Sinais na validação', L.inteiro(t.n), 'seis estratégias') + kpi('Estratégias rejeitadas', t.rejeitadas + ' de ' + t.todas, t.sombra ? t.sombra + ' em teste sombra' : 'nenhuma passou a teste sombra') +
+      kpi('CLV médio', spct(t.clv), L.inteiro(t.n) + ' sinais · amostra boa') + kpi('ROI fora da amostra', spct(t.roi), L.inteiro(t.res) + ' sinais com resultado') +
+      kpi('Teste final', T ? Math.min.apply(0, medidos) + ' de 300' : '—', 'sinais por estratégia, jogos desde 24/12') + '</div>' +
+      '<section><h2>O que cada estratégia fez na validação</h2><p class="sub">O ponto é a média e a barra o intervalo a 95 %. A linha vertical é o zero: para haver vantagem, a barra inteira tinha de estar à direita dela.</p>' +
+      '<div class="duo"><div class="painel"><h3>CLV líquido</h3><p class="sub">Preço apostado contra o valor justo no fecho. É a medida que decide.</p>' + intervalos('clv', -8, 4, 'sinais') + '</div>' +
+      '<div class="painel"><h3>ROI</h3><p class="sub">Lucro por unidade apostada. Com esta amostra, é quase só sorte.</p>' + intervalos('roi', -45, 45, 'resultados') + '</div></div>' +
+      (positivas.length ? '<p class="aviso">' + positivas.join(' e ') + (positivas.length > 1 ? ' tiveram' : ' teve') + ' ROI positivo na validação e ' + (positivas.length > 1 ? 'foram rejeitadas' : 'foi rejeitada') + ' na mesma: o CLV é claramente negativo e o intervalo do ROI inclui prejuízo.</p>' : '') + '</section>';
+    if (V) h += '<section><h2>Agora</h2><p class="sub">' + V.jogos.length + ' jogos nas próximas 30 horas com odds lidas. Toca num para ver como os mercados dele se moveram.</p><div class="jogos">' +
+      V.jogos.filter(function (g) { return Date.parse(g.inicio) > Date.now(); }).slice(0, 4).map(cartao).join('') + '</div></section>';
+    area.innerHTML = h; ligarJogos();
+  }
+
+  // ---------------------------------------------------------------- Jogos
+  function porComecar() { return V.jogos.filter(function (g) { return Date.parse(g.inicio) > Date.now(); }); }
+  function maior(g) {
+    var f = FAM.filter(function (k) { return g.fam[k] && g.fam[k].d120 != null; }).sort(function (a, b) { return Math.abs(g.fam[b].d120) - Math.abs(g.fam[a].d120); })[0];
+    return f && Math.abs(g.fam[f].d120) >= .5 ? L.mercado(g.fam[f].m) + ': ' + sin(g.fam[f].d120, 1) + ' pp em 2 h' : 'sem movimento nas últimas 2 h';
+  }
+  function cartao(g) {
+    return '<button type="button" class="jogo" data-jogo="' + esc(g.id) + '"><b>' + esc(g.casa) + ' – ' + esc(g.fora) + '</b><span class="h">' + (dia(g.inicio) === dia(Date.now()) ? '' : 'amanhã, ') + horas(g.inicio) + '</span>' +
+      '<small>' + esc(g.liga) + '<br>' + maior(g) + '</small><small style="text-align:right">' + dec(g.golos.total, 2) + ' golos<br>' + (g.eco && g.eco.nota != null ? 'Echo ' + g.eco.nota : 'Echo —') + '</small></button>';
+  }
+  function ligarJogos() { Array.prototype.forEach.call(area.querySelectorAll('[data-jogo]'), function (b) { b.addEventListener('click', function () { est.jogo = b.dataset.jogo; if (vista() === 'jogos') jogos(true); else location.hash = '#jogos'; }); }); }
+  function semVivo() { area.innerHTML = '<section class="painel"><h2>Jogos de agora</h2><p class="muted">' + (erroVivo ? 'Ainda não há leitura das odds de agora. Volta a abrir a página daqui a uns minutos.' : 'A ler as odds de agora…') + '</p></section>'; }
+  function jogos(subir) {
+    if (!V) return semVivo();
+    var g = est.jogo && V.jogos.filter(function (x) { return x.id === est.jogo; })[0];
+    if (g) { detalhe(g); if (subir) $('tabs').scrollIntoView(); return; }
+    var q = est.q.trim().toLowerCase(), v = porComecar().filter(function (x) { return !q || (x.casa + ' ' + x.fora + ' ' + x.liga).toLowerCase().indexOf(q) >= 0; });
+    var nota = {hora: function (x) { return Date.parse(x.inicio); }, eco: function (x) { return x.eco && x.eco.nota != null ? -x.eco.nota : 1; }, mov: function (x) { return -Math.max.apply(0, FAM.map(function (f) { return x.fam[f] && x.fam[f].d120 != null ? Math.abs(x.fam[f].d120) : 0; })); },
+      desvio: function (x) { return x.desvio_pct == null ? 1 : -x.desvio_pct; }}[est.ordem];
+    v.sort(function (a, b) { return nota(a) - nota(b) || Date.parse(a.inicio) - Date.parse(b.inicio); });
+    area.innerHTML = '<section><h2>Jogos por começar</h2><p class="sub">Odds da Pinnacle nas próximas 30 horas. Isto mostra o que mudou; não é uma lista de apostas.</p>' +
+      '<div class="filtros"><label>Procurar equipa ou liga<input id="q" type="search" value="' + esc(est.q) + '"></label>' +
+      escolha('ordem', 'Ordenar por', [['hora', 'Hora do jogo'], ['mov', 'Maior movimento em 2 h'], ['eco', 'Echo mais alto'], ['desvio', 'Maior diferença nos golos esperados']], est.ordem) + '</div>' +
+      '<p class="muted" id="conta">' + v.length + ' jogos</p><div class="jogos">' + (v.slice(0, est.nj).map(cartao).join('') || '<p class="muted">Nenhum jogo com esse nome.</p>') + '</div>' +
+      (v.length > est.nj ? '<button type="button" class="mais" id="mais">Mostrar mais ' + Math.min(20, v.length - est.nj) + '</button>' : '') + '</section>';
+    ligarJogos(); ouvir('ordem', function (x) { est.ordem = x; est.nj = 15; jogos(); });
+    $('q').addEventListener('input', function () { est.q = this.value; est.nj = 15; jogos(); var i = $('q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); });
+    if ($('mais')) $('mais').addEventListener('click', function () { est.nj += 20; jogos(); });
+  }
+  function detalhe(g) {
+    var passou = Math.max(0, (Date.now() - Date.parse(V.gerado)) / 60000), F = g.fresc || {parcelas: {}}, falta = FAM.filter(function (f) { return !g.fam[f]; });
+    var linhas = FAM.filter(function (f) { return g.fam[f]; }).map(function (f) {
+      var x = g.fam[f], d = 100 * (x.p - x.p0);
+      return '<div class="merc"><i style="background:' + COR[f] + '"></i><b>' + L.mercado(x.m) + '</b><b>' + pct(100 * x.p) + '</b><small>' + (f === 'tot' ? 'Linha geral' : f === 'ml' ? 'Vencedor' : f === 'ah' ? 'Handicap' : 'Golos por equipa') + ' · no início ' + pct(100 * x.p0) + ', ' + (Math.abs(d) < .05 ? 'sem mudança' : (d > 0 ? '▲ ' : '▼ ') + sin(d, 1) + ' pp') +
+        '<br>' + (x.d120 == null ? 'Menos de 2 h de história' : 'Últimas 2 h: ' + sin(x.d120, 1) + ' pp') + ' · mudou ' + L.ha(x.parada + passou) + ' · ' + x.n + (x.n === 1 ? ' preço' : ' preços') + '</small></div>';
+    }).join('');
+    var ou = g.linhas.map(function (r) { return ['Mais de ' + L.linha(r[0]), pct(100 * r[2]), '<b>' + pct(100 * r[1]) + '</b>', sin(100 * (r[1] - r[2]), 1) + ' pp', L.ha(r[3] + passou)]; });
+    var e = g.eco, sinal = est.modo === 'var';
+    area.innerHTML = '<section><button type="button" class="mais" id="voltar" style="width:auto;margin:0 0 12px">‹ Todos os jogos</button><h2>' + esc(g.casa) + ' – ' + esc(g.fora) + '</h2><p class="sub">' + esc(g.liga) + ' · ' + quando(g.inicio) + '</p>' +
+      '<div class="kpis" style="margin-top:0">' + kpi('Golos esperados', dec(g.golos.total, 2), g.golos.casa != null && g.golos.fora != null ? 'casa ' + dec(g.golos.casa, 2) + ', fora ' + dec(g.golos.fora, 2) : 'pela linha geral de golos') +
+      kpi('Echo', e && e.nota != null ? e.nota + ' de 100' : '—', e ? 'mais alto do que ' + e.nota + ' % dos jogos de treino' : falta.length ? 'falta: ' + falta.map(function (f) { return CURTO[f]; }).join(', ') : 'menos de 2 h de história') +
+      kpi('Diferença nos golos', g.desvio == null ? '—' : sin(g.desvio, 1) + ' %', g.desvio == null ? 'faltam os golos por equipa' : 'maior do que ' + g.desvio_pct + ' % dos jogos de treino') +
+      kpi('Frescura', F.nota == null ? '—' : Math.round(F.nota) + ' de 100', 'odds vistas ' + L.ha((F.idade || 0) + passou)) + '</div>' +
+      '<div class="painel"><h3>Como as probabilidades mudaram</h3><p class="sub">Probabilidade sem a margem da casa, na linha principal de cada mercado.</p>' +
+      opcoes('modo', [['var', 'Variação'], ['abs', 'Probabilidade']], est.modo) + opcoes('janela', [[3, '3 h'], [6, '6 h'], [12, '12 h'], [24, '24 h']], est.janela) + '<div class="graf" id="g1"></div></div>' +
+      '<div class="painel"><h3>Mercados deste jogo</h3>' + linhas +
+      (falta.length ? '<p class="muted" style="margin-top:8px;font-size:.84rem">Sem odds: ' + falta.map(function (f) { return CURTO[f]; }).join(', ') + '. Não é o mesmo que odds paradas.</p>' : '') + '</div>' +
+      '<div class="painel"><h3>Linhas de golos</h3><p class="sub">Só as que a Pinnacle oferece agora.</p>' + (ou.length ? grelha('1.3fr 1fr 1fr 1fr 1.2fr', ['Linha', 'Início', 'Agora', 'Mudança', 'Mudou'], ou) : '<p class="muted">Nenhuma linha entre 1,5 e 3,5 golos neste momento.</p>') + '</div>' +
+      '<div class="painel"><h3>Golos esperados</h3><p class="sub">Quantos golos as odds dão ao jogo, em cada hora antes da leitura.</p><div class="graf" id="g2"></div>' +
+      '<p style="margin-top:10px;font-size:.88rem">Com ' + dec(g.golos.total, 2) + ' golos esperados: mais de 1,5 em ' + pct(100 * g.over[0], 0) + ', mais de 2,5 em ' + pct(100 * g.over[1], 0) + ' e mais de 3,5 em ' + pct(100 * g.over[2], 0) + ' dos jogos.' +
+      (g.golos.soma != null ? ' Os golos por equipa somam ' + dec(g.golos.soma, 2) + '.' : '') + '</p></div>' +
+      '<div class="duo" style="margin-top:12px"><div class="painel"><h3>Echo</h3>' + (e ? '<p class="sub">Movimento nas últimas 2 horas, em pontos percentuais.</p><dl class="parc"><span>Golos por equipa</span><b>' + sin(e.golos, 2) + '</b><span>Vencedor e handicap</span><b>' + sin(e.resultado, 2) + '</b><span>Linha geral de golos</span><b>' + sin(e.proprio, 2) + '</b><span>Mercados de golos no mesmo sentido</span><b>' + e.concordam + '</b></dl>' +
+        '<p class="muted" style="margin-top:8px;font-size:.84rem">' + (e.avanco == null ? 'Os golos por equipa e a linha geral não mexeram os dois.' : e.avanco > 0 ? 'Os golos por equipa mexeram ' + e.avanco + ' min antes da linha geral.' : e.avanco < 0 ? 'A linha geral mexeu ' + -e.avanco + ' min antes dos golos por equipa.' : 'Mexeram na mesma leitura.') + '</p>' : '<p class="muted">Precisa dos cinco mercados com pelo menos 2 horas de história.</p>') + '</div>' +
+      '<div class="painel"><h3>Frescura</h3><p class="sub">O que entra na nota.</p>' + [['idade', 'Odds recentes'], ['familias', 'Mercados com odds'], ['linhas', 'Linhas de golos'], ['coerencia', 'Linhas coerentes entre si'], ['par', 'Lidas ao mesmo tempo']].map(function (p) { var v = 100 * (F.parcelas[p[0]] || 0); return '<div class="parc"><span>' + p[1] + '</span><b>' + Math.round(v) + '</b><div class="barra"><i style="width:' + v + '%"></i></div></div>'; }).join('') + '</div></div></section>';
+    $('voltar').addEventListener('click', function () { est.jogo = null; jogos(true); });
+    ouvir('modo', function (x) { est.modo = x; detalhe(g); }); ouvir('janela', function (x) { est.janela = Number(x); detalhe(g); });
+    var fim = Date.parse(V.gerado) / 60000, ini = fim - 60 * est.janela;
+    grafico($('g1'), {rotulo: 'Evolução das probabilidades nas últimas ' + est.janela + ' horas', degraus: true, zero: sinal, x0: Math.max(ini, Math.min.apply(0, FAM.filter(function (f) { return g.fam[f]; }).map(function (f) { return g.fam[f].s[0][0]; }))), x1: fim,
+      series: FAM.filter(function (f) { return g.fam[f]; }).map(function (f) {
+        var s = g.fam[f].s, antes = s.filter(function (p) { return p[0] <= ini; }).pop(), v = (antes ? [[ini, antes[1]]] : []).concat(s.filter(function (p) { return p[0] > ini; }));
+        return {nome: sinal ? CURTO[f] : L.mercado(g.fam[f].m), cor: COR[f], p: v.map(function (p) { return [p[0], (p[1] - (sinal ? v[0][1] : 0)) / 10]; })};
+      }), x: function (v, c) { return c ? quando(v * 60000) : horas(v * 60000); }, y: function (v, eixo) { return sinal ? sin(v, eixo ? (Math.abs(v % 1) > .01 ? 1 : 0) : 1) + (eixo ? '' : ' pp') : dec(v, eixo ? 0 : 1) + ' %'; }});
+    var t0 = Date.parse(V.gerado);
+    grafico($('g2'), {rotulo: 'Golos esperados por hora', minimo: .15, h: 190, series: [['Total', 1, 'var(--s1)'], ['Casa', 2, 'var(--s2)'], ['Fora', 3, 'var(--s3)']].map(function (c) { return {nome: c[0], cor: c[2], p: g.hist.filter(function (r) { return r[c[1]] != null; }).map(function (r) { return [-r[0], r[c[1]]]; })}; }).filter(function (s) { return s.p.length; }),
+      x: function (v) { return v === 0 ? 'agora' : horas(t0 + v * 3600000); }, y: function (v, eixo) { return dec(v, eixo ? 1 : 2) + (eixo ? '' : ' golos'); }});
+  }
+
+  // ---------------------------------------------------------------- Estratégias e sinais
+  function escolhidas() { return L.filtrar(S, Object.assign({e: est.e, per: est.per}, est.filtros)); }
+  function temFiltro() { return Object.keys(est.filtros).some(function (k) { return est.filtros[k]; }); }
+  function filtros(redesenha) {
+    var base = L.filtrar(S, {e: est.e, per: est.per}), conta = {}, linhas = {};
+    base.forEach(function (s) { conta[s.liga] = (conta[s.liga] || 0) + 1; linhas[s.linha] = 1; });
+    var ligas = Object.keys(conta).sort(function (a, b) { return conta[b] - conta[a] || (a < b ? -1 : 1); }).slice(0, 40), f = est.filtros;
+    var html = '<div class="filtros">' + escolha('fe', 'Estratégia', Object.keys(D.protocolo.estrategias).map(function (k) { return [k, D.protocolo.estrategias[k].nome]; }), est.e) + escolha('fp', 'Período', [['v', 'Validação, 15 a 21/12'], ['t', 'Treino, 10 a 14/12'], ['f', 'Teste final, desde 24/12']], est.per) + '</div>' +
+      '<details class="painel" id="maisf"' + (temFiltro() || est.aberto ? ' open' : '') + '><summary>Mais filtros' + (temFiltro() ? ' (activos)' : '') + '</summary><div class="filtros">' +
+      escolha('f-linha', 'Linha', [['', 'Todas']].concat(Object.keys(linhas).map(Number).sort(function (a, b) { return a - b; }).map(function (x) { return [x, L.linha(x) + ' golos']; })), f.linha || '') + escolha('f-lado', 'Lado', [['', 'Os dois'], ['over', 'Mais de'], ['under', 'Menos de']], f.lado || '') +
+      escolha('f-qual', 'Idade da odd', [['', 'Todas'], ['alta', 'Até 30 min'], ['intermédia', '30 min a 2 h'], ['baixa', 'Mais de 2 h']], f.qual || '') + escolha('f-forca', 'Força do sinal', [['', 'Todas'], ['forte', 'Metade mais forte'], ['fraca', 'Metade mais fraca']], f.forca || '') +
+      escolha('f-hora', 'Hora do jogo', [['', 'Todas'], ['0', '00h às 06h'], ['1', '06h às 12h'], ['2', '12h às 18h'], ['3', '18h às 24h']], f.hora || '') + escolha('f-liga', 'Liga', [['', 'Todas']].concat(ligas.map(function (x) { return [x, x + ' (' + conta[x] + ')']; })), f.liga || '') + '</div>' +
+      '<p class="muted" style="font-size:.82rem">Ao filtrar muitas vezes aparecem sempre grupos com lucro por acaso. Os filtros não mudam a classificação.</p></details>';
+    return {html: html, ligar: function () {
+      ouvir('fe', function (x) { est.e = x; est.n = 20; est.filtros = {}; redesenha(); }); ouvir('fp', function (x) { est.per = x; est.n = 20; est.filtros = {}; redesenha(); });
+      ['linha', 'lado', 'qual', 'forca', 'hora', 'liga'].forEach(function (k) { ouvir('f-' + k, function (x) { est.filtros[k] = x; est.n = 20; redesenha(); }); });
+      $('maisf').addEventListener('toggle', function () { est.aberto = this.open; });
+    }};
+  }
+  function estrategias() {
+    var P = D.protocolo.estrategias, F = filtros(estrategias), r = escolhidas(), m = L.medir(r), v = D.validacao[est.e], oficial = est.per === 'v' && !temFiltro(), T = ((V || {}).teste || {}).estrategias || {};
+    var ordem = Object.keys(P).sort(function (a, b) { return D.validacao[b].clv - D.validacao[a].clv; });
+    var h = '<section><h2>As seis estratégias</h2><p class="sub">Ordenadas pelo CLV na validação. As regras ficaram fechadas antes de olhar para esses jogos.</p><div class="est" id="ests">' + ordem.map(function (k) {
+      var x = D.validacao[k], t = P[k].treino;
+      return '<button type="button" data-v="' + k + '" aria-pressed="' + (k === est.e) + '"><span class="topo"><b>' + esc(P[k].nome) + '</b>' + classe(D.classificacao[k]) + '</span><dl><dt>CLV na validação</dt><dd><b>' + spct(x.clv) + '</b></dd><dt>CLV no treino</dt><dd>' + spct(t.clv) + '</dd><dt>ROI na validação</dt><dd>' + spct(x.roi) + '</dd><dt>Sinais, com resultado</dt><dd>' + x.n + ', ' + x.n_res + '</dd><dt>Teste final</dt><dd>' + ((T[k] || {}).medidos || 0) + ' de 300</dd></dl></button>';
+    }).join('') + '</div></section>' +
+      '<section id="det"><h2>' + esc(P[est.e].nome) + '</h2><p class="sub">Decide ' + P[est.e].minutos_antes + ' minutos antes do início, só na linha geral de golos' + (P[est.e].so_alta ? ', e só com odds confirmadas nos últimos 30 minutos' : '') + '.</p>' + F.html;
+    if (!r.length) h += '<p class="aviso">' + (est.per === 'f' ? 'O teste final começa com os jogos de 24/12 e ainda não há sinais. Só decide quando todas as estratégias tiverem 300 sinais medidos, ou a 28/02/2027.' : 'Nenhum sinal com estes filtros.') + '</p>';
+    else {
+      if (est.per === 'f') h += '<p class="aviso">Números provisórios. O teste final só decide quando todas as estratégias tiverem 300 sinais medidos, ou a 28/02/2027.</p>';
+      h += '<div class="kpis">' + kpi('CLV líquido', spct(m.clv), ic(oficial ? v.clv_ic : m.clv_ic)) + kpi('Movimento a favor', m.mov == null ? '—' : sin(m.mov, 2) + ' pp', 'até ao fecho') + kpi('Sinais', L.inteiro(m.sinais), m.jogos + ' jogos · amostra ' + m.amostra) +
+        kpi('Odd média', dec(m.odd, 2), 'à hora do sinal') + kpi('Acerto', pct(m.acerto), m.resultados + ' com resultado') + kpi('Acerto pedido pela odd', pct(m.implicita), 'diferença ' + (m.edge == null ? '—' : sin(m.edge, 1) + ' pp')) +
+        kpi('ROI', spct(m.roi), ic(oficial ? v.roi_ic : m.roi_ic, 0)) + kpi('Lucro', m.resultados ? sin(m.lucro, 1) + ' u' : '—', '1 unidade por sinal') + kpi('Maior queda da banca', m.resultados ? dec(m.queda, 1) + ' u' : '—', m.seq + ' derrotas seguidas, no pior caso') + '</div>';
+      if (m.curva.length > 1) h += '<div class="painel"><h3>Lucro acumulado</h3><p class="sub">Unidades, por ordem dos jogos, a 1 unidade por sinal.</p><div class="graf" id="g3"></div><h3 style="margin-top:16px">Queda desde o máximo</h3><div class="graf" id="g4"></div></div>';
+    }
+    area.innerHTML = h + '</section>'; F.ligar();
+    ouvir('ests', function (k) { est.e = k; est.filtros = {}; estrategias(); $('det').scrollIntoView({block: 'start'}); });
+    if ($('g3')) {
+      var x = function (n, c) { return c ? 'Sinal ' + n : n; }, u = function (z, eixo) { return sin(z, eixo ? (z % 1 ? 1 : 0) : 2) + ' u'; }, op = {x: x, y: u, zero: true, x0: 1, x1: m.curva.length, marcas: [1, m.curva.length]};
+      grafico($('g3'), Object.assign({rotulo: 'Lucro acumulado', series: [{nome: 'Lucro', cor: 'var(--s1)', p: m.curva}], extra: function (p) { return esc(p[2].casa) + ' – ' + esc(p[2].fora) + '<br>' + L.resultado(p[2]); }}, op));
+      grafico($('g4'), Object.assign({rotulo: 'Queda desde o máximo', h: 130, series: [{nome: 'Queda', cor: 'var(--s2)', p: m.baixa}]}, op));
+    }
+  }
+  function sinais() {
+    var F = filtros(sinais), r = escolhidas().reverse(), T = (V || {}).teste;
+    area.innerHTML = '<section><h2>Histórico dos sinais</h2><p class="sub">Cada sinal com a odd da hora em que apareceu, o CLV e a liquidação. Ninguém apostou: é um registo.</p>' + F.html +
+      '<p class="muted" style="margin:10px 0 6px">' + r.length + ' sinais' + (est.per === 'f' && T ? ' · ' + T.avaliados + ' jogos avaliados' + (T.perdidos ? ', ' + T.perdidos + ' perdidos' : '') : '') + '</p>' +
+      (r.length ? '<div class="jogos">' + r.slice(0, est.n).map(function (s) {
+        return '<div class="jogo"><b>' + esc(s.casa) + ' – ' + esc(s.fora) + '</b><span class="h">' + (s.pl == null ? '' : sin(s.pl, 2) + ' u') + '</span><small>' + esc(s.liga) + '<br>' + quando(s.ini) + ' · CLV ' + (s.clv == null ? 'por medir' : spct(s.clv)) + '</small><small style="text-align:right">' +
+          (s.lado === 'over' ? 'Mais de ' : 'Menos de ') + L.linha(s.linha) + ' a ' + dec(s.odd, 2) + '<br>' + (s.golos ? s.golos.join('–') + ', ' : '') + L.resultado(s) + '</small></div>';
+      }).join('') + '</div>' + (r.length > est.n ? '<button type="button" class="mais" id="mais">Mostrar mais ' + Math.min(40, r.length - est.n) + '</button>' : '') : '<p class="aviso">' + (est.per === 'f' ? 'O teste final começa com os jogos de 24/12. Os sinais aparecem aqui antes de cada jogo.' : 'Nenhum sinal com estes filtros.') + '</p>') + '</section>';
+    F.ligar(); if ($('mais')) $('mais').addEventListener('click', function () { est.n += 40; sinais(); });
+  }
+
+  // ---------------------------------------------------------------- Echo: matriz e liderança
+  function cor(t) {                                    // azul = segue, vermelho = contraria; cinzento abaixo de |t| = 2
+    var f = Math.max(-1, Math.min(1, t / 4)), a = [43, 54, 80], b = f > 0 ? [35, 112, 205] : [176, 48, 60], k = Math.abs(t) < 2 ? 0 : Math.abs(f);
+    return 'rgb(' + a.map(function (x, i) { return Math.round(x + (b[i] - x) * k); }).join(',') + ')';
+  }
+  function echo() {
+    var M = {}, forte = function (x) { return Math.abs(x[1]) >= 2; }, nt = 0, nv = 0, rep = 0;
+    D.matriz.forEach(function (c) { M[c.x + c.y + c.h] = c; nt += forte(c.t); nv += forte(c.v); rep += forte(c.t) && forte(c.v) && c.t[0] * c.v[0] > 0; });
+    var html = '<div class="matriz" role="group" aria-label="Matriz: quem mexe primeiro nas linhas, quem segue nas colunas"><div class="t l">mexe ↓<br>segue →</div>' + FAM.map(function (f) { return '<div class="t">' + CURTO[f] + '</div>'; }).join('') +
+      FAM.map(function (x) { return '<div class="t l">' + CURTO[x] + '</div>' + FAM.map(function (y) {
+        var c = M[x + y + est.h]; if (!c) return '<div class="v" aria-hidden="true">·</div>';
+        var z = c[est.mp], k = x + '|' + y;
+        return '<button type="button" class="c" data-c="' + k + '" aria-pressed="' + (est.cel === k) + '" style="background:' + cor(z[1]) + '"><b>' + sin(z[0], 2) + '</b><small>t ' + sin(z[1], 1) + '</small></button>';
+      }).join(''); }).join('') + '</div>';
+    var c = est.cel && M[est.cel.replace('|', '') + est.h], q = '';
+    if (c) q = '<p style="margin-top:10px;font-size:.88rem"><b>' + L.FAMILIAS[c.x] + ' → ' + L.FAMILIAS[c.y] + ', ' + est.h + ' min.</b> ' + [['Treino', c.t], ['Validação', c.v]].map(function (p) { return p[0] + ': ' + sin(p[1][0], 3) + ' pp (t ' + sin(p[1][1], 1) + '), ' + L.inteiro(p[1][2]) + ' movimentos em ' + L.inteiro(p[1][3]) + ' jogos, explica ' + dec(p[1][4], 2) + ' % da variação.'; }).join(' ') + '</p>';
+    var R = D.lideranca['2'];
+    area.innerHTML = '<section><h2>Quem mexe primeiro e quem segue</h2><p class="sub">Quando um mercado mexe, quanto muda o outro a seguir, em pontos percentuais por cada movimento típico. Já sem o que esse outro mercado faria sozinho.</p>' +
+      '<div class="painel">' + opcoes('mp', [['t', 'Treino'], ['v', 'Validação']], est.mp) + opcoes('mh', [[20, '20 min'], [40, '40 min'], [60, '60 min'], [120, '2 h']], est.h) + html + '<div class="leg"><span><i style="background:rgb(35,112,205);height:10px"></i>segue no mesmo sentido</span><span><i style="background:rgb(176,48,60);height:10px"></i>vai ao contrário</span><span><i style="background:rgb(43,54,80);height:10px"></i>sem relação clara (t abaixo de 2)</span></div>' + (q || '<p class="muted" style="margin-top:10px;font-size:.84rem">Toca numa célula para ver a amostra.</p>') + '</div>' +
+      '<p class="sub" style="margin-top:12px">Em ' + D.matriz.length + ' relações testadas, ' + nt + ' destacam-se no treino e ' + nv + ' na validação, mas só ' + rep + ' aparece' + (rep === 1 ? '' : 'm') + ' nos dois períodos. Mesmo essa vale centésimos de ponto. Os mercados da Pinnacle mudam quase sempre em conjunto.</p></section>' +
+      '<section><h2>Liderança</h2><p class="sub">Primeiro mercado a mexer pelo menos 2 pontos, a partir de 6 horas antes do jogo. Em ' + pct(R.empate, 0) + ' dos ' + L.inteiro(R.com_mov) + ' jogos com movimento, dois ou mais mexeram na mesma leitura (as leituras são de 20 em 20 minutos).</p><div class="painel">' + grelha('1.3fr 1.1fr 1fr 1.1fr .9fr', ['Mercado', 'Sozinho primeiro', 'Outro seguiu', 'Depois', 'CLV'],
+      R.rank.slice().sort(function (a, b) { return b.n - a.n; }).map(function (x) { return [CURTO[x.f], x.n + ' jogos', pct(x.pct ? x.seg_confirma : null, 0), sin(x.depois, 2) + ' ± ' + dec(1.96 * x.se, 2) + ' pp', x.clv == null ? '—' : spct(x.clv)]; })) + '</div><p class="sub" style="margin-top:10px">Amostras pequenas (menos de 200 jogos em cada linha). O movimento depois do sinal não se distingue de zero, e o CLV de o seguir é negativo em todos.</p></section>';
+    ouvir('mp', function (x) { est.mp = x; echo(); }); ouvir('mh', function (x) { est.h = Number(x); echo(); });
+    Array.prototype.forEach.call(area.querySelectorAll('[data-c]'), function (b) { b.addEventListener('click', function () { est.cel = b.dataset.c; echo(); }); });
+  }
+
+  // ---------------------------------------------------------------- Método
+  function metodo() {
+    var P = D.protocolo, f = D.frescura;
+    area.innerHTML = '<section><h2>Como foi testado</h2><p class="sub">Dados da pinnapi, odds da Pinnacle, ' + L.inteiro(D.amostra.precos) + ' preços de ' + L.inteiro(D.amostra.jogos) + ' jogos.</p>' +
+      '<div class="painel"><ul style="margin:0;padding-left:18px;display:grid;gap:7px"><li>Treino: jogos de 8 a 14/12. Experimentaram-se ' + P.variantes_treino + ' variantes.</li><li>Regras fechadas em ' + quando(P.congelado_em) + ', antes de ver a validação.</li><li>Validação: jogos de 15 a 21/12, lidos uma vez.</li><li>Teste final: só jogos desde 24/12, com o sinal gravado antes do início. Uma leitura, quando todas as estratégias tiverem 300 sinais medidos ou a 28/02/2027.</li><li>Cada decisão usa apenas odds que já existiam nessa hora. O fecho só serve para medir.</li></ul></div></section>' +
+      '<section><h2>O que quer dizer cada classificação</h2><div class="painel">' + Object.keys(P.classificacao).map(function (k) { return '<p style="margin:0 0 10px">' + classe(k) + '<br><span class="muted" style="font-size:.86rem">' + esc(P.classificacao[k]) + '</span></p>'; }).join('') + '</div></section>' +
+      '<section><h2>Risco de sobreajuste</h2><p class="sub">Escolhendo a melhor de ' + D.pbo.clv.variantes + ' variantes numa metade dos dias, em ' + pct(D.pbo.clv.pbo, 0) + ' das vezes ela fica na metade pior nos outros dias. Com um método que funciona, este valor anda perto de zero.</p><div class="kpis">' + kpi('Pelo CLV', pct(D.pbo.clv.pbo, 0), 'a melhor passa de ' + spct(D.pbo.clv.dentro) + ' para ' + spct(D.pbo.clv.fora)) + kpi('Pelo lucro', pct(D.pbo.roi.pbo, 0), L.inteiro(D.pbo.roi.combinacoes) + ' divisões dos dias') + '</div></section>' +
+      '<section><h2>Odds velhas dão mais oportunidades?</h2><p class="sub">CLV de apostar 2 horas antes, conforme a idade da odd. Nos dois períodos perde-se em todas as idades.</p><div class="painel">' + grelha('1.3fr 1fr 1fr 1fr .8fr', ['Idade da odd', 'CLV treino', 'CLV validação', 'Muda até ao fecho', 'Jogos'], [['alta', 'Até 30 min'], ['intermédia', '30 min a 2 h'], ['baixa', 'Mais de 2 h']].map(function (q) { var a = f.treino[q[0]], b = f.validacao[q[0]]; return [q[1], spct(a.clv), spct(b.clv), '± ' + dec(b.dp, 1) + ' pp', L.inteiro(a.n + b.n)]; })) + '</div></section>' +
+      '<section><h2>Os golos esperados acertam?</h2><p class="sub">Percentagem prevista pelas odds contra a que aconteceu.</p><div class="painel">' + grelha('1.1fr 1.2fr 1fr 1fr .8fr', ['Mercado', 'Origem', 'Previsto', 'Real', 'Jogos'], D.calibracao.map(function (c) { return ['Mais de ' + L.linha(c[1]), esc(c[0]), pct(c[3]), pct(c[4]), L.inteiro(c[2])]; })) + '</div></section>' +
+      '<section><h2>Limites</h2><div class="painel"><ul style="margin:0;padding-left:18px;display:grid;gap:7px"><li>São só 14 dias de Dezembro.</li><li>As leituras são de 20 em 20 minutos. O que acontece dentro desse intervalo não se vê.</li><li>Muitos sinais não têm resultado, sobretudo em ligas pequenas e escalões jovens. Entram no CLV e não no ROI.</li><li>O valor justo sai das próprias odds da Pinnacle, retirando a margem em proporção.</li><li>Uma relação entre mercados, um CLV positivo e lucro real são três coisas diferentes. Aqui só a primeira se vê, e mal.</li></ul></div></section>';
+  }
+
+  // ---------------------------------------------------------------- navegação e dados
+  var VISTAS = {resumo: resumo, jogos: jogos, estrategias: estrategias, sinais: sinais, echo: echo, metodo: metodo};
+  function vista() { var v = location.hash.slice(1); return VISTAS[v] ? v : 'resumo'; }
+  function desenha() {
+    Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { var on = a.getAttribute('href') === '#' + vista(); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (D) VISTAS[vista()]();
+  }
+  function estado() {
+    var m = V && (Date.now() - Date.parse(V.gerado)) / 60000;
+    $('status').innerHTML = V ? '<span>Odds lidas: <b>' + quando(V.odds_ate || V.gerado) + '</b></span><span>Jogos por começar: <b>' + porComecar().length + '</b></span>' + (m > 180 ? '<span><b>Atrasado: a última actualização foi ' + L.ha(m) + '</b></span>' : '') : erroVivo ? 'Resultados do estudo prontos. As odds de agora ainda não foram publicadas.' : 'A ler as odds de agora…';
+  }
+  function ler(u) { return fetch(u, {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function vivo() {
+    return ler(VIVO + '?t=' + Date.now()).then(function (x) { V = x; erroVivo = false; }).catch(function () { erroVivo = !V; }).then(function () { if (D) S = L.doEstudo(D).concat(L.doTeste(V)); estado(); });
+  }
+  Fontes.preencher(document);
+  window.addEventListener('hashchange', function () { desenha(); });
+  var larg = window.innerWidth;
+  window.addEventListener('resize', function () { if (window.innerWidth !== larg) { larg = window.innerWidth; desenha(); } });
+  ler('cross-market-dados.json').then(function (x) { D = x; S = L.doEstudo(D); desenha(); return vivo(); }).then(desenha)
+    .catch(function (e) { $('status').textContent = 'Não foi possível ler os resultados do estudo (' + e.message + ').'; });
+  setInterval(function () { if (!document.hidden) vivo(); }, 600000);     // actualiza os dados; a vista só muda ao navegar
+})();
+</script>
+</body>
+</html>

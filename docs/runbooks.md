@@ -175,3 +175,17 @@ recolhidos, a execução fica verde com um aviso e a entrega segue. Quota gasta 
 
 **«Código verificado» a vermelho.** Um dos quatro ficheiros mudou sem o hash. Se não foi uma PR tua, tratar como
 alteração não autorizada: ver o último commit desse ficheiro antes de atualizar o hash.
+
+---
+
+## 7. Cross-Market Lab parado
+
+**Sintoma.** A página do Lab diz «Atrasado», ou `cross-market-lab` está a vermelho.
+
+**Efeito.** Só no Lab. As recolhas, os alertas e as outras páginas não dependem dele.
+
+**Recuperar.** Correr o `cross-market-lab` à mão. Depois de uma pausa, lê versões intermédias que a recolha publicou (até 12, de 2,5 em
+2,5 h) para não perder jogos. Os que ainda assim faltarem contam como perdidos e aparecem no separador Sinais.
+
+**«O protocolo mudou a meio do teste».** `cross_market/protocolo.json` não é o que está no registo. Repor o ficheiro. Se a mudança for
+de propósito, é um teste novo: outro protocolo, outro registo e jogos ainda não usados.
