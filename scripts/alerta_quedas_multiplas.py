@@ -1,7 +1,8 @@
 """Registo "Quedas múltiplas" — várias quedas no mesmo jogo, no mesmo sentido (pedido de 20/12/2026).
 
 Foi o alerta do Telegram a 20 e 21/12. Desde 21/12 só regista (send = `silent`), para a regra pré-registada e o
-laboratório de múltiplas continuarem a ser medidos; o alerta em vigor está em alerta_overs_altos.py.
+laboratório de múltiplas continuarem a ser medidos; os alertas em vigor estão em alerta_overs_altos.py e
+alerta_ultima_hora.py (este lê os registos daqui).
 
 Grupos (cada um precisa de pelo menos MIN_MARKETS mercados a cair, cada queda >= DROP_MIN %):
   - Golos Over:  linhas Over dos totais (ex.: Over 2,5 e Over 3,25)

@@ -1,4 +1,4 @@
-"""Alerta Telegram "Overs altos" — o único alerta em vigor desde 21/12/2026 (pedido do Nuno).
+"""Alerta Telegram "Overs altos" — em vigor desde 21/12/2026 (pedido do Nuno). O outro é alerta_ultima_hora.py (23/12).
 
 Regra: no mesmo jogo caem >= DROP_MIN % pelo menos MIN_LINES linhas Over do total de golos e a mais baixa das que caem é
 >= LOWEST. Uma queda em Over 2,5 ou menos deixa o jogo de fora, e duas linhas soltas não chegam.
