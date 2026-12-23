@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'scripts'))
 
+import estado_partes as ep  # noqa: E402
 import markets as mkt  # noqa: E402
 import pinnacle_drops as pdr  # noqa: E402
 from scangoal import report as rep  # noqa: E402
@@ -71,9 +72,16 @@ def git_show(ref_path):
 
 
 def read_source(path, ref):
-    """-> (bytes, origem). path explícito ganha; senão git show <ref> (ramo de dados)."""
+    """-> (bytes, origem). path explícito ganha; senão git show <ref> (ramo de dados). Os estados e o arquivo de fechos podem
+    estar em partes; nos ramos ledger-fonte-* continuam inteiros."""
     if path:
         return Path(path).read_bytes(), str(path)
+    ramo, nome = ref.split(':', 1)
+    if nome in (*ep.ESTADOS, ep.ARQUIVO):
+        try:
+            return ep.ler(ep.Ref(ramo, ROOT), nome), ref
+        except ep.Falta as e:                  # partes estragadas não são «em falta»: aí o erro segue
+            raise SystemExit('não consegui ler %s (faça git fetch origin <ramo>): %s' % (ref, e)) from e
     return git_show(ref), ref
 
 

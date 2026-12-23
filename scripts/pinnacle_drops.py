@@ -751,6 +751,7 @@ def spend_scores(state, client, now, n, *, reserve=10, log=print, carimbar=True)
     """Pedido pontual do Nuno: até `n` pedidos /v4/scores já, sem o limite diário, só dentro da quota do mês (com
     reserva). Primeiro jogos com regra, depois a amostra de controlo, depois o resto pedido; os mais antigos primeiro."""
     lim, used = account_quota(client.get('account'))
+    state['account'] = {'request_limit': lim, 'request_count': used}
     month = now.strftime('%Y-%m')
     if state['usage'].get('month') != month:
         state['usage'] = {'month': month, 'used': 0}
@@ -821,8 +822,9 @@ def run(state, client, now, *, limit, reserve, backfill_from, max_days, max_fixt
     room = lambda: limit - reserve - state['usage']['used']
     try:
         lim, used = account_quota(client.get('account'))
-    except (ApiError, urllib.error.URLError, ValueError):
+    except (ApiError, urllib.error.URLError, ValueError) as e:
         lim, used = None, None
+        log('conta OddsPapi: %s' % str(e)[:200])
     if lim:                       # a conta é a fonte certa: limite do plano e pedidos já gastos (inclui os de fora)
         limit = state['usage']['limit'] = lim
         state['usage']['used'] = max(state['usage']['used'], used or 0)

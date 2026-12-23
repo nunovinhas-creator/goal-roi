@@ -57,7 +57,7 @@ reader ──► messages.jsonl ──► parser (sinal → aposta) ──► re
 |---|---|
 | `main` `data/` | mensagens, resultados dos fornecedores, registo de hipóteses, estado e registo dos avisos, `report.json` |
 | `main` `docs/` | dashboard estático (GitHub Pages) e `report.json` para ele |
-| `pinnapi-dados`, `pinnacle-dados`, `carteiras-dados` | um único commit por publicação, substituído com `--force-with-lease` ([ADR 0002](adr/0002-data-branches-orphan-lease.md)); protegidos contra apagamento; os dois da Pinnacle não publicam se fossem perder jogos ou fechos |
+| `pinnapi-dados`, `pinnacle-dados`, `carteiras-dados` | um único commit por publicação, substituído com `--force-with-lease` ([ADR 0002](adr/0002-data-branches-orphan-lease.md)); protegidos contra apagamento; os dois da Pinnacle não publicam se fossem perder jogos ou fechos, e guardam-nos em partes por dia ([ADR 0009](adr/0009-estados-em-partes.md)) |
 | cache do Actions `brain-memory-*` | memória do cérebro entre recolhas ([ADR 0007](adr/0007-brain-memory.md)) |
 
 ### Horas do fecho Pinnacle (`pinnapi-dados`)

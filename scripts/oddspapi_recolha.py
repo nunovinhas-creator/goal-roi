@@ -4,7 +4,8 @@
 
 Lê o estado publicado, faz os pedidos à OddsPapi e escreve só o que mudou. Não liquida, não publica e não usa outras
 chaves: isso é da publicação (pinnacle-drops.yml), que não recebe esta. Antes de escrever, procura a chave na entrega.
-Corre a partir de uma pasta só com este ficheiro, pinnacle_drops.py e pinnacle_delta.py, com os hashes confirmados.
+Se a conta não for lida (chave recusada, por exemplo) e nada for recolhido, termina com erro; se algo foi, entrega e avisa.
+Corre a partir de uma pasta só com os ficheiros de hash fixado no workflow; dos outros três, importa pinnacle_drops e pinnacle_delta.
 """
 import argparse
 import base64
@@ -45,6 +46,15 @@ def recolher(estado, client, now, *, scores=0, env=os.environ.get, log=print):
            deadline=time.monotonic() + 60 * float(env('PINNACLE_MINUTES') or 75), log=log, settle=False)
 
 
+def recolhido(antes, estado, delta):
+    """(dias, jogos novos, resultados pagos). Um dia em que todos os pedidos falharam não conta, nem recalcular `score_wanted`."""
+    a, d = antes['games'], estado['games']
+    novos = [g.get('status') for k, g in d.items() if k not in a]
+    bons = sum(x != 'erro' for x in novos)
+    return (len(delta['days_done']) if bons or not novos else 0, bons,
+            sum(g.get('ft_source') == 'oddspapi' and (a.get(k) or {}).get('goals') is None for k, g in d.items()))
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument('--state', required=True)
@@ -61,6 +71,7 @@ def main(argv=None):
         print('::error::estado publicado ilegível, sem pedidos à OddsPapi (%s)' % type(e).__name__)
         return 1
     now = dt.datetime.now(dt.timezone.utc)
+    estado['account'] = {'request_limit': None, 'request_count': None}      # só fica preenchida se a conta for lida agora
     try:
         recolher(estado, pd.Client(key, estado), now, scores=a.scores)
     except (pd.ApiError, urllib.error.URLError, ValueError, RuntimeError) as e:
@@ -71,6 +82,12 @@ def main(argv=None):
     if tem_chave(texto, key):
         print('::error::a entrega continha a chave; nada foi escrito')
         return 1
+    if not estado['account']['request_limit']:
+        dias, novos, golos = recolhido(antes, estado, delta)
+        if not (dias or novos or golos):
+            print('::error::a conta da OddsPapi não foi lida e nada foi recolhido: ver se a chave do ambiente oddspapi ainda é válida')
+            return 1
+        print('::warning::a conta da OddsPapi não foi lida; seguem na mesma %d dias, %d jogos novos e %d resultados' % (dias, novos, golos))
     Path(a.delta).write_text(texto, encoding='utf-8')
     print('entrega: %d jogos mudados, %d dias novos, quota %s de %s' % (
         len(delta['jogos']), len(delta['days_done']), delta['usage'].get('used'), delta['usage'].get('limit')))

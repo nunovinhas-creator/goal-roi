@@ -144,7 +144,18 @@ são enviados. A ronda seguinte arranca na mesma e parte da versão boa.
 ramo chegou vazio ou cortado?) e a última alteração a `load_state` ou a `STATE_VERSION`.
 
 **Não fazer.** Retirar a verificação para desbloquear: o ramo não tem histórico e a versão boa seria apagada. Uma poda
-de jogos feita de propósito altera a regra em `scripts/check_data_publication.py`, na mesma PR.
+de jogos feita de propósito altera a regra em `scripts/estado_partes.py` (`verificar`), na mesma PR.
+
+**«O GitHub recusa a partir de 100».** Um ficheiro passou os 95 MiB. Os estados e o arquivo de fechos passam sozinhos a partes aos
+80 MiB, por isso só acontece com `ESTADO_FORMATO=inteiro` (Settings → Secrets and variables → Actions → Variables): apagar a
+variável e correr o workflow outra vez. Se for uma parte (`topo/…`), é preciso dividi-la no código.
+
+**«Estado ilegível».** Falta uma parte no ramo, ou uma parte não tem o SHA-256 do índice. A execução pára antes de gastar pedidos.
+O GitHub guarda durante algum tempo os commits substituídos: o SHA anterior está no registo da última publicação boa
+(«publicado RAMO SHA»).
+
+**Voltar ao formato anterior.** `ESTADO_FORMATO=duplo` ou `inteiro`: a publicação seguinte refaz o ficheiro inteiro a partir das partes.
+`inteiro` só é possível enquanto ele tiver menos de 95 MiB, e `duplo` enquanto tiver menos de 80 ([ADR 0009](adr/0009-estados-em-partes.md)).
 
 ---
 
@@ -157,5 +168,10 @@ de jogos feita de propósito altera a regra em `scripts/check_data_publication.p
 **Recuperar.** Correr o `pinnacle-drops` à mão: volta a tentar todas as entregas das últimas 160 h. Se o artefacto tiver
 sido apagado, a recolha volta a arrancar sozinha ao fim de 24 h e pede outra vez esses dias.
 
-**«Código verificado» a vermelho.** Um dos três ficheiros mudou sem o hash. Se não foi uma PR tua, tratar como
+**«A conta da OddsPapi não foi lida e nada foi recolhido».** A OddsPapi não respondeu à consulta da conta ou recusou a chave,
+e não houve nenhum dia, jogo ou resultado para entregar. Ver no registo a linha «conta OddsPapi»: com 401 ou 403,
+trocar a chave no ambiente `oddspapi`; com outro erro, a recolha seguinte tenta outra vez. Se só a consulta falhar e houver dias
+recolhidos, a execução fica verde com um aviso e a entrega segue. Quota gasta com a conta lida é normal e fica verde.
+
+**«Código verificado» a vermelho.** Um dos quatro ficheiros mudou sem o hash. Se não foi uma PR tua, tratar como
 alteração não autorizada: ver o último commit desse ficheiro antes de atualizar o hash.
