@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050a16">
+<meta name="description" content="Visão do Olimpo: o que o goal-roi está a fazer agora, num grafo animado com jogos, robôs, fontes e decisões.">
+<title>Visão do Olimpo</title>
+<link rel="stylesheet" href="olimpo.css">
+</head>
+<body>
+<canvas id="tela" tabindex="0" role="img" aria-label="Grafo animado: jogos, robôs, fontes e decisões do goal-roi. A lista ao lado diz o mesmo em texto."></canvas>
+
+<header class="topo">
+  <a class="volta" id="volta" href="index.html">‹ Início</a>
+  <h1>Visão do Olimpo</h1>
+  <p id="estado">A ler os dados…</p>
+</header>
+
+<div class="cmd">
+  <div class="par" role="group" aria-label="Vista">
+    <button type="button" id="v3d" aria-pressed="true">3D</button><button type="button" id="vplano" aria-pressed="false">Plano</button>
+  </div>
+  <button type="button" id="centrar">Centrar</button>
+  <button type="button" id="ler" aria-expanded="false">Como ler</button>
+</div>
+
+<aside class="painel" id="painel" aria-label="O que está a acontecer">
+  <button type="button" class="pega" id="pega" aria-expanded="false"><span id="agora">A acontecer</span></button>
+  <div class="procura">
+    <label class="so" for="procura">Procurar um jogo, país ou robô</label>
+    <input id="procura" type="search" placeholder="Procurar jogo ou país" autocomplete="off" spellcheck="false">
+    <ul id="achados" hidden></ul>
+  </div>
+  <div class="corpo" id="corpo">
+    <section id="lista-area">
+      <h2 id="lista-t">A acontecer</h2>
+      <p class="mudo" id="lista-s"></p>
+      <ol id="lista"></ol>
+    </section>
+    <section id="ficha" hidden></section>
+    <section id="legenda" hidden></section>
+    <div class="fontes" data-fontes="pinnapi" data-campos="resultados"></div>
+  </div>
+</aside>
+
+<footer class="pe">
+  <div class="filtros" id="filtros" role="group" aria-label="O que mostrar"></div>
+  <div class="linha">
+    <div class="tempo">
+      <button type="button" id="rever"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="rever-i" d="M4 2.5v11l9-5.5z"/></svg><span id="rever-t">Rever 24 h</span></button>
+      <button type="button" id="direto" aria-pressed="true">Em direto</button>
+    </div>
+    <canvas id="fita" tabindex="0" role="slider" aria-label="Linha do tempo: arrasta para ver outra hora" aria-valuemin="-24" aria-valuemax="12" aria-valuenow="0"></canvas>
+  </div>
+</footer>
+<noscript><p class="aviso">Esta página precisa de JavaScript para desenhar o grafo.</p></noscript>
+
+<script src="fontes.js"></script>
+<script src="olimpo-core.js"></script>
+<script src="olimpo.js"></script>
+</body>
+</html>

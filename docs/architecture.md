@@ -74,6 +74,24 @@ As odds só são gravadas quando mudam. Por isso há duas horas em cada linha de
 ou deixou de ser recolhida, e não serve de fecho para a CLV. No estado, cada jogo tem `last_seen` e, se houver, `gone`
 (seleções de `mk` já retiradas e a última hora em que foram vistas). Só existe em jogos fechados depois de 22/12/2026.
 
+### Visão do Olimpo (`docs/olimpo.html`)
+
+Grafo animado do que o projeto está a fazer. É só uma leitura: não pede odds, não escreve e não tem chaves.
+
+| O que mostra | De onde vem | Atraso |
+|---|---|---|
+| jogos, quedas, decisões, alertas, resultados | `pinnapi.json` (`pinnapi-dados`) | até 20 min |
+| séries de cada mercado e sinais do Lab | `cross_market.json` (`cross-market-painel-dados`) | até 30 min |
+| robôs a trabalhar, falhas e PR | API pública do GitHub, sem chave | cerca de 2,5 min |
+
+- `docs/olimpo-core.js` faz as contas (jogos, acontecimentos com hora, estado dos robôs) e corre também em node. `docs/olimpo.js` desenha
+  em canvas, sem bibliotecas. Cada luz que se move é um acontecimento de um destes ficheiros.
+- Um robô, uma fonte ou um cérebro novo entra na lista `MAQUINA` de `olimpo-core.js`, com as ligações em `CIRCUITO` e uma frase em `FAZ`
+  (`olimpo.js`). Os testes falham se a lista tiver um workflow que já não existe.
+- O GitHub aceita 60 pedidos por hora por ligação sem chave, e a página faz cerca de 28. Se o limite for atingido, a página avisa e o
+  resto continua.
+- A letra é a Jura (SIL OFL 1.1, `docs/jura-OFL.txt`), só com os caracteres latinos.
+
 ### Backtest Pinnacle (`docs/pinnacle.html`)
 
 O separador **Backtest** usa o motor independente `docs/backtest-core.js`. Normaliza os feeds publicados nas branches
