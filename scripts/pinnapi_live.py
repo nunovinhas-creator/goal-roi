@@ -25,6 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pinnacle_drops as pd  # noqa: E402
+import fontes  # noqa: E402
 import drops_thinker as th  # noqa: E402
 import drops_brain as br  # noqa: E402
 import markets as mkt  # noqa: E402
@@ -449,7 +450,7 @@ def public(state, now):
     ok = {k: g for k, g in games.items() if g.get('status') == 'ok'}
     settled = [g for g in ok.values() if g.get('goals') is not None]
     return {
-        'generated_at_utc': pd.iso(now), 'rules_version': pd.RULES_VERSION,
+        'generated_at_utc': pd.iso(now), 'rules_version': pd.RULES_VERSION, 'fonte': fontes.meta('pinnapi'),
         'quota': {'day': state['quota'].get('day'), 'used': state['quota'].get('used', 0), 'cap': DAILY_CAP},
         'counts': {'tracking': len(state['events']), 'closed': len(ok), 'settled': len(settled),
                    'full_coverage': sum(1 for g in ok.values() if g.get('coverage_h', 0) >= MIN_COVERAGE_H['drop']),
@@ -653,6 +654,7 @@ def main():
         state.setdefault('closes_archive_since', pd.iso(now))
         print('fechos arquivados: %d novos' % n_new)
     state['errors'] = state['errors'][-50:]
+    state['fonte'] = fontes.meta('pinnapi')
     save = lambda: Path(a.state).write_text(json.dumps(state, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     save()                                                     # escolhas gravadas antes de qualquer envio
     tg_token, tg_chat = os.environ.get('TG_BOT_TOKEN', '').strip(), os.environ.get('TG_CHAT_ID', '').strip()

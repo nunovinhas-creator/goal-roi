@@ -523,6 +523,7 @@ def _team_totals(games):
 
 
 def public(state, now):
+    import fontes              # import tardio: a recolha com a chave não carrega este módulo
     games = state['games']
     analysed = {k: g for k, g in games.items() if g.get('status') == 'ok'}
     settled = [g for g in analysed.values() if g.get('goals') is not None]
@@ -531,6 +532,7 @@ def public(state, now):
     show = [g for g in recent if any(r != 'B0' for r in g.get('rules') or {})][:150]
     return {
         'generated_at_utc': iso(now), 'rules_version': RULES_VERSION, 'window_h': WINDOW_H,
+        'fonte': fontes.meta('oddspapi', [('x1', '1xbet')]),
         'quota': {'month': state['usage'].get('month'), 'used': state['usage'].get('used', 0),
                   'limit': state['usage'].get('limit'), 'account': safe_account(state.get('account')),
                   'day_allow': state['usage'].get('day_allow')},
@@ -1000,6 +1002,8 @@ def main():
         state.setdefault('errors', []).append({'at': iso(now), 'error': ('liquidação: %s' % e)[:200]})
         print('erro na liquidação: %s' % str(e)[:200])
     state['errors'] = state.get('errors', [])[-50:]
+    import fontes
+    state['fonte'] = fontes.meta('oddspapi', [('x1', '1xbet')])
     Path(a.state).write_text(json.dumps(state, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     Path(a.out).write_text(json.dumps(public(state, now), ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(public(state, now)['counts']))
