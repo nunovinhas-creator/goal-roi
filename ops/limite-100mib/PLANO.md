@@ -11,6 +11,8 @@ Plano aprovado em 22/12/2026, sobre `preparacao/fontes` (#252). A fase A está f
   continuam a ler e a escrever o ficheiro inteiro na máquina da execução; só mudam a leitura do ramo e a publicação.
 - **Passagem em duas fases, com uma variável.** Voltar atrás é mudar a variável, enquanto o ficheiro inteiro couber no GitHub.
 - **Datas:** fase A até 28/12, fase B a 30 ou 31/12 e o mais tardar a 3/01.
+- **Actualização de 22/12 à noite:** a passagem é automática. Um ficheiro acima de 80 MiB vai só em partes, sem mudar a variável
+  (ADR 0009). A fase B descrita abaixo só é precisa para antecipar.
 
 Se nada for feito, o GitHub recusa a publicação, o ramo fica como está e as execuções ficam vermelhas. Não se apagam dados
 publicados, mas as entregas da recolha só duram 7 dias. Travão de emergência: desactivar `oddspapi-recolha`, que pára o
