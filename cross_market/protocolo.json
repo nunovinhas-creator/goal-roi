@@ -1,0 +1,196 @@
+{
+ "versao": 1,
+ "congelado_em": "2026-12-23T08:27:08Z",
+ "treino": [
+  "2026-12-08",
+  "2026-12-14"
+ ],
+ "validacao": [
+  "2026-12-15",
+  "2026-12-21"
+ ],
+ "teste_final_desde": "2026-12-24T00:00:00Z",
+ "variantes_treino": 54,
+ "mediana_desvio": 0.0667,
+ "janela_min": 120,
+ "escolha": "No treino, com previsão sempre em dias seguintes aos do ajuste: por estratégia, a hora (240, 120 ou 60 min) e o percentil (70, 80 ou 90) com melhor CLV líquido e pelo menos 50 sinais.",
+ "classificacao": {
+  "REJEITADA": "CLV líquido médio de zero ou menos na validação.",
+  "PROMISSORA": "CLV líquido acima de zero no treino e na validação, mas o intervalo da validação ainda inclui zero.",
+  "SHADOW TEST": "CLV líquido acima de zero no treino e na validação, com o limite inferior do intervalo a 95 % (corrigido para seis testes) acima de zero.",
+  "VALIDADA": "Só depois do teste final: limite inferior do CLV líquido e do ROI acima de zero."
+ },
+ "teste_final": {
+  "uma_leitura": "Uma só leitura, quando todas as estratégias tiverem 300 sinais medidos, ou a 28/02/2027.",
+  "medida": "CLV líquido; ROI só como informação",
+  "max_por_jogo": "um sinal por estratégia",
+  "fora": "escalões jovens só ficam fora do ROI"
+ },
+ "estrategias": {
+  "E": {
+   "nome": "Cross-Market Echo",
+   "variaveis": [
+    "x_golos",
+    "x_res"
+   ],
+   "pesos": [
+    0.006804,
+    -0.061092
+   ],
+   "cortes": [
+    5.0343,
+    5.881
+   ],
+   "so_alta": false,
+   "minutos_antes": 60,
+   "percentil": 90,
+   "limiar": 0.082377,
+   "treino": {
+    "n": 101,
+    "clv": -4.18,
+    "mov": 0.27,
+    "roi": -6.5,
+    "n_resultado": 76
+   }
+  },
+  "G": {
+   "nome": "Goal Expectancy Dislocation",
+   "variaveis": [
+    "dev",
+    "d_dev"
+   ],
+   "pesos": [
+    0.04043,
+    0.166521
+   ],
+   "cortes": [
+    5.3594,
+    3.9433
+   ],
+   "so_alta": false,
+   "minutos_antes": 240,
+   "percentil": 80,
+   "limiar": 0.072412,
+   "treino": {
+    "n": 210,
+    "clv": -5.24,
+    "mov": 0.12,
+    "roi": -8.5,
+    "n_resultado": 152
+   }
+  },
+  "F": {
+   "nome": "Market Freshness",
+   "variaveis": [
+    "m_tot"
+   ],
+   "pesos": [
+    -0.135496
+   ],
+   "cortes": [
+    11.7471
+   ],
+   "so_alta": true,
+   "minutos_antes": 120,
+   "percentil": 70,
+   "limiar": 0.274141,
+   "treino": {
+    "n": 60,
+    "clv": -5.13,
+    "mov": 0.88,
+    "roi": -0.0,
+    "n_resultado": 42
+   }
+  },
+  "E+F": {
+   "nome": "Echo + Freshness",
+   "variaveis": [
+    "x_golos",
+    "x_res"
+   ],
+   "pesos": [
+    -0.022843,
+    -0.173971
+   ],
+   "cortes": [
+    9.3493,
+    5.7525
+   ],
+   "so_alta": true,
+   "minutos_antes": 120,
+   "percentil": 70,
+   "limiar": 0.211935,
+   "treino": {
+    "n": 59,
+    "clv": -4.85,
+    "mov": 0.24,
+    "roi": -9.9,
+    "n_resultado": 45
+   }
+  },
+  "G+E": {
+   "nome": "Goal Expectancy + Echo",
+   "variaveis": [
+    "dev",
+    "d_dev",
+    "x_golos",
+    "x_res"
+   ],
+   "pesos": [
+    0.02096,
+    0.123083,
+    0.013417,
+    -0.058604
+   ],
+   "cortes": [
+    6.4285,
+    4.2155,
+    5.0343,
+    5.881
+   ],
+   "so_alta": false,
+   "minutos_antes": 60,
+   "percentil": 90,
+   "limiar": 0.127996,
+   "treino": {
+    "n": 101,
+    "clv": -5.03,
+    "mov": 0.17,
+    "roi": 2.2,
+    "n_resultado": 68
+   }
+  },
+  "E+G+F": {
+   "nome": "Os três indicadores",
+   "variaveis": [
+    "dev",
+    "d_dev",
+    "x_golos",
+    "x_res"
+   ],
+   "pesos": [
+    0.189389,
+    0.046372,
+    0.008074,
+    -0.034447
+   ],
+   "cortes": [
+    7.2787,
+    6.382,
+    8.7106,
+    13.2098
+   ],
+   "so_alta": true,
+   "minutos_antes": 60,
+   "percentil": 70,
+   "limiar": 0.237547,
+   "treino": {
+    "n": 60,
+    "clv": -4.92,
+    "mov": 0.14,
+    "roi": -5.3,
+    "n_resultado": 39
+   }
+  }
+ }
+}
