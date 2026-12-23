@@ -13,4 +13,5 @@ Uma decisão nova que mude uma destas leva um ADR novo que a substitui (o antigo
 | [0006](0006-rfc3161-receipts.md) | Recibos RFC 3161: a hora vem só da parte assinada | em vigor (15/12/2026) |
 | [0007](0007-brain-memory.md) | Memória do cérebro por impressão digital do conteúdo | em vigor (15–16/12/2026) |
 | [0008](0008-report-contract.md) | Contrato versionado do `report.json` | em vigor (15/12/2026) |
-| [0009](0009-estados-em-partes.md) | Estados e arquivo de fechos em partes por dia, por causa do limite de 100 MiB | em vigor quando a PR for integrada |
+| [0009](0009-estados-em-partes.md) | Estados e arquivo de fechos em partes por dia, por causa do limite de 100 MiB | em vigor (23/12/2026) |
+| [0010](0010-cross-market-lab.md) | Cross-Market Lab separado das recolhas e com regras congeladas | em vigor (23/12/2026) |

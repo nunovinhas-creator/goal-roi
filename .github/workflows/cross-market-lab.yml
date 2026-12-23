@@ -1,0 +1,64 @@
+name: Cross-Market Lab — painel e teste final (só leitura das odds)
+# Lê o estado que a recolha ao vivo (pinnapi) já publicou no ramo `pinnapi-dados` e escreve o painel do Lab no ramo
+# `cross-market-painel-dados`. Não pede odds, não usa chaves nem segredos, não envia mensagens e não aposta.
+# Independente dos workflows de recolha: se este falhar, nada mais pára (docs/adr/0010-cross-market-lab.md).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */3 * * *'   # reserva: o agendamento do GitHub falha muito neste repositório; a cadeia abaixo é o motor
+permissions:
+  contents: write
+  actions: write      # só para a cadeia: no fim, cada execução pede a seguinte
+concurrency:
+  group: cross-market-lab
+  cancel-in-progress: false
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: true
+      - name: Ler o estado da recolha e o do Lab
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/lab"
+          : > "$RUNNER_TEMP/lab/lease"
+          if git ls-remote --exit-code origin refs/heads/cross-market-painel-dados > /dev/null; then
+            git fetch -q --depth 1 origin cross-market-painel-dados
+            git rev-parse FETCH_HEAD > "$RUNNER_TEMP/lab/lease"
+            # sem o próprio estado, pára aqui: recomeçar do zero apagava os sinais já registados
+            git show FETCH_HEAD:cross_market_registo.json > "$RUNNER_TEMP/lab/cross_market_registo.json"
+          fi
+          git fetch -q --depth 1 origin pinnapi-dados
+          python3 -I scripts/estado_partes.py ler FETCH_HEAD pinnapi_estado.json "$RUNNER_TEMP/lab/actual.json"
+          # só depois de uma pausa longa: versões intermédias que a recolha já tinha publicado
+          gh api "repos/$GITHUB_REPOSITORY/activity?ref=refs/heads/pinnapi-dados&per_page=100" > "$RUNNER_TEMP/lab/actividade.json" || true
+          n=0
+          for sha in $(python3 -I cross_market/versoes.py "$RUNNER_TEMP/lab/cross_market_registo.json" "$RUNNER_TEMP/lab/actividade.json"); do
+            n=$((n + 1))
+            if git fetch -q --depth 1 origin "$sha"; then
+              python3 -I scripts/estado_partes.py ler FETCH_HEAD pinnapi_estado.json "$RUNNER_TEMP/lab/antigo-$(printf %02d "$n").json" || true
+            fi
+          done
+          echo "versões antigas lidas: $n"
+      - name: Actualizar o painel e o teste final
+        run: |
+          python3 -u cross_market/acompanhar.py --lab "$RUNNER_TEMP/lab/cross_market_registo.json" --painel "$RUNNER_TEMP/lab/cross_market.json" \
+            "$RUNNER_TEMP/lab/actual.json" $(ls "$RUNNER_TEMP"/lab/antigo-*.json 2>/dev/null)
+      - name: Publicar no ramo cross-market-painel-dados
+        env:
+          PUBLISH_NAME: goal-roi-cross-market
+          PUBLISH_EMAIL: goal-roi-cross-market@users.noreply.github.com
+        run: |
+          scripts/publish_data_branch.sh cross-market-painel-dados "$RUNNER_TEMP/lab/lease" "cross-market: $(date -u +%FT%TZ)" \
+            "$RUNNER_TEMP/lab/cross_market.json" "$RUNNER_TEMP/lab/cross_market_registo.json"
+      - name: Pedir a próxima execução
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 1700   # ~30 min entre execuções; a recolha publica de 20 em 20 min
+          gh workflow run cross-market-lab.yml --ref main --repo "$GITHUB_REPOSITORY"

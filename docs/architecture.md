@@ -15,6 +15,7 @@ As decisões de fundo estão em [`docs/adr/`](adr/README.md); as variáveis de a
 | `pinnapi-live.yml` | de 20 em 20 min (`:09, :29, :49`) | Odds Pinnacle pré-jogo; cérebro dos drops e Over provável; avisos Telegram em duas fases ([ADR 0004](adr/0004-pinnapi-two-phase-telegram.md)) | `pinnapi-dados` |
 | `oddspapi-recolha.yml` | 06:17 e 14:17 UTC | Pede o histórico à OddsPapi. Único com a chave; não pode escrever ([ADR 0005](adr/0005-oddspapi-recolha-separada.md)) | — (artefacto de 7 dias) |
 | `pinnacle-drops.yml` | de hora a hora e quando termina uma recolha do agendamento | Junta a recolha, liquida e publica. Sem a chave OddsPapi | `pinnacle-dados` |
+| `cross-market-lab.yml` | de 30 em 30 min (cadeia própria) | Painel e teste final do Cross-Market Lab, a partir do que o `pinnapi-live` publicou. Sem segredos nem pedidos de odds ([ADR 0010](adr/0010-cross-market-lab.md)) | `cross-market-painel-dados` |
 | `carteiras.yml` | de hora a hora (`:23`) | Estudo das carteiras Polymarket | `carteiras-dados` |
 | `tests.yml` | cada push e PR | `ruff`, `pip-audit`, testes | — |
 | outros (`fase1-auditoria`, `initialize-workers-ai-budget`, `pinnapi-probe`, `polymarket-rehearsal`) | à mão | auditorias e preparação | — |
