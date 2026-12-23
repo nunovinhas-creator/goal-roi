@@ -1,7 +1,9 @@
-/* Visão do Olimpo: desenho e interacção. As contas estão em olimpo-core.js.
-   Regra da página: nada se mexe sem motivo. Cada cometa é um acontecimento com hora; a luz que sobe a montanha é uma
-   fotografia nova das odds; o anel dos robôs é o tempo até ao próximo ciclo; os jogos aproximam-se do centro à medida
-   que falta menos para começarem. Só lê ficheiros públicos: não escreve, não pede odds e não envia nada. */
+/* Visão do Olimpo: desenho e interacção. As contas estão em olimpo-core.js e a cena em WebGL2 em olimpo-cena.js; sem
+   WebGL2 desenha-se tudo aqui, em 2D.
+   Cada cometa, onda ou legenda é um acontecimento com hora; a luz que varre a montanha de baixo a cima é uma fotografia
+   nova das odds; o anel dos robôs é o tempo até ao próximo ciclo; os jogos aproximam-se do centro à medida que falta
+   menos para começarem. O céu, a poeira e a câmara são cenário, e a página diz isso.
+   Só lê ficheiros públicos: não escreve, não pede odds e não envia nada. */
 (function () {
   'use strict';
   const O = window.Olimpo,
@@ -14,34 +16,74 @@
       lab: RAW + 'cross-market-painel-dados/cross_market.json',
       gh: 'https://api.github.com/repos/nunovinhas-creator/goal-roi/',
       base: '',
-      demo: null
+      demo: null,
+      nivel: null // detalhe fixo (0 a 4), para testes; sem ele, adapta-se ao aparelho
     },
     window.OLIMPO || {}
   );
   const $ = id => document.getElementById(id),
     tela = $('tela'),
-    g = tela.getContext('2d', {alpha: false}),
+    g = tela.getContext('2d'),
     fita = $('fita'),
     q = fita.getContext('2d');
   const calmo = window.matchMedia('(prefers-reduced-motion: reduce)'),
     TAU = Math.PI * 2;
   const COR = {
-    golos: [255, 154, 79],
-    resultado: [84, 196, 255],
-    decisao: [183, 157, 255],
-    alerta: [255, 217, 138],
-    jogo: [88, 224, 162],
-    robo: [213, 226, 238],
-    erro: [255, 107, 107],
+    golos: [255, 132, 56],
+    resultado: [54, 182, 255],
+    decisao: [186, 116, 255],
+    alerta: [255, 214, 90],
+    jogo: [64, 240, 160],
+    robo: [196, 224, 255],
+    erro: [255, 84, 96],
     marmore: [237, 240, 234],
-    egeu: [112, 168, 214],
-    ouro: [255, 217, 138]
+    egeu: [60, 210, 255],
+    ouro: [255, 214, 120]
   };
+  // Cada máquina tem a sua cor; as ligações e as decisões levam-na com elas
+  const COR_MAQ = {
+    olimpo: [255, 230, 176],
+    pensador: [178, 120, 255],
+    cerebro: [255, 92, 172],
+    lab: [64, 220, 255],
+    overs: [255, 205, 84],
+    quedas: [255, 128, 80],
+    recolha: [40, 200, 255],
+    liquidacao: [40, 240, 176],
+    historico: [104, 132, 255],
+    testes: [255, 214, 90],
+    site: [255, 112, 184],
+    pinnacle: [255, 120, 56],
+    bsd: [64, 226, 160],
+    sportscore: [46, 214, 200],
+    espn: [128, 232, 120],
+    highlightly: [204, 236, 92],
+    oddspapi: [84, 146, 255],
+    telegram: [64, 190, 255],
+    codigo: [208, 172, 255]
+  };
+  // As cores do mundo: a direção de cada país, de oeste para leste, dá a cor aos seus jogos
+  const MUNDO = [
+    [255, 92, 64],
+    [255, 61, 139],
+    [186, 84, 255],
+    [92, 120, 255],
+    [38, 196, 255],
+    [31, 240, 176],
+    [255, 198, 88],
+    [255, 142, 54]
+  ];
   const css = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')',
     corEv = e => (e.erro ? COR.erro : COR[e.g]);
   const prende = (x, a, b) => (x < a ? a : x > b ? b : x),
     mistura = (a, b, k) => a + (b - a) * k,
     suave = k => k * k * (3 - 2 * k);
+  const entre = (a, b, k) => [0, 1, 2].map(i => Math.round(mistura(a[i], b[i], k)));
+  function corMundo(a) {
+    const t = ((((a + 2.2) / TAU) % 1) + 1) % 1,
+      i = Math.floor(t * 8) % 8;
+    return entre(MUNDO[i], MUNDO[(i + 1) % 8], suave(t * 8 - Math.floor(t * 8)));
+  }
   const semAcento = s =>
     String(s)
       .normalize('NFD')
@@ -89,11 +131,15 @@
     ondas: [],
     frases: [],
     bandas: [],
+    choques: [], // ondas de choque no disco
+    chamada: null, // legenda de cinema junto a um jogo
+    filme: !calmo.matches, // câmara automática
     grupos: {},
     W: 0,
     H: 0,
     dpr: 1,
     qual: 1,
+    nivel: CFG.nivel || 0, // 0 é o detalhe todo; sobe quando o aparelho não acompanha
     pronto: false,
     demoT0: 0,
     abriu: performance.now(),
@@ -102,7 +148,9 @@
     ultRato: 0,
     ultFicha: 0,
     toqueFicha: 0,
+    ultToque: 0,
     entrada: 0,
+    arranque: 0,
     aberta: false, // painel do telemóvel aberto
     novidade: false, // a mostrar o que acabou de chegar
     marca: 0,
@@ -131,6 +179,20 @@
     0.1 * Math.sin(5 * a - y * 0.021 + 2.1) +
     0.055 * Math.sin(9 * a + y * 0.035) +
     0.03 * Math.sin(14 * a - y * 0.05 + 1);
+  // A cor da encosta, do sopé ao cume (a mesma escala em olimpo-cena.js)
+  const ENCOSTA = [
+    [0, [26, 72, 255]],
+    [0.22, [10, 210, 255]],
+    [0.46, [133, 76, 255]],
+    [0.68, [255, 56, 158]],
+    [0.86, [255, 133, 46]],
+    [1, [255, 230, 158]]
+  ];
+  function corAltura(h) {
+    let i = 0;
+    while (i < ENCOSTA.length - 2 && h > ENCOSTA[i + 1][0]) i++;
+    return entre(ENCOSTA[i][1], ENCOSTA[i + 1][1], suave(prende((h - ENCOSTA[i][0]) / (ENCOSTA[i + 1][0] - ENCOSTA[i][0]), 0, 1)));
+  }
   const CURVAS = [],
     PTS = 64;
   for (let i = 0; i < 18; i++) {
@@ -143,7 +205,7 @@
       p[n * 2] = Math.cos(a) * r;
       p[n * 2 + 1] = Math.sin(a) * r;
     }
-    CURVAS.push({y: y, p: p, cor: [Math.round(mistura(78, 255, k * k)), Math.round(mistura(140, 222, k * k)), Math.round(mistura(190, 160, k * k))]});
+    CURVAS.push({y: y, p: p, cor: corAltura(k)});
   }
   const ESTRELAS = [];
   for (let i = 0; i < 260; i++) {
@@ -153,6 +215,20 @@
     ESTRELAS.push([Math.cos(a) * r, u, Math.sin(a) * r, 0.5 + sorte('g', i) * 1.1, 0.18 + sorte('h', i) * 0.5]);
   }
   const raio = h => 236 + 296 * O.distancia(h);
+
+  // ---------------------------------------------------------------- cena em WebGL2, se o aparelho a tiver
+  const C = window.OlimpoCena;
+  let cena = null;
+  try {
+    cena =
+      C && CFG.gl !== false
+        ? C.cria($('cena'), {alt: ALT, raio: (y, a) => serra(y) * rugas(y, a), pal: new Float32Array(MUNDO.flat().map(x => x / 255))})
+        : null;
+  } catch {
+    cena = null;
+  }
+  const emGL = () => !!cena && !cena.perdida();
+  document.documentElement.dataset.cena = cena ? 'webgl' : '2d';
 
   // ---------------------------------------------------------------- nós
   function no(o) {
@@ -173,6 +249,9 @@
         cor: null,
         foc: 1,
         rot: 0,
+        tapa: 0, // 1 quando a montanha o esconde
+        tom: COR.marmore,
+        fase: sorte(o.id, 11),
         sx: 0,
         sy: 0,
         s: 1,
@@ -187,7 +266,7 @@
   }
   const ANEL = {cerebro: {y: 184, f: 40}, robo: {y: 110, f: 34}, fonte: {y: 40, f: 34}};
   O.MAQUINA.forEach(m => {
-    const n = no({id: m.id, tipo: m.tipo, nome: m.nome, def: m, vida: 1}),
+    const n = no({id: m.id, tipo: m.tipo, nome: m.nome, def: m, vida: 1, tom: COR_MAQ[m.id]}),
       a = ANEL[m.tipo];
     if (!a) {
       n.ay = ALT + 8;
@@ -275,6 +354,7 @@
       const larg = (n.peso / (soma || 1)) * TAU;
       n.ang = -2.2 + (c / (soma || 1)) * TAU + larg / 2;
       c += n.peso;
+      n.tom = corMundo(n.ang);
       const r = (n.p && n.p.nr ? n.p.r / n.p.nr : 470) + (n.p && n.p.n === 1 ? 26 : 0);
       n.ax = Math.cos(n.ang) * r;
       n.az = Math.sin(n.ang) * r;
@@ -311,6 +391,7 @@
         o.ay = y;
         o.az = z;
         o.hub = n;
+        o.tom = n.tom;
         if (o.novo) {
           o.x = x * (o.h > 20 ? 1.3 : 1);
           o.y = y;
@@ -483,8 +564,9 @@
   // Quem mexe na câmara manda: pára o voo, a entrada e a rotação lenta
   function pega() {
     cam.voo = null;
-    cam.parado = performance.now() + 7000;
+    cam.parado = performance.now() + (S.filme ? 9000 : 7000);
     S.entrada = -1e9;
+    S.ultToque = performance.now();
   }
   function voa(o, dist, pitch) {
     S.entrada = -1e9;
@@ -503,6 +585,92 @@
     voa({x: 0, y: 66, z: 0}, distBase(), 0.37);
   }
 
+  // ---------------------------------------------------------------- câmara de cinema
+  // Planos em sequência; no plano «jogo» a câmara voa até ao próximo acontecimento forte e chega mesmo a tempo
+  const PLANOS = {
+    geral: {dur: 8500, dist: 1, pitch: 0.36, giro: 0.06, y: 66},
+    rasante: {dur: 7500, dist: 0.62, pitch: 0.13, giro: 0.13, y: 84},
+    zenite: {dur: 7000, dist: 0.86, pitch: 1.12, giro: -0.16, y: 10},
+    cume: {dur: 8000, dist: 0.44, pitch: 0.17, giro: -0.15, y: 208},
+    jogo: {dur: 7400, dist: 0.4, pitch: 0.3, giro: 0.05, y: 0}
+  };
+  const GUIAO = ['geral', 'jogo', 'jogo', 'cume', 'jogo', 'rasante', 'jogo', 'zenite', 'jogo', 'cume'],
+    cine = {i: -1, nome: '', fim: 0, alvo: null, ev: null, tiro: 0, rumo: 0, giro: 0.05, ultimo: '', v: {}};
+  // Mola criticamente amortecida: arranca e pára sem solavancos
+  function amortece(k, alvo, tempo, dt) {
+    const w = 2 / tempo,
+      x = w * dt,
+      e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x),
+      d = cam[k] - alvo,
+      m = ((cine.v[k] || 0) + w * d) * dt;
+    cine.v[k] = ((cine.v[k] || 0) - w * m) * e;
+    cam[k] = alvo + (d + m) * e;
+  }
+  function destaque() {
+    const serve = e => {
+      const n = e.jogo && !e.inicio && S.grupos[e.g] && e.jogo !== cine.ultimo ? noDe(e) : null;
+      return n && n.alvo && n.vida > 0.5 && n.f !== 'à espera de resultado' && n.f !== 'com resultado';
+    };
+    let m = -1;
+    for (let i = S.iFila; i < Math.min(S.fila.length, S.iFila + 34); i++) if (serve(S.fila[i]) && (m < 0 || S.fila[i].forca > S.fila[m].forca)) m = i;
+    return m < 0 ? null : S.fila.splice(m, 1)[0];
+  }
+  function corta(tm) {
+    let nome = '',
+      ev = null;
+    for (let k = 0; k < GUIAO.length && !nome; k++) {
+      cine.i = (cine.i + 1) % GUIAO.length;
+      if (GUIAO[cine.i] !== 'jogo') nome = GUIAO[cine.i];
+      else if (S.modo === 'direto' && (ev = destaque())) nome = 'jogo';
+    }
+    cine.nome = nome;
+    cine.fim = tm + PLANOS[nome].dur;
+    cine.ev = ev;
+    if (!ev) return;
+    const n = (cine.alvo = noDe(ev)),
+      a = Math.PI / 2 - Math.atan2(n.z, n.x) + (sorte(ev.jogo, cine.i) > 0.5 ? 0.5 : -0.5);
+    cine.ultimo = ev.jogo;
+    cine.tiro = tm + 2100;
+    cine.rumo = a + Math.round((cam.yaw - a) / TAU) * TAU; // pelo caminho mais curto, com o jogo à frente da montanha
+  }
+  function realiza(tm, ms_) {
+    const dt = Math.min(0.05, ms_ / 1000);
+    if (tm > cine.fim || (cine.nome === 'jogo' && !cine.alvo.alvo)) corta(tm);
+    const P = PLANOS[cine.nome],
+      n = cine.nome === 'jogo' ? cine.alvo : null,
+      base = distBase();
+    amortece('x', n ? n.x * 0.93 : 0, 1.2, dt);
+    amortece('y', n ? n.y + 24 : P.y, 1.2, dt);
+    amortece('z', n ? n.z * 0.93 : 0, 1.2, dt);
+    amortece('dist', Math.max(360, base * P.dist), 1.3, dt);
+    amortece('pitch', P.pitch + 0.045 * Math.sin(tm / 2700), 1.4, dt);
+    if (n) {
+      cine.rumo += P.giro * dt;
+      amortece('yaw', cine.rumo, 1.6, dt);
+      cine.giro = cine.v.yaw || 0;
+    } else {
+      cine.giro += (P.giro - cine.giro) * (1 - Math.exp(-dt / 0.9));
+      cam.yaw += cine.giro * dt;
+      cine.v.yaw = cine.giro;
+    }
+    if (cine.ev && tm > cine.tiro) {
+      const e = cine.ev;
+      cine.ev = null;
+      acontece(e);
+      chama(cine.alvo, e);
+      S.marca = e.t;
+    }
+  }
+  function descansa() {
+    cine.nome = '';
+    cine.fim = 0;
+    cine.v = {};
+    if (cine.ev) {
+      S.fila.splice(S.iFila, 0, cine.ev); // o acontecimento que ia ter câmara volta à fila
+      cine.ev = null;
+    }
+  }
+
   // ---------------------------------------------------------------- acontecimentos em cena
   const noDe = e => (e.jogo ? S.por.get('j:' + e.jogo) : null);
   function cometa(a, b, cor, forca, o) {
@@ -517,6 +685,7 @@
   }
   function onda(n, cor, forca, txt) {
     if (!n) return;
+    if (S.chamada && S.chamada.n === n) txt = ''; // a legenda já o diz
     n.calor = Math.min(1.4, n.calor + 0.5 + forca * 0.6);
     n.cor = cor;
     if (!calmo.matches && S.ondas.length < 90) S.ondas.push({n: n, cor: cor, t0: performance.now(), f: forca});
@@ -525,19 +694,55 @@
   function banda(cor) {
     if (!calmo.matches) S.bandas.push({t0: performance.now(), cor: cor});
   }
+  // Onda de choque no disco do mundo, a partir de um jogo ou da montanha
+  function choque(n, cor, forca) {
+    if (calmo.matches) return;
+    S.choques.push({x: n ? n.x : 0, z: n ? n.z : 0, t0: performance.now(), cor: cor, f: forca});
+    if (S.choques.length > 8) S.choques.shift();
+  }
+  // A cor de um acontecimento em cena: as decisões levam a de quem decidiu
+  const corDe = e => (e.g === 'decisao' && COR_MAQ[e.de] ? COR_MAQ[e.de] : corEv(e));
+  function naCena(n) {
+    const p = palco();
+    return n.sx > 30 && n.sx < p.w - 30 && n.sy > 110 && n.sy < S.H - 150 && n.tapa < 0.4;
+  }
+  // Legenda de cinema: o jogo, o que mexeu e os números
+  function chama(n, e) {
+    const j = e.jogo && S.J.get(e.jogo);
+    if (!n || !j) return;
+    const p = e.txt.indexOf(': '),
+      quem = e.de && e.de !== 'pinnacle' && S.por.get(e.de);
+    S.chamada = {
+      n: n,
+      t0: performance.now(),
+      dur: 5200,
+      cor: corDe(e),
+      tit: nomeJogo(j),
+      sub: e.final ? 'Resultado final' : p > 0 ? e.txt.slice(0, p) : quem ? quem.nome : O.horaDe(e.t),
+      num: e.final
+        ? e.curto
+        : p > 0
+          ? e.txt
+              .slice(p + 2)
+              .replace('odd de ', '')
+              .replace(' para ', ' → ')
+          : e.txt
+    };
+  }
   function acontece(e) {
     if (!S.grupos[e.g]) return;
-    const cor = corEv(e),
+    const cor = corDe(e),
       j = noDe(e),
       de = e.de ? S.por.get(e.de) : null,
       para = e.para ? S.por.get(e.para) : null,
       visto = j && j.vida > 0.1;
     if (e.foto) {
       banda(COR.egeu);
-      cometa(de, para, COR.robo, 0.6, {
-        fim: () => ['pensador', 'cerebro', 'lab', 'overs', 'quedas'].forEach(x => cometa(S.por.get('recolha'), S.por.get(x), COR.robo, 0.3))
+      choque(null, COR.egeu, 0.9);
+      cometa(de, para, COR.egeu, 0.8, {
+        fim: () => ['pensador', 'cerebro', 'lab', 'overs', 'quedas'].forEach(x => cometa(S.por.get('recolha'), S.por.get(x), COR_MAQ[x], 0.5))
       });
-      onda(de, COR.robo, 0.4);
+      onda(de, COR.egeu, 0.4);
     } else if (e.erro) onda(de, COR.erro, 0.9, e.txt);
     else if (e.jogos) {
       const h = new Map();
@@ -548,7 +753,10 @@
           if (n.hub) h.set(n.hub, (h.get(n.hub) || 0) + 1);
         }
       });
-      h.forEach((n, p) => onda(p, COR.jogo, 0.5, O.plural(n, 'começou', 'começaram')));
+      h.forEach((n, p) => {
+        onda(p, COR.jogo, 0.5, O.plural(n, 'começou', 'começaram'));
+        choque(p, COR.jogo, 0.5);
+      });
     } else if (e.inicio) {
       if (visto) onda(j, COR.jogo, 0.8, 'Começou');
     } else if (e.depois) {
@@ -556,6 +764,7 @@
       cometa(de, visto ? j : null, cor, 1, {
         fim: () => {
           onda(j, cor, 1, 'Overs altos');
+          choque(j, cor, 1);
           cometa(de, S.por.get(e.depois), cor, 0.8, {fim: c => onda(c.b, cor, 0.6)});
         }
       });
@@ -563,8 +772,12 @@
     } else {
       const b = j ? (visto ? j : null) : para;
       if (de) onda(de, cor, 0.12 + e.forca * 0.2);
-      if (!cometa(de, b, cor, e.forca, {fim: () => onda(b, cor, e.forca, e.curto)}))
-        onda(b, cor, e.forca * 0.8, calmo.matches ? '' : e.curto);
+      const chega = () => {
+        onda(b, cor, e.forca, e.curto);
+        if (e.forca > 0.55) choque(b, cor, e.forca * 0.8);
+        if (b === j && !S.chamada && e.forca > (S.modo === 'rever' ? 0.95 : 0.66) && naCena(b)) chama(b, e);
+      };
+      if (!cometa(de, b, cor, e.forca, {fim: chega})) onda(b, cor, e.forca * 0.8, calmo.matches ? '' : e.curto);
     }
     regista(e);
   }
@@ -628,6 +841,7 @@
   // ---------------------------------------------------------------- pintura
   const sprites = new Map();
   function brilho(cor) {
+    cor = cor.map(x => Math.min(255, Math.round(x / 16) * 16)); // poucas cores diferentes: cada uma é uma imagem guardada
     const k = cor.join();
     let c = sprites.get(k);
     if (c) return c;
@@ -686,25 +900,29 @@
       h = fundo.height,
       p = palco();
     let r = x.createLinearGradient(0, 0, 0, h);
-    r.addColorStop(0, '#040814');
-    r.addColorStop(0.5, '#08162a');
-    r.addColorStop(1, '#040914');
+    r.addColorStop(0, '#07041a');
+    r.addColorStop(0.5, '#0a0a26');
+    r.addColorStop(1, '#05040f');
     x.fillStyle = r;
     x.fillRect(0, 0, w, h);
-    r = x.createRadialGradient(p.x / 2, p.y / 2, 0, p.x / 2, p.y / 2, Math.max(w, h) * 0.55);
-    r.addColorStop(0, 'rgba(38,92,134,.42)');
-    r.addColorStop(0.45, 'rgba(18,52,88,.2)');
-    r.addColorStop(1, 'rgba(4,8,20,0)');
-    x.fillStyle = r;
-    x.fillRect(0, 0, w, h);
-    r = x.createRadialGradient(p.x / 2, p.y / 2 - h * 0.16, 0, p.x / 2, p.y / 2 - h * 0.16, h * 0.34);
-    r.addColorStop(0, 'rgba(255,214,140,.13)');
-    r.addColorStop(1, 'rgba(255,214,140,0)');
-    x.fillStyle = r;
-    x.fillRect(0, 0, w, h);
+    // nebulosas: manchas largas de cor
+    [
+      [0.16, 0.2, 0.5, '150,40,190'],
+      [0.8, 0.14, 0.46, '30,110,190'],
+      [0.62, 0.62, 0.5, '20,120,140'],
+      [0.12, 0.82, 0.42, '190,50,110'],
+      [p.x / S.W, p.y / S.H - 0.18, 0.3, '255,190,110']
+    ].forEach(m => {
+      const R = m[2] * Math.max(w, h);
+      r = x.createRadialGradient(m[0] * w, m[1] * h, 0, m[0] * w, m[1] * h, R);
+      r.addColorStop(0, 'rgba(' + m[3] + ',.30)');
+      r.addColorStop(0.5, 'rgba(' + m[3] + ',.10)');
+      r.addColorStop(1, 'rgba(' + m[3] + ',0)');
+      x.fillStyle = r;
+      x.fillRect(0, 0, w, h);
+    });
   }
   const T = {},
-    T2 = {},
     B1 = {},
     B2 = {};
   function anelDisco(r, y, a) {
@@ -734,6 +952,267 @@
   const some = n => n.vida * (0.2 + 0.8 * n.foc);
 
   function pinta(tm) {
+    if (emGL()) pintaGL(tm);
+    else pinta2D(tm);
+  }
+
+  // ---------------------------------------------------------------- com WebGL2: a cena por baixo, contornos e nomes por cima
+  const NIVEIS = [
+    {escala: 1.5, poeira: 6200, estrelas: 1500},
+    {escala: 1, poeira: 4200, estrelas: 1000},
+    {escala: 0.75, poeira: 2600, estrelas: 700},
+    {escala: 0.55, poeira: 1400, estrelas: 400},
+    {escala: 0.4, poeira: 700, estrelas: 250}
+  ];
+  const nivel = () => NIVEIS[S.nivel],
+    MAX_FITAS = 1500,
+    MAX_ORBES = 900;
+  const FITAS = C ? new Float32Array(C.FITA * MAX_FITAS) : null,
+    ORBES = C ? new Float32Array(C.ORBE * MAX_ORBES) : null,
+    ONDAS = C ? new Float32Array(C.ONDAS * 4) : null,
+    ONDA_COR = C ? new Float32Array(C.ONDAS * 3) : null,
+    BANDAS = C ? new Float32Array(C.BANDAS * 4) : null;
+  let nFitas = 0,
+    nOrbes = 0;
+  // modo 0: ligação com energia a correr; 1: cometa; 2: coluna de luz
+  function feixe(a, b, cor, alfa, o) {
+    if (nFitas >= MAX_FITAS || alfa < 0.008) return;
+    FITAS.set(
+      [
+        a.x,
+        a.y,
+        a.z,
+        b.x,
+        b.y,
+        b.z,
+        cor[0] / 255,
+        cor[1] / 255,
+        cor[2] / 255,
+        alfa,
+        o.sobe == null ? -1 : o.sobe,
+        o.larg || 1,
+        o.modo || 0,
+        o.fase || 0,
+        o.x0 || 1,
+        o.x1 || 0,
+        o.vel || 0,
+        0
+      ],
+      nFitas++ * C.FITA
+    );
+  }
+  function orbe(n, y, tam, cor, tipo, vida) {
+    if (nOrbes >= MAX_ORBES || vida < 0.008) return;
+    const h = n.cor || cor;
+    ORBES.set(
+      [n.x, y, n.z, tam, cor[0] / 255, cor[1] / 255, cor[2] / 255, tipo, h[0] / 255, h[1] / 255, h[2] / 255, Math.min(1.1, n.calor), vida, n.fase],
+      nOrbes++ * C.ORBE
+    );
+  }
+  const TOPO = {x: 0, y: 0, z: 0};
+  function luzes(tm) {
+    nFitas = nOrbes = 0;
+    const aceso = l => (S.foco ? (S.sel === l.a || S.sel === l.b || S.sobre === l.a || S.sobre === l.b ? 2.4 : 0.16) : 1);
+    S.din.forEach(n => {
+      if (n.tipo !== 'jogo' || !n.hub) return;
+      const v = Math.min(n.vida, n.hub.vida),
+        perto = n.f === 'por começar' || n.f === 'em curso';
+      if (perto || S.plano > 0.5)
+        feixe(n.hub, n, n.tom, v * (n.f === 'por começar' ? 0.5 : 0.22) * aceso({a: n, b: n.hub}), {
+          larg: 1,
+          x0: 1,
+          vel: 0.2 + n.fase * 0.16 + n.calor * 0.7,
+          fase: n.fase
+        });
+      if (n.f === 'em curso') {
+        const f = prende((-n.h * 60) / 115, 0, 1);
+        TOPO.x = n.x;
+        TOPO.z = n.z;
+        TOPO.y = n.y + (34 + 70 * f) * (1 - S.plano);
+        feixe(n, TOPO, entre(COR.jogo, n.tom, 0.35), n.vida * 0.62 * (0.25 + 0.75 * n.foc), {modo: 2, larg: 4.6, fase: n.fase});
+      }
+    });
+    S.fios.forEach(l =>
+      feixe(l.a, l.b, l.a.tom, (l.forte ? 0.5 : 0.17) * Math.min(l.a.vida, l.b.vida) * aceso(l), {
+        sobe: 20,
+        larg: l.forte ? 1.5 : 0.9,
+        x0: 1.3,
+        vel: l.forte ? 0.32 : 0.15,
+        fase: l.b.fase
+      })
+    );
+    S.circuito.forEach((l, i) => {
+      const est = l.a.est || l.b.est || {},
+        viva = Math.max(l.a.calor, l.b.calor);
+      feixe(l.a, l.b, entre(l.a.tom, l.b.tom, 0.35), (0.62 + viva * 0.5) * aceso(l), {
+        sobe: 12,
+        larg: 1.5,
+        x0: 1.6,
+        vel: est.trabalha ? 1.1 : 0.34 + viva * 0.5,
+        fase: i * 0.37
+      });
+    });
+    S.cometas.forEach(c => {
+      if (tm < c.t0) return;
+      const foc = S.foco && !S.foco.has(c.b) && !S.foco.has(c.a) ? 0.25 : 1;
+      feixe(c.a, c.b, c.cor, foc * (0.75 + c.forca * 0.6), {modo: 1, sobe: c.sobe, larg: 2.4 + c.forca * 3.6, x0: cabeca(c, tm), x1: 0.34});
+    });
+    S.nos.forEach(n => {
+      if (n.vida < 0.01) return;
+      const v = some(n);
+      if (n.tipo === 'jogo') {
+        const base = 3.4 + Math.sqrt(Math.min(n.j.n, 16)) * 0.95;
+        if (n.f === 'por começar') orbe(n, n.y, base * 10.5, n.tom, 0, v * mistura(1.05, 0.75, prende(n.h / 24, 0, 1)) * S.cheio);
+        else if (n.f === 'em curso') orbe(n, n.y, base * 12, n.tom, 1, v);
+        else orbe(n, n.y, base * 5.4, n.f === 'com resultado' ? COR.jogo : n.tom, n.f === 'com resultado' ? 3 : 2, v);
+      } else if (n.tipo === 'pais') orbe(n, n.y, (3.6 + Math.sqrt(n.p ? n.p.n : 1) * 1.5) * 7, n.tom, 4, v);
+      else if (n.tipo === 'centro') orbe(n, n.y, 330, n.tom, 6, v * (0.9 + n.calor * 0.3));
+      else orbe(n, n.y, n.tipo === 'cerebro' ? 78 : 62, n.est && n.est.mau ? COR.erro : n.tom, 5, v * (n.tipo === 'cerebro' ? 1.15 : 0.85));
+    });
+  }
+  // A montanha fica entre este nó e a câmara?
+  function tapado(n) {
+    const tx = sY * cP * D + cam.x - n.x,
+      ty = sP * D + mistura(cam.y, 0, S.plano) - n.y,
+      tz = cY * cP * D + cam.z - n.z,
+      l = Math.sqrt(tx * tx + ty * ty + tz * tz);
+    for (let k = 1; k <= 14; k++) {
+      const u = (k * 26) / l,
+        y = n.y + ty * u;
+      if (y > ALT) return false;
+      if (y >= 0 && Math.hypot(n.x + tx * u, n.z + tz * u) < serra(y) * 0.92) return true;
+    }
+    return false;
+  }
+  function pintaGL(tm) {
+    const p = palco(),
+      pl = suave(S.plano),
+      t = tm / 1000;
+    lente();
+    luzes(tm);
+    ONDAS.fill(0);
+    S.choques.forEach((c, i) => {
+      ONDAS.set([c.x, c.z, c.t0 / 1000, c.f], i * 4);
+      ONDA_COR.set([c.cor[0] / 255, c.cor[1] / 255, c.cor[2] / 255], i * 3);
+    });
+    BANDAS.fill(-99);
+    S.bandas.slice(-C.BANDAS).forEach((b, i) => BANDAS.set([b.t0 / 1000, b.cor[0] / 255, b.cor[1] / 255, b.cor[2] / 255], i * 4));
+    cena.quadro({
+      rot: [cY, sY, cP, sP],
+      len: [F, D, cx, cy],
+      cam: [cam.x, mistura(cam.y, 0, S.plano), cam.z],
+      t: calmo.matches ? 40 : t,
+      pl: pl,
+      foco: S.foco ? 0.6 : 1,
+      aneis: [0, 1, 3, 6, 12, 24].map(raio),
+      ondas: ONDAS,
+      ondaCor: ONDA_COR,
+      bandas: BANDAS,
+      fitas: FITAS,
+      nFitas: nFitas,
+      orbes: ORBES,
+      nOrbes: nOrbes,
+      poeira: nivel().poeira,
+      estrelas: nivel().estrelas
+    });
+    const e = S.dpr;
+    g.setTransform(e, 0, 0, e, 0, 0);
+    g.globalCompositeOperation = 'source-over';
+    g.globalAlpha = 1;
+    g.clearRect(0, 0, S.W, S.H);
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    S.nos.forEach(n => {
+      if (n.vida < 0.01) return;
+      projecta(n, n.x, n.y, n.z);
+      if (n.tipo !== 'centro') n.tapa += ((pl < 0.6 && n.y > -1 && n.sx > -40 && n.sx < p.w + 40 && tapado(n) ? 1 : 0) - n.tapa) * 0.14;
+    });
+    S.nos
+      .filter(n => n.vida > 0.01 && (n.tipo !== 'jogo' || n.f === 'em curso' || n === S.sel))
+      .sort((a, b) => a.d - b.d)
+      .forEach(n => desenhaNo(n, tm));
+    ondas(tm);
+    rotulos(tm);
+    legendaDeCinema(tm);
+  }
+
+  // Legenda de cinema: uma linha sai do jogo e escreve o que mexeu
+  function legendaDeCinema(tm) {
+    const c = S.chamada;
+    S.caixa = null;
+    if (!c) return;
+    const u = tm - c.t0,
+      n = c.n,
+      p = palco(),
+      tel = S.W < 820;
+    if (u > c.dur || n.vida < 0.2 || (S.sel && S.sel !== n)) {
+      S.chamada = null;
+      return;
+    }
+    const fim = calmo.matches ? c.dur : c.dur - 500,
+      a = Math.min(1, u / 200) * prende((c.dur - u) / 500, 0, 1),
+      abre = suave(prende(u / 380, 0, 1)),
+      escreve = (t, de) => (calmo.matches || u > fim ? t : t.slice(0, Math.max(0, Math.floor((u - de) / 17))));
+    const tit = c.tit.length > 34 && tel ? c.tit.slice(0, 33) + '…' : c.tit,
+      tt = tel ? 14 : 16,
+      tn = tel ? 19 : 23,
+      letra = (peso, tam) => peso + ' ' + tam + 'px Jura, "Segoe UI", system-ui, sans-serif';
+    g.font = letra(700, tt);
+    let w = g.measureText(tit).width;
+    g.font = letra(700, tn);
+    w = Math.max(w, g.measureText(c.num).width, 120) + 16;
+    const topo = tel ? 128 : 172,
+      base = tel ? p.y + p.h / 2 - 40 : S.H - 190,
+      lado = n.sx + 40 + w < p.w - 8 ? 1 : n.sx - 40 - w > 8 ? -1 : n.sx < p.w / 2 ? 1 : -1,
+      ex = n.sx + lado * 36,
+      ey = prende(n.sy - 62, topo, base),
+      x0 = prende(lado > 0 ? ex : ex - w, 8, Math.max(8, p.w - w - 8)),
+      cor = css(c.cor, 1),
+      sobra = lado > 0 ? x0 : x0 + w;
+    S.caixa = [x0 - 6, ey - tt - 16, w + 12, tt + tn + 44];
+    g.globalCompositeOperation = 'source-over';
+    // fundo suave, para se ler por cima do brilho
+    const f = g.createLinearGradient(x0, 0, x0 + w, 0);
+    f.addColorStop(lado > 0 ? 0 : 1, 'rgba(6,5,22,.86)');
+    f.addColorStop(lado > 0 ? 1 : 0, 'rgba(6,5,22,.30)');
+    g.globalAlpha = a * abre;
+    g.fillStyle = f;
+    g.fillRect(lado > 0 ? x0 : x0 + w * (1 - abre), ey - tt - 12, w * abre, tt + tn + 38);
+    // linha do jogo até ao texto
+    g.globalAlpha = a;
+    g.strokeStyle = cor;
+    g.lineWidth = 1.5;
+    g.beginPath();
+    g.moveTo(n.sx + lado * 11, n.sy - 11);
+    g.lineTo(mistura(n.sx + lado * 11, sobra, abre), mistura(n.sy - 11, ey, abre));
+    if (abre > 0.6) g.lineTo(sobra + lado * w * suave((abre - 0.6) / 0.4), ey);
+    g.stroke();
+    // mira no jogo
+    const v = calmo.matches ? 0 : tm / 420;
+    for (let k = 0; k < 3; k++) {
+      g.beginPath();
+      g.arc(n.sx, n.sy, 15 + 9 * (1 - abre), v + (k * TAU) / 3, v + (k * TAU) / 3 + 1.25);
+      g.stroke();
+    }
+    g.textBaseline = 'alphabetic';
+    g.textAlign = 'left';
+    g.fillStyle = '#ffffff';
+    g.font = letra(700, tt);
+    g.fillText(escreve(tit, 260), x0 + 8, ey - 8);
+    g.fillStyle = 'rgba(226,228,255,.82)';
+    g.font = letra(500, tel ? 12 : 13);
+    g.fillText(escreve(c.sub, 620), x0 + 8, ey + 18);
+    g.shadowColor = cor;
+    g.shadowBlur = 14;
+    g.fillStyle = cor;
+    g.font = letra(700, tn);
+    g.fillText(escreve(c.num, 900), x0 + 8, ey + 20 + tn);
+    g.shadowBlur = 0;
+    g.globalAlpha = 1;
+  }
+
+  // ---------------------------------------------------------------- sem WebGL2: tudo em 2D
+  function pinta2D(tm) {
     const e = S.dpr * S.qual,
       p = palco(),
       pl = suave(S.plano);
@@ -761,13 +1240,15 @@
     S.nos.forEach(n => {
       if (n.vida > 0.01) projecta(n, n.x, n.y, n.z);
     });
-    // o mundo: anéis do tempo que falta
-    g.strokeStyle = '#8fc0ea';
-    g.lineWidth = 1;
-    [1, 3, 6, 12, 24].forEach(h => anelDisco(raio(h), 0, h === 24 ? 0.26 : 0.15));
-    g.strokeStyle = '#ffd98a';
+    // o mundo: anéis do tempo que falta, quentes junto ao centro e frios ao longe
     g.lineWidth = 1.2;
-    anelDisco(raio(0), 0, 0.42);
+    [1, 3, 6, 12, 24].forEach((h, i) => {
+      g.strokeStyle = css(entre([255, 107, 140], [77, 148, 255], i / 4), 1);
+      anelDisco(raio(h), 0, 0.42);
+    });
+    g.strokeStyle = '#ffbd4d';
+    g.lineWidth = 1.6;
+    anelDisco(raio(0), 0, 0.62);
     if (pl < 0.98) {
       g.strokeStyle = '#8fa3bd';
       g.lineWidth = 1;
@@ -787,11 +1268,12 @@
       if (!tras(n) || n.tipo === 'centro') desenhaNo(n, tm);
     });
     cometas(tm);
-    rotulos(tm, pl);
+    ondas(tm);
+    rotulos(tm);
+    legendaDeCinema(tm);
   }
 
   function montanha(tm, pl) {
-    S.bandas = S.bandas.filter(b => tm - b.t0 < 2100);
     const X = [],
       N = CURVAS.length;
     CURVAS.forEach((c, i) => {
@@ -895,14 +1377,15 @@
     };
     S.din.forEach(n => {
       if (n.tipo === 'jogo' && n.hub && (n.f === 'por começar' || n.f === 'em curso' || S.plano > 0.5))
-        faz({a: n, b: n.hub}, '#86b4dc', n.f === 'por começar' ? 0.3 : 0.14, 0.9);
+        faz({a: n, b: n.hub}, css(n.tom, 1), n.f === 'por começar' ? 0.42 : 0.2, 1);
     });
-    S.fios.forEach(l => faz(l, l.forte ? '#ffd98a' : '#b79dff', l.forte ? 0.24 : 0.075, 0.8, 20));
-    S.circuito.forEach(l => faz(l, '#bcd3e8', 0.3, 1, 12));
+    S.fios.forEach(l => faz(l, css(l.a.tom, 1), l.forte ? 0.34 : 0.12, 0.9, 20));
+    S.circuito.forEach(l => faz(l, css(l.a.tom, 1), 0.5, 1.2, 12));
   }
 
   function desenhaNo(n, tm) {
-    const a = some(n) * prende(0.62 + (n.d + 420) / 1500, 0.5, 1),
+    const gl = emGL(),
+      a = some(n) * (gl ? 1 - 0.86 * n.tapa : prende(0.62 + (n.d + 420) / 1500, 0.5, 1)),
       s = n.s,
       x = n.sx,
       y = n.sy;
@@ -912,16 +1395,16 @@
       const base = (3.4 + Math.sqrt(Math.min(n.j.n, 16)) * 0.95) * prende(s, 0.45, 2.4);
       g.globalCompositeOperation = 'lighter';
       if (n.f === 'por começar' || n.f === 'em curso') {
-        const r = base * 2.5;
-        g.globalAlpha = a * (n.f === 'em curso' ? 1 : mistura(0.92, 0.6, prende(n.h / 24, 0, 1)) * S.cheio);
-        g.drawImage(brilho(COR.marmore), x - r, y - r, r * 2, r * 2);
+        const r = base * 2.9;
+        g.globalAlpha = a * (n.f === 'em curso' ? 1 : mistura(1, 0.72, prende(n.h / 24, 0, 1)) * S.cheio);
+        if (!gl) g.drawImage(brilho(n.tom), x - r, y - r, r * 2, r * 2);
         if (n.f === 'em curso') {
           const f = prende((-n.h * 60) / 115, 0, 1),
             rr = base * 1.55 + 2;
           g.globalCompositeOperation = 'source-over';
           g.lineWidth = 1.5;
           g.globalAlpha = a * 0.3;
-          g.strokeStyle = '#58e0a2';
+          g.strokeStyle = '#40f0a0';
           g.beginPath();
           g.arc(x, y, rr, 0, TAU);
           g.stroke();
@@ -930,23 +1413,23 @@
           g.arc(x, y, rr, -Math.PI / 2, -Math.PI / 2 + f * TAU);
           g.stroke();
         }
-      } else {
+      } else if (!gl) {
         g.globalCompositeOperation = 'source-over';
         const dado = n.f === 'com resultado',
           r = Math.max(1.7, base * 0.52);
         g.globalAlpha = a * (dado ? 0.8 : 0.55);
-        g.strokeStyle = dado ? '#58e0a2' : '#9fb0c4';
+        g.strokeStyle = dado ? '#40f0a0' : css(entre(n.tom, [159, 176, 196], 0.5), 1);
         g.lineWidth = 1.1;
         g.beginPath();
         g.arc(x, y, r, 0, TAU);
         g.stroke();
         if (dado) {
-          g.fillStyle = '#58e0a2';
+          g.fillStyle = '#40f0a0';
           g.globalAlpha = a * 0.5;
           g.fill();
         }
       }
-      if (q_ > 0.03 && n.cor) {
+      if (q_ > 0.03 && n.cor && !gl) {
         g.globalCompositeOperation = 'lighter';
         const r = base * (2.6 + q_ * 2.8);
         g.globalAlpha = Math.min(1, a * q_);
@@ -956,18 +1439,27 @@
       const r = (3.6 + Math.sqrt(n.p ? n.p.n : 1) * 1.5) * prende(s, 0.55, 1.8);
       g.globalCompositeOperation = 'source-over';
       g.globalAlpha = a * 0.9;
-      g.fillStyle = '#0a1a30';
+      g.fillStyle = 'rgba(8,8,30,.72)';
       g.beginPath();
       g.arc(x, y, r, 0, TAU);
       g.fill();
-      g.lineWidth = 1.3;
-      g.strokeStyle = '#86b4dc';
+      g.lineWidth = 1.4;
+      g.strokeStyle = css(n.tom, 1);
       g.stroke();
+      // três arcos a rodar, um planeta por país
+      const v = calmo.matches ? 0 : (tm / 1000) * (n.fase > 0.5 ? 0.7 : -0.7) + n.fase * TAU;
+      g.globalAlpha = a * 0.55;
+      g.lineWidth = 1;
+      for (let k = 0; k < 3; k++) {
+        g.beginPath();
+        g.arc(x, y, r + 3.6 * prende(s, 0.7, 1.5), v + (k * TAU) / 3, v + (k * TAU) / 3 + 1.2);
+        g.stroke();
+      }
       if (q_ > 0.03 && n.cor) {
         g.globalAlpha = a * q_ * 0.8;
         g.strokeStyle = css(n.cor, 1);
         g.beginPath();
-        g.arc(x, y, r + 3, 0, TAU);
+        g.arc(x, y, r + 7, 0, TAU);
         g.stroke();
       }
     } else maquina(n, tm, a, prende(s, 0.74, 1.7), q_);
@@ -976,11 +1468,20 @@
       g.globalAlpha = 1;
       g.strokeStyle = '#ffd98a';
       g.lineWidth = 1.6;
-      const r = (n.tipo === 'centro' ? 30 : n.def ? 21 : 13) * prende(s, 0.8, 1.6);
+      const r = (n.tipo === 'centro' ? 30 : n.def ? 21 : 13) * prende(s, 0.8, 1.6),
+        v = calmo.matches ? 0 : tm / 1000;
       for (let k = 0; k < 4; k++) {
-        const w = (k * Math.PI) / 2 + 0.35;
+        const w = (k * Math.PI) / 2 + 0.35 + v * 0.6;
         g.beginPath();
         g.arc(x, y, r, w, w + 0.86);
+        g.stroke();
+      }
+      g.lineWidth = 1;
+      g.globalAlpha = 0.7;
+      for (let k = 0; k < 3; k++) {
+        const w = (k * TAU) / 3 - v * 1.1;
+        g.beginPath();
+        g.arc(x, y, r + 7, w, w + 0.7);
         g.stroke();
       }
     }
@@ -991,7 +1492,9 @@
       y = n.sy,
       t = tm / 1000,
       cor = q_ > 0.08 && n.cor ? n.cor : null,
+      roda = calmo.matches ? 0 : t,
       luz = (r, c, f) => {
+        if (emGL()) return; // o brilho vem da cena
         g.globalCompositeOperation = 'lighter';
         g.globalAlpha = Math.min(1, a * f);
         g.drawImage(brilho(c), x - r, y - r, r * 2, r * 2);
@@ -999,6 +1502,8 @@
       };
     if (n.tipo === 'centro') {
       const r = 58 * s * (1 + q_ * 0.35);
+      giroscopio(tm, n, a);
+      if (emGL()) return;
       luz(r * 1.5, COR.ouro, 0.5 + q_ * 0.4);
       luz(r * 0.62, COR.marmore, 1);
       g.globalCompositeOperation = 'lighter';
@@ -1023,54 +1528,118 @@
     if (n.tipo === 'fonte') {
       const r = 9 * s;
       g.globalAlpha = a;
-      g.fillStyle = '#081528';
-      g.strokeStyle = cor ? css(cor, 1) : '#dfe7ea';
-      g.lineWidth = 1.5;
+      g.fillStyle = 'rgba(8,8,30,.8)';
+      g.strokeStyle = css(cor || n.tom, 1);
+      g.lineWidth = 1.6;
       g.beginPath();
       for (let k = 0; k < 6; k++) {
-        const w = (k * TAU) / 6 + Math.PI / 6;
+        const w = (k * TAU) / 6 + Math.PI / 6 + roda * (0.22 + q_ * 1.2);
         if (k) g.lineTo(x + Math.cos(w) * r, y + Math.sin(w) * r);
         else g.moveTo(x + Math.cos(w) * r, y + Math.sin(w) * r);
       }
       g.closePath();
       g.fill();
       g.stroke();
-      luz(r * (1.1 + q_), cor || COR.marmore, 0.75);
+      luz(r * (1.4 + q_), cor || n.tom, 0.8);
     } else if (n.tipo === 'robo') {
       const r = 9.5 * s,
         e = n.est || {};
       g.globalAlpha = a;
-      g.fillStyle = '#081528';
+      g.fillStyle = 'rgba(8,8,30,.8)';
       g.beginPath();
       g.arc(x, y, r, 0, TAU);
       g.fill();
-      g.lineWidth = 1.2;
-      g.strokeStyle = 'rgba(213,226,238,.42)';
+      g.lineWidth = 1.3;
+      g.strokeStyle = css(e.mau ? COR.erro : n.tom, 0.75);
       g.stroke();
-      g.fillStyle = e.mau ? '#ff6b6b' : '#d5e2ee';
-      g.fillRect(x - r * 0.3, y - r * 0.3, r * 0.6, r * 0.6);
+      // o núcleo roda; depressa, se estiver a trabalhar
+      g.fillStyle = css(e.mau ? COR.erro : entre(n.tom, [255, 255, 255], 0.45), 1);
+      g.beginPath();
+      for (let k = 0; k < 4; k++) {
+        const w = (k * TAU) / 4 + roda * (e.trabalha ? 3 : 0.5);
+        g.lineTo(x + Math.cos(w) * r * 0.44, y + Math.sin(w) * r * 0.44);
+      }
+      g.fill();
       volta(x, y, r, e, a, t);
       if (cor) luz(r * (1.4 + q_), cor, q_);
     } else {
       const r = 6.5 * s;
-      luz(r * (2.5 + q_), cor || COR.decisao, 0.95);
-      g.globalAlpha = a * 0.8;
-      g.strokeStyle = cor ? css(cor, 1) : '#cdbcff';
-      g.lineWidth = 1.1;
-      const v = q_ > 0.05 ? t * 1.6 : 0;
+      luz(r * (2.5 + q_), cor || n.tom, 0.95);
+      // átomo: as órbitas rodam e cada eletrão corre na sua
+      const c = css(entre(cor || n.tom, [255, 255, 255], 0.25), 1),
+        v = roda * (0.35 + q_ * 1.1);
+      g.lineWidth = 1.2;
       [0, 1, 2].forEach(k => {
+        const w = (k * Math.PI) / 3 + v * 0.6,
+          u = roda * (1.6 + k * 0.45) + k * 2.1,
+          ex = Math.cos(u) * r * 2.15,
+          ey = Math.sin(u) * r * 0.82;
+        g.globalAlpha = a * 0.75;
+        g.strokeStyle = c;
         g.beginPath();
-        g.ellipse(x, y, r * 2.05, r * 0.8, (k * Math.PI) / 3 + v * 0.4, 0, TAU);
+        g.ellipse(x, y, r * 2.15, r * 0.82, w, 0, TAU);
         g.stroke();
+        g.globalAlpha = a;
+        g.fillStyle = '#fff';
+        g.beginPath();
+        g.arc(x + ex * Math.cos(w) - ey * Math.sin(w), y + ex * Math.sin(w) + ey * Math.cos(w), 1.5 * prende(s, 0.8, 1.5), 0, TAU);
+        g.fill();
       });
+      if (emGL()) {
+        g.fillStyle = css(entre(n.tom, [255, 255, 255], 0.7), 1);
+        g.beginPath();
+        g.arc(x, y, r * 0.42, 0, TAU);
+        g.fill();
+      }
       if (n.est && n.est.volta != null) volta(x, y, r * 2.5, n.est, a, t);
     }
+  }
+  // Três aros a rodar à volta do cume, como uma esfera armilar
+  const AROS = [
+    {r: 31, cor: [84, 220, 255], inc: 0.5, v: 0.55},
+    {r: 41, cor: [255, 92, 172], inc: 1.12, v: -0.42},
+    {r: 52, cor: [255, 205, 84], inc: 1.75, v: 0.31}
+  ];
+  function giroscopio(tm, n, a) {
+    const t = calmo.matches ? 0 : tm / 1000;
+    g.globalCompositeOperation = 'lighter';
+    AROS.forEach((o, i) => {
+      const w = t * o.v + i * 2,
+        inc = o.inc + 0.22 * Math.sin(t * 0.37 + i * 2.1),
+        cw = Math.cos(w),
+        sw = Math.sin(w),
+        ci = Math.cos(inc),
+        si = Math.sin(inc),
+        u0 = t * (1.1 + i * 0.3) * (i % 2 ? -1 : 1);
+      g.beginPath();
+      for (let k = 0; k <= 56; k++) {
+        const u = u0 + (k / 56) * 5.35,
+          c = Math.cos(u) * o.r,
+          q = Math.sin(u) * o.r;
+        projecta(T, n.x + c * cw - q * sw * ci, n.y + q * si * (1 - S.plano), n.z + c * sw + q * cw * ci);
+        if (k) g.lineTo(T.sx, T.sy);
+        else g.moveTo(T.sx, T.sy);
+      }
+      g.strokeStyle = css(o.cor, 1);
+      g.globalAlpha = a * 0.16;
+      g.lineWidth = 6;
+      g.stroke();
+      g.globalAlpha = a * 0.95;
+      g.lineWidth = 1.5;
+      g.stroke();
+      g.globalAlpha = a;
+      g.fillStyle = '#fff';
+      g.beginPath();
+      g.arc(T.sx, T.sy, 2.1, 0, TAU);
+      g.fill();
+    });
+    g.globalCompositeOperation = 'source-over';
   }
   // Anel de um robô: a volta completa é o tempo entre dois ciclos; os três arcos só rodam enquanto trabalha
   function volta(x, y, r, e, a, t) {
     if (e.volta != null) {
       g.globalAlpha = a;
-      g.strokeStyle = e.mau ? '#ff6b6b' : '#ffd98a';
+      g.strokeStyle = e.mau ? '#ff5460' : '#ffd678';
       g.lineWidth = 2;
       g.beginPath();
       g.arc(x, y, r + 3.5, -Math.PI / 2, -Math.PI / 2 + e.volta * TAU);
@@ -1078,8 +1647,8 @@
     }
     if (e.trabalha) {
       g.globalAlpha = a;
-      g.strokeStyle = '#58e0a2';
-      g.lineWidth = 1.6;
+      g.strokeStyle = '#40f0a0';
+      g.lineWidth = 1.8;
       const v = calmo.matches ? 0 : t * 2.4;
       for (let k = 0; k < 3; k++) {
         g.beginPath();
@@ -1089,21 +1658,23 @@
     }
   }
 
+  // Onde vai a cabeça de um cometa: arranca devagar, acelera e trava ao chegar
+  const cabeca = (c, tm) => {
+    const u = prende((tm - c.t0) / c.dur, 0, 1);
+    return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+  };
+  function chegadas(tm) {
+    const fim = [];
+    S.cometas = S.cometas.filter(c => tm - c.t0 < c.dur || (fim.push(c), false));
+    fim.forEach(c => c.fim && c.fim(c));
+    S.choques = S.choques.filter(c => tm - c.t0 < 3400);
+    S.bandas = S.bandas.filter(b => tm - b.t0 < 2400);
+    S.ondas = S.ondas.filter(o => tm - o.t0 < 900);
+  }
   function cometas(tm) {
     g.globalCompositeOperation = 'lighter';
-    const vivos = [];
     S.cometas.forEach(c => {
-      const u = (tm - c.t0) / c.dur;
-      if (u >= 1) {
-        if (c.fim) c.fim(c);
-        return;
-      }
-      if (u < 0) {
-        vivos.push(c);
-        return;
-      }
-      vivos.push(c);
-      const h = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2,
+      const h = cabeca(c, tm),
         n = S.qual < 1 ? 7 : 12,
         l = 0.26,
         foc = S.foco && !S.foco.has(c.b) && !S.foco.has(c.a) ? 0.2 : 1;
@@ -1131,9 +1702,9 @@
       g.globalAlpha = foc;
       g.drawImage(brilho(c.cor), px - r, py - r, r * 2, r * 2);
     });
-    S.cometas = vivos.concat(S.cometas.filter(c => c.t0 >= tm && !vivos.includes(c)));
-    S.ondas = S.ondas.filter(o => tm - o.t0 < 900);
     g.globalCompositeOperation = 'source-over';
+  }
+  function ondas(tm) {
     S.ondas.forEach(o => {
       const u = (tm - o.t0) / 900,
         r = (5 + u * (15 + o.f * 20)) * prende(o.n.s, 0.6, 1.8);
@@ -1160,7 +1731,7 @@
     }
     return zonasR;
   }
-  function rotulos(tm, pl) {
+  function rotulos(tm) {
     const L = [],
       perto = cam.dist < 520,
       tel = S.W < 820,
@@ -1181,6 +1752,7 @@
     });
     L.sort((a, b) => b[0] - a[0]);
     const R = zonas(tm).slice();
+    if (S.caixa) R.push(S.caixa);
     S.nos.forEach(n => {
       if (n.def && n.vida > 0.3 && n !== S.sel) {
         const m = (n.tipo === 'centro' ? 13 : 8) * prende(n.s, 0.8, 1.5);
@@ -1202,7 +1774,13 @@
       const grande = n === S.sel || n === S.sobre;
       let tam = n.def ? (tel ? 12 : 13) : n.tipo === 'pais' ? (tel ? 11.5 : 12.5) : 12,
         txt = n.nome,
-        cor = n.def ? '#edf0ea' : n.tipo === 'pais' ? '#a9c6e2' : '#edf0ea';
+        cor =
+          n.tipo === 'pais'
+            ? css(
+                entre(n.tom, [235, 240, 255], 0.45).map(x => x & 0xf0),
+                1
+              )
+            : '#f4f3ff';
       if (n.tipo === 'pais' && n.p && n.p.n > 1) txt += ' ' + n.p.n;
       if (n.tipo === 'centro') {
         cor = '#ffe6b0';
@@ -1224,7 +1802,7 @@
               : l === 3
                 ? [n.sx - dy + 5 - c.w, n.sy - c.h / 2]
                 : [x0, n.sy + dy - 4]; // por baixo, por cima, à direita, à esquerda
-      const serve = q => livre(q[0] + 4, q[1] + 5, c.w - 8, c.h - 10);
+      const serve = q => q[0] > -4 && q[0] + c.w < p.w + 4 && livre(q[0] + 4, q[1] + 5, c.w - 8, c.h - 10); // nem cortado, nem por cima de outro
       let l = n.lado || 0,
         q = lado(l);
       if (!grande && !serve(q)) {
@@ -1256,7 +1834,15 @@
       g.globalAlpha =
         n.rot *
         n.vida *
-        (n === S.sel || n === S.sobre ? 1 : n.def ? (S.plano > 0.5 || S.sel ? 1 : prende(1 + n.d / 150, 0.42, 1)) : prende(0.8 + n.d / 900, 0.5, 1));
+        (n === S.sel || n === S.sobre
+          ? 1
+          : emGL()
+            ? 1 - 0.72 * n.tapa
+            : n.def
+              ? S.plano > 0.5 || S.sel
+                ? 1
+                : prende(1 + n.d / 150, 0.42, 1)
+              : prende(0.8 + n.d / 900, 0.5, 1));
       g.drawImage(n.lc, n.lx, n.ly, n.lc.w, n.lc.h);
     });
     // horas nos anéis, do lado de quem olha
@@ -1269,7 +1855,7 @@
         projecta(T, wx * cY + wz * sY, 0, -wx * sY + wz * cY);
         T.x = 0;
         if (T.sx > p.w - 10 || T.sy > S.H - 120) return;
-        const c = letreiro(h + ' h', 11.5, 700, '#7ea6c9'),
+        const c = letreiro(h + ' h', 11.5, 700, '#b9b4ff'),
           x = T.sx - c.w / 2,
           y = T.sy - c.h / 2;
         if (!livre(x, y, c.w, c.h)) return;
@@ -1436,7 +2022,7 @@
               .sort((a, b) => a.t - b.t)
           : porMostrar;
     porMostrar = [];
-    novos.forEach(e => l.prepend(el('li', {}, linhaEv(e))));
+    novos.forEach(e => l.prepend(el('li', {cls: 'novo'}, linhaEv(e))));
     while (l.children.length > 40) l.lastChild.remove();
     const e = novos[novos.length - 1],
       j = e.jogo && S.J.get(e.jogo),
@@ -1685,7 +2271,7 @@
       r.push(
         dl(
           ['Resultados dados em 24 h', String(meus.filter(e => e.final).length)],
-          ['Pedidos falhados em 24 h', String(meus.filter(e => e.erro).length)]
+          ['Pedidos falhados em 24 h', String(meus.reduce((a, e) => a + (e.erro ? e.n : 0), 0))]
         )
       );
     const av = conta(j => t < j.ko && j.picks.some(p => p.de === n.id && p.t <= t));
@@ -1800,7 +2386,7 @@
     voa(n, Math.min(cam.dist, n.tipo === 'centro' ? 760 : S.W < 820 ? 560 : 470));
   }
   function legenda() {
-    const s = (d, extra) => {
+    const s = d => {
         const n = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         n.setAttribute('viewBox', '0 0 22 22');
         n.setAttribute('aria-hidden', 'true');
@@ -1833,32 +2419,39 @@
         '×'
       ),
       el('h2', {}, 'Como ler'),
-      el('p', {cls: 'frase'}, 'Nada se mexe sem motivo: cada luz é um acontecimento com hora, tirado dos registos do projeto.'),
+      el(
+        'p',
+        {cls: 'frase'},
+        'Cada cometa, onda ou legenda é um acontecimento com hora, tirado dos registos do projeto. O céu, a poeira, os varrimentos e a câmara são cenário.'
+      ),
       el('h3', {}, 'A montanha'),
       ul(
-        it([c(4, '#ffe9b8')], 'O cume é o goal-roi. Uma luz que sobe a encosta é uma nova fotografia das odds, de 20 em 20 minutos.'),
+        it(
+          [c(4, '#ffe9b8')],
+          'O cume é o goal-roi. Quando chega uma fotografia nova das odds, de 20 em 20 minutos, uma onda azul varre a montanha e o mundo.'
+        ),
         it(
           [c(4, '#b79dff'), ['ellipse', {cx: 11, cy: 11, rx: 9, ry: 3.6, fill: 'none', stroke: '#cdbcff'}]],
-          'Junto ao cume, quem decide: Pensador, Cérebro, Lab e alertas.'
+          'Junto ao cume, quem decide: Pensador, Cérebro, Lab e alertas. Cada um tem a sua cor, e as suas decisões levam-na.'
         ),
         it(
-          [c(6, 'none', '#d5e2ee'), ['path', {d: 'M11 2a9 9 0 0 1 9 9', fill: 'none', stroke: '#ffd98a', 'stroke-width': 2}]],
-          'A meio, os robôs. O arco dourado dá a volta até ao próximo ciclo; os arcos verdes rodam enquanto trabalham.'
+          [c(6, 'none', '#5fd3ff'), ['path', {d: 'M11 2a9 9 0 0 1 9 9', fill: 'none', stroke: '#ffd678', 'stroke-width': 2}]],
+          'A meio, os robôs. O arco dourado dá a volta até ao próximo ciclo; os arcos verdes só aparecem enquanto trabalham.'
         ),
         it(
-          [['path', {d: 'M11 3l7 4v8l-7 4-7-4V7z', fill: 'none', stroke: '#dfe7ea', 'stroke-width': 1.5}]],
+          [['path', {d: 'M11 3l7 4v8l-7 4-7-4V7z', fill: 'none', stroke: '#40e2a0', 'stroke-width': 1.5}]],
           'Na base, as fontes de dados e o Telegram.'
         )
       ),
       el('h3', {}, 'O mundo'),
       ul(
         it(
-          [c(4, '#edf0ea')],
-          'Um ponto é um jogo por começar. Quanto mais perto da montanha, menos falta: os anéis marcam 1, 3, 6, 12 e 24 horas. Os maiores são os que mais mexeram.'
+          [c(4, '#ff5cac')],
+          'Um ponto é um jogo por começar, com a cor da sua zona do mapa. Quanto mais perto da montanha, menos falta: os anéis marcam 1, 3, 6, 12 e 24 horas. Os maiores são os que mais mexeram.'
         ),
-        it([c(3.5, '#edf0ea'), c(8, 'none', '#58e0a2')], 'No sopé, os jogos em curso; o arco verde é o tempo jogado.'),
+        it([c(3.5, '#26c4ff'), c(8, 'none', '#40f0a0')], 'No sopé, os jogos em curso, com uma coluna de luz; o arco verde é o tempo jogado.'),
         it([c(4, 'none', '#9fb0c4')], 'Por baixo do mundo, os que acabaram e esperam resultado. A verde, os que já o têm.'),
-        it([c(6, '#0a1a30', '#86b4dc')], 'Os países seguem a ordem do mapa, de oeste para leste.')
+        it([c(6, '#0c0926', '#ba54ff')], 'Os países seguem a ordem do mapa, de oeste para leste, e a cor muda com eles.')
       ),
       el('h3', {}, 'As luzes'),
       ul(
@@ -1868,13 +2461,19 @@
             {
               golos: 'Odds de golos a mexer.',
               resultado: 'Odds do vencedor ou do handicap a mexer.',
-              decisao: 'Uma decisão do Pensador, do Cérebro ou das Quedas múltiplas.',
+              decisao: 'Uma decisão do Pensador, do Cérebro ou das Quedas múltiplas, com a cor de quem decidiu.',
               alerta: 'Um alerta enviado para o Telegram.',
               jogo: 'Um jogo que começou ou recebeu resultado.',
               robo: 'Trabalho dos robôs, erros das fontes e código novo.'
             }[k]
           )
         )
+      ),
+      el('h3', {}, 'A câmara'),
+      el(
+        'p',
+        {cls: 'mudo'},
+        'Em «Filme», voa sozinha até aos jogos que mais mexeram. Pára quando lhe tocas e volta passados uns segundos. Em «3D» e «Plano», quem manda és tu.'
       ),
       el(
         'p',
@@ -1884,6 +2483,8 @@
     );
   }
 
+  const horaCerta = t => new Date(t).toLocaleTimeString('pt-PT', {timeZone: 'Europe/Lisbon', hour: '2-digit', minute: '2-digit', second: '2-digit'}),
+    falta = dt => String(Math.floor(dt / MIN)).padStart(2, '0') + ':' + String(Math.floor((dt % MIN) / 1000)).padStart(2, '0');
   function textos() {
     const t = agora(),
       e = $('estado'),
@@ -1896,10 +2497,14 @@
       if (CFG.demo) e.append(el('b', {}, 'Demonstração'), ' com os dados reais de ' + O.diaHora(m) + '. No site, atualiza-se sozinha.');
       else
         e.append(
-          el('b', {}, 'Em direto, ' + O.horaDe(t) + '.'),
+          el('b', {cls: 'vivo'}, 'Em direto, ' + horaCerta(t)),
           ' Odds lidas às ' +
             O.horaDe(m) +
-            (r.mau ? '; a recolha está atrasada.' : r.proximo && r.proximo > t ? ', as próximas por volta das ' + O.horaDe(r.proximo) + '.' : '.')
+            (r.mau
+              ? '; a recolha está atrasada.'
+              : r.proximo && r.proximo > t
+                ? '. Novas dentro de ' + falta(r.proximo - t) + '.'
+                : '. Há novas a chegar.')
         );
     }
     $('lista-s').textContent =
@@ -2010,14 +2615,15 @@
     const chave = e => e.t + '|' + e.de + '|' + e.txt,
       antes = new Set(S.E.filter(e => e.g === 'robo').map(chave));
     junta();
-    if (S.modo === 'direto') S.E.filter(e => e.g === 'robo' && !antes.has(chave(e)) && e.t > relogio() - 10 * MIN && e.t <= relogio()).forEach(acontece);
+    if (S.modo === 'direto')
+      S.E.filter(e => e.g === 'robo' && !antes.has(chave(e)) && e.t > relogio() - 10 * MIN && e.t <= relogio()).forEach(acontece);
     fazFita();
     if (S.sel) ficha();
   }
   function github() {
     if (CFG.demo) return Promise.resolve();
     S.ultGh = Date.now();
-    const pr = Date.now() - (S.ghPr) > 14 * MIN;
+    const pr = Date.now() - S.ghPr > 14 * MIN;
     return Promise.all([
       ler(CFG.gh + 'actions/runs?per_page=30').then(r => {
         const m = new Map(S.gh.runs.map(x => [x.url, x]));
@@ -2078,7 +2684,7 @@
       .then(() => {
         S.t = S.tAnt = relogio();
         S.pronto = true;
-        S.entrada = performance.now();
+        S.entrada = S.arranque = S.ultToque = performance.now();
         refaz(true);
         S.prox = S.entrada + 2300;
         document.documentElement.dataset.pronto = '1';
@@ -2094,7 +2700,7 @@
   setInterval(() => {
     if (document.hidden || !S.pronto || CFG.demo) return;
     const t = Date.now();
-    if (t > (S.ghEspera) && t - (S.ultGh) > 150000) {
+    if (t > S.ghEspera && t - S.ultGh > 150000) {
       github().then(noticias);
     }
     if (t - (S.ultDados || t) > 5 * MIN || !S.ultDados) {
@@ -2149,14 +2755,28 @@
     $('volta').target = '_blank';
     $('volta').rel = 'noopener';
   }
-  const vista = p => {
+  function vista(p, filme) {
     S.planoAlvo = p;
-    $('v3d').setAttribute('aria-pressed', String(!p));
+    S.filme = filme;
+    $('vfilme').setAttribute('aria-pressed', String(filme));
+    $('v3d').setAttribute('aria-pressed', String(!filme && !p));
     $('vplano').setAttribute('aria-pressed', String(!!p));
+  }
+  $('vfilme').onclick = () => {
+    vista(0, true);
+    if (S.sel) escolhe(null);
+    cam.voo = null;
+    cam.parado = 0;
+  };
+  $('v3d').onclick = () => {
+    vista(0, false);
+    if (!S.sel) voa({x: 0, y: 66, z: 0}, distBase(), 0.37);
+  };
+  $('vplano').onclick = () => {
+    vista(1, false);
     if (!S.sel) voa({x: 0, y: 66, z: 0}, distBase());
   };
-  $('v3d').onclick = () => vista(0);
-  $('vplano').onclick = () => vista(1);
+  vista(0, S.filme);
   $('ler').onclick = () => {
     const ab = !$('legenda').hidden;
     mostra(ab ? (S.sel ? 'ficha' : 'lista-area') : 'legenda');
@@ -2291,7 +2911,7 @@
     pinca = 0,
     rato = null;
   function passaPor() {
-    const n = S.pronto && rato && !dedos.size ? sob(rato.x, rato.y) : null;
+    const n = S.pronto && rato && !dedos.size && performance.now() - rato.t < 2500 ? sob(rato.x, rato.y) : null;
     if (n !== S.sobre) {
       S.sobre = n;
       foca();
@@ -2330,7 +2950,7 @@
     const d = dedos.get(e.pointerId);
     if (!d) {
       if (e.pointerType === 'mouse') {
-        rato = {x: e.clientX, y: e.clientY};
+        rato = {x: e.clientX, y: e.clientY, t: performance.now()};
         passaPor();
       }
       return;
@@ -2433,9 +3053,10 @@
     S.W = window.innerWidth;
     S.H = window.innerHeight;
     S.dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const e = S.dpr * S.qual;
+    const e = S.dpr * (emGL() ? 1 : S.qual);
     tela.width = Math.round(S.W * e);
     tela.height = Math.round(S.H * e);
+    if (emGL()) cena.mede(S.W, S.H, Math.min(window.devicePixelRatio || 1, nivel().escala));
     letras.clear();
     pintaFundo();
     if (!manter && !S.sel) cam.dist = distBase();
@@ -2446,14 +3067,35 @@
     cam.dist = distBase() * mistura(1.9, 1, u);
     cam.yaw = mistura(-2.1, -0.55, u);
   }
+  // O aparelho não acompanha: menos detalhe, o mesmo movimento. Se baixar não ajudar, o limite é outro (poupança de
+  // bateria, por exemplo) e volta-se ao detalhe anterior.
+  const ajuste = {espera: 0, antes: 0, fixo: CFG.nivel != null};
+  function adapta(tm) {
+    if (ajuste.fixo || document.hidden || tm - S.arranque < 4000 || tm < ajuste.espera) return;
+    const gl = emGL(),
+      muda = d => {
+        if (gl) S.nivel += d;
+        else S.qual = prende(S.qual - d * 0.2, 0.5, 1);
+        mede(true);
+      };
+    if (ajuste.antes && lento > ajuste.antes * 0.88) {
+      ajuste.fixo = true;
+      muda(-1);
+    } else if (lento > (gl ? 25 : 32) && (gl ? S.nivel < NIVEIS.length - 1 : S.qual > 0.55)) {
+      ajuste.antes = lento;
+      ajuste.espera = tm + 2500;
+      muda(1);
+    } else ajuste.antes = 0;
+  }
   let ult = 0,
     lento = 0,
     seg = 0,
     larguraAnt = 0;
   function quadro(tm) {
     requestAnimationFrame(quadro);
-    // poupa bateria: 30 imagens por segundo no telemóvel, 60 com o dedo no ecrã
-    if (tm - ult < (S.W < 820 && !dedos.size ? 22 : 13)) return;
+    // poupa bateria: no telemóvel, ao fim de dois minutos sem lhe tocarem, passa a 30 imagens por segundo
+    const poupa = S.W < 820 && tm - S.ultToque > 120000;
+    if (tm - ult < (poupa ? 25 : 13)) return;
     if (!S.pronto) {
       // sem dados ainda: a montanha vista de cima, de onde parte a entrada
       ult = tm;
@@ -2464,9 +3106,9 @@
     const dt = Math.min(400, tm - ult || 16);
     ult = tm;
     lento = lento * 0.95 + dt * 0.05;
-    if (lento > 34 && S.qual > 0.55 && tm - S.entrada > 5000 && !document.hidden) {
-      S.qual = Math.max(0.5, S.qual - 0.2);
-      lento = 18;
+    if (!poupa) adapta(tm);
+    if (cena && cena.perdida() && document.documentElement.dataset.cena === 'webgl') {
+      document.documentElement.dataset.cena = '2d';
       mede(true);
     }
     anda(tm, dt);
@@ -2508,9 +3150,15 @@
       cam.y += (S.sel.y - cam.y) * 0.04;
       cam.z += (S.sel.z - cam.z) * 0.04;
     }
-    if (!calmo.matches && !S.sel && !S.sobre && S.plano < 0.5 && tm > cam.parado) cam.yaw += dt * 0.000042;
-    const en = tm - S.entrada;
+    const en = tm - S.entrada,
+      livre = !S.sel && !S.sobre && !dedos.size && !cam.voo && tm > cam.parado;
     if (en < 2600 && !calmo.matches) entra(1 - Math.pow(1 - en / 2600, 3));
+    else if (S.filme && livre && S.planoAlvo === 0 && S.plano < 0.4) realiza(tm, dt);
+    else {
+      if (cine.nome) descansa();
+      if (!calmo.matches && livre) cam.yaw += dt * 0.00006;
+    }
+    chegadas(tm);
     pinta(tm);
     pintaFita();
     despeja(tm);
@@ -2521,7 +3169,8 @@
     if (tm - seg > 1000) {
       seg = tm;
       if (S.modo === 'direto' || !S.pausa) textos();
-      if (S.sel && tm - S.ultFicha > (S.modo === 'rever' ? 5000 : 30000) && tm - S.toqueFicha > 1500 && !document.querySelector('#ficha :focus')) ficha();
+      if (S.sel && tm - S.ultFicha > (S.modo === 'rever' ? 5000 : 30000) && tm - S.toqueFicha > 1500 && !document.querySelector('#ficha :focus'))
+        ficha();
     } else if (S.modo === 'rever' && !S.pausa && tm % 120 < 17) textos();
   }
   window.addEventListener('resize', () => {
@@ -2547,5 +3196,5 @@
         if (S.pronto) fazFita();
       })
       .catch(() => {});
-  window.VisaoOlimpo = {estado: S, camara: cam, abre: abre};
+  window.VisaoOlimpo = {estado: S, camara: cam, cena: cena, abre: abre};
 })();

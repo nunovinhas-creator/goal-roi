@@ -20,13 +20,19 @@ const servidor = http.createServer((req, res) => {
   res.end(fs.readFileSync(f));
 });
 
-// Abre a página às 12:05 de 23/12/2026 com a amostra real; «mundo» diz o que cada endereço responde
-async function abre(browser, mundo, aparelho) {
+// Abre a página às 12:05 de 23/12/2026 com a amostra real; «mundo» diz o que cada endereço responde.
+// Por omissão desenha em 2D, que é rápido sem placa gráfica; a cena em WebGL2 tem um teste próprio.
+async function abre(browser, mundo, aparelho, opcoes = {gl: false}) {
   const ctx = await browser.newContext(Object.assign({viewport: {width: 1366, height: 700}, timezoneId: 'Europe/Lisbon'}, aparelho));
   const page = await ctx.newPage(), erros = [], pedidos = [];
   page.on('pageerror', e => erros.push(e.message));
-  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) erros.push('consola: ' + m.text()); });
-  await page.clock.install({time: new Date(FIXO.agora)});
+  page.on('console', m => { if ((m.type() === 'error' && !/Failed to load resource/.test(m.text())) || /Visão do Olimpo/.test(m.text())) erros.push('consola: ' + m.text()); });
+  await page.addInitScript(o => { window.OLIMPO = o; }, opcoes);
+  if (opcoes.semWebGL) await page.addInitScript(() => {
+    const de = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (t, ...x) { return t === 'webgl2' ? null : de.call(this, t, ...x); };
+  });
+  if (!opcoes.relogioReal) await page.clock.install({time: new Date(FIXO.agora)});
   const json = (r, o) => r.fulfill({status: 200, headers: {'access-control-allow-origin': '*'}, contentType: 'application/json', body: JSON.stringify(o)});
   await page.route(u => u.hostname !== '127.0.0.1', r => {
     const u = r.request().url();
@@ -58,7 +64,7 @@ const TESTES = {
   async 'arranca com os dados e responde a cliques'(b) {
     const m = mundo(), {ctx, page, erros} = await abre(b, m);
     await pronto(page);
-    await ate(() => texto(page, '#estado'), t => /^Em direto, 12:05\. Odds lidas às 12:03, as próximas por volta das 12:2\d\.$/.test(t), 'estado');
+    await ate(() => texto(page, '#estado'), t => /^Em direto, 12:05:\d\d Odds lidas às 12:03\. Novas dentro de 1\d:\d\d\.$/.test(t), 'estado');
     assert.ok(await page.locator('#lista li').count() > 5);
     assert.match(await texto(page, '#filtros'), /Golos[\s\S]*Vencedor e handicap[\s\S]*Decisões[\s\S]*Alertas[\s\S]*Inícios e resultados[\s\S]*Robôs e código/);
     await page.fill('#procura', 'erzur');
@@ -69,7 +75,7 @@ const TESTES = {
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#ficha').isHidden(), true);
     await page.click('#ler');
-    assert.match(await texto(page, '#legenda'), /Nada se mexe sem motivo/);
+    assert.match(await texto(page, '#legenda'), /é um acontecimento com hora[\s\S]*são cenário/);
     assert.match(await texto(page, '.fontes'), /Dados: pinnapi · Casa: Pinnacle · Resultados: BSD/);
     await page.click('#vplano');
     await page.click('#rever');
@@ -95,6 +101,75 @@ const TESTES = {
     await page.clock.fastForward('20:00');
     await ate(() => texto(page, '#estado'), t => /Odds lidas às 12:23/.test(t), 'recolha nova');
     await ate(() => texto(page, '#lista'), t => /12:21\s*Erzurumspor – Antalyaspor\s*Mais de 4,5: odd de 2,10 para 1,90/.test(t), 'queda nova');
+    return [ctx, erros];
+  },
+
+  async 'a câmara de cinema vai aos jogos e larga quando lhe mexem'(b) {
+    const {ctx, page, erros} = await abre(b, mundo());
+    await pronto(page);
+    const ve = () => page.evaluate(() => {
+      const S = VisaoOlimpo.estado, c = VisaoOlimpo.camara;
+      return {filme: S.filme, longe: Math.hypot(c.x, c.z), dist: c.dist, yaw: c.yaw, legenda: S.chamada && S.chamada.tit, num: S.chamada && S.chamada.num};
+    });
+    let v = await ve();
+    assert.equal(v.filme, true);
+    for (let i = 0; i < 40 && !(v.longe > 120 && v.legenda); i++) { await page.clock.runFor(700); v = await ve(); }
+    assert.ok(v.longe > 120 && v.dist < 700, 'a câmara não saiu do centro: ' + JSON.stringify(v));
+    assert.match(v.legenda, / – /);
+    assert.match(v.num, /→|pp|a \d|\d/);
+    await foto(page, 'filme');
+    // um arrasto pára-a; «3D» entrega o comando
+    await page.mouse.move(30, 470);
+    await page.mouse.down();
+    await page.mouse.move(120, 480, {steps: 4});
+    await page.mouse.up();
+    const a = await ve();
+    await page.clock.runFor(2500);
+    const d = await ve();
+    assert.ok(Math.abs(a.yaw - d.yaw) < 0.01 && Math.abs(a.dist - d.dist) < 1, 'a câmara não largou');
+    await page.click('#v3d');
+    await page.clock.runFor(20000);
+    v = await ve();
+    assert.equal(v.filme, false);
+    assert.ok(v.longe < 1, 'em 3D a câmara não devia sair do centro');
+    return [ctx, erros];
+  },
+
+  async 'cena em WebGL2 com muitas cores e sem falhas'(b) {
+    const {ctx, page, erros} = await abre(b, mundo(), {viewport: {width: 900, height: 560}}, {nivel: 3, relogioReal: true});
+    await pronto(page);
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.cena), 'webgl');
+    await page.waitForTimeout(3500);
+    // lê a imagem logo a seguir a ser desenhada, em ponto pequeno
+    const r = await page.evaluate(() => new Promise(ok => requestAnimationFrame(() => {
+      const c = document.createElement('canvas');
+      c.width = 90; c.height = 56;
+      const x = c.getContext('2d', {willReadFrequently: true});
+      x.drawImage(document.getElementById('cena'), 0, 0, 90, 56);
+      const d = x.getImageData(0, 0, 90, 56).data, tons = new Array(12).fill(0);
+      let preto = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        const a = Math.max(d[i], d[i + 1], d[i + 2]), m = Math.min(d[i], d[i + 1], d[i + 2]), k = a - m;
+        if (a <= 2) preto++;
+        if (a < 50 || k < a * 0.35) continue;
+        const h = a === d[i] ? ((d[i + 1] - d[i + 2]) / k + 6) % 6 : a === d[i + 1] ? (d[i + 2] - d[i]) / k + 2 : (d[i] - d[i + 1]) / k + 4;
+        tons[Math.floor(h * 2) % 12]++;
+      }
+      ok({preto: preto / (d.length / 4), tons});
+    })));
+    assert.ok(r.preto < 0.05, 'zonas pretas: ' + r.preto);
+    assert.ok(r.tons.filter(n => n > 12).length >= 5, 'poucas cores: ' + r.tons);
+    await foto(page, 'webgl');
+    return [ctx, erros];
+  },
+
+  async 'sem WebGL2 desenha em 2D'(b) {
+    const {ctx, page, erros} = await abre(b, mundo(), {}, {semWebGL: true});
+    await pronto(page);
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.cena), '2d');
+    assert.equal(await page.locator('#cena').isHidden(), true);
+    await ate(() => texto(page, '#estado'), t => /^Em direto/.test(t), 'estado');
+    await foto(page, '2d');
     return [ctx, erros];
   },
 
@@ -153,7 +228,7 @@ const TESTES = {
 
 (async () => {
   await new Promise(r => servidor.listen(0, '127.0.0.1', r));
-  const browser = await chromium.launch({args: ['--no-sandbox']});
+  const browser = await chromium.launch({args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
   let mau = 0;
   for (const [nome, corre] of Object.entries(TESTES)) {
     try {
