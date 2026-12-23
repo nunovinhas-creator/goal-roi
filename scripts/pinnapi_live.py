@@ -37,6 +37,7 @@ import team_totals as tt  # noqa: E402
 import alerta_over_provavel as over_prov  # noqa: E402
 import alerta_quedas_multiplas as quedas  # noqa: E402
 import alerta_overs_altos as overs_altos  # noqa: E402
+import alerta_ultima_hora as ultima_hora  # noqa: E402
 
 BASE = 'https://pinnapi.com'
 STATE_VERSION = 1
@@ -470,6 +471,7 @@ def public(state, now):
         'overs_eye': over_prov.public(state, now),
         'quedas_multiplas': quedas.public(state, now),
         'overs_altos': overs_altos.public(state, now),
+        'ultima_hora': ultima_hora.public(state, now),
         'markets': {'closed_with_cards': sum(1 for g in ok.values() if g.get('mk')),
                     'keys_per_game': round(sum(len(g.get('mk') or {}) for g in ok.values()) / max(1, len(ok)), 1),
                     'ah_sign_check': mkt.check_ah_sign([g['mk'] for g in ok.values() if g.get('mk')])},
@@ -558,6 +560,7 @@ def settle_mark(state, mark, result):
                 p['telegram'] = result
     quedas.settle_mark(state, mark, result)
     overs_altos.settle_mark(state, mark, result)
+    ultima_hora.settle_mark(state, mark, result)
     over = (state.get('over_provavel') or {}).get('sent') or {}
     for eid, x in list(over.items()):
         if x.get('status') == mark:
@@ -665,9 +668,11 @@ def main():
     else:
         enabled = bool(tg_token and tg_chat)
         send = lambda text: th.send(tg_token, tg_chat, text)  # noqa: E731
-    # 21/12/2026: o único alerta no Telegram é "Overs altos". As quedas múltiplas continuam registadas para a página, sem
+    # Alertas no Telegram: "Overs altos" (21/12/2026) e "queda para mais golos na última hora → Mais de 2,5" (23/12/2026,
+    # depois das quedas múltiplas, de onde lê os registos). As quedas múltiplas continuam registadas para a página, sem
     # mensagem; o cérebro, o Over provável, a Condição A e o aviso de liquidação já não enviavam.
     alerts = [('quedas múltiplas', quedas, quedas.silent)] + ([('overs altos', overs_altos, send)] if enabled else [])
+    alerts.append(('última hora', ultima_hora, send if enabled else quedas.silent))   # sem Telegram, mede na mesma
     for name, module, how in alerts:
         try:
             module.notify(state, now, how)

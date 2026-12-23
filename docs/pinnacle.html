@@ -287,6 +287,7 @@
 
 <nav class="tabsbar" id="tabs">
   <a href="#overs" data-v="overs">Overs altos<span class="n" id="n-overs">·</span></a>
+  <a href="#ultima-hora" data-v="ultima-hora">Última hora<span class="n" id="n-ultima-hora">·</span></a>
   <a href="#quedas" data-v="quedas">Quedas múltiplas<span class="n" id="n-quedas">·</span></a>
   <a href="#pensador" data-v="pensador">Pensador<span class="n" id="n-pensador">·</span></a>
   <a href="#backtest" data-v="backtest">Backtest</a>
@@ -498,11 +499,33 @@
   <div class="fontes" data-fontes="pinnapi" data-campos="abertura resultados"></div>
   <section>
     <h2>Overs altos</h2>
-    <p class="sub">É o único alerta do Telegram. Sai quando caem 10 % ou mais pelo menos 3 linhas Over do mesmo jogo e a mais baixa é 2,75 ou superior. Só jogos do próprio dia, uma mensagem por jogo.
+    <p class="sub">É um dos dois alertas do Telegram. Sai quando caem 10 % ou mais pelo menos 3 linhas Over do mesmo jogo e a mais baixa é 2,75 ou superior. Só jogos do próprio dia, uma mensagem por jogo.
       Nos jogos até 19/12 deu Over 2,5 em 68 % dos casos, tanto como a odd já indicava. Serve para escolher jogos, mas ainda não provou dar lucro.</p>
     <div class="kpis" id="oa-kpis"></div>
     <h2>Alertas</h2>
     <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Linhas a cair</th><th>Over 2,5</th><th>Resultado</th></tr></thead><tbody id="oa-rows"></tbody></table></div>
+  </section>
+</div>
+
+<!-- ALERTA DA ÚLTIMA HORA (23/12/2026) -->
+<div class="view" id="v-ultima-hora" hidden>
+  <div class="fontes" data-fontes="pinnapi" data-campos="abertura resultados"></div>
+  <section>
+    <h2>queda para mais golos na última hora → Mais de 2,5</h2>
+    <p class="sub">Entra o jogo em que pelo menos 2 linhas «Mais de» passam a cair 10 % ou mais já na última hora antes do início. Sai uma mensagem no Telegram por jogo.
+      As odds chegam de 20 em 20 minutos, por isso o aviso pode vir poucos minutos antes do jogo.</p>
+    <div class="kpis" id="uh-kpis"></div>
+    <h2>Jogos por começar</h2>
+    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Linhas a cair</th><th>Mais de 2,5</th><th>Telegram</th></tr></thead><tbody id="uh-next"></tbody></table></div>
+    <h2>Ainda podem entrar</h2>
+    <p class="sub" id="uh-watch-desc"></p>
+    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Maiores quedas</th><th>Mais de 2,5</th></tr></thead><tbody id="uh-watch"></tbody></table></div>
+    <h2>Análise</h2>
+    <p class="sub">A regra foi escolhida com os jogos de 20 a 23/12, depois de testar vários cortes, e pode ter saído bem por acaso. O teste só usa jogos desde 24/12, sem mexer na regra até haver 50 com resultado.</p>
+    <div class="panel"><table><thead><tr><th>Queda</th><th>Aposta</th><th>20–23/12</th><th>Teste</th></tr></thead><tbody id="uh-origin"></tbody></table></div>
+    <h2>Jogos do teste</h2>
+    <p class="sub">«Contrário» marca os jogos que também tiveram quedas para menos golos.</p>
+    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Linhas a cair</th><th>Mais de 2,5</th><th>Resultado</th></tr></thead><tbody id="uh-rows"></tbody></table></div>
   </section>
 </div>
 
@@ -730,7 +753,7 @@
 
   // ---------------------------------------------------------------- separadores
   function show(v) {
-    var ok = ['overs', 'quedas', 'pensador', 'backtest', 'equipas', 'jogos', 'liquidacao', 'estado'];
+    var ok = ['overs', 'ultima-hora', 'quedas', 'pensador', 'backtest', 'equipas', 'jogos', 'liquidacao', 'estado'];
     if (ok.indexOf(v) < 0) v = 'overs';
     ok.forEach(function (k) { document.getElementById('v-' + k).hidden = k !== v; });
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-v') === v); });
@@ -780,6 +803,7 @@
     renderBrain(L.brain || {});
     renderHit((L.brain || {}).hit);
     renderOA(L.overs_altos || {});
+    renderUH(L.ultima_hora || {});
     renderQM(L.quedas_multiplas || {});
   }).catch(function () {
     statusParts.live = '<span>A recolha ao vivo ainda não publicou dados.</span>'; status();
@@ -799,6 +823,39 @@
         (r.ft ? '<b class="' + (r.hit ? 'pos' : 'neg') + '">' + r.ft[0] + '-' + r.ft[1] + '</b> ' + (r.hit ? 'deu' : 'não deu') :
           '<span class="muted">' + (Date.parse(r.kickoff) > Date.now() ? 'por começar' : 'por liquidar') + '</span>') + '</td></tr>';
     }).join('') || '<tr><td colspan="5" class="empty">Ainda não saiu nenhum alerta com esta regra.</td></tr>';
+  }
+
+  // ---------------------------------------------------------------- queda para mais golos na última hora → Mais de 2,5
+  function renderUH(U) {
+    var rows = U.rows || [], s = U.summary || {}, now = Date.now(), target = U.target || 50;
+    var next = rows.filter(function (r) { return Date.parse(r.kickoff) > now; }).reverse(), past = rows.filter(function (r) { return Date.parse(r.kickoff) <= now; });
+    var watch = (U.vigiar || []).filter(function (r) { return Date.parse(r.kickoff) > now; });
+    var game = function (r) {
+      return '<td>' + when(r.kickoff) + '</td><td><b>' + esc(r.home) + '</b> – <b>' + esc(r.away) + '</b><br><span class="muted">' + esc(r.league) + '</span>' + (r.misto ? ' <span class="chip u">contrário</span>' : '') + '</td>';
+    };
+    var odd = function (r) { return '<td>' + (r.odd ? num(r.odd) : '<span class="muted">sem odd</span>') + '</td>'; };
+    var O = U.origem || {}, T = U.teste || {};
+    document.getElementById('n-ultima-hora').textContent = next.length;
+    document.getElementById('uh-kpis').innerHTML =
+      kpi('Teste', (s.settled || 0) + ' / ' + target, 'jogos com resultado desde 24/12', (s.settled || 0) / target) +
+      kpi('Deu Mais de 2,5', pct(s.hit, 0), (s.hits || 0) + ' de ' + (s.settled || 0), s.hit) +
+      kpi('A Pinnacle dava', pct(s.fair, 0), s.fair_n ? 'em ' + s.fair_n + ' jogos com odd' : 'ainda sem jogos com odd', s.fair) +
+      kpi('Lucro a 1 unidade', s.units == null ? '—' : '<span class="' + cls(s.units) + '">' + (s.units > 0 ? '+' : '') + num(s.units) + ' u</span>', s.priced ? 'em ' + s.priced + ' apostas · ' + spct(s.roi) : 'à odd do registo');
+    document.getElementById('uh-next').innerHTML = next.map(function (r) {
+      return '<tr>' + game(r) + '<td>' + r.lines.map(line).join(' · ') + '</td>' + odd(r) + '<td>' + (r.telegram === 'enviado' ? 'enviado' : '<span class="muted">' + esc(r.telegram) + '</span>') + '</td></tr>';
+    }).join('') || '<tr><td colspan="5" class="empty">Nenhum jogo na regra neste momento.</td></tr>';
+    document.getElementById('uh-watch-desc').textContent = 'Jogos das próximas ' + (U.watch_h || 3) + ' horas com alguma linha «Mais de» a cair ' + line(U.watch_min || 5) + ' % ou mais. Só entram se a queda chegar aos 10 % em 2 linhas já na última hora.';
+    document.getElementById('uh-watch').innerHTML = watch.map(function (r) {
+      return '<tr>' + game(r) + '<td>' + r.lines.map(function (l) { return '<span class="chip o">' + line(l[0]) + ' −' + num(l[1], 1) + ' %</span>'; }).join(' ') + '</td>' + odd(r) + '</tr>';
+    }).join('') || '<tr><td colspan="4" class="empty">Nenhum jogo perto de entrar.</td></tr>';
+    var cell = function (x, i) { return '<td>' + (x && x[0] ? rate(x[i], x[0]) : '—') + '</td>'; };
+    document.getElementById('uh-origin').innerHTML = [['Na última hora', 'ultima', 2], ['Mais cedo', 'antes', 2], ['Na última hora', 'ultima', 1], ['Mais cedo', 'antes', 1]].map(function (b) {
+      return '<tr><td><b>' + b[0] + '</b></td><td>Mais de ' + (b[2] === 2 ? '2,5' : '1,5') + '</td>' + cell(O[b[1]], b[2]) + cell(T[b[1]], b[2]) + '</tr>';
+    }).join('');
+    document.getElementById('uh-rows').innerHTML = past.slice(0, 200).map(function (r) {
+      return '<tr>' + game(r) + '<td>' + r.lines.map(line).join(' · ') + '</td>' + odd(r) + '<td>' +
+        (r.ft ? '<b class="' + (r.hit ? 'pos' : 'neg') + '">' + r.ft[0] + '-' + r.ft[1] + '</b> ' + (r.hit ? 'deu' : 'não deu') : '<span class="muted">por liquidar</span>') + '</td></tr>';
+    }).join('') || '<tr><td colspan="5" class="empty">O teste começa com os jogos de 24/12.</td></tr>';
   }
 
   // ---------------------------------------------------------------- Quedas múltiplas
