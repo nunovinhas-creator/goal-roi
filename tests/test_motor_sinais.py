@@ -126,7 +126,7 @@ class Apostas(unittest.TestCase):
         row, = regista(state, -90)['open']
         self.assertEqual((row['direction'], row['now']), (en.HOME, {'state': en.CONFIRMED_3_3, 'direction': en.AWAY}))
 
-    def test_cada_estado_e_uma_aposta_a_parte(self):
+    def test_mudar_de_estado_nao_repete_a_aposta(self):
         mk = {k: [[z(600), 5.0], [z(50), 4.8]] for k in
               ('ah|-1.5|home', 'ah|-1.25|home', 'ah|-1.75|home', 'tt|home|2.5|over', 'tt|away|1.5|under')}   # quedas de 4 %
         mk.update({'ml|home': [[z(600), 4.5]], 'ml|draw': [[z(600), 3.6]], 'ml|away': [[z(600), 1.7]]})
@@ -135,19 +135,33 @@ class Apostas(unittest.TestCase):
         self.assertEqual((row['state'], row['criteria'], row['odd']), (en.CONFIRMED_2_3, 'AB', 4.5))
         mk['ah|-1.5|home'].append([z(30), 4.6])                                # nova mínima: passa a 3/3
         mk['ml|home'].append([z(35), 4.4])
-        rows = {r['state']: r for r in regista(state, 25)['open']}
-        self.assertEqual({s: r['odd'] for s, r in rows.items()}, {en.CONFIRMED_2_3: 4.5, en.CONFIRMED_3_3: 4.4})
-        self.assertEqual(rows[en.CONFIRMED_2_3]['now'], {'state': en.CONFIRMED_3_3, 'direction': en.HOME})
+        row, = regista(state, 25)['open']
+        self.assertEqual((row['state'], row['odd'], row['at']), (en.CONFIRMED_2_3, 4.5, iso(45)))
+        self.assertEqual(row['now'], {'state': en.CONFIRMED_3_3, 'direction': en.HOME})
 
-    def test_reversao_aposta_no_ultimo_movimento(self):
+    def test_reversao_nao_aposta_contra_a_aposta_do_jogo(self):
         state = estado()
         regista(state, 25)
         state['events']['1']['mk']['ml|away'] = [[z(600), 3.80], [z(10), 3.00]]           # fora cai 21 %
-        rows = {r['state']: r for r in regista(state, 5)['open']}
-        self.assertEqual(sorted(rows), [en.CONFIRMED_3_3, en.REVERSAL])
-        rev = rows[en.REVERSAL]
-        self.assertEqual((rev['direction'], rev['against'], rev['key'], rev['odd']), (en.AWAY, en.HOME, 'ml|away', 3.0))
-        self.assertEqual(rows[en.CONFIRMED_3_3]['now'], {'state': en.REVERSAL, 'direction': en.AWAY})
+        row, = regista(state, 5)['open']
+        self.assertEqual((row['state'], row['direction'], row['at']), (en.CONFIRMED_3_3, en.HOME, iso(25)))
+        self.assertEqual(row['now'], {'state': en.REVERSAL, 'direction': en.AWAY})
+
+    def test_reversao_sem_aposta_anterior_segue_o_ultimo_movimento(self):
+        ev = jogo({'ml|away': [[z(600), 3.80], [z(10), 3.00]]})
+        row, = regista(estado(ev), 5)['open']
+        self.assertEqual((row['state'], row['direction'], row['against'], row['key'], row['odd']),
+                         (en.REVERSAL, en.AWAY, en.HOME, 'ml|away', 3.0))
+
+    def test_resultado_e_golos_sao_apostas_diferentes(self):
+        state = estado()
+        regista(state, 45)
+        mk = state['events']['1']['mk']
+        mk.update({'tot|2.5|under': [[z(600), 1.80]], 'tot|2.5|over': [[z(600), 2.10], [z(-70), 1.95], [z(-80), 1.80]]})
+        mk.update({'tot|%s|over' % L: [[z(600), 2.5], [z(-70), 2.3], [z(-80), 2.1]] for L in ('2.75', '3', '3.25', '3.5')})
+        state['events']['1']['starts'] = m.pd.iso(KO + dt.timedelta(hours=3))
+        self.assertEqual([(r['direction'], r['key']) for r in regista(state, -90)['open']],
+                         [(en.HOME, 'ml|home'), (en.OVER, 'tot|2.5|over')])
 
     def test_sem_sinal_nao_aposta(self):
         mk = {'ml|home': [[z(600), 2.00], [z(30), 1.93]], 'ml|draw': [[z(600), 3.40]], 'ml|away': [[z(600), 3.80]]}
@@ -190,10 +204,23 @@ class Apostas(unittest.TestCase):
         row, = regista(state, -120)['open']
         self.assertEqual((row['kickoff'], row['now']), (m.pd.iso(KO + dt.timedelta(hours=5)), None))
 
+    def test_regra_1_fica_so_a_primeira_aposta_de_cada_jogo_e_tipo(self):
+        state = estado()
+        regista(state, 25)
+        base = state[m.BOX]['bets']['1|resultado']
+        state[m.BOX]['bets'] = {
+            '1|REVERSAL|resultado': dict(base, rules=1, state=en.REVERSAL, direction=en.AWAY, key='ml|away', odd=3.8, at=iso(10)),
+            '1|CONFIRMED_3_3|resultado': dict(base, rules=1),
+            '1|CONFIRMED_2_3|golos': dict(base, rules=1, state=en.CONFIRMED_2_3, direction=en.OVER, key='tot|2.5|over', at=iso(15))}
+        rows = regista(state, 5)['open']
+        self.assertEqual([(r['state'], r['direction'], r['odd'], r['at'], r['rules']) for r in rows],
+                         [(en.CONFIRMED_3_3, en.HOME, 2.0, iso(25), m.RULES), (en.CONFIRMED_2_3, en.OVER, 2.0, iso(15), m.RULES)])
+        self.assertEqual(sorted(state[m.BOX]['bets']), ['1|golos', '1|resultado'])
+
     def test_regra_nova_recomeca(self):
         state = estado()
         regista(state, 25)
-        state[m.BOX]['bets']['1|CONFIRMED_3_3|resultado'].update(rules=0, odd=9.0)
+        state[m.BOX]['bets']['1|resultado'].update(rules=0, odd=9.0)
         self.assertEqual(m.public(state, KO - dt.timedelta(minutes=20))['open'], [])
         self.assertEqual(regista(state, 20)['open'][0]['odd'], 2.0)
 
@@ -209,7 +236,7 @@ class Resumo(unittest.TestCase):
     def test_acerto_lucro_intervalo_e_clv(self):
         bets, games = {}, {}
         for i in range(41):
-            bets['%d|CONFIRMED_2_3|resultado' % i] = {
+            bets['%d|resultado' % i] = {
                 'eid': str(i), 'rules': m.RULES, 'state': en.CONFIRMED_2_3, 'direction': en.HOME, 'key': 'ml|home', 'odd': 2.0,
                 'fair': 0.48, 'close_odd': 1.85, 'close_fair': 0.52, 'at': z(60), 'kickoff': z(0), 'home': 'C', 'away': 'F'}
             if i < 40:                                                          # o último fica por liquidar
@@ -260,7 +287,7 @@ class OddsReais(unittest.TestCase):
         self.assertEqual([(b['eid'][-3:], b['state'][-3:], b['key'], b['odd'], b['at'][5:16]) for b in bets], [
             ('424', '3_3', 'ml|home', 3.33, '12-23T18:28'), ('294', '3_3', 'ml|away', 2.81, '12-23T18:49'),
             ('013', '3_3', 'ml|home', 4.37, '12-23T23:06'), ('441', 'SAL', 'ah|-0.5|home', 1.5076, '12-24T09:17'),
-            ('294', '2_3', 'tot|2.5|under', 1.5882, '12-24T10:40'), ('013', 'SAL', 'ml|away', 1.6623, '12-24T10:40')])
+            ('294', '2_3', 'tot|2.5|under', 1.5882, '12-24T10:40')])
 
 
 if __name__ == '__main__':
