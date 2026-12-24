@@ -38,6 +38,7 @@ import alerta_over_provavel as over_prov  # noqa: E402
 import alerta_quedas_multiplas as quedas  # noqa: E402
 import alerta_overs_altos as overs_altos  # noqa: E402
 import alerta_ultima_hora as ultima_hora  # noqa: E402
+import motor_sinais as motor  # noqa: E402
 
 BASE = 'https://pinnapi.com'
 STATE_VERSION = 1
@@ -472,6 +473,7 @@ def public(state, now):
         'quedas_multiplas': quedas.public(state, now),
         'overs_altos': overs_altos.public(state, now),
         'ultima_hora': ultima_hora.public(state, now),
+        'motor_sinais': motor.public(state, now),
         'markets': {'closed_with_cards': sum(1 for g in ok.values() if g.get('mk')),
                     'keys_per_game': round(sum(len(g.get('mk') or {}) for g in ok.values()) / max(1, len(ok)), 1),
                     'ah_sign_check': mkt.check_ah_sign([g['mk'] for g in ok.values() if g.get('mk')])},
@@ -678,6 +680,10 @@ def main():
             module.notify(state, now, how)
         except Exception as e:                                 # um erro num alerta nunca estraga a recolha
             state['errors'].append({'at': pd.iso(now), 'error': '%s: %s' % (name, type(e).__name__)})
+    try:
+        motor.register(state, now)                             # separador «Motor de sinais»: só regista, não envia
+    except Exception as e:                                     # um erro aqui nunca estraga a recolha
+        state['errors'].append({'at': pd.iso(now), 'error': 'motor de sinais: %s' % type(e).__name__})
     save()
     Path(a.out).write_text(json.dumps(public(state, now), ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(public(state, now)['counts']))

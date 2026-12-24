@@ -36,7 +36,7 @@ class Fontes(unittest.TestCase):
 
     def test_every_view_says_where_its_data_comes_from(self):
         views = re.findall(r'<div class="view" id="v-(\w+)" hidden>\s*(?:<div class="fontes" data-fontes="([^"]+)" data-campos="([^"]+)"></div>)?', PAGE)
-        esperado = {'overs': 'pinnapi', 'quedas': 'pinnapi', 'jogos': 'oddspapi', 'pensador': 'oddspapi pinnapi', 'backtest': 'oddspapi pinnapi',
+        esperado = {'overs': 'pinnapi', 'motor': 'pinnapi', 'quedas': 'pinnapi', 'jogos': 'oddspapi', 'pensador': 'oddspapi pinnapi', 'backtest': 'oddspapi pinnapi',
                     'equipas': 'oddspapi pinnapi', 'liquidacao': 'oddspapi pinnapi', 'estado': 'oddspapi pinnapi'}
         self.assertEqual({v: k for v, k, _ in views}, esperado)
         self.assertTrue(all('resultados' in c for _, _, c in views))
