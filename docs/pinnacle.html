@@ -268,6 +268,7 @@
     .panel { overflow: visible; }
   }
   .fontes { margin: 0 0 12px; padding: 8px 12px; border-left: 3px solid var(--line); color: var(--mut); font-size: .78rem; line-height: 1.45; }
+  details.mo-list { padding: 0; border: 0; background: none; } details.mo-list > summary { padding: 8px 0; font-size: 1.05rem; }
   .fontes p { margin: 0; } .fontes a { color: inherit; } .fontes details { margin: 4px 0 0; padding: 0; border: 0; background: none; }
   .fontes summary { cursor: pointer; font-size: .75rem; font-weight: 500; padding: 4px 0; } .fontes ul { margin: 2px 0 0; padding-left: 18px; }
 </style>
@@ -532,29 +533,36 @@
 
 <!-- MOTOR DE SINAIS (24/12/2026) -->
 <div class="view" id="v-motor" hidden>
-  <div class="fontes" data-fontes="pinnapi" data-campos="abertura resultados"></div>
+  <div class="fontes" data-fontes="pinnapi" data-campos="abertura fecho resultados"></div>
   <section>
-    <h2>Motor de sinais</h2>
-    <p class="sub">Classifica cada jogo pelas quedas de odds da última hora. Conta cada seleção que caiu 3 % ou mais entre duas fotografias (de 20 em 20 minutos).
-      Ainda nada está validado: não envia mensagens nem aposta.</p>
+    <h2>Motor de sinais: apostas simuladas</h2>
+    <p class="sub">O primeiro sinal de um jogo em cada estado regista uma aposta de 1 unidade, à odd da Pinnacle desse momento. A aposta não muda depois, mesmo que o sinal mude de lado.
+      Cada estado é uma estratégia à parte, e o resultado conta à parte dos golos. Não envia mensagens nem aposta dinheiro.</p>
+    <p class="sub">Meta: 300 apostas com resultado em cada estado antes de tirar conclusões.</p>
     <details><summary>Critérios e estados</summary>
       <ul>
+        <li>Conta cada seleção que caiu 3 % ou mais entre duas fotografias (de 20 em 20 minutos), nos últimos 60 minutos.</li>
         <li><b>A, largura:</b> 5 ou mais seleções a cair no mesmo sentido ao mesmo tempo, ou 4 mercados diferentes.</li>
         <li><b>B, vários mercados:</b> 2 ou mais mercados no mesmo sentido. «B+» junta resultado ou handicap com golos.</li>
         <li><b>C, força:</b> a mesma seleção faz nova mínima, a probabilidade sobe 2 pontos ou a odd cai 14 %.</li>
         <li><b>Confirmado 3/3:</b> A, B e C. <b>Confirmado 2/3:</b> dois dos três. <b>Pulso único:</b> só A.</li>
-        <li><b>Reversão:</b> depois de um sinal, o sentido contrário mexe com 3 mercados a cair ou com uma queda de 10 % ou mais.</li>
+        <li><b>Reversão:</b> depois de um sinal, o sentido contrário mexe com 3 mercados a cair ou com uma queda de 10 % ou mais. A aposta vai no último movimento.</li>
+        <li>Casa = vitória da casa, Fora = vitória de fora (sem 1X2, a odd é a do handicap −0,5). Mais ou Menos golos = Over ou Under 2,5; se a linha 2,5 não existir, a linha de meio golo principal.</li>
+        <li>Se não houver odd quando o sinal aparece, a aposta fica para a primeira recolha com odd em que o sinal se mantenha.</li>
         <li>«Mais golos» e «Menos golos» só têm o mercado do total, por isso chegam no máximo a 2/3.</li>
       </ul>
     </details>
     <div class="kpis" id="mo-kpis"></div>
-    <h2>Jogos por começar</h2>
-    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Estado</th><th>Sentido</th><th>Odd</th><th>Último movimento</th></tr></thead><tbody id="mo-next"></tbody></table></div>
-    <h2>Como correram</h2>
-    <p class="sub">Conta o último estado com sinal antes do início, à odd desse momento. Casa = vitória da casa, Fora = vitória de fora (sem 1X2, a odd é a do handicap −0,5), Mais ou Menos golos = Over ou Under 2,5. Numa reversão conta o último movimento.</p>
-    <div class="panel"><table><thead><tr><th>Estado</th><th>Jogos</th><th>Acertou</th><th>A Pinnacle dava</th><th>Lucro a 1 u</th></tr></thead><tbody id="mo-summary"></tbody></table></div>
-    <h2>Jogos terminados</h2>
-    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Estado</th><th>Sentido</th><th>Resultado</th></tr></thead><tbody id="mo-rows"></tbody></table></div>
+    <h2>Resultados por estado</h2>
+    <p class="sub">CLV: a odd apostada comparada com a odd justa no fecho (a última antes do início). «Sem mexer» é o CLV que teria se o mercado não se mexesse depois da aposta, ou seja, a margem da casa.
+      O sinal só mostra valor se o CLV ficar acima disso, e só dá lucro se ficar acima de zero. Não depende dos resultados e estabiliza mais depressa do que o ROI.</p>
+    <div class="panel"><table><thead><tr><th>Estado</th><th>Com resultado</th><th>Acertou</th><th>A Pinnacle dava</th><th>Lucro e ROI</th><th>CLV</th></tr></thead><tbody id="mo-summary"></tbody></table></div>
+    <details class="mo-list"><summary id="mo-open-title">Apostas em aberto</summary>
+      <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Estado</th><th>Aposta</th><th>Odd</th><th>Registada</th></tr></thead><tbody id="mo-open"></tbody></table></div>
+    </details>
+    <details class="mo-list"><summary id="mo-past-title">Apostas de jogos começados</summary>
+      <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Estado</th><th>Aposta</th><th>Resultado</th><th>CLV</th></tr></thead><tbody id="mo-past"></tbody></table></div>
+    </details>
   </section>
 </div>
 
@@ -888,44 +896,59 @@
     }).join('') || '<tr><td colspan="5" class="empty">O teste começa com os jogos de 24/12.</td></tr>';
   }
 
-  // ---------------------------------------------------------------- motor de sinais
-  var MO_STATE = {CONFIRMED_3_3: ['Confirmado 3/3', 'r'], CONFIRMED_2_3: ['Confirmado 2/3', ''], REVERSAL: ['Reversão', 'u'],
-    SINGLE_PULSE: ['Pulso único', ''], EVER_REVERSED: ['Teve reversão antes (repete jogos de cima)', '']};
-  var MO_DIR = {HOME: 'Casa', AWAY: 'Fora', OVER: 'Mais golos', UNDER: 'Menos golos'};
+  // ---------------------------------------------------------------- motor de sinais (apostas simuladas)
+  var MO_STATE = {CONFIRMED_3_3: ['Confirmado 3/3', 'r'], CONFIRMED_2_3: ['Confirmado 2/3', ''], REVERSAL: ['Reversão', 'u'], SINGLE_PULSE: ['Pulso único', '']};
+  function moBet(r) {
+    var p = String(r.key || '').split('|');
+    if (p[0] === 'tot') return (p[2] === 'over' ? 'Mais de ' : 'Menos de ') + p[1].replace('.', ',');
+    return (r.direction === 'HOME' ? 'Vitória casa' : 'Vitória fora') + (p[0] === 'ah' ? ' (HA −0,5)' : '');
+  }
+  var MO_DIR = {HOME: 'casa', AWAY: 'fora', OVER: 'mais golos', UNDER: 'menos golos'};
   function renderMotor(M) {
-    var now = Date.now(), next = (M.upcoming || []).filter(function (r) { return Date.parse(r.kickoff) > now; }), past = M.past || [], sum = M.summary || [];
-    var count = function (state) { return next.filter(function (r) { return r.state === state; }).length; };
-    var settled = sum.reduce(function (n, x) { return n + (x.state === 'EVER_REVERSED' ? 0 : x.settled); }, 0);
+    var now = Date.now(), open = (M.open || []).filter(function (r) { return Date.parse(r.kickoff) > now; }), past = M.past || [], sum = M.summary || [], target = M.target || 300;
+    var settled = sum.reduce(function (n, x) { return n + x.settled; }, 0);
+    var waiting = open.length + (M.open_total || 0) - (M.open || []).length, started = M.past_total || 0;
+    var muted = function (t) { return '<span class="muted">' + t + '</span>'; };
+    var name = function (s) { return (MO_STATE[s] || [s])[0]; };
     var game = function (r) {
-      return '<td>' + when(r.kickoff) + '</td><td><b>' + esc(r.home) + '</b> – <b>' + esc(r.away) + '</b><br><span class="muted">' + esc(r.league) + '</span></td>';
+      return '<td>' + when(r.kickoff) + '</td><td><b>' + esc(r.home) + '</b> – <b>' + esc(r.away) + '</b><br>' + muted(esc(r.league)) + '</td>';
     };
     var state = function (r) {
       var s = MO_STATE[r.state] || [r.state, ''], crit = String(r.criteria || '').split('').map(function (c) { return c === 'B' && r.bonus ? 'B+' : c; }).join(' · ');
-      return '<td><span class="chip ' + s[1] + '">' + s[0] + '</span><br><span class="muted">' + crit + (r.reversed && r.state !== 'REVERSAL' ? ' · teve reversão antes' : '') + '</span></td>';
+      var changed = r.now && (r.now.state !== r.state || r.now.direction !== r.direction);
+      return '<td><span class="chip ' + s[1] + '">' + s[0] + '</span><br>' + muted(crit + (changed ? ' · agora: ' + name(r.now.state) + (r.now.direction ? ', ' + MO_DIR[r.now.direction] : '') : '')) + '</td>';
     };
-    var side = function (r) {
-      return '<td>' + (MO_DIR[r.direction] ? '<b>' + MO_DIR[r.direction] + '</b>' : '<span class="muted">sem sentido</span>') +
-        (r.against && MO_DIR[r.against] ? '<br><span class="muted">contra ' + MO_DIR[r.against] + '</span>' : '') + '</td>';
+    var bet = function (r) {
+      return '<b>' + esc(moBet(r)) + '</b>' + (r.against ? '<br>' + muted('contra ' + MO_DIR[r.against]) : '');
     };
-    document.getElementById('n-motor').textContent = next.length;
+    var signed = function (x) { return (x > 0 ? '+' : '') + num(x) + ' u'; };
+    var list = function (id, title, total, shown, order) {
+      document.getElementById(id).textContent = title + ' (' + total + ')' + (total > shown ? ': ' + order + ' ' + shown : '');
+    };
+    list('mo-open-title', 'Apostas em aberto', waiting, open.length, 'as próximas');
+    list('mo-past-title', 'Apostas de jogos começados', started, past.length, 'as últimas');
+    document.getElementById('n-motor').textContent = waiting;
     document.getElementById('mo-kpis').innerHTML =
-      kpi('Por começar', next.length, count('CONFIRMED_3_3') + ' em 3/3 · ' + count('REVERSAL') + ' em reversão') +
-      kpi('Terminados', M.past_total || 0, settled + ' com resultado') +
-      kpi('A medir desde', M.since ? when(M.since) : '—', M.since ? 'janela de ' + (M.window_minutes || 60) + ' minutos' : 'começa na próxima recolha');
-    document.getElementById('mo-next').innerHTML = next.map(function (r) {
-      return '<tr>' + game(r) + state(r) + side(r) + '<td>' + (r.odd ? num(r.odd) : '<span class="muted">sem odd</span>') + '</td><td>' +
-        (r.last_move_at ? when(r.last_move_at) : '—') + (r.max_pct ? '<br><span class="muted">maior queda ' + num(r.max_pct, 1) + ' %</span>' : '') + '</td></tr>';
-    }).join('') || '<tr><td colspan="6" class="empty">Nenhum jogo com sinal neste momento.</td></tr>';
+      kpi('Apostas em aberto', waiting, 'em jogos por começar') +
+      kpi('Com resultado', settled, 'de ' + started + ' apostas em jogos começados') +
+      kpi('A medir desde', M.since ? when(M.since) : '—', M.since ? 'regra fixa' : 'começa na próxima recolha');
     document.getElementById('mo-summary').innerHTML = sum.map(function (x) {
-      return '<tr><td><b>' + (MO_STATE[x.state] || [x.state])[0] + '</b></td><td>' + x.games + '</td><td>' + rate(x.hits, x.settled) + '</td><td>' +
-        pct(x.fair, 0) + (x.fair_n && x.fair_n !== x.settled ? '<br><span class="muted">em ' + x.fair_n + ', acertou ' + pct(x.hit_fair, 0) + '</span>' : '') +
-        '</td><td class="' + cls(x.units) + '">' + (x.units == null ? '—' : (x.units > 0 ? '+' : '') + num(x.units) + ' u <span class="muted">' + spct(x.roi) + '</span>') + '</td></tr>';
-    }).join('') || '<tr><td colspan="5" class="empty">Ainda sem dados.</td></tr>';
-    document.getElementById('mo-rows').innerHTML = past.map(function (r) {
-      return '<tr>' + game(r) + state(r) + side(r) + '<td>' +
-        (!r.ft ? '<span class="muted">por liquidar</span>' : '<b class="' + (r.hit === true ? 'pos' : r.hit === false ? 'neg' : '') + '">' + r.ft[0] + '-' + r.ft[1] + '</b> ' +
-          (r.hit === true ? 'deu' : r.hit === false ? 'não deu' : '')) + '</td></tr>';
-    }).join('') || '<tr><td colspan="5" class="empty">Ainda nenhum jogo terminado.</td></tr>';
+      var ci = x.roi_ci == null ? '' : '<br>' + muted('entre ' + spct(x.roi - x.roi_ci) + ' e ' + spct(x.roi + x.roi_ci));
+      return '<tr><td><b>' + name(x.state) + '</b></td><td><b>' + x.settled + '</b> ' + muted('/ ' + target) + '<br>' + muted(x.bets + ' apostas') + '</td><td>' + rate(x.hits, x.settled) + '</td><td>' +
+        pct(x.fair, 0) + (x.fair_n && x.fair_n !== x.settled ? '<br>' + muted('em ' + x.fair_n + ', acertou ' + pct(x.hit_fair, 0)) : '') + '</td><td>' +
+        (x.units == null ? '—' : '<b class="' + cls(x.units) + '">' + signed(x.units) + '</b> ' + muted('ROI ' + spct(x.roi) + ' · odd média ' + num(x.odd)) + ci) + '</td><td>' +
+        (x.clv == null ? '—' : '<b class="' + cls(x.clv) + '">' + spct(x.clv) + '</b> ' + muted('em ' + x.clv_n) + (x.clv_still == null ? '' : '<br>' + muted('sem mexer: ' + spct(x.clv_still)))) + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" class="empty">Ainda sem apostas.</td></tr>';
+    document.getElementById('mo-open').innerHTML = open.map(function (r) {
+      return '<tr>' + game(r) + state(r) + '<td>' + bet(r) + '</td><td>' + num(r.odd) + (r.close_odd && r.close_odd !== r.odd ? '<br>' + muted('agora ' + num(r.close_odd)) : '') +
+        '</td><td>' + when(r.at) + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" class="empty">Nenhuma aposta em aberto.</td></tr>';
+    document.getElementById('mo-past').innerHTML = past.map(function (r) {
+      var res = !r.ft ? muted('por liquidar') : '<b class="' + (r.hit ? 'pos' : 'neg') + '">' + r.ft[0] + '-' + r.ft[1] + '</b> ' + (r.hit ? 'deu' : 'não deu') +
+        ' <span class="' + cls(r.pl) + '">' + signed(r.pl) + '</span>';
+      return '<tr>' + game(r) + state(r) + '<td>' + bet(r) + '<br>' + muted('odd ' + num(r.odd) + ' · ' + when(r.at)) + '</td><td>' + res + '</td><td>' +
+        (r.clv == null ? muted('—') : '<span class="' + cls(r.clv) + '">' + spct(r.clv) + '</span>') + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" class="empty">Ainda nenhum jogo com aposta começou.</td></tr>';
   }
 
   // ---------------------------------------------------------------- Quedas múltiplas

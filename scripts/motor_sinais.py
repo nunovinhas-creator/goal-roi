@@ -1,18 +1,21 @@
-"""Separador «Motor de sinais»: aplica scripts/odds_signal_engine.py às odds da recolha ao vivo (pedido de 24/12/2026).
+"""Separador «Motor de sinais»: scripts/odds_signal_engine.py sobre a recolha ao vivo, com apostas simuladas (24/12/2026).
 
 Cada seleção cuja odd caiu pelo menos MIN_DROP % entre duas fotografias (de 20 em 20 min) é um evento. Para os eventos
 da mesma fotografia e no mesmo sentido:
   extra_lines_same_min = as outras seleções a cair;
   num_markets_dropping = os mercados diferentes a cair (1X2, handicap, total, golos da casa, golos de fora).
 
-Corre dentro de scripts/pinnapi_live.py. Guarda em state['motor_sinais'] o último estado diferente de IGNORE que cada
-jogo teve antes do início (e se alguma vez esteve em reversão) e mede o resultado depois. Não envia Telegram, não aposta
-e não altera outras regras.
+Aposta simulada: o primeiro sinal de um jogo em cada estado regista 1 unidade no sentido do sinal, à odd dessa recolha
+(se nessa recolha não houver odd, na primeira em que houver e o sinal se mantiver). Cada estado é uma estratégia à
+parte (o mesmo jogo pode ter uma aposta em 2/3 e outra em 3/3) e o resultado conta à parte dos golos. Se o sinal mudar
+de lado depois, não se aposta o contrário. O registo não muda; só se vai guardando o último preço antes do início,
+para o CLV. Casa = vitória da casa, Fora = vitória de fora (sem 1X2, o handicap -0,5, que paga o mesmo), Mais/Menos
+golos = Over/Under 2,5 (se não houver, a linha de meio golo principal). Numa reversão segue-se o último movimento.
 
-Resultado medido pelo sentido: Casa = vitória da casa, Fora = vitória de fora, Mais/Menos golos = Over/Under 2,5.
-Numa reversão segue-se o último movimento. Em jogos sem 1X2, a odd da vitória é a do handicap -0,5 (paga o mesmo).
+Corre dentro de scripts/pinnapi_live.py. Não envia Telegram, não aposta dinheiro e não altera outras regras.
 """
 import datetime as dt
+import math
 
 import alerta_quedas_multiplas as quedas
 import drops_brain as br
@@ -21,13 +24,20 @@ import odds_signal_engine as engine
 import pinnacle_drops as pd
 
 BOX = 'motor_sinais'
-MIN_DROP = 3.0           # % entre duas fotografias para a seleção contar (o mesmo mínimo pedido ao /api/drops da pinnapi)
-KEEP_DAYS = 90
-PAGE_UPCOMING = 150
-PAGE_PAST = 200
+RULES = 1                               # subir se mudar um limiar ou a regra de aposta: o teste recomeça
+MIN_DROP = 3.0                          # % entre duas fotografias para a seleção contar (o mesmo do /api/drops da pinnapi)
+FRESH = dt.timedelta(minutes=25)        # só se aposta em odds vistas nesta recolha
+TARGET = 300                            # apostas com resultado, por estado, antes de concluir
+CI_MIN = 30                             # abaixo disto o intervalo do ROI não diz nada
+KEEP_DAYS = 400
+PAGE_OPEN = 100
+PAGE_PAST = 50
+STATES = (engine.CONFIRMED_3_3, engine.CONFIRMED_2_3, engine.REVERSAL, engine.SINGLE_PULSE)
 CONFIG = engine.Config()
 BETS = {engine.HOME: ('ml|home', 'ah|-0.5|home'), engine.AWAY: ('ml|away', 'ah|0.5|away'),   # a chave ah leva a linha da casa
         engine.OVER: ('tot|2.5|over',), engine.UNDER: ('tot|2.5|under',)}
+SIDES = {engine.OVER: 'over', engine.UNDER: 'under'}
+AXIS = {engine.HOME: 'resultado', engine.AWAY: 'resultado', engine.OVER: 'golos', engine.UNDER: 'golos'}
 
 
 def _line(x):
@@ -91,83 +101,146 @@ def classify_game(ev, kickoff, as_of, config=CONFIG):
     return engine.classify_match(events, config, as_of=as_of) if events else None
 
 
-def _record(ev, kickoff, signal, now):
-    card = mkt.close_card(ev, kickoff, quedas._cov(ev, kickoff))
-    gone = ev.get('gone') or {}
-    key = next((k for k in BETS.get(signal.direction, ()) if k in card and k not in gone), None)
-    odd = card[key]['c'] if key else None
-    fair = br.fair(card, key, 'c') if key else None
-    found = signal.directions.get(signal.direction)
-    return {'kickoff': ev.get('starts'), 'home': ev.get('home'), 'away': ev.get('away'), 'league': ev.get('league'),
-            'at': pd.iso(now), 'state': signal.state, 'direction': signal.direction, 'against': signal.against,
+def _quote(ev, card, key):
+    """(odd, probabilidade sem margem) da seleção nesta recolha; (None, None) se não é oferecida."""
+    if key not in card or key in (ev.get('gone') or {}):
+        return None, None
+    fair = br.fair(card, key, 'c')
+    return card[key]['c'], round(fair, 4) if fair else None
+
+
+def _pick(ev, card, direction):
+    """Seleção a apostar no sentido do sinal: (chave, odd, probabilidade justa), ou None se não há odd.
+
+    Over/Under sem a linha 2,5: a linha de meio golo com as duas odds mais parecidas (a principal)."""
+    keys = list(BETS[direction])
+    if direction in SIDES:
+        main = []
+        for key in card:
+            m = mkt.parse(key)
+            if m['type'] == 'tot' and m['side'] == 'over' and m['line'] % 1 == 0.5:
+                over, under = _quote(ev, card, key)[0], _quote(ev, card, key[:-4] + 'under')[0]
+                if over and under:
+                    main.append((abs(over - under), m['line'], key[:-4] + SIDES[direction]))
+        if main:
+            keys.append(min(main)[2])
+    for key in keys:
+        odd, fair = _quote(ev, card, key)
+        if odd:
+            return key, odd, fair
+    return None
+
+
+def _bet(eid, ev, signal, pick, now):
+    key, odd, fair = pick
+    return {'eid': eid, 'rules': RULES, 'state': signal.state, 'direction': signal.direction, 'against': signal.against,
             'criteria': ''.join(c for c, met in zip('ABC', signal.criteria) if met), 'bonus': signal.bonus,
-            'markets': list(found.markets) if found else [], 'max_pct': round(found.max_pct, 1) if found else None,
-            'last_move_at': pd.iso(signal.last_move_at) if signal.last_move_at else None,
-            'odd': odd, 'fair': round(fair, 4) if fair else None, 'current': True}
+            'at': pd.iso(now), 'kickoff': ev.get('starts'), 'home': ev.get('home'), 'away': ev.get('away'),
+            'league': ev.get('league'), 'key': key, 'odd': odd, 'fair': fair, 'close_odd': odd, 'close_fair': fair}
 
 
 def register(state, now):
-    """Classifica os jogos por começar; guarda o último estado com sinal (current = ainda o tem nesta fotografia)."""
-    box = state.setdefault(BOX, {'since': pd.iso(now), 'games': {}})
-    games = box['games']
+    """Em cada recolha: atualiza o preço de fecho das apostas por começar e aposta nos estados novos."""
+    box = state.setdefault(BOX, {})
+    box.setdefault('since', pd.iso(now))
+    bets = box.setdefault('bets', {})
     limit = now - dt.timedelta(days=KEEP_DAYS)
-    for eid in [e for e, r in games.items() if (pd.utc(r.get('kickoff')) or now) < limit]:
-        del games[eid]
+    for ident in [i for i, b in bets.items() if (pd.utc(b.get('kickoff')) or now) < limit]:
+        del bets[ident]
+    mine = {}
+    for bet in bets.values():
+        mine.setdefault(bet['eid'], []).append(bet)
+    current = box['current'] = {}                       # estado de cada jogo por começar nesta recolha
     for eid, ev in (state.get('events') or {}).items():
-        kickoff = pd.utc(ev.get('starts'))
+        kickoff, seen = pd.utc(ev.get('starts')), pd.utc(ev.get('last_seen'))
         if not kickoff or kickoff <= now:
-            continue                                    # depois do início o registo fica como estava
+            continue                                    # depois do início nada muda
+        for bet in mine.get(eid, []):
+            bet['kickoff'] = ev.get('starts')           # a hora pode mudar
+        if not seen or now - seen > FRESH:
+            continue                                    # sem odds desta recolha: não se aposta nem se atualiza
+        card = mkt.close_card(ev, kickoff, quedas._cov(ev, kickoff))
+        for bet in mine.get(eid, []):
+            if bet.get('key'):
+                bet['close_odd'], bet['close_fair'] = _quote(ev, card, bet['key'])
         signal = classify_game(ev, kickoff, now)
-        if signal and signal.state != engine.IGNORE:
-            before = (games.get(eid) or {}).get('reversed')       # a janela anda: a reversão antiga não se perde
-            games[eid] = dict(_record(ev, kickoff, signal, now), reversed=bool(before) or signal.state == engine.REVERSAL)
-        elif eid in games:
-            games[eid]['current'] = False
-            games[eid]['kickoff'] = ev.get('starts')    # a hora pode mudar
+        if not signal or signal.state == engine.IGNORE:
+            continue
+        current[eid] = {'state': signal.state, 'direction': signal.direction}
+        if not signal.direction:
+            continue                                    # reversão com os dois lados a mexer ao mesmo tempo
+        ident = '%s|%s|%s' % (eid, signal.state, AXIS[signal.direction])
+        if (bets.get(ident) or {}).get('rules') != RULES:
+            pick = _pick(ev, card, signal.direction)
+            if pick:
+                bets[ident] = _bet(eid, ev, signal, pick, now)
     return box
 
 
-def hit(direction, ft):
-    """True/False conforme o sentido saiu; None sem resultado ou sem sentido."""
-    if not ft or not direction:
+def bet_games(state):
+    """Jogos com aposta simulada (a liquidação procura-os logo a seguir aos jogos com alerta)."""
+    return {b['eid'] for b in ((state.get(BOX) or {}).get('bets') or {}).values()}
+
+
+def hit(key, ft):
+    """True/False conforme a aposta ganhou (1X2, handicap de meio golo ou total de meio golo); None sem resultado."""
+    if not ft:
         return None
-    home, away = ft
-    return {engine.HOME: home > away, engine.AWAY: away > home,
-            engine.OVER: home + away > 2.5, engine.UNDER: home + away < 2.5}[direction]
+    m, (home, away) = mkt.parse(key), ft
+    if m['type'] == 'tot':
+        return home + away > m['line'] if m['side'] == 'over' else home + away < m['line']
+    return home > away if m['side'] == 'home' else away > home
+
+
+def _mean(values):
+    return round(sum(values) / len(values), 4) if values else None
+
+
+def _interval(values):
+    """Meia largura do intervalo de 95 % da média (aproximação normal), a partir de CI_MIN apostas."""
+    if len(values) < CI_MIN:
+        return None
+    mean = sum(values) / len(values)
+    var = sum((v - mean) ** 2 for v in values) / (len(values) - 1)
+    return round(1.96 * math.sqrt(var / len(values)), 4)
 
 
 def _summary(rows):
-    mean = lambda xs: round(sum(xs) / len(xs), 4) if xs else None  # noqa: E731
     out = []
-    groups = [(name, [r for r in rows if r['state'] == name])
-              for name in (engine.CONFIRMED_3_3, engine.CONFIRMED_2_3, engine.REVERSAL, engine.SINGLE_PULSE)]
-    groups.append(('EVER_REVERSED', [r for r in rows if r.get('reversed')]))      # repete jogos das linhas acima
-    for name, mine in groups:
+    for name in STATES:
+        mine = [r for r in rows if r['state'] == name]
         done = [r for r in mine if r['hit'] is not None]
         fair = [r for r in done if r['fair']]
-        pl = [r['odd'] - 1 if r['hit'] else -1 for r in done if r['odd']]
-        out.append({'state': name, 'games': len(mine), 'settled': len(done), 'hits': sum(r['hit'] for r in done),
-                    'hit': mean([r['hit'] for r in done]), 'fair_n': len(fair), 'fair': mean([r['fair'] for r in fair]),
-                    'hit_fair': mean([r['hit'] for r in fair]), 'priced': len(pl),
-                    'units': round(sum(pl), 2) if pl else None, 'roi': mean(pl)})
+        pl = [r['pl'] for r in done]
+        clv = [r['clv'] for r in mine if r['clv'] is not None]
+        still = [r['still'] for r in mine if r['still'] is not None]
+        out.append({'state': name, 'bets': len(mine), 'settled': len(done), 'hits': sum(r['hit'] for r in done),
+                    'hit': _mean([r['hit'] for r in done]), 'fair_n': len(fair), 'fair': _mean([r['fair'] for r in fair]),
+                    'hit_fair': _mean([r['hit'] for r in fair]),
+                    'odd': _mean([r['odd'] for r in done]), 'units': round(sum(pl), 2) if pl else None,
+                    'roi': _mean(pl), 'roi_ci': _interval(pl), 'clv': _mean(clv), 'clv_n': len(clv), 'clv_still': _mean(still)})
     return out
 
 
 def public(state, now):
     box, games = state.get(BOX) or {}, state.get('games') or {}
-    upcoming, past = [], []
-    for eid, rec in (box.get('games') or {}).items():
-        kickoff = pd.utc(rec.get('kickoff'))
-        if not kickoff:
+    current = box.get('current') or {}
+    rows = []
+    for bet in (box.get('bets') or {}).values():
+        kickoff = pd.utc(bet.get('kickoff'))
+        if not kickoff or bet.get('rules') != RULES:
             continue
-        if kickoff > now:
-            if rec.get('current'):
-                upcoming.append(dict(rec, eid=eid))
-            continue
-        ft = quedas._score(games.get(eid))
-        past.append(dict(rec, eid=eid, ft=ft, hit=hit(rec.get('direction'), ft)))
-    upcoming.sort(key=lambda r: (r['kickoff'], r['eid']))
-    past.sort(key=lambda r: (r['kickoff'], r['eid']), reverse=True)
-    return {'since': box.get('since'), 'window_minutes': CONFIG.window_minutes, 'min_drop': MIN_DROP,
-            'upcoming_total': len(upcoming), 'upcoming': upcoming[:PAGE_UPCOMING], 'past_total': len(past),
-            'past': past[:PAGE_PAST], 'summary': _summary(past)}
+        started = kickoff <= now
+        ft = quedas._score(games.get(bet['eid'])) if started else None
+        won, odd, close = hit(bet['key'], ft), bet['odd'], bet.get('close_fair')
+        clv = round(odd * close - 1, 4) if started and close else None
+        rows.append(dict(bet, started=started, ft=ft, hit=won,
+                         pl=None if won is None else round(odd - 1 if won else -1, 4), clv=clv,
+                         still=round(odd * bet['fair'] - 1, 4) if clv is not None and bet.get('fair') else None,
+                         now=None if started else current.get(bet['eid'])))
+    order = lambda r: (r['kickoff'], r['eid'], r['at'])      # noqa: E731
+    waiting = sorted((r for r in rows if not r['started']), key=order)
+    past = sorted((r for r in rows if r['started']), key=order, reverse=True)
+    return {'since': box.get('since'), 'rules': RULES, 'target': TARGET, 'window_minutes': CONFIG.window_minutes,
+            'min_drop': MIN_DROP, 'open_total': len(waiting), 'open': waiting[:PAGE_OPEN], 'past_total': len(past),
+            'past': past[:PAGE_PAST], 'summary': _summary(rows)}
