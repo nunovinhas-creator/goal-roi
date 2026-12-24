@@ -536,8 +536,8 @@
   <div class="fontes" data-fontes="pinnapi" data-campos="abertura fecho resultados"></div>
   <section>
     <h2>Motor de sinais: apostas simuladas</h2>
-    <p class="sub">O primeiro sinal de um jogo em cada estado regista uma aposta de 1 unidade, à odd da Pinnacle desse momento. A aposta não muda depois, mesmo que o sinal mude de lado.
-      Cada estado é uma estratégia à parte, e o resultado conta à parte dos golos. Não envia mensagens nem aposta dinheiro.</p>
+    <p class="sub">O primeiro sinal de um jogo regista uma aposta de 1 unidade, à odd da Pinnacle desse momento. A aposta não muda depois, mesmo que o sinal mude de lado.
+      Cada jogo tem no máximo uma aposta no resultado (casa ou fora) e uma nos golos (mais ou menos), nunca nos dois lados. Não envia mensagens nem aposta dinheiro.</p>
     <p class="sub">Meta: 300 apostas com resultado em cada estado antes de tirar conclusões.</p>
     <details><summary>Critérios e estados</summary>
       <ul>
@@ -546,9 +546,10 @@
         <li><b>B, vários mercados:</b> 2 ou mais mercados no mesmo sentido. «B+» junta resultado ou handicap com golos.</li>
         <li><b>C, força:</b> a mesma seleção faz nova mínima, a probabilidade sobe 2 pontos ou a odd cai 14 %.</li>
         <li><b>Confirmado 3/3:</b> A, B e C. <b>Confirmado 2/3:</b> dois dos três. <b>Pulso único:</b> só A.</li>
-        <li><b>Reversão:</b> depois de um sinal, o sentido contrário mexe com 3 mercados a cair ou com uma queda de 10 % ou mais. A aposta vai no último movimento.</li>
+        <li><b>Reversão:</b> depois de um sinal, o sentido contrário mexe com 3 mercados a cair ou com uma queda de 10 % ou mais. Só dá aposta, no último movimento, se o jogo ainda não tiver uma.</li>
         <li>Casa = vitória da casa, Fora = vitória de fora (sem 1X2, a odd é a do handicap −0,5). Mais ou Menos golos = Over ou Under 2,5; se a linha 2,5 não existir, a linha de meio golo principal.</li>
         <li>Se não houver odd quando o sinal aparece, a aposta fica para a primeira recolha com odd em que o sinal se mantenha.</li>
+        <li>Cada aposta conta no estado que o jogo tinha quando foi registada.</li>
         <li>«Mais golos» e «Menos golos» só têm o mercado do total, por isso chegam no máximo a 2/3.</li>
       </ul>
     </details>

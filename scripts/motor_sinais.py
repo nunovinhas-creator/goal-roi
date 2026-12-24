@@ -5,11 +5,11 @@ da mesma fotografia e no mesmo sentido:
   extra_lines_same_min = as outras seleções a cair;
   num_markets_dropping = os mercados diferentes a cair (1X2, handicap, total, golos da casa, golos de fora).
 
-Aposta simulada: o primeiro sinal de um jogo em cada estado regista 1 unidade no sentido do sinal, à odd dessa recolha
-(se nessa recolha não houver odd, na primeira em que houver e o sinal se mantiver). Cada estado é uma estratégia à
-parte (o mesmo jogo pode ter uma aposta em 2/3 e outra em 3/3) e o resultado conta à parte dos golos. Se o sinal mudar
-de lado depois, não se aposta o contrário. O registo não muda; só se vai guardando o último preço antes do início,
-para o CLV. Casa = vitória da casa, Fora = vitória de fora (sem 1X2, o handicap -0,5, que paga o mesmo), Mais/Menos
+Aposta simulada: o primeiro sinal de um jogo regista 1 unidade no sentido do sinal, à odd dessa recolha (se nessa
+recolha não houver odd, na primeira em que houver e o sinal se mantiver). Cada jogo tem no máximo uma aposta no
+resultado (casa ou fora) e uma nos golos (mais ou menos): se o sinal mudar de lado ou de estado, não se aposta outra
+vez. Conta no estado que o jogo tinha nesse momento. O registo não muda; só se vai guardando o último preço antes do
+início, para o CLV. Casa = vitória da casa, Fora = vitória de fora (sem 1X2, o handicap -0,5, que paga o mesmo), Mais/Menos
 golos = Over/Under 2,5 (se não houver, a linha de meio golo principal). Numa reversão segue-se o último movimento.
 
 Corre dentro de scripts/pinnapi_live.py. Não envia Telegram, não aposta dinheiro e não altera outras regras.
@@ -24,7 +24,7 @@ import odds_signal_engine as engine
 import pinnacle_drops as pd
 
 BOX = 'motor_sinais'
-RULES = 1                               # subir se mudar um limiar ou a regra de aposta: o teste recomeça
+RULES = 2                               # subir se mudar um limiar ou a regra de aposta: o teste recomeça
 MIN_DROP = 3.0                          # % entre duas fotografias para a seleção contar (o mesmo do /api/drops da pinnapi)
 FRESH = dt.timedelta(minutes=25)        # só se aposta em odds vistas nesta recolha
 TARGET = 300                            # apostas com resultado, por estado, antes de concluir
@@ -139,11 +139,23 @@ def _bet(eid, ev, signal, pick, now):
             'league': ev.get('league'), 'key': key, 'odd': odd, 'fair': fair, 'close_odd': odd, 'close_fair': fair}
 
 
+def _one_side(bets):
+    """No máximo uma aposta por jogo e tipo (resultado, golos): fica a primeira.
+
+    A regra 1 (só na noite de 24/12/2026) apostava em cada estado, e o mesmo jogo podia ter casa e fora. A primeira
+    aposta é a que a regra 2 teria feito, por isso passa; as outras saem."""
+    out = {}
+    for bet in sorted(bets.values(), key=lambda b: b['at']):
+        if bet.get('rules') in (1, RULES):
+            out.setdefault('%s|%s' % (bet['eid'], AXIS[bet['direction']]), dict(bet, rules=RULES))
+    return out
+
+
 def register(state, now):
-    """Em cada recolha: atualiza o preço de fecho das apostas por começar e aposta nos estados novos."""
+    """Em cada recolha: atualiza o preço de fecho das apostas por começar e aposta nos jogos com sinal ainda sem aposta."""
     box = state.setdefault(BOX, {})
     box.setdefault('since', pd.iso(now))
-    bets = box.setdefault('bets', {})
+    bets = box['bets'] = _one_side(box.get('bets') or {})
     limit = now - dt.timedelta(days=KEEP_DAYS)
     for ident in [i for i, b in bets.items() if (pd.utc(b.get('kickoff')) or now) < limit]:
         del bets[ident]
@@ -169,8 +181,8 @@ def register(state, now):
         current[eid] = {'state': signal.state, 'direction': signal.direction}
         if not signal.direction:
             continue                                    # reversão com os dois lados a mexer ao mesmo tempo
-        ident = '%s|%s|%s' % (eid, signal.state, AXIS[signal.direction])
-        if (bets.get(ident) or {}).get('rules') != RULES:
+        ident = '%s|%s' % (eid, AXIS[signal.direction])
+        if ident not in bets:
             pick = _pick(ev, card, signal.direction)
             if pick:
                 bets[ident] = _bet(eid, ev, signal, pick, now)
