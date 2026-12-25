@@ -1,0 +1,10 @@
+{
+ "nota": "Diagnóstico feito DEPOIS de ver P2. Não altera o veredicto registado em p2.json; serve para o interpretar.",
+ "pergunta": "O resultado de P2 depende de preços da Betfair soltos antes do fecho?",
+ "margem_betfair_antes_do_fecho": {"1x2": {"p5": 0.004, "mediana": 0.018, "p95": 0.064, "fora_de_-1%_a_+3%": 0.27}, "ou": {"p5": 0.007, "mediana": 0.021, "p95": 0.104, "fora_de_-1%_a_+3%": 0.32}},
+ "coeficiente_da_versao_xg_com_a_de_remates_na_mesma_regressao": {
+  "1x2": {"betfair_todos": {"n": 2052, "coef": 0.136, "ic95": [0.019, 0.252]}, "betfair_margem_-1%_a_+3%": {"n": 1500, "coef": 0.0, "ic95": [-0.051, 0.05]}, "media_das_casas": {"n": 2061, "coef": 0.029, "ic95": [-0.02, 0.078]}},
+  "ou": {"betfair_todos": {"n": 1997, "coef": 0.047, "ic95": [-0.039, 0.132]}, "betfair_margem_-1%_a_+3%": {"n": 1343, "coef": -0.083, "ic95": [-0.143, -0.024]}, "media_das_casas": {"n": 2061, "coef": -0.035, "ic95": [-0.077, 0.007]}}
+ },
+ "conclusao": "Com preços limpos ou com a média das casas, o xG não acrescenta nada aos remates na previsão do movimento. O PASSA de P2 vem de preços soltos que se corrigem até ao fecho."
+}

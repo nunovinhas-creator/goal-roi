@@ -2,6 +2,17 @@
 
 A mais recente em cima. Uma decisão tomada depois de ver um resultado diz isso mesmo.
 
+## 25/12/2026, depois de P1 e P2
+
+- **P1 falhou.** Em 17 307 jogos de mais/menos 2,5 e 17 359 de 1X2, juntar o modelo à Pinnacle não melhora a previsão. O modelo de golos e
+  remates fica fechado. Nenhuma das versões A a E mostrou ganho.
+- **P2 passou pelo critério escrito, no 1X2, mas o resultado não se aguenta.** Visto depois: em 27 % dos jogos a Betfair tinha uma margem
+  anormal antes do fecho. Sem esses jogos, ou com a média das casas como referência, o efeito do xG desaparece
+  (`resultados/diagnostico_p2.json`). O veredicto registado não se altera; a leitura é que P2 não dá razão para avançar.
+- **Falha do protocolo.** A qualidade dos preços da Betfair devia ter sido medida antes de congelar P2, como se fez com os da Pinnacle. O
+  próprio registo de decisões já avisava que um preço de entrada com ruído faz passar um teste de movimento.
+- **O que fica de útil:** o xG prevê os golos um pouco melhor do que os remates. Mesmo assim, o modelo sozinho continua pior do que o mercado.
+
 ## 25/12/2026, depois da afinação e antes de P1
 
 - **Parâmetros no limite da grelha.** A penalização (5) e o peso da forma em B e C (1) ficaram no extremo das opções. A grelha não se

@@ -3,7 +3,13 @@
 Módulo de investigação, separado do resto do goal-roi. Pergunta: as estatísticas das equipas dizem alguma coisa que o preço da
 Pinnacle ainda não diz? Não avisa, não aposta, não tem chaves e não altera nenhum workflow.
 
-**Rentabilidade não demonstrada.** O estado de cada fase está em `resultados/`.
+**Rentabilidade não demonstrada.**
+
+| Portão | Pergunta | Veredicto (25/12/2026) |
+|---|---|---|
+| P1 | Golos e remates acrescentam algo à Pinnacle? | **FALHA** em mais/menos 2,5 e em 1X2 |
+| P2 | O xG acrescenta algo aos remates? | PASSA pelo critério escrito, só no 1X2; não se aguenta com preços limpos (`resultados/diagnostico_p2.json`) |
+| P3 e P4 | Recolha BSD e jogos futuros | não iniciados |
 
 | Ficheiro | O que faz |
 |---|---|
