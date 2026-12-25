@@ -120,7 +120,7 @@ class WorkflowInstall(unittest.TestCase):
         initializer = 'initialize-workers-ai-budget.yml'
         self.assertEqual(sorted(p.name for p in workflows.iterdir()),
                          ['carteiras.yml', 'collect.yml', 'continuity.yml', 'cross-market-lab.yml', 'dropping-odds.yml', 'fase1-auditoria.yml', initializer,
-                          'oddspapi-leitura-unica.yml', 'oddspapi-recolha.yml', 'pinnacle-drops.yml', 'pinnapi-live.yml', 'pinnapi-probe.yml', 'polymarket-rehearsal.yml',
+                          'oddspapi-recolha.yml', 'pinnacle-drops.yml', 'pinnapi-live.yml', 'pinnapi-probe.yml', 'polymarket-rehearsal.yml',
                           'tests.yml'])
         rehearsal = (workflows/'polymarket-rehearsal.yml').read_text(encoding='utf-8')
         self.assertIn('permissions:\n  contents: read\njobs:', rehearsal)

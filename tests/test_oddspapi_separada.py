@@ -53,7 +53,7 @@ class Fronteira(unittest.TestCase):
         for path in sorted(WF.glob('*.yml')):
             text = path.read_text(encoding='utf-8')
             codigo_yaml = re.sub(r'(^|\s)#[^\n]*', r'\1', text)            # os comentários podem falar da chave
-            if path.name in ('oddspapi-recolha.yml', 'oddspapi-leitura-unica.yml'):      # a 2.ª é temporária: test_oddspapi_leitura.py
+            if path.name == 'oddspapi-recolha.yml':
                 continue
             self.assertNotIn('ODDSPAPI_API_KEY', codigo_yaml, path.name)
             self.assertNotRegex(codigo_yaml, r'environment:', path.name)
