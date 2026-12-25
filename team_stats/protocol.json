@@ -1,0 +1,60 @@
+{
+ "versao": 1,
+ "nome": "Team Stats × Pinnacle",
+ "especificacao": "https://claude.ai/artifact/Uas7uj2Yseejue8uD27fJ6",
+ "aprovada_em": "2026-12-25",
+ "dados": {
+  "fonte": "Football-Data.co.uk, pela cópia github.com/maparan1903-bit/futbol-veri-deposu",
+  "commit_historico": "97e6902048a0e0c86ff545cba639a44bf74d58bc",
+  "commit_2026_27": "3989cc496b297b07843840e92e554ff8534c0b95",
+  "nota": "Os ficheiros não entram neste repositório. O manifesto é o SHA-256 da lista «época/divisão.csv SHA-256»."
+ },
+ "manifesto": {
+  "afinar": "2c0bddab9d439e22fbcc47f720f34d71586c006184ccfe387aa729d823b2620c",
+  "p1": "9bc3d76ac684d6eff9bebcfb4b69f7ec4f51c051522dad2c6006f445c52acb6d",
+  "p2": "9ed5e2fa009b1f8deca085034aee7fc05a3a1927703b1a880c94bfc3ece6bdde"
+ },
+ "epocas": {"arranque": ["1920"], "desenvolvimento": ["2021", "2122"], "teste_p1": ["2223", "2324", "2425"]},
+ "minimo_jogos": 5,
+ "reamostras": 10000,
+ "semente": 20261225,
+ "corte": "Jogos de sexta a segunda usam resultados até quinta; de terça a quinta, até segunda.",
+ "margem": "Proporcional: p_i = (1/odd_i) / soma(1/odd).",
+ "grelha": {
+  "criterio": "Log-verosimilhança de Poisson dos golos nas épocas de desenvolvimento, jogos com 5 anteriores. Nunca odds, lucro ou épocas de teste.",
+  "ordem": "1) w, kappa e delta na versão A; 2) beta e k em B, C, D e E; 3) F parte da melhor entre D e E e escolhe beta_v e k_v.",
+  "w": [0, 0.25, 0.5, 0.75],
+  "kappa": [5, 10, 20, 40],
+  "delta": [0.15, 0.35, 0.7],
+  "beta": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
+  "k": [5, 10, 20, 40]
+ },
+ "p1": {
+  "principal": "Versão F, em mais/menos 2,5 e em 1X2. Dois testes, cada um a 2,5 % unilateral.",
+  "criterios": {
+   "1_ganho": "Ganho médio de log loss da combinação sobre a referência (a mesma equação com c = 0): limite inferior acima de zero, reamostragem por semana.",
+   "2_epocas": "Ganho médio positivo em pelo menos 2 das 3 épocas.",
+   "3_sem_epoca_a_parte": "Ganho médio positivo sem 2024/25.",
+   "4_movimento": "Regressão do movimento antes do fecho -> fecho na divergência modelo - Pinnacle, com o nível da Pinnacle como controlo: limite inferior da divergência acima de zero, erros por semana."
+  },
+  "epoca_a_parte": "2425",
+  "veredicto": "PASSA: os quatro critérios no mesmo mercado e CLV líquido positivo nesse mercado. INFORMATIVO: os quatro critérios sem CLV líquido positivo. FALHA: nenhum mercado cumpre os quatro.",
+  "economia": {
+   "ev_min": 0.02,
+   "odd_min": 1.5,
+   "minimo_apostas": 200,
+   "entrada": "Odd Pinnacle antes do fecho; no máximo uma selecção por mercado e jogo; uma unidade.",
+   "medida": "CLV líquido = odd × probabilidade sem margem no fecho - 1. Positivo: pelo menos 200 apostas e limite inferior unilateral a 95 % acima de zero."
+  },
+  "secundarias": "A a E nos dois mercados, 10 testes, Holm. Nunca abrem um portão."
+ },
+ "p2": {
+  "epocas": ["2223", "2324", "2425", "2526", "2627"],
+  "referencia": "Betfair Exchange antes do fecho e no fecho, só jogos de 2026/27 com 5 anteriores.",
+  "modelo": "Versão F com os parâmetros de P1. Na versão xG, o xG substitui os remates enquadrados nos jogos em que existe; as épocas passadas usam remates nas duas versões.",
+  "w_se_zero": 0.5,
+  "criterio": "No mesmo mercado: a divergência da versão xG prevê o movimento até ao fecho sozinha e também com a divergência da versão de remates na mesma regressão; limites inferiores a 2,5 % acima de zero, erros por semana.",
+  "veredicto": "PASSA se acontecer em pelo menos um dos dois mercados."
+ },
+ "uma_leitura": "Cada fase corre uma vez. Mudar uma regra depois de ver o resultado exige outro protocolo e jogos novos."
+}

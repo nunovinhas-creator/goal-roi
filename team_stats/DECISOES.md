@@ -1,0 +1,19 @@
+# Registo de decisões de método
+
+A mais recente em cima. Uma decisão tomada depois de ver um resultado diz isso mesmo.
+
+## 25/12/2026, antes de qualquer resultado
+
+- **Odds históricas.** Só 2019/20 a 2024/25. O Football-Data avisa que a Pinnacle deixou de ser fiável em 23/07/2025.
+- **Épocas de teste já vistas.** A 23/12 um modelo parecido foi medido em 2020/21 a 2025/26. Passar P1 só autoriza continuar; não é prova.
+- **Corte temporal.** As odds são de sexta e de terça. Um jogo de domingo não vê os resultados de sábado.
+- **A referência é a Pinnacle recalibrada** (c = 0), não a odd em bruto. Sem isto, corrigir a margem parecia mérito do modelo.
+- **Afinação pelos golos,** nunca pelas odds nem pelo lucro.
+- **A forma é um desvio** face à força da época, encolhido para o neutro. Os últimos 5 e 10 jogos não contam duas vezes.
+- **Equipas novas numa divisão** partem da média das que chegaram antes, separadas em «de cima» e «de baixo».
+- **Critério 4 não chega sozinho.** Se o preço antes do fecho tiver ruído, qualquer modelo razoável prevê parte da correcção. Viu-se nos
+  mundos inventados sem sinal: o critério 4 passava e o critério 1 não. Por isso são precisos os quatro.
+- **Mundo inventado corrigido.** Na primeira versão dos testes o mercado conhecia uma fracção fixa da força das equipas, e a referência
+  recuperava tudo ao recalibrar. O sinal plantado passou a ser independente do que o mercado sabe. O código do módulo não mudou.
+- **Handicap, BTTS e dupla hipótese** não decidem. O handicap é descritivo; os outros dois não têm odd Pinnacle recolhida.
+- **P2 decide pelo movimento dos preços,** porque 2 000 jogos não chegam para ver o log loss.
