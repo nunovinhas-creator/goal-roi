@@ -537,6 +537,15 @@
 <div class="view" id="v-motor" hidden>
   <div class="fontes" data-fontes="pinnapi" data-campos="abertura fecho resultados"></div>
   <section>
+    <h2>Aposta em foco: a casa marca</h2>
+    <p class="sub">Quando sai «Confirmado 2/3, para fora», aposta-se que a casa marca pelo menos um golo. É um teste: 1 unidade simulada por jogo, à odd da Pinnacle no primeiro sinal. Não envia mensagens.</p>
+    <p id="mf-verdict"></p>
+    <div class="kpis" id="mf-kpis"></div>
+    <details class="mo-list" open><summary id="mf-open-title">Jogos em aberto</summary><div class="mi-list" id="mf-open"></div></details>
+    <details class="mo-list"><summary id="mf-past-title">Jogos começados</summary><div class="mi-list" id="mf-past"></div></details>
+    <details><summary>Regra do teste</summary><ul id="mf-rule"></ul></details>
+  </section>
+  <section>
     <h2>Escolha do motor</h2>
     <p class="sub">O motor cruza cada sinal com o movimento das odds, a hora do jogo e o que já aconteceu em sinais iguais. Faz no máximo uma aposta simulada por jogo, de 1 unidade. Pode seguir o sinal, ir ao contrário ou escolher outro mercado.</p>
     <div id="mi-methods"></div>
@@ -873,6 +882,7 @@
     renderUH(L.ultima_hora || {});
     renderMotor(L.motor_sinais || {});
     renderIdeias(L.motor_ideias || {});
+    renderFoco(L.motor_foco || {});
     renderQM(L.quedas_multiplas || {});
   }).catch(function () {
     statusParts.live = '<span>A recolha ao vivo ainda não publicou dados.</span>'; status();
@@ -1029,6 +1039,39 @@
       return head(r) + '<br>' + muted('odd ' + num(r.odd) + ' · ' + when(r.at)) + '</td><td>' + (!r.ft ? muted('por liquidar') : '<b class="' + (r.units > 0 ? 'pos' : 'neg') + '">' + r.ft[0] + '-' + r.ft[1] + '</b> <span class="' + cls(r.units) + '">' + (r.units > 0 ? '+' : '') + num(r.units) + ' u</span>') +
         '</td><td>' + (r.clv == null ? muted('—') : '<span class="' + cls(r.clv) + '">' + spct(r.clv) + '</span>') + '</td>' + why(r);
     }).join('') || '<tr><td colspan="6" class="empty">Ainda nenhum jogo escolhido começou.</td></tr>';
+  }
+
+  // ---------------------------------------------------------------- motor de sinais: aposta em foco
+  function renderFoco(F) {
+    var fix = function (t) { return t.replace(/ /g, '\u00a0'); }, p0 = function (x) { return fix(pct(x, 0)); };      // sem quebra antes do %
+    var now = Date.now(), s = F.score || {}, h = F.history || {}, v = F.verdict, target = F.target || 300, past = F.past || [];
+    var open = (F.open || []).filter(function (r) { return Date.parse(r.kickoff) > now; });
+    var waiting = open.length + (F.open_total || 0) - (F.open || []).length, day = function (d) { return String(d || '').slice(0, 10).split('-').slice(1).reverse().join('/'); };
+    var units = function (x) { return (x > 0 ? '+' : '') + num(x) + ' u'; }, points = function (x) { return (100 * x).toFixed(1).replace('.', ',') + ' pontos'; };
+    var none = function (t) { return '<p class="muted">' + t + '</p>'; };
+    document.getElementById('mf-verdict').innerHTML = !v ? '<span class="chip">em teste, sem vantagem provada</span>' :
+      '<span class="chip ' + (v.passed ? 'o">passou' : 'u">não passou') + '</span> <span class="muted">' + target + ' jogos: ROI ' + spct(v.roi) + ', ' + points(Math.abs(v.above)) + (v.above < 0 ? ' abaixo' : ' acima') + ' da Pinnacle (' + day(v.at) + ')</span>';
+    document.getElementById('mf-kpis').innerHTML =
+      kpi('Com resultado', (s.settled || 0) + ' / ' + target, (F.past_total || 0) + ' jogos começados') +
+      kpi('Acertou', s.settled ? pct(s.hits / s.settled, 0) : '—', s.settled ? s.hits + ' de ' + s.settled + ' · a Pinnacle dava ' + p0(s.fair) : 'ainda sem resultados') +
+      kpi('ROI', s.roi == null ? '—' : '<span class="' + cls(s.roi) + '">' + spct(s.roi) + '</span>', s.roi == null ? 'ainda sem resultados' : units(s.units) + ' · odd média ' + num(s.odd) + (s.roi_ci == null ? '' : ' · ±\u00a0' + p0(s.roi_ci))) +
+      kpi('CLV', s.clv == null ? '—' : '<span class="' + cls(s.clv) + '">' + spct(s.clv) + '</span>', s.clv == null ? 'ainda sem fechos' : 'sem mexer: ' + spct(s.clv_still));
+    document.getElementById('mf-open-title').textContent = 'Jogos em aberto (' + waiting + ')' + (waiting > open.length ? ': os próximos ' + open.length : '');
+    document.getElementById('mf-past-title').textContent = 'Jogos começados (' + (F.past_total || 0) + ')' + (F.past_total > past.length ? ': os últimos ' + past.length : '');
+    var row = function (r, right, extra) {
+      return '<div class="mi-row"><p class="mi-top"><b>' + esc(r.home) + ' – ' + esc(r.away) + '</b><b>' + right + '</b></p><p class="muted">' + when(r.kickoff) + ' · ' + esc(r.league) + ' · ' + extra + '</p></div>';
+    };
+    document.getElementById('mf-open').innerHTML = open.map(function (r) {
+      return row(r, num(r.odd), 'Pinnacle\u00a0' + p0(r.fair) + (r.close_odd && r.close_odd !== r.odd ? ' · agora\u00a0' + num(r.close_odd) : ''));
+    }).join('') || none(v && !v.passed ? 'O teste acabou: já não regista jogos.' : 'Nenhum jogo em aberto com este sinal.');
+    document.getElementById('mf-past').innerHTML = past.map(function (r) {
+      return row(r, r.ft ? '<span class="' + cls(r.units) + '">' + r.ft[0] + '-' + r.ft[1] + ' · ' + units(r.units) + '</span>' : '<span class="muted">por liquidar</span>', 'odd ' + num(r.odd));
+    }).join('') || none('Ainda nenhum jogo do teste começou.');
+    document.getElementById('mf-rule').innerHTML = !h.n ? '' :
+      '<li>Contam os jogos que começam a partir de ' + when(F.start) + ', até ' + target + ' com resultado.</li>' +
+      '<li><b>Passa</b> se tiver lucro e acertar pelo menos ' + points(F.margin) + ' acima da Pinnacle. Se não passar, abandona-se.</li>' +
+      '<li>Sem a linha «Casa mais de 0,5» na Pinnacle no momento do sinal, o jogo não conta.</li>' +
+      '<li>Histórico que levou à escolha (' + day(h.from) + ' a ' + day(h.to) + '): ' + h.n + ' jogos, acertou ' + p0(h.hit) + ', a Pinnacle dava ' + p0(h.fair) + ', ROI ' + fix(spct(h.roi)) + '. Foi a escolhida entre 196 comparações, por isso não serve de prova nem conta aqui.</li>';
   }
 
   // ---------------------------------------------------------------- Quedas múltiplas
