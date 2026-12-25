@@ -38,6 +38,7 @@ import alerta_over_provavel as over_prov  # noqa: E402
 import alerta_quedas_multiplas as quedas  # noqa: E402
 import alerta_overs_altos as overs_altos  # noqa: E402
 import alerta_ultima_hora as ultima_hora  # noqa: E402
+import motor_ideias as ideias  # noqa: E402
 import motor_sinais as motor  # noqa: E402
 
 BASE = 'https://pinnapi.com'
@@ -238,7 +239,7 @@ def settle_now(state, bsd, now, hl=None, llm=None, log=print, other=None, espn=N
     other = other or {}
     alerted = set((state.get('alerta_a') or {}).get('sent', {})) | set((state.get('over_provavel') or {}).get('sent', {}))
     alerted |= {p.get('event_id') for p in ((state.get('brain') or {}).get('picks_hit') or {}).values() if p.get('telegram') == 'entregue'}
-    apostados = motor.bet_games(state)
+    apostados = motor.bet_games(state) | ideias.bet_games(state)
 
     def prio(g):                                  # jogos com alerta primeiro, depois os apostados no motor de sinais
         eid = str(g.get('fixtureId') or '').replace('pinnapi-', '')
@@ -478,6 +479,7 @@ def public(state, now):
         'overs_altos': overs_altos.public(state, now),
         'ultima_hora': ultima_hora.public(state, now),
         'motor_sinais': motor.public(state, now),
+        'motor_ideias': ideias.public(state, now),
         'markets': {'closed_with_cards': sum(1 for g in ok.values() if g.get('mk')),
                     'keys_per_game': round(sum(len(g.get('mk') or {}) for g in ok.values()) / max(1, len(ok)), 1),
                     'ah_sign_check': mkt.check_ah_sign([g['mk'] for g in ok.values() if g.get('mk')])},
@@ -567,6 +569,7 @@ def settle_mark(state, mark, result):
     quedas.settle_mark(state, mark, result)
     overs_altos.settle_mark(state, mark, result)
     ultima_hora.settle_mark(state, mark, result)
+    ideias.settle_mark(state, mark, result)
     over = (state.get('over_provavel') or {}).get('sent') or {}
     for eid, x in list(over.items()):
         if x.get('status') == mark:
@@ -679,6 +682,7 @@ def main():
     # mensagem; o cérebro, o Over provável, a Condição A e o aviso de liquidação já não enviavam.
     alerts = [('quedas múltiplas', quedas, quedas.silent)] + ([('overs altos', overs_altos, send)] if enabled else [])
     alerts.append(('última hora', ultima_hora, send if enabled else quedas.silent))   # sem Telegram, mede na mesma
+    alerts.append(('escolhas do motor', ideias, send if enabled else quedas.silent))   # só avisa com vantagem demonstrada
     for name, module, how in alerts:
         try:
             module.notify(state, now, how)

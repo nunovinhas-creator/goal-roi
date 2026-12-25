@@ -268,6 +268,8 @@
     .panel { overflow: visible; }
   }
   .fontes { margin: 0 0 12px; padding: 8px 12px; border-left: 3px solid var(--line); color: var(--mut); font-size: .78rem; line-height: 1.45; }
+  .mi-row { padding: 9px 0; border-top: 1px solid var(--line); } .mi-row:first-child { border-top: 0; } .mi-row p { margin: 0; }
+  .mi-top { display: flex; justify-content: space-between; gap: 10px; } .mi-list > details { padding: 0; border: 0; background: none; }
   details.mo-list { padding: 0; border: 0; background: none; } details.mo-list > summary { padding: 8px 0; font-size: 1.05rem; }
   .fontes p { margin: 0; } .fontes a { color: inherit; } .fontes details { margin: 4px 0 0; padding: 0; border: 0; background: none; }
   .fontes summary { cursor: pointer; font-size: .75rem; font-weight: 500; padding: 4px 0; } .fontes ul { margin: 2px 0 0; padding-left: 18px; }
@@ -535,7 +537,34 @@
 <div class="view" id="v-motor" hidden>
   <div class="fontes" data-fontes="pinnapi" data-campos="abertura fecho resultados"></div>
   <section>
-    <h2>Motor de sinais: apostas simuladas</h2>
+    <h2>Escolha do motor</h2>
+    <p class="sub">O motor cruza cada sinal com o movimento das odds, a hora do jogo e o que já aconteceu em sinais iguais. Faz no máximo uma aposta simulada por jogo, de 1 unidade. Pode seguir o sinal, ir ao contrário ou escolher outro mercado.</p>
+    <div id="mi-methods"></div>
+    <details><summary>Como escolhe e quando avisa</summary>
+      <ul>
+        <li><b>Pelo preço:</b> prevê para onde vai a odd até ao início. Aposta se a odd de agora pagar mais do que essa previsão.</li>
+        <li><b>Pelos resultados:</b> aposta no que mais acerta em sinais iguais, mas só depois de provado: acima do acaso, com lucro e confirmado em 30 jogos novos. Só odds de 1,30 a 2,50.</li>
+        <li><b>Odd mínima:</b> abaixo dela a aposta deixa de compensar. Serve para comparar com a tua casa.</li>
+        <li><b>Vantagem apanhada, pelo preço:</b> 100 apostas com fecho e CLV claramente acima de zero (2,8 erros-padrão), 50 com resultado e lucro.</li>
+        <li><b>Aviso no Telegram:</b> sai quando um método apanha vantagem, e a partir daí com cada aposta nova desse método. Se a vantagem se perder, avisa e deixa de enviar.</li>
+      </ul>
+    </details>
+    <details class="mo-list" open><summary id="mi-open-title">Escolhas em aberto</summary>
+      <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Aposta</th><th>Odd</th><th>Deve acertar</th><th>Sinal</th></tr></thead><tbody id="mi-open"></tbody></table></div>
+    </details>
+    <details class="mo-list"><summary id="mi-past-title">Escolhas de jogos começados</summary>
+      <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Aposta</th><th>Resultado</th><th>CLV</th><th>Sinal</th></tr></thead><tbody id="mi-past"></tbody></table></div>
+    </details>
+  </section>
+  <section>
+    <h2>O que acerta em cada sinal</h2>
+    <p class="sub" id="mi-base"></p>
+    <div class="bt-field"><label for="mi-group">Sinal</label><select id="mi-group"></select></div>
+    <p class="sub">Por acerto. «Dava» é a probabilidade da Pinnacle sem margem.</p>
+    <div class="mi-list" id="mi-ideas"></div>
+  </section>
+  <section>
+    <h2>Comparação: seguir sempre o sinal</h2>
     <p class="sub">O primeiro sinal de um jogo regista uma aposta de 1 unidade, à odd da Pinnacle desse momento. A aposta não muda depois, mesmo que o sinal mude de lado.
       Cada jogo tem no máximo uma aposta no resultado (casa ou fora) e uma nos golos (mais ou menos), nunca nos dois lados. Não envia mensagens nem aposta dinheiro.</p>
     <p class="sub">Meta: 300 apostas com resultado em cada estado antes de tirar conclusões.</p>
@@ -843,6 +872,7 @@
     renderOA(L.overs_altos || {});
     renderUH(L.ultima_hora || {});
     renderMotor(L.motor_sinais || {});
+    renderIdeias(L.motor_ideias || {});
     renderQM(L.quedas_multiplas || {});
   }).catch(function () {
     statusParts.live = '<span>A recolha ao vivo ainda não publicou dados.</span>'; status();
@@ -950,6 +980,55 @@
       return '<tr>' + game(r) + state(r) + '<td>' + bet(r) + '<br>' + muted('odd ' + num(r.odd) + ' · ' + when(r.at)) + '</td><td>' + res + '</td><td>' +
         (r.clv == null ? muted('—') : '<span class="' + cls(r.clv) + '">' + spct(r.clv) + '</span>') + '</td></tr>';
     }).join('') || '<tr><td colspan="6" class="empty">Ainda nenhum jogo com aposta começou.</td></tr>';
+  }
+
+  // ---------------------------------------------------------------- motor de sinais: comparar apostas
+  var MI = {};
+  function miSignal(g) { return (MO_STATE[g.state] || [g.state])[0] + ', ' + ({HOME: 'para casa', AWAY: 'para fora'}[g.direction] || MO_DIR[g.direction]); }
+  function miIdeas() {
+    var groups = MI.groups || [], g = groups[document.getElementById('mi-group').value || 0];
+    if (!g) { document.getElementById('mi-ideas').innerHTML = '<p class="muted">Ainda sem dados.</p>'; return; }
+    var rows = g.ideas.map(function (r) {
+      return '<div class="mi-row"><p class="mi-top"><b>' + esc(r.name) + '</b><b>' + pct(r.hit, 0) + '</b></p><p class="muted">dava ' + pct(r.fair, 0) + ' · odd média ' + num(r.odd) + ' · ROI ' + spct(r.roi) + ' · ' + r.n + ' jogos' +
+        (r.new_n ? ' · novos: ' + r.new_hits + '/' + r.new_n : '') + '</p>' + (r.side ? '<span class="chip">' + (r.side === 'favor' ? 'a favor do sinal' : 'ao contrário') + '</span>' : '') +
+        (r.above ? '<span class="chip o">acima do acaso</span>' : '') + '</div>';
+    });
+    document.getElementById('mi-ideas').innerHTML = rows.slice(0, 8).join('') + (rows.length > 8 ? '<details><summary>Ver as outras ' + (rows.length - 8) + '</summary>' + rows.slice(8).join('') + '</details>' : '');
+  }
+  function renderIdeias(M) {
+    MI = M;
+    var now = Date.now(), open = (M.open || []).filter(function (r) { return Date.parse(r.kickoff) > now; }), past = M.past || [], h = M.history || {};
+    var waiting = open.length + (M.open_total || 0) - (M.open || []).length, day = function (d) { return String(d || '').split('-').slice(1).reverse().join('/'); };
+    var muted = function (x) { return '<span class="muted">' + x + '</span>'; }, sel = document.getElementById('mi-group'), old = sel.value;
+    sel.innerHTML = (M.groups || []).map(function (g, i) { return '<option value="' + i + '">' + esc(miSignal(g)) + ' (' + g.n + ')</option>'; }).join('');
+    if (old) sel.value = old;
+    sel.onchange = miIdeas;
+    miIdeas();
+    document.getElementById('mi-base').textContent = 'Compara cerca de 25 apostas por sinal, a favor, ao contrário e noutros mercados. Parte de ' + (h.settled || 0) + ' jogos com resultado, de ' + day(h.from) + ' a ' + day(h.to) + ' e continua com os novos.';
+    document.getElementById('mi-methods').innerHTML = (M.methods || []).map(function (c) {
+      var t = c.trial || {}, line = function (x) {
+        return 'acertou ' + (x.settled ? pct(x.hits / x.settled, 0) + ' (a Pinnacle dava ' + pct(x.fair, 0) + ')' : '—') + ' · CLV ' + (x.clv == null ? '—' : spct(x.clv)) + ' · ROI ' + (x.roi == null ? '—' : spct(x.roi) + (x.roi_ci == null ? '' : ' ± ' + pct(x.roi_ci, 0)));
+      };
+      return '<div class="mi-row"><p class="mi-top"><b>' + (c.how === 'preco' ? 'Pelo preço' : 'Pelos resultados') + '</b>' + (c.edge ? '<span class="chip o">vantagem apanhada</span>' : '<span class="chip">sem vantagem provada</span>') + '</p>' +
+        '<p>' + (c.how === 'preco' ? c.bets + ' apostas, ' + c.clv_n + ' de ' + (M.edge_n || 100) + ' com fecho' : c.bets ? c.bets + ' apostas' : 'Em ' + (M.compared || 0) + ' comparações, ' + (M.above || 'nenhuma') + ' acima do acaso. Ainda não aposta.') + (c.settled || c.clv_n ? ': ' + line(c) : '') + '</p>' +
+        (t.bets ? '<p class="muted">Ensaio até ' + day(h.to) + ', ' + t.bets + ' apostas: ' + line(t) + '</p>' : '') + '</div>';
+    }).join('');
+    document.getElementById('n-motor').textContent = waiting;
+    document.getElementById('mi-open-title').textContent = 'Escolhas em aberto (' + waiting + ')';
+    document.getElementById('mi-past-title').textContent = 'Escolhas de jogos começados (' + (M.past_total || 0) + ')' + (M.past_total > past.length ? ': as últimas ' + past.length : '');
+    var head = function (r) {
+      return '<tr><td>' + when(r.kickoff) + '</td><td><b>' + esc(r.home) + '</b> – <b>' + esc(r.away) + '</b><br>' + muted(esc(r.league)) + '</td><td><b>' + esc(r.name) + '</b>';
+    };
+    var why = function (r) {
+      return '<td>' + esc(miSignal(r)) + '<br>' + muted((r.side ? (r.side === 'favor' ? 'a favor' : 'ao contrário') + ' · ' : '') + (r.how === 'preco' ? 'pelo preço' : 'pelos resultados')) + '</td></tr>';
+    };
+    document.getElementById('mi-open').innerHTML = open.map(function (r) {
+      return head(r) + '</td><td>' + num(r.odd) + '<br>' + muted('mínima ' + num(Math.ceil(100 / r.p) / 100) + (r.close_odd && r.close_odd !== r.odd ? ' · agora ' + num(r.close_odd) : '')) + '</td><td>' + pct(r.p, 0) + '<br>' + muted('Pinnacle ' + pct(r.fair, 0)) + '</td>' + why(r);
+    }).join('') || '<tr><td colspan="6" class="empty">Nenhuma escolha em aberto.</td></tr>';
+    document.getElementById('mi-past').innerHTML = past.map(function (r) {
+      return head(r) + '<br>' + muted('odd ' + num(r.odd) + ' · ' + when(r.at)) + '</td><td>' + (!r.ft ? muted('por liquidar') : '<b class="' + (r.units > 0 ? 'pos' : 'neg') + '">' + r.ft[0] + '-' + r.ft[1] + '</b> <span class="' + cls(r.units) + '">' + (r.units > 0 ? '+' : '') + num(r.units) + ' u</span>') +
+        '</td><td>' + (r.clv == null ? muted('—') : '<span class="' + cls(r.clv) + '">' + spct(r.clv) + '</span>') + '</td>' + why(r);
+    }).join('') || '<tr><td colspan="6" class="empty">Ainda nenhum jogo escolhido começou.</td></tr>';
   }
 
   // ---------------------------------------------------------------- Quedas múltiplas
