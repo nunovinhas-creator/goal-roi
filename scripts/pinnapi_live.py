@@ -569,6 +569,7 @@ def settle_mark(state, mark, result):
     quedas.settle_mark(state, mark, result)
     overs_altos.settle_mark(state, mark, result)
     ultima_hora.settle_mark(state, mark, result)
+    ideias.settle_mark(state, mark, result)
     over = (state.get('over_provavel') or {}).get('sent') or {}
     for eid, x in list(over.items()):
         if x.get('status') == mark:
@@ -681,16 +682,16 @@ def main():
     # mensagem; o cérebro, o Over provável, a Condição A e o aviso de liquidação já não enviavam.
     alerts = [('quedas múltiplas', quedas, quedas.silent)] + ([('overs altos', overs_altos, send)] if enabled else [])
     alerts.append(('última hora', ultima_hora, send if enabled else quedas.silent))   # sem Telegram, mede na mesma
+    alerts.append(('escolhas do motor', ideias, send if enabled else quedas.silent))   # só avisa com vantagem demonstrada
     for name, module, how in alerts:
         try:
             module.notify(state, now, how)
         except Exception as e:                                 # um erro num alerta nunca estraga a recolha
             state['errors'].append({'at': pd.iso(now), 'error': '%s: %s' % (name, type(e).__name__)})
-    for name, module in (('motor de sinais', motor), ('motor de sinais, comparação', ideias)):   # apostas simuladas: não envia
-        try:
-            module.register(state, now)
-        except Exception as e:                                 # um erro aqui nunca estraga a recolha
-            state['errors'].append({'at': pd.iso(now), 'error': '%s: %s' % (name, type(e).__name__)})
+    try:
+        motor.register(state, now)                             # apostas simuladas do «Motor de sinais»: não envia
+    except Exception as e:                                     # um erro aqui nunca estraga a recolha
+        state['errors'].append({'at': pd.iso(now), 'error': 'motor de sinais: %s' % type(e).__name__})
     save()
     Path(a.out).write_text(json.dumps(public(state, now), ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(public(state, now)['counts']))
