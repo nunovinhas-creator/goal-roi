@@ -2,6 +2,13 @@
 
 A mais recente em cima. Uma decisão tomada depois de ver um resultado diz isso mesmo.
 
+## 25/12/2026, depois da afinação e antes de P1
+
+- **Parâmetros no limite da grelha.** A penalização (5) e o peso da forma em B e C (1) ficaram no extremo das opções. A grelha não se
+  alarga: estava congelada. Se P1 passar, é um ponto a rever com jogos novos.
+- **O que a afinação mostrou, só sobre golos:** misturar remates enquadrados é melhor do que usar só golos; a época inteira prevê melhor
+  do que os últimos 10, e os últimos 10 melhor do que os últimos 5; a forma e a separação casa/fora acrescentam muito pouco à época.
+
 ## 25/12/2026, antes de qualquer resultado
 
 - **Odds históricas.** Só 2019/20 a 2024/25. O Football-Data avisa que a Pinnacle deixou de ser fiável em 23/07/2025.
