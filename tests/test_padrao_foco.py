@@ -166,7 +166,7 @@ class Pagina(unittest.TestCase):
     def test_liquidacao_da_prioridade_aos_jogos_do_teste(self):
         with mock.patch.object(live.st, 'settle_pass', side_effect=lambda *a, **kw: kw):
             prio = live.settle_now({pf.BOX: {'bets': {'7': {}}}, 'games': {}}, None, KO)['ss_priority']
-        self.assertEqual([prio({'fixtureId': 'pinnapi-%d' % i}) for i in (7, 8)], [1, 2])
+        self.assertEqual([prio({'fixtureId': 'pinnapi-%d' % i}) for i in (7, 8)], [0, 2])
 
 
 if __name__ == '__main__':

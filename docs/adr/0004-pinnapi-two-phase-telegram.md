@@ -1,6 +1,6 @@
 # 0004 — `pinnapi-live`: reservar, publicar, enviar, publicar
 
-**Contexto.** O `pinnapi-live` (cérebro dos drops e Over provável) escolhia, enviava e só depois publicava o estado em
+**Contexto.** O `pinnapi-live` (na altura, com os alertas do cérebro e do Over provável) escolhia, enviava e só depois publicava o estado em
 `pinnapi-dados`. Uma queda entre o envio e a publicação repetia avisos (achado D9). O passo da recolha também tinha o
 token do bot sem precisar dele (D2).
 
@@ -10,7 +10,8 @@ token do bot sem precisar dele (D2).
 3. `--send-outbox` (único passo com `TG_BOT_TOKEN`): envia só as reservas desta execução e grava o resultado real;
 4. nova publicação.
 
-Reservas de outra execução ficam `incerta` e nunca são reenviadas. O Over provável mantém o "falhou → tenta na próxima".
+Reservas de outra execução ficam `incerta` e nunca são reenviadas. Um envio recusado («falhou») tenta-se outra vez na execução seguinte,
+enquanto o jogo não começar.
 
-**Consequências.** Mesma garantia de [0003](0003-publish-before-notify.md) para este canal. Confirmado em produção a
+**Consequências.** *No máximo uma vez*: numa queda rara um aviso pode perder-se, mas nunca sai duas vezes. Confirmado em produção a
 15/12/2026 (caixa de saída vazia depois de cada execução).

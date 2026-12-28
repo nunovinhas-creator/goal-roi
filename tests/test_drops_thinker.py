@@ -4,7 +4,6 @@ import json
 import sys
 import unittest
 import urllib.error
-import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,14 +31,14 @@ class Learn(unittest.TestCase):
         self.assertEqual(contra['level'], 'aposta')                            # apostar Over quando o Under cai
         self.assertIsNone(follow['level'])
         self.assertEqual(th.describe(contra), 'Under 2,5 cai 8–12 % (24h) → Over 2,5')
-        self.assertEqual(len(L['cells']), 192)
+        self.assertEqual(len(L['cells']), 144)
 
-    def test_only_games_before_today_and_hint_level(self):
+    def test_only_games_before_today_and_small_samples_have_no_level(self):
         games = [past_game(i, 3 if i % 5 else 1) for i in range(60)]
         games[0]['kickoff'] = '2026-12-20T10:00:00Z'                            # do próprio dia: não conta
         L = th.learn(games, '2026-12-20')
         c = next(c for c in L['cells'] if c['id'] == '2.5|under|24h|8-12|contra')
-        self.assertEqual((c['n'], c['level']), (59, 'indicio'))
+        self.assertEqual((c['n'], c['level']), (59, None))
 
 
 class Decide(unittest.TestCase):
@@ -79,70 +78,7 @@ class Decide(unittest.TestCase):
         self.assertEqual((f['settled'], f['wins'], f['units']), (1, 1, 1.1))
 
 
-class Telegram(unittest.TestCase):
-    def setUp(self):
-        self.st = Decide().state_with_event(60)
-        th.decide(self.st, NOW, Decide().chosen(), pl.lines_of, log=lambda *a: None)
-        self.sent = []
-
-    def opener(self, ok=True, exc=None):
-        def f(req, timeout=None):
-            if exc:
-                raise exc
-            body = dict(urllib.parse.parse_qsl(req.data.decode()))
-            self.sent.append((req.full_url, body))
-            r = io.BytesIO(json.dumps({'ok': ok}).encode()); r.__enter__ = lambda *a: r; r.__exit__ = lambda *a: None
-            return r
-        return f
-
-    def test_sends_once_and_token_never_stored(self):
-        th.notify(self.st, NOW, 'TOKEN123', 'CHAT', opener=self.opener(), log=lambda *a: None)
-        th.notify(self.st, NOW + dt.timedelta(minutes=20), 'TOKEN123', 'CHAT', opener=self.opener(), log=lambda *a: None)
-        self.assertEqual(len(self.sent), 1)
-        url, body = self.sent[0]
-        self.assertIn('TOKEN123', url)
-        self.assertIn('Over 2,5', body['text'])
-        self.assertIn('APOSTA', body['text'])
-        self.assertIn('Alpha – Beta', body['text'])
-        self.assertNotIn('TOKEN123', json.dumps(self.st))
-        p = next(iter(self.st['thinker']['picks'].values()))
-        self.assertEqual(p['telegram'], 'entregue')
-
-    def test_uncertain_delivery_is_not_retried(self):
-        th.notify(self.st, NOW, 'T', 'C', opener=self.opener(exc=TimeoutError()), log=lambda *a: None)
-        p = next(iter(self.st['thinker']['picks'].values()))
-        self.assertEqual(p['telegram'], 'incerta')
-        th.notify(self.st, NOW + dt.timedelta(minutes=20), 'T', 'C', opener=self.opener(), log=lambda *a: None)
-        self.assertEqual(self.sent, [])
-
-    def test_daily_summary_once_at_22_lisbon(self):
-        at = dt.datetime(2026, 12, 20, 22, 5, tzinfo=dt.timezone.utc)     # inverno: Lisboa = UTC
-        th.notify(self.st, at, 'T', 'C', opener=self.opener(), log=lambda *a: None)
-        th.notify(self.st, at + dt.timedelta(minutes=20), 'T', 'C', opener=self.opener(), log=lambda *a: None)
-        summaries = [b for _, b in self.sent if 'resumo' in b['text']]
-        self.assertEqual(len(summaries), 1)
-
-    def test_hint_message_says_not_validated(self):
-        p = next(iter(self.st['thinker']['picks'].values()))
-        p['level'] = 'indicio'
-        self.assertIn('não validado', th.message(p))
-
-
-if __name__ == '__main__':
-    unittest.main()
-
-
-class Exploratory(unittest.TestCase):
-    def test_obs_window_never_reaches_bet_level(self):
-        games = [past_game(i, 3 if i % 5 else 1) for i in range(120)]
-        for g in games:
-            for x in g['lines']:
-                x['dobs'] = x['drop']
-        L = th.learn(games, '2026-12-20')
-        c = next(c for c in L['cells'] if c['id'] == '2.5|under|obs|8-12|contra')
-        self.assertEqual((c['n'], c['level']), (120, 'indicio'))
-        self.assertIn('exploratório', th.describe(c))
-
+class Relearn(unittest.TestCase):
     def test_cutoff_lets_same_day_settled_games_count(self):
         games = [past_game(i, 3) for i in range(10)]
         games[0]['kickoff'] = '2026-12-20T10:00:00Z'
@@ -157,3 +93,23 @@ class Exploratory(unittest.TestCase):
         st['games']['1']['goals'] = 3
         th.step(st, NOW, [], pl.lines_of, log=lambda *a: None)
         self.assertEqual(st['thinker']['learned']['games'], 1)
+
+
+class Send(unittest.TestCase):
+    def test_result_of_each_delivery(self):
+        def opener(ok=True, exc=None):
+            def f(req, timeout=None):
+                if exc:
+                    raise exc
+                r = io.BytesIO(json.dumps({'ok': ok}).encode())
+                r.__enter__, r.__exit__ = lambda *a: r, lambda *a: None
+                return r
+            return f
+        self.assertEqual(th.send('T', 'C', 'x', opener()), 'entregue')
+        self.assertEqual(th.send('T', 'C', 'x', opener(ok=False)), 'falhou')
+        self.assertEqual(th.send('T', 'C', 'x', opener(exc=TimeoutError())), 'incerta')           # pode ter saído: nunca se repete
+        self.assertEqual(th.send('T', 'C', 'x', opener(exc=urllib.error.HTTPError('u', 400, 'm', {}, None))), 'falhou')
+
+
+if __name__ == '__main__':
+    unittest.main()

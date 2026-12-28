@@ -70,13 +70,12 @@ class HitMode(unittest.TestCase):
             if r['status'] == 'confirmado':
                 self.assertTrue(any(c['f'] in levels for c in r['conds']), r['text'])
 
-    def test_edge_mode_ignores_hit_only_features(self):
+    def test_price_drops_are_conditions(self):
         rng = random.Random(4)
         games = [game(i, True, rng) for i in range(300)]
         rows = br.dataset(games, '2h')
         self.assertTrue(any(r['f'].get('qu') for r in rows))
-        self.assertFalse([c for c in br.conditions(rows) if c['f'] in br.HIT_ONLY])
-        self.assertTrue([c for c in br.conditions(rows, skip=()) if c['f'] in br.HIT_ONLY])
+        self.assertTrue([c for c in br.conditions(rows) if c['f'] in br.HIT_ONLY])
 
     def test_registration_limit_per_day(self):
         rng = random.Random(5)
@@ -104,34 +103,18 @@ class HitMode(unittest.TestCase):
         self.assertEqual(f['qo'], 0.0)
         self.assertIsNone(br.raw_drops(card, 'p2', 5)['qu'])
 
-    def test_message_hit_escapes(self):
-        p = {'kickoff': '2026-12-20T18:00:00Z', 'home': 'A<b>', 'away': 'B&C', 'league': 'L', 'bet': 'o25_over', 'odds': 1.45,
-             'text': 'x', 'hold': {'hit': 0.8, 'n': 60, 'base': 0.57}}
-        m = br.message_hit(p)
-        self.assertIn('A&lt;b&gt;', m)
-        self.assertIn('B&amp;C', m)
-        self.assertIn('Over 2,5', m)
-
-    def test_message_hit_shows_market_odds_and_target(self):
-        p = {'kickoff': '2026-12-20T18:00:00Z', 'home': 'Kyoto', 'away': 'Chiba', 'league': 'J League', 'bet': 'o25_under',
-             'key': 'tot|2.5|under', 'odds': 1.93, 'text': 'x', 'hold': {'hit': 0.63, 'n': 60, 'base': 0.42}}
-        m = br.message_hit(p)
-        self.assertIn('Odd Pinnacle agora do Under 2,5: 1,93', m)
-        self.assertIn('Apostar só com odd ≥ 1,85', m)
-
-
 if __name__ == '__main__':
     unittest.main()
 
 
 class AllMarkets(unittest.TestCase):
-    def test_hit_mode_covers_every_market_and_edge_is_off(self):
+    def test_covers_every_market_and_sends_nothing(self):
         self.assertEqual(set(br.HIT_BETS), set(br.BETS) | set(br.EXTRA_BETS))
-        self.assertFalse(br.EDGE_ACTIVE)
+        self.assertFalse(hasattr(br, 'notify'))
         rng = random.Random(7)
         st = {}
         br.learn(st, [game(i, True, rng) for i in range(600)], NOW + dt.timedelta(days=1))
-        self.assertFalse(st['brain'].get('registry'))              # modo vantagem não regista nada
+        self.assertNotIn('registry', st['brain'])                 # o modo vantagem saiu a 28/12/2026
         self.assertTrue(st['brain'].get('registry_hit'))
 
     def test_planted_under_pattern_found(self):
@@ -143,34 +126,6 @@ class AllMarkets(unittest.TestCase):
         for h in cand:
             self.assertGreater(h['disc']['low'], base[h['bet']])
             self.assertAlmostEqual(h['disc']['lift_low'], h['disc']['low'] - base[h['bet']], places=3)
-
-    def test_message_hit_any_market(self):
-        p = {'kickoff': '2026-12-20T18:00:00Z', 'home': 'A', 'away': 'B', 'league': 'L', 'bet': 'ah_home',
-             'key': 'ah|-1.5|home', 'odds': 2.1, 'text': 'x', 'hold': {'hit': 0.6, 'n': 60, 'base': 0.45}}
-        self.assertIn('Handicap casa -1,5', br.message_hit(p))
-
-
-class DailyOverride(unittest.TestCase):
-    def test_override_day_allows_more_registrations(self):
-        rng = random.Random(9)
-        games = [game(i, True, rng) for i in range(800)]
-        day = NOW + dt.timedelta(days=1)
-        old = dict(br.HIT_MAX_NEW_BY_DAY)
-        try:
-            br.HIT_MAX_NEW_BY_DAY.clear()
-            st = {}
-            br.learn(st, games, day)
-            base_n = len(st['brain']['registry_hit'])
-            br.HIT_MAX_NEW_BY_DAY[day.date().isoformat()] = 30
-            st2 = {}
-            br.learn(st2, games, day)
-            self.assertLessEqual(base_n, br.HIT_MAX_NEW_PER_DAY)
-            self.assertLessEqual(len(st2['brain']['registry_hit']), 30)
-            self.assertGreaterEqual(len(st2['brain']['registry_hit']), base_n)
-        finally:
-            br.HIT_MAX_NEW_BY_DAY.clear()
-            br.HIT_MAX_NEW_BY_DAY.update(old)
-
 
 class MoreHypotheses(unittest.TestCase):
     """10/12: quedas por linha nos golos por equipa e apostas extra (1X, X2, favorito, equipa marca, ambas marcam)."""
@@ -199,22 +154,9 @@ class MoreHypotheses(unittest.TestCase):
         self.assertIsNone(f['qt:FO1.5'])
         self.assertIsNone(br.tt_drops(self.card(), 'p2', 10)['qt:CO2.5'])
         rows = [{'f': {'qt:CO2.5': 10.0}} for _ in range(30)]
-        hit = [c['id'] for c in br.conditions(rows, skip=())]
+        hit = [c['id'] for c in br.conditions(rows)]
         self.assertEqual(hit, ['qt:CO2.5:cai3', 'qt:CO2.5:cai5', 'qt:CO2.5:cai8'])
-        self.assertEqual(br.conditions(rows), [])                 # modo vantagem: não entra
         self.assertIn('Casa Over 2,5 caiu ≥ 5 %', br.describe_cond({'f': 'qt:CO2.5', 'op': '>=', 'thr': 5.0}))
-
-    def test_hit_alerts_only_with_odds_from_170(self):
-        def pick(pid, odds):
-            return {'id': pid, 'home': 'A', 'away': 'B', 'league': 'L', 'kickoff': br.pd.iso(NOW + dt.timedelta(hours=6)),
-                    'key': 'tot|2.5|under', 'bet': 'o25_under', 'odds': odds, 'text': 'padrão', 'level': 'confirmado',
-                    'hold': {'n': 60, 'hit': 0.63, 'base': 0.47}, 'telegram': 'pendente'}
-        state = {'brain': {'picks_hit': {'baixa': pick('baixa', 1.69), 'limite': pick('limite', 1.70), 'alta': pick('alta', 1.85)}}}
-        sent = []
-        self.assertEqual(br.notify(state, NOW, lambda text: sent.append(text) or 'entregue', log=lambda *a: None), 2)
-        hits = state['brain']['picks_hit']
-        self.assertEqual(hits['baixa']['telegram'], 'não envia (odd < 1,70)')
-        self.assertEqual((hits['limite']['telegram'], hits['alta']['telegram']), ('entregue', 'entregue'))
 
     def test_settle_virtual(self):
         self.assertGreater(mkt.settle('dc|1x', 1.3, 1, 1), 0)

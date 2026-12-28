@@ -26,29 +26,16 @@
   .bar { height: 7px; border-radius: 99px; background: var(--track); margin-top: 8px; overflow: hidden; }
   .bar i { display: block; height: 100%; background: var(--mark); border-radius: 99px; }
   .rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-  .rule { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line); border-radius: 16px; padding: 14px 16px; display: grid; gap: 8px; }
-  .rule.good { border-left-color: var(--good); } .rule.bad { border-left-color: var(--bad); } .rule.wait { border-left-color: var(--wait); }
-  .rule .id { font-size: .72rem; font-weight: 700; color: var(--mut); letter-spacing: .06em; }
-  .rule h3 { font-size: 1.02rem; }
-  .rule .desc { color: var(--mut); font-size: .83rem; }
-  .rule .roi { font-size: 2rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
-  .rule .rl { display: flex; justify-content: space-between; font-size: .82rem; color: var(--mut); }
+
   .chip { display: inline-block; font-size: .74rem; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); background: var(--none-bg); margin: 1px 2px 1px 0; white-space: nowrap; }
   .chip.u { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
   .chip.o { background: var(--good-bg); color: var(--good); border-color: transparent; }
   .chip.r { background: var(--accent-bg); color: var(--mark); border-color: transparent; font-weight: 650; }
   .pos { color: var(--good); } .neg { color: var(--bad); } .muted { color: var(--mut); }
-  .hitbar { position: relative; height: 10px; border-radius: 99px; background: var(--track); }
-  .hitbar i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: var(--mark); }
-  .hitbar b { position: absolute; top: -4px; width: 2px; height: 18px; background: var(--ink); }
-  .maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+
   .map { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
   .map h3 { margin-bottom: 10px; }
-  .mrow { display: grid; grid-template-columns: 70px 1fr 92px; gap: 10px; align-items: center; font-size: .85rem; margin: 7px 0; }
-  .mrow .track { position: relative; height: 18px; background: var(--track); border-radius: 6px; }
-  .mrow .track i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--band); }
-  .mrow .track b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); opacity: .55; }
-  .mrow span:last-child { text-align: right; }
+
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: .86rem; }
   th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -62,20 +49,12 @@
   .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
   .tabs button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 5px 12px; font-size: .82rem; }
   .tabs button[aria-pressed="true"] { background: var(--mark); color: #fff; border-color: var(--mark); }
-  .grid { display: grid; grid-template-columns: 96px repeat(4, minmax(0, 1fr)); gap: 6px; min-width: 520px; }
-  .grid .h { font-size: .74rem; color: var(--mut); font-weight: 650; text-transform: uppercase; letter-spacing: .04em; padding: 4px 2px; }
-  .grid .rl2 { font-weight: 700; font-size: .86rem; display: flex; align-items: center; }
+
   .cell { border-radius: 10px; padding: 8px 9px; background: var(--none-bg); font-size: .76rem; color: var(--mut); min-height: 58px; }
   .cell b { display: block; font-size: 1.05rem; color: var(--ink); }
   .cell.pos { background: var(--good-bg); } .cell.pos b { color: var(--good); }
   .cell.neg { background: var(--bad-bg); } .cell.neg b { color: var(--bad); }
-  .cell.flag { outline: 2px solid var(--mark); }
-  .cell.thin { opacity: .55; }
-  .cal { display: grid; gap: 10px; }
-  .crow { display: grid; grid-template-columns: 84px 1fr 120px; gap: 10px; align-items: center; font-size: .84rem; }
-  .cbars { display: grid; gap: 3px; }
-  .cbars i { display: block; height: 9px; border-radius: 5px; }
-  .cbars i.imp { background: var(--band); } .cbars i.obs { background: var(--mark); }
+
   .head { padding: clamp(18px, 3vw, 30px); }
   .head h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); }
   nav.tabsbar { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; overflow-x: auto; margin: 16px -4px 0; padding: 8px 4px;
@@ -88,31 +67,12 @@
   .view[hidden] { display: none; }
   .view > * { min-width: 0; }      /* evita que uma tabela larga estique a secção para fora da página */
   .filters { display: grid; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-top: 14px; }
-  .frow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .frow > span { font-size: .74rem; font-weight: 700; color: var(--mut); text-transform: uppercase; letter-spacing: .05em; min-width: 118px; }
-  .frow button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 4px 11px; font-size: .8rem; }
-  .frow button[aria-pressed="true"] { background: var(--mark); color: #fff; border-color: var(--mark); }
-  .frow input { flex: 1; min-width: 180px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 6px 10px; font-size: .86rem; }
-  .countline { font-size: .84rem; color: var(--mut); margin: 12px 2px 8px; }
+
   .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
   .game { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 8px; }
-  .game.picked { border-color: var(--mark); box-shadow: 0 0 0 1px var(--mark) inset; }
-  .gtop { display: flex; justify-content: space-between; gap: 8px; font-size: .76rem; color: var(--mut); }
+
   .soon { font-weight: 700; color: var(--mark); }
-  .teams { font-weight: 750; font-size: 1rem; line-height: 1.25; }
-  .ctx { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .76rem; color: var(--mut); }
-  .ctx b { color: var(--ink); font-weight: 650; }
-  .mv { display: grid; grid-template-columns: 1fr auto auto; gap: 2px 10px; align-items: center; font-size: .82rem; }
-  .mv .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mv .px { color: var(--mut); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .dp { font-weight: 750; font-variant-numeric: tabular-nums; border-radius: 8px; padding: 1px 7px; text-align: right; white-space: nowrap; }
-  .dp.l1 { background: var(--none-bg); } .dp.l2 { background: var(--wait-bg, var(--accent-bg)); }
-  .dp.l3 { background: var(--bad-bg); color: var(--bad); } .dp.l4 { background: var(--bad); color: #fff; }
-  .more { font-size: .76rem; color: var(--mut); }
-  .badge { display: inline-block; font-size: .7rem; font-weight: 750; padding: 2px 8px; border-radius: 99px; background: var(--mark); color: #fff; }
-  .badge.hint { background: var(--none-bg); color: var(--ink); border: 1px solid var(--line); }
-  .rchip { display: inline-block; font-size: .7rem; font-weight: 750; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--mark); color: var(--mark); background: transparent; }
-  .rchip.no { border-style: dashed; border-color: var(--line); color: var(--mut); }
+
   .legend { font-size: .82rem; margin: 0 0 12px; }
   .legend summary { cursor: pointer; font-weight: 700; }
   .legend dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 8px 0 4px; }
@@ -179,17 +139,13 @@
   .bt-status { color: var(--mut); font-size: .84rem; margin: 8px 2px; }
   .bt-warn { padding: 10px 12px; border: 1px solid var(--wait); border-radius: 12px; color: var(--ink); background: var(--wait-bg, var(--card)); }
   /* modo escuro: texto escuro sobre os fundos claros de destaque */
-  :root[data-theme="dark"] .tabs button[aria-pressed="true"], :root[data-theme="dark"] .frow button[aria-pressed="true"],
-  :root[data-theme="dark"] nav.tabsbar a.on, :root[data-theme="dark"] .badge, :root[data-theme="dark"] .dp.l4 { color: #101729; }
+  :root[data-theme="dark"] .tabs button[aria-pressed="true"], :root[data-theme="dark"] nav.tabsbar a.on { color: #101729; }
   :root[data-theme="dark"] nav.tabsbar a.on .n { background: rgba(16,23,41,.18); color: #101729; }
   :root[data-theme="dark"] nav.tabsbar { background: rgba(16,23,41,.88); }
   :root[data-theme="dark"] .head { border: 1px solid var(--line); }
   @media (max-width: 640px) {
     .filters { gap: 6px; padding: 10px; }
-    .frow { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-    .frow > span { min-width: 84px; font-size: .68rem; }
-    .frow button { flex: none; padding: 4px 10px; }
-    .frow input { min-width: 150px; }
+
     .games { grid-template-columns: 1fr; }
     .bt-controls { grid-template-columns: 1fr 1fr; }
     .bt-field:last-child { grid-column: 1 / -1; }
@@ -283,20 +239,18 @@
 
 <header class="head">
   <h1>Drops <span>Pinnacle</span></h1>
-  <p>Quedas de odds da Pinnacle: os «Overs altos», o motor de sinais, as quedas múltiplas, o pensador e o backtest.</p>
+  <p>Quedas de odds da Pinnacle: o Pensador, o motor de sinais, as regras em teste e o backtest.</p>
   <div class="status" id="status">A carregar…</div>
   <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M5 20 L55 45 L85 35 L130 80 L195 110"/><path d="M160 110 H195 V75"/></svg>
 </header>
 
 <nav class="tabsbar" id="tabs">
+  <a href="#pensador" data-v="pensador">Pensador<span class="n" id="n-pensador">·</span></a>
   <a href="#overs" data-v="overs">Overs altos<span class="n" id="n-overs">·</span></a>
   <a href="#ultima-hora" data-v="ultima-hora">Última hora<span class="n" id="n-ultima-hora">·</span></a>
   <a href="#motor" data-v="motor">Motor de sinais<span class="n" id="n-motor">·</span></a>
   <a href="#quedas" data-v="quedas">Quedas múltiplas<span class="n" id="n-quedas">·</span></a>
-  <a href="#pensador" data-v="pensador">Pensador<span class="n" id="n-pensador">·</span></a>
   <a href="#backtest" data-v="backtest">Backtest</a>
-  <a href="#jogos" data-v="jogos">Jogos analisados</a>
-  <a href="#equipas" data-v="equipas">Golos por equipa<span class="n" id="n-equipas">·</span></a>
   <a href="#liquidacao" data-v="liquidacao">Liquidação<span class="n" id="n-liquidacao">·</span></a>
   <a href="#estado" data-v="estado">Estado e método</a>
 </nav>
@@ -319,7 +273,7 @@
   </section>
   <section id="hitbrain">
     <h2>Padrões de acerto — se as odds mexem assim, normalmente acontece aquilo</h2>
-    <p class="sub">Procura, em <b>todos os mercados</b> (Over/Under 1,5/2,5/3,5, 1X2, handicap, golos de cada equipa), o que <b>acerta mais</b> do que a média dessa aposta depois de certos movimentos da Pinnacle, vistos 6 h ou 2 h antes do jogo — mesmo que o movimento seja noutro mercado: nível da odd, favorito, deslocações de 1X2/handicap/golos, ecos entre mercados e <b>quedas de preço em qualquer linha Under ou Over</b>. Não exige bater a odd. Ordenados por quanto o padrão sobe o acerto no pior caso. Um padrão entra se, mesmo no pior caso razoável (limite inferior a 95 %), acertar mais do que a média; fica <b>registado</b> e só é <b>confirmado</b> com os 60 jogos seguintes. Os confirmados vão para o Telegram; os em teste aparecem só aqui. Acertar mais não é ganhar dinheiro: estes jogos têm odds mais baixas.</p>
+    <p class="sub">Procura, em <b>todos os mercados</b> (Over/Under 1,5/2,5/3,5, 1X2, handicap, golos de cada equipa), o que <b>acerta mais</b> do que a média dessa aposta depois de certos movimentos da Pinnacle, vistos 6 h ou 2 h antes do jogo — mesmo que o movimento seja noutro mercado: nível da odd, favorito, deslocações de 1X2/handicap/golos, ecos entre mercados e <b>quedas de preço em qualquer linha Under ou Over</b>. Não exige bater a odd. Ordenados por quanto o padrão sobe o acerto no pior caso. Um padrão entra se, mesmo no pior caso razoável (limite inferior a 95 %), acertar mais do que a média; fica <b>registado</b> e só é <b>confirmado</b> com os 60 jogos seguintes. Nenhum envia para o Telegram. Acertar mais não é ganhar dinheiro: estes jogos têm odds mais baixas.</p>
     <div class="kpis" id="hb-kpis" style="margin-top:0"></div>
     <h3 class="sub2">Jogos que encaixam (próximos e recentes)</h3>
     <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Aposta</th><th>Padrão</th><th>Acerto do padrão</th><th>Resultado</th></tr></thead><tbody id="hb-picks"></tbody></table></div>
@@ -328,29 +282,14 @@
     <h3 class="sub2">Registados (confirmação com os 60 jogos seguintes)</h3>
     <div class="panel"><table><thead><tr><th>Registo</th><th>Padrão</th><th>Descoberta</th><th>Desde o registo</th><th>Estado</th></tr></thead><tbody id="hb-reg"></tbody></table></div>
   </section>
-  <section id="brain">
-    <h2>Cérebro dos drops — modo vantagem (desligado a 09/12: já não regista nem aposta)</h2>
-    <p class="sub">Procura padrões nos movimentos da Pinnacle (golos, 1X2, handicap, golos por equipa), vistos 6 h ou 2 h antes do jogo, que <b>acertam mais</b> num mercado — mesmo que o sinal venha de outro. Um acerto só conta se for <b>maior do que a probabilidade que a Pinnacle já dava</b> a essa aposta (sem margem): acertar 75 % num Over 1,5 que a Pinnacle dava a 78 % não é vantagem. Só aprende e aposta em ligas com resultados fiáveis (≥ 70 % liquidados). As melhores hipóteses ficam <b>registadas com data</b> e só são confirmadas com os <b>80 jogos seguintes</b> (nunca com jogos que serviram para as escolher), com Holm a 5 % sobre tudo o que já foi registado. Ao vivo, 30 apostas sem acerto acima do implícito = despromovido. Só os confirmados vão para o Telegram.</p>
-    <div class="kpis" id="br-kpis" style="margin-top:0"></div>
-    <h3 class="sub2">Confirmados (geram apostas)</h3>
-    <div class="panel"><table><thead><tr><th>Padrão</th><th>Confirmação (jogos depois do registo)</th><th>Ao vivo</th><th>Estado</th></tr></thead><tbody id="br-conf"></tbody></table></div>
-    <h3 class="sub2">Em teste (registados, à espera de 80 jogos novos)</h3>
-    <div class="panel"><table><thead><tr><th>Registo</th><th>Padrão</th><th>Descoberta</th><th>Desde o registo</th></tr></thead><tbody id="br-test"></tbody></table></div>
-    <h3 class="sub2">Melhores na descoberta agora</h3>
-    <div class="panel"><table><thead><tr><th>Padrão</th><th>Descoberta</th><th>z</th></tr></thead><tbody id="br-top"></tbody></table></div>
-    <h3 class="sub2">Apostas do cérebro</h3>
-    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Aposta</th><th>Pinnacle dava</th><th>Resultado</th><th>Telegram</th></tr></thead><tbody id="br-picks"></tbody></table></div>
-    <h3 class="sub2">Avaliados e rejeitados</h3>
-    <div class="panel"><table><thead><tr><th>Padrão</th><th>Confirmação</th><th>p</th></tr></thead><tbody id="br-rej"></tbody></table></div>
-  </section>
   <section id="thinker">
-    <h2>Pensador simples (só linhas de golos, já não envia)</h2>
-    <p class="sub">Aprende uma vez por dia com os jogos já terminados. <b>Aposta</b>: 100+ jogos e lucro positivo no cenário pessimista. <b>Indício</b>: 50+ jogos e lucro positivo, não validado. Escolhe nos jogos que começam daqui a 15–90 min, grava a odd da Pinnacle desse momento e envia para o Telegram.</p>
+    <h2>Apostas do Pensador nas linhas de golos</h2>
+    <p class="sub">Aprende com os jogos já terminados e segue só os padrões com 100+ jogos e lucro positivo no cenário pessimista. Escolhe nos jogos que começam daqui a 15–90 min e grava a odd da Pinnacle desse momento. São apostas simuladas, sem mensagem.</p>
     <div class="kpis" id="th-kpis" style="margin-top:0"></div>
     <h3 class="sub2">Últimas escolhas</h3>
-    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Aposta</th><th>Padrão</th><th>Telegram</th><th>Resultado</th></tr></thead><tbody id="th-picks"></tbody></table></div>
+    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Aposta</th><th>Padrão</th><th>Resultado</th></tr></thead><tbody id="th-picks"></tbody></table></div>
     <h3 class="sub2">Padrões escolhidos hoje</h3>
-    <div class="panel"><table><thead><tr><th>Nível</th><th>Padrão</th><th>Jogos</th><th>ROI</th><th>Pessimista</th><th>Acerto / precisa</th></tr></thead><tbody id="th-chosen"></tbody></table></div>
+    <div class="panel"><table><thead><tr><th>Padrão</th><th>Jogos</th><th>ROI</th><th>Pessimista</th><th>Acerto / precisa</th></tr></thead><tbody id="th-chosen"></tbody></table></div>
   </section>
 </div>
 
@@ -464,37 +403,6 @@
       <summary>Expandir todos os sinais</summary>
       <div class="panel"><table class="bt-table"><thead><tr><th>Data / entrada</th><th>Competição</th><th>Jogo</th><th>Dados · casa</th><th>Mercado</th><th>Odd</th><th>Queda</th><th>Resultado</th><th>Estado</th><th>P&amp;L (u)</th></tr></thead><tbody id="bt-rows"></tbody></table></div>
     </details>
-  </section>
-</div>
-
-<!-- 4. JOGOS ANALISADOS -->
-<div class="view" id="v-jogos" hidden>
-  <div class="fontes" data-fontes="oddspapi" data-campos="abertura fecho resultados"></div>
-  <section>
-    <p class="sub">Os 150 jogos mais recentes em que alguma regra disparou. Quedas de 4 % ou mais: <span class="chip u">U</span> Under, <span class="chip o">O</span> Over.</p>
-    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Quedas (24 h)</th><th>Regras</th><th>Over 2.5 fecho</th><th>Resultado</th></tr></thead><tbody id="games"></tbody></table></div>
-  </section>
-</div>
-
-<!-- 4a. GOLOS POR EQUIPA -->
-<div class="view" id="v-equipas" hidden>
-  <div class="fontes" data-fontes="oddspapi pinnapi" data-campos="abertura fecho resultados"></div>
-  <section>
-    <h2>Quedas nos golos por equipa</h2>
-    <p class="sub">Quando cai o Over de golos de uma equipa (Casa Over 1,5/2,5/3,5, Fora Over 1,5/2,5): o jogo dá Over 2,5? O favorito vence?<br>
-      Quando cai o Under de golos de uma equipa (Casa/Fora Under 0,5/1,5): o jogo dá Under 2,5? A equipa marcada para o Under perde?<br>
-      Queda = 1 − odd de fecho / odd 24 h antes (Pinnacle). Favorito = odd de fecho mais baixa no 1X2. A linha <b>Todos</b> é a base: um sinal só interessa se acertar claramente mais do que ela. Menos de 100 jogos = sem conclusão.</p>
-    <div class="tabs" id="tt-th"></div>
-    <div class="tabs" id="tt-src"></div>
-    <h2>Próximos jogos com estes sinais</h2>
-    <p class="sub" style="margin:4px 0 6px">Jogos por começar (recolha ao vivo). Queda = a maior até agora em 24 h, 6 h ou 2 h; ainda pode mudar até ao início. A coluna "No histórico" mostra, para o sinal mais forte, a % que se verificou nos jogos já terminados (com o limiar escolhido).</p>
-    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Quedas</th><th>Favorito</th><th>No histórico</th></tr></thead><tbody id="tt-up"></tbody></table></div>
-    <h2>Over da equipa cai</h2>
-    <div class="panel"><table><thead><tr><th>Sinal</th><th>Jogos</th><th>Over 2,5</th><th>Favorito vence</th><th>Over 2,5 + favorito vence</th><th>Equipa do sinal vence</th></tr></thead><tbody id="tt-over"></tbody></table></div>
-    <h2>Under da equipa cai</h2>
-    <div class="panel"><table><thead><tr><th>Sinal</th><th>Jogos</th><th>Under 2,5</th><th>Equipa marcada perde</th><th>Under 2,5 + equipa perde</th></tr></thead><tbody id="tt-under"></tbody></table></div>
-    <h2>Jogos</h2>
-    <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Quedas</th><th>Favorito</th><th>Resultado</th></tr></thead><tbody id="tt-games"></tbody></table></div>
   </section>
 </div>
 
@@ -666,9 +574,9 @@
       <li><b>Ao vivo (pinnapi):</b> de 20 em 20 minutos fotografa todos os mercados do jogo inteiro (1X2, handicap asiático até ±2, totais 0,5–5,5, golos por equipa) dos jogos das próximas 26 h. Uma queda só conta numa janela que foi acompanhada desde o início.</li>
       <li><b>Histórico (OddsPapi):</b> até 150 jogos por dia já terminados, escolhidos por sorteio fixo. Queda = 1 − odd de fecho / odd em vigor no início da janela.</li>
       <li><b>Resultados:</b> tentativas por jogo (fim do jogo, +1, 2, 4, 8, 16, 24, 48, 72 h, 7 dias). BSD e, para o que faltar, ESPN e SportScore (este por equipa, sem taças nem eliminatórias; nomes iguais ou formas do mesmo nome, hora compatível; vários candidatos só se tiverem todos o mesmo resultado), Highlightly no ao vivo, LLM só para confirmar candidatos; cada lado lê os resultados do outro e, se divergirem, o jogo sai para revisão. OddsPapi /scores só para o que ficar 24 h sem resultado. Histórico liquidado de hora a hora.</li>
-      <li><b>Regras:</b> R1 Under cai ≥ 8 % → Over 2.5; R2 quedas nos dois sentidos → Over 2.5; R3 Over 2.5/3.5 cai 5–8 % → esse Over; RC combinada; B0 controlo (25 % dos jogos por sorteio).</li>
-      <li><b>Cérebro:</b> hipóteses (uma ou duas condições × 15 apostas, incluindo Over/Under 1,5/2,5/3,5 × 6 h/2 h), só em ligas com ≥ 70 % de resultados; probabilidade implícita pelo método de potência; vantagem = acerto − implícito (teste binomial). Registo com data e confirmação só com os 80 jogos seguintes, Holm a 5 % sobre tudo o que foi registado; despromoção ao vivo.</li>
-      <li><b>Pensador simples:</b> 144 padrões nas linhas de golos; só aprende com jogos anteriores ao dia; cada escolha fica gravada antes do envio e é liquidada depois.</li>
+      <li><b>Padrões de acerto:</b> uma ou duas condições × 24 apostas, 6 h e 2 h antes do início. Um padrão é registado com data e só é confirmado com os 60 jogos seguintes, com Holm a 5 % sobre tudo o que foi registado; ao fim de 30 jogos sem acertar mais do que a média é despromovido.</li>
+      <li><b>Pensador:</b> 144 padrões nas linhas de golos; só aprende com jogos já terminados; cada escolha fica gravada antes do início e é liquidada depois.</li>
+      <li><b>Retirado a 28/12/2026</b> por estar provado que não dava lucro: regras R1–RC, «Over provável», indícios do Pensador, modo vantagem do cérebro e «Golos por equipa». Os registos estão no ramo <code>arquivo/antes-da-limpeza-2026-12-28</code>.</li>
       <li><b>1xBet:</b> a OddsPapi fornece também as odds da 1xBet nos mesmos jogos. Ficam guardadas para comparar com a Pinnacle e não entram em nenhum cálculo desta página.</li>
       <li>Nada disto está validado. Rentabilidade não demonstrada.</li>
     </ul>
@@ -699,26 +607,6 @@
     return '<div class="kpi"><small>' + esc(t) + '</small><strong>' + v + '</strong>' + (sub ? '<small>' + sub + '</small>' : '') +
            (bar != null ? '<div class="bar"><i style="width:' + Math.min(100, Math.max(0, bar * 100)).toFixed(1) + '%"></i></div>' : '') + '</div>';
   }
-
-  function drops(lines) {
-    return (lines || []).filter(function (x) { return x.drop >= 4; }).sort(function (a, b) { return b.drop - a.drop; }).map(function (x) {
-      return '<span class="chip ' + (x.side === 'under' ? 'u' : 'o') + '" title="' + num(x.open) + ' → ' + num(x.close) + '">' +
-        (x.side === 'under' ? 'U' : 'O') + line(x.line) + ' −' + num(x.drop, 1) + '%</span>';
-    }).join('') || '<span class="muted">—</span>';
-  }
-
-  function result(g) {
-    if (g.goals == null) {
-      var nr = [];
-      Object.keys(g.near || {}).forEach(function (src) { (g.near[src] || []).forEach(function (x) { nr.push(x); }); });
-      return '<span class="muted">' + (g.score_wanted ? 'por liquidar' : 'fora da amostra') + '</span>' +
-        (nr.length ? '<br><span class="muted" style="font-size:.72rem">parecidos: ' + esc(nr.join(' · ')) + '</span>' : '');
-    }
-    var over = g.goals >= 3;
-    return '<b>' + g.ft[0] + '–' + g.ft[1] + '</b> <span class="chip ' + (over ? 'o' : 'u') + '">' + (over ? 'Over' : 'Under') + ' 2.5</span>' +
-      (g.ft_source ? '<br><span class="muted" style="font-size:.75rem">' + esc(Fontes.resultado(g.ft_source, g.ft_match)) + '</span>' : '');
-  }
-
 
   // ---------------------------------------------------------------- liquidação
   var LIQ = {};
@@ -753,97 +641,12 @@
     }).join('') || '<tr><td colspan="5" class="empty">Nenhum jogo das ligas principais atrasado.</td></tr>';
   }
 
-  // ---------------------------------------------------------------- golos por equipa
-  var TT = {hist: [], live: [], up: [], th: 5, src: 'all'};
-  var TTN = {CO: 'Casa Over ', FO: 'Fora Over ', CU: 'Casa Under ', FU: 'Fora Under '};
-  var ttName = function (m) { return TTN[m.slice(0, 2)] + line(m.slice(2)); };
-  var TT_OVER = ['CO1.5', 'CO2.5', 'CO3.5', 'FO1.5', 'FO2.5'], TT_UNDER = ['CU0.5', 'CU1.5', 'FU0.5', 'FU1.5'];
-  function ttRows() {
-    var rows = TT.src === 'hist' ? TT.hist : TT.src === 'live' ? TT.live : TT.hist.concat(TT.live);
-    if (TT.src !== 'all') return rows;
-    var seen = {}, out = [];   // o mesmo jogo pode vir das duas recolhas: fica o primeiro (histórico)
-    rows.forEach(function (r) {
-      var key = String(r.h || '').toLowerCase() + '|' + String(r.k || '').slice(0, 10);
-      if (!seen[key]) { seen[key] = 1; out.push(r); }
-    });
-    return out;
-  }
-  var winner = function (r, side) { return side === 'home' ? r.ft[0] > r.ft[1] : r.ft[1] > r.ft[0]; };
   var rate = function (a, b) { return b ? '<b>' + pct(a / b, 0) + '</b> <span class="muted">' + a + '/' + b + '</span>' : '—'; };
-  function renderTT() {
-    var rows = ttRows(), done = rows.filter(function (r) { return r.ft; }), th = TT.th;
-    var fav = done.filter(function (r) { return r.fav; });
-    var o25 = done.filter(function (r) { return r.ft[0] + r.ft[1] >= 3; }).length;
-    var fw = fav.filter(function (r) { return winner(r, r.fav); });
-    document.getElementById('tt-over').innerHTML = '<tr class="muted"><td>Todos (base)</td><td>' + done.length + '</td><td>' + rate(o25, done.length) + '</td><td>' + rate(fw.length, fav.length) +
-      '</td><td>' + rate(fw.filter(function (r) { return r.ft[0] + r.ft[1] >= 3; }).length, fav.length) + '</td><td>casa ' + rate(done.filter(function (r) { return winner(r, 'home'); }).length, done.length) +
-      '<br>fora ' + rate(done.filter(function (r) { return winner(r, 'away'); }).length, done.length) + '</td></tr>' +
-      TT_OVER.map(function (m) {
-        var s = done.filter(function (r) { return (r.d || {})[m] >= th; }), team = m[0] === 'C' ? 'home' : 'away';
-        var f = s.filter(function (r) { return r.fav; }), w = f.filter(function (r) { return winner(r, r.fav); });
-        return '<tr><td><b>' + ttName(m) + '</b></td><td>' + s.length + '</td><td>' + rate(s.filter(function (r) { return r.ft[0] + r.ft[1] >= 3; }).length, s.length) +
-          '</td><td>' + rate(w.length, f.length) + '</td><td>' + rate(w.filter(function (r) { return r.ft[0] + r.ft[1] >= 3; }).length, f.length) +
-          '</td><td>' + rate(s.filter(function (r) { return winner(r, team); }).length, s.length) + '</td></tr>';
-      }).join('');
-    var u25 = done.length - o25;
-    document.getElementById('tt-under').innerHTML = '<tr class="muted"><td>Todos (base)</td><td>' + done.length + '</td><td>' + rate(u25, done.length) + '</td><td>casa ' +
-      rate(done.filter(function (r) { return winner(r, 'away'); }).length, done.length) + '<br>fora ' + rate(done.filter(function (r) { return winner(r, 'home'); }).length, done.length) + '</td><td>—</td></tr>' +
-      TT_UNDER.map(function (m) {
-        var s = done.filter(function (r) { return (r.d || {})[m] >= th; }), other = m[0] === 'C' ? 'away' : 'home';
-        var l = s.filter(function (r) { return winner(r, other); });
-        return '<tr><td><b>' + ttName(m) + '</b></td><td>' + s.length + '</td><td>' + rate(s.filter(function (r) { return r.ft[0] + r.ft[1] <= 2; }).length, s.length) +
-          '</td><td>' + rate(l.length, s.length) + '</td><td>' + rate(l.filter(function (r) { return r.ft[0] + r.ft[1] <= 2; }).length, s.length) + '</td></tr>';
-      }).join('');
-    var list = rows.filter(function (r) { return Object.keys(r.d || {}).some(function (m) { return r.d[m] >= th; }); }).slice(0, 200);
-    var hist = function (m) {   // o que se verificou no histórico para este sinal
-      var s = done.filter(function (r) { return (r.d || {})[m] >= th; });
-      if (!s.length) return '<span class="muted">sem jogos</span>';
-      var n = s.length, tag = ' <span class="muted">(' + n + ' jogos)</span>';
-      if (m[1] === 'O') {
-        var f = s.filter(function (r) { return r.fav; });
-        return 'Over 2,5 <b>' + pct(s.filter(function (r) { return r.ft[0] + r.ft[1] >= 3; }).length / n, 0) + '</b> · fav. vence <b>' +
-          pct(f.length ? f.filter(function (r) { return winner(r, r.fav); }).length / f.length : null, 0) + '</b>' + tag;
-      }
-      var other = m[0] === 'C' ? 'away' : 'home';
-      return 'Under 2,5 <b>' + pct(s.filter(function (r) { return r.ft[0] + r.ft[1] <= 2; }).length / n, 0) + '</b> · ' + (m[0] === 'C' ? 'casa' : 'fora') + ' perde <b>' +
-        pct(s.filter(function (r) { return winner(r, other); }).length / n, 0) + '</b>' + tag;
-    };
-    var now = Date.now();
-    var up = TT.up.filter(function (r) { return new Date(r.k).getTime() > now && Object.keys(r.d || {}).some(function (m) { return r.d[m] >= th; }); });
-    document.getElementById('n-equipas').textContent = up.length;
-    document.getElementById('tt-up').innerHTML = up.map(function (r) {
-      var ms = Object.keys(r.d).filter(function (m) { return r.d[m] >= th; }).sort(function (a, b) { return r.d[b] - r.d[a]; });
-      var chips = ms.map(function (m) { return '<span class="chip ' + (m[1] === 'U' ? 'u' : 'o') + '">' + ttName(m) + ' −' + num(r.d[m], 1) + '%</span>'; }).join('');
-      var fv = r.fav ? (r.fav === 'home' ? esc(r.h) : esc(r.a)) + ' <span class="muted">' + num(r.fo) + '</span>' : '—';
-      return '<tr><td>' + when(r.k) + '</td><td><b>' + esc(r.h) + '</b> – <b>' + esc(r.a) + '</b><br><span class="muted">' + esc(r.lg) + ' · acompanhado ' + num(r.wh, 0) + ' h</span></td><td>' +
-        chips + '</td><td>' + fv + '</td><td style="font-size:.8rem">' + hist(ms[0]) + '</td></tr>';
-    }).join('') || '<tr><td colspan="5" class="empty">Nenhum jogo por começar com estas quedas.</td></tr>';
-    document.getElementById('tt-games').innerHTML = list.map(function (r) {
-      var chips = Object.keys(r.d).filter(function (m) { return r.d[m] >= th; }).sort(function (a, b) { return r.d[b] - r.d[a]; }).map(function (m) {
-        return '<span class="chip ' + (m[1] === 'U' ? 'u' : 'o') + '">' + ttName(m) + ' −' + num(r.d[m], 1) + '%</span>';
-      }).join('');
-      var fv = r.fav ? (r.fav === 'home' ? esc(r.h) : esc(r.a)) + ' <span class="muted">' + num(r.fo) + '</span>' : '—';
-      var res = r.ft ? '<b>' + r.ft[0] + '–' + r.ft[1] + '</b> <span class="muted">' + (r.ft[0] + r.ft[1] >= 3 ? 'O2,5' : 'U2,5') + (r.fav ? (winner(r, r.fav) ? ' · fav. venceu' : ' · fav. não venceu') : '') + '</span>' : '<span class="muted">por liquidar</span>';
-      return '<tr><td>' + when(r.k) + '</td><td><b>' + esc(r.h) + '</b> – <b>' + esc(r.a) + '</b><br><span class="muted">' + esc(r.lg) + (r.src === 'live' ? ' · ao vivo' : '') +
-        '</span></td><td>' + chips + '</td><td>' + fv + '</td><td>' + res + '</td></tr>';
-    }).join('') || '<tr><td colspan="5" class="empty">Sem jogos com estas quedas.</td></tr>';
-  }
-  function ttButtons() {
-    var mk = function (id, opts, key) {
-      document.getElementById(id).innerHTML = opts.map(function (o) { return '<button type="button" data-k="' + o[0] + '" aria-pressed="' + (String(TT[key]) === String(o[0])) + '">' + o[1] + '</button>'; }).join('');
-      Array.prototype.forEach.call(document.querySelectorAll('#' + id + ' button'), function (b) {
-        b.addEventListener('click', function () { TT[key] = key === 'th' ? Number(b.getAttribute('data-k')) : b.getAttribute('data-k'); ttButtons(); renderTT(); });
-      });
-    };
-    mk('tt-th', [[3, 'Queda ≥ 3 %'], [5, '≥ 5 %'], [8, '≥ 8 %'], [10, '≥ 10 %']], 'th');
-    mk('tt-src', [['all', 'OddsPapi + pinnapi'], ['hist', 'Só OddsPapi (histórico)'], ['live', 'Só pinnapi (ao vivo)']], 'src');
-  }
-  ttButtons();
 
   // ---------------------------------------------------------------- separadores
   function show(v) {
-    var ok = ['overs', 'ultima-hora', 'motor', 'quedas', 'pensador', 'backtest', 'equipas', 'jogos', 'liquidacao', 'estado'];
-    if (ok.indexOf(v) < 0) v = 'overs';
+    var ok = ['pensador', 'overs', 'ultima-hora', 'motor', 'quedas', 'backtest', 'liquidacao', 'estado'];
+    if (ok.indexOf(v) < 0) v = 'pensador';
     ok.forEach(function (k) { document.getElementById('v-' + k).hidden = k !== v; });
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-v') === v); });
     if (v === 'backtest') { var runFuture = function () { if (typeof window.btRefreshFuture12h === 'function') window.btRefreshFuture12h(false); }; if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function () { setTimeout(runFuture, 0); }, { once: true }); } else { setTimeout(runFuture, 0); } }
@@ -856,16 +659,13 @@
   function status() {
     document.getElementById('status').innerHTML = ['live', 'hist'].filter(function (k) { return statusParts[k]; }).map(function (k) { return statusParts[k]; }).join('');
   }
-  var lvl = function (l) { return l === 'aposta' ? '<span class="chip o">aposta</span>' : '<span class="chip">indício</span>'; };
   var pat = function (c) {
     var bet = c.direction === 'seguir' ? c.side : (c.side === 'over' ? 'under' : 'over');
-    return (c.side === 'over' ? 'Over ' : 'Under ') + line(c.line) + ' cai ' + (c.band[1] >= 100 ? '≥ ' + c.band[0] : c.band[0] + '–' + c.band[1]) + ' % (' + (c.window === 'obs' ? 'desde a 1.ª fotografia, exploratório' : c.window) + ') → ' + (bet === 'over' ? 'Over ' : 'Under ') + line(c.line);
+    return (c.side === 'over' ? 'Over ' : 'Under ') + line(c.line) + ' cai ' + (c.band[1] >= 100 ? '≥ ' + c.band[0] : c.band[0] + '–' + c.band[1]) + ' % (' + c.window + ') → ' + (bet === 'over' ? 'Over ' : 'Under ') + line(c.line);
   };
   fetch(LIVE + '?t=' + Date.now(), {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (L) {
     var c = L.counts || {}, q = L.quota || {};
-    UP = L.upcoming || [];
     if (L.settlement) { LIQ.live = L.settlement; renderLiq(); }
-    if (L.team_totals) { TT.live = L.team_totals.rows || []; TT.up = L.team_totals.upcoming || []; renderTT(); }
     statusParts.live = '<span>Ao vivo: <b>' + when(L.generated_at_utc) + '</b></span><span>' + (c.tracking || 0) + ' jogos acompanhados</span><span>pinnapi ' + (q.used || 0) + '/' + (q.cap || 95) + ' hoje</span>';
     status();
     document.getElementById('state-kpis').insertAdjacentHTML('afterbegin',
@@ -873,23 +673,21 @@
       kpi('Jogos acompanhados', c.tracking || 0, 'próximas 26 h') +
       kpi('Fichas fechadas', c.closed || 0, (c.settled || 0) + ' com resultado') +
       kpi('Pedidos pinnapi hoje', (q.used || 0) + ' / ' + (q.cap || 95), 'plano grátis: 100 por dia', q.cap ? q.used / q.cap : null));
-    var T = L.thinker || {}, f = T.follow || {}, fa = f.aposta || {}, fi = f.indicio || {};
+    var T = L.thinker || {}, f = T.follow || {}, fa = f.aposta || {};
     var fol = function (x) { return x.settled ? spct(x.roi) : '—'; };
     document.getElementById('th-kpis').innerHTML =
       kpi('Aprendeu com', (T.learned_games || 0) + ' jogos', T.learned_day ? 'em ' + T.learned_day.split('-').reverse().join('/') : 'ainda não') +
-      kpi('Padrões ativos', (T.chosen || []).length, (T.chosen || []).filter(function (c) { return c.level === 'aposta'; }).length + ' apostas · ' + (T.chosen || []).filter(function (c) { return c.level === 'indicio'; }).length + ' indícios') +
-      kpi('Seguir: apostas', fol(fa), (fa.settled || 0) + ' liquidadas de ' + (fa.picks || 0) + (fa.need ? ' · precisa ' + pct(fa.need, 0) : '')) +
-      kpi('Seguir: indícios', fol(fi), (fi.settled || 0) + ' liquidadas de ' + (fi.picks || 0));
+      kpi('Padrões ativos', (T.chosen || []).length, 'de ' + ((T.rules || {}).cells || 144) + ' comparados') +
+      kpi('Lucro a seguir', fol(fa), (fa.settled || 0) + ' liquidadas de ' + (fa.picks || 0) + (fa.need ? ' · acertou ' + pct(fa.settled ? fa.wins / fa.settled : null, 0) + ', precisa ' + pct(fa.need, 0) : ''));
     document.getElementById('th-chosen').innerHTML = (T.chosen || []).map(function (c) {
-      return '<tr><td>' + lvl(c.level) + '</td><td>' + esc(pat(c)) + '</td><td>' + c.n + '</td><td class="' + cls(c.roi) + '">' + spct(c.roi) + '</td><td class="' + cls(c.low90) + '">' + spct(c.low90) + '</td><td>' + pct(c.hit, 0) + ' / ' + pct(c.need, 0) + '</td></tr>';
-    }).join('') || '<tr><td colspan="6" class="empty">Nenhum padrão com amostra suficiente ainda (indício: 50 jogos; aposta: 100).' +
+      return '<tr><td>' + esc(pat(c)) + '</td><td>' + c.n + '</td><td class="' + cls(c.roi) + '">' + spct(c.roi) + '</td><td class="' + cls(c.low90) + '">' + spct(c.low90) + '</td><td>' + pct(c.hit, 0) + ' / ' + pct(c.need, 0) + '</td></tr>';
+    }).join('') || '<tr><td colspan="5" class="empty">Nenhum padrão cumpre agora: 100 jogos e lucro no cenário pessimista.' +
       ((T.top || []).length ? ' Mais perto: ' + (T.top || []).slice(0, 3).map(function (c) { return esc(pat(c)) + ' (' + c.n + ' jogos, ' + spct(c.roi) + ')'; }).join('; ') : '') + '</td></tr>';
     document.getElementById('th-picks').innerHTML = (T.picks || []).map(function (p) {
       var res = p.units == null ? '<span class="muted">por liquidar</span>' : '<b class="' + cls(p.units) + '">' + (p.units > 0 ? '+' : '') + num(p.units) + ' u</b> <span class="muted">(' + p.goals + ' golos)</span>';
-      return '<tr><td>' + when(p.kickoff) + '</td><td><b>' + esc(p.home) + '</b> – <b>' + esc(p.away) + '</b><br><span class="muted">' + esc(p.league) + '</span></td><td>' + lvl(p.level) + ' ' +
-        (p.side === 'over' ? 'Over ' : 'Under ') + line(p.line) + ' @ ' + num(p.odds) + '</td><td class="muted">' + esc(p.pattern) + '</td><td>' + esc(p.telegram) + '</td><td>' + res + '</td></tr>';
-    }).join('') || '<tr><td colspan="6" class="empty">Ainda sem escolhas.</td></tr>';
-    renderBrain(L.brain || {});
+      return '<tr><td>' + when(p.kickoff) + '</td><td><b>' + esc(p.home) + '</b> – <b>' + esc(p.away) + '</b><br><span class="muted">' + esc(p.league) + '</span></td><td>' +
+        (p.side === 'over' ? 'Over ' : 'Under ') + line(p.line) + ' @ ' + num(p.odds) + '</td><td class="muted">' + esc(p.pattern) + '</td><td>' + res + '</td></tr>';
+    }).join('') || '<tr><td colspan="5" class="empty">Ainda sem escolhas.</td></tr>';
     renderHit((L.brain || {}).hit);
     renderOA(L.overs_altos || {});
     renderUH(L.ultima_hora || {});
@@ -1108,6 +906,7 @@
     document.getElementById('pf-verdict').innerHTML = !v ? '<span class="chip">em teste, sem lucro provado</span>' :
       '<span class="chip ' + (v.passed ? 'o">passou' : 'u">não passou') + '</span> <span class="muted">' + target + ' jogos: ROI ' + spct(v.roi) + '</span>';
     var list = (P.watch || []).filter(function (r) { return Date.parse(r.kickoff) > now; });
+    document.getElementById('n-pensador').textContent = list.length;
     document.getElementById('pf-watch-title').textContent = 'Jogos a vigiar (' + list.length + ')';
     document.getElementById('pf-watch').innerHTML = list.map(function (r) {
       var state = !r.eligible ? 'seguido há pouco tempo, não conta' : r.meets ? 'cumpre agora' : 'cumpre com o Under a ' + num(r.trigger) + ' ou menos';
@@ -1297,7 +1096,6 @@
     }).join('') || '<tr><td colspan="5" class="empty">Nada registado ainda.</td></tr>';
   }
 
-  // ---------------------------------------------------------------- cérebro
   var BETL = {tot_over: 'Over {L}', tot_under: 'Under {L}', ml_home: '1 (casa)', ml_draw: 'X (empate)', ml_away: '2 (fora)',
     ah_home: 'Handicap casa {L}', ah_away: 'Handicap fora {L}', tth_over: 'Casa Over {L} golos', tth_under: 'Casa Under {L} golos',
     tta_over: 'Fora Over {L} golos', tta_under: 'Fora Under {L} golos'};
@@ -1305,56 +1103,15 @@
     var parts = String(key || '').split('|'), L = parts.length >= 3 ? parts[parts.length - 2] : '';
     return (BETL[bet] || bet).replace('{L}', L ? line(parseFloat(L)) : '').trim();
   }
-  function st(x) { return x && x.n ? x.n + ' jogos · acerto <b>' + pct(x.hit, 0) + '</b> (Pinnacle ' + pct(x.imp, 0) + ')' : '—'; }
-  function renderBrain(B) {
-    var D = B.decisions || {}, F = B.follow || {}, reg = B.registry || [], C = B.coverage || {}, S = B.summary || {};
-    var dk = function (k) { var d = D[k] || {}; return kpi('Decisão ' + k, (d.games || 0) + ' jogos', d.status === 'a analisar' ? (d.tested || 0) + ' hipóteses testadas' : 'a recolher (precisa ' + (d.need || 60) + ')'); };
-    document.getElementById('br-kpis').innerHTML =
-      kpi('Ligas com resultados', (C.ok || 0) + ' de ' + (C.leagues || 0), (C.games_ok || 0) + ' de ' + (C.games || 0) + ' jogos usados') +
-      dk('6h') + dk('2h') +
-      kpi('Registados', (S.em_teste || 0) + ' em teste', (S.avaliados || 0) + ' avaliados · ' + (S.confirmados || 0) + ' confirmados') +
-      kpi('Seguir o cérebro', F.hit != null ? pct(F.hit, 0) + ' acerto' : '—', (F.picks || 0) + ' apostas' + (F.hit != null ? ' · Pinnacle ' + pct(F.imp, 0) : '') + (F.settled ? ' · lucro ' + spct(F.roi) : ''));
-    var by = function (st_) { return reg.filter(function (r) { return st_.indexOf(r.status) >= 0; }); };
-    document.getElementById('br-conf').innerHTML = by(['confirmado', 'despromovido']).map(function (r) {
-      var fw = r.forward || {};
-      return '<tr><td>' + esc(r.text) + '</td><td>' + st(r.conf) + '<br><span class="muted">p = ' + num(r.conf && r.conf.p, 4) + '</span></td><td>' + (fw.n ? fw.n + ' apostas · acerto ' + pct(fw.hit, 0) + ' (Pinnacle ' + pct(fw.imp, 0) + ')' : '—') + '</td><td>' + (r.status === 'confirmado' ? '<span class="chip o">ativo</span>' : '<span class="chip">despromovido</span>') + '</td></tr>';
-    }).join('') || '<tr><td colspan="4" class="empty">Nenhum confirmado ainda.</td></tr>';
-    document.getElementById('br-test').innerHTML = by(['em teste']).map(function (r) {
-      var g = r.progress || {};
-      return '<tr><td>' + when(r.registered_at) + '</td><td>' + esc(r.text) + '</td><td>' + st(r.disc) + '</td><td>' + (g.n || 0) + '/80' + (g.hit != null ? ' · acerto ' + pct(g.hit, 0) + ' (Pinnacle ' + pct(g.imp, 0) + ')' : '') + '</td></tr>';
-    }).join('') || '<tr><td colspan="4" class="empty">Nada registado ainda (precisa de 60 jogos com resultado em ligas fiáveis e z ≥ 2 na descoberta).</td></tr>';
-    var top = [];
-    Object.keys(D).forEach(function (k) { (D[k].top || []).forEach(function (h) { top.push(h); }); });
-    top.sort(function (a, b) { return b.disc.t - a.disc.t; });
-    document.getElementById('br-top').innerHTML = top.slice(0, 15).map(function (h) {
-      return '<tr><td>' + esc(h.text) + '</td><td>' + st(h.disc) + '</td><td>' + num(h.disc.t) + '</td></tr>';
-    }).join('') || '<tr><td colspan="3" class="empty">Ainda sem jogos suficientes.</td></tr>';
-    document.getElementById('br-picks').innerHTML = (B.picks || []).map(function (p) {
-      var res = p.units == null ? '<span class="muted">por liquidar</span>' : p.hit == null ? 'devolvida' : (p.hit ? '<b class="pos">✓ acertou</b>' : '<b class="neg">✗ falhou</b>');
-      return '<tr><td>' + when(p.kickoff) + '</td><td><b>' + esc(p.home) + '</b> – <b>' + esc(p.away) + '</b><br><span class="muted">' + esc(p.league) + '</span></td><td>' + esc(betText(p.bet, p.key)) + ' @ ' + num(p.odds) + '<br><span class="muted">' + esc(p.decision) + '</span></td><td>' + pct(p.fair_now, 0) + '</td><td>' + res + '</td><td>' + esc(p.telegram) + '</td></tr>';
-    }).join('') || '<tr><td colspan="6" class="empty">Ainda sem apostas.</td></tr>';
-    document.getElementById('br-rej').innerHTML = by(['rejeitado', 'expirado']).map(function (r) {
-      return '<tr><td>' + esc(r.text) + '</td><td>' + (r.conf ? st(r.conf) : 'expirou') + '</td><td>' + (r.conf ? num(r.conf.p, 4) : '—') + '</td></tr>';
-    }).join('') || '<tr><td colspan="3" class="empty">Nenhum.</td></tr>';
-    var n = document.getElementById('n-pensador'); if (n) n.textContent = (B.picks || []).length;
-  }
-
   // ---------------------------------------------------------------- histórico OddsPapi
   fetch(SRC + '?t=' + Date.now(), {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (R) {
     var c = R.counts || {}, q = R.quota || {};
     if (R.settlement) { LIQ.hist = R.settlement; renderLiq(); }
-    if (R.team_totals) { TT.hist = R.team_totals.rows || []; renderTT(); }
     statusParts.hist = '<span>Histórico: <b>' + when(R.generated_at_utc) + '</b></span><span>' + (c.with_pinnacle_totals || 0) + ' jogos, ' + (c.settled || 0) + ' com resultado</span>';
     status();
     document.getElementById('state-kpis').insertAdjacentHTML('beforeend',
       kpi('Histórico: última recolha', when(R.generated_at_utc), (c.days_done || 0) + ' dias processados') +
       kpi('Quota OddsPapi do mês', (q.used || 0) + ' / ' + (q.limit || '—'), q.day_allow != null ? 'hoje até ' + q.day_allow : 'reserva de 10', q.limit ? q.used / q.limit : null));
-    document.getElementById('games').innerHTML = (R.games || []).map(function (g) {
-      var rs = Object.keys(g.rules || {}).filter(function (k) { return k !== 'B0'; }).map(function (k) { return '<span class="chip r">' + esc(k) + '</span>'; }).join('');
-      var o25 = (g.rules && g.rules.B0) ? num(g.rules.B0.odds) : '—';
-      return '<tr><td>' + when(g.kickoff) + '</td><td><b>' + esc(g.home) + '</b> – <b>' + esc(g.away) + '</b><br><span class="muted">' + esc([g.country, g.league].filter(Boolean).join(' · ')) +
-        '</span></td><td>' + drops(g.lines) + '</td><td>' + rs + '</td><td>' + o25 + '</td><td>' + result(g) + '</td></tr>';
-    }).join('') || '<tr><td colspan="6" class="empty">Ainda sem jogos com regra.</td></tr>';
     var errs = R.errors || [];
     if (errs.length) {
       document.getElementById('errbox').hidden = false;

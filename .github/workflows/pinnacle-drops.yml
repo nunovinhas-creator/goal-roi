@@ -1,6 +1,6 @@
-name: Drops Pinnacle — teste das regras de quedas
+name: Drops Pinnacle — histórico e liquidação
 run-name: Liquidação Pinnacle
-# Publica o ramo `pinnacle-dados` (não toca em main nem em data/): junta as recolhas da OddsPapi, liquida e publica.
+# Publica o ramo `pinnacle-dados` (não toca em main): junta as recolhas da OddsPapi, liquida e publica.
 # Não recebe a chave OddsPapi nem faz pedidos à OddsPapi: isso é só do oddspapi-recolha.yml, que não pode escrever.
 # Corre de hora a hora, a pedido da cadeia do pinnapi-live (scripts/pinnacle_dispatch.py), e quando termina uma recolha do
 # agendamento. O GitHub não encadeia `workflow_run` numa recolha pedida com o GITHUB_TOKEN: essa é junta na hora seguinte.

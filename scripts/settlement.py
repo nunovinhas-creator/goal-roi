@@ -13,7 +13,6 @@ O LLM tem um limite diário único (200) para os dois pipelines: cada um descont
 import datetime as dt
 import time
 import urllib.error
-from zoneinfo import ZoneInfo
 
 import pinnacle_drops as pd
 import results_extra as rx
@@ -25,8 +24,6 @@ BSD_MAX_DAYS_PER_RUN = 14
 SAME_GAME_TOL = dt.timedelta(minutes=60)
 LLM_DAY_TOTAL = rx.LLM_MAX_PER_DAY
 ALERT_AFTER = dt.timedelta(hours=12)
-ALERT_HOUR_LISBON = 9
-LISBON = ZoneInfo('Europe/Lisbon')
 
 # Lista fixa de ligas (escrita a 09/12/2026, antes de começar): país -> nomes da liga nas duas fontes (normalizados).
 TOP = {
@@ -291,27 +288,3 @@ def late_since(g, now):
     start = max([x for x in (end, _t(g.get('added_at'))) if x] or [now])
     return max(dt.timedelta(0), now - start)
 
-
-def daily_alert(state, games, now, send, log=print):
-    """Uma vez por dia, a partir das 09:00 de Lisboa: jogos da lista fixa por liquidar há mais de 12 h. Nada se não houver."""
-    local = now.astimezone(LISBON)
-    day = local.date().isoformat()
-    if local.hour < ALERT_HOUR_LISBON or state.get('settle_alert_day') == day:
-        return False
-    late = [g for g in games if g.get('status') == 'ok' and top_league(g) and g.get('goals') is None
-            and late_since(g, now) >= ALERT_AFTER]
-    state['settle_alert_day'] = day
-    if not late:
-        return False
-    aliases = rx.load_aliases()
-    kept, rows = [], []
-    for g in sorted(late, key=lambda g: g.get('kickoff') or ''):
-        if any(same_game(g, k, aliases) for k in kept):    # o mesmo jogo nas duas fontes conta uma vez
-            continue
-        kept.append(g)
-        rows.append('• %s – %s (%s, %s): %s' % (g.get('home'), g.get('away'), g.get('league'),
-                                               _t(g['kickoff']).astimezone(LISBON).strftime('%d/%m %H:%M'), reason(g, now)))
-    text = 'Drops Pinnacle — jogos das ligas principais sem resultado há mais de 12 h (%d):\n%s' % (len(rows), '\n'.join(rows[:25]))
-    send(text)
-    log('aviso de liquidação enviado (%d jogos)' % len(rows))
-    return True

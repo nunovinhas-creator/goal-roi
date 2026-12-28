@@ -28,4 +28,5 @@ uma credencial); apagar jogos antigos (o Backtest, o cérebro e o ledger usam-no
 
 **Consequências.** Voltar a `inteiro` só é possível enquanto o ficheiro tiver menos de 95 MiB, e a `duplo` enquanto tiver menos de 80. Os ramos congelados
 `ledger-fonte-*` continuam no formato antigo, que a leitura aceita sempre. O tempo e a memória continuam a crescer com o número de
-jogos: isso não muda. Plano, medições e ensaios em [`ops/limite-100mib`](../../ops/limite-100mib/PLANO.md).
+jogos: isso não muda. Plano, medições e ensaios em `ops/limite-100mib/` no ramo
+`arquivo/antes-da-limpeza-2026-12-28`.

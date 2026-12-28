@@ -59,19 +59,17 @@ class Live(unittest.TestCase):
         self.assertEqual(list(st['events']), ['1'])          # cantos e especiais ignorados; linha 9.5 fora do intervalo
         self.assertEqual(sorted(st['events']['1']['lines']), ['2.5', '3.5'])
         live = pl.live_signals(st, KICK - dt.timedelta(hours=1))
-        self.assertEqual(live[0]['rules'], ['R1', 'RC'])
+        self.assertEqual([(x['line'], x['side']) for x in live[0]['lines']], [(2.5, 'under')])
         up = pl.upcoming(st, KICK - dt.timedelta(hours=1))
         self.assertEqual(len(up), 1)
         mv = {m['k']: m for m in up[0]['moves']}
         self.assertEqual(mv['tot|2.5|under']['drop'], 10.53)
         self.assertEqual(up[0]['total'], {'line': '2.5', 'over': 2.0, 'under': 1.7})
-        self.assertEqual(sorted(up[0]['rules_now']['rules']), ['R1', 'RC'])
-        self.assertTrue(up[0]['rules_now']['counts'])
         self.snap(st, api, -4, 2.00, 1.70)       # 4 h depois do início: ficha fechada
         g = st['games']['1']
         u = next(x for x in g['lines'] if x['line'] == 2.5 and x['side'] == 'under')
         self.assertEqual((u['open'], u['close'], u['drop'], u['d6']), (1.9, 1.7, 10.53, 10.53))   # às 14:00 (6 h antes) ainda estava a 1,90
-        self.assertIn('R1', g['rules'])
+        self.assertNotIn('rules', g)
         self.assertEqual(st['events'], {})
         out = pl.public(st, KICK)
         self.assertEqual(out['counts']['closed'], 1)
@@ -93,7 +91,6 @@ class Live(unittest.TestCase):
         after = pl.finished(st, KICK + dt.timedelta(hours=4))
         self.assertEqual([(g['event_id'], g['status']) for g in after], [('1', 'à espera de resultado')])
         self.assertEqual(after[0]['moves'][0]['max'], 10.53)
-        self.assertIn('R1', after[0]['rules'])
         self.assertEqual(pl.finished(st, KICK + dt.timedelta(days=8)), [])     # sai ao fim de 7 dias
         self.assertIn('finished', pl.public(st, KICK + dt.timedelta(hours=4)))
 
@@ -108,26 +105,6 @@ class Live(unittest.TestCase):
         self.assertIsNone(u['drop'])
         self.assertIsNone(u['d6'])
         self.assertIsNotNone(u['d2'])
-        self.assertEqual(g['rules'], {})
-
-    def test_upcoming_rules_preview_r3(self):
-        st = pl.load_state('/nonexistent')
-        api = FakeApi(st)
-        self.snap(st, api, 25, 2.00, 1.90)
-        self.snap(st, api, 3, 1.88, 1.95)        # Over 2.5 cai 6 % -> R3
-        up = pl.upcoming(st, KICK - dt.timedelta(hours=2))
-        rn = up[0]['rules_now']
-        self.assertEqual(rn['rules'], {'R3': {'line': 2.5, 'odds': 1.88}, 'RC': {'line': 2.5, 'odds': 1.88}})
-        self.assertTrue(rn['counts'])
-
-    def test_upcoming_rules_preview_short_coverage_does_not_count(self):
-        st = pl.load_state('/nonexistent')
-        api = FakeApi(st)
-        self.snap(st, api, 6, 2.00, 1.90)
-        self.snap(st, api, 3, 1.88, 1.95)
-        up = pl.upcoming(st, KICK - dt.timedelta(hours=2))
-        self.assertIn('R3', up[0]['rules_now']['rules'])
-        self.assertFalse(up[0]['rules_now']['counts'])
 
     def test_drops_endpoint_once_per_hour_and_daily_cap(self):
         st = pl.load_state('/nonexistent')
@@ -165,6 +142,46 @@ if __name__ == '__main__':
     unittest.main()
 
 
+class Limpar(unittest.TestCase):
+    """28/12/2026 (ADR 0011): o estado publicado perde os registos do que foi retirado e nada mais."""
+    def state(self):
+        cell = pl.padrao.CELL
+        return {'alerta_a': {'sent': {'1': {}}}, 'over_provavel': {'sent': {'1': {}}}, 'quedas_multiplas': {'sent': {'1': {}}}, 'events': {},
+                'brain': {'picks': {'a': 1}, 'registry': {'a': 1}, 'picks_hit': {'b': 1}, 'registry_hit': {'r': {'status': 'rejeitado'}}},
+                'thinker': {'learned': {'day': '2026-12-28', 'cells': [{'window': 'obs', 'level': 'indicio'}]},
+                            'picks': {'aposta': {'level': 'aposta', 'cell': 'x', 'event_id': '1'}, 'indicio': {'level': 'indicio', 'cell': 'x', 'event_id': '1'},
+                                      'foco': {'level': 'indicio', 'cell': cell, 'event_id': '1'}}},
+                'games': {'1': {'goals': 3, 'ft': [2, 1], 'mk': {'ml|home': {'c': 2.0}}, 'rules': {'R1': {}}, 'signals': {}, 'obs_done': True}}}
+
+    def test_removes_only_what_was_retired(self):
+        s = self.state()
+        pl.limpar(s)
+        self.assertEqual(sorted(s), ['brain', 'events', 'games', 'quedas_multiplas', 'thinker'])
+        self.assertEqual(sorted(s['brain']), ['picks_hit', 'registry_hit'])               # os rejeitados contam para o Holm: ficam
+        self.assertEqual(sorted(s['thinker']['picks']), ['aposta', 'foco'])               # o «antes do teste» do padrão em foco fica
+        self.assertNotIn('learned', s['thinker'])                                         # aprendido com as janelas antigas
+        self.assertEqual(s['games'], {'1': {'goals': 3, 'ft': [2, 1], 'mk': {'ml|home': {'c': 2.0}}}})
+
+    def test_repeating_changes_nothing_and_an_empty_state_is_fine(self):
+        s = self.state()
+        pl.limpar(s)
+        s['thinker']['learned'] = {'day': '2026-12-28', 'cells': [{'window': '24h', 'level': 'aposta'}]}
+        antes = json.dumps(s, sort_keys=True)
+        pl.limpar(s)
+        self.assertEqual(json.dumps(s, sort_keys=True), antes)
+        vazio = pl.load_state('/nonexistent')
+        pl.limpar(vazio)
+        self.assertEqual(vazio['games'], {})
+
+    def test_first_collection_after_the_cleanup_runs_with_the_old_learning(self):
+        """Sem deitar fora o que foi aprendido com a janela «obs», o Pensador rebentava na primeira recolha."""
+        s = self.state()
+        s['games'] = {}
+        pl.limpar(s)
+        pl.th.step(s, KICK, [], pl.lines_of, log=lambda *a: None)
+        self.assertEqual({c['window'] for c in s['thinker']['learned']['cells']}, {'24h', '6h', '2h'})
+
+
 class SettleNow(unittest.TestCase):
     class FakeBSD:
         def __init__(self):
@@ -193,16 +210,6 @@ class SettleNow(unittest.TestCase):
         st['games']['9']['goals'] = None
         self.assertEqual(pl.settle_now(st, bsd, now + dt.timedelta(minutes=20), log=lambda *a: None), 0)   # ainda não passou 1 h
         self.assertEqual(pl.settle_now(st, bsd, now + dt.timedelta(minutes=60), log=lambda *a: None), 1)
-
-    def test_backfill_exploratory_window(self):
-        st = self.state()
-        pl.backfill_obs(st)
-        self.assertEqual(st['games']['9']['lines'][0]['dobs'], 10.0)
-        st2 = self.state()
-        st2['games']['9']['coverage_h'] = 1.0
-        pl.backfill_obs(st2)
-        self.assertIsNone(st2['games']['9']['lines'][0]['dobs'])
-
 
 class ClosesArchive(unittest.TestCase):
     """Fecho de todos os resultados de cada mercado arquivado antes de a série de fotografias ser largada."""

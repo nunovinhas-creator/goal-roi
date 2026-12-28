@@ -181,25 +181,6 @@ class Panel(unittest.TestCase):
         self.assertEqual(S['top']['motivos'], {'liquidado': 1, 'sem_candidato': 1, 'a_espera': 1})
         self.assertEqual(len(S['top_atrasados']), 2)
 
-    def test_daily_alert_once_after_nine_lisbon(self):
-        sent = []
-        s = {}
-        g = game()
-        early = dt.datetime(2026, 12, 9, 8, 30, tzinfo=UTC)
-        self.assertFalse(st.daily_alert(s, [g], early, sent.append, log=lambda *x: None))
-        nine = dt.datetime(2026, 12, 9, 9, 5, tzinfo=UTC)
-        self.assertTrue(st.daily_alert(s, [g, dict(g, fixtureId='dup', home='Alverca')], nine, sent.append, log=lambda *x: None))
-        self.assertFalse(st.daily_alert(s, [g], nine + dt.timedelta(hours=2), sent.append, log=lambda *x: None))
-        self.assertEqual(len(sent), 1)
-        self.assertIn('Moreirense', sent[0])
-        self.assertEqual(sent[0].count('•'), 1)                # o mesmo jogo das duas fontes conta uma vez
-
-    def test_no_alert_when_nothing_late(self):
-        sent = []
-        self.assertFalse(st.daily_alert({}, [game(goals=3)], dt.datetime(2026, 12, 9, 10, tzinfo=UTC), sent.append))
-        self.assertEqual(sent, [])
-
-
 class SettleOnly(unittest.TestCase):
     def test_settle_only_never_touches_oddspapi(self):
         s = pd.load_state('/nonexistent')

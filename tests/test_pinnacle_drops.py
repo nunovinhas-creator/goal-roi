@@ -89,31 +89,6 @@ class Analysis(unittest.TestCase):
         self.assertEqual(pd.settle_side('under', 2.5, 1.8, 3), -1.0)
         self.assertEqual(pd.settle_side('under', 3.0, 1.8, 3), 0.0)
 
-    def test_sweep_splits_exploratory_and_prospective(self):
-        line = lambda d: [{'line': 2.5, 'side': 'under', 'open': 2.0, 'close': 1.8, 'drop': d, 'd6': d, 'd2': 0.0}]
-        games = {
-            'a': {'fixtureId': 'a', 'status': 'ok', 'day': '2026-12-06', 'goals': 1, 'lines': line(9.0)},
-            'b': {'fixtureId': 'b', 'status': 'ok', 'day': '2026-12-08', 'goals': 4, 'lines': line(9.0)},
-            'c': {'fixtureId': 'c', 'status': 'ok', 'day': '2026-12-08', 'goals': None, 'lines': line(9.0)},
-        }
-        sw = pd.sweep(games)
-        cell = next(c for c in sw['cells'] if c['line'] == 2.5 and c['side'] == 'under' and c['window'] == '24h' and c['band'] == [8, 12])
-        self.assertEqual((cell['exploratory']['n'], cell['exploratory']['units']), (1, 0.8))
-        self.assertEqual((cell['prospective']['n'], cell['prospective']['units']), (1, -1.0))
-        self.assertEqual(sw['cells_tested'], 72)
-        two_h = next(c for c in sw['cells'] if c['line'] == 2.5 and c['side'] == 'under' and c['window'] == '2h' and c['band'] == [8, 12])
-        self.assertEqual(two_h['prospective'], {'n': 0})
-
-    def test_calibration_uses_control_sample_only(self):
-        mk = lambda fid, goals: {'fixtureId': fid, 'status': 'ok', 'goals': goals, 'lines': [
-            {'line': 2.5, 'side': 'over', 'close': 2.0}, {'line': 2.5, 'side': 'under', 'close': 2.0}]}
-        ids = ['id%d' % i for i in range(400)]
-        games = {i: mk(i, 3 if n % 2 else 1) for n, i in enumerate(ids)}
-        cal = pd.calibration(games)
-        self.assertEqual(cal['games'], sum(pd.in_sample(i) for i in ids))
-        b = next(b for b in cal['bins'] if b['bin'] == [0.5, 0.6])
-        self.assertEqual(b['implied'], 0.5)
-
     def test_settle_and_scores(self):
         self.assertEqual(pd.settle(2.5, 2.0, 3), 1.0)
         self.assertEqual(pd.settle(2.5, 2.0, 2), -1.0)
@@ -179,12 +154,9 @@ class Run(unittest.TestCase):
         # markets + fixtures + scores; account and historical-odds are free
         self.assertEqual(state['usage']['used'], 3)
         out = pd.public(state, now)
-        self.assertEqual(out['rules']['R1']['settled'], 1)
-        self.assertAlmostEqual(out['rules']['R1']['units'], 1.1)
         self.assertEqual(out['counts']['settled'], 1)
-        expected = 1 if pd.in_sample('idA') else 0          # o controlo B0 só conta a amostra fixa
-        self.assertEqual(out['rules']['B0']['bets'], expected)
-        self.assertEqual(out['counts']['control_settled'], expected)
+        self.assertEqual(out['counts']['control_settled'], 1 if pd.in_sample('idA') else 0)
+        self.assertNotIn('rules', out)                       # os critérios já não são medidos como apostas
         json.dumps(out)
 
     def test_fixtures_fall_back_to_iso_dates_on_404_and_remember(self):

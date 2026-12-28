@@ -1,65 +1,60 @@
 # Arquitetura do goal-roi
 
-Mede o retorno (ROI) dos sinais do bot de Telegram de apostas e investiga, com regras fixas e auditáveis, que táticas
-têm vantagem. Corre inteiramente em GitHub Actions; os dados vivem no próprio repositório (`main` e ramos de dados).
-As decisões de fundo estão em [`docs/adr/`](adr/README.md); as variáveis de ambiente em
-[`environment.md`](environment.md); a recuperação de avarias em [`runbooks.md`](runbooks.md).
+Recolhe odds da Pinnacle, liquida os jogos e mede, com regras fixas e apostas simuladas, se algum movimento de odds dá vantagem. Corre
+inteiramente em GitHub Actions, só com a biblioteca padrão do Python. As decisões de fundo estão em [`adr/`](adr/README.md); as variáveis em
+[`environment.md`](environment.md); as avarias em [`runbooks.md`](runbooks.md).
 
 ## Processos
 
 | Workflow | Quando | O que faz | Escreve em |
 |---|---|---|---|
-| `collect.yml` | de 10 em 10 min (`:03, :13, …`), e a cadeia reinicia-se a si própria | Ciclo principal (abaixo) | `main` (`data/`, `docs/`) |
-| `continuity.yml` | de 15 em 15 min e depois de cada recolha | Repõe a cadeia de recolhas se parar | — |
-| `dropping-odds.yml` | depois de cada recolha | Piloto de avisos de quedas de odds (handicap) | `main` (diário próprio) |
-| `pinnapi-live.yml` | de 20 em 20 min (`:09, :29, :49`) | Odds Pinnacle pré-jogo; cérebro dos drops e Over provável; registos «Overs altos» e «queda para mais golos na última hora → Mais de 2,5» (sem Telegram desde 28/12); apostas simuladas do separador «Motor de sinais» e escolhas do motor (`scripts/motor_ideias.py`, sem Telegram desde 28/12); teste da aposta em foco (`scripts/motor_foco.py`, sem Telegram); teste do padrão em foco do Pensador, com alerta por jogo (`scripts/padrao_foco.py`), o único alerta Telegram em vigor; avisos Telegram em duas fases ([ADR 0004](adr/0004-pinnapi-two-phase-telegram.md)) | `pinnapi-dados` |
+| `pinnapi-live.yml` | de 20 em 20 min (cadeia própria) | Odds pré-jogo, liquidação, Pensador, cérebro, testes em curso e o alerta do Telegram, em duas fases ([ADR 0004](adr/0004-pinnapi-two-phase-telegram.md)) | `pinnapi-dados` |
 | `oddspapi-recolha.yml` | 06:17 e 14:17 UTC | Pede o histórico à OddsPapi. Único com a chave; não pode escrever ([ADR 0005](adr/0005-oddspapi-recolha-separada.md)) | — (artefacto de 7 dias) |
-| `pinnacle-drops.yml` | de hora a hora e quando termina uma recolha do agendamento | Junta a recolha, liquida e publica. Sem a chave OddsPapi | `pinnacle-dados` |
-| `cross-market-lab.yml` | de 30 em 30 min (cadeia própria) | Painel e teste final do Cross-Market Lab, a partir do que o `pinnapi-live` publicou. Sem segredos nem pedidos de odds ([ADR 0010](adr/0010-cross-market-lab.md)) | `cross-market-painel-dados` |
-| `carteiras.yml` | de hora a hora (`:23`) | Estudo das carteiras Polymarket | `carteiras-dados` |
-| `tests.yml` | cada push e PR | `ruff`, `pip-audit`, testes | — |
-| outros (`fase1-auditoria`, `initialize-workers-ai-budget`, `pinnapi-probe`, `polymarket-rehearsal`) | à mão | auditorias e preparação | — |
+| `pinnacle-drops.yml` | de hora a hora e no fim de cada recolha | Junta a recolha, liquida e publica. Sem a chave OddsPapi | `pinnacle-dados` |
+| `cross-market-lab.yml` | de 30 em 30 min (cadeia própria) | Painel e teste final do Cross-Market Lab. Sem segredos nem pedidos de odds ([ADR 0010](adr/0010-cross-market-lab.md)) | `cross-market-painel-dados` |
+| `tests.yml` | cada push e PR | `ruff` e testes | — |
 
-### Ciclo principal (`collect.yml`)
+O site (`docs/`) é estático, publicado pelo GitHub Pages a partir do `main`, e lê os JSON dos ramos de dados.
 
-1. **Ler o bot** (`scangoal.reader`, só leitura): últimas mensagens da conversa com o bot de sinais → `data/messages.jsonl`.
-2. **Resultados** de fornecedores independentes: Highlightly (`results_hl`, `details_hl`) e BSD (`results_bsd`), com
-   limites de pedidos por execução.
-3. **Relatório** (`scangoal.report`): reconstrói tudo a partir dos dados, com o relógio da execução →
-   `data/report.json` (contrato: [`report-schema.md`](report-schema.md)) e `docs/report.json` (dashboard).
-4. **Registo prospetivo** (`scangoal.prospective`): só acrescenta.
-5. **Publicar antes de avisar**: o estado é publicado no `main` antes de qualquer aviso ([ADR 0003](adr/0003-publish-before-notify.md)).
-6. **Avisos Telegram** (`scangoal.notify`, `stake_alerts`).
-7. **Leituras rápidas** (`scangoal.watch`): de 2 em 2 min até à recolha seguinte, refazendo o relatório quando há mensagens novas.
-8. **Commit dos dados** e arranque da recolha seguinte; aviso ao utilizador se uma recolha falhar.
+## Código
 
-## Do sinal ao resultado (`scangoal/`)
+| Ficheiro (`scripts/`) | O que faz |
+|---|---|
+| `pinnapi_live.py` | A recolha ao vivo: fotografa as odds, fecha as fichas, chama tudo o resto e publica o resumo |
+| `pinnacle_drops.py`, `oddspapi_recolha.py`, `pinnacle_delta.py`, `pinnacle_dispatch.py` | O histórico OddsPapi: pedir, entregar, juntar e decidir quando correr. Os três primeiros, e `estado_partes.py`, correm ao lado da chave com o SHA-256 fixado no workflow |
+| `settlement.py`, `results_extra.py`, `results_espn.py`, `results_sportscore.py` | Resultados: escada de tentativas por jogo e fontes (BSD, ESPN, SportScore, Highlightly, LLM só para confirmar nomes) |
+| `markets.py` | Mercados e linhas: ficha de cada jogo, liquidação de uma aposta |
+| `estado_partes.py`, `publish_data_branch.sh` | Ler e publicar os ramos de dados sem perder jogos |
+| `fontes.py`, `backtest_hist.py` | Atribuição das fontes; extracto para o Backtest |
 
-```
-reader ──► messages.jsonl ──► parser (sinal → aposta) ──► report.load_bet_inputs (relógio, identidade dos jogos,
-                                                            resultados com fontes independentes)
-                                                         ──► report.build_bets ──► parser.payoff (liquidação: ADR 0005)
-                                                         ──► brain (hipóteses, estados, certificação)
-                                                         ──► insights (estatística bayesiana, sem LLM)
-                                                         ──► report.json ──► dashboard · notify · certificação · llm
-```
+### O que está em teste
 
-- **`parser`**: interpreta as mensagens do bot e liquida apostas (`settle`, `payoff`).
-- **`chronology`, `eligibility`, `match_identity`**: o que se sabia a cada instante, que apostas contam, que mensagens são o mesmo jogo.
-- **`brain`**: avalia ~24 mil hipóteses registadas (`data/hypotheses.json`) com regras fixas; estados (`em observação`,
-  `promissora`, …) só mudam com evidência prospetiva; certificação com recibos científicos ([ADR 0006](adr/0006-rfc3161-receipts.md)).
-- **`insights`**: probabilidades e intervalos (beta-binomial), resumos por grupo.
-- **`llm` / `llm_eval`**: investigador opcional (Cloudflare Workers AI) que propõe hipóteses; nunca decide estados.
-- **`notify` / `stake_alerts` / `watch`**: avisos e leituras rápidas.
+Tudo são apostas simuladas de 1 unidade à odd da Pinnacle. Só o padrão em foco envia mensagens.
+
+| Teste | Ficheiro | Quando se decide |
+|---|---|---|
+| Padrão em foco: Under 2,5 cai ≥ 12 % em 24 h → Mais de 2,5 (alerta do Telegram) | `padrao_foco.py` | 100 jogos com resultado desde 28/12 |
+| Pensador: 144 padrões nas linhas de golos | `drops_thinker.py` | contínuo |
+| Padrões de acerto do cérebro | `drops_brain.py` | 60 jogos por padrão, uma vez |
+| Motor de sinais: seguir o sinal | `odds_signal_engine.py`, `motor_sinais.py` | 300 apostas por estado |
+| Motor de sinais: comparar cerca de 25 apostas por sinal | `motor_ideias.py` | 100 apostas com fecho |
+| Aposta em foco: sinal 2/3 para fora → a casa marca | `motor_foco.py` | 300 jogos desde 26/12 |
+| Quedas múltiplas: 1X + Over 1,5 em quádruplas | `alerta_quedas_multiplas.py` | sem data fixada |
+| Queda para mais golos na última hora → Mais de 2,5 | `alerta_ultima_hora.py` | 50 jogos desde 24/12 |
+| Overs altos: 3 ou mais linhas Over a cair | `alerta_overs_altos.py` | sem data fixada |
+| Cross-Market Lab: seis estratégias | `cross_market/` | 300 sinais por estratégia ou 28/02/2027 |
+
+Ligações a respeitar: a última hora e os Overs altos usam os registos e as funções das Quedas múltiplas; a aposta em foco lê os sinais que o
+`motor_ideias` guarda; o padrão em foco usa a definição e a janela do Pensador.
 
 ## Dados
 
 | Onde | O quê |
 |---|---|
-| `main` `data/` | mensagens, resultados dos fornecedores, registo de hipóteses, estado e registo dos avisos, `report.json` |
-| `main` `docs/` | dashboard estático (GitHub Pages) e `report.json` para ele |
-| `pinnapi-dados`, `pinnacle-dados`, `carteiras-dados` | um único commit por publicação, substituído com `--force-with-lease` ([ADR 0002](adr/0002-data-branches-orphan-lease.md)); protegidos contra apagamento; os dois da Pinnacle não publicam se fossem perder jogos ou fechos, e guardam-nos em partes por dia ([ADR 0009](adr/0009-estados-em-partes.md)) |
-| cache do Actions `brain-memory-*` | memória do cérebro entre recolhas ([ADR 0007](adr/0007-brain-memory.md)) |
+| `main` `data/` | `team_aliases.json` (nomes de equipas, lido pela liquidação) e `ledger/team_aliases.csv` (lido pelo Backtest) |
+| `pinnapi-dados`, `pinnacle-dados`, `cross-market-painel-dados` | um único commit por publicação, substituído com `--force-with-lease` ([ADR 0002](adr/0002-data-branches-orphan-lease.md)). Os dois da Pinnacle não publicam se fossem perder jogos ou fechos, e guardam-nos em partes por dia ([ADR 0009](adr/0009-estados-em-partes.md)) |
+| `cross-market-dados` | séries de odds ao longo do dia, recuperadas a 22/12 para o Cross-Market Lab; arquivo de estudo |
+| `ledger-fonte-*`, `arquivo/antes-da-limpeza-2026-12-28` | arquivo; nada os lê ([ADR 0011](adr/0011-limpeza-2026-12-28.md)) |
 
 ### Horas do fecho Pinnacle (`pinnapi-dados`)
 
@@ -104,7 +99,7 @@ Grafo animado do que o projeto está a fazer. É só uma leitura: não pede odds
 ### Backtest Pinnacle (`docs/pinnacle.html`)
 
 O separador **Backtest** usa o motor independente `docs/backtest-core.js`. Normaliza os feeds publicados nas branches
-`pinnacle-dados` e `pinnapi-dados`, os aliases de `data/ledger/team_aliases.csv` e os resultados BSD/Highlightly.
+`pinnacle-dados` e `pinnapi-dados` e os aliases de `data/ledger/team_aliases.csv`; os resultados vêm já nesses feeds.
 Identidade de jogo exige equipas, competição e início compatíveis (até 15 minutos); IDs iguais só são aceites quando
 os dados de equipa/competição/hora disponíveis não entram em conflito. Casos que não passam esta regra não são
 fundidos.
@@ -142,5 +137,5 @@ servir a raiz do repositório, por exemplo com `python -m http.server 8000`, e v
 os URLs públicos `raw.githubusercontent.com`, compatíveis com o site estático. A página continua a usar o processo
 normal de publicação do dashboard em GitHub Pages.
 
-Princípios transversais: **regras fixas e auditáveis**, **falhar fechado** (na dúvida, não certificar, não avisar,
-não liquidar) e **nunca reescrever o passado** (registos só acrescentam) — [ADR 0001](adr/0001-fixed-rules-fail-closed.md).
+Princípios: **regras fixas e auditáveis**, **falhar fechado** (na dúvida, não avisar e não liquidar) e **nunca reescrever o passado** (os
+registos só acrescentam) — [ADR 0001](adr/0001-fixed-rules-fail-closed.md).

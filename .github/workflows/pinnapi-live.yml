@@ -1,6 +1,7 @@
 name: Pinnacle ao vivo (pinnapi) — odds pré-jogo de 20 em 20 min
-# Separado do resto do Goal-ROI. Lê a pinnapi (odds pré-jogo de futebol, no máximo 95 pedidos por dia) e a BSD
-# (resultados, uma vez por dia). O pensador dos drops envia as escolhas pelo bot do Telegram (TG_BOT_TOKEN, TG_CHAT_ID). Estado e relatório vão para o ramo `pinnapi-dados` (não toca em main nem em data/).
+# Lê a pinnapi (odds pré-jogo de futebol, no máximo 95 pedidos por dia) e as fontes de resultados, corre o Pensador, o cérebro e os
+# testes em curso, e envia o único alerta do Telegram (padrão em foco: TG_BOT_TOKEN, TG_CHAT_ID). Estado e relatório vão para o ramo
+# `pinnapi-dados` (não toca em main).
 on:
   workflow_dispatch:
   schedule:
@@ -93,7 +94,7 @@ jobs:
           elif [ "$mode" = "settle" ]; then
             gh workflow run pinnacle-drops.yml --ref main --repo "$GITHUB_REPOSITORY" || true
           fi
-      # Cadeia (como na recolha do ScanGoal): espera e pede a execução seguinte. Uma execução nova que chegue entretanto
+      # Cadeia: espera e pede a execução seguinte. Uma execução nova que chegue entretanto
       # fica à espera no mesmo grupo de concorrência; nunca há duas a correr ao mesmo tempo.
       - name: Pedir a próxima fotografia
         if: always() && github.ref == 'refs/heads/main'

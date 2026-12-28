@@ -33,8 +33,6 @@ import results_extra as rx  # noqa: E402
 import settlement as st  # noqa: E402
 import results_espn  # noqa: E402
 import results_sportscore as rss  # noqa: E402
-import team_totals as tt  # noqa: E402
-import alerta_over_provavel as over_prov  # noqa: E402
 import alerta_quedas_multiplas as quedas  # noqa: E402
 import alerta_overs_altos as overs_altos  # noqa: E402
 import alerta_ultima_hora as ultima_hora  # noqa: E402
@@ -54,8 +52,7 @@ DAILY_CAP = 95
 LINE_RANGE = (1.5, 4.5)
 SKIP_LEAGUE_WORDS = ('corners', 'bookings', 'cards', 'specials')
 CLOSE_MARKETS = {'ml': ('home', 'draw', 'away'), 'ah': ('home', 'away'), 'tot': ('over', 'under')}
-MIN_COVERAGE_H = {'drop': 20, 'd6': 6, 'd2': 2, 'dobs': 1.5}   # só conta uma janela se a vimos desde o início dela
-# 'dobs' (exploratória): queda desde a nossa primeira fotografia (no máximo 24 h) até ao fecho, com >= 1,5 h vistas.
+MIN_COVERAGE_H = {'drop': 20, 'd6': 6, 'd2': 2}       # só conta uma janela se a vimos desde o início dela
 
 
 class Api:
@@ -85,6 +82,24 @@ def load_state(path):
     if s.get('version') != STATE_VERSION:
         s = {'version': STATE_VERSION, 'events': {}, 'games': {}, 'quota': {}, 'drops_api': None, 'errors': [], 'runs': 0}
     return s
+
+
+def limpar(state):
+    """Tira do estado publicado os registos do que foi retirado a 28/12/2026 (ficam no ramo de arquivo, ver o ADR 0011).
+    As escolhas antigas do padrão em foco ficam sempre, seja qual for o nível com que foram gravadas."""
+    for k in ('alerta_a', 'over_provavel'):
+        state.pop(k, None)
+    for k in ('picks', 'registry'):                        # cérebro, modo vantagem (desligado a 09/12)
+        (state.get('brain') or {}).pop(k, None)
+    picks = (state.get('thinker') or {}).get('picks') or {}
+    for pid in [i for i, p in picks.items() if p.get('level') != 'aposta' and p.get('cell') != padrao.CELL]:
+        del picks[pid]
+    learned = (state.get('thinker') or {}).get('learned') or {}
+    if any(c.get('window') == 'obs' or c.get('level') == 'indicio' for c in learned.get('cells', [])):
+        del state['thinker']['learned']                    # aprendido com os níveis antigos: reaprende já nesta recolha
+    for g in (state.get('games') or {}).values():          # regras R1–RC, que nada lê na recolha ao vivo
+        for k in ('rules', 'signals', 'obs_done'):
+            g.pop(k, None)
 
 
 def tracked(e, now):
@@ -133,7 +148,6 @@ def lines_of(ev, kickoff):
             if not oc:
                 continue
             x = {'line': float(L), 'side': side, 'open': oc[0], 'close': oc[1], 'drop': pd.drop_pct(*oc)}
-            x['dobs'] = x['drop']
             for h, key in ((6, 'd6'), (2, 'd2')):
                 o = pd.open_close(ser, kickoff, h)
                 x['p%d' % h], x[key] = o[0], pd.drop_pct(*o)
@@ -147,7 +161,7 @@ def coverage_h(ev, kickoff):
 
 
 def trim_windows(lines, cov):
-    """Janelas que não vimos desde o início ficam sem queda (None), para não entrarem no varrimento."""
+    """Janelas que não vimos desde o início ficam sem queda (None), para o Pensador não aprender com elas."""
     for x in lines:
         for key, need in MIN_COVERAGE_H.items():
             if cov < need:
@@ -208,16 +222,12 @@ def close_finished(state, now, closes=None):
         lines = lines_of(ev, kickoff)
         if not lines:
             continue
-        a = {'lines': lines,
-             'close_o25': next((x['close'] for x in lines if x['side'] == 'over' and x['line'] == 2.5), None),
-             'close_o35': next((x['close'] for x in lines if x['side'] == 'over' and x['line'] == 3.5), None)}
-        fired, signals = pd.rules(a) if cov >= MIN_COVERAGE_H['drop'] else ({}, {})
         state['games'][eid] = {'fixtureId': 'pinnapi-' + eid, 'source': 'pinnapi', 'status': 'ok',
                                'day': kickoff.date().isoformat(), 'kickoff': pd.iso(kickoff), 'home': ev['home'],
                                'away': ev['away'], 'league': ev['league'], 'coverage_h': cov,
-                               'lines': trim_windows(lines, cov), 'rules': fired, 'signals': signals,
+                               'lines': trim_windows(lines, cov),
                                'mk': mkt.close_card(ev, kickoff, cov, MIN_COVERAGE_H),
-                               'goals': None, 'score_wanted': True, 'obs_done': True, 'added_at': pd.iso(now),
+                               'goals': None, 'score_wanted': True, 'added_at': pd.iso(now),
                                'last_seen': ev.get('last_seen')}
         if ev.get('gone'):                          # odds de `mk` que já não eram oferecidas na última fotografia
             state['games'][eid]['gone'] = ev['gone']
@@ -225,25 +235,13 @@ def close_finished(state, now, closes=None):
     return closed
 
 
-def backfill_obs(state):
-    """Fichas fechadas antes de existir a janela exploratória: abertura = primeira fotografia, por isso dá para a calcular."""
-    for g in state['games'].values():
-        if g.get('source') != 'pinnapi' or g.get('obs_done'):
-            continue
-        ok = (g.get('coverage_h') or 0) >= MIN_COVERAGE_H['dobs']
-        for x in g.get('lines') or []:
-            x['dobs'] = pd.drop_pct(x.get('open'), x.get('close')) if ok else None
-        g['obs_done'] = True
-
-
 def settle_now(state, bsd, now, hl=None, llm=None, log=print, other=None, espn=None, ss=None):
     """Resultados pela escada de tentativas por jogo (settlement.py); `other` = estado do histórico, só leitura."""
     other = other or {}
-    alerted = set((state.get('alerta_a') or {}).get('sent', {})) | set((state.get('over_provavel') or {}).get('sent', {}))
-    alerted |= {p.get('event_id') for p in ((state.get('brain') or {}).get('picks_hit') or {}).values() if p.get('telegram') == 'entregue'}
-    apostados = motor.bet_games(state) | ideias.bet_games(state) | foco.bet_games(state) | padrao.bet_games(state)
+    alerted = padrao.bet_games(state)
+    apostados = motor.bet_games(state) | ideias.bet_games(state) | foco.bet_games(state)
 
-    def prio(g):                                  # jogos com alerta primeiro, depois os apostados no motor de sinais
+    def prio(g):                                  # jogos do padrão com alerta primeiro, depois os das outras apostas simuladas
         eid = str(g.get('fixtureId') or '').replace('pinnapi-', '')
         return 0 if eid in alerted else 1 if eid in apostados else 2
     return st.settle_pass(state, now, bsd=bsd, espn=espn, hl=hl, llm=llm, ss=ss, ss_priority=prio,
@@ -252,7 +250,7 @@ def settle_now(state, bsd, now, hl=None, llm=None, log=print, other=None, espn=N
 
 
 def live_signals(state, now):
-    """Jogos ainda por começar com quedas >= 4 % numa linha de golos (até agora) e regras que já disparariam."""
+    """Jogos ainda por começar com quedas >= 4 % numa linha de golos (até agora)."""
     out = []
     for ev in state['events'].values():
         kickoff = pd.utc(ev.get('starts'))
@@ -262,15 +260,10 @@ def live_signals(state, now):
         moved = [x for x in lines if x['drop'] >= pd.MIN_DROP or (x.get('d2') or 0) >= pd.MIN_DROP]
         if not moved:
             continue
-        a = {'lines': lines,
-             'close_o25': next((x['close'] for x in lines if x['side'] == 'over' and x['line'] == 2.5), None),
-             'close_o35': None}
-        fired, _ = pd.rules(a)
         cov = coverage_h(ev, kickoff)
         out.append({'event_id': ev['event_id'], 'home': ev['home'], 'away': ev['away'], 'league': ev['league'],
                     'kickoff': pd.iso(kickoff), 'coverage_h': cov,
-                    'lines': [{k: x[k] for k in ('line', 'side', 'open', 'close', 'drop')} for x in moved],
-                    'rules': sorted(r for r in fired if r != 'B0')})
+                    'lines': [{k: x[k] for k in ('line', 'side', 'open', 'close', 'drop')} for x in moved]})
     return sorted(out, key=lambda s: s['kickoff'])
 
 
@@ -302,7 +295,6 @@ def upcoming(state, now):
         if not moves:
             continue
         moves.sort(key=lambda m: -m['max'])
-        rules_now = rules_preview(ev, now, kickoff)
         ml = {s: (card.get('ml|' + s) or {}).get('c') for s in ('home', 'draw', 'away')}
         tl = mkt.main_line(card, 'tot', ('over', 'under'))
         out.append({'event_id': ev['event_id'], 'home': ev['home'], 'away': ev['away'], 'league': ev['league'],
@@ -310,55 +302,9 @@ def upcoming(state, now):
                     'moves': moves[:UPCOMING_MAX_MOVES], 'ml': ml,
                     'total': {'line': tl, 'over': (card.get('tot|%s|over' % tl) or {}).get('c'),
                               'under': (card.get('tot|%s|under' % tl) or {}).get('c')} if tl else None,
-                    'picks': picks.get(str(ev['event_id']), []), 'rules_now': rules_now})
+                    'picks': picks.get(str(ev['event_id']), [])})
     out.sort(key=lambda e: e['kickoff'])
     return out[:UPCOMING_MAX_EVENTS]
-
-
-def tt_upcoming(state, now):
-    """Jogos por começar com queda >= 3 % nos golos por equipa (maior queda até agora em 24 h, 6 h ou 2 h)."""
-    out = []
-    for ev in state['events'].values():
-        kickoff = pd.utc(ev.get('starts'))
-        if not kickoff or kickoff <= now:
-            continue
-        seen = pd.utc(ev.get('first_seen'))
-        cov = round((now - seen).total_seconds() / 3600, 1) if seen else 0.0
-        card = mkt.close_card(ev, now + dt.timedelta(seconds=1), cov, MIN_COVERAGE_H)
-        mk = {}
-        for k, c in card.items():
-            if k.startswith('tt|'):
-                best = max((c.get(w) or 0) for w in ('drop', 'd6', 'd2'))
-                mk[k] = {'o': c.get('o'), 'c': c.get('c'), 'drop': best}
-            elif k.startswith('ml|'):
-                mk[k] = c
-        r = tt.row({'fixtureId': 'pinnapi-%s' % ev['event_id'], 'status': 'ok', 'kickoff': pd.iso(kickoff),
-                    'home': ev['home'], 'away': ev['away'], 'league': ev['league'], 'mk': mk}, 'live')
-        if r:
-            r['up'] = True
-            r['wh'] = cov
-            out.append(r)
-    out.sort(key=lambda r: r['k'])
-    return out
-
-
-def rules_preview(ev, now, kickoff):
-    """Regras R1/R2/R3/RC com as odds de agora, como se o jogo começasse já (só indicação: decide o preço antes do início).
-    'counts' = o jogo vai estar acompanhado >= 20 h no início, por isso a regra pode contar."""
-    if not ev.get('lines'):
-        return None
-    lines = lines_of(ev, now + dt.timedelta(seconds=1))
-    if not lines:
-        return None
-    a = {'lines': lines,
-         'close_o25': next((x['close'] for x in lines if x['side'] == 'over' and x['line'] == 2.5), None),
-         'close_o35': next((x['close'] for x in lines if x['side'] == 'over' and x['line'] == 3.5), None)}
-    fired, _ = pd.rules(a)
-    fired = {k: v for k, v in fired.items() if k != 'B0'}
-    if not fired:
-        return None
-    return {'rules': {k: {'line': v['line'], 'odds': v['odds']} for k, v in sorted(fired.items())},
-            'counts': coverage_h(ev, kickoff) >= MIN_COVERAGE_H['drop']}
 
 
 def drop_category(r):
@@ -441,7 +387,7 @@ def finished(state, now):
             continue
         out.append({'event_id': str(eid), 'home': g['home'], 'away': g['away'], 'league': g['league'],
                     'kickoff': g['kickoff'], 'status': 'terminado' if g.get('ft') else 'à espera de resultado',
-                    'coverage_h': g.get('coverage_h'), 'mk': g.get('mk'), 'ft': g.get('ft'), 'rules': g.get('rules')})
+                    'coverage_h': g.get('coverage_h'), 'mk': g.get('mk'), 'ft': g.get('ft')})
     res = []
     for g in out:
         mv = _moves(g.pop('mk'))
@@ -466,17 +412,13 @@ def public(state, now):
                    'runs': state.get('runs', 0)},
         'live': live_signals(state, now)[:120],
         'upcoming': upcoming(state, now),
-        'rules': pd.summary(ok),
-        'sweep': pd.sweep(ok),
         'drops_api': pinnapi_drops(state, now),
         'finished': finished(state, now),
         'games': sorted(ok.values(), key=lambda g: g['kickoff'], reverse=True)[:120],
         'errors': state.get('errors', [])[-15:],
         'settlement': st.summary(list(games.values()), now),
-        'team_totals': dict(tt.public(games.values(), 'live'), upcoming=tt_upcoming(state, now)),
         'thinker': th.public(state),
         'brain': br.public(state),
-        'overs_eye': over_prov.public(state, now),
         'quedas_multiplas': quedas.public(state, now),
         'overs_altos': overs_altos.public(state, now),
         'ultima_hora': ultima_hora.public(state, now),
@@ -511,9 +453,8 @@ def run(state, api, now, *, bsd=None, hl=None, llm=None, history=(), other=None,
         archive_drops(state, rows, now)
     closed = close_finished(state, now, closes)
     log('fichas fechadas: %d' % closed)
-    backfill_obs(state)
     settle_now(state, bsd, now, hl=hl, llm=llm, log=log, other=other, espn=espn, ss=ss)
-    th.step(state, now, history, lines_of, log=log)            # pensador simples (só para a página; já não envia)
+    th.step(state, now, history, lines_of, log=log)            # pensador: aprende e regista as apostas (não envia)
     br.step(state, now, history, log=log)                      # cérebro: aprende, decide, mede contra o fecho
     return state
 
@@ -565,23 +506,11 @@ def claimer(state, run_id):
 
 def settle_mark(state, mark, result):
     """Troca a marca da caixa de saída pelo resultado real, onde quer que o aviso a tenha gravado."""
-    b = state.get('brain') or {}
-    for name in ('picks', 'picks_hit'):
-        for p in (b.get(name) or {}).values():
-            if p.get('telegram') == mark:
-                p['telegram'] = result
     quedas.settle_mark(state, mark, result)
     overs_altos.settle_mark(state, mark, result)
     ultima_hora.settle_mark(state, mark, result)
     ideias.settle_mark(state, mark, result)
     padrao.settle_mark(state, mark, result)
-    over = (state.get('over_provavel') or {}).get('sent') or {}
-    for eid, x in list(over.items()):
-        if x.get('status') == mark:
-            if result == 'falhou':
-                del over[eid]                   # como antes: o Over provável volta a tentar na execução seguinte
-            else:
-                x['status'] = result
 
 
 def expire_stale(state, run_id):
@@ -657,6 +586,7 @@ def main():
             history, other = [], {}
     key = os.environ.get('PINNAPI_KEY', '').strip()
     state = load_state(a.state)
+    limpar(state)
     now = dt.datetime.now(dt.timezone.utc)
     closes = [] if a.closes else None
     if a.closes and state.get('closes_archive_since') and not Path(a.closes).exists():

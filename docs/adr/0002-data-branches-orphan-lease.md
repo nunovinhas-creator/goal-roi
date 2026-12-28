@@ -20,4 +20,6 @@ ou ilegível, `load_state` recomeça do zero sem erro, e publicá-lo apagava tod
 Antes do commit, `scripts/estado_partes.py verificar` compara com o SHA do lease: `pinnapi_estado.json` e
 `pinnacle_estado.json` não podem perder jogos já publicados, e `closes_archive.jsonl` só pode crescer. Se falhar, não se
 publica nada. Uma poda de jogos feita de propósito tem de alterar essa regra na mesma PR
-([runbook 5](../runbooks.md#5-publicação-bloqueada)). Os três ficheiros passaram a ir em partes por dia: [0009](0009-estados-em-partes.md).
+([runbook 1](../runbooks.md#1-publicação-bloqueada)). Os três ficheiros passaram a ir em partes por dia: [0009](0009-estados-em-partes.md).
+
+**Atualização (28/12/2026).** O estudo das carteiras saiu ([0011](0011-limpeza-2026-12-28.md)). O ramo `carteiras-dados` deixou de ser escrito.
