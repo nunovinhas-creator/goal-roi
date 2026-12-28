@@ -2353,12 +2353,12 @@
     espn: 'Dá resultados finais.',
     sportscore: 'Dá resultados finais, sobretudo de ligas pequenas.',
     highlightly: 'Dá resultados finais, com um limite diário de pedidos.',
-    telegram: 'Recebe o alerta «Overs altos».',
+    telegram: 'Recebe o alerta «Under 2,5 a cair → Mais de 2,5».',
     codigo: 'Alterações ao código do projeto.',
     pensador: 'Procura quedas que costumam acertar e segue o que escolhe.',
     cerebro: 'Procura padrões que levam a acerto e confirma-os com jogos novos.',
     lab: 'Mede se um mercado antecipa os outros e corre o teste final das seis estratégias.',
-    overs: 'Avisa quando três ou mais linhas Over caem 10 % no mesmo jogo.',
+    overs: 'Regista quando três ou mais linhas Over caem 10 % no mesmo jogo.',
     quedas: 'Regista jogos com várias quedas no mesmo sentido.'
   };
   function fichaMaquina(n, t) {

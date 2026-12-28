@@ -1,4 +1,5 @@
-"""Alerta Telegram e medição da regra «queda para mais golos na última hora → Mais de 2,5» (pedido de 23/12/2026).
+"""Medição da regra «queda para mais golos na última hora → Mais de 2,5» (pedido de 23/12/2026).
+Foi também alerta do Telegram até 28/12/2026; desde aí só regista (send = `quedas.silent`).
 
 Regra: o registo de quedas múltiplas (>= 10 % em >= 2 linhas Over do mesmo jogo) aparece pela primeira vez na última hora
 antes do início. Um jogo que já cumpria à entrada dessa hora fica de fora: a queda não é da última hora, só foi vista tarde

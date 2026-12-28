@@ -85,7 +85,7 @@
     ['lab', 'olimpo'],
     ['overs', 'olimpo'],
     ['quedas', 'olimpo'],
-    ['overs', 'telegram'],
+    ['pensador', 'telegram'],
     ['codigo', 'testes'],
     ['codigo', 'site'],
     ['testes', 'olimpo'],
@@ -420,16 +420,36 @@
       const j = J.get(String(r.eid)),
         t = ms(r.at);
       if (!j || t == null) return;
-      j.picks.push({de: 'overs', t: t, txt: 'Alerta Overs altos', odd: r.odd, nivel: 'alerta'});
+      const env = r.telegram !== false; // desde 28/12/2026 só regista
+      j.picks.push({de: 'overs', t: t, txt: (env ? 'Alerta ' : '') + 'Overs altos', odd: r.odd, nivel: env ? 'alerta' : 'registo'});
+      por({
+        t: t,
+        g: env ? 'alerta' : 'decisao',
+        de: 'overs',
+        depois: env ? 'telegram' : undefined,
+        jogo: j.id,
+        forca: env ? 1 : 0.6,
+        txt: (env ? 'Alerta ' : '') + 'Overs altos',
+        det: plural((r.lines || []).length, 'linha', 'linhas') + ' Over a cair' + (r.odd ? ', Mais de 2,5 a ' + num(r.odd, 2) : '')
+      });
+    });
+
+    // O alerta em vigor: padrão em foco do Pensador (28/12/2026)
+    const F = V.padrao_foco || {};
+    (F.open || []).concat(F.past || []).forEach(r => {
+      const j = J.get(String(r.eid)),
+        t = ms(r.at);
+      if (!j || t == null || r.status !== 'entregue') return;
+      j.picks.push({de: 'pensador', t: t, txt: 'Alerta Under 2,5 a cair', odd: r.odd, nivel: 'alerta'});
       por({
         t: t,
         g: 'alerta',
-        de: 'overs',
+        de: 'pensador',
         depois: 'telegram',
         jogo: j.id,
         forca: 1,
-        txt: 'Alerta Overs altos',
-        det: plural((r.lines || []).length, 'linha', 'linhas') + ' Over a cair' + (r.odd ? ', Mais de 2,5 a ' + num(r.odd, 2) : '')
+        txt: 'Alerta Under 2,5 a cair',
+        det: 'Under 2,5 caiu ' + num(r.drop, 1) + ' %, Mais de 2,5 a ' + num(r.odd, 2)
       });
     });
 
