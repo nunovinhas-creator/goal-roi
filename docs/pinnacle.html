@@ -304,6 +304,19 @@
 <!-- 2. PENSADOR -->
 <div class="view" id="v-pensador" hidden>
   <div class="fontes" data-fontes="oddspapi pinnapi" data-campos="abertura fecho resultados"></div>
+  <section id="padrao-foco">
+    <h2>Padrão em foco: o Under cai, aposta-se Over</h2>
+    <p class="sub">Quando o Under 2,5 da Pinnacle cai 12 % ou mais em 24 h, aposta-se Mais de 2,5. É um teste: 1 unidade simulada por jogo, à odd da Pinnacle 15 a 90 min antes do início. Cada jogo que cumpre gera um alerta no Telegram.</p>
+    <p id="pf-verdict"></p>
+    <details class="mo-list" open><summary id="pf-watch-title">Jogos a vigiar</summary><div class="mi-list" id="pf-watch"></div></details>
+    <h3 class="sub2">Teste (só jogos novos)</h3>
+    <div class="kpis" id="pf-kpis"></div>
+    <details class="mo-list"><summary id="pf-games-title">Jogos do teste</summary><div class="mi-list" id="pf-games"></div></details>
+    <h3 class="sub2">Antes do teste</h3>
+    <p class="sub">Foi com estes números que o padrão foi escolhido. Mostram o que aconteceu, não provam que continue.</p>
+    <div class="kpis" id="pf-before"></div>
+    <details><summary>Regra do teste e das triplas</summary><ul id="pf-rule"></ul></details>
+  </section>
   <section id="hitbrain">
     <h2>Padrões de acerto — se as odds mexem assim, normalmente acontece aquilo</h2>
     <p class="sub">Procura, em <b>todos os mercados</b> (Over/Under 1,5/2,5/3,5, 1X2, handicap, golos de cada equipa), o que <b>acerta mais</b> do que a média dessa aposta depois de certos movimentos da Pinnacle, vistos 6 h ou 2 h antes do jogo — mesmo que o movimento seja noutro mercado: nível da odd, favorito, deslocações de 1X2/handicap/golos, ecos entre mercados e <b>quedas de preço em qualquer linha Under ou Over</b>. Não exige bater a odd. Ordenados por quanto o padrão sobe o acerto no pior caso. Um padrão entra se, mesmo no pior caso razoável (limite inferior a 95 %), acertar mais do que a média; fica <b>registado</b> e só é <b>confirmado</b> com os 60 jogos seguintes. Os confirmados vão para o Telegram; os em teste aparecem só aqui. Acertar mais não é ganhar dinheiro: estes jogos têm odds mais baixas.</p>
@@ -503,7 +516,7 @@
   <div class="fontes" data-fontes="pinnapi" data-campos="abertura resultados"></div>
   <section>
     <h2>Overs altos</h2>
-    <p class="sub">É um dos dois alertas do Telegram. Sai quando caem 10 % ou mais pelo menos 3 linhas Over do mesmo jogo e a mais baixa é 2,75 ou superior. Só jogos do próprio dia, uma mensagem por jogo.
+    <p class="sub">É um dos alertas do Telegram. Sai quando caem 10 % ou mais pelo menos 3 linhas Over do mesmo jogo e a mais baixa é 2,75 ou superior. Só jogos do próprio dia, uma mensagem por jogo.
       Nos jogos até 19/12 deu Over 2,5 em 68 % dos casos, tanto como a odd já indicava. Serve para escolher jogos, mas ainda não provou dar lucro.</p>
     <div class="kpis" id="oa-kpis"></div>
     <h2>Alertas</h2>
@@ -883,6 +896,7 @@
     renderMotor(L.motor_sinais || {});
     renderIdeias(L.motor_ideias || {});
     renderFoco(L.motor_foco || {});
+    renderPadrao(L.padrao_foco || {});
     renderQM(L.quedas_multiplas || {});
   }).catch(function () {
     statusParts.live = '<span>A recolha ao vivo ainda não publicou dados.</span>'; status();
@@ -1072,6 +1086,51 @@
       '<li><b>Passa</b> se tiver lucro e acertar pelo menos ' + points(F.margin) + ' acima da Pinnacle. Se não passar, abandona-se.</li>' +
       '<li>Sem a linha «Casa mais de 0,5» na Pinnacle no momento do sinal, o jogo não conta.</li>' +
       '<li>Histórico que levou à escolha (' + day(h.from) + ' a ' + day(h.to) + '): ' + h.n + ' jogos, acertou ' + p0(h.hit) + ', a Pinnacle dava ' + p0(h.fair) + ', ROI ' + fix(spct(h.roi)) + '. Foi a escolhida entre 196 comparações, por isso não serve de prova nem conta aqui.</li>';
+  }
+
+  // ---------------------------------------------------------------- pensador: padrão em foco
+  function renderPadrao(P) {
+    var now = Date.now(), s = P.score || {}, b = P.before || {}, h = P.history || {}, t = P.triples || {}, v = P.verdict, target = P.target || 100;
+    var units = function (x) { return (x > 0 ? '+' : '') + num(x) + '\u00a0u'; }, p1 = function (x) { return x.toFixed(1).replace('.', ',') + '\u00a0%'; };
+    var none = function (x) { return '<p class="muted">' + x + '</p>'; };
+    var row = function (r, right, extra) {
+      return '<div class="mi-row"><p class="mi-top"><b>' + esc(r.home) + ' – ' + esc(r.away) + '</b><b>' + right + '</b></p><p class="muted">' + when(r.kickoff) + ' · ' + esc(r.league) + '<br>' + extra + '</p></div>';
+    };
+    var roi = function (x) {
+      return kpi('ROI', x.roi == null ? '—' : '<span class="' + cls(x.roi) + '">' + spct(x.roi) + '</span>', x.roi == null ? 'ainda sem resultados' :
+        units(x.units) + ' · odd média ' + num(x.odd) + (x.roi_ci == null ? '' : ' · ±\u00a0' + pct(x.roi_ci, 0)));
+    };
+    var triple = function (x) {
+      x = x || {};
+      return kpi('Em triplas', x.roi == null ? '—' : '<span class="' + cls(x.roi) + '">' + spct(x.roi) + '</span>', x.settled ? 'ganhou ' + x.won + ' de ' + x.settled + ' · ' + units(x.units) : 'ainda sem triplas fechadas');
+    };
+    var clv = function (x) { return kpi('CLV', x.clv == null ? '—' : '<span class="' + cls(x.clv) + '">' + spct(x.clv) + '</span>', x.clv == null ? 'ainda sem fechos' : 'odd da aposta contra o fecho da Pinnacle'); };
+    document.getElementById('pf-verdict').innerHTML = !v ? '<span class="chip">em teste, sem lucro provado</span>' :
+      '<span class="chip ' + (v.passed ? 'o">passou' : 'u">não passou') + '</span> <span class="muted">' + target + ' jogos: ROI ' + spct(v.roi) + '</span>';
+    var list = (P.watch || []).filter(function (r) { return Date.parse(r.kickoff) > now; });
+    document.getElementById('pf-watch-title').textContent = 'Jogos a vigiar (' + list.length + ')';
+    document.getElementById('pf-watch').innerHTML = list.map(function (r) {
+      var state = !r.eligible ? 'seguido há pouco tempo, não conta' : r.meets ? 'cumpre agora' : 'cumpre com o Under a ' + num(r.trigger) + ' ou menos';
+      return row(r, '<span class="' + (r.meets && r.eligible ? 'pos' : 'muted') + '">−' + p1(r.drop) + '</span>', 'Under 2,5: ' + num(r.open) + ' → ' + num(r.now) + ' · Mais de 2,5 a ' + num(r.over) + '<br>' + state);
+    }).join('') || none('Nenhum jogo por começar com o Under 2,5 a cair 5 % ou mais.');
+    document.getElementById('pf-kpis').innerHTML = kpi('Com resultado', (s.settled || 0) + ' / ' + target, (s.bets || 0) + ' apostas registadas') +
+      kpi('Acertou', s.settled ? pct(s.hits / s.settled, 0) : '—', s.settled ? s.hits + ' de ' + s.settled + (s.fair == null ? '' : ' · a Pinnacle dava ' + pct(s.fair, 0)) : 'ainda sem resultados') +
+      roi(s) + triple(t.score) + clv(s);
+    var games = (P.open || []).concat(P.past || []);
+    document.getElementById('pf-games-title').textContent = 'Jogos do teste (' + (s.bets || 0) + ')';
+    document.getElementById('pf-games').innerHTML = games.map(function (r) {
+      var right = r.ft ? '<span class="' + cls(r.units) + '">' + r.ft[0] + '-' + r.ft[1] + ' · ' + units(r.units) + '</span>' : '<span class="muted">' + (Date.parse(r.kickoff) > now ? 'por começar' : 'por liquidar') + '</span>';
+      return row(r, right, 'Mais de 2,5 a ' + num(r.odd) + ' · Under caiu ' + p1(r.drop));
+    }).join('') || none('Ainda nenhum jogo cumpriu o padrão desde o início do teste.');
+    document.getElementById('pf-before').innerHTML = kpi('Gravadas antes do jogo', (b.settled || 0), (b.bets || 0) + ' escolhas do Pensador') +
+      kpi('Acertou', b.settled ? pct(b.hits / b.settled, 0) : '—', b.settled ? b.hits + ' de ' + b.settled : '') + roi(b) + triple(t.before) + clv(b) +
+      kpi('Histórico completo', h.roi == null ? '—' : '<span class="' + cls(h.roi) + '">' + spct(h.roi) + '</span>', h.n ? h.n + ' jogos, acertou ' + pct(h.hit, 0) : 'sem dados');
+    document.getElementById('pf-rule').innerHTML = !P.start ? '' :
+      '<li>Contam os jogos que começam a partir de ' + when(P.start) + ', até ' + target + ' com resultado.</li>' +
+      '<li><b>Passa</b> se tiver lucro e acertar pelo menos ' + (100 * P.margin).toFixed(1).replace('.', ',') + ' pontos acima da Pinnacle.</li>' +
+      '<li>O jogo tem de ter sido seguido durante pelo menos 80 % das 24 h.</li>' +
+      '<li><b>Triplas:</b> as apostas juntam-se de três em três pela hora de início, 1 unidade cada. Os jogos raramente calham ao mesmo tempo; na prática equivale a passar o retorno de uma aposta para a seguinte.</li>' +
+      '<li>É um de ' + P.patterns + ' padrões do Pensador e foi escolhido por ter mais lucro. Por isso os números anteriores saem mais altos do que o esperado.</li>';
   }
 
   // ---------------------------------------------------------------- Quedas múltiplas
