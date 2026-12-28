@@ -11,7 +11,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
-import build_ledger as bl  # noqa: E402
 import estado_partes as ep  # noqa: E402
 
 N = 'pinnapi_estado.json'
@@ -116,22 +115,6 @@ class Barreira(unittest.TestCase):
         (d/N).write_bytes(b'{"version":1}')
         with self.assertRaisesRegex(ep.Erro, 'sem jogos'):
             ep.verificar('', d)
-
-    def test_ledger_le_as_duas_formas_e_nao_esconde_partes_estragadas(self):
-        self.addCleanup(setattr, bl, 'ROOT', bl.ROOT)
-        bl.ROOT = Path(self.t.name)
-        for forma in ep.FORMAS:
-            c = self.commit(self.pasta('l-' + forma, self.g, self.f, forma))
-            self.assertEqual(bl.read_source(None, c + ':' + N)[0], estado(self.g), forma)
-            self.assertEqual(bl.read_source(None, c + ':' + ep.ARQUIVO)[0], self.f, forma)
-        d = self.pasta('estragado', self.g, self.f, 'partes')
-        (d/'closes_archive/fechos/2026-12-20.jsonl').write_bytes(b'x\n')
-        with self.assertRaises(ep.Erro):
-            bl.read_source(None, self.commit(d) + ':' + ep.ARQUIVO)
-        (d/ep.ARQUIVO).unlink()
-        (d/'closes_archive/indice.json').unlink()
-        with self.assertRaises(SystemExit):                          # não existe: o ledger aceita a falta do arquivo
-            bl.read_source(None, self.commit(d) + ':' + ep.ARQUIVO)
 
     def test_ler_so_escreve_o_ficheiro_depois_de_o_conferir(self):
         d = self.pasta('p', self.g, self.f, 'partes')

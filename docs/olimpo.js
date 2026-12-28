@@ -2417,14 +2417,11 @@
       if (S.ghErro) r.push(el('p', {cls: 'mudo'}, S.ghErro));
     }
     if (n.id === 'pensador' && V.thinker) {
-      const a = V.thinker.follow.aposta,
-        b = V.thinker.follow.indicio;
+      const a = V.thinker.follow.aposta;
       r.push(
         dl(
-          ['Nível aposta, acertos', a.wins + ' em ' + a.settled],
-          ['Nível aposta, ROI', roi(a.roi)],
-          ['Só indício, acertos', b.wins + ' em ' + b.settled],
-          ['Só indício, ROI', roi(b.roi)]
+          ['Apostas, acertos', a.wins + ' em ' + a.settled],
+          ['Apostas, ROI', roi(a.roi)]
         )
       );
     }

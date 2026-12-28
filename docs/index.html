@@ -4,11 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
-<meta name="description" content="Quedas de odds da Pinnacle: alertas, testes e veredito.">
+<meta name="description" content="Quedas de odds da Pinnacle: alerta, testes e ferramentas.">
 <title>Goal-ROI</title>
 <link rel="stylesheet" href="dashboard.css">
-<!-- 20/12/2026: a página inicial deixou de ser o painel dos sinais do bot (recolha desligada); é a entrada para as
-     ferramentas que continuam a correr. Pensada primeiro para o telemóvel. -->
+<!-- Entrada para o que continua a correr. Pensada primeiro para o telemóvel. -->
 <style>
   body { max-width: 760px; margin: 0 auto; padding: clamp(12px, 3vw, 28px); }
   .head { background: var(--hero); color: #fff; border-radius: 20px; padding: 18px 20px; }
@@ -41,55 +40,56 @@
 <body>
 <header class="head">
   <h1>Goal<span>-ROI</span></h1>
-  <p>Quedas de odds da Pinnacle: alertas no Telegram, testes e veredito.</p>
+  <p>Quedas de odds da Pinnacle: o alerta em vigor e o que está em teste.</p>
   <div class="status" id="status">A carregar…</div>
 </header>
 
 <h2>Hoje</h2>
 <div class="kpis" id="kpis">
   <div class="kpi"><small>Alertas de hoje</small><strong>—</strong></div>
-  <div class="kpi"><small>Regra pré-registada</small><strong>—</strong></div>
+  <div class="kpi"><small>Quedas múltiplas</small><strong>—</strong></div>
 </div>
 
-<h2>Ferramentas</h2>
-<div class="cards" role="navigation" aria-label="Ferramentas">
-  <a class="card main" href="pinnacle.html#overs">
-    <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 18l6-6 4 4 8-8M15 8h6v6"/></svg></span>
-    <span><b>Overs altos</b><small>Registo sem Telegram e resultados</small></span><span class="go">›</span></a>
-  <a class="card main" href="pinnacle.html#ultima-hora">
-    <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span>
-    <span><b>queda para mais golos na última hora → Mais de 2,5</b><small>Registo sem Telegram, jogos por começar e teste desde 24/12</small></span><span class="go">›</span></a>
+<h2>Em teste</h2>
+<div class="cards" role="navigation" aria-label="Em teste">
+  <a class="card main" href="pinnacle.html#pensador">
+    <span class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span>
+    <span><b>Pensador</b><small>O alerta do Telegram «Under 2,5 a cair → Mais de 2,5», o teste em curso e os padrões de acerto</small></span><span class="go">›</span></a>
   <a class="card" href="pinnacle.html#motor">
     <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16M7 12h10M10 19h4"/></svg></span>
     <span><b>Motor de sinais</b><small>Escolhe uma aposta simulada por jogo e mede se há vantagem</small></span><span class="go">›</span></a>
   <a class="card" href="pinnacle.html#quedas">
     <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 6l6 6 4-4 8 8M15 16h6v-6"/></svg></span>
     <span><b>Quedas múltiplas</b><small>Registo sem Telegram; regra pré-registada e laboratório de múltiplas</small></span><span class="go">›</span></a>
-  <a class="card" href="pinnacle.html#pensador">
-    <span class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span>
-    <span><b>Pensador</b><small>Alerta do Telegram «Under 2,5 a cair → Mais de 2,5» e padrões de acerto</small></span><span class="go">›</span></a>
+  <a class="card" href="pinnacle.html#ultima-hora">
+    <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span>
+    <span><b>queda para mais golos na última hora → Mais de 2,5</b><small>Teste desde 24/12, jogos por começar e resultados, sem mensagens</small></span><span class="go">›</span></a>
+  <a class="card" href="pinnacle.html#overs">
+    <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 18l6-6 4 4 8-8M15 8h6v6"/></svg></span>
+    <span><b>Overs altos</b><small>Três ou mais linhas Over a cair; resultados, sem mensagens</small></span><span class="go">›</span></a>
+  <a class="card" href="cross-market.html">
+    <span class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7.2 8.2l3.6 7.6M16.8 8.2l-3.6 7.6"/></svg></span>
+    <span><b>Cross-Market Lab</b><small>Seis estratégias rejeitadas na validação; teste final a decorrer até 28/02/2027</small></span><span class="go">›</span></a>
+</div>
+
+<h2>Ferramentas</h2>
+<div class="cards" role="navigation" aria-label="Ferramentas">
   <a class="card" href="pinnacle.html#backtest">
     <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"/></svg></span>
     <span><b>Backtest</b><small>Histórico completo à odd de 6 h antes do jogo</small></span><span class="go">›</span></a>
-  <a class="card" href="cross-market.html">
-    <span class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7.2 8.2l3.6 7.6M16.8 8.2l-3.6 7.6"/></svg></span>
-    <span><b>Cross-Market Lab</b><small>Como os mercados de cada jogo se movem entre si; seis estratégias testadas, todas rejeitadas</small></span><span class="go">›</span></a>
   <a class="card" href="olimpo.html">
     <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 6l8 14H4zM12 6V2.5M8.6 14l2.2 1.4 1.7-1.6 2.9 1.4"/></svg></span>
     <span><b>Visão do Olimpo</b><small>Tudo o que o projeto está a fazer, num grafo animado</small></span><span class="go">›</span></a>
-  <a class="card" href="pinnacle.html#equipas">
-    <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10z"/></svg></span>
-    <span><b>Golos por equipa</b><small>Quedas nos golos de cada equipa e o que costuma acontecer</small></span><span class="go">›</span></a>
   <a class="card" href="veredito.html">
     <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4"/></svg></span>
-    <span><b>Veredito</b><small>Teste estatístico das estratégias (CLV, PBO)</small></span><span class="go">›</span></a>
+    <span><b>Veredito</b><small>Teste estatístico de 13/12/2026 (CLV, PBO); não é actualizado</small></span><span class="go">›</span></a>
   <a class="card" href="pinnacle.html#estado">
     <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
     <span><b>Estado e liquidação</b><small>Recolhas, quotas e jogos por liquidar</small></span><span class="go">›</span></a>
 </div>
 
-<p class="note">Nada disto está validado: são medições. As tácticas que davam prejuízo claro (regras R1–RC, Over provável,
-  carteiras Polymarket e os sinais do bot) foram retiradas a 20/12/2026.</p>
+<p class="note">Nada disto está validado: são medições. O que estava provado que não dava lucro (sinais do bot, carteiras Polymarket, regras R1–RC,
+  Over provável, indícios do Pensador e golos por equipa) foi retirado.</p>
 
 <script>
 (function () {
@@ -118,9 +118,9 @@
     var pl = multis.reduce(function (s, m) { return s + m.pl; }, 0);
     document.getElementById('kpis').innerHTML =
       kpi('Alertas de hoje', String(nGames), future.length + ' por começar') +
-      kpi('Regra pré-registada', multis.length ? won + ' / ' + multis.length : '—', multis.length ? 'quádruplas ganhas' : 'à espera da 1.ª quádrupla') +
+      kpi('Quedas múltiplas', multis.length ? won + ' / ' + multis.length : '—', multis.length ? 'quádruplas ganhas' : 'à espera da 1.ª quádrupla') +
       kpi('Acerto por perna', legs.length ? pct(hit / legs.length) : '—', legs.length + ' pernas liquidadas') +
-      kpi('Lucro da regra', multis.length ? '<span class="' + (pl > 0 ? 'pos' : pl < 0 ? 'neg' : '') + '">' + (pl > 0 ? '+' : '') + num(pl) + ' u</span>' : '—', 'desde ' + (P.since ? when(P.since) : '—'));
+      kpi('Lucro das quádruplas', multis.length ? '<span class="' + (pl > 0 ? 'pos' : pl < 0 ? 'neg' : '') + '">' + (pl > 0 ? '+' : '') + num(pl) + ' u</span>' : '—', 'desde ' + (P.since ? when(P.since) : '—'));
   }).catch(function () {
     document.getElementById('status').textContent = 'A recolha ao vivo ainda não publicou dados.';
   });

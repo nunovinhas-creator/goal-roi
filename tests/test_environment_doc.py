@@ -1,4 +1,4 @@
-"""H4: every environment variable read by scangoal/ and scripts/ is documented in docs/environment.md."""
+"""H4: every environment variable read by scripts/ is documented in docs/environment.md."""
 import re
 import unittest
 from pathlib import Path
@@ -9,7 +9,7 @@ READ = re.compile(r"""(?:environ\.get|environ\[|getenv|env\.get|\benv)\(?\s*['"]
 
 def read_variables():
     found = {}
-    for path in sorted([*ROOT.glob('scangoal/*.py'), *ROOT.glob('scripts/*.py'), *ROOT.glob('scripts/*.sh')]):
+    for path in sorted([*ROOT.glob('scripts/*.py'), *ROOT.glob('scripts/*.sh')]):
         text = path.read_text(encoding='utf-8')
         for name in READ.findall(text):
             found.setdefault(name, path.relative_to(ROOT).as_posix())
@@ -28,7 +28,7 @@ class EnvironmentDoc(unittest.TestCase):
 
     def test_scan_finds_the_known_ones(self):
         found = read_variables()
-        for name in ('TG_SESSION', 'HIGHLIGHTLY_KEY', 'GOAL_ROI_BRAIN_MEMORY', 'WATCH_SECONDS', 'ODDSPAPI_RESERVE'):
+        for name in ('PINNAPI_KEY', 'HIGHLIGHTLY_KEY', 'TG_BOT_TOKEN', 'ESTADO_FORMATO', 'ODDSPAPI_RESERVE'):
             self.assertIn(name, found)
 
 

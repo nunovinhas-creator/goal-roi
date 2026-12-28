@@ -8,10 +8,8 @@ const core = require('../docs/backtest-core.js');
 
 const ROOT = path.join(__dirname, '..');
 const aliases = fs.readFileSync(path.join(ROOT, 'data/ledger/team_aliases.csv'), 'utf8');
-const resultFeeds = [
-  JSON.parse(fs.readFileSync(path.join(ROOT, 'data/results_bsd.json'), 'utf8')),
-  JSON.parse(fs.readFileSync(path.join(ROOT, 'data/results_hl.json'), 'utf8'))
-];
+// Extracto dos resultados BSD e Highlightly com as equipas dos cinco jogos de backtest-pinnapi-samples.json.
+const resultFeeds = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/backtest-resultados.json'), 'utf8'));
 
 function makeGame(options = {}) {
   const kickoff = options.kickoff || '2026-03-01T20:00:00.000Z';

@@ -389,7 +389,7 @@
         det: det
       });
     };
-    ((V.thinker || {}).picks || []).forEach(p => pick('pensador', p, p.level === 'aposta' ? 'nível aposta' : 'só indício'));
+    ((V.thinker || {}).picks || []).forEach(p => pick('pensador', p, 'aposta simulada'));
     const hit = (V.brain || {}).hit || {};
     (hit.picks || []).forEach(p => pick('cerebro', p, p.level || ''));
     const novos = new Map();

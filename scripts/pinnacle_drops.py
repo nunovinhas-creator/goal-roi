@@ -1,13 +1,14 @@
-"""Drops Pinnacle — testa as regras de quedas de totais com o histórico de odds da Pinnacle (OddsPapi).
+"""Histórico de odds da Pinnacle e da 1xBet (OddsPapi): recolha, liquidação e publicação.
 
-Regras fixadas a 07/12/2026 (análise de 42 jogos do oddsalerter, 06/12/2026; hipóteses de um só fim de semana):
-  R1  Uma linha Under cai >= 8 %                                   -> Over 2.5
-  R2  Quedas nos dois sentidos (um Over e um Under caem >= 4 %)    -> Over 2.5
-  R3  Over 2.5 ou Over 3.5 cai entre 5 e 8 %                       -> esse Over
-  RC  Combinada: R1 ou R3, sem queda no Over 3 nem queda > 10 % num Over -> Over 2.5
-  B0  Controlo: amostra fixa de 25 % dos jogos (por hash)          -> Over 2.5
+Critérios de selecção (07/12/2026). Foram regras de aposta e perderam (retiradas a 28/12/2026, ADR 0011); ficam só para decidir
+que jogos merecem um resultado pago, porque mudar essa escolha a meio enviesava o histórico:
+  R1  Uma linha Under cai >= 8 %
+  R2  Quedas nos dois sentidos (um Over e um Under caem >= 4 %)
+  R3  Over 2.5 ou Over 3.5 cai entre 5 e 8 %
+  RC  Combinada: R1 ou R3, sem queda no Over 3 nem queda > 10 % num Over
+  B0  Todos os jogos com Over 2,5; a amostra de controlo são 25 % deles (por hash)
 Queda = 1 - odd de fecho / odd de abertura, nas 24 h antes do início (abertura = preço em vigor 24 h antes).
-Aposta à odd de fecho da Pinnacle (e com -2 %). Só totais de golos do tempo regulamentar.
+Só totais de golos do tempo regulamentar.
 
 Pedidos à OddsPapi:
   /v4/historical-odds  grátis (não gasta quota), 5 s entre chamadas, só jogos terminados
@@ -22,7 +23,6 @@ import argparse
 import datetime as dt
 import hashlib
 import json
-import math
 import os
 import re
 import sys
@@ -44,25 +44,11 @@ WINDOW_H = 24
 MIN_DROP = 4.0          # queda mínima para contar como sinal (como no oddsalerter)
 BASELINE_SHARE = 0.25   # fração dos jogos sem regra a liquidar (amostra fixa por hash)
 WAIT = {'historical-odds': 5.2, 'fixtures': 2.2, 'scores': 1.1, 'markets': 1.1, 'account': 1.1}
-RULES = {
-    'R1': ('Under cai ≥ 8 %', 'Uma linha Under cai 8 % ou mais', 'Over 2.5'),
-    'R2': ('Quedas nos dois sentidos', 'Um Over e um Under caem 4 % ou mais', 'Over 2.5'),
-    'R3': ('Over 2.5/3.5 cai 5–8 %', 'Queda moderada no Over 2.5 ou 3.5', 'esse Over'),
-    'RC': ('Regra combinada', 'R1 ou R3, sem queda no Over 3 nem Over a cair > 10 %', 'Over 2.5'),
-    'B0': ('Controlo: amostra de jogos', 'Sem filtro, 25 % dos jogos escolhidos por sorteio fixo', 'Over 2.5'),
-}
 # Varrimento (registado a 07/12/2026, antes de qualquer jogo de 08/12): só os jogos a partir de SWEEP_FROM contam como
 # prospetivos; os anteriores (5–6/12, que inspiraram as regras) ficam como exploratórios.
-SWEEP_FROM = '2026-12-08'
-SWEEP_LINES = (1.5, 2.5, 3.5)
-SWEEP_WINDOWS = (('24h', 'drop'), ('6h', 'd6'), ('2h', 'd2'))
-SWEEP_BANDS = ((3, 5), (5, 8), (8, 12), (12, 100))
-SWEEP_CELLS = len(SWEEP_LINES) * 2 * len(SWEEP_WINDOWS) * len(SWEEP_BANDS)
-CALIBRATION_BINS = ((0, .4), (.4, .5), (.5, .6), (.6, .7), (.7, 1.01))
 REANALYSE_MAX = 400
 SOFT_BOOK = '1xbet'                      # casa onde o Nuno aposta: mesmas fichas, para medir o atraso face à Pinnacle
 HIST_BOOKS = 'pinnacle,' + SOFT_BOOK    # um só pedido /historical-odds (grátis) traz as duas casas
-BUCKETS = [('< 4 %', 0, 4), ('4–6 %', 4, 6), ('6–8 %', 6, 8), ('8–10 %', 8, 10), ('≥ 10 %', 10, 1e9)]
 
 
 class ApiError(RuntimeError):
@@ -336,7 +322,7 @@ def analyse(history, catalog, kickoff):
 
 
 def rules(a):
-    """Regras que disparam -> {regra: {'line', 'odds'}} (aposta Over à odd de fecho da Pinnacle)."""
+    """Critérios de selecção que o jogo cumpre -> {critério: {'line', 'odds'}} (ver o topo do ficheiro)."""
     lines = a['lines']
     over = [x for x in lines if x['side'] == 'over']
     under = [x for x in lines if x['side'] == 'under']
@@ -396,52 +382,6 @@ def final_goals(scores):
 
 
 # --------------------------------------------------------------------------------------------- relatório
-# B0, a taxa de referência e o mapa das quedas usam só a amostra de controlo: os jogos com regra têm sempre resultado
-# e enviesariam estas contas.
-
-def summary(games):
-    def blank(r):
-        return {'label': RULES[r][0], 'description': RULES[r][1], 'bet': RULES[r][2], 'bets': 0, 'settled': 0, 'wins': 0,
-                'pushes': 0, 'units': 0.0, 'units_2': 0.0, 'inv_odds': 0.0}
-    by = {r: blank(r) for r in RULES}
-    for g in games.values():
-        for r, bet in (g.get('rules') or {}).items():
-            if r not in by or (r == 'B0' and not in_sample(g['fixtureId'])):
-                continue
-            s = by[r]
-            s['bets'] += 1
-            if g.get('goals') is None or not bet.get('odds'):
-                continue
-            u = settle(bet['line'], bet['odds'], g['goals'])
-            u2 = settle(bet['line'], 1 + (bet['odds'] - 1) * 0.98, g['goals'])
-            s['settled'] += 1
-            s['wins'] += 1 if u > 0 else 0
-            s['pushes'] += 1 if u == 0 else 0
-            s['units'] = round(s['units'] + u, 4)
-            s['units_2'] = round(s['units_2'] + u2, 4)
-            s['inv_odds'] += 1 / bet['odds']
-    for s in by.values():
-        n = s.pop('inv_odds')
-        s['roi'] = round(s['units'] / s['settled'], 4) if s['settled'] else None
-        s['roi_2'] = round(s['units_2'] / s['settled'], 4) if s['settled'] else None
-        s['hit'] = round(s['wins'] / s['settled'], 4) if s['settled'] else None
-        s['need'] = round(n / s['settled'], 4) if s['settled'] else None
-    return by
-
-
-def buckets(games):
-    out = {}
-    for side, key in (('under', 'max_under'), ('over', 'max_over')):
-        rows = []
-        for label, lo, hi in BUCKETS:
-            sel = [g for g in games.values() if g.get('goals') is not None and in_sample(g['fixtureId'])
-                   and lo <= (g.get('signals') or {}).get(key, 0) < hi]
-            n = len(sel)
-            rows.append({'label': label, 'games': n, 'over25': sum(1 for g in sel if g['goals'] >= 3),
-                         'rate': round(sum(1 for g in sel if g['goals'] >= 3) / n, 4) if n else None})
-        out[side] = rows
-    return out
-
 
 def safe_account(acc):
     """Só o limite e a contagem de pedidos: a resposta de /v4/account traz a chave e o email e nunca é publicada."""
@@ -449,77 +389,9 @@ def safe_account(acc):
     return {'request_limit': acc.get('request_limit'), 'request_count': acc.get('request_count')}
 
 
-def _stats(rows):
-    """rows: [(unidades, odd)] -> resumo com teste unilateral (aproximação normal) do acerto contra o necessário."""
-    n = len(rows)
-    if not n:
-        return {'n': 0}
-    wins = sum(1 for u, _ in rows if u > 0)
-    units = round(sum(u for u, _ in rows), 3)
-    need = sum(1 / o for _, o in rows) / n
-    hit = wins / n
-    z = (hit - need) / math.sqrt(need * (1 - need) / n) if 0 < need < 1 else 0.0
-    p = 0.5 * math.erfc(z / math.sqrt(2))
-    return {'n': n, 'wins': wins, 'units': units, 'roi': round(units / n, 4), 'hit': round(hit, 4), 'need': round(need, 4),
-            'p': round(p, 5)}
-
-
-def sweep(games):
-    """Grelha linha × lado × janela × faixa de queda: apostar no lado que caiu, à odd de fecho. Exploratório
-    (antes de SWEEP_FROM) e prospetivo (desde SWEEP_FROM), com correção de Bonferroni sobre SWEEP_CELLS células."""
-    cells = []
-    settled = [g for g in games.values() if g.get('status') == 'ok' and g.get('goals') is not None]
-    for L in SWEEP_LINES:
-        for side in ('over', 'under'):
-            for wname, key in SWEEP_WINDOWS:
-                for lo, hi in SWEEP_BANDS:
-                    rows = {'prospective': [], 'exploratory': []}
-                    for g in settled:
-                        x = next((x for x in g.get('lines') or [] if x['line'] == L and x['side'] == side), None)
-                        if not x or x.get(key) is None or not (lo <= x[key] < hi):
-                            continue
-                        day = g.get('day') or (g.get('kickoff') or '')[:10]
-                        bucket = 'prospective' if day >= SWEEP_FROM else 'exploratory'
-                        rows[bucket].append((settle_side(side, L, x['close'], g['goals']), x['close']))
-                    cell = {'line': L, 'side': side, 'window': wname, 'band': [lo, hi]}
-                    for k, v in rows.items():
-                        st = _stats(v)
-                        if st['n']:
-                            st['flag'] = ('promissora' if k == 'prospective' and st['n'] >= 100 and st['p'] < 0.05 / SWEEP_CELLS
-                                          else None)
-                        cell[k] = st
-                    cells.append(cell)
-    return {'from': SWEEP_FROM, 'cells_tested': SWEEP_CELLS, 'alpha': round(0.05 / SWEEP_CELLS, 6), 'cells': cells}
-
-
-def calibration(games):
-    """Amostra de controlo: probabilidade de Over 2.5 implícita no fecho da Pinnacle (sem margem) contra a real."""
-    rows = []
-    for g in games.values():
-        if g.get('status') != 'ok' or g.get('goals') is None or not in_sample(g['fixtureId']):
-            continue
-        o = next((x['close'] for x in g.get('lines') or [] if x['line'] == 2.5 and x['side'] == 'over'), None)
-        u = next((x['close'] for x in g.get('lines') or [] if x['line'] == 2.5 and x['side'] == 'under'), None)
-        if o and u:
-            rows.append(((1 / o) / (1 / o + 1 / u), g['goals'] >= 3))
-    out = []
-    for lo, hi in CALIBRATION_BINS:
-        sel = [r for r in rows if lo <= r[0] < hi]
-        out.append({'bin': [lo, min(hi, 1)], 'games': len(sel),
-                    'implied': round(sum(r[0] for r in sel) / len(sel), 4) if sel else None,
-                    'observed': round(sum(1 for r in sel if r[1]) / len(sel), 4) if sel else None})
-    return {'games': len(rows), 'bins': out,
-            'brier': round(sum((p - y) ** 2 for p, y in rows) / len(rows), 4) if rows else None}
-
-
 def _settlement_summary(games, now):
     import settlement as st
     return st.summary(list(games.values()), now)
-
-
-def _team_totals(games):
-    import team_totals as tt   # import tardio: o módulo é independente deste
-    return tt.public(games.values(), 'hist')
 
 
 def public(state, now):
@@ -540,21 +412,11 @@ def public(state, now):
                    'pending_scores': sum(1 for g in analysed.values() if g.get('goals') is None and g.get('score_wanted')),
                    'days_done': len(state['days_done']), 'control_settled': len(control),
                    'over25_rate': round(sum(1 for g in control if g['goals'] >= 3) / len(control), 4) if control else None},
-        'rules': summary(analysed),
-        'buckets': buckets(analysed),
-        'sweep': sweep(analysed),
-        'catalog_types': state.get('catalog_types'),
-        'calibration': calibration(analysed),
         'games': [{k: v for k, v in g.items() if k != 'mk'} for g in show],
         'mk_games': sum(1 for g in analysed.values() if g.get('mk')),
         'ah_orientation': state.get('ah_orientation'),
         'errors': state.get('errors', [])[-15:],
-        'fixtures_debug': state.get('fixtures_debug'),
         'settlement': _settlement_summary(games, now),
-        'team_totals': _team_totals(games),
-        'note': ('Regras de um só fim de semana (06/12/2026). Menos de 300 apostas liquidadas numa regra = sem conclusão. '
-                 'Odds de fecho da Pinnacle; o preço real pode ser pior. Resultados só para jogos com regra e para uma '
-                 'amostra fixa dos restantes.'),
     }
 
 
@@ -652,37 +514,6 @@ def match_bsd(game, events):
         if t and kick and abs(t - kick) <= BSD_TOLERANCE and isinstance(hs, int) and isinstance(as_, int):
             found.append((hs + as_, (hs, as_)))
     return found[0] if found and len(set(found)) == 1 else None   # vários candidatos só se todos tiverem o mesmo resultado
-
-
-def settle_bsd(state, bsd, now, deadline, log=print, max_tries=3, tried_key='bsd_tried', everyone=False):
-    pending = [g for g in state['games'].values() if g.get('status') == 'ok' and g.get('goals') is None
-               and (everyone or g.get('score_wanted'))]
-    tried = state.setdefault(tried_key, {})
-    days = sorted({g['kickoff'][:10] for g in pending if g.get('kickoff')}, reverse=True)
-    days = [d for d in days if tried.get(d, 0) < max_tries][:BSD_MAX_DAYS_PER_RUN]   # cada dia no máximo max_tries vezes
-    cache, matched = {}, 0
-    for d in days:
-        if time.monotonic() > deadline:
-            break
-        day = dt.date.fromisoformat(d)
-        events = []
-        for x in (day - dt.timedelta(days=1), day, day + dt.timedelta(days=1)):
-            if x not in cache:
-                try:
-                    cache[x] = bsd.finished(x)
-                except (urllib.error.URLError, ValueError, TimeoutError) as e:
-                    state.setdefault('errors', []).append({'at': iso(now), 'error': 'BSD %s: %s' % (x, type(e).__name__)})
-                    cache[x] = []
-            events += cache[x]
-        tried[d] = tried.get(d, 0) + 1
-        for g in pending:
-            if g.get('kickoff', '')[:10] == d and g.get('goals') is None:
-                res = match_bsd(g, events)
-                if res:
-                    g['goals'], g['ft'], g['ft_source'] = res[0], res[1], 'bsd'
-                    matched += 1
-    log('BSD: %d resultados em %d dias' % (matched, len(days)))
-    return matched
 
 
 FIXTURE_VARIANTS = (

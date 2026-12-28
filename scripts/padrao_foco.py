@@ -36,6 +36,7 @@ TARGET, MARGIN = 100, 0.098             # 9,8 pontos: 1,96 erros-padrão em 100 
 COVER_H = 24 * 0.8                      # a mesma exigência do Pensador: ver o jogo durante 80 % da janela
 WATCH_DROP = 5.0                        # na página, mostra os jogos por começar a partir desta queda
 SIZE = 3
+PATTERNS = 192                          # quantos padrões o Pensador comparava quando este foi escolhido
 PAGE = 60
 
 
@@ -214,7 +215,7 @@ def public(state, now, lines_of):
     since = pd.utc(box.get('since'))
     cell = next((c for c in ((state.get('thinker') or {}).get('learned') or {}).get('cells', []) if c.get('id') == CELL), {})
     return {'start': pd.iso(max(START, since) if since else START), 'target': TARGET, 'margin': MARGIN, 'drop': BAND[0],
-            'decide': [th.DECIDE_MIN, th.DECIDE_MAX], 'patterns': len(th.LINES) * 2 * len(th.WINDOWS) * len(th.BANDS) * 2,
+            'decide': [th.DECIDE_MIN, th.DECIDE_MAX], 'patterns': PATTERNS,
             'history': {k: cell.get(k) for k in ('n', 'hit', 'roi')}, 'before': score(old), 'score': score(rows),
             'triples': {'before': triples(old), 'score': triples(rows)}, 'verdict': box.get('verdict'),
             'watch': watch(state, now, lines_of)[:PAGE], 'open': waiting[:PAGE], 'past_total': len(gone), 'past': gone[:PAGE]}

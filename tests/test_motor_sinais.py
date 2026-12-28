@@ -251,8 +251,8 @@ class Resumo(unittest.TestCase):
 
 
 class Liquidacao(unittest.TestCase):
-    def test_jogos_apostados_procurados_logo_a_seguir_aos_alertados(self):
-        state = {'alerta_a': {'sent': {'1': {}}}, m.BOX: {'bets': {'x': {'eid': '2'}}}, 'games': {}}
+    def test_jogos_apostados_procurados_logo_a_seguir_aos_do_padrao_com_alerta(self):
+        state = {live.padrao.BOX: {'bets': {'1': {}}}, m.BOX: {'bets': {'x': {'eid': '2'}}}, 'games': {}}
         with mock.patch.object(live.st, 'settle_pass', side_effect=lambda *a, **kw: kw):
             prio = live.settle_now(state, None, KO)['ss_priority']
         self.assertEqual([prio({'fixtureId': 'pinnapi-%d' % i}) for i in (1, 2, 3)], [0, 1, 2])

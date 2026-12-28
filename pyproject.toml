@@ -1,10 +1,10 @@
-# Configuração das ferramentas de qualidade (BP2 da revisão de 15/12/2026). O projeto não é instalado como pacote:
-# as dependências de execução continuam em requirements.txt (versões fixadas).
+# Configuração das ferramentas de qualidade (BP2 da revisão de 15/12/2026). O projeto não é instalado como
+# pacote e não tem dependências de execução.
 
 [tool.ruff]
 target-version = "py311"
 line-length = 160
-extend-exclude = ["data", "docs", "audits"]
+extend-exclude = ["data", "docs"]
 
 [tool.ruff.lint]
 # Barreira do CI: erros de sintaxe (E9) e todas as regras de nomes do pyflakes (F): nomes indefinidos, importações e

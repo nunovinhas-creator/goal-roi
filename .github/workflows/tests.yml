@@ -14,12 +14,9 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.11'
-      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: pip install -r requirements-dev.txt   # a produção só usa a biblioteca padrão
       - name: Lint (erros que partem o programa; configuração em pyproject.toml)
-        run: ruff check scangoal scripts tests
-      - name: Vulnerabilidades conhecidas nas dependências fixadas
-        run: pip-audit -r requirements.txt --strict
-      - run: node --test ops/continuity/watchdog.test.mjs
+        run: ruff check scripts cross_market tests
       - name: Motor do separador Backtest (docs/backtest-core.js)
         run: node --test tests/backtest-core.test.cjs
       - name: Install Chromium for the offline dashboard regressions
