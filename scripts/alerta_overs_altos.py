@@ -1,4 +1,4 @@
-"""Alerta Telegram "Overs altos" — em vigor desde 21/12/2026 (pedido do Nuno). O outro é alerta_ultima_hora.py (23/12).
+"""Registo "Overs altos" (pedido do Nuno de 21/12/2026). Foi alerta do Telegram de 21 a 28/12; desde aí só regista e mede.
 
 Regra: no mesmo jogo caem >= DROP_MIN % pelo menos MIN_LINES linhas Over do total de golos e a mais baixa das que caem é
 >= LOWEST. Uma queda em Over 2,5 ou menos deixa o jogo de fora, e duas linhas soltas não chegam.
@@ -8,7 +8,7 @@ De onde vem: comparação de 8 alertas de 20–21/12, testada depois só com jog
 que a regra se cumpre (6 h, 2 h ou última foto): 385 jogos, Over 2,5 em 68 % (IC 95 %: 63–72); com 2 ou mais linhas
 quaisquer, 61 %. Nos jogos com preço, 66 % contra 66 % que a Pinnacle dava: acerta mais, mas não bate a odd (ROI −4 %).
 
-Corre dentro de scripts/pinnapi_live.py. Cada jogo é enviado uma única vez; os envios ficam em state['overs_altos'].
+Corre dentro de scripts/pinnapi_live.py. Cada jogo entra uma única vez; os registos ficam em state['overs_altos'].
 """
 import datetime as dt
 
@@ -72,14 +72,14 @@ def settle_mark(state, mark, result):
 
 
 def public(state, now):
-    """Alertas entregues com o resultado, e o acerto do Over 2,5 contra a probabilidade que a Pinnacle dava."""
+    """Jogos registados (com ou sem mensagem) com o resultado, e o acerto do Over 2,5 contra a probabilidade que a Pinnacle dava."""
     box, games, rows = state.get(BOX) or {}, state.get('games') or {}, []
     for eid, a in (box.get('sent') or {}).items():
-        if a.get('status') != 'entregue':
+        if a.get('status') not in ('entregue', quedas.SILENT):
             continue
         ft = quedas._score(games.get(eid))
         rows.append(dict({k: a.get(k) for k in ('kickoff', 'home', 'away', 'league', 'at', 'odd', 'fair')}, eid=eid,
-                         lines=[mkt.parse(k)['line'] for k, _ in a.get('lines') or []], ft=ft,
+                         telegram=a['status'] == 'entregue', lines=[mkt.parse(k)['line'] for k, _ in a.get('lines') or []], ft=ft,
                          hit=None if ft is None else sum(ft) > 2.5))
     rows.sort(key=lambda r: (r['kickoff'] or '', r['eid']), reverse=True)
     done = [r for r in rows if r['hit'] is not None]

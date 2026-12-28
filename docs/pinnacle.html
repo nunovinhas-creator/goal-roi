@@ -283,7 +283,7 @@
 
 <header class="head">
   <h1>Drops <span>Pinnacle</span></h1>
-  <p>Quedas de odds da Pinnacle: o alerta «Overs altos», o motor de sinais, as quedas múltiplas, o pensador e o backtest.</p>
+  <p>Quedas de odds da Pinnacle: os «Overs altos», o motor de sinais, as quedas múltiplas, o pensador e o backtest.</p>
   <div class="status" id="status">A carregar…</div>
   <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M5 20 L55 45 L85 35 L130 80 L195 110"/><path d="M160 110 H195 V75"/></svg>
 </header>
@@ -306,7 +306,7 @@
   <div class="fontes" data-fontes="oddspapi pinnapi" data-campos="abertura fecho resultados"></div>
   <section id="padrao-foco">
     <h2>Padrão em foco: o Under cai, aposta-se Over</h2>
-    <p class="sub">Quando o Under 2,5 da Pinnacle cai 12 % ou mais em 24 h, aposta-se Mais de 2,5. É um teste: 1 unidade simulada por jogo, à odd da Pinnacle 15 a 90 min antes do início. Cada jogo que cumpre gera um alerta no Telegram.</p>
+    <p class="sub">Quando o Under 2,5 da Pinnacle cai 12 % ou mais em 24 h, aposta-se Mais de 2,5. É um teste: 1 unidade simulada por jogo, à odd da Pinnacle 15 a 90 min antes do início. Cada jogo que cumpre gera um alerta no Telegram. É o único alerta em vigor.</p>
     <p id="pf-verdict"></p>
     <details class="mo-list" open><summary id="pf-watch-title">Jogos a vigiar</summary><div class="mi-list" id="pf-watch"></div></details>
     <h3 class="sub2">Teste (só jogos novos)</h3>
@@ -511,15 +511,15 @@
 </div>
 
 <!-- QUEDAS MÚLTIPLAS -->
-<!-- ALERTA EM VIGOR (21/12/2026) -->
+<!-- OVERS ALTOS (alerta de 21 a 28/12/2026; desde aí só registo) -->
 <div class="view" id="v-overs" hidden>
   <div class="fontes" data-fontes="pinnapi" data-campos="abertura resultados"></div>
   <section>
     <h2>Overs altos</h2>
-    <p class="sub">É um dos alertas do Telegram. Sai quando caem 10 % ou mais pelo menos 3 linhas Over do mesmo jogo e a mais baixa é 2,75 ou superior. Só jogos do próprio dia, uma mensagem por jogo.
+    <p class="sub">Entra o jogo em que caem 10 % ou mais pelo menos 3 linhas Over do mesmo jogo e a mais baixa é 2,75 ou superior. Só jogos do próprio dia. Desde 28/12 fica registado e medido, sem mensagem no Telegram.
       Nos jogos até 19/12 deu Over 2,5 em 68 % dos casos, tanto como a odd já indicava. Serve para escolher jogos, mas ainda não provou dar lucro.</p>
     <div class="kpis" id="oa-kpis"></div>
-    <h2>Alertas</h2>
+    <h2>Jogos</h2>
     <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Linhas a cair</th><th>Over 2,5</th><th>Resultado</th></tr></thead><tbody id="oa-rows"></tbody></table></div>
   </section>
 </div>
@@ -529,8 +529,8 @@
   <div class="fontes" data-fontes="pinnapi" data-campos="abertura resultados"></div>
   <section>
     <h2>queda para mais golos na última hora → Mais de 2,5</h2>
-    <p class="sub">Entra o jogo em que pelo menos 2 linhas «Mais de» passam a cair 10 % ou mais já na última hora antes do início. Sai uma mensagem no Telegram por jogo.
-      As odds chegam de 20 em 20 minutos, por isso o aviso pode vir poucos minutos antes do jogo.</p>
+    <p class="sub">Entra o jogo em que pelo menos 2 linhas «Mais de» passam a cair 10 % ou mais já na última hora antes do início. Desde 28/12 fica registado e medido, sem mensagem no Telegram.
+      As odds chegam de 20 em 20 minutos, por isso o jogo pode entrar poucos minutos antes do início.</p>
     <div class="kpis" id="uh-kpis"></div>
     <h2>Jogos por começar</h2>
     <div class="panel"><table><thead><tr><th>Início</th><th>Jogo</th><th>Linhas a cair</th><th>Mais de 2,5</th><th>Telegram</th></tr></thead><tbody id="uh-next"></tbody></table></div>
@@ -562,13 +562,13 @@
     <h2>Escolha do motor</h2>
     <p class="sub">O motor cruza cada sinal com o movimento das odds, a hora do jogo e o que já aconteceu em sinais iguais. Faz no máximo uma aposta simulada por jogo, de 1 unidade. Pode seguir o sinal, ir ao contrário ou escolher outro mercado.</p>
     <div id="mi-methods"></div>
-    <details><summary>Como escolhe e quando avisa</summary>
+    <details><summary>Como escolhe e quando há vantagem</summary>
       <ul>
         <li><b>Pelo preço:</b> prevê para onde vai a odd até ao início. Aposta se a odd de agora pagar mais do que essa previsão.</li>
         <li><b>Pelos resultados:</b> aposta no que mais acerta em sinais iguais, mas só depois de provado: acima do acaso, com lucro e confirmado em 30 jogos novos. Só odds de 1,30 a 2,50.</li>
         <li><b>Odd mínima:</b> abaixo dela a aposta deixa de compensar. Serve para comparar com a tua casa.</li>
         <li><b>Vantagem apanhada, pelo preço:</b> 100 apostas com fecho e CLV claramente acima de zero (2,8 erros-padrão), 50 com resultado e lucro.</li>
-        <li><b>Aviso no Telegram:</b> sai quando um método apanha vantagem, e a partir daí com cada aposta nova desse método. Se a vantagem se perder, avisa e deixa de enviar.</li>
+        <li><b>Telegram:</b> desligado desde 28/12. A vantagem apanhada ou perdida vê-se só aqui.</li>
       </ul>
     </details>
     <details class="mo-list" open><summary id="mi-open-title">Escolhas em aberto</summary>
@@ -902,20 +902,20 @@
     statusParts.live = '<span>A recolha ao vivo ainda não publicou dados.</span>'; status();
   });
 
-  // ---------------------------------------------------------------- Overs altos (alerta em vigor)
+  // ---------------------------------------------------------------- Overs altos (só registo desde 28/12)
   function renderOA(O) {
     var rows = O.rows || [], s = O.summary || {}, soon = rows.filter(function (r) { return !r.ft && Date.parse(r.kickoff) > Date.now(); });
     document.getElementById('n-overs').textContent = soon.length;
-    document.getElementById('oa-kpis').innerHTML = kpi('Alertas enviados', rows.length, soon.length + ' por começar') +
+    document.getElementById('oa-kpis').innerHTML = kpi('Jogos registados', rows.length, soon.length + ' por começar') +
       kpi('Deu Over 2,5', pct(s.hit, 0), (s.hits || 0) + ' de ' + (s.settled || 0) + ' com resultado', s.hit) +
       kpi('A Pinnacle dava', pct(s.fair, 0), s.priced ? 'nesses ' + s.priced + ' com odd, acertou ' + pct(s.hit_priced, 0) : 'ainda sem jogos com odd', s.fair) +
-      kpi('Rendimento a 1 unidade', '<span class="' + cls(s.roi) + '">' + spct(s.roi) + '</span>', 'Over 2,5 à odd do alerta');
+      kpi('Rendimento a 1 unidade', '<span class="' + cls(s.roi) + '">' + spct(s.roi) + '</span>', 'Over 2,5 à odd do registo');
     document.getElementById('oa-rows').innerHTML = rows.slice(0, 150).map(function (r) {
       return '<tr><td>' + when(r.kickoff) + '</td><td><b>' + esc(r.home) + '</b> – <b>' + esc(r.away) + '</b><br><span class="muted">' + esc(r.league) + '</span></td><td>' +
         r.lines.map(line).join(' · ') + '</td><td>' + (r.odd ? num(r.odd) : '<span class="muted">sem odd</span>') + '</td><td>' +
         (r.ft ? '<b class="' + (r.hit ? 'pos' : 'neg') + '">' + r.ft[0] + '-' + r.ft[1] + '</b> ' + (r.hit ? 'deu' : 'não deu') :
           '<span class="muted">' + (Date.parse(r.kickoff) > Date.now() ? 'por começar' : 'por liquidar') + '</span>') + '</td></tr>';
-    }).join('') || '<tr><td colspan="5" class="empty">Ainda não saiu nenhum alerta com esta regra.</td></tr>';
+    }).join('') || '<tr><td colspan="5" class="empty">Ainda não há jogos com esta regra.</td></tr>';
   }
 
   // ---------------------------------------------------------------- queda para mais golos na última hora → Mais de 2,5

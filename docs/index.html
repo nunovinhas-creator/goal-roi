@@ -55,19 +55,19 @@
 <div class="cards" role="navigation" aria-label="Ferramentas">
   <a class="card main" href="pinnacle.html#overs">
     <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 18l6-6 4 4 8-8M15 8h6v6"/></svg></span>
-    <span><b>Overs altos</b><small>Alerta do Telegram e resultados</small></span><span class="go">›</span></a>
+    <span><b>Overs altos</b><small>Registo sem Telegram e resultados</small></span><span class="go">›</span></a>
   <a class="card main" href="pinnacle.html#ultima-hora">
     <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span>
-    <span><b>queda para mais golos na última hora → Mais de 2,5</b><small>Alerta do Telegram, jogos por começar e teste desde 24/12</small></span><span class="go">›</span></a>
+    <span><b>queda para mais golos na última hora → Mais de 2,5</b><small>Registo sem Telegram, jogos por começar e teste desde 24/12</small></span><span class="go">›</span></a>
   <a class="card" href="pinnacle.html#motor">
     <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16M7 12h10M10 19h4"/></svg></span>
-    <span><b>Motor de sinais</b><small>Escolhe uma aposta por jogo e avisa quando houver vantagem</small></span><span class="go">›</span></a>
+    <span><b>Motor de sinais</b><small>Escolhe uma aposta simulada por jogo e mede se há vantagem</small></span><span class="go">›</span></a>
   <a class="card" href="pinnacle.html#quedas">
     <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 6l6 6 4-4 8 8M15 16h6v-6"/></svg></span>
     <span><b>Quedas múltiplas</b><small>Registo sem Telegram; regra pré-registada e laboratório de múltiplas</small></span><span class="go">›</span></a>
   <a class="card" href="pinnacle.html#pensador">
     <span class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span>
-    <span><b>Pensador</b><small>Padrões de acerto nos movimentos de odds</small></span><span class="go">›</span></a>
+    <span><b>Pensador</b><small>Alerta do Telegram «Under 2,5 a cair → Mais de 2,5» e padrões de acerto</small></span><span class="go">›</span></a>
   <a class="card" href="pinnacle.html#backtest">
     <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"/></svg></span>
     <span><b>Backtest</b><small>Histórico completo à odd de 6 h antes do jogo</small></span><span class="go">›</span></a>
@@ -105,8 +105,8 @@
     document.getElementById('status').innerHTML = 'Última recolha: <b>' + when(L.generated_at_utc) + '</b>';
     var P = (L.quedas_multiplas || {}).prereg || {};
     var today = day(new Date());
-    var last = ((L.ultima_hora || {}).rows || []).filter(function (r) { return r.telegram === 'enviado'; });
-    var todayRows = ((L.overs_altos || {}).rows || []).concat(last).filter(function (r) { return day(new Date(r.kickoff)) === today; });
+    var F = L.padrao_foco || {};   // o único alerta do Telegram desde 28/12/2026
+    var todayRows = (F.open || []).concat(F.past || []).filter(function (r) { return r.status === 'entregue' && day(new Date(r.kickoff)) === today; });
     var games = {};
     todayRows.forEach(function (r) { games[r.eid] = r; });
     var nGames = Object.keys(games).length;

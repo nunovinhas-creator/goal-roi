@@ -105,6 +105,13 @@ class Contas(unittest.TestCase):
         self.assertEqual(conta['decisao|pensador'], dentro(V['thinker']['picks'], 'decided_at'))
         self.assertEqual(conta['decisao|quedas'], dentro(V['quedas_multiplas']['rows'], 'at'))
         self.assertEqual(conta['alerta|overs'], dentro(V['overs_altos']['rows'], 'at'))
+        d = json.loads(json.dumps(FIXO))                                          # desde 28/12: só registo; alerta é o padrão em foco
+        for r in d['vivo']['overs_altos']['rows']:
+            r['telegram'] = False
+        eid = next(x['eid'] for x in V['quedas_multiplas']['rows'] if t - 24 * H <= ms(x['at']) <= t)
+        bet = {'eid': eid, 'at': next(x['at'] for x in V['quedas_multiplas']['rows'] if x['eid'] == eid), 'odd': 1.42, 'drop': 12.05}
+        d['vivo']['padrao_foco'] = {'open': [dict(bet, status='entregue')], 'past': [dict(bet, status='registado')]}
+        self.assertEqual(node("E.filter(e => e.g === 'alerta').map(e => [e.de, e.depois])", d), [['pensador', 'telegram']])
         self.assertEqual(conta['final'], dentro(V['games'], 'settled_at'))
         self.assertEqual(node("E.find(e => e.final && e.txt.includes('1–2')).det"), 'por ESPN')
 

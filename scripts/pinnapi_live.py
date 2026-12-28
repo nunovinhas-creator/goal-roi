@@ -612,6 +612,15 @@ def send_outbox(state, run_id, send, log=print):
     return delivered
 
 
+def alert_plan(send, enabled):
+    """[(nome, módulo, envio)] pela ordem em que correm. Desde 28/12/2026 (pedido do Nuno) só o «padrão em foco» envia para
+    o Telegram. Os outros ficam registados e medidos para a página, sem mensagem; as quedas múltiplas vêm primeiro porque
+    a última hora lê os registos delas."""
+    return [('quedas múltiplas', quedas, quedas.silent), ('overs altos', overs_altos, quedas.silent),
+            ('última hora', ultima_hora, quedas.silent), ('escolhas do motor', ideias, quedas.silent),
+            ('padrão em foco', padrao, send if enabled else quedas.silent)]
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument('--state', required=True)
@@ -682,14 +691,7 @@ def main():
     else:
         enabled = bool(tg_token and tg_chat)
         send = lambda text: th.send(tg_token, tg_chat, text)  # noqa: E731
-    # Alertas no Telegram: "Overs altos" (21/12/2026) e "queda para mais golos na última hora → Mais de 2,5" (23/12/2026,
-    # depois das quedas múltiplas, de onde lê os registos). As quedas múltiplas continuam registadas para a página, sem
-    # mensagem; o cérebro, o Over provável, a Condição A e o aviso de liquidação já não enviavam.
-    alerts = [('quedas múltiplas', quedas, quedas.silent)] + ([('overs altos', overs_altos, send)] if enabled else [])
-    alerts.append(('última hora', ultima_hora, send if enabled else quedas.silent))   # sem Telegram, mede na mesma
-    alerts.append(('escolhas do motor', ideias, send if enabled else quedas.silent))   # só avisa com vantagem demonstrada
-    alerts.append(('padrão em foco', padrao, send if enabled else quedas.silent))      # sem Telegram, mede na mesma
-    for name, module, how in alerts:
+    for name, module, how in alert_plan(send, enabled):
         try:
             module.notify(state, now, how, *((lines_of,) if module is padrao else ()))
         except Exception as e:                                 # um erro num alerta nunca estraga a recolha

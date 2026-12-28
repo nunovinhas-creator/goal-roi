@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import alerta_overs_altos as oa  # noqa: E402
 import alerta_quedas_multiplas as q  # noqa: E402
+import padrao_foco as pf  # noqa: E402
 import pinnapi_live as pl  # noqa: E402
 
 NOW = dt.datetime(2026, 12, 20, 10, 0, tzinfo=dt.timezone.utc)
@@ -70,6 +71,17 @@ class Envio(unittest.TestCase):
         state = {'events': {'1': ev((2, 2.25), extra={'ml|home': (2.0, 1.6), 'ah|-1|home': (2.0, 1.6)})}, 'games': {}}
         self.assertEqual(q.notify(state, NOW, q.silent), 0)
         self.assertEqual({r['group'] for r in q.public(state, NOW)['rows']}, {'over', 'home'})
+
+    def test_so_o_padrao_em_foco_envia_para_o_telegram(self):
+        send = lambda t: 'entregue'  # noqa: E731
+        self.assertEqual([m for _, m, how in pl.alert_plan(send, True) if how is not q.silent], [pf])
+        self.assertTrue(all(how is q.silent for _, _, how in pl.alert_plan(send, False)))
+
+    def test_sem_mensagem_continua_a_ser_medido(self):
+        state = {'events': {'1': ev((3, 3.25, 3.5))}, 'games': {'1': {'ft': [2, 1]}}}
+        self.assertEqual(oa.notify(state, NOW, q.silent), 0)
+        r = oa.public(state, NOW)
+        self.assertEqual((r['summary']['alerts'], r['summary']['hits'], r['rows'][0]['telegram']), (1, 1, False))
 
 
 class Pagina(unittest.TestCase):
