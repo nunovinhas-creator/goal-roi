@@ -574,6 +574,7 @@ def settle_mark(state, mark, result):
     overs_altos.settle_mark(state, mark, result)
     ultima_hora.settle_mark(state, mark, result)
     ideias.settle_mark(state, mark, result)
+    padrao.settle_mark(state, mark, result)
     over = (state.get('over_provavel') or {}).get('sent') or {}
     for eid, x in list(over.items()):
         if x.get('status') == mark:
@@ -687,9 +688,10 @@ def main():
     alerts = [('quedas múltiplas', quedas, quedas.silent)] + ([('overs altos', overs_altos, send)] if enabled else [])
     alerts.append(('última hora', ultima_hora, send if enabled else quedas.silent))   # sem Telegram, mede na mesma
     alerts.append(('escolhas do motor', ideias, send if enabled else quedas.silent))   # só avisa com vantagem demonstrada
+    alerts.append(('padrão em foco', padrao, send if enabled else quedas.silent))      # sem Telegram, mede na mesma
     for name, module, how in alerts:
         try:
-            module.notify(state, now, how)
+            module.notify(state, now, how, *((lines_of,) if module is padrao else ()))
         except Exception as e:                                 # um erro num alerta nunca estraga a recolha
             state['errors'].append({'at': pd.iso(now), 'error': '%s: %s' % (name, type(e).__name__)})
     try:
@@ -700,10 +702,6 @@ def main():
         foco.register(state, now)                              # aposta em foco: lê os sinais guardados por `ideias`; não envia
     except Exception as e:
         state['errors'].append({'at': pd.iso(now), 'error': 'aposta em foco: %s' % type(e).__name__})
-    try:
-        padrao.register(state, now, lines_of)                  # padrão em foco do Pensador: registo próprio; não envia
-    except Exception as e:
-        state['errors'].append({'at': pd.iso(now), 'error': 'padrão em foco: %s' % type(e).__name__})
     save()
     Path(a.out).write_text(json.dumps(public(state, now), ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(public(state, now)['counts']))

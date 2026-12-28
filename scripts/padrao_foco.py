@@ -1,7 +1,7 @@
 """«Pensador», padrão em foco: o Under 2,5 cai 12 % ou mais em 24 h → apostar Mais de 2,5 (28/12/2026).
 
 É um dos 192 padrões do Pensador (scripts/drops_thinker.py), escolhido por ser o que mais lucro tinha até 28/12. Por isso o que
-já se conhecia fica à parte («antes») e só contam para a decisão os jogos registados aqui, com início a partir de 29/12/2026.
+já se conhecia fica à parte («antes») e só contam para a decisão os jogos registados aqui, com início a partir das 19h00 de 28/12/2026.
 
 A definição é a do Pensador: decide 15 a 90 min antes do início, com a queda medida nas últimas 24 h e a odd da Pinnacle
 desse momento. O registo próprio existe porque o Pensador larga um padrão quando o rendimento desce e guarda uma só escolha por
@@ -13,9 +13,13 @@ Pinnacle dava. O veredito fica gravado.
 Triplas: juntam-se as apostas de três em três pela hora de início, sem escolher. Os três jogos raramente estão disponíveis ao
 mesmo tempo, por isso a conta equivale a passar o retorno de uma aposta para a seguinte, não a um boletim que se pudesse sempre fazer.
 
-Corre dentro de scripts/pinnapi_live.py. Não envia Telegram nem aposta dinheiro.
+Alerta (pedido a 28/12/2026): uma mensagem no Telegram por jogo, quando entra no registo e sempre antes do início. O jogo fica
+registado para medição mesmo que a mensagem falhe ou o Telegram esteja desligado.
+
+Corre dentro de scripts/pinnapi_live.py. Não aposta dinheiro.
 """
 import datetime as dt
+import html
 import math
 
 import alerta_quedas_multiplas as quedas
@@ -27,7 +31,7 @@ BOX = 'padrao_foco'
 LINE, DROP_SIDE, WINDOW, BAND, DIRECTION = 2.5, 'under', '24h', (12, 100), 'contra'
 CELL = th.cell_id(LINE, DROP_SIDE, WINDOW, BAND, DIRECTION)
 KEY = 'tot|2.5|over'
-START = dt.datetime(2026, 12, 29, tzinfo=dt.timezone.utc)
+START = dt.datetime(2026, 12, 28, 19, tzinfo=dt.timezone.utc)
 TARGET, MARGIN = 100, 0.098             # 9,8 pontos: 1,96 erros-padrão em 100 jogos
 COVER_H = 24 * 0.8                      # a mesma exigência do Pensador: ver o jogo durante 80 % da janela
 WATCH_DROP = 5.0                        # na página, mostra os jogos por começar a partir desta queda
@@ -45,25 +49,25 @@ def _fair(over, under):
 
 
 def _old(state):
-    """Escolhas que o Pensador já tinha gravado antes de este registo começar."""
-    box = state.get(BOX) or {}
-    since = box.get('since')
+    """Escolhas do Pensador em jogos que começaram antes deste registo."""
+    since = pd.utc((state.get(BOX) or {}).get('since'))
+    limit = max(START, since) if since else START
     picks = ((state.get('thinker') or {}).get('picks') or {}).values()
-    return [p for p in picks if p.get('cell') == CELL and (not since or p['decided_at'] < since or pd.utc(p['kickoff']) < START)]
+    return [p for p in picks if p.get('cell') == CELL and pd.utc(p['kickoff']) < limit]
 
 
 def register(state, now, lines_of):
     """Em cada recolha: guarda os jogos que cumprem o padrão a 15–90 min do início e aplica a regra no fim."""
     box = state.setdefault(BOX, {})
     box.setdefault('since', pd.iso(now))
-    bets, before = box.setdefault('bets', {}), {str(p['event_id']) for p in _old(state)}
+    bets = box.setdefault('bets', {})
     for eid, ev in (state.get('events') or {}).items():
         kickoff, seen = pd.utc(ev.get('starts')), pd.utc(ev.get('first_seen'))
         if eid in bets:
             if kickoff and kickoff > now:
                 bets[eid]['kickoff'] = ev['starts']         # a hora pode mudar
             continue
-        if eid in before or not kickoff or kickoff < START or not seen or (now - seen).total_seconds() / 3600 < COVER_H:
+        if not kickoff or kickoff < START or not seen or (now - seen).total_seconds() / 3600 < COVER_H:
             continue
         if not now + dt.timedelta(minutes=th.DECIDE_MIN) < kickoff <= now + dt.timedelta(minutes=th.DECIDE_MAX):
             continue
@@ -74,10 +78,41 @@ def register(state, now, lines_of):
         over, under = _pair(lines)
         bets[eid] = {'eid': eid, 'odd': hit[1], 'fair': _fair(over['close'], under['close']), 'open': under['open'],
                      'now': under['close'], 'drop': under['drop'], 'at': pd.iso(now), 'kickoff': ev['starts'],
-                     'home': ev.get('home'), 'away': ev.get('away'), 'league': ev.get('league')}
+                     'home': ev.get('home'), 'away': ev.get('away'), 'league': ev.get('league'), 'status': None}
     if not box.get('verdict'):
         box['verdict'] = verdict(_rows(state, now), now)
     return box
+
+
+def message(bet):
+    dec = lambda x, d=2: ('%.*f' % (d, x)).replace('.', ',')  # noqa: E731
+    return '\n'.join([
+        '<b>Under 2,5 a cair → Mais de 2,5</b>',
+        '<b>%s – %s</b> · %s' % (html.escape(str(bet['home'])), html.escape(str(bet['away'])),
+                                 pd.utc(bet['kickoff']).astimezone(quedas.LISBOA).strftime('%H:%M')),
+        html.escape(str(bet['league'] or '')),
+        'Under 2,5: %s → %s (−%s %% em 24 h)' % (dec(bet['open']), dec(bet['now']), dec(bet['drop'], 1)),
+        'Mais de 2,5 a %s na Pinnacle' % dec(bet['odd']),
+        '<i>Em teste, sem lucro provado.</i>'])
+
+
+def notify(state, now, send, lines_of):
+    """Regista os jogos novos e envia os que ainda não saíram. -> número de mensagens entregues."""
+    n = 0
+    for bet in sorted(register(state, now, lines_of)['bets'].values(), key=lambda b: (b['kickoff'], b['eid'])):
+        if bet.get('status') not in (None, 'falhou') or pd.utc(bet['kickoff']) <= now:
+            continue
+        bet['status'] = send(message(bet))
+        n += bet['status'] == 'entregue'
+    return n
+
+
+def settle_mark(state, mark, result):
+    """Troca a marca da caixa de saída (fase 1) pelo resultado real; um 'falhou' volta a tentar enquanto não começar."""
+    for bet in ((state.get(BOX) or {}).get('bets') or {}).values():
+        if bet.get('status') == mark:
+            bet['status'] = result
+            return
 
 
 def bet_games(state):

@@ -57,7 +57,7 @@ class Jogos(unittest.TestCase):
         page = recolha(estado(**{'1': jogo(visto_h=15)}), 60)
         self.assertEqual((page['open'], page['watch'][0]['eligible']), ([], False))
 
-    def test_so_jogos_a_partir_de_29_12(self):
+    def test_so_jogos_a_partir_do_inicio_do_teste(self):
         for ko, n in ((pf.START - dt.timedelta(minutes=1), 0), (pf.START, 1)):
             self.assertEqual(len(recolha(estado(**{'1': jogo(ko=ko)}), 60, ko)['open']), n)
 
@@ -68,12 +68,12 @@ class Jogos(unittest.TestCase):
         row, = recolha(state, 60)['open']
         self.assertEqual((row['odd'], row['at']), (2.10, pf.pd.iso(KO - dt.timedelta(minutes=80))))
 
-    def test_o_que_o_pensador_ja_tinha_fica_a_parte(self):
+    def test_jogos_do_pensador_antes_do_teste_ficam_a_parte(self):
         state = estado()
-        pick = {'event_id': '1', 'cell': pf.CELL, 'decided_at': z(85), 'kickoff': z(0), 'odds': 2.05, 'units': None}
-        state['thinker'] = {'picks': {'a': pick, 'b': dict(pick, event_id='9', cell='outro'), 'c': dict(pick, event_id='8', decided_at=z(5))}}
+        pick = {'event_id': '9', 'cell': pf.CELL, 'decided_at': z(85), 'kickoff': z(0, pf.START - dt.timedelta(hours=1)), 'odds': 2.05, 'units': None}
+        state['thinker'] = {'picks': {'a': pick, 'b': dict(pick, cell='outro'), 'c': dict(pick, event_id='1', kickoff=z(0))}}
         page = recolha(state, 80)
-        self.assertEqual((page['open'], page['before']['bets']), ([], 1))
+        self.assertEqual(([r['eid'] for r in page['open']], page['before']['bets']), (['1'], 1))
 
     def test_resultado_clv_e_contas(self):
         state = estado(**{str(i): jogo() for i in range(3)})
@@ -85,6 +85,41 @@ class Jogos(unittest.TestCase):
         self.assertEqual({r['eid']: r['units'] for r in page['past']}, {'0': 1.1, '1': -1, '2': None})
         s = page['score']
         self.assertEqual((s['bets'], s['settled'], s['hits'], s['units'], s['roi'], s['clv']), (3, 2, 1, .1, .05, .05))
+
+
+class Alerta(unittest.TestCase):
+    NOW = KO - dt.timedelta(minutes=60)
+
+    def test_uma_mensagem_por_jogo_com_o_que_interessa(self):
+        state, out = estado(**{'1': dict(jogo(), home='A & B')}), []
+        for _ in range(2):
+            pf.notify(state, self.NOW, lambda text: out.append(text) or 'entregue', live.lines_of)
+        self.assertEqual(len(out), 1)
+        for part in ('A &amp; B – Fora</b> · 20:00', 'Under 2,5: 2,00 → 1,76 (−12,0 % em 24 h)', 'Mais de 2,5 a 2,10', 'sem lucro provado'):
+            self.assertIn(part, out[0])
+
+    def test_abaixo_de_12_nao_avisa(self):
+        self.assertEqual(pf.notify(estado(**{'1': jogo(1.77)}), self.NOW, self.fail, live.lines_of), 0)
+
+    def test_falhou_volta_a_tentar_so_ate_ao_inicio(self):
+        state = estado()
+        pf.notify(state, self.NOW, lambda text: 'falhou', live.lines_of)
+        self.assertEqual(pf.notify(state, self.NOW, lambda text: 'entregue', live.lines_of), 1)
+        state[pf.BOX]['bets']['1']['status'] = 'falhou'
+        self.assertEqual(pf.notify(state, KO, self.fail, live.lines_of), 0)
+
+    def test_sem_telegram_regista_na_mesma(self):
+        state = estado()
+        pf.notify(state, self.NOW, pf.quedas.silent, live.lines_of)
+        self.assertEqual(len(state[pf.BOX]['bets']), 1)
+
+    def test_duas_fases_reserva_e_depois_envia_uma_vez(self):
+        state, out = estado(), []
+        pf.notify(state, self.NOW, live.claimer(state, 'r1'), live.lines_of)
+        self.assertTrue(state[pf.BOX]['bets']['1']['status'].startswith('a_enviar:r1:'))
+        live.send_outbox(state, 'r1', lambda text: out.append(text) or 'entregue', log=lambda *a: None)
+        pf.notify(state, self.NOW, live.claimer(state, 'r2'), live.lines_of)
+        self.assertEqual((len(out), state[pf.BOX]['bets']['1']['status'], state[live.OUTBOX]), (1, 'entregue', []))
 
 
 class Triplas(unittest.TestCase):
