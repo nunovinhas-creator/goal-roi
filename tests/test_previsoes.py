@@ -146,6 +146,9 @@ class Dia(unittest.TestCase):
         s['events']['1']['last_seen'] = pd.iso(NOW + dt.timedelta(minutes=58))
         n, out = self.corre(s, NOW + dt.timedelta(hours=1), falha)
         self.assertEqual((n, s[pv.BOX]['dias']['2026-12-30']['jogos']['1']['h']), (1, {}))
+        self.assertEqual(self.corre(s, NOW + dt.timedelta(hours=2)), (0, []))
+        self.assertNotIn('erro', s[pv.BOX])                # os perfis chegam mais tarde, sem segunda mensagem
+        self.assertEqual(s[pv.BOX]['perfis_dia'], '2026-12-30')
 
     def test_falha_volta_a_tentar_e_incerta_nao(self):
         s = {'events': {'1': ev()}, 'games': {}}

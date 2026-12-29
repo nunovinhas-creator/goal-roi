@@ -331,7 +331,8 @@ def notify(state, now, send, obter=descarrega):
         jogos = candidatos(state, now, mapa['ligas'])
         if not jogos:
             return 0
-        actualiza(state, now, obter)
+    actualiza(state, now, obter)                           # se falhou, volta a tentar mesmo depois de a mensagem sair
+    if dia not in dias:
         if box.get('perfis_dia') != dia and local.hour < ESPERA_ATE:
             return 0                                       # tenta outra vez na recolha seguinte, daqui a 20 min
         jogos = prever(state, now, jogos, mapa)
