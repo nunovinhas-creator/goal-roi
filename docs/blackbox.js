@@ -11,7 +11,7 @@
 
   function linhas(id, dados) {
     const tb = $(id).tBodies[0];
-    tb.replaceChildren(...dados.map(cs => { const tr = el('tr'); cs.forEach(c => tr.appendChild(el('td', '', c))); return tr; }));
+    tb.replaceChildren(...dados.map(cs => { const tr = el('tr'); cs.forEach(c => tr.appendChild(el('td', c === '—' ? 'nada' : '', c))); return tr; }));
   }
   function fila(host, rotulo, nota, valor, faz, desc) {
     const f = el('div', 'fila'), r = el('div', 'rot'), a = el('span', '', rotulo + ' ');

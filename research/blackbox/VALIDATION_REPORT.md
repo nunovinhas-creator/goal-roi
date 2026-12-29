@@ -166,6 +166,8 @@ Cada padrão que passou a validação foi atacado só com jogos que não o escol
 
 «Validado», nos estudos M e S, quer dizer que a odd se mexe mesmo assim. Não quer dizer lucro: o valor à odd da hora é negativo em todos.
 
+**A ordem na lista** é a da classe. Dentro da classe, conta a média dos lugares em oito critérios, quase todos medidos depois do treino: z, tamanho do efeito, número de jogos, número de competições, p no teste, valor à odd da hora, parte dos ataques a que resistiu e semelhança entre treino, validação e teste. O ROI e a maior queda estão nas colunas mas não contam para o lugar: com estas amostras são quase só sorte. O desempenho de cada padrão por competição e por época ou semana está em `PATTERNS_BY_GROUP.csv`.
+
 ### Os que falam do resultado
 
 <!-- tabela:padroes_resultado -->
@@ -415,6 +417,66 @@ A melhor aposta de cada uma. A última coluna corrige por todas as apostas das d
 - **H9** (o tamanho conta mais do que o sentido): nenhuma das 12 apostas a apoia.
 - **H10** (a ordem conta mais do que o ponto de chegada): dado o ponto de chegada, a ordem não acrescenta nada, nem no resultado (p 1,00) nem no movimento seguinte (p 0,78).
 
+## As três sequências do pedido
+
+Um acontecimento é um afastamento de 1,5 pp no favorito, 0,8 pp no empate ou 0,08 golos no handicap e no total. A ordem só conta entre fotografias diferentes. Mostra-se a melhor de sete apostas; a correcção conta com todas.
+
+<!-- tabela:sequencias_pedido -->
+| Sequência | Decisão | Jogos por esta ordem | Mesmos movimentos por outra ordem | Melhor aposta | Acerto contra previsto | ROI (95 %) | p corrigido | Mais golos a seguir, em pp: esta ordem contra a outra |
+|---|---|--:|--:|---|--:|--:|--:|--:|
+| A: a odd do favorito desce, depois a do empate sobe, depois o handicap encurta para o favorito | 2 h | 167 | 681 | Menos golos, linha principal | 52,6 % contra 49,4 % | +1,7 % (−21,7 % a +21,9 %) | 0,84 | +0,68 contra +0,34 (t +1,4) |
+| B: a odd do favorito sobe, depois a de Mais golos desce, depois a do favorito volta a descer | 2 h | 103 | 202 | Menos golos, linha principal | 58,3 % contra 49,8 % | +9,5 % (−11,5 % a +34,2 %) | 0,79 | +0,76 contra +0,38 (t +0,7) |
+| C: o handicap mexe primeiro, o 1X2 segue-o no mesmo sentido e os golos não mexem, a favor do favorito | 2 h | 10 | 455 (404 ao mesmo tempo) | poucos jogos | — | — | — | — |
+| C: o handicap mexe primeiro, o 1X2 segue-o no mesmo sentido e os golos não mexem, contra o favorito | 2 h | 5 | 358 (307 ao mesmo tempo) | poucos jogos | — | — | — | — |
+| A: a odd do favorito desce, depois a do empate sobe, depois o handicap encurta para o favorito | início | 345 | 1050 | vence o favorito | 64,0 % contra 61,4 % | +0,7 % (−9,0 % a +10,2 %) | 0,84 | — |
+| B: a odd do favorito sobe, depois a de Mais golos desce, depois a do favorito volta a descer | início | 230 | 398 | Menos golos, linha principal | 58,0 % contra 49,6 % | +10,4 % (−3,7 % a +26,0 %) | 0,56 | — |
+| C: o handicap mexe primeiro, o 1X2 segue-o no mesmo sentido e os golos não mexem, a favor do favorito | início | 16 | 614 (545 ao mesmo tempo) | poucos jogos | — | — | — | — |
+| C: o handicap mexe primeiro, o 1X2 segue-o no mesmo sentido e os golos não mexem, contra o favorito | início | 12 | 441 (384 ao mesmo tempo) | poucos jogos | — | — | — | — |
+<!-- fim -->
+
+Nenhuma bate a odd e a ordem não muda de forma clara o que a odd faz a seguir. A C quase não existe: o 1X2 e o handicap mexem quase sempre na mesma fotografia e, quando não, é o 1X2 que vai à frente.
+
+## O mesmo movimento por outro caminho
+
+Jogos em que a odd andou pelo menos 1,5 pp ou 0,08 golos até ao início. Depressa ou devagar, cedo ou tarde, com ou sem recuos, o resultado foge à odd de maneira diferente?
+
+<!-- tabela:caminhos -->
+| Movimento | Este caminho | O outro | Jogos | Resultado a favor do movimento, em pp | Diferença, ao mesmo tamanho (t) | p corrigido |
+|---|---|---|--:|--:|--:|--:|
+| favorito no 1X2 | repentino: uma só hora fez 106 % ou mais do total | gradual: nenhuma hora fez mais de 81 % | 515 / 515 | +1,1 / −0,3 | +1,8 (+0,8) | 0,91 |
+| favorito no 1X2 | metade ou mais nas últimas 2 h | quase tudo antes das 2 h | 777 / 507 | +0,7 / +1,7 | −1,1 (−0,4) | 0,91 |
+| favorito no 1X2 | com inversões pelo meio | sempre no mesmo sentido | 761 / 784 | +1,8 / −1,8 | +3,6 (+1,6) | 0,52 |
+| favorito no handicap | repentino: uma só hora fez 104 % ou mais do total | gradual: nenhuma hora fez mais de 82 % | 546 / 546 | −0,4 / −1,3 | +0,9 (+0,4) | 0,91 |
+| favorito no handicap | metade ou mais nas últimas 2 h | quase tudo antes das 2 h | 856 / 500 | −0,9 / 0,0 | −0,9 (−0,4) | 0,91 |
+| favorito no handicap | com inversões pelo meio | sempre no mesmo sentido | 813 / 826 | −0,7 / −1,2 | +0,5 (+0,2) | 0,95 |
+| golos esperados | repentino: uma só hora fez 103 % ou mais do total | gradual: nenhuma hora fez mais de 77 % | 448 / 448 | −2,2 / −3,3 | +0,2 (+0,1) | 0,95 |
+| golos esperados | metade ou mais nas últimas 2 h | quase tudo antes das 2 h | 553 / 494 | −0,9 / −5,3 | +4,7 (+1,8) | 0,52 |
+| golos esperados | com inversões pelo meio | sempre no mesmo sentido | 637 / 709 | −1,7 / −2,4 | +1,1 (+0,5) | 0,91 |
+<!-- fim -->
+
+Nove comparações e nenhuma resiste. Saber como o mercado chegou à odd não acrescenta nada a saber que odd é.
+
+## Interacções
+
+Pode uma condição não dizer nada sozinha e dizer muito ao pé de outra? Em cada par compararam-se os jogos que cumprem as duas, só uma e nenhuma. Se as duas juntas dão mais do que a soma, há interacção.
+
+<!-- tabela:interaccoes -->
+| Estudo | Pares × apostas | Maior z, em valor absoluto | Persistência | Candidatos | Passam a validação | Confirmados no teste |
+|---|--:|---|---|--:|---|---|
+| resultado, 6 h antes | 75 750 | 4,3 (acaso 3,9 a 5,5) | +0,02 (acaso −0,04 a +0,05) | 300 | 2 (acaso 0,0) | 0 (acaso 0,0) |
+| resultado, 2 h antes | 351 588 | 4,8 (acaso 4,3 a 5,5) | +0,02 (acaso −0,04 a +0,03) | 300 | 0 (acaso 0,6) | 0 (acaso 0,0) |
+| resultado, no início | 458 567 | 4,7 (acaso 4,3 a 5,1) | +0,01 (acaso −0,04 a +0,04) | 300 | 0 (acaso 0,0) | 0 (acaso 0,0) |
+| Europa: resultado, sexta ou terça | 29 266 | 4,0 (acaso 3,8 a 5,2) | +0,03 (acaso −0,03 a +0,04) | 300 | 0 (acaso 0,8) | 0 (acaso 0,0) |
+| Europa: resultado, fecho | 90 225 | 4,5 (acaso 4,1 a 5,5) | +0,02 (acaso −0,04 a +0,05) | 300 | 0 (acaso 0,0) | 0 (acaso 0,0) |
+| movimento das 2 h ao início | 166 333 | 4,6 (acaso 3,9 a 4,5) | +0,12 (acaso −0,06 a +0,08) | 300 | 5 (acaso 0,0) | 0 (acaso 0,0) |
+| Europa: movimento até ao fecho | 29 266 | 12,7 (acaso 3,5 a 4,7) | +0,28 (acaso −0,07 a +0,03) | 300 | 88 (acaso 0,0) | 4 (acaso 0,0) |
+<!-- fim -->
+
+- **No resultado não há.** A persistência fica dentro do que dá o acaso nos cinco estudos: o que parece interacção no passado não volta a aparecer.
+- **No movimento há, na Europa.** Quatro confirmam-se, entre 0,2 e 0,8 pp. O mercado tem estrutura que não é a soma das partes, mas muito abaixo da margem.
+
+As apostas «casa» e «visitante» ficaram de fora: as condições falam do favorito, e cruzá-las com «favorito joga em casa» dá interacções que são só definição.
+
 ## Relações entre mercados
 
 Um mercado prevê-se melhor com os outros? Previsão do movimento até ao fecho, sempre com jogos posteriores:
@@ -493,6 +555,40 @@ Quem mexe primeiro, de uma fotografia para a seguinte (20 minutos):
 
 Só uma ligação aparece nos três períodos: o 1X2 mexe e o handicap acaba o movimento a seguir (t 4,3, 1,7 e 4,6). É um atraso de cerca de um quarto do movimento, menor do que a margem.
 
+Mexem juntos? Quase sempre mais do que um. Quando o 1X2 ou o handicap mudam, mudam os dois na mesma fotografia em 56 % dos casos; o 1X2 e o total de golos, em 40 %. Das fotografias com mudanças, 25 % têm os cinco mercados a mexer e só 16 % têm um sozinho.
+
+Um movimento vale mais quando outro mercado o confirma?
+
+<!-- tabela:confirmacao -->
+| Da abertura às 2 h | Jogos | Favorito no handicap: movimento a seguir (t) | resultado face à odd (z) | Mais golos: movimento a seguir (t) | resultado face à odd (z) |
+|---|--:|--:|--:|--:|--:|
+| favorito ganha força, golos sobem | 383 | +0,10 (+0,3) | −3,5 (−1,7) | +0,67 (+2,0) | −0,7 (−0,3) |
+| favorito ganha força, golos parados | 271 | +0,29 (+1,2) | −1,9 (−0,7) | −0,01 (−0,1) | +0,1 (0,0) |
+| favorito ganha força, golos descem | 109 | +0,47 (+0,9) | 0,0 (0,0) | +1,21 (+3,2) | +1,0 (+0,3) |
+| favorito perde força, golos sobem | 70 | +1,21 (+2,7) | −3,8 (−0,7) | +0,49 (+1,0) | −13,3 (−2,5) |
+| favorito perde força, golos parados | 161 | +0,88 (+2,1) | −3,8 (−1,1) | +0,40 (+2,1) | +4,7 (+1,3) |
+| favorito perde força, golos descem | 285 | +1,34 (+4,0) | +0,4 (+0,2) | +1,26 (+8,5) | −2,4 (−0,9) |
+| favorito parado, golos sobem | 162 | +0,94 (+1,3) | −1,0 (−0,3) | +0,63 (+1,6) | −1,9 (−0,5) |
+| favorito parado, golos descem | 170 | +0,09 (+0,3) | +3,4 (+1,1) | +0,11 (+0,4) | +1,5 (+0,5) |
+| tudo parado | 1 725 | +0,36 (+3,2) | −1,1 (−0,9) | +0,20 (+2,0) | +1,7 (+1,4) |
+<!-- fim -->
+
+Para o resultado, não: nenhuma combinação foge à odd de forma clara. Para o que a odd faz a seguir, depende. O favorito que perdeu força recupera parte, com ou sem os golos a acompanhar. Os golos que desceram só recuperam quando o favorito também mexeu; quando desceram sozinhos, ficam onde estão. É uma pista tirada de 18 contas, não uma prova.
+
+O mercado reage da mesma maneira a subidas e descidas? Parte do movimento das 6 h às 2 h que continua (+) ou se desfaz (−) até ao início, em pp, por cada ponto no 1X2 ou décima de golo nos outros:
+
+<!-- tabela:assimetria -->
+| Aposta | Depois de subir: treino (t) | jogos seguintes (t) | Depois de descer: treino (t) | validação (t) | teste (t) | Descer menos subir, todos (t) | Jogos |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| vence o favorito | −0,03 (−0,2) | −0,06 (−0,7) | −0,28 (−4,0) | −0,16 (−1,8) | −0,33 (−3,0) | −0,19 (−1,9) | 3 819 |
+| favorito no handicap | −0,04 (−0,1) | −0,12 (−0,6) | −0,84 (−3,5) | −0,63 (−2,4) | −0,78 (−2,6) | −0,62 (−2,2) | 3 935 |
+| Mais golos | −0,26 (−1,1) | −0,07 (−0,3) | −0,37 (−1,8) | −0,42 (−2,2) | −0,18 (−1,2) | −0,21 (−1,3) | 3 947 |
+| golos do favorito: Mais | −0,06 (−0,2) | −0,12 (−0,6) | −0,61 (−4,1) | −0,63 (−3,9) | −0,57 (−2,1) | −0,48 (−2,0) | 3 887 |
+| golos do não favorito: Mais | −1,09 (−3,6) | −0,40 (−0,8) | −0,14 (−0,5) | +0,01 (0,0) | 0,00 (0,0) | +0,58 (+1,4) | 3 832 |
+<!-- fim -->
+
+Quando o favorito perde força, parte desfaz-se até ao início, no treino, na validação e no teste; no 1X2, cerca de um quarto. Quando ganha força, não se vê o mesmo. A diferença entre os dois lados, por si, está no limite (t perto de 2).
+
 Movimento das 2 h ao início por tipo de jogo:
 
 <!-- tabela:grupos -->
@@ -526,6 +622,36 @@ Quando a 1xBet e a Pinnacle discordam às 6 h, quem corrige até às 2 h?
 <!-- fim -->
 
 A 1xBet aproxima-se da Pinnacle em 13 a 19 % da diferença. A Pinnacle quase não se mexe. É por isso que a Pinnacle serve de referência.
+
+## O mercado fica mais certo com o tempo?
+
+Quanto se engana o preço justo da Pinnacle em cada momento, nos mesmos jogos. Mais baixo é melhor:
+
+<!-- tabela:instantes -->
+| Jogos | Mercado | N.º | Abertura | 6 h | 2 h | Início | Da abertura às 6 h, em milésimas (95 %) | Das 6 h às 2 h | Das 2 h ao início |
+|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| as duas recolhas | 1X2 | 4 273 | 0,9758 | 0,9727 | 0,9733 | — | −3,1 (−6,0 a −0,7) | +0,6 (−0,8 a +2,2) | — |
+| as duas recolhas | golos | 4 378 | 0,6139 | 0,6133 | 0,6129 | — | −0,6 (−3,2 a +1,3) | −0,4 (−1,7 a +0,7) | — |
+| recolha própria | 1X2 | 2 836 | 0,9892 | 0,9869 | 0,9879 | 0,9851 | −2,2 (−5,2 a 0,0) | +1,0 (−0,7 a +3,5) | −2,8 (−5,3 a −0,4) |
+| recolha própria | golos | 2 886 | 0,6118 | 0,6134 | 0,6132 | 0,6120 | +1,5 (−0,1 a +3,4) | −0,1 (−2,0 a +1,2) | −1,2 (−2,9 a +0,5) |
+<!-- fim -->
+
+No 1X2 a previsão melhora da abertura às 6 h e outra vez nas últimas 2 h. Das 6 h às 2 h não melhora. Nos golos, com estes jogos, não se distingue melhoria nenhuma. O valor no fecho é por isso um bom juiz no 1X2 e um juiz por provar nos golos destas ligas.
+
+O movimento foi do tamanho certo? Zero é sim; −1 quer dizer que era todo ruído; acima de zero, que ficou aquém:
+
+<!-- tabela:excesso -->
+| Mercado | Abertura às 6 h (t) | 6 h às 2 h (t) | 2 h ao início (t) | Abertura ao início (t) | Europa, até ao fecho (t) |
+|---|--:|--:|--:|--:|--:|
+| 1X2, favorito | +0,08 (+0,3) | −0,83 (−2,1) | +0,22 (+1,0) | +0,12 (+0,4) | +0,08 (+1,1) |
+| empate | +0,42 (+0,8) | −0,53 (−0,7) | +0,22 (+0,5) | +0,09 (+0,2) | +0,05 (+0,3) |
+| handicap | +0,07 (+0,4) | −0,42 (−2,0) | +0,06 (+0,4) | −0,09 (−0,8) | +0,02 (+0,5) |
+| total de golos | −0,26 (−1,5) | −0,29 (−1,2) | −0,01 (0,0) | −0,23 (−2,3) | +0,13 (+2,8) |
+| golos da casa | −0,08 (−0,5) | −0,70 (−3,2) | +0,01 (+0,1) | −0,23 (−1,5) | — |
+| golos do visitante | −0,04 (−0,2) | −0,22 (−0,9) | −0,10 (−0,5) | −0,08 (−0,6) | — |
+<!-- fim -->
+
+O movimento das 6 h às 2 h é exagerado em todos os mercados, e é o que se desfaz a seguir. Com tantos testes, só o dos golos da casa fica no limite de ser claro. No resto, o preço anda o que deve.
 
 ## Modelos
 
@@ -695,7 +821,20 @@ Nenhum modelo prevê o resultado melhor do que a odd de forma clara. São muitas
 
 O movimento prevê-se um pouco. Mesmo nos 10 % de jogos com maior previsão, não cobre a margem.
 
-Também correram regras de árvores de decisão, agrupamento de percursos (6 e 10 perfis) e jogos anómalos. Nenhuma regra manteve o sinal com significado e os perfis não separam resultados.
+Outros métodos, sobre o resultado:
+
+<!-- tabela:outros_metodos -->
+| Método | Testes | No treino | Depois do treino | Menor p corrigido |
+|---|--:|---|---|--:|
+| melhor folha de cada árvore de decisão (2 a 4 níveis) | 81 | z médio +4,2 | z médio +0,1 | 0,41 |
+| perfis de percurso, 6, 10 e 16 grupos | 18 | — | correlação com o treino −0,05 | 0,85 |
+| jogos anómalos, o resultado foge à odd? | 15 | — | z entre −1,7 e +1,9 | 0,87 |
+| 18 variáveis do percurso, sabido o ponto de chegada | 6 | — | uma só amostra | 0,49 |
+<!-- fim -->
+
+As regras das árvores tinham z médio de 4 no treino e zero depois: é o retrato do sobreajuste.
+
+As regras de associação são a própria pesquisa: cada combinação é uma regra «se isto, então esta aposta ganha», com suporte (os jogos), confiança (o acerto) e ganho (o acerto face ao previsto). A ordenação por confiança está em [BACKTEST_REPORT.md](BACKTEST_REPORT.md), em «Escolher pela taxa de acerto».
 
 ## O laboratório vê o suficiente?
 

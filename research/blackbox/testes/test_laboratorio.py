@@ -14,6 +14,7 @@ except ImportError:                                  # a produção não tem est
 R = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(R / 'research' / 'blackbox'), str(R / 'scripts')]
 import casas  # noqa: E402
+import perguntas  # noqa: E402
 import relatorios  # noqa: E402
 
 
@@ -50,6 +51,19 @@ class CompararCasas(unittest.TestCase):
         np.testing.assert_allclose(b[0, [1, 2, 5]], [2.045, .0225, 1.045], atol=1e-9)
         self.assertEqual(len(C.apostas(mercados=('ou',), comissao=.1)), 0)
         self.assertTrue(np.isnan(a[0, 4]))                                   # sem média das casas não há segundo juiz
+
+
+class Interaccoes(unittest.TestCase):
+    def test_contraste(self):
+        """Só a soma das duas condições dá zero; o que aparece apenas com as duas juntas dá o valor plantado."""
+        a, b = (np.tile(x, 50).astype(np.float32) for x in ([1, 1, 0, 0], [1, 0, 1, 0]))
+        W, um = np.stack([a, b], 1), np.ones(200, np.float32)
+        N = perguntas.celulas(W, um, um.sum())
+        self.assertEqual([x[0, 1] for x in N], [50, 50, 50, 50])
+        for e, certo in ((.3 * a - .2 * b, 0.), (.3 * a - .2 * b + .1 * a * b, .1)):
+            d, z = perguntas.contraste(perguntas.celulas(W, e, e.sum()), N, N)
+            self.assertAlmostEqual(d[0, 1], certo, places=5)
+            self.assertAlmostEqual(z[0, 1], certo / np.sqrt(4 / 50), places=4)
 
 
 if __name__ == '__main__':

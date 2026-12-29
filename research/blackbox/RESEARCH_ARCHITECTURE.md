@@ -72,6 +72,7 @@ relatorios.py    ficheiros desta pasta e página
 | `precos.py`, `empate.py` | a pesquisa sem tirar o erro médio do preço, os candidatos europeus postos à prova no Goal-ROI, e a pista do empate |
 | `modelos.py` | regressão, boosting, regras de árvores, perfis de percurso (k-means), anomalias |
 | `hipoteses.py` | H1 a H10 e a regra do alerta em vigor |
+| `perguntas.py` | interacções entre pares de condições, as três sequências do pedido, o mesmo movimento por outro caminho, assimetria |
 | `relacoes.py` | mercado próprio contra todos, quem mexe primeiro, sincronia, confirmação, assimetria, 1xBet contra Pinnacle, hora do dia |
 | `adversario.py`, `controlos.py` | ataques aos padrões; e ao próprio laboratório: vantagens plantadas, fugas de informação, repetidos |
 | `backtest.py` | método repetido só com o passado, banca, exclusões, ordenação por acerto |

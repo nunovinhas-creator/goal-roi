@@ -336,4 +336,4 @@ Os números principais foram refeitos com programas à parte, que lêem os fiche
 | O mesmo no Goal-ROI, 2 h antes | 692 · 34,8 % · 31,1 % | 483 · 35,4 % · 31,1 % |
 | A 1xBet fecha a diferença para a Pinnacle: totais, golos por equipa, handicap | 19 % · 18 % · 13 % | 19 % · 18 % · 13 % |
 
-As diferenças vêm de escolhas diferentes, feitas de propósito: grelha de 5 em 5 minutos, margem tirada na proporção no empate europeu, só a recolha própria no empate do Goal-ROI, outra lista de taças.
+As 32 apostas a mais da primeira linha pagam exactamente 2 % acima do justo e só o arredondamento as separa; as outras são as mesmas, uma a uma. O resto vem de escolhas diferentes, feitas de propósito: grelha de 5 em 5 minutos, margem tirada na proporção no empate europeu, só a recolha própria no empate do Goal-ROI, outra lista de taças.

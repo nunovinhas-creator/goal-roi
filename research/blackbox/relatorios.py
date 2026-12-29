@@ -19,6 +19,7 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 import atributos as at  # noqa: E402
 import correr as co  # noqa: E402
+import nucleo as n  # noqa: E402
 
 warnings.filterwarnings('ignore')
 CLASSE = {'ROBUSTO': 'ROBUST', 'VALIDADO': 'VALIDATED', 'PROMETEDOR': 'PROMISING', 'EXPLORATÓRIO': 'EXPLORATORY', 'REJEITADO': 'REJECTED'}
@@ -108,8 +109,8 @@ def padrao(r, i):
                 unidade='pp que a probabilidade justa andou' if r['estudo'] == 'movimento' else 'pp acima do que a odd previa', n_treino=r['n_tr'], n_validacao=r['n_va'], n_teste=r['n_te'], efeito_treino=pp(r, 'ef_tr'), efeito_validacao=pp(r, 'ef_va'), efeito_teste=pp(r, 'ef_te'),
                 z_treino=r['z_tr'], z_validacao=r['z_va'], z_teste=r['z_te'], p_validacao=r['p_va'], p_validacao_bh=r['p_va_bh'], p_teste=r['p_te'], p_teste_holm=r.get('p_te_holm'),
                 n_depois=a['depois']['n'], efeito_depois=a['depois']['efeito'] * (100 if r['estudo'] == 'resultado' else 1), z_depois=a['depois']['z'], ligas_depois=a.get('ligas'),
-                valor_a_odd_da_hora_pct=liq[0], valor_lo=liq[1], valor_hi=liq[2], jogos_com_resultado=res.get('jogos'), acerto=res.get('acerto'), previsto_pela_odd=res.get('prevista'), odd_media=res.get('odd'), devolvidas=res.get('devolvidas'),
-                roi=res.get('roi'), roi_lo=res.get('roi_lo'), roi_hi=res.get('roi_hi'), queda_max_unidades=res.get('queda_max'), factor_lucro=res.get('factor_lucro'),
+                valor_a_odd_da_hora_pct=liq[0], valor_lo=liq[1], valor_hi=liq[2], jogos_com_resultado=res.get('jogos'), acerto=res.get('acerto'), previsto_pela_odd=res.get('prevista'), odd_media=res.get('odd'), ganhas=res.get('ganhas'), perdidas=res.get('perdidas'), devolvidas=res.get('devolvidas'),
+                roi=res.get('roi'), roi_lo=res.get('roi_lo'), roi_hi=res.get('roi_hi'), yield_sem_devolvidas=res.get('yield_'), queda_max_unidades=res.get('queda_max'), factor_lucro=res.get('factor_lucro'),
                 outra_base=o.get('base'), outra_base_n=o.get('n'), outra_base_efeito=None if o.get('efeito') is None else o['efeito'] * (100 if r['estudo'] == 'resultado' else 1), outra_base_z=o.get('z'),
                 ataques=len(q), resistiu=sum(x['resiste'] for x in q.values()), falhou='; '.join(k for k, x in q.items() if not x['resiste']))
 
@@ -256,7 +257,7 @@ def cobertura(base):
     for f in ('ambas', 'pinnapi', 'oddspapi'):
         c['recolha_' + f] = J['fonte'].to_numpy() == f
     D = pl.DataFrame(dict(pais=J['pais'], liga=J['liga_nome'], chave=J['liga'], dia=J['dia'], **{k: v_.astype(int) for k, v_ in c.items()}))
-    L = D.group_by('chave').agg(pl.col('liga').mode().first(), pl.col('dia').min().alias('primeiro_dia'), pl.col('dia').max().alias('ultimo_dia'), *[pl.col(k).sum() for k in c]).sort(['jogos', 'chave'], descending=[True, False])
+    L = D.group_by('chave').agg(pl.col('liga').mode().min(), pl.col('dia').min().alias('primeiro_dia'), pl.col('dia').max().alias('ultimo_dia'), *[pl.col(k).sum() for k in c]).sort(['jogos', 'chave'], descending=[True, False])
     tot = {k: int(v_.sum()) for k, v_ in c.items()}
     return L, tot, D
 
@@ -332,6 +333,92 @@ def tab_ataques(adv):
             c.append('%d de %d' % (len(q) - sum(q), len(q)) if q else '—')
         L.append((a, *c))
     return tabela(['Ataque', *('Falham em ' + e for e in es)], L, range(1, len(es) + 1))
+
+
+# ------------------------------------------------------------------- perguntas do pedido fora da pesquisa (perguntas.py)
+ESTUDO = {'R-T6': 'resultado, 6 h antes', 'R-T2': 'resultado, 2 h antes', 'R-T0': 'resultado, no início', 'R-EU-PRE': 'Europa: resultado, sexta ou terça', 'R-EU-FECHO': 'Europa: resultado, fecho', 'M-T2-T0': 'movimento das 2 h ao início',
+          'M-EU': 'Europa: movimento até ao fecho'}
+
+
+def coef(x, casas=2):
+    return '%s (%s)' % (v(x[0], casas, True), v(x[1], 1, True))
+
+
+def tab_interaccoes(L):
+    f = lambda x, casas, sinal=False: '%s (acaso %s a %s)' % (v(x[0], casas, sinal), v(min(x[1]), casas, sinal), v(max(x[1]), casas, sinal))                         # noqa: E731
+    return tabela(['Estudo', 'Pares × apostas', 'Maior z, em valor absoluto', 'Persistência', 'Candidatos', 'Passam a validação', 'Confirmados no teste'],
+                  [(ESTUDO[r['experiencia']], mil(r['pares']), f((r['z_max'], r['z_max_acaso']), 1), f((r['persistencia'], r['persistencia_acaso']), 2, True), r['candidatos'], '%d (acaso %s)' % (r['passam'], v(np.mean(r['passam_acaso']), 1)),
+                    '%d (acaso %s)' % (r['confirmam'], v(np.mean(r['confirmam_acaso']), 1))) for r in L], (1, 4))
+
+
+def tab_sequencias(L):
+    out = []
+    for c in dict.fromkeys((r['texto'], r['decisao']) for r in L):
+        g = [r for r in L if (r['texto'], r['decisao']) == c]
+        q = [r for r in g if r.get('jogos', 0) >= 20]
+        b = min(q, key=lambda r: r['p']) if q else None
+        o = g[0]['por_outra'] if g[0]['na_mesma_fotografia'] is None else '%d (%d ao mesmo tempo)' % (g[0]['por_outra'], g[0]['na_mesma_fotografia'])
+        m = next(r for r in g if r['alvo'] == 'mais')
+        out.append(('%s: %s' % (g[0]['sequencia'], c[0]), c[1], g[0]['com'], o, *((b['aposta'], '%s contra %s' % (v(b['acerto'], 1, pct=True), v(b['prevista'], 1, pct=True)), '%s (%s a %s)' % tuple(v(b[k], 1, True, True) for k in ('roi', 'roi_lo', 'roi_hi')), v(b['p_corrigido'], 2)) if b else ('poucos jogos', '—', '—', '—')),
+                    '%s contra %s (t %s)' % (v(m['mov'], 2, True), v(m['mov_outra_ordem'], 2, True), v(m['mov_dif_t'], 1, True)) if m.get('mov') is not None else '—'))
+    return tabela(['Sequência', 'Decisão', 'Jogos por esta ordem', 'Mesmos movimentos por outra ordem', 'Melhor aposta', 'Acerto contra previsto', 'ROI (95 %)', 'p corrigido', 'Mais golos a seguir, em pp: esta ordem contra a outra'], out, (2, 3, 5, 6, 7, 8))
+
+
+def tab_caminhos(L):
+    return tabela(['Movimento', 'Este caminho', 'O outro', 'Jogos', 'Resultado a favor do movimento, em pp', 'Diferença, ao mesmo tamanho (t)', 'p corrigido'],
+                  [(r['mercado'], r['grupo'], r['outro'], '%s / %s' % (mil(r['n']), mil(r['n_outro'])), '%s / %s' % (v(r['efeito'], 1, True), v(r['efeito_outro'], 1, True)), coef((r['diferenca'], r['t']), 1), v(r['p_corrigido'], 2)) for r in L], (3, 4, 5, 6))
+
+
+def tab_confirmacao(L):
+    c = lambda r, k: ('%s (%s)' % (v(r[k]['mov'], 2, True), v(r[k]['t_mov'], 1, True)), '%s (%s)' % (v(r[k]['res'], 1, True), v(r[k]['z_res'], 1, True)))                 # noqa: E731
+    return tabela(['Da abertura às 2 h', 'Jogos', 'Favorito no handicap: movimento a seguir (t)', 'resultado face à odd (z)', 'Mais golos: movimento a seguir (t)', 'resultado face à odd (z)'],
+                  [(r['caso'].replace('favorito sobe', 'favorito ganha força').replace('favorito desce', 'favorito perde força'), mil(r['mais']['n_mov']), *c(r, 'ah_fav'), *c(r, 'mais')) for r in L], range(1, 6))
+
+
+def tab_assimetria(L):
+    return tabela(['Aposta', 'Depois de subir: treino (t)', 'jogos seguintes (t)', 'Depois de descer: treino (t)', 'validação (t)', 'teste (t)', 'Descer menos subir, todos (t)', 'Jogos'],
+                  [(AP[r['alvo']], coef(r['treino']['subir']), coef(r['depois']['subir']), *(coef(r[k]['descer']) for k in ('treino', 'validacao', 'teste')), coef(r['tudo']['diferenca']), mil(r['tudo']['n'])) for r in L], range(1, 8))
+
+
+def tab_instantes(L):
+    return tabela(['Jogos', 'Mercado', 'N.º', 'Abertura', '6 h', '2 h', 'Início', 'Da abertura às 6 h, em milésimas (95 %)', 'Das 6 h às 2 h', 'Das 2 h ao início'],
+                  [(r['amostra'].split(', ')[1], r['mercado'], mil(r['n']), *(v(x, 4) for x in r['perda'] + [None] * (4 - len(r['perda']))), *('%s (%s a %s)' % tuple(v(y, 1, True) for y in x) for x in r['mudanca_milesimas']), *['—'] * (3 - len(r['mudanca_milesimas']))) for r in L], range(2, 10))
+
+
+def tab_excesso(L, EU):
+    d = {(r['mercado'], r['de'], r['ate']): r for r in L}
+    J = (('AB', 'T6'), ('T6', 'T2'), ('T2', 'T0'), ('AB', 'T0'))
+    eu = {r['mercado']: r for r in EU if r['epoca'] == 'todas'}
+    par = {'1X2, favorito': '1X2, favorito', 'empate': 'empate', 'handicap': 'handicap', 'total de golos': 'Mais de 2,5'}
+    return tabela(['Mercado', 'Abertura às 6 h (t)', '6 h às 2 h (t)', '2 h ao início (t)', 'Abertura ao início (t)', 'Europa, até ao fecho (t)'],
+                  [(m, *(coef((d[(m, *j)]['coef'], d[(m, *j)]['t'])) for j in J), coef((eu[par[m]]['coef'], eu[par[m]]['t'])) if m in par else '—') for m in dict.fromkeys(r['mercado'] for r in L)], range(1, 6))
+
+
+def tab_outros_metodos(M):
+    """Árvores, perfis, anomalias e percurso: quantos testes, e o melhor deles depois de corrigido."""
+    A, Q, N, C = (M[k] for k in ('arvores', 'perfis', 'anomalias', 'percurso'))
+    N = [r for r in N if r['estudo'] == 'resultado' and not r['alvo'].endswith(('menos', 'ah_nfav'))]
+    pa = [n.p_unilateral((r['z_va'] + r['z_te']) / 2 ** .5) for r in A]
+    pn = [2 * n.p_unilateral(abs((r['z_va'] * r['n_va'] ** .5 + r['z_te'] * r['n_te'] ** .5) / (r['n_va'] + r['n_te']) ** .5)) for r in N]
+    c = lambda p: v(float(n.bh(p)[1].min()), 2)                                                              # noqa: E731
+    return tabela(['Método', 'Testes', 'No treino', 'Depois do treino', 'Menor p corrigido'],
+                  [('melhor folha de cada árvore de decisão (2 a 4 níveis)', len(A), 'z médio %s' % v(np.mean([r['z_tr'] for r in A]), 1, True), 'z médio %s' % v(np.mean([(r['z_va'] + r['z_te']) / 2 for r in A]), 1, True), c(pa)),
+                   ('perfis de percurso, 6, 10 e 16 grupos', len(Q), '—', 'correlação com o treino %s' % v(np.mean([r['corr'] for r in Q]), 2, True), c([r['p_depois'] for r in Q])),
+                   ('jogos anómalos, o resultado foge à odd?', len(N), '—', 'z entre %s e %s' % (v(min(min(r['z_va'], r['z_te']) for r in N), 1, True), v(max(max(r['z_va'], r['z_te']) for r in N), 1, True)), c(pn)),
+                   ('18 variáveis do percurso, sabido o ponto de chegada', len(C), '—', 'uma só amostra', c([r['p_percurso'] for r in C]))], (1, 4))
+
+
+def desempenho(adv):
+    """Desempenho de cada padrão que passou a validação, por competição (as 12 com mais jogos depois do treino) e por época ou semana."""
+    out = []
+    for i, r in enumerate(adv):
+        if r['classe'] == 'REJEITADO':
+            continue
+        f = 100 if r['estudo'] == 'resultado' else 1
+        tempo = 'época' if 'EU' in r['experiencia'] else 'semana'
+        for g, L in (('competição', r['adv'].get('por_liga') or {}), (tempo, r['adv'].get('por_tempo') or {})):
+            out += [dict(id='%s-%03d' % (r['id'], i), classe=CLASSE[r['classe']], por=g, nome=EPOCA(k) if g == 'época' and len(k) == 4 and k.isdigit() else k, jogos=c, efeito_pp=round(f * x, 3)) for k, (c, x) in L.items()]
+    return out
 
 
 def tab_classes(P):
@@ -569,6 +656,16 @@ def painel(E, P, X, tot, comb_ensaios):
             hip.append(dict(id=h, texto=H['texto'][h], melhor='%s (%s)' % (r['alvo'], r['onde']), n=r['n'], p=r3(r['p_tamanho'], 4), estado='não se confirma'))
         elif h == 'H10':
             hip.append(dict(id=h, texto=H['texto'][h], p=r3(min(r['p_global'] for r in H['h10']), 3), estado='não se confirma'))
+    G = X['perguntas']
+    for q in 'AB':
+        r = min((r for r in G['sequencias'] if r['sequencia'] == q and r.get('jogos', 0) >= 20), key=lambda x: x['p'])
+        hip.append(dict(id='Sequência ' + q, texto=r['texto'], melhor='%s (%s)' % (r['aposta'], r['decisao']), n=r['jogos'], acerto=r3(r['acerto']), previsto=r3(r['prevista']), p_corr=r3(r['p_corrigido']), estado='não se confirma'))
+    c = [r for r in G['sequencias'] if r['sequencia'] == 'C' and r['decisao'] == '2 h' and r['alvo'] == 'fav']
+    hip.append(dict(id='Sequência C', texto=c[0]['texto'].split(', a favor')[0], n=sum(r['com'] for r in c), estado='quase não acontece: em %s jogos os dois mexem na mesma fotografia' % mil(sum(r['na_mesma_fotografia'] for r in c))))
+    r = min(G['caminhos'], key=lambda x: x['p'])
+    hip.append(dict(id='Percurso', texto='o mesmo movimento, depressa ou devagar, cedo ou tarde, com ou sem recuos', n=r['n'] + r['n_outro'], p_corr=r3(r['p_corrigido']), estado='não se confirma'))
+    a, b = (sum(r['confirmam'] for r in G['interaccoes'] if r['estudo'] == k) for k in ('resultado', 'movimento'))
+    hip.append(dict(id='Interacções', texto='duas condições juntas dão mais do que a soma das duas (%s contrastes)' % mil(sum(r['pares'] for r in G['interaccoes'])), estado='no resultado, %s; no movimento da odd, %d confirmadas, sem lucro' % ('nenhuma' if not a else a, b)))
     bt = []
     for rel_, tx in (('T6', '6 h antes'), ('T2', '2 h antes'), ('T0', 'no início')):
         r = B['procedimento ' + rel_]
@@ -585,7 +682,7 @@ def main(base, saida, ensaios=()):
     E = exps(saida)
     ordem = {k: i for i, k in enumerate([*co.EXP, 'C-EU-PRE', 'C-EU-FECHO'])}
     E.sort(key=lambda r: ordem[r['nome']])
-    X = {k: ler(saida / ('%s.json' % k)) for k in ('backtest', 'hipoteses', 'relacoes', 'modelos', 'controlos', 'alerta_u1', 'o_que_conta', 'adversario', 'precos', 'empate', 'casas')}
+    X = {k: ler(saida / ('%s.json' % k)) for k in ('backtest', 'hipoteses', 'relacoes', 'modelos', 'controlos', 'alerta_u1', 'o_que_conta', 'adversario', 'precos', 'empate', 'casas', 'perguntas')}
     adv = X['adversario']
     P = ordenar([padrao(r, i) for i, r in enumerate(adv)] + [linha_empate(saida, X['precos']['empate']), linha_casas(X['casas'])])
     log, comb = [], 0
@@ -600,11 +697,23 @@ def main(base, saida, ensaios=()):
                     **{'jogos_' + k: f[k]['jogos'] for k in ('treino', 'validacao', 'teste')}, avaliadas_total=Z['regras_testadas'], candidatos=1, passam_validacao=int(Z['classe'] != 'REJEITADO'), confirmam_teste=int(Z['classe'] not in ('REJEITADO', 'EXPLORATÓRIO'))))
     escreve('EXPERIMENT_LOG.csv', log)
     escreve('DISCOVERED_PATTERNS.csv', [r for r in P if r['classe'] != 'REJECTED'], ['posicao', 'classe', 'pontuacao', *(k for k in P[0] if k not in ('posicao', 'classe', 'pontuacao'))] if P else None)
+    escreve('PATTERNS_BY_GROUP.csv', desempenho(adv))
     escreve('REJECTED_PATTERNS.csv', rejeitados(saida, P))
     hip = hipoteses_csv(saida, X['hipoteses'])
     for r in X['casas']['europa']['limiares']:
         hip.append(dict(tipo='nomeada', id='CASAS', experiencia='Europa, ' + PER[r['periodo']], hipotese='a melhor odd paga acima do preço justo da Pinnacle', definicao='mais de %s; valor medido no fecho da Pinnacle' % v(r['limiar'], 0, pct=True), aposta='1X2, Mais/Menos de 2,5 e handicap', n=r['n'], z=r['pinnacle']['z'],
                         p=r['pinnacle']['p'], p_corrigido=min(1, 4 * r['pinnacle']['p']), roi=r['roi']['media'], estado='passou a validação' if r['periodo'] == 'validacao' else 'medida'))
+    G = X['perguntas']
+    for r in G['sequencias']:
+        hip.append(dict(tipo='nomeada', id='SEQ-' + r['sequencia'], experiencia='Goal-ROI, ' + r['decisao'], hipotese=r['texto'], definicao='passos de 1,5 pp, 0,8 pp ou 0,08 golos, em fotografias diferentes', aposta=r['aposta'], n=r.get('jogos'), z=r.get('z'), p=r.get('p'), p_corrigido=r.get('p_corrigido'),
+                        acerto=r.get('acerto'), previsto=r.get('prevista'), roi=r.get('roi'), estado='poucos jogos' if r.get('p_corrigido') is None else 'rejeitada' if r['p_corrigido'] > .05 else 'por confirmar'))
+    for r in G['caminhos']:
+        hip.append(dict(tipo='nomeada', id='CAMINHO', experiencia='Goal-ROI, início', hipotese='%s: %s contra %s' % (r['mercado'], r['grupo'], r['outro']), definicao='resultado a favor do movimento, ao mesmo tamanho de movimento', n=r['n'] + r['n_outro'], z=r['t'], p=r['p'], p_corrigido=r['p_corrigido'],
+                        estado='rejeitada' if r['p_corrigido'] > .05 else 'por confirmar'))
+    for r in G['interaccoes']:
+        hip.append(dict(tipo='agregado', id='INTERACCOES', experiencia=r['experiencia'], hipotese='interacção entre duas condições, todos os pares', definicao='z máximo no acaso: %s' % v(float(np.mean(r['z_max_acaso'])), 2), z=r['z_max'], testes=r['pares'], estado='avaliadas'))
+        for x in r['melhores']:
+            hip.append(dict(tipo='interacção que passou a validação', id='INTERACCOES', experiencia=r['experiencia'], hipotese=x['a'] + ' COM ' + x['b'], definicao='contraste 2x2', aposta=x['aposta'], z=x['z_treino'], p_corrigido=x['p_bh'], estado='confirmada no teste' if x['p_holm'] <= .05 else 'não confirmada no teste'))
     escreve('HYPOTHESIS_REGISTRY.csv', hip)
     L, tot, D = cobertura(base)
     L.write_csv(AQUI / 'COVERAGE.csv')
@@ -641,6 +750,8 @@ def main(base, saida, ensaios=()):
              lideranca=tabela(['Quem mexe', 'Quem segue', 'Treino (t)', 'Validação (t)', 'Teste (t)'], [(r['de'], r['para'], *('%s (%s)' % (v(r[k]['coef'], 2, True), v(r[k]['t'], 1, True)) for k in ('treino', 'validacao', 'teste'))) for r in R['lideranca']], (2, 3, 4)),
              relogio=tabela(['Minutos antes', 'Margem do 1X2', 'Margem do handicap', 'Margem dos totais', 'Valor de Mais golos', 'O mesmo, favorito forte', 'Valor de Menos golos'],
                             [(r['minutos'], *(v(r[k], 2, k.startswith('liq')) + ' %' for k in ('mrg_ml', 'mrg_ah', 'mrg_tot', 'liq_mais', 'liq_mais_forte', 'liq_menos'))) for r in R['relogio']['curva']], range(7)))
+    T.update(interaccoes=tab_interaccoes(G['interaccoes']), sequencias_pedido=tab_sequencias(G['sequencias']), caminhos=tab_caminhos(G['caminhos']), confirmacao=tab_confirmacao(R['confirmacao']), assimetria=tab_assimetria(G['assimetria']),
+             instantes=tab_instantes(R['perda_por_instante']), excesso=tab_excesso(R['excesso'], R['excesso_europa']), outros_metodos=tab_outros_metodos(M))
     poe_tabelas(T)
     D_ = painel(E, P, X, tot, comb)
     p = AQUI.parents[1] / 'docs' / 'blackbox-dados.json'

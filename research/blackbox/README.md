@@ -11,6 +11,7 @@ Procura sistemática de padrões nos movimentos das odds de futebol e tentativa 
 | [FEATURE_DICTIONARY.md](FEATURE_DICTIONARY.md) | cada variável, a definição e a hora a que se conhece |
 | [RESEARCH_ARCHITECTURE.md](RESEARCH_ARCHITECTURE.md) | mapa do repositório e como está montado o laboratório |
 | `DISCOVERED_PATTERNS.csv`, `REJECTED_PATTERNS.csv` | os padrões que passaram a validação, por ordem; os que falharam, com o motivo |
+| `PATTERNS_BY_GROUP.csv` | cada padrão por competição e por época ou semana |
 | `HYPOTHESIS_REGISTRY.csv`, `EXPERIMENT_LOG.csv` | hipóteses e experiências, ensaios incluídos |
 | `COVERAGE.csv`, `EXCLUDED.csv` | cobertura por competição; registos retirados |
 
@@ -33,7 +34,7 @@ python3 $BB/correr.py --base $P/base --saida $P/final M-T6-T0 S-T0 S-T2 M-T2-T0 
 python3 $BB/correr.py --base $P/base --saida $P/final M-EU R-EU-PRE R-EU-FECHO & wait
 
 python3 $BB/casas.py --fonte $P/europa/fvd/data/fd --base $P/base --saida $P/final
-for m in precos empate hipoteses modelos relacoes adversario backtest controlos relatorios; do
+for m in precos empate hipoteses modelos relacoes perguntas adversario backtest controlos relatorios; do
   python3 $BB/$m.py --base $P/base --saida $P/final
 done
 python3 -m unittest discover -s $BB/testes

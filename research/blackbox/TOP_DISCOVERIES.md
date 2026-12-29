@@ -32,7 +32,11 @@ O que torna isto interessante é a rapidez com que se prova. O valor no fecho va
 
 ### 2 e 3. Movimentos que existem
 
-São reais e repetem-se. Nenhum chega para pagar a margem da Pinnacle, que nestas ligas anda entre 5 e 8 %. Os dez primeiros da lista:
+São reais e repetem-se. Nenhum chega para pagar a margem da Pinnacle, que nestas ligas anda entre 5 e 8 %.
+
+A regularidade mais simples de todas: quando o favorito perde força entre as 6 h e as 2 h, cerca de um quarto dessa queda no 1X2 desfaz-se até ao início. Acontece no treino, na validação e no teste. Quando ganha força, não se vê o mesmo.
+
+Os dez primeiros da lista:
 
 <!-- tabela:padroes -->
 | N.º | Classe | Quando | A odd que encurta | Jogos depois do treino | Movimento a favor | Valor à odd da hora | Acerto | Previsto pela odd |
@@ -69,7 +73,8 @@ Para quem já vai apostar por outro motivo:
 | Escolher as condições com mais acerto | os 20 melhores às 2 h, a odds de 1,70 ou mais: 73 % no treino, 58 % depois, quando a odd previa 57 % |
 | Repetir a pesquisa e apostar nos melhores padrões | ROI entre −5 e −9 %, parecido com apostar em tudo |
 | As dez hipóteses do pedido | nenhuma passa a correcção. H4 não se pode testar: não há odds de ambas marcam |
-| A ordem dos movimentos | não acrescenta nada ao ponto de chegada |
+| A ordem, a velocidade e os recuos do movimento | não acrescentam nada ao ponto de chegada. As três sequências do pedido não batem a odd |
+| Duas condições que só juntas dizem alguma coisa | 1 200 995 contrastes. No resultado, nenhuma se confirma. No movimento da odd europeia, quatro, abaixo da margem |
 | Regressão, boosting, árvores, perfis de percurso, anomalias | nenhum prevê o resultado melhor do que a odd |
 
 ## O que fazer com isto
