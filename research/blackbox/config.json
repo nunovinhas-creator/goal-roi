@@ -1,0 +1,76 @@
+{
+ "versao": 3,
+ "fixado_em": "2026-12-29",
+ "nota": "Limiares, quotas e divisões. As divisões foram fixadas antes de qualquer pesquisa. Os quantis e as quotas por ordem foram afinados num ensaio que já tinha aberto a validação e o teste (EXPERIMENT_LOG.csv, linhas «ensaio»). Versão 2: os limiares são os mesmos; a base foi corrigida (306 jogos repetidos com nomes diferentes nas duas recolhas e resultados de taça sem os empates que foram a prolongamento) e tudo voltou a correr. Versão 3: mais variáveis (movimento total, volatilidade relativa, aceleração, nível na abertura, país e liga), sem mexer em limiares, quotas nem divisões. Mudar aqui é uma experiência nova, com outro identificador.",
+ "divisao": {
+  "duas_recolhas": {
+   "treino_ate": "2026-12-12",
+   "validacao_ate": "2026-12-18",
+   "teste_ate": "2026-12-28"
+  },
+  "recolha_propria": {
+   "treino_ate": "2026-12-14",
+   "validacao_ate": "2026-12-19",
+   "teste_ate": "2026-12-28"
+  },
+  "europa": {
+   "treino": [
+    "1920",
+    "2021",
+    "2122",
+    "2223"
+   ],
+   "validacao": [
+    "2324",
+    "2425"
+   ],
+   "teste": [
+    "2526",
+    "2627"
+   ]
+  }
+ },
+ "condicoes": {
+  "suporte_min": 0.04,
+  "suporte_max": 0.6,
+  "quantis_movimento": [
+   0.5,
+   0.7,
+   0.85,
+   0.95
+  ],
+  "quantil_parado": 0.25
+ },
+ "motor": {
+  "n_min": {
+   "1": 80,
+   "2": 80,
+   "3": 80,
+   "4": 80
+  },
+  "n_min_europa": 2,
+  "ordem_max": 4,
+  "z_guardar": 2.5,
+  "repeticoes_acaso": 20,
+  "repeticoes_acaso_ordem4": 5,
+  "repeticoes_percurso_completo": 5
+ },
+ "seleccao": {
+  "quotas_por_ordem": {
+   "1": 60,
+   "2": 80,
+   "3": 80,
+   "4": 80
+  },
+  "semelhanca_max": 0.6,
+  "n_validacao_min": 25,
+  "n_teste_min": 25,
+  "fdr_validacao": 0.1,
+  "alfa_teste": 0.05
+ },
+ "apostas": {
+  "odd_min": 1.1,
+  "odd_max": 15.0
+ },
+ "semente": 20261228
+}

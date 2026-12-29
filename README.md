@@ -12,6 +12,7 @@ odds dá vantagem. Não aposta dinheiro.
 - Porque é assim: [`docs/adr/`](docs/adr/README.md)
 - Segredos e variáveis: [`docs/environment.md`](docs/environment.md)
 - Quando algo pára: [`docs/runbooks.md`](docs/runbooks.md)
+- Laboratório de investigação, fora da produção: [`research/blackbox/`](research/blackbox/README.md)
 
 ## Alerta do Telegram
 
