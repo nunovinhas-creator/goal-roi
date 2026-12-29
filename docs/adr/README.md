@@ -13,5 +13,7 @@ Uma decisão nova que mude uma destas leva um ADR novo que a substitui (o antigo
 | [0010](0010-cross-market-lab.md) | Cross-Market Lab separado das recolhas e com regras congeladas | em vigor (23/12/2026) |
 | [0011](0011-limpeza-2026-12-28.md) | Limpeza: fica o que está em teste e o que o suporta | em vigor (28/12/2026) |
 | [0012](0012-blackbox.md) | Black Box: laboratório de investigação fora da produção | em vigor (29/12/2026) |
+| [0013](0013-previsoes-do-dia.md) | Previsões do dia: a Pinnacle prevê, o perfil explica, uma mensagem por manhã | proposto (29/12/2026) |
+| [0014](0014-odd-mais-alta.md) | Melhorar a previsão: a IA não bate a Pinnacle, a odd mais alta entre casas ajuda | proposto (29/12/2026) |
 
 Os números em falta (0003, 0006, 0007 e 0008) descreviam código retirado a 28/12/2026; estão no ramo de arquivo.

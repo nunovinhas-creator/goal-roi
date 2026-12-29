@@ -40,6 +40,8 @@ import motor_foco as foco  # noqa: E402
 import padrao_foco as padrao  # noqa: E402
 import motor_ideias as ideias  # noqa: E402
 import motor_sinais as motor  # noqa: E402
+import previsoes  # noqa: E402
+import melhores_odds  # noqa: E402
 
 BASE = 'https://pinnapi.com'
 STATE_VERSION = 1
@@ -426,6 +428,8 @@ def public(state, now):
         'motor_ideias': ideias.public(state, now),
         'motor_foco': foco.public(state, now),
         'padrao_foco': padrao.public(state, now, lines_of),
+        'previsoes': previsoes.public(state, now),
+        'melhores_odds': melhores_odds.public(state, now),
         'markets': {'closed_with_cards': sum(1 for g in ok.values() if g.get('mk')),
                     'keys_per_game': round(sum(len(g.get('mk') or {}) for g in ok.values()) / max(1, len(ok)), 1),
                     'ah_sign_check': mkt.check_ah_sign([g['mk'] for g in ok.values() if g.get('mk')])},
@@ -511,6 +515,8 @@ def settle_mark(state, mark, result):
     ultima_hora.settle_mark(state, mark, result)
     ideias.settle_mark(state, mark, result)
     padrao.settle_mark(state, mark, result)
+    previsoes.settle_mark(state, mark, result)
+    melhores_odds.settle_mark(state, mark, result)
 
 
 def expire_stale(state, run_id):
@@ -542,12 +548,15 @@ def send_outbox(state, run_id, send, log=print):
 
 
 def alert_plan(send, enabled):
-    """[(nome, módulo, envio)] pela ordem em que correm. Desde 28/12/2026 (pedido do Nuno) só o «padrão em foco» envia para
-    o Telegram. Os outros ficam registados e medidos para a página, sem mensagem; as quedas múltiplas vêm primeiro porque
-    a última hora lê os registos delas."""
+    """[(nome, módulo, envio)] pela ordem em que correm. Desde 28/12/2026 (pedido do Nuno) só o «padrão em foco» avisa jogo a
+    jogo; a 29/12 ele pediu também as previsões do dia, uma mensagem por manhã, e a odd mais
+    alta entre casas, que corre antes delas porque a mensagem da manhã também a mostra. Os outros ficam registados e medidos para a
+    página, sem mensagem; as quedas múltiplas vêm primeiro porque a última hora lê os registos delas."""
     return [('quedas múltiplas', quedas, quedas.silent), ('overs altos', overs_altos, quedas.silent),
             ('última hora', ultima_hora, quedas.silent), ('escolhas do motor', ideias, quedas.silent),
-            ('padrão em foco', padrao, send if enabled else quedas.silent)]
+            ('padrão em foco', padrao, send if enabled else quedas.silent),
+            ('odds acima da mínima', melhores_odds, send if enabled else quedas.silent),
+            ('previsões do dia', previsoes, send if enabled else quedas.silent)]
 
 
 def main():
