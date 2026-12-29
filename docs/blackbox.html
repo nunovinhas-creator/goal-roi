@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="Black Box: procura sistemática de padrões nos movimentos das odds e o que resistiu às tentativas de os destruir.">
+<title>Black Box</title>
+<link rel="stylesheet" href="dashboard.css">
+<style>
+  :root { --s1: #3987e5; --s2: #d95926; --zero: #7f8fae; --faixa: #4a5a7c; }
+  body { max-width: 900px; margin: 0 auto; padding: clamp(14px, 3vw, 32px); }
+  .back { display: inline-block; margin-bottom: 14px; font-size: .9rem; }
+  .head { background: var(--hero); color: #fff; border: 1px solid var(--line); border-radius: 22px; padding: clamp(18px, 3vw, 32px); }
+  .head h1 { font-size: clamp(1.8rem, 4.6vw, 2.6rem); letter-spacing: -.045em; }
+  .head h1 span { color: #a6baff; }
+  .head p { color: #dfe7ff; margin-top: 8px; max-width: 60ch; }
+  .head .status { margin-top: 12px; font-size: .82rem; color: #c9d5f5; }
+  nav.tabsbar { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; overflow-x: auto; margin: 16px -4px 0; padding: 8px 4px; background: rgba(16,23,41,.94); }
+  nav.tabsbar a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--ink); font-size: .9rem; text-decoration: none; }
+  nav.tabsbar a.on { background: var(--mark); border-color: var(--mark); color: #101729; font-weight: 650; }
+  section { margin-top: 26px; scroll-margin-top: 70px; }
+  p.sub { color: var(--mut); font-size: .88rem; margin: 4px 0 12px; max-width: 72ch; }
+  .painel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 12px; }
+  .painel h3 { margin-bottom: 2px; }
+  .painel p + p { margin-top: 8px; }
+  .veredito { border-left: 5px solid var(--mark); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; margin-top: 12px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .kpi small { display: block; color: var(--mut); font-size: .76rem; }
+  .kpi strong { display: block; font-size: 1.45rem; letter-spacing: -.03em; margin-top: 2px; font-variant-numeric: proportional-nums; }
+  .kpi em { display: block; font-style: normal; color: var(--mut); font-size: .74rem; margin-top: 2px; line-height: 1.35; }
+  .fila { margin-top: 12px; }
+  .fila .rot { display: flex; justify-content: space-between; gap: 10px; font-size: .86rem; line-height: 1.3; }
+  .fila .rot span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .fila .rot small { color: var(--mut); font-size: .78rem; }
+  .via { position: relative; height: 24px; outline-offset: 2px; border-radius: 4px; }
+  .via i { position: absolute; top: 11px; height: 2px; background: var(--s1); }
+  .via i.faixa { top: 8px; height: 8px; border-radius: 4px; background: var(--faixa); }
+  .via b { position: absolute; top: 7px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--s1); box-shadow: 0 0 0 2px var(--card); }
+  .via u { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--zero); }
+  .via .bar { position: absolute; top: 5px; height: 14px; background: var(--s1); border-radius: 0 4px 4px 0; }
+  .via .bar.neg { border-radius: 4px 0 0 4px; }
+  .via .bar.gris { background: var(--faixa); }
+  .via .ref { position: absolute; top: -2px; bottom: -2px; width: 0; border-left: 1.5px dashed var(--mut); }
+  .eixo { position: relative; height: 20px; font-size: .72rem; color: var(--mut); margin-top: 4px; }
+  .eixo span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .grupo { margin-top: 16px; color: var(--mut); font-size: .78rem; font-weight: 650; }
+  .leg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .8rem; margin-top: 10px; color: var(--mut); }
+  .leg span { display: inline-flex; align-items: center; gap: 6px; }
+  .leg i { flex: none; width: 14px; height: 3px; border-radius: 2px; background: var(--s1); }
+  .leg i.p { width: 10px; height: 10px; border-radius: 50%; }
+  .leg i.f { height: 8px; border-radius: 4px; background: var(--faixa); }
+  .leg i.t { height: 0; border-top: 1.5px dashed var(--mut); background: none; border-radius: 0; }
+  .graf { position: relative; margin-top: 10px; touch-action: pan-y; }
+  .graf svg { display: block; width: 100%; overflow: visible; }
+  .graf text { fill: var(--mut); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .graf .gr { stroke: var(--line); stroke-width: 1; }
+  .graf .mira { stroke: var(--mut); stroke-width: 1; }
+  .graf path { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .dica { position: absolute; z-index: 3; pointer-events: none; min-width: 140px; max-width: 230px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--rail); color: var(--ink); font-size: .78rem; line-height: 1.5; }
+  .dica i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+  .dica b { font-variant-numeric: tabular-nums; }
+  details.nums { margin-top: 12px; padding: 0; font-size: .84rem; }
+  details.nums summary { color: var(--mark); min-height: 40px; display: flex; align-items: center; }
+  .pads { display: grid; gap: 10px; margin-top: 10px; }
+  .pad { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .pad .topo { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .pad b.ap { overflow-wrap: anywhere; }
+  .pad p { font-size: .86rem; color: var(--mut); margin-top: 4px; }
+  .pad .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; font-size: .8rem; }
+  .pad .nums span { color: var(--mut); }
+  .pad .nums b { display: block; color: var(--ink); font-size: .95rem; font-variant-numeric: tabular-nums; }
+  .classe { display: inline-block; border-radius: 99px; padding: 2px 10px; font-size: .74rem; font-weight: 700; letter-spacing: 0; white-space: nowrap; background: var(--good-bg); color: var(--good); }
+  .classe.pro, .classe.exp { background: none; border: 1px solid var(--line); color: var(--mut); }
+  h2 .classe { vertical-align: middle; margin-left: 4px; }
+  .mais { width: 100%; margin-top: 10px; min-height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--ink); font-size: .88rem; }
+  table { font-size: .86rem; }
+  th, td { text-align: left; white-space: normal; vertical-align: top; }
+  .scroll { overflow-x: auto; }
+  ul.lim { margin: 8px 0 0; padding-left: 18px; font-size: .9rem; }
+  ul.lim li + li { margin-top: 6px; }
+  .fontes { margin-top: 18px; color: var(--mut); font-size: .82rem; }
+</style>
+<link rel="stylesheet" href="mobile.css">
+<script defer src="mobile.js"></script>
+</head>
+<body>
+<a class="back" href="index.html">← Início</a>
+<header class="head">
+  <h1>Black <span>Box</span></h1>
+  <p>Procura automática de padrões nos movimentos das odds, seguida de uma tentativa a sério de os destruir.</p>
+  <div class="status" id="status">A carregar…</div>
+</header>
+<nav class="tabsbar" id="tabs" aria-label="Secções">
+  <a href="#resumo" class="on">Resumo</a><a href="#casas">Comparar casas</a><a href="#alerta">Alerta</a><a href="#acerto">Acerto</a><a href="#movimento">Últimas 2 horas</a><a href="#pista">Empate</a><a href="#padroes">Padrões</a><a href="#hipoteses">Hipóteses</a><a href="#limites">Limites</a>
+</nav>
+
+<section id="resumo">
+  <div class="painel veredito" id="veredito"></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="painel">
+    <h3>O que era bom continuou bom?</h3>
+    <p class="sub">Compara cada condição e cada par no treino e nos jogos seguintes. Perto de 1, o que resultou volta a resultar. Dentro da faixa, é igual ao que se vê em jogos sorteados, onde não há nada para encontrar.</p>
+    <div id="g-persist"></div>
+    <div class="leg"><span><i class="p"></i>dados reais</span><span><i class="f"></i>o que dá o acaso</span></div>
+    <details class="nums"><summary>Ver números</summary><div class="scroll"><table id="t-exp"><thead><tr><th>Estudo</th><th>Combinações</th><th>Persistência</th><th>Acaso</th><th>Levadas à validação</th><th>Passam</th><th>Confirmadas no teste</th></tr></thead><tbody></tbody></table></div></details>
+  </div>
+</section>
+
+<section id="casas">
+  <h2>Comparar casas <span class="classe pro">Prometedor</span></h2>
+  <p class="sub" id="casas-sub"></p>
+  <div class="painel">
+    <h3>Quanto valia a odd apanhada, no fecho</h3>
+    <p class="sub">Acima de zero, a aposta foi feita a um preço melhor do que o justo. O segundo juiz é mais exigente: apanha os erros que a Pinnacle tenha mantido até ao fecho.</p>
+    <div id="g-casas"></div>
+    <div class="leg"><span><i class="p"></i>fecho da Pinnacle</span><span><i class="p" style="background:var(--s2)"></i>fecho da média das casas</span><span><i></i>intervalo a 95 %</span></div>
+    <details class="nums"><summary>Ver números</summary><div class="scroll"><table id="t-casas"><thead><tr><th>Época</th><th>Apostas</th><th>Fecho da Pinnacle</th><th>Fecho da média</th><th>ROI</th><th>Lucro (u)</th></tr></thead><tbody></tbody></table></div></details>
+  </div>
+  <div class="painel">
+    <h3>E numa só casa?</h3>
+    <p class="sub">A mesma regra em cada casa, medida pelo fecho da Pinnacle. Cada uma só tem dados em parte das épocas.</p>
+    <div id="g-livros"></div>
+    <div class="leg"><span><i class="p"></i>valor no fecho</span><span><i></i>intervalo a 95 %</span></div>
+    <details class="nums"><summary>Ver números</summary><div class="scroll"><table id="t-livros"><thead><tr><th>Casa</th><th>Apostas</th><th>Fecho da Pinnacle</th><th>Fecho da média</th><th>ROI</th></tr></thead><tbody></tbody></table></div></details>
+  </div>
+  <div class="painel">
+    <h3>Porque ainda não é dinheiro</h3>
+    <ul class="lim" id="casas-lim"></ul>
+  </div>
+</section>
+
+<section id="alerta">
+  <h2>O alerta do Telegram: Menos de 2,5 cai 12 % → Mais de 2,5</h2>
+  <p class="sub" id="alerta-sub"></p>
+  <div class="painel">
+    <h3>ROI do alerta</h3>
+    <div id="g-alerta"></div>
+    <div class="leg"><span><i class="p"></i>ROI</span><span><i></i>intervalo a 95 %</span></div>
+    <details class="nums"><summary>Ver números</summary><div class="scroll"><table id="t-alerta"><thead><tr><th>Onde</th><th>Jogos</th><th>Acerto</th><th>A odd previa</th><th>ROI</th><th>Intervalo</th></tr></thead><tbody></tbody></table></div></details>
+  </div>
+</section>
+
+<section id="acerto">
+  <h2>Os padrões com mais acerto</h2>
+  <p class="sub" id="acerto-sub"></p>
+  <div class="painel">
+    <h3 id="acerto-tit"></h3>
+    <div id="g-acerto"></div>
+    <details class="nums"><summary>Ver os 20 padrões</summary><div class="scroll"><table id="t-acerto"><thead><tr><th>Aposta</th><th>Quando</th><th>Odd média</th><th>Acerto no treino</th><th>Acerto depois</th><th>A odd previa</th></tr></thead><tbody></tbody></table></div></details>
+    <details class="nums"><summary>Ver às 6 h, às 2 h e no início</summary><div class="scroll"><table id="t-acerto2"><thead><tr><th>Decisão</th><th>Odd média mínima</th><th>Acerto no treino</th><th>Acerto depois</th><th>A odd previa</th><th>ROI no treino</th><th>ROI depois</th></tr></thead><tbody></tbody></table></div></details>
+  </div>
+  <div class="painel">
+    <h3>Seguir o método às cegas</h3>
+    <p class="sub">De poucos em poucos dias, a pesquisa repete-se só com jogos já acabados e aposta os melhores padrões nos dias seguintes.</p>
+    <div class="scroll"><table id="t-metodo"><thead><tr><th>Decisão</th><th>Apostas</th><th>Acerto</th><th>A odd previa</th><th>ROI</th><th>Intervalo</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section id="movimento">
+  <h2>O que as odds fazem nas últimas 2 horas</h2>
+  <p class="sub" id="mov-sub"></p>
+  <div class="painel">
+    <h3>Mais golos: quanto sobe a probabilidade, das 2 h ao início</h3>
+    <div id="g-grupos"></div>
+    <div class="leg"><span><i class="t"></i><span id="ref-txt"></span></span></div>
+    <details class="nums"><summary>Ver números</summary><div class="scroll"><table id="t-grupos"><thead><tr><th>Tipo de jogo</th><th>Jogos</th><th>Mais golos</th><th>t</th><th>Favorito no handicap</th><th>t</th></tr></thead><tbody></tbody></table></div></details>
+  </div>
+  <div class="painel">
+    <h3>A que horas apostar em Mais golos</h3>
+    <p class="sub">Valor da odd de cada momento contra o preço justo do início. Mais perto de zero é melhor; negativo quer dizer que se paga margem.</p>
+    <div class="graf" id="g-relogio"></div>
+    <div class="leg"><span><i></i>favorito com mais de 1 golo de vantagem</span><span><i style="background:var(--s2)"></i>todos os jogos</span></div>
+    <details class="nums"><summary>Ver números</summary><div class="scroll"><table id="t-relogio"><thead><tr><th>Antes do início</th><th>Favorito forte</th><th>Todos</th><th>Margem dos totais</th></tr></thead><tbody></tbody></table></div></details>
+  </div>
+  <div class="painel">
+    <h3>E na 1xBet?</h3>
+    <p class="sub" id="xbet-sub"></p>
+    <details class="nums"><summary>Ver por aposta</summary><div class="scroll"><table id="t-xbet"><thead><tr><th>Aposta às 2 h</th><th>Grupo</th><th>Jogos</th><th>Valor na 1xBet</th><th>Valor na Pinnacle</th></tr></thead><tbody></tbody></table></div></details>
+  </div>
+</section>
+
+<section id="pista">
+  <h2>O empate em jogos de poucos golos <span class="classe exp">Exploratório</span></h2>
+  <p class="sub" id="pista-sub"></p>
+  <div class="painel">
+    <h3>Empates vistos e empates que a odd previa</h3>
+    <div id="g-pista"></div>
+    <div class="leg"><span><i class="p" style="background:var(--faixa)"></i>previsto pela odd</span><span><i class="p"></i>aconteceu</span></div>
+    <details class="nums"><summary>Ver números</summary><div class="scroll"><table id="t-pista"><thead><tr><th>Onde</th><th>Jogos</th><th>Empates</th><th>A odd previa</th></tr></thead><tbody></tbody></table></div></details>
+  </div>
+  <div class="painel">
+    <h3>Dava lucro?</h3>
+    <p class="sub">ROI de apostar em todos, com o intervalo a 95 %. «Melhor odd» é a mais alta entre dezenas de casas: na prática, poucas vezes se apanha.</p>
+    <div id="g-pista-roi"></div>
+    <div class="leg"><span><i class="p"></i>ROI</span><span><i></i>intervalo a 95 %</span></div>
+  </div>
+  <div class="painel">
+    <h3>Porque é uma pista fraca</h3>
+    <ul class="lim" id="pista-lim"></ul>
+  </div>
+</section>
+
+<section id="padroes">
+  <h2>Padrões do movimento que resistiram</h2>
+  <p class="sub" id="pad-sub"></p>
+  <div class="pads" id="pads"></div>
+  <button class="mais" id="mais" type="button" hidden>Mostrar mais</button>
+</section>
+
+<section id="hipoteses">
+  <h2>As dez hipóteses do pedido</h2>
+  <p class="sub">Cada uma foi testada contra todas as apostas. O p corrigido conta com todos os testes feitos; abaixo de 0,05 seria sinal.</p>
+  <div class="scroll"><table id="t-hip"><thead><tr><th>Hipótese</th><th>O que diz</th><th>Melhor aposta</th><th>Jogos</th><th>Acerto</th><th>A odd previa</th><th>p corrigido</th><th>Conclusão</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="limites">
+  <h2>Limites</h2>
+  <div class="painel"><ul class="lim" id="lim"></ul></div>
+  <div class="painel">
+    <h3>Relatórios completos</h3>
+    <p class="sub">Tudo o que foi testado, incluindo o que falhou.</p>
+    <p id="docs"></p>
+  </div>
+  <div class="fontes" data-fontes="pinnapi oddspapi" data-campos="abertura resultados"></div>
+  <p class="fontes">Europa: football-data.co.uk, 18 ligas, oito épocas (2019/20 a 2026/27): odds de sexta ou terça e de fecho da Pinnacle (até Janeiro de 2026), de outras casas, a média e a melhor do mercado.</p>
+</section>
+
+<script src="fontes.js"></script>
+<script src="blackbox.js"></script>
+</body>
+</html>

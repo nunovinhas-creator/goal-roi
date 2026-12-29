@@ -27,6 +27,9 @@ O site (`docs/`) é estático, publicado pelo GitHub Pages a partir do `main`, e
 | `estado_partes.py`, `publish_data_branch.sh` | Ler e publicar os ramos de dados sem perder jogos |
 | `fontes.py`, `backtest_hist.py` | Atribuição das fontes; extracto para o Backtest |
 
+Fora da produção: `research/blackbox/` é um laboratório de investigação com dependências próprias. Nenhum workflow o corre e nada o importa
+([ADR 0012](adr/0012-blackbox.md)). Só a página `docs/blackbox.html` vem de lá.
+
 ### O que está em teste
 
 Tudo são apostas simuladas de 1 unidade à odd da Pinnacle. Só o padrão em foco envia mensagens.
