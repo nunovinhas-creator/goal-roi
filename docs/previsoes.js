@@ -76,35 +76,41 @@
   const data = (iso, o) => new Date(iso).toLocaleString('pt-PT', Object.assign({timeZone: 'Europe/Lisbon'}, o)), hora = iso => data(iso, {hour: '2-digit', minute: '2-digit'});
   const LIGAS = {E0: 'Inglaterra, Premier League', E1: 'Inglaterra, Championship', E2: 'Inglaterra, League One', E3: 'Inglaterra, League Two', SC0: 'Escócia, Premiership', P1: 'Portugal, Primeira Liga', SP1: 'Espanha, La Liga', SP2: 'Espanha, Segunda',
     I1: 'Itália, Serie A', I2: 'Itália, Serie B', D1: 'Alemanha, Bundesliga', D2: 'Alemanha, 2. Bundesliga', F1: 'França, Ligue 1', F2: 'França, Ligue 2', N1: 'Países Baixos, Eredivisie', B1: 'Bélgica, Pro League', T1: 'Turquia, Süper Lig', G1: 'Grécia, Super League'};
-  const S = {ordem: 'hora', liga: 'P1', casa: null, fora: null, grupo: 't', tudo: false};
+  const S = {vista: 'jogo', liga: 'P1', casa: null, fora: null, grupo: 't', tudo: false};
   let D = null, J = null, M = null, R = [], pedido = null, aberta = false, passo = 0;
 
   const kpi = (t, v, sub) => '<div class="kpi"><small>' + t + '</small><strong>' + v + '</strong><small>' + sub + '</small></div>';
   const agora = (g, n) => g.agora && g.agora[n] != null ? g.agora[n] : g.p[n];
+  // se a odd entretanto desceu abaixo da mínima, a sugestão deixa de se mostrar até o jogo começar (o registo conta-a na mesma)
+  const visiveis = g => g.picks.filter(n => g.deu || Date.parse(g.kickoff) <= Date.now() || agora(g, n) <= 1 / D.odd_min);
+  const deu = x => x === true ? '<b class="pos">sim</b>' : x === false ? '<b class="neg">não</b>' : '<span class="muted">devolvida</span>';
+  const lado = g => g.ft ? '<b>' + g.ft[0] + '-' + g.ft[1] + '</b>' : Date.parse(g.kickoff) <= Date.now() ? 'já começou' : hora(g.kickoff);
+  // uma sugestão: nome, Pinnacle, perfil, odd mínima ou o que aconteceu
+  function sugestao(g, n, nome) {
+    const p = g.deu ? g.p[n] : agora(g, n);
+    return '<tr><td>' + nome + '</td><td><b>' + pc(p) + '</b></td><td>' + (g.h[n] != null ? pc(g.h[n]) : '—') + '</td><td>' + (g.deu ? deu(g.deu[n]) : num(1 / p, 2)) + '</td></tr>';
+  }
+  const tabela = (cabeca, corpo, fim) => '<table class="pv-t"><thead><tr><th>' + cabeca + '</th><th>Pinnacle</th><th>Perfil</th><th>' + fim + '</th></tr></thead><tbody>' + corpo + '</tbody></table>';
   function linhaJogo(g) {
-    const fim = g.deu, comecou = Date.parse(g.kickoff) <= Date.now();
-    return '<article class="pv"><div class="mi-top"><b>' + esc(g.home) + ' – ' + esc(g.away) + '</b><span>' + (g.ft ? '<b>' + g.ft[0] + '-' + g.ft[1] + '</b>' : comecou ? 'já começou' : hora(g.kickoff)) + '</span></div>' +
-      '<p class="muted">' + esc(LIGAS[g.div] || g.league) + '</p><table class="pv-t"><thead><tr><th>Mercado</th><th>Pinnacle</th><th>Perfil</th><th>' + (fim ? 'Deu?' : 'Odd mínima') + '</th></tr></thead><tbody>' +
-      g.picks.map(n => { const p = fim ? g.p[n] : agora(g, n); return '<tr><td>' + esc(n) + '</td><td><b>' + pc(p) + '</b></td><td>' + (g.h[n] != null ? pc(g.h[n]) : '—') + '</td><td>' + (fim ? '<b class="' + (fim[n] ? 'pos' : 'neg') + '">' + (fim[n] ? 'sim' : 'não') + '</b>' : num(1 / p, 2)) + '</td></tr>'; }).join('') +
-      '</tbody></table>' + (g.eq ? '<button type="button" data-eid="' + esc(g.eid) + '">Ver o perfil do jogo</button>' : '') + '</article>';
+    return '<article class="pv"><div class="mi-top"><b>' + esc(g.home) + ' – ' + esc(g.away) + '</b><span>' + lado(g) + '</span></div><p class="muted">' + esc(LIGAS[g.div] || g.league) + '</p>' +
+      tabela('Sugestão', visiveis(g).map(n => sugestao(g, n, esc(D.familias[g.familia[n]] === '1X2' || g.familia[n] === 'handicap' ? D.familias[g.familia[n]] + ': ' + g.nomes[n] : g.nomes[n]) + (g.familia[n] === 'ambas' ? ' <span class="muted">estimada</span>' : ''))).join(''), g.deu ? 'Deu?' : 'Odd mín.') +
+      (g.eq ? '<button type="button" data-eid="' + esc(g.eid) + '">Ver o perfil do jogo</button>' : '') + '</article>';
+  }
+  function linhaMercado(f, jogos) {
+    const c = []; jogos.forEach(g => visiveis(g).forEach(n => { if (g.familia[n] === f) c.push([g.deu ? g.p[n] : agora(g, n), g, n]); }));
+    if (!c.length) return '<p class="empty">Nenhum jogo de hoje tem sugestão neste mercado.</p>';
+    return '<article class="pv">' + tabela('Sugestão', c.sort((a, b) => b[0] - a[0]).map(x => sugestao(x[1], x[2], '<b>' + esc(x[1].nomes[x[2]]) + '</b><br><span class="muted">' + esc(x[1].home) + ' – ' + esc(x[1].away) + ', ' + lado(x[1]) + '</span>')).join(''), 'Odd mín.') + '</article>';
   }
   function hoje() {
-    const g = D.jogos || [], r = D.registo || {}, tot = ['resultado', 'golos', 'equipa'].map(k => r[k]).filter(x => x && x.n), n = tot.reduce((s, x) => s + x.n, 0);
-    const prev = tot.reduce((s, x) => s + x.n * x.previsto, 0), certas = tot.reduce((s, x) => s + x.certas, 0), q = r.quadrupla || {n: 0};
+    const g = D.jogos || [], r = D.registo || {}, F = D.familias || {};
     const porvir = g.filter(x => Date.parse(x.kickoff) > Date.now()).length, envio = {entregue: 'mensagem enviada', reservado: 'mensagem a sair', falhou: 'mensagem falhou', incerta: 'envio por confirmar'}[D.status] || 'sem mensagem';
     $('n-previsoes').textContent = porvir;
     $('pv-titulo').textContent = D.dia ? 'Previsões de ' + D.dia.split('-').reverse().join('/') : 'Previsões do dia';
     $('pv-kpis').innerHTML = kpi('Jogos previstos', g.length, porvir + ' por começar') + kpi('Telegram', D.em ? hora(D.em) : '—', envio) +
-      kpi('Previa / aconteceu', n ? pc(prev / n) + ' / ' + pc(certas / n) : '—', n ? 'em ' + n + ' previsões com resultado' : 'ainda sem resultados') +
-      kpi('4 Mais de 2,5', q.n ? q.certas + ' de ' + q.n : '—', q.n ? 'quádruplas certas; previa ' + pc(q.previsto) : 'quádruplas com resultado');
-    const por = {}; g.forEach(x => { por[x.eid] = x; });
-    const ov = (D.overs || []).map(e => por[e]).filter(Boolean);
-    $('pv-overs-bloco').hidden = !ov.length;
-    $('pv-overs').innerHTML = ov.map(x => { const p = x.deu ? x.p['Mais de 2,5'] : agora(x, 'Mais de 2,5'); return '<li><span>' + hora(x.kickoff) + ' ' + esc(x.home) + ' – ' + esc(x.away) + '</span><b>' + pc(p) + '</b><span class="muted">' + (x.deu ? (x.deu['Mais de 2,5'] ? 'deu' : 'não deu') : 'mín. ' + num(1 / p, 2)) + '</span></li>'; }).join('');
-    const media = x => x.picks.reduce((s, k) => s + x.p[k], 0) / x.picks.length;
-    $('pv-jogos').innerHTML = g.slice().sort((a, b) => S.ordem === 'acerto' ? media(b) - media(a) : a.kickoff < b.kickoff ? -1 : a.kickoff > b.kickoff ? 1 : 0).map(linhaJogo).join('') ||
-      '<p class="empty">A primeira previsão sai na próxima manhã com jogos, a partir das ' + (D.hora || 9) + 'h00.</p>';
-    document.querySelectorAll('#pv-ordem button').forEach(b => b.setAttribute('aria-pressed', b.dataset.o === S.ordem));
+      Object.keys(F).map(k => { const x = r[k] || {n: 0}; return kpi(F[k], x.n ? pc(x.certas / x.n) : '—', x.n ? 'certas em ' + x.n + '; previa ' + pc(x.previsto) : 'ainda sem resultados'); }).join('');
+    $('pv-ordem').innerHTML = [['jogo', 'Por jogo']].concat(Object.entries(F)).map(x => '<button type="button" data-o="' + x[0] + '" aria-pressed="' + (x[0] === S.vista) + '">' + x[1] + '</button>').join('');
+    $('pv-jogos').innerHTML = !g.length ? '<p class="empty">A primeira previsão sai na próxima manhã com jogos, a partir das ' + (D.hora || 9) + 'h00.</p>' :
+      S.vista === 'jogo' ? g.filter(x => visiveis(x).length).map(linhaJogo).join('') : linhaMercado(S.vista, g);
   }
 
   const nivel = (x, c) => x < c[0] ? 'pouco' : x < c[1] ? 'normal' : 'muito', opcoes = (id, v, sel) => { $(id).innerHTML = v.map(x => '<option value="' + esc(x[0]) + '">' + esc(x[1]) + '</option>').join(''); $(id).value = sel; };
@@ -141,7 +147,7 @@
   }
   function liga() {
     if (passo) return; passo = 1;
-    $('pv-ordem').addEventListener('click', e => { const o = e.target.dataset.o; if (o) { S.ordem = o; hoje(); } });
+    $('pv-ordem').addEventListener('click', e => { const o = e.target.dataset.o; if (o) { S.vista = o; hoje(); } });
     $('pv-jogos').addEventListener('click', e => {
       const g = e.target.dataset.eid && D.jogos.find(x => String(x.eid) === e.target.dataset.eid);
       if (!g) return;

@@ -234,7 +234,7 @@
   .pv .muted { font-size: .8rem; } .pv button, #pf-mais { width: 100%; min-height: 44px; margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--accent-bg); color: var(--ink); }
   .pv-t { width: 100%; margin-top: 8px; font-size: .92rem; } .pv-t th { font-size: .72rem; font-weight: 600; color: var(--mut); text-align: right; padding: 2px 0; } .pv-t td { padding: 5px 0; border-top: 1px solid var(--line); text-align: right; }
   .pv-t th:first-child, .pv-t td:first-child { text-align: left; }
-  .pv-o, .pf-l { list-style: none; margin: 6px 0 14px; padding: 0; } .pv-o li { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); } .pv-o .muted { font-size: .82rem; align-self: center; }
+  .pf-l { list-style: none; margin: 6px 0 14px; padding: 0; } .pv-t { table-layout: fixed; } .pv-t td { vertical-align: top; white-space: normal; overflow-wrap: anywhere; } .pv-t th { white-space: normal; } .pv-t th + th { width: 19%; } .pv-t th:nth-child(3) { width: 14%; }
   #pv-ordem, #pf-grupos { display: flex; gap: 8px; overflow-x: auto; margin: 12px 0; scrollbar-width: none; } #pv-ordem button, #pf-grupos button { flex: none; }
   .pf-esc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; } .pf-esc .l { grid-column: 1 / -1; } .pf-esc label { font-size: .8rem; color: var(--mut); }
   .pf-esc select { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font-size: 16px; }
@@ -273,12 +273,12 @@
   <div class="fontes" data-fontes="pinnapi" data-campos="resultados"></div>
   <section>
     <h2 id="pv-titulo">Previsões do dia</h2>
-    <p class="sub">Todas as manhãs, a partir das 9h00, lê os jogos das 18 ligas europeias, escolhe os mercados mais prováveis de cada um e manda uma mensagem no Telegram. A percentagem que conta é a da Pinnacle, sem margem. O perfil é o que aconteceu em jogos parecidos.</p>
+    <p class="sub">Todas as manhãs, a partir das 9h00, lê os jogos das 18 ligas europeias e manda uma mensagem no Telegram com as sugestões mais prováveis em golos, handicap, ambas marcam e 1X2. Só entram sugestões com odd mínima de 1,40 ou mais. A percentagem que conta é a da Pinnacle, sem margem. O perfil é o que aconteceu em jogos parecidos.</p>
     <div class="kpis" id="pv-kpis"></div>
-    <div id="pv-overs-bloco" hidden><h3 class="sub2">Mais de 2,5 com mais acerto previsto</h3><ul class="pv-o" id="pv-overs"></ul></div>
-    <div class="tabs" id="pv-ordem" role="group" aria-label="Ordem dos jogos"><button type="button" data-o="hora" aria-pressed="true">Por hora</button><button type="button" data-o="acerto" aria-pressed="false">Por acerto</button></div>
+    <div class="tabs" id="pv-ordem" role="group" aria-label="Mercado"></div>
     <div id="pv-jogos"><p class="empty">A carregar…</p></div>
     <details><summary>O que é a odd mínima</summary><p class="sub">É 1 a dividir pela percentagem da Pinnacle. Abaixo dela a casa paga de menos. Acima dela paga mais do que a Pinnacle acha justo. Nos testes, comprar na 1xBet 2 a 3 % acima do justo valeu 2,5 a 4 % em relação à odd final, mas falta provar o lucro.</p></details>
+    <details><summary>Como se escolhe</summary><p class="sub">Em cada mercado, a hipótese mais provável que pague pelo menos 1,40 e tenha 50 % ou mais. No 1X2 só entra o favorito, e o handicap fica do mesmo lado. As sugestões de um jogo nunca se contradizem. Nos handicaps 0, −1 e +1 a aposta pode ser devolvida, e a percentagem conta só quando não é. A Pinnacle não nos chega com odd de ambas marcam: essa percentagem é calculada a partir do 1X2 e do Mais de 2,5.</p></details>
   </section>
   <section id="perfil">
     <h2>Perfil do jogo</h2>

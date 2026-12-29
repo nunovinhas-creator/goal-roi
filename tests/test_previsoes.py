@@ -18,8 +18,9 @@ import previsoes as pv  # noqa: E402
 UTC = dt.timezone.utc
 NOW = dt.datetime(2026, 12, 30, 9, 5, tzinfo=UTC)          # 09:05 em Lisboa
 MAPA = json.loads((ROOT/'data/perfil_equipas.json').read_text(encoding='utf-8'))
-ODDS = {'ml|home': 1.5, 'ml|draw': 4.4, 'ml|away': 7.0, 'tot|1.5|over': 1.25, 'tot|1.5|under': 4.2, 'tot|2.5|over': 1.8, 'tot|2.5|under': 2.1,
-        'tt|home|0.5|over': 1.15, 'tt|home|0.5|under': 5.5, 'tt|away|0.5|over': 1.55, 'tt|away|0.5|under': 2.5}
+ODDS = {'ml|home': 1.6, 'ml|draw': 4.2, 'ml|away': 6.0, 'tot|1.5|over': 1.25, 'tot|1.5|under': 4.2, 'tot|2.5|over': 1.8, 'tot|2.5|under': 2.1,
+        'tt|home|0.5|over': 1.15, 'tt|home|0.5|under': 5.5, 'tt|away|0.5|over': 1.55, 'tt|away|0.5|under': 2.5, 'ah|-1|home': 1.95, 'ah|-1|away': 1.95,
+        'ah|-1.5|home': 2.4, 'ah|-1.5|away': 1.6}
 
 
 def ev(home='Arsenal', away='Everton', league='England - Premier League', h=6, visto=5, odds=None, gone=None):
@@ -92,28 +93,55 @@ class Perfis(unittest.TestCase):
             pagina = json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout)
             aqui = pv.historico(m, dados, modelo)
             for n, p in aqui.items():
-                self.assertAlmostEqual(p, pagina[n], places=3, msg=n)
+                if n in pagina:                             # os handicaps são só do lado de cá
+                    self.assertAlmostEqual(p, pagina[n], places=3, msg=n)
+            self.assertAlmostEqual(aqui['Casa −1,5'], pagina['Casa vence por 2+'], places=3)
+            self.assertAlmostEqual(aqui['Fora +0,5'], pagina['X2'], places=3)
+            self.assertAlmostEqual(aqui['Casa −1'] + aqui['Fora +1'], 1, places=3)
             self.assertTrue(all(0 < p < 1 for p in pagina.values()))
 
 
 class Escolha(unittest.TestCase):
     def test_margem_fora(self):
-        p = pv.sem_margem([1.5, 4.4, 7.0])
+        p = pv.sem_margem([1.6, 4.2, 6.0])
         self.assertAlmostEqual(sum(p), 1, places=6)
-        self.assertTrue(all(x < 1 / o for x, o in zip(p, (1.5, 4.4, 7.0))))
+        self.assertTrue(all(x < 1 / o for x, o in zip(p, (1.6, 4.2, 6.0))))
 
     def test_pinnacle_ignora_linhas_retiradas_e_odds_velhas(self):
         p = pv.pinnacle(ev(), NOW)
-        self.assertAlmostEqual(p['1X'] + p['Fora vence'], 1, places=3)
+        self.assertAlmostEqual(p['Casa vence'] + p['Empate'] + p['Fora vence'], 1, places=3)
+        self.assertAlmostEqual(p['Casa −1'] + p['Fora +1'], 1, places=3)
+        self.assertAlmostEqual(p['Ambas marcam'] + p['Ambas não marcam'], 1, places=3)
+        self.assertAlmostEqual(p['Fora +0,5'], 1 - p['Casa vence'], places=3)                     # sem essa linha: sai do 1X2
+        self.assertAlmostEqual(p['Casa 0'], p['Casa vence'] / (p['Casa vence'] + p['Fora vence']), places=3)
         self.assertAlmostEqual(p['Mais de 2,5'], pv.sem_margem([1.8, 2.1])[0], places=3)
         self.assertNotIn('Casa marca 2+', p)                # sem linha 1,5 da casa
         self.assertNotIn('Mais de 2,5', pv.pinnacle(ev(gone={'tot|2.5|under': 'x'}), NOW))
         self.assertEqual(pv.pinnacle(ev(visto=120), NOW), {})
 
-    def test_uma_por_familia_com_odd_minima(self):
-        p = {'Casa vence': .70, '1X': .90, 'X2': .3, 'Fora vence': .1, 'Mais de 1,5': .81, 'Mais de 2,5': .6, 'Casa marca': .95, 'Fora marca': .5}
-        self.assertEqual(pv.escolhas(p), ['Mais de 1,5', 'Casa vence', 'Fora marca'])
-        self.assertEqual(pv.escolhas({'Casa marca': .99}), [])
+    def test_uma_por_mercado_e_nunca_abaixo_de_140(self):
+        p = {'Casa vence': .60, 'Empate': .25, 'Fora vence': .15, 'Casa 0': .80, 'Casa −1': .55, 'Fora +1,5': .70, 'Mais de 1,5': .81, 'Mais de 2,5': .58, 'Casa marca': .95,
+             'Fora marca': .5, 'Ambas marcam': .52, 'Ambas não marcam': .48}
+        self.assertEqual(pv.escolhas(p), ['Casa vence', 'Mais de 2,5', 'Casa −1', 'Ambas marcam'])     # o handicap fica do lado do favorito
+        self.assertEqual(pv.escolhas({'Casa marca': .99, 'Casa vence': .8, 'Empate': .15, 'Fora vence': .05}), [])       # favorito a 1,25: o contrário não é sugestão
+        self.assertEqual(pv.escolhas({'Mais de 2,5': 1 / 1.40}), ['Mais de 2,5'])
+        self.assertEqual(pv.escolhas({'Mais de 2,5': 1 / 1.39}), [])
+        self.assertEqual(pv.escolhas({'Casa vence': .4, 'Empate': .3, 'Fora vence': .3}), [])                            # sem favorito não há 1X2
+
+    def test_as_sugestoes_de_um_jogo_nao_se_contradizem(self):
+        p = {'Casa vence': .53, 'Empate': .25, 'Fora vence': .22, 'Casa 0': .70, 'Fora +1': .64, 'Ambas marcam': .49, 'Ambas não marcam': .51, 'Fora marca': .60, 'Menos de 2,5': .55}
+        self.assertEqual(pv.escolhas(p), ['Casa 0', 'Menos de 2,5', 'Casa vence', 'Ambas não marcam'])       # «Fora marca» era incompatível
+
+    def test_golos_esperados_e_ambas_marcam(self):
+        h, a = pv.golos_esperados(.5, .25, .52)
+        self.assertAlmostEqual(1 - math.exp(-(h + a)) * (1 + h + a + (h + a) ** 2 / 2), .52, places=4)
+        self.assertGreater(h, a)
+        self.assertGreater(pv.ambas(.4, .33, .6), pv.ambas(.4, .33, .4))
+
+    def test_handicap_devolvido_nao_conta(self):
+        self.assertEqual([pv._deu('Casa −1', ft) for ft in ([2, 0], [1, 0], [0, 0])], [True, None, False])
+        self.assertEqual([pv._deu('Fora +0,5', ft) for ft in ([1, 0], [1, 1])], [False, True])
+        self.assertEqual([pv._deu('Fora 0', ft) for ft in ([1, 1], [0, 1])], [None, True])
 
 
 class Dia(unittest.TestCase):
@@ -128,9 +156,13 @@ class Dia(unittest.TestCase):
         n, out = self.corre(s)
         self.assertEqual((n, len(out), list(s[pv.BOX]['dias']['2026-12-30']['jogos'])), (1, 1, ['1']))
         self.assertIn('Previsões de 30/12', out[0])
-        self.assertIn('15:05 Arsenal – Everton', out[0])
+        self.assertIn('Arsenal – Everton, 15:05', out[0])
+        self.assertIn('<b>Arsenal vence</b>', out[0])
+        for titulo in ('Golos', 'Handicap', 'Ambas marcam', '1X2'):
+            self.assertIn('<b>%s</b>' % titulo, out[0])
         g = s[pv.BOX]['dias']['2026-12-30']['jogos']['1']
-        self.assertEqual(set(g['h']), set(g['p']))
+        self.assertEqual((set(g['h']), set(g['p'])), (set(g['picks']),) * 2)
+        self.assertTrue(all(p <= 1 / 1.4 for p in g['p'].values()))
         self.assertEqual(self.corre(s, NOW + dt.timedelta(hours=1)), (0, []))
 
     def test_sem_jogos_ou_sem_odds_frescas_nao_diz_nada(self):
@@ -169,18 +201,18 @@ class Dia(unittest.TestCase):
         self.assertLessEqual(len(out), pv.LIMITE)
         self.assertIn('Arsenal &lt;b&gt;&amp; Companhia', out)
         self.assertIn('120 jogos.', out)
-        self.assertIn('Mais de 2,5 com mais acerto previsto', out)
 
     def test_registo_do_que_aconteceu(self):
         s = {'events': {str(i): ev(h=6) for i in range(4)}, 'games': {}}
         self.corre(s)
         s['games'] = {str(i): {'ft': [2, 1]} for i in range(4)}
         p = pv.public(s, NOW + dt.timedelta(hours=9))
-        self.assertEqual((p['registo']['quadrupla']['n'], p['registo']['quadrupla']['certas']), (1, 1))
-        self.assertEqual(p['registo']['golos'], {'n': 4, 'previsto': p['jogos'][0]['p']['Mais de 1,5'], 'certas': 4})
-        self.assertEqual((p['jogos'][0]['ft'], p['jogos'][0]['deu']['Mais de 2,5']), ([2, 1], True))
+        self.assertIn('Casa −1', p['jogos'][0]['picks'])
+        self.assertEqual({k: (v['n'], v.get('certas')) for k, v in p['registo'].items()},
+                         {'golos': (4, 4), 'handicap': (0, None), 'ambas': (4, 4), '1x2': (4, 4)})      # 2-1: o −1 é devolvido
+        self.assertEqual((p['jogos'][0]['ft'], p['jogos'][0]['deu']['Casa vence'], p['jogos'][0]['nomes']['Casa vence']), ([2, 1], True, 'Arsenal vence'))
         antes = p['registo']
-        s[pv.BOX]['dias'].update({'2027-02-%02d' % i: {'em': 'x', 'jogos': {}, 'overs': [], 'status': 'entregue'} for i in range(1, pv.DIAS + 1)})
+        s[pv.BOX]['dias'].update({'2027-02-%02d' % i: {'em': 'x', 'jogos': {}, 'status': 'entregue'} for i in range(1, pv.DIAS + 1)})
         pv.poda(s)                                          # o dia antigo passa para a soma e o registo não muda
         self.assertEqual((len(s[pv.BOX]['dias']), pv.public(s, NOW)['registo']), (pv.DIAS, antes))
 

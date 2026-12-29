@@ -2,13 +2,18 @@
 (pedido do Nuno, 29/12/2026: «algo que leia os jogos do dia, faça a previsão e me envie»; a aposta é com ele).
 
 Duas leituras de cada jogo, sempre à vista e nunca misturadas:
-  Pinnacle  probabilidade da odd desse momento, sem a margem. É a previsão que conta: em 15 499 jogos desde 2023/24 previu 71,5 %,
-            76,3 % e 73,5 % nas três famílias de mercados e aconteceu 72,4 %, 76,5 % e 74,7 %.
+  Pinnacle  probabilidade da odd desse momento, sem a margem. É a previsão que conta.
   Perfil    o que aconteceu nos 800 jogos mais parecidos, pelos golos que cada equipa marca e sofre nos últimos 20 jogos de campeonato.
             Explica o jogo; quando discorda da Pinnacle, quem costuma ter razão é a Pinnacle.
 
-Por jogo escolhe um mercado de cada família (resultado, golos, golos de uma equipa): o mais provável, com odd mínima de 1,20 ou mais.
+Por jogo, no máximo uma sugestão de cada mercado (golos, handicap, ambas marcam, 1X2), a mais provável, e só com odd mínima de 1,40 ou
+mais (pedido do Nuno, 29/12) e 50 % ou mais de probabilidade. No 1X2 só o favorito. Medidas do que previa e do que aconteceu: ADR 0013.
 Odd mínima = 1 / probabilidade da Pinnacle: a partir daí a casa paga mais do que a Pinnacle acha justo. Não é lucro provado.
+
+Ambas marcam: a recolha não traz essa odd. A probabilidade é calculada a partir do 1X2 e do Mais de 2,5 da Pinnacle, com uma correcção
+medida em 26 171 jogos europeus até 2022/23, e vai sempre marcada como estimada.
+Handicap: só linhas inteiras e meias até 1,5. Nas inteiras a aposta pode ser devolvida; a percentagem conta só quando não é. O 0 e o +0,5,
+quando a Pinnacle não os oferece, saem do 1X2 dela, que diz o mesmo.
 
 Os perfis vêm do football-data.co.uk (CSV públicos, época actual e anterior), uma vez por dia. Se falhar, ficam os últimos; sem nenhuns,
 a previsão sai só com a Pinnacle. Em dias sem jogos dessas ligas não há mensagem. Corre dentro de scripts/pinnapi_live.py. Não aposta dinheiro e não gasta pedidos da pinnapi.
@@ -37,22 +42,29 @@ FONTE = 'https://www.football-data.co.uk/mmz4281/%s/%s.csv'
 HORA, ESPERA_ATE, FIM = 9, 10, 6         # mensagem a partir das 09:00; até às 10:00 espera por perfis novos; jogos até às 06:00 do dia seguinte
 ANTES_MIN = 10                           # só jogos que começam daqui a mais de 10 min
 FRESCA_MIN = 90                          # a odd tem de ter sido vista na última hora e meia
-ODD_MIN, NA_MENSAGEM, OVERS = 1.20, 12, 4
+ODD_MIN, PROB_MIN, NA_MENSAGEM = 1.40, .5, 6          # NA_MENSAGEM: sugestões por mercado
 ULTIMOS, MINIMO, ENCOLHE, LIGA_JOGOS = 20, 8, 3, 400
 DIAS = 21                                # dias guardados jogo a jogo; os mais antigos ficam só somados
+CORR_AMBAS = (.073, .921)                # logística sobre P(casa marca) × P(fora marca); verificada em 15 832 jogos desde 2023/24
 LIMITE = 3900                            # o Telegram recusa mensagens com mais de 4096 caracteres
 
-# família, nome, chave de liquidação
-MERCADOS = (('resultado', 'Casa vence', 'ml|home'), ('resultado', 'Fora vence', 'ml|away'), ('resultado', '1X', 'dc|1x'), ('resultado', 'X2', 'dc|x2'),
-            ('golos', 'Mais de 1,5', 'tot|1.5|over'), ('golos', 'Mais de 2,5', 'tot|2.5|over'), ('golos', 'Mais de 3,5', 'tot|3.5|over'),
-            ('golos', 'Menos de 2,5', 'tot|2.5|under'), ('golos', 'Menos de 3,5', 'tot|3.5|under'),
-            ('equipa', 'Casa marca', 'tt|home|0.5|over'), ('equipa', 'Fora marca', 'tt|away|0.5|over'),
-            ('equipa', 'Casa marca 2+', 'tt|home|1.5|over'), ('equipa', 'Fora marca 2+', 'tt|away|1.5|over'))
+# família, nome, chave de liquidação. No handicap a chave leva sempre o da equipa da casa.
+FAMILIAS = {'golos': 'Golos', 'handicap': 'Handicap', 'ambas': 'Ambas marcam', '1x2': '1X2'}
+LINHAS = ('-1.5', '-1', '0', '0.5', '1', '1.5')              # -0,5 é o mesmo que vencer: já está no 1X2
+MERCADOS = (('golos', 'Mais de 1,5', 'tot|1.5|over'), ('golos', 'Mais de 2,5', 'tot|2.5|over'), ('golos', 'Mais de 3,5', 'tot|3.5|over'),
+            ('golos', 'Menos de 1,5', 'tot|1.5|under'), ('golos', 'Menos de 2,5', 'tot|2.5|under'), ('golos', 'Menos de 3,5', 'tot|3.5|under'),
+            ('golos', 'Casa marca', 'tt|home|0.5|over'), ('golos', 'Fora marca', 'tt|away|0.5|over'),
+            ('golos', 'Casa marca 2+', 'tt|home|1.5|over'), ('golos', 'Fora marca 2+', 'tt|away|1.5|over'),
+            *(('handicap', '%s %s' % (nome, ('+' if x[0] not in '-0' or x == '0.5' else '') + x.replace('-', '−').replace('.', ',')),
+               'ah|%s|%s' % (x if lado == 'home' else mkt.num(-float(x)), lado)) for lado, nome in (('home', 'Casa'), ('away', 'Fora')) for x in LINHAS),
+            ('ambas', 'Ambas marcam', 'btts|yes'), ('ambas', 'Ambas não marcam', 'btts|no'),
+            ('1x2', 'Casa vence', 'ml|home'), ('1x2', 'Empate', 'ml|draw'), ('1x2', 'Fora vence', 'ml|away'))
 CHAVE = {nome: chave for _, nome, chave in MERCADOS}
 FAMILIA = {nome: f for f, nome, _ in MERCADOS}
 CONTA = {'Casa vence': lambda a, b: a > b, 'Empate': lambda a, b: a == b, 'Fora vence': lambda a, b: a < b,
          'Mais de 1,5': lambda a, b: a + b > 1, 'Mais de 2,5': lambda a, b: a + b > 2, 'Mais de 3,5': lambda a, b: a + b > 3,
-         'Casa marca': lambda a, b: a > 0, 'Fora marca': lambda a, b: b > 0, 'Casa marca 2+': lambda a, b: a > 1, 'Fora marca 2+': lambda a, b: b > 1}
+         'Casa marca': lambda a, b: a > 0, 'Fora marca': lambda a, b: b > 0, 'Casa marca 2+': lambda a, b: a > 1, 'Fora marca 2+': lambda a, b: b > 1,
+         'Ambas marcam': lambda a, b: a > 0 and b > 0, 'Casa vence por 2+': lambda a, b: a - b > 1, 'Fora vence por 2+': lambda a, b: b - a > 1}
 
 
 # ------------------------------------------------------------------------------- perfis das equipas
@@ -182,8 +194,12 @@ def historico(q, dados, modelo):
         out[nome] = 1 / (1 + math.exp(-(a + b * math.log(p / (1 - p)))))
     s = out['Casa vence'] + out['Empate'] + out['Fora vence']
     casa, empate, fora = (out[x] / s for x in ('Casa vence', 'Empate', 'Fora vence'))
-    out.update({'Casa vence': casa, 'Empate': empate, 'Fora vence': fora, '1X': casa + empate, 'X2': empate + fora,
-                'Menos de 2,5': 1 - out['Mais de 2,5'], 'Menos de 3,5': 1 - out['Mais de 3,5']})
+    out.update({'Casa vence': casa, 'Empate': empate, 'Fora vence': fora, 'Ambas não marcam': 1 - out['Ambas marcam'],
+                **{'Menos de ' + x: 1 - out['Mais de ' + x] for x in ('1,5', '2,5', '3,5')}})
+    for eu, outra, ganha, perde in (('Casa', 'Fora', casa, fora), ('Fora', 'Casa', fora, casa)):
+        por2 = min(out[eu + ' vence por 2+'], ganha)
+        out.update({eu + ' −1,5': por2, outra + ' +1,5': 1 - por2, eu + ' −1': por2 / (por2 + 1 - ganha), outra + ' +1': (1 - ganha) / (por2 + 1 - ganha),
+                    eu + ' 0': ganha / (ganha + perde), eu + ' +0,5': ganha + empate})
     return {n: round(out[n], 4) for n in CHAVE}
 
 
@@ -197,32 +213,77 @@ def sem_margem(odds):
     return [(1 / o) ** k for o in odds]
 
 
-def pinnacle(ev, now):
-    """{mercado: probabilidade} pelas odds em vigor. Linhas retiradas, de um só lado ou por ver há muito tempo ficam de fora."""
-    visto, gone = pd.utc(ev.get('last_seen')), ev.get('gone') or {}
-    if not visto or now - visto > dt.timedelta(minutes=FRESCA_MIN):
-        return {}
-    odd = {k: v[-1][1] for k, v in (ev.get('mk') or {}).items() if v and k not in gone}
+def golos_esperados(casa, fora, mais25):
+    """Golos esperados de cada equipa (Poisson) que dão o Mais de 2,5 e a diferença casa − fora do 1X2."""
+    def bissecta(f, a, b):                                     # f cresce com x
+        for _ in range(45):
+            x = (a + b) / 2
+            a, b = (x, b) if f(x) < 0 else (a, x)
+        return (a + b) / 2
+
+    def saldo(h, a):
+        ph, pa = ([math.exp(-m) * m ** i / math.factorial(i) for i in range(13)] for m in (h, a))
+        return sum(ph[i] * pa[j] * ((i > j) - (i < j)) for i in range(13) for j in range(13))
+    total = bissecta(lambda t: 1 - math.exp(-t) * (1 + t + t * t / 2) - mais25, .2, 9)
+    parte = bissecta(lambda x: saldo(total * x, total * (1 - x)) - (casa - fora), .01, .99)
+    return total * parte, total * (1 - parte)
+
+
+def ambas(casa, fora, mais25):
+    h, a = golos_esperados(casa, fora, mais25)
+    p = (1 - math.exp(-h)) * (1 - math.exp(-a))
+    return 1 / (1 + math.exp(-(CORR_AMBAS[0] + CORR_AMBAS[1] * math.log(p / (1 - p)))))
+
+
+def probabilidades(odd):
+    """{chave: odd} da Pinnacle no mesmo momento -> {mercado: probabilidade sem margem}."""
     out = {}
     if all('ml|' + s in odd for s in ('home', 'draw', 'away')):
-        h, d, a = sem_margem([odd['ml|' + s] for s in ('home', 'draw', 'away')])
-        out.update({'Casa vence': h, 'Fora vence': a, '1X': h + d, 'X2': d + a})
+        out['Casa vence'], out['Empate'], out['Fora vence'] = sem_margem([odd['ml|' + s] for s in ('home', 'draw', 'away')])
     for nome, chave in CHAVE.items():
-        if chave[:2] not in ('to', 'tt'):
-            continue
-        outro = mkt.opposite(chave)
-        if chave in odd and outro in odd:
+        outro = mkt.opposite(chave) if chave[:2] in ('to', 'tt', 'ah') else None
+        if outro and chave in odd and outro in odd:
             out[nome] = sem_margem([odd[chave], odd[outro]])[0]
+    if 'Casa vence' in out:
+        for eu, outra in (('Casa', 'Fora'), ('Fora', 'Casa')):
+            v, d = out[eu + ' vence'], out[outra + ' vence']
+            out.setdefault(eu + ' 0', v / (v + d))
+            out.setdefault(eu + ' +0,5', 1 - d)
+    if 'Casa vence' in out and 'Mais de 2,5' in out:
+        out['Ambas marcam'] = ambas(out['Casa vence'], out['Fora vence'], out['Mais de 2,5'])
+        out['Ambas não marcam'] = 1 - out['Ambas marcam']
     return {k: round(v, 4) for k, v in out.items()}
 
 
+def pinnacle(ev, now):
+    """As probabilidades pelas odds em vigor. Linhas retiradas, de um só lado ou por ver há muito tempo ficam de fora."""
+    visto, gone = pd.utc(ev.get('last_seen')), ev.get('gone') or {}
+    if not visto or now - visto > dt.timedelta(minutes=FRESCA_MIN):
+        return {}
+    return probabilidades({k: v[-1][1] for k, v in (ev.get('mk') or {}).items() if v and k not in gone})
+
+
+POSSIVEIS = [(a, b) for a in range(8) for b in range(8)]
+
+
 def escolhas(p):
-    """O mercado mais provável de cada família, com odd mínima de ODD_MIN ou mais. Do maior acerto para o menor."""
-    out = []
-    for f in ('resultado', 'golos', 'equipa'):
-        c = [(v, n) for n, v in p.items() if FAMILIA[n] == f and v <= 1 / ODD_MIN]
-        if c:
-            out.append(max(c))
+    """No máximo uma sugestão por mercado, com PROB_MIN ou mais e odd mínima de ODD_MIN ou mais. Do maior acerto para o menor.
+
+    As sugestões de um jogo nunca se contradizem: o handicap fica do lado do favorito do 1X2, e tem de haver pelo menos um resultado
+    em que todas acertam. Os golos escolhem-se no fim, porque têm mais alternativas."""
+    out, resta = [], POSSIVEIS
+    for f in ('1x2', 'handicap', 'ambas', 'golos'):
+        c = sorted(((v, n) for n, v in p.items() if FAMILIA[n] == f and v >= PROB_MIN), reverse=True)
+        if f in ('1x2', 'ambas'):
+            c = c[:1]                                          # se o mais provável paga menos de 1,40, o contrário não é sugestão
+        if f == 'handicap' and out:
+            c = [x for x in c if x[1][:4] == out[0][1][:4]]
+        for v, n in c:
+            cabem = [r for r in resta if mkt.settle(CHAVE[n], 2., *r) > 0]
+            if v <= 1 / ODD_MIN and cabem:
+                out.append((v, n))
+                resta = cabem
+                break
     return [n for _, n in sorted(out, reverse=True)]
 
 
@@ -264,38 +325,39 @@ def prever(state, now, jogos, mapa):
             if dados is None:
                 dados, modelo = base(), carrega('docs/perfil-modelo.json')
             h = historico(medidas(casa, fora, ligas[div]), dados, modelo)
-        guarda = picks + [n for n in ('Mais de 2,5',) if n in p and n not in picks]
         out[eid] = {'kickoff': ev['starts'], 'home': ev['home'], 'away': ev['away'], 'league': ev['league'], 'div': div, 'picks': picks,
-                    'p': {n: p[n] for n in guarda}, 'h': {n: h[n] for n in guarda if n in h}}
+                    'p': {n: p[n] for n in picks}, 'h': {n: h[n] for n in picks if n in h}}
         if casa and fora:
             out[eid]['eq'] = [casa['n'], fora['n']]
     return out
 
 
-def overs(jogos):
-    """Os quatro jogos com o Mais de 2,5 mais provável."""
-    c = sorted(((g['p']['Mais de 2,5'], e) for e, g in jogos.items() if 'Mais de 2,5' in g['p']), reverse=True)
-    return [e for _, e in c[:OVERS]] if len(c) >= OVERS else []
+def por_extenso(nome, g):
+    """'Casa −1' -> 'Arsenal −1'; os mercados sem equipa ficam como estão."""
+    for lado, eq in (('Casa', g['home']), ('Fora', g['away'])):
+        if nome.startswith(lado):
+            return str(eq) + nome[4:]
+    return nome
 
 
 def mensagem(dia, d):
     num = lambda x, n=0: ('%.*f' % (n, x)).replace('.', ',')  # noqa: E731
-    pct = lambda g, n: '%s %s %% (%s)' % (n, num(100 * g['p'][n]), num(1 / g['p'][n], 2))  # noqa: E731
-    nome = lambda g: '%s – %s' % (html.escape(str(g['home'])), html.escape(str(g['away'])))  # noqa: E731
     hora = lambda g: pd.utc(g['kickoff']).astimezone(quedas.LISBOA).strftime('%H:%M')  # noqa: E731
-    jogos = d['jogos']
-    titulo = '<b>Previsões de %s</b>' % '/'.join(reversed(dia.split('-')[1:]))
-    melhores = sorted(jogos.values(), key=lambda g: (-sum(g['p'][n] for n in g['picks']) / len(g['picks']), g['kickoff']))
-    fim = []
-    if d.get('overs'):
-        fim += ['<b>Mais de 2,5 com mais acerto previsto</b>'] + ['%s %s %s' % (hora(jogos[e]), nome(jogos[e]), pct(jogos[e], 'Mais de 2,5')[12:]) for e in d['overs']] + ['']
-    fim += ['Entre parênteses, a odd mínima: abaixo dela a casa paga de menos.', '<a href="%s">Todos os jogos e o perfil de cada um</a>' % SITE]
-    for n in range(min(NA_MENSAGEM, len(jogos)), 0, -1):
-        topo = '%s %s.' % (len(jogos), 'jogo' if len(jogos) == 1 else 'jogos') + (' Os %d mais previsíveis:' % n if n < len(jogos) else '')
+    jogos = list(d['jogos'].values())
+
+    def linhas(f, n):
+        c = sorted(((g['p'][x], x, g) for g in jogos for x in g['picks'] if FAMILIA[x] == f), key=lambda t: (-t[0], t[2]['kickoff'], t[2]['home']))
+        return ['%s %% (%s) <b>%s</b>, %s – %s, %s' % (num(100 * p), num(1 / p, 2), html.escape(por_extenso(x, g)), html.escape(str(g['home'])), html.escape(str(g['away'])), hora(g))
+                for p, x, g in c[:n]]
+    for n in range(NA_MENSAGEM, 0, -1):
         corpo = []
-        for g in sorted(melhores[:n], key=lambda g: g['kickoff']):
-            corpo += ['<b>%s %s</b>' % (hora(g), nome(g)), ' · '.join(pct(g, x) for x in g['picks']), '']
-        texto = '\n'.join([titulo, topo, ''] + corpo + fim)
+        for f, titulo in FAMILIAS.items():
+            c = linhas(f, n)
+            if c:
+                corpo += ['<b>%s</b>%s' % (titulo, ' (estimada, sem odd da Pinnacle)' if f == 'ambas' else '')] + c + ['']
+        texto = '\n'.join(['<b>Previsões de %s</b>' % '/'.join(reversed(dia.split('-')[1:])),
+                           '%d %s. Em cada mercado, as mais prováveis com odd mínima de %s ou mais:' % (len(jogos), 'jogo' if len(jogos) == 1 else 'jogos', num(ODD_MIN, 2)), ''] + corpo +
+                          ['Entre parênteses, a odd mínima: abaixo dela a casa paga de menos.', '<a href="%s">Todos os jogos e o perfil de cada um</a>' % SITE])
         if len(texto) <= LIMITE:
             break
     return texto
@@ -338,7 +400,7 @@ def notify(state, now, send, obter=descarrega):
         jogos = prever(state, now, jogos, mapa)
         if not jogos:
             return 0
-        dias[dia] = {'em': pd.iso(now), 'jogos': jogos, 'overs': overs(jogos), 'status': None}
+        dias[dia] = {'em': pd.iso(now), 'jogos': jogos, 'status': None}
         poda(state)
     d = dias[dia]
     if d['status'] not in (None, 'falhou'):
@@ -361,23 +423,21 @@ def _ft(state, eid):
 
 
 def _deu(nome, ft):
-    return mkt.settle(CHAVE[nome], 2., *ft) > 0
+    """True, False ou None (aposta devolvida: handicap de linha inteira)."""
+    u = mkt.settle(CHAVE[nome], 2., *ft)
+    return None if u == 0 else u > 0
 
 
 def _soma(state, dias):
-    """{família: [n, soma das probabilidades, certas]} e as quádruplas de Mais de 2,5 [dias, certas, soma das probabilidades]."""
-    s = {f: [0, 0., 0] for f in ('resultado', 'golos', 'equipa')}
-    s['quadrupla'] = [0, 0., 0]
+    """{mercado: [sugestões com resultado, soma das probabilidades, certas]}; as devolvidas não contam."""
+    s = {f: [0, 0., 0] for f in FAMILIAS}
     for d in dias:
         for eid, g in d['jogos'].items():
             ft = _ft(state, eid)
             for n in g['picks'] if ft else ():
-                x = s[FAMILIA[n]]
-                x[0], x[1], x[2] = x[0] + 1, x[1] + g['p'][n], x[2] + _deu(n, ft)
-        fts = [_ft(state, e) for e in d.get('overs') or []]
-        if fts and all(fts):
-            x = s['quadrupla']
-            x[0], x[1], x[2] = x[0] + 1, x[1] + math.prod(d['jogos'][e]['p']['Mais de 2,5'] for e in d['overs']), x[2] + all(sum(f) > 2 for f in fts)
+                deu, x = _deu(n, ft), s[FAMILIA[n]]
+                if deu is not None:
+                    x[0], x[1], x[2] = x[0] + 1, x[1] + g['p'][n], x[2] + deu
     return s
 
 
@@ -396,7 +456,7 @@ def poda(state):
 def public(state, now):
     box = state.get(BOX) or {}
     dias = box.get('dias') or {}
-    out = {'hora': HORA, 'odd_min': ODD_MIN, 'desde': min(dias) if dias else None, 'dia': None, 'jogos': [], 'overs': [],
+    out = {'hora': HORA, 'odd_min': ODD_MIN, 'desde': min(dias) if dias else None, 'dia': None, 'jogos': [], 'familias': FAMILIAS,
            'perfis': box.get('perfis'), 'erro': box.get('erro'), 'registo': None}
     if not dias:
         return out
@@ -404,13 +464,14 @@ def public(state, now):
     out['registo'] = {k: {'n': n, 'previsto': round(p / n, 4), 'certas': c} if n else {'n': 0} for k, (n, p, c) in s.items()}
     out['dia'] = max(dias)
     d = dias[out['dia']]
-    out.update(em=d['em'], overs=d['overs'], status='entregue' if d['status'] == 'entregue' else 'reservado' if str(d['status']).startswith('a_enviar:') else d['status'])
+    out.update(em=d['em'], status='entregue' if d['status'] == 'entregue' else 'reservado' if str(d['status']).startswith('a_enviar:') else d['status'])
     for eid, g in d['jogos'].items():
         ev = (state.get('events') or {}).get(eid) or {}
         kickoff = pd.utc(ev.get('starts') or g['kickoff'])
         agora = pinnacle(ev, now) if ev and kickoff > now else {}
         ft = _ft(state, eid)
         out['jogos'].append(dict(g, eid=eid, kickoff=pd.iso(kickoff), agora={n: agora[n] for n in g['p'] if n in agora}, ft=ft,
+                                 familia={n: FAMILIA[n] for n in g['picks']}, nomes={n: por_extenso(n, g) for n in g['picks']},
                                  deu={n: _deu(n, ft) for n in g['p']} if ft else None))
     out['jogos'].sort(key=lambda g: (g['kickoff'], g['home']))
     return out
