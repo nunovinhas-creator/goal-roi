@@ -85,10 +85,15 @@
   const visiveis = g => g.picks.filter(n => g.deu || Date.parse(g.kickoff) <= Date.now() || agora(g, n) <= 1 / D.odd_min);
   const deu = x => x === true ? '<b class="pos">sim</b>' : x === false ? '<b class="neg">não</b>' : '<span class="muted">devolvida</span>';
   const lado = g => g.ft ? '<b>' + g.ft[0] + '-' + g.ft[1] + '</b>' : Date.parse(g.kickoff) <= Date.now() ? 'já começou' : hora(g.kickoff);
+  // a odd mais alta vista entre várias casas, a verde quando chega à mínima deste momento
+  function alta(g, n) {
+    const o = g.altas && g.altas[n];
+    return !o || g.deu ? '' : '<br><span class="' + (o[0] * agora(g, n) >= 1 ? 'pos ha' : 'muted') + '">há a ' + num(o[0], 2) + (o[2] ? ' na ' + esc(o[2]) : '') + '</span>';
+  }
   // uma sugestão: nome, Pinnacle, perfil, odd mínima ou o que aconteceu
   function sugestao(g, n, nome) {
     const p = g.deu ? g.p[n] : agora(g, n);
-    return '<tr><td>' + nome + '</td><td><b>' + pc(p) + '</b></td><td>' + (g.h[n] != null ? pc(g.h[n]) : '—') + '</td><td>' + (g.deu ? deu(g.deu[n]) : num(1 / p, 2)) + '</td></tr>';
+    return '<tr><td>' + nome + alta(g, n) + '</td><td><b>' + pc(p) + '</b></td><td>' + (g.h[n] != null ? pc(g.h[n]) : '—') + '</td><td>' + (g.deu ? deu(g.deu[n]) : num(1 / p, 2)) + '</td></tr>';
   }
   const tabela = (cabeca, corpo, fim) => '<table class="pv-t"><thead><tr><th>' + cabeca + '</th><th>Pinnacle</th><th>Perfil</th><th>' + fim + '</th></tr></thead><tbody>' + corpo + '</tbody></table>';
   function linhaJogo(g) {
@@ -101,15 +106,28 @@
     if (!c.length) return '<p class="empty">Nenhum jogo de hoje tem sugestão neste mercado.</p>';
     return '<article class="pv">' + tabela('Sugestão', c.sort((a, b) => b[0] - a[0]).map(x => sugestao(x[1], x[2], '<b>' + esc(x[1].nomes[x[2]]) + '</b><br><span class="muted">' + esc(x[1].home) + ' – ' + esc(x[1].away) + ', ' + lado(x[1]) + '</span>')).join(''), 'Odd mín.') + '</article>';
   }
+  // as odds que pagavam acima da mínima quando foram vistas (scripts/melhores_odds.py), da mais recente para a mais antiga
+  function linhasAltas(M) {
+    if (!M || !M.jogos || !M.jogos.length) return '<p class="empty">Ainda não saiu nenhuma. As odds das várias casas chegam à terça e à sexta.</p>';
+    const quando = iso => data(iso, {weekday: 'short'}).slice(0, 3) + '. ' + data(iso, {day: '2-digit', month: '2-digit'}) + ' às ' + hora(iso), porLote = {};
+    M.jogos.forEach(g => (porLote[g.saiu] = porLote[g.saiu] || []).push(g));
+    return Object.keys(porLote).map(k => '<article class="pv"><p class="muted">Odds vistas ' + quando(porLote[k][0].vista) + '. Podem já ter mudado.</p><table class="pv-t"><thead><tr><th>Sugestão</th><th>Acerto</th><th>Mín.</th><th>Odd</th></tr></thead><tbody>' +
+      porLote[k].sort((a, b) => b.p - a.p).map(g => '<tr><td><b>' + esc(g.nome) + '</b><br><span class="muted">' + esc(g.home) + ' – ' + esc(g.away) + (g.ft ? '' : ', ' + quando(g.kickoff)) + '</span>' + (g.ft ? '<br><b>' + g.ft[0] + '-' + g.ft[1] + '</b> ' + deu(g.deu === 'devolvida' ? null : g.deu) : '') +
+        '</td><td>' + pc(g.p) + '</td><td>' + num(1 / g.p, 2) + '</td><td><b>' + num(g.odd, 2) + '</b>' + (g.casa ? '<br><span class="muted">' + esc(g.casa) + '</span>' : '') + '</td></tr>').join('') + '</tbody></table></article>').join('');
+  }
+  function kpiAltas(M) {
+    const r = (M && M.registo) || {n: 0};
+    return kpi('Acima da mínima', r.n ? (r.lucro < 0 ? '−' : '+') + num(Math.abs(r.lucro), 2) : '—', r.n ? 'lucro a 1 por aposta; ' + r.certas + ' certas em ' + (r.n - r.devolvidas) : 'ainda sem resultados');
+  }
   function hoje() {
     const g = D.jogos || [], r = D.registo || {}, F = D.familias || {};
     const porvir = g.filter(x => Date.parse(x.kickoff) > Date.now()).length, envio = {entregue: 'mensagem enviada', reservado: 'mensagem a sair', falhou: 'mensagem falhou', incerta: 'envio por confirmar'}[D.status] || 'sem mensagem';
     $('n-previsoes').textContent = porvir;
     $('pv-titulo').textContent = D.dia ? 'Previsões de ' + D.dia.split('-').reverse().join('/') : 'Previsões do dia';
     $('pv-kpis').innerHTML = kpi('Jogos previstos', g.length, porvir + ' por começar') + kpi('Telegram', D.em ? hora(D.em) : '—', envio) +
-      Object.keys(F).map(k => { const x = r[k] || {n: 0}; return kpi(F[k], x.n ? pc(x.certas / x.n) : '—', x.n ? 'certas em ' + x.n + '; previa ' + pc(x.previsto) : 'ainda sem resultados'); }).join('');
-    $('pv-ordem').innerHTML = [['jogo', 'Por jogo']].concat(Object.entries(F)).map(x => '<button type="button" data-o="' + x[0] + '" aria-pressed="' + (x[0] === S.vista) + '">' + x[1] + '</button>').join('');
-    $('pv-jogos').innerHTML = !g.length ? '<p class="empty">A primeira previsão sai na próxima manhã com jogos, a partir das ' + (D.hora || 9) + 'h00.</p>' :
+      Object.keys(F).map(k => { const x = r[k] || {n: 0}; return kpi(F[k], x.n ? pc(x.certas / x.n) : '—', x.n ? 'certas em ' + x.n + '; previa ' + pc(x.previsto) : 'ainda sem resultados'); }).join('') + kpiAltas(D.melhores);
+    $('pv-ordem').innerHTML = [['jogo', 'Por jogo'], ['alta', 'Acima da mínima']].concat(Object.entries(F)).map(x => '<button type="button" data-o="' + x[0] + '" aria-pressed="' + (x[0] === S.vista) + '">' + x[1] + '</button>').join('');
+    $('pv-jogos').innerHTML = S.vista === 'alta' ? linhasAltas(D.melhores) : !g.length ? '<p class="empty">A primeira previsão sai na próxima manhã com jogos, a partir das ' + (D.hora || 9) + 'h00.</p>' :
       S.vista === 'jogo' ? g.filter(x => visiveis(x).length).map(linhaJogo).join('') : linhaMercado(S.vista, g);
   }
 

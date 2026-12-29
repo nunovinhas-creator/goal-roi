@@ -36,7 +36,7 @@ import pinnacle_drops as pd
 import results_extra as rx
 
 ROOT = Path(__file__).resolve().parents[1]
-BOX = 'previsoes'
+BOX, ODDS = 'previsoes', 'melhores_odds'    # ODDS: a odd mais alta de cada jogo, posta no estado por melhores_odds.py
 SITE = 'https://nunovinhas-creator.github.io/goal-roi/pinnacle.html#previsoes'
 FONTE = 'https://www.football-data.co.uk/mmz4281/%s/%s.csv'
 HORA, ESPERA_ATE, FIM = 9, 10, 6         # mensagem a partir das 09:00; até às 10:00 espera por perfis novos; jogos até às 06:00 do dia seguinte
@@ -294,6 +294,24 @@ def _equipa(perf, mapa, aliases, div, nome):
     return c[0] if len(c) == 1 else None
 
 
+def chave_fd(mapa, div, ev):
+    """'E0|Hull|Leeds': o jogo com os nomes do football-data, ou None se alguma equipa não estiver no mapa."""
+    c = [(mapa['equipas'].get(div) or {}).get(ev[k]) for k in ('home', 'away')]
+    return '|'.join([div, *c]) if all(c) else None
+
+
+def linha_odds(state, chave, kickoff):
+    """As odds mais altas vistas para este jogo, se a data bater certo."""
+    x = ((state.get(ODDS) or {}).get('linhas') or {}).get(chave)
+    return x if x and abs((dt.date.fromisoformat(x['dia']) - kickoff.date()).days) <= 1 else None
+
+
+def mais_altas(state, g):
+    """{sugestão: [mais alta, média, casa ou None, vista em]}; só 1X2, Mais/Menos de 2,5 e um handicap têm esta odd."""
+    x = linha_odds(state, g.get('fd'), pd.utc(g['kickoff']))
+    return {n: x['o'][CHAVE[n]] + [x['em']] for n in g['picks'] if CHAVE[n] in x['o']} if x else {}
+
+
 def medidas(casa, fora, liga):
     return [100 * x for x in (*casa['g'][:2], *fora['g'][:2], math.log(sum(liga['golos']) / 2))]
 
@@ -326,7 +344,7 @@ def prever(state, now, jogos, mapa):
                 dados, modelo = base(), carrega('docs/perfil-modelo.json')
             h = historico(medidas(casa, fora, ligas[div]), dados, modelo)
         out[eid] = {'kickoff': ev['starts'], 'home': ev['home'], 'away': ev['away'], 'league': ev['league'], 'div': div, 'picks': picks,
-                    'p': {n: p[n] for n in picks}, 'h': {n: h[n] for n in picks if n in h}}
+                    'p': {n: p[n] for n in picks}, 'h': {n: h[n] for n in picks if n in h}, 'fd': chave_fd(mapa, div, ev)}
         if casa and fora:
             out[eid]['eq'] = [casa['n'], fora['n']]
     return out
@@ -340,14 +358,21 @@ def por_extenso(nome, g):
     return nome
 
 
-def mensagem(dia, d):
+def mensagem(dia, d, altas=None):
+    """altas: {id do jogo: resultado de `mais_altas`}"""
+    altas = altas or {}
     num = lambda x, n=0: ('%.*f' % (n, x)).replace('.', ',')  # noqa: E731
     hora = lambda g: pd.utc(g['kickoff']).astimezone(quedas.LISBOA).strftime('%H:%M')  # noqa: E731
     jogos = list(d['jogos'].values())
+    dos = {id(g): altas.get(eid) or {} for eid, g in d['jogos'].items()}
+
+    def ha(g, x):
+        o = dos[id(g)].get(x)
+        return '; há a %s' % num(o[0], 2) if o else ''
 
     def linhas(f, n):
         c = sorted(((g['p'][x], x, g) for g in jogos for x in g['picks'] if FAMILIA[x] == f), key=lambda t: (-t[0], t[2]['kickoff'], t[2]['home']))
-        return ['%s %% (%s) <b>%s</b>, %s – %s, %s' % (num(100 * p), num(1 / p, 2), html.escape(por_extenso(x, g)), html.escape(str(g['home'])), html.escape(str(g['away'])), hora(g))
+        return ['%s %% (%s%s) <b>%s</b>, %s – %s, %s' % (num(100 * p), num(1 / p, 2), ha(g, x), html.escape(por_extenso(x, g)), html.escape(str(g['home'])), html.escape(str(g['away'])), hora(g))
                 for p, x, g in c[:n]]
     for n in range(NA_MENSAGEM, 0, -1):
         corpo = []
@@ -357,7 +382,7 @@ def mensagem(dia, d):
                 corpo += ['<b>%s</b>%s' % (titulo, ' (estimada, sem odd da Pinnacle)' if f == 'ambas' else '')] + c + ['']
         texto = '\n'.join(['<b>Previsões de %s</b>' % '/'.join(reversed(dia.split('-')[1:])),
                            '%d %s. Em cada mercado, as mais prováveis com odd mínima de %s ou mais:' % (len(jogos), 'jogo' if len(jogos) == 1 else 'jogos', num(ODD_MIN, 2)), ''] + corpo +
-                          ['Entre parênteses, a odd mínima: abaixo dela a casa paga de menos.', '<a href="%s">Todos os jogos e o perfil de cada um</a>' % SITE])
+                          ['Entre parênteses, a odd mínima: abaixo dela a casa paga de menos.' + (' «Há a» é a odd mais alta que vi entre várias casas.' if any(dos.values()) else ''), '<a href="%s">Todos os jogos e o perfil de cada um</a>' % SITE])
         if len(texto) <= LIMITE:
             break
     return texto
@@ -405,7 +430,7 @@ def notify(state, now, send, obter=descarrega):
     d = dias[dia]
     if d['status'] not in (None, 'falhou'):
         return 0
-    d['status'] = send(mensagem(dia, d))
+    d['status'] = send(mensagem(dia, d, {eid: mais_altas(state, g) for eid, g in d['jogos'].items()}))
     return int(d['status'] == 'entregue')
 
 
@@ -470,7 +495,7 @@ def public(state, now):
         kickoff = pd.utc(ev.get('starts') or g['kickoff'])
         agora = pinnacle(ev, now) if ev and kickoff > now else {}
         ft = _ft(state, eid)
-        out['jogos'].append(dict(g, eid=eid, kickoff=pd.iso(kickoff), agora={n: agora[n] for n in g['p'] if n in agora}, ft=ft,
+        out['jogos'].append(dict(g, eid=eid, kickoff=pd.iso(kickoff), agora={n: agora[n] for n in g['p'] if n in agora}, altas=mais_altas(state, g), ft=ft,
                                  familia={n: FAMILIA[n] for n in g['picks']}, nomes={n: por_extenso(n, g) for n in g['picks']},
                                  deu={n: _deu(n, ft) for n in g['p']} if ft else None))
     out['jogos'].sort(key=lambda g: (g['kickoff'], g['home']))

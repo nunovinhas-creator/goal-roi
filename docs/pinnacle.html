@@ -231,7 +231,7 @@
   .fontes summary { cursor: pointer; font-size: .75rem; font-weight: 500; padding: 4px 0; } .fontes ul { margin: 2px 0 0; padding-left: 18px; }
   /* Previsões */
   .pv { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 0 0 10px; }
-  .pv .muted { font-size: .8rem; } .pv button, #pf-mais { width: 100%; min-height: 44px; margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--accent-bg); color: var(--ink); }
+  .pv .muted, .pv .ha { font-size: .8rem; } .pv button, #pf-mais { width: 100%; min-height: 44px; margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--accent-bg); color: var(--ink); }
   .pv-t { width: 100%; margin-top: 8px; font-size: .92rem; } .pv-t th { font-size: .72rem; font-weight: 600; color: var(--mut); text-align: right; padding: 2px 0; } .pv-t td { padding: 5px 0; border-top: 1px solid var(--line); text-align: right; }
   .pv-t th:first-child, .pv-t td:first-child { text-align: left; }
   .pf-l { list-style: none; margin: 6px 0 14px; padding: 0; } .pv-t { table-layout: fixed; } .pv-t td { vertical-align: top; white-space: normal; overflow-wrap: anywhere; } .pv-t th { white-space: normal; } .pv-t th + th { width: 19%; } .pv-t th:nth-child(3) { width: 14%; }
@@ -277,7 +277,8 @@
     <div class="kpis" id="pv-kpis"></div>
     <div class="tabs" id="pv-ordem" role="group" aria-label="Mercado"></div>
     <div id="pv-jogos"><p class="empty">A carregar…</p></div>
-    <details><summary>O que é a odd mínima</summary><p class="sub">É 1 a dividir pela percentagem da Pinnacle. Abaixo dela a casa paga de menos. Acima dela paga mais do que a Pinnacle acha justo. Nos testes, comprar na 1xBet 2 a 3 % acima do justo valeu 2,5 a 4 % em relação à odd final, mas falta provar o lucro.</p></details>
+    <details><summary>O que é a odd mínima</summary><p class="sub">É 1 a dividir pela percentagem da Pinnacle. Abaixo dela a casa paga de menos. Acima dela paga mais do que a Pinnacle acha justo.</p></details>
+    <details><summary>Acima da mínima: como se procura a odd mais alta</summary><p class="sub">À terça e à sexta o <a href="https://www.football-data.co.uk/matches.php" target="_blank" rel="noopener">football-data.co.uk</a> publica a odd mais alta entre várias casas para o 1X2, o Mais/Menos de 2,5 e um handicap. Quando alguma paga mais do que a mínima, sai uma mensagem no Telegram e fica aqui registada. Nos jogos que a recolha ainda não segue, a mínima vem da média do mercado. Em 18 529 apostas iguais, de 2019/20 a 2025/26, a odd mais alta deu +2,5 % até 2022/23 e +2,7 % depois. À odd média das casas, as mesmas apostas perderam 1,4 a 1,7 %. Daqui para a frente ainda não está provado, e a odd mais alta pode ser de uma casa que não usas.</p></details>
     <details><summary>Como se escolhe</summary><p class="sub">Em cada mercado, a hipótese mais provável que pague pelo menos 1,40 e tenha 50 % ou mais. No 1X2 só entra o favorito, e o handicap fica do mesmo lado. As sugestões de um jogo nunca se contradizem. Nos handicaps 0, −1 e +1 a aposta pode ser devolvida, e a percentagem conta só quando não é. A Pinnacle não nos chega com odd de ambas marcam: essa percentagem é calculada a partir do 1X2 e do Mais de 2,5.</p></details>
   </section>
   <section id="perfil">
@@ -302,7 +303,7 @@
   <div class="fontes" data-fontes="oddspapi pinnapi" data-campos="abertura fecho resultados"></div>
   <section id="padrao-foco">
     <h2>Padrão em foco: o Under cai, aposta-se Over</h2>
-    <p class="sub">Quando o Under 2,5 da Pinnacle cai 12 % ou mais em 24 h, aposta-se Mais de 2,5. É um teste: 1 unidade simulada por jogo, à odd da Pinnacle 15 a 90 min antes do início. Cada jogo que cumpre gera um alerta no Telegram. É o único aviso jogo a jogo; de manhã sai também a mensagem das <a href="#previsoes">Previsões</a>.</p>
+    <p class="sub">Quando o Under 2,5 da Pinnacle cai 12 % ou mais em 24 h, aposta-se Mais de 2,5. É um teste: 1 unidade simulada por jogo, à odd da Pinnacle 15 a 90 min antes do início. Cada jogo que cumpre gera um alerta no Telegram. É o único aviso jogo a jogo; de manhã sai também a mensagem das <a href="#previsoes">Previsões</a> e, quando há odds novas de várias casas, a das que pagam acima da mínima.</p>
     <p id="pf-verdict"></p>
     <details class="mo-list" open><summary id="pf-watch-title">Jogos a vigiar</summary><div class="mi-list" id="pf-watch"></div></details>
     <h3 class="sub2">Teste (só jogos novos)</h3>
@@ -739,7 +740,7 @@
     renderIdeias(L.motor_ideias || {});
     renderFoco(L.motor_foco || {});
     renderPadrao(L.padrao_foco || {});
-    Previsoes.mostra(L.previsoes || {});
+    Previsoes.mostra(Object.assign({}, L.previsoes, {melhores: L.melhores_odds}));
     renderQM(L.quedas_multiplas || {});
   }).catch(function () {
     statusParts.live = '<span>A recolha ao vivo ainda não publicou dados.</span>'; status();

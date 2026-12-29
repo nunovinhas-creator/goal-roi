@@ -1,7 +1,7 @@
 name: Pinnacle ao vivo (pinnapi) — odds pré-jogo de 20 em 20 min
 # Lê a pinnapi (odds pré-jogo de futebol, no máximo 95 pedidos por dia) e as fontes de resultados, corre o Pensador, o cérebro e os
-# testes em curso, e envia as mensagens do Telegram (padrão em foco e previsões do dia: TG_BOT_TOKEN, TG_CHAT_ID). Os perfis das
-# equipas vêm uma vez por dia do football-data.co.uk. Estado e relatório vão para o ramo `pinnapi-dados` (não toca em main).
+# testes em curso, e envia as mensagens do Telegram (padrão em foco, previsões do dia e odds acima da mínima: TG_BOT_TOKEN, TG_CHAT_ID). Os perfis
+# das equipas e a odd mais alta entre casas vêm do football-data.co.uk, sem chave. Estado e relatório vão para o ramo `pinnapi-dados` (não toca em main).
 on:
   workflow_dispatch:
   schedule:

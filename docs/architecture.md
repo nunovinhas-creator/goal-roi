@@ -27,6 +27,7 @@ O site (`docs/`) é estático, publicado pelo GitHub Pages a partir do `main`, e
 | `estado_partes.py`, `publish_data_branch.sh` | Ler e publicar os ramos de dados sem perder jogos |
 | `fontes.py`, `backtest_hist.py` | Atribuição das fontes; extracto para o Backtest |
 | `previsoes.py` | Previsões do dia: lê os jogos das 18 ligas, escolhe os mercados mais prováveis e envia uma mensagem por manhã ([ADR 0013](adr/0013-previsoes-do-dia.md)) |
+| `melhores_odds.py` | Odds acima da mínima: lê a odd mais alta entre várias casas (football-data), compara com a Pinnacle, avisa e regista ([ADR 0014](adr/0014-odd-mais-alta.md)) |
 
 Fora da produção: `research/blackbox/` é um laboratório de investigação com dependências próprias. Nenhum workflow o corre e nada o importa
 ([ADR 0012](adr/0012-blackbox.md)). Só a página `docs/blackbox.html` vem de lá.

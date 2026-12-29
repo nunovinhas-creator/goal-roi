@@ -220,7 +220,7 @@ class Dia(unittest.TestCase):
         self.assertEqual(pv.public({}, NOW)['jogos'], [])
         self.assertIn('previsoes', pl.public(pl.load_state('/nonexistent'), NOW))
         html = (ROOT/'docs/pinnacle.html').read_text(encoding='utf-8')
-        for x in ('Previsoes.mostra(L.previsoes || {})', 'id="v-previsoes"', 'href="#previsoes"', "if (v === 'previsoes') Previsoes.abre()"):
+        for x in ('Previsoes.mostra(Object.assign({}, L.previsoes, {melhores: L.melhores_odds}))', 'id="v-previsoes"', 'href="#previsoes"', "if (v === 'previsoes') Previsoes.abre()"):
             self.assertIn(x, html)
         self.assertLess(html.index('src="previsoes.js"'), html.index('Previsoes.mostra'))
         self.assertIs(q.LISBOA, pv.quedas.LISBOA)
