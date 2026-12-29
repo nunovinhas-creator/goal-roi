@@ -13,6 +13,7 @@ produção corre de 20 em 20 minutos só com a biblioteca padrão; este trabalho
 - Cada experiência tem um identificador feito da configuração, do código e dos dados.
 
 **Rejeitado.** Um workflow com a pesquisa agendada: repetir a procura nos mesmos jogos só gasta a amostra de teste. Juntar isto ao
-Cross-Market Lab: esse tem um teste final a decorrer, com regras congeladas, que o Black Box não lê nem altera.
+Cross-Market Lab: esse tem um teste final a decorrer, com seis estratégias congeladas, e uma só leitura. O Black Box usa alguns
+dos mesmos jogos com outras regras e não calcula nenhuma das seis.
 
 **Consequências.** Um padrão que saia daqui só passa a teste em produção com regra pré-registada e jogos novos, como o padrão em foco.

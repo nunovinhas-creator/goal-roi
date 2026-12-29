@@ -14,7 +14,7 @@ Laboratório à parte da produção. Lê cópias dos ramos de dados, não escrev
 | Mercados e liquidação de apostas | `scripts/markets.py` | chaves `ml`, `ah`, `tot`, `tt`; liquida linhas de quarto | a definição; a conta em vector é própria e um teste confirma que dá o mesmo em todas as chaves e resultados até 6-6 |
 | Resultados | `settlement.py`, `results_extra.py`, `results_espn.py`, `results_sportscore.py` | escada de fontes (BSD, ESPN, SportScore, Highlightly, OddsPapi) com correspondência de nomes | os resultados publicados e as funções de nomes |
 | Testes em curso | `drops_thinker.py`, `drops_brain.py`, `motor_*.py`, `padrao_foco.py`, `alerta_*.py` | regras fixas com apostas simuladas | nada; só a regra do alerta foi refeita para a pôr à prova |
-| Cross-Market Lab | `cross_market/` | seis estratégias congeladas, teste final até 28/02/2027 | as séries de 08 a 22/12 (`cross-market-dados`); o teste final não foi tocado |
+| Cross-Market Lab | `cross_market/` | seis estratégias congeladas, teste final até 28/02/2027 | as séries de 08 a 22/12 (`cross-market-dados`). As seis estratégias não foram calculadas nos jogos do teste final, desde 24/12; esses jogos entram aqui com outras regras |
 | Site | `docs/` | páginas estáticas que lêem os ramos de dados | estilos comuns |
 | Arquivo | ramo `arquivo/antes-da-limpeza-2026-12-28` | sinais do bot, ledger, `results_bsd.json`, `results_hl.json` | nada: ver abaixo |
 
