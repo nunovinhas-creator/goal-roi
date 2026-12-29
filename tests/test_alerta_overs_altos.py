@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import alerta_overs_altos as oa  # noqa: E402
 import alerta_quedas_multiplas as q  # noqa: E402
 import padrao_foco as pf  # noqa: E402
+import previsoes  # noqa: E402
 import pinnapi_live as pl  # noqa: E402
 
 NOW = dt.datetime(2026, 12, 20, 10, 0, tzinfo=dt.timezone.utc)
@@ -72,9 +73,9 @@ class Envio(unittest.TestCase):
         self.assertEqual(q.notify(state, NOW, q.silent), 0)
         self.assertEqual({r['group'] for r in q.public(state, NOW)['rows']}, {'over', 'home'})
 
-    def test_so_o_padrao_em_foco_envia_para_o_telegram(self):
+    def test_so_o_padrao_em_foco_e_as_previsoes_enviam_para_o_telegram(self):
         send = lambda t: 'entregue'  # noqa: E731
-        self.assertEqual([m for _, m, how in pl.alert_plan(send, True) if how is not q.silent], [pf])
+        self.assertEqual([m for _, m, how in pl.alert_plan(send, True) if how is not q.silent], [pf, previsoes])
         self.assertTrue(all(how is q.silent for _, _, how in pl.alert_plan(send, False)))
 
     def test_sem_mensagem_continua_a_ser_medido(self):

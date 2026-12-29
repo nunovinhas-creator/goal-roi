@@ -17,7 +17,7 @@
       });
     });
   }
-  function all() { Array.prototype.forEach.call(document.querySelectorAll('table'), label); }
+  function all() { Array.prototype.forEach.call(document.querySelectorAll('table:not(.pv-t)'), label); }   // as das Previsões já cabem
   var pending = false;
   function later() {
     if (pending) return;

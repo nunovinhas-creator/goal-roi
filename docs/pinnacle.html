@@ -229,6 +229,18 @@
   details.mo-list { padding: 0; border: 0; background: none; } details.mo-list > summary { padding: 8px 0; font-size: 1.05rem; }
   .fontes p { margin: 0; } .fontes a { color: inherit; } .fontes details { margin: 4px 0 0; padding: 0; border: 0; background: none; }
   .fontes summary { cursor: pointer; font-size: .75rem; font-weight: 500; padding: 4px 0; } .fontes ul { margin: 2px 0 0; padding-left: 18px; }
+  /* Previsões */
+  .pv { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 0 0 10px; }
+  .pv .muted { font-size: .8rem; } .pv button, #pf-mais { width: 100%; min-height: 44px; margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--accent-bg); color: var(--ink); }
+  .pv-t { width: 100%; margin-top: 8px; font-size: .92rem; } .pv-t th { font-size: .72rem; font-weight: 600; color: var(--mut); text-align: right; padding: 2px 0; } .pv-t td { padding: 5px 0; border-top: 1px solid var(--line); text-align: right; }
+  .pv-t th:first-child, .pv-t td:first-child { text-align: left; }
+  .pv-o, .pf-l { list-style: none; margin: 6px 0 14px; padding: 0; } .pv-o li { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); } .pv-o .muted { font-size: .82rem; align-self: center; }
+  #pv-ordem, #pf-grupos { display: flex; gap: 8px; overflow-x: auto; margin: 12px 0; scrollbar-width: none; } #pv-ordem button, #pf-grupos button { flex: none; }
+  .pf-esc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; } .pf-esc .l { grid-column: 1 / -1; } .pf-esc label { font-size: .8rem; color: var(--mut); }
+  .pf-esc select { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font-size: 16px; }
+  #pf-equipas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf-l li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .pf-l b { font-size: 1.2rem; text-align: right; } .pf-l .muted { font-size: .8rem; text-align: right; }
+  .pf-l .br { position: relative; height: 8px; border-radius: 4px; background: var(--track); } .pf-l .br i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--mark); } .pf-l .br u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
 </style>
 <meta name="theme-color" content="#0b1220">
 <link rel="stylesheet" href="mobile.css">
@@ -239,12 +251,13 @@
 
 <header class="head">
   <h1>Drops <span>Pinnacle</span></h1>
-  <p>Quedas de odds da Pinnacle: o Pensador, o motor de sinais, as regras em teste e o backtest.</p>
+  <p>As previsões do dia, o Pensador, o motor de sinais, as regras em teste e o backtest.</p>
   <div class="status" id="status">A carregar…</div>
   <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M5 20 L55 45 L85 35 L130 80 L195 110"/><path d="M160 110 H195 V75"/></svg>
 </header>
 
 <nav class="tabsbar" id="tabs">
+  <a href="#previsoes" data-v="previsoes">Previsões<span class="n" id="n-previsoes">·</span></a>
   <a href="#pensador" data-v="pensador">Pensador<span class="n" id="n-pensador">·</span></a>
   <a href="#overs" data-v="overs">Overs altos<span class="n" id="n-overs">·</span></a>
   <a href="#ultima-hora" data-v="ultima-hora">Última hora<span class="n" id="n-ultima-hora">·</span></a>
@@ -255,12 +268,41 @@
   <a href="#estado" data-v="estado">Estado e método</a>
 </nav>
 
+<!-- 1. PREVISÕES -->
+<div class="view" id="v-previsoes" hidden>
+  <div class="fontes" data-fontes="pinnapi" data-campos="resultados"></div>
+  <section>
+    <h2 id="pv-titulo">Previsões do dia</h2>
+    <p class="sub">Todas as manhãs, a partir das 9h00, lê os jogos das 18 ligas europeias, escolhe os mercados mais prováveis de cada um e manda uma mensagem no Telegram. A percentagem que conta é a da Pinnacle, sem margem. O perfil é o que aconteceu em jogos parecidos.</p>
+    <div class="kpis" id="pv-kpis"></div>
+    <div id="pv-overs-bloco" hidden><h3 class="sub2">Mais de 2,5 com mais acerto previsto</h3><ul class="pv-o" id="pv-overs"></ul></div>
+    <div class="tabs" id="pv-ordem" role="group" aria-label="Ordem dos jogos"><button type="button" data-o="hora" aria-pressed="true">Por hora</button><button type="button" data-o="acerto" aria-pressed="false">Por acerto</button></div>
+    <div id="pv-jogos"><p class="empty">A carregar…</p></div>
+    <details><summary>O que é a odd mínima</summary><p class="sub">É 1 a dividir pela percentagem da Pinnacle. Abaixo dela a casa paga de menos. Acima dela paga mais do que a Pinnacle acha justo. Nos testes, comprar na 1xBet 2 a 3 % acima do justo valeu 2,5 a 4 % em relação à odd final, mas falta provar o lucro.</p></details>
+  </section>
+  <section id="perfil">
+    <h2>Perfil do jogo</h2>
+    <p class="sub">Compara os golos que as duas equipas marcam e sofrem e mostra o que aconteceu nos 800 jogos mais parecidos, entre 45 mil. Serve para perceber o jogo, não para achar odds altas: quando o perfil dizia mais do que a odd, aconteceu o que a odd dizia (27 053 apostas desde 2023/24, ROI de −12,1 %).</p>
+    <p class="empty" id="pf-vazio">Os perfis das equipas ainda não foram lidos.</p>
+    <div id="pf-corpo" hidden>
+      <div class="pf-esc"><label class="l">Liga<select id="pf-liga"></select></label><label>Casa<select id="pf-casa"></select></label><label>Fora<select id="pf-fora"></select></label></div>
+      <div class="kpis" id="pf-equipas"></div>
+      <p class="sub" id="pf-placar"></p>
+      <div class="tabs" id="pf-grupos" role="group" aria-label="Mercados"><button type="button" data-g="t" aria-pressed="true">Todos</button><button type="button" data-g="g">Golos</button><button type="button" data-g="r">Resultado</button><button type="button" data-g="p">Partes</button><button type="button" data-g="c">Cantos</button><button type="button" data-g="k">Cartões</button></div>
+      <p class="sub">O traço e a diferença em pontos comparam com duas equipas médias da mesma liga.</p>
+      <ul class="pf-l" id="pf-lista"></ul>
+      <button type="button" id="pf-mais" hidden></button>
+      <p class="sub">Perfis: últimos 20 jogos de campeonato, até <span id="pf-ate">—</span>, de <a href="https://www.football-data.co.uk/" target="_blank" rel="noopener">football-data.co.uk</a>. Não conta lesões, castigos nem onzes.</p>
+    </div>
+  </section>
+</div>
+
 <!-- 2. PENSADOR -->
 <div class="view" id="v-pensador" hidden>
   <div class="fontes" data-fontes="oddspapi pinnapi" data-campos="abertura fecho resultados"></div>
   <section id="padrao-foco">
     <h2>Padrão em foco: o Under cai, aposta-se Over</h2>
-    <p class="sub">Quando o Under 2,5 da Pinnacle cai 12 % ou mais em 24 h, aposta-se Mais de 2,5. É um teste: 1 unidade simulada por jogo, à odd da Pinnacle 15 a 90 min antes do início. Cada jogo que cumpre gera um alerta no Telegram. É o único alerta em vigor.</p>
+    <p class="sub">Quando o Under 2,5 da Pinnacle cai 12 % ou mais em 24 h, aposta-se Mais de 2,5. É um teste: 1 unidade simulada por jogo, à odd da Pinnacle 15 a 90 min antes do início. Cada jogo que cumpre gera um alerta no Telegram. É o único aviso jogo a jogo; de manhã sai também a mensagem das <a href="#previsoes">Previsões</a>.</p>
     <p id="pf-verdict"></p>
     <details class="mo-list" open><summary id="pf-watch-title">Jogos a vigiar</summary><div class="mi-list" id="pf-watch"></div></details>
     <h3 class="sub2">Teste (só jogos novos)</h3>
@@ -587,6 +629,7 @@
 
 <script src="backtest-core.js"></script>
 <script src="fontes.js"></script>
+<script src="previsoes.js"></script>
 <script>
 (function () {
   var SRC = 'https://raw.githubusercontent.com/nunovinhas-creator/goal-roi/pinnacle-dados/pinnacle.json';
@@ -645,10 +688,11 @@
 
   // ---------------------------------------------------------------- separadores
   function show(v) {
-    var ok = ['pensador', 'overs', 'ultima-hora', 'motor', 'quedas', 'backtest', 'liquidacao', 'estado'];
+    var ok = ['previsoes', 'pensador', 'overs', 'ultima-hora', 'motor', 'quedas', 'backtest', 'liquidacao', 'estado'];
     if (ok.indexOf(v) < 0) v = 'pensador';
     ok.forEach(function (k) { document.getElementById('v-' + k).hidden = k !== v; });
     Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a) { a.classList.toggle('on', a.getAttribute('data-v') === v); });
+    if (v === 'previsoes') Previsoes.abre();
     if (v === 'backtest') { var runFuture = function () { if (typeof window.btRefreshFuture12h === 'function') window.btRefreshFuture12h(false); }; if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function () { setTimeout(runFuture, 0); }, { once: true }); } else { setTimeout(runFuture, 0); } }
   }
   window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
@@ -695,6 +739,7 @@
     renderIdeias(L.motor_ideias || {});
     renderFoco(L.motor_foco || {});
     renderPadrao(L.padrao_foco || {});
+    Previsoes.mostra(L.previsoes || {});
     renderQM(L.quedas_multiplas || {});
   }).catch(function () {
     statusParts.live = '<span>A recolha ao vivo ainda não publicou dados.</span>'; status();

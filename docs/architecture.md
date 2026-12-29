@@ -8,7 +8,7 @@ inteiramente em GitHub Actions, só com a biblioteca padrão do Python. As decis
 
 | Workflow | Quando | O que faz | Escreve em |
 |---|---|---|---|
-| `pinnapi-live.yml` | de 20 em 20 min (cadeia própria) | Odds pré-jogo, liquidação, Pensador, cérebro, testes em curso e o alerta do Telegram, em duas fases ([ADR 0004](adr/0004-pinnapi-two-phase-telegram.md)) | `pinnapi-dados` |
+| `pinnapi-live.yml` | de 20 em 20 min (cadeia própria) | Odds pré-jogo, liquidação, Pensador, cérebro, testes em curso, previsões do dia e as mensagens do Telegram, em duas fases ([ADR 0004](adr/0004-pinnapi-two-phase-telegram.md)) | `pinnapi-dados` |
 | `oddspapi-recolha.yml` | 06:17 e 14:17 UTC | Pede o histórico à OddsPapi. Único com a chave; não pode escrever ([ADR 0005](adr/0005-oddspapi-recolha-separada.md)) | — (artefacto de 7 dias) |
 | `pinnacle-drops.yml` | de hora a hora e no fim de cada recolha | Junta a recolha, liquida e publica. Sem a chave OddsPapi | `pinnacle-dados` |
 | `cross-market-lab.yml` | de 30 em 30 min (cadeia própria) | Painel e teste final do Cross-Market Lab. Sem segredos nem pedidos de odds ([ADR 0010](adr/0010-cross-market-lab.md)) | `cross-market-painel-dados` |
@@ -26,13 +26,16 @@ O site (`docs/`) é estático, publicado pelo GitHub Pages a partir do `main`, e
 | `markets.py` | Mercados e linhas: ficha de cada jogo, liquidação de uma aposta |
 | `estado_partes.py`, `publish_data_branch.sh` | Ler e publicar os ramos de dados sem perder jogos |
 | `fontes.py`, `backtest_hist.py` | Atribuição das fontes; extracto para o Backtest |
+| `previsoes.py` | Previsões do dia: lê os jogos das 18 ligas, escolhe os mercados mais prováveis e envia uma mensagem por manhã ([ADR 0013](adr/0013-previsoes-do-dia.md)) |
 
 Fora da produção: `research/blackbox/` é um laboratório de investigação com dependências próprias. Nenhum workflow o corre e nada o importa
 ([ADR 0012](adr/0012-blackbox.md)). Só a página `docs/blackbox.html` vem de lá.
+`research/perfil/modelo.py` refaz os dois ficheiros do perfil que o separador Previsões usa.
 
 ### O que está em teste
 
-Tudo são apostas simuladas de 1 unidade à odd da Pinnacle. Só o padrão em foco envia mensagens.
+Tudo são apostas simuladas de 1 unidade à odd da Pinnacle. Só o padrão em foco avisa jogo a jogo. As previsões do dia não são um teste nem
+uma aposta simulada: dizem o que é mais provável e contam se aconteceu.
 
 | Teste | Ficheiro | Quando se decide |
 |---|---|---|
@@ -54,9 +57,10 @@ Ligações a respeitar: a última hora e os Overs altos usam os registos e as fu
 
 | Onde | O quê |
 |---|---|
-| `main` `data/` | `team_aliases.json` (nomes de equipas, lido pela liquidação) e `ledger/team_aliases.csv` (lido pelo Backtest) |
+| `main` `data/` | `team_aliases.json` (nomes de equipas, lido pela liquidação), `perfil_equipas.json` (344 equipas: nome na Pinnacle e no football-data) e `ledger/team_aliases.csv` (lido pelo Backtest) |
 | `pinnapi-dados`, `pinnacle-dados`, `cross-market-painel-dados` | um único commit por publicação, substituído com `--force-with-lease` ([ADR 0002](adr/0002-data-branches-orphan-lease.md)). Os dois da Pinnacle não publicam se fossem perder jogos ou fechos, e guardam-nos em partes por dia ([ADR 0009](adr/0009-estados-em-partes.md)) |
 | `cross-market-dados` | séries de odds ao longo do dia, recuperadas a 22/12 para o Cross-Market Lab; arquivo de estudo |
+| `main` `docs/perfil-*` | 45 686 jogos sem nomes nem datas e as constantes do perfil; lidos pela página e por `previsoes.py` |
 | `ledger-fonte-*`, `arquivo/antes-da-limpeza-2026-12-28` | arquivo; nada os lê ([ADR 0011](adr/0011-limpeza-2026-12-28.md)) |
 
 ### Horas do fecho Pinnacle (`pinnapi-dados`)

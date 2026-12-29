@@ -50,6 +50,13 @@
   <div class="kpi"><small>Quedas múltiplas</small><strong>—</strong></div>
 </div>
 
+<h2>Para hoje</h2>
+<div class="cards" role="navigation" aria-label="Para hoje">
+  <a class="card main" href="pinnacle.html#previsoes">
+    <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 2v4M16 2v4M5 9h14M9 15l2 2 4-4"/></svg></span>
+    <span><b>Previsões do dia</b><small>Os jogos de hoje, os mercados mais prováveis e o perfil das equipas. Mensagem às 9h00</small></span><span class="go">›</span></a>
+</div>
+
 <h2>Em teste</h2>
 <div class="cards" role="navigation" aria-label="Em teste">
   <a class="card main" href="pinnacle.html#pensador">
@@ -108,7 +115,7 @@
     document.getElementById('status').innerHTML = 'Última recolha: <b>' + when(L.generated_at_utc) + '</b>';
     var P = (L.quedas_multiplas || {}).prereg || {};
     var today = day(new Date());
-    var F = L.padrao_foco || {};   // o único alerta do Telegram desde 28/12/2026
+    var F = L.padrao_foco || {};   // o único alerta jogo a jogo no Telegram; a mensagem das previsões não conta aqui
     var todayRows = (F.open || []).concat(F.past || []).filter(function (r) { return r.status === 'entregue' && day(new Date(r.kickoff)) === today; });
     var games = {};
     todayRows.forEach(function (r) { games[r.eid] = r; });
