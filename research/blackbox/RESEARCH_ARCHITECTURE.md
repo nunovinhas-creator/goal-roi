@@ -35,7 +35,7 @@ Laboratório à parte da produção. Lê cópias dos ramos de dados, não escrev
 | 6. Que jogos têm resultado verificado? | 921 têm-no nas duas recolhas e coincidem todos. Os outros têm uma fonte |
 | 7. As fontes reconciliam-se? | sim, com um cuidado: os nomes não chegam. 306 jogos comuns às duas recolhas só se encontram pelas próprias odds |
 | 8. O que se reaproveita? | liquidação, nomes de equipas, leitura dos estados em partes |
-| 9. Que pressupostos dão erro? | seis, todos com a correcção usada, em [DATA_AUDIT.md](DATA_AUDIT.md) |
+| 9. Que pressupostos dão erro? | sete, todos com a correcção usada, em [DATA_AUDIT.md](DATA_AUDIT.md) |
 
 ## Como está montado
 

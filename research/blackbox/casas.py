@@ -115,6 +115,23 @@ def banca(R, dia):
     return bt.banca(L, None)
 
 
+def frescura(C):
+    """A odd da Pinnacle desta fonte está actual? Por época: jogos com o 1X2 igual à sexta ou terça e no fecho, e distância à média das casas."""
+    out = []
+    for s in np.unique(C.ep):
+        r = dict(epoca=str(s))
+        for b in ('PS', 'Avg'):
+            a, f = C.odds('1x2', b), C.odds('1x2', b, True)
+            q = (C.ep == s) & np.isfinite(a).all(1) & np.isfinite(f).all(1)
+            r['iguais_' + b], r['n_' + b] = float((np.abs(a[q] - f[q]) < 1e-9).all(1).mean()) if q.sum() >= 50 else None, int(q.sum())
+        for nm, fim in (('pre', False), ('fecho', True)):
+            x, y = C.justa('1x2', 'PS', fim, 'potência'), C.justa('1x2', 'Avg', fim, 'potência')
+            q = (C.ep == s) & np.isfinite(x).all(1) & np.isfinite(y).all(1)
+            r['distancia_' + nm] = float(100 * np.abs(x[q] - y[q]).mean()) if q.sum() >= 50 else None
+        out.append(r)
+    return out
+
+
 def europa(C):
     dia, out = C.dia, {}
     P = {**C.per, 'depois do treino': ~C.per['treino'], 'tudo': np.ones(len(dia), bool)}
@@ -131,6 +148,8 @@ def europa(C):
             if len(R) >= 100:
                 out['casas'].append(dict(casa=nm + (', comissão de %d %%' % round(100 * com) if com else ''), mercados='os três' if b in TRES else '1X2', epocas=sorted({str(x) for x in C.ep[R[:, 0].astype(int)]}), **resumo(R, dia),
                                          depois=resumo(fatia(R, P['depois do treino']), dia)))
+    out['tectos'] = [dict(tecto=None if cap > 1e6 else cap, periodo=k, **resumo(fatia(R, P[k]), dia)) for cap in (5., 10., 15., 30., 1e9) for R in [C.apostas(cap=cap)] for k in ('tudo', 'depois do treino')]
+    out['frescura'] = frescura(C)
     # sem a Pinnacle: a média das casas como referência, que existe em todas as épocas
     R = C.apostas(ref='Avg')
     out['sem_pinnacle'] = [dict(periodo=k, **resumo(fatia(R, q), dia)) for k, q in P.items()]

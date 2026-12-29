@@ -165,6 +165,17 @@ def tab_casas_ataques(A):
     return tabela(['Ataque', 'O que sobra', ''], [(k, f(x), 'resiste' if x['resiste'] else '**falha**') for k, x in A.items()], (1,))
 
 
+def tab_casas_tectos(L):
+    f = {(r['tecto'], r['periodo']): r for r in L}
+    return tabela(['Odds até', 'Apostas', 'Valor no fecho da Pinnacle (95 %)', 'ROI (95 %)', 'Depois do treino: apostas', 'valor (95 %)', 'ROI (95 %)'],
+                  [('sem limite' if t is None else v(t, 0), *(x for k in ('tudo', 'depois do treino') for x in (mil(f[(t, k)]['n']), med(f[(t, k)]['pinnacle']), med(f[(t, k)]['roi'])))) for t in dict.fromkeys(r['tecto'] for r in L)], range(1, 7))
+
+
+def tab_casas_frescura(L):
+    return tabela(['Época', 'Pinnacle: jogos com a mesma odd à sexta e no fecho', 'Média das casas: o mesmo', 'Distância entre as duas à sexta', 'Distância no fecho'],
+                  [(EPOCA(r['epoca']), v(r['iguais_PS'], 1, pct=True), v(r['iguais_Avg'], 1, pct=True), v(r['distancia_pre'], 2) + ' pp', v(r['distancia_fecho'], 2) + ' pp') for r in L if r['iguais_PS'] is not None], range(1, 5))
+
+
 def tab_casas_goalroi(L):
     return tabela(['Hora', 'A 1xBet paga acima do justo da Pinnacle', 'Apostas', 'Jogos com oportunidade', 'Jogos vistos', 'Valor previsto', 'Valor no fecho, mesma linha (95 %)', 'ROI (95 %)'],
                   [(r['hora'], r['grupo'], mil(r['n']), mil(r['jogos']), mil(r['jogos_vistos']), v(r['previsto'], 1, True, True), med(r['pinnacle']), med(r['roi'])) for r in L], range(2, 8))
@@ -732,7 +743,7 @@ def main(base, saida, ensaios=()):
              replica=tab_replica(X['precos']['replica']), empate=tab_empate(X['precos']['empate']), empate_epocas=tab_empate_epocas(X['precos']['empate']), empate_faixas=tab_empate_faixas(X['precos']['empate']), empate_ataques=tab_empate_ataques(X['precos']['empate']), empate_margem=tab_empate_margem(X['empate']), padroes_resultado=tab_resultado(P),
              casas_periodos=tab_casas([r for r in Z['europa']['limiares'] if r['periodo'] != 'depois do treino'], ('limiar', 'periodo'), ('Paga acima do justo', 'Período'), lambda x: 'mais de ' + v(x, 0, pct=True)),
              casas_mercados=tab_casas([r for r in Z['europa']['mercados'] if r['periodo'] != 'depois do treino'], ('mercado', 'periodo'), ('Mercado', 'Período')), casas_epocas=tab_casas(Z['europa']['epocas'], ('epoca',), ('Época',), EPOCA),
-             casas_livros=tab_casas_livros(Z['europa']['casas']), casas_ataques=tab_casas_ataques(Z['europa']['ataques']), casas_goalroi=tab_casas_goalroi(Z['goalroi']),
+             casas_livros=tab_casas_livros(Z['europa']['casas']), casas_ataques=tab_casas_ataques(Z['europa']['ataques']), casas_goalroi=tab_casas_goalroi(Z['goalroi']), casas_tectos=tab_casas_tectos(Z['europa']['tectos']), casas_frescura=tab_casas_frescura(Z['europa']['frescura']),
              atributos=dic, atributos_europa=dic_eu, amostra=amostra, tacas=tacas, fontes_resultado=fontes_res,
              procedimento=tabela(CAB_CONTA, [linha_conta('método repetido, decisão %s' % t_, B['procedimento ' + k]) for k, t_ in (('T6', '6 h antes'), ('T2', '2 h antes'), ('T0', 'no início'))]
                                  + [linha_conta('20 melhores do treino, decisão %s' % t_, B['carteira ' + k]) for k, t_ in (('T6', '6 h antes'), ('T2', '2 h antes'), ('T0', 'no início'))] + [linha_conta(k.replace('carteira Europa', '20 melhores do treino, Europa').replace('U1 Europa', 'alerta, Europa').replace('U1', 'alerta às').replace('às início', 'no início'), r) for k, r in B.items() if k.startswith(('carteira Europa', 'U1'))], range(1, 11)),

@@ -78,7 +78,7 @@
     const p1 = E[0], p2 = E.find(e => e.nome === '2024/25');
     ['A melhor odd exige conta em dezenas de casas. Numa só, há muito menos oportunidades e o lucro nos resultados não está provado em nenhuma.',
       'As odds das várias casas são da mesma tarde, não do mesmo minuto. Um preço ' + pct(.02, 0) + ' pior do que o publicado apaga o valor.',
-      'Está a encolher: de ' + pct(p1.pinnacle[0], 1, true) + ' em ' + p1.nome + ' para ' + pct(p2.pinnacle[0], 1, true) + ' em ' + p2.nome + '. As casas também limitam quem ganha.',
+      'Está a encolher: de ' + pct(p1.pinnacle[0], 1, true) + ' em ' + p1.nome + ' para ' + pct(p2.pinnacle[0], 1, true) + ' em ' + p2.nome + '. Em 2025/26 a Pinnacle desta fonte ficou em parte parada e a época não serve para julgar. As casas também limitam quem ganha.',
       'Nas ligas do Goal-ROI, a 1xBet paga 2 a 10 % acima do justo da Pinnacle em ' + g.map(x => mil(x.jogos) + ' de ' + mil(x.vistos)).join(' jogos às 6 h e em ') + ' às 2 h. O valor no fecho é ' + g.map(x => pct(x.pinnacle[0], 1, true)).join(' e ') + ': positivo, mas ainda pode ser zero.',
       'Falta guardar, à mesma hora, a odd da Pinnacle e a de uma segunda casa. Com isso, cerca de ' + mil(Math.ceil(c.chega / 10) * 10) + ' apostas chegam para confirmar o valor.'].forEach(x => $('casas-lim').appendChild(el('li', '', x)));
   }

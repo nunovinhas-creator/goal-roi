@@ -49,7 +49,7 @@ As letras: **R** e **C** são estudos do resultado do jogo; **M** e **S**, do mo
 
 ## Comparar casas
 
-Esta regra não saiu da pesquisa. É conhecida ([Kaunitz, Zhong e Kreiner, 2017](https://arxiv.org/abs/1710.02824)): apostar quando a melhor odd do mercado paga mais do que o preço justo. Aqui o preço justo é o da Pinnacle, recolhido na mesma tarde. Mostram-se todos os limiares calculados.
+Esta regra não saiu da pesquisa. É conhecida ([Kaunitz, Zhong e Kreiner, 2017](https://arxiv.org/abs/1710.02824)): apostar quando a melhor odd do mercado paga mais do que o preço justo. Aqui o preço justo é o da Pinnacle, recolhido na mesma tarde. O projecto já a tinha medido a 23 e a 25/12, com os mesmos dados; o que há de novo são os períodos separados, os ataques e a repetição no Goal-ROI. Mostram-se todos os limiares calculados, com odds até 15.
 
 <!-- tabela:casas_periodos -->
 | Paga acima do justo | Período | Apostas | Odd média | Valor previsto | Valor no fecho da Pinnacle (95 %) | Valor no fecho da média das casas (95 %) | ROI (95 %) | Lucro (u) | Maior queda (u) |
@@ -96,7 +96,9 @@ Os ataques, só com as épocas depois do treino e o limiar de 2 %:
 <!-- fim -->
 
 - Resiste a quase tudo. Falha com um preço 2 % pior, ou com 1 % pior e o juiz mais exigente.
-- O valor desce de época para época, e o número de oportunidades também. Pelo segundo juiz, em 2025/26 já fica ligeiramente abaixo de zero.
+- O valor desce de época para época, e o número de oportunidades também.
+- 2025/26 não serve para julgar a regra. A Pinnacle desta fonte ficou em parte parada, como mostra a tabela abaixo, e uma odd parada inventa oportunidades: é por isso que o segundo juiz as dá como negativas. Só com 2023/24 e 2024/25 o valor é +2,0 % por um juiz e +1,1 % pelo outro.
+- A lição é prática: a regra só vale com uma odd da Pinnacle actual e com hora.
 - Os resultados confirmam o sentido, sem o provarem depois do treino.
 
 <!-- tabela:casas_epocas -->
@@ -109,6 +111,32 @@ Os ataques, só com as épocas depois do treino e o limiar de 2 %:
 | 2023/24 | 1 646 | 3,34 | +3,6 % | +2,2 % (+1,7 % a +2,6 %) | +1,4 % (+0,9 % a +1,8 %) | +3,9 % (−3,0 % a +11,2 %) | +65 | 39 |
 | 2024/25 | 1 340 | 3,40 | +3,9 % | +1,7 % (+1,2 % a +2,3 %) | +0,9 % (+0,3 % a +1,4 %) | +3,3 % (−4,8 % a +11,9 %) | +44 | 41 |
 | 2025/26 | 476 | 3,55 | +4,5 % | +1,9 % (+0,7 % a +3,0 %) | −0,8 % (−1,8 % a +0,3 %) | −3,5 % (−16,3 % a +8,1 %) | −17 | 35 |
+<!-- fim -->
+
+A Pinnacle desta fonte está actual?
+
+<!-- tabela:casas_frescura -->
+| Época | Pinnacle: jogos com a mesma odd à sexta e no fecho | Média das casas: o mesmo | Distância entre as duas à sexta | Distância no fecho |
+|---|--:|--:|--:|--:|
+| 2019/20 | 0,1 % | 0,1 % | 0,43 pp | 0,47 pp |
+| 2020/21 | 0,3 % | 0,3 % | 0,39 pp | 0,46 pp |
+| 2021/22 | 0,1 % | 0,1 % | 0,47 pp | 0,55 pp |
+| 2022/23 | 0,0 % | 0,0 % | 0,44 pp | 0,53 pp |
+| 2023/24 | 0,0 % | 0,0 % | 0,42 pp | 0,53 pp |
+| 2024/25 | 0,0 % | 0,0 % | 0,40 pp | 0,49 pp |
+| 2025/26 | 5,4 % | 0,0 % | 0,62 pp | 0,92 pp |
+<!-- fim -->
+
+O tecto de 15 nas odds não escolhe o resultado:
+
+<!-- tabela:casas_tectos -->
+| Odds até | Apostas | Valor no fecho da Pinnacle (95 %) | ROI (95 %) | Depois do treino: apostas | valor (95 %) | ROI (95 %) |
+|---|--:|--:|--:|--:|--:|--:|
+| 5 | 14 405 | +2,5 % (+2,4 % a +2,6 %) | +3,2 % (+1,1 % a +5,5 %) | 3 060 | +2,3 % (+1,9 % a +2,6 %) | +5,2 % (+0,5 % a +10,0 %) |
+| 10 | 15 464 | +2,5 % (+2,3 % a +2,6 %) | +2,9 % (+0,7 % a +5,1 %) | 3 377 | +2,0 % (+1,7 % a +2,3 %) | +3,1 % (−1,7 % a +7,7 %) |
+| 15 | 15 719 | +2,5 % (+2,3 % a +2,6 %) | +2,4 % (+0,2 % a +4,7 %) | 3 462 | +2,0 % (+1,6 % a +2,3 %) | +2,7 % (−2,3 % a +7,7 %) |
+| 30 | 15 847 | +2,5 % (+2,4 % a +2,7 %) | +2,6 % (+0,3 % a +5,0 %) | 3 492 | +2,0 % (+1,7 % a +2,4 %) | +1,8 % (−3,1 % a +6,9 %) |
+| sem limite | 15 870 | +2,5 % (+2,4 % a +2,7 %) | +2,5 % (+0,2 % a +4,9 %) | 3 500 | +2,1 % (+1,8 % a +2,4 %) | +1,6 % (−3,3 % a +6,7 %) |
 <!-- fim -->
 
 A repetição no Goal-ROI usa a 1xBet contra a Pinnacle da recolha própria, que tem hora:

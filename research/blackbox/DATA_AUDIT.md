@@ -118,6 +118,8 @@ Os 408 resultados de taça ficaram de fora dos estudos do resultado. Os jogos co
 
 **6. Uma odd que desce é uma probabilidade que sobe.** A margem também mexe. Nos totais passa de cerca de 5,9 % às 6 h para 6,1 % às 2 h e 5,5 % no início. Por isso os movimentos medem-se em probabilidade justa, e as odds em bruto são outra variável.
 
+**7. A Pinnacle do football-data é a do momento.** Até 2024/25, sim. Em 2025/26 está em parte parada: 5,4 % dos jogos têm a mesma odd à sexta e no fecho, quando antes eram 0,0 a 0,3 %, e no fecho fica a 0,92 pp da média das casas, quando antes ficava a 0,46 a 0,55. Os estudos europeus usam a média das casas como preço justo e a Bet365 como odd; a Pinnacle só entra nas variáveis que a comparam com a média e em «comparar casas», onde essa época é posta de lado no juízo final.
+
 Três jogos de sub-19 tinham o resultado do jogo sénior do mesmo dia; ficaram sem resultado. Nove registos repetidos saíram ([lista](EXCLUDED.csv)).
 
 ## O que isto implica na produção

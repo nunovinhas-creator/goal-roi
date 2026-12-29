@@ -21,10 +21,10 @@ Classe é o que o percurso de validação permite dizer ([definições](VALIDATI
 
 ### 1. Comparar casas
 
-A regra é conhecida e não saiu desta pesquisa. Foi posta à prova com os dados que há.
+A regra é conhecida e não saiu desta pesquisa. O projecto já a tinha medido a 23 e a 25/12; aqui foi posta à prova por períodos, atacada e repetida no Goal-ROI.
 
 - **A favor.** O valor no fecho é positivo no treino, na validação e no teste, nos três mercados e em 17 de 18 ligas depois do treino.
-- **Contra.** Está a encolher: +2,9 % em 2019/20, +1,7 % em 2024/25. Com a média das casas como juiz, 2025/26 já fica ligeiramente abaixo de zero. Um preço 2 % pior do que o publicado apaga tudo. E os resultados depois do treino não chegam para prova: ROI +2,7 % (−2,3 a +7,7).
+- **Contra.** Está a encolher: +2,9 % em 2019/20, +1,7 % em 2024/25. Em 2025/26 a Pinnacle desta fonte ficou em parte parada e a época não serve para julgar. Um preço 2 % pior do que o publicado apaga tudo. E os resultados depois do treino não chegam para prova: ROI +2,7 % (−2,3 a +7,7).
 - **Na prática.** A melhor odd exige conta em dezenas de casas, e as casas limitam quem ganha.
 - **Com o que o projecto já recolhe.** A 1xBet paga 2 a 10 % acima do justo da Pinnacle em 6 a 7 % dos jogos. O valor no fecho é positivo, +1,1 % e +2,6 %, mas são 48 e 77 jogos: ainda pode ser zero.
 
