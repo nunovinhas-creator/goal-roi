@@ -165,11 +165,47 @@ class Dia(unittest.TestCase):
         self.assertTrue(all(p <= 1 / 1.4 for p in g['p'].values()))
         self.assertEqual(self.corre(s, NOW + dt.timedelta(hours=1)), (0, []))
 
-    def test_sem_jogos_ou_sem_odds_frescas_nao_diz_nada(self):
-        for events in ({}, {'2': ev(league='Egypt - Premier League')}, {'1': ev(visto=200)}):
+    def test_sem_nada_para_prever_espera_ate_as_10_e_depois_avisa_uma_vez(self):
+        for events in ({}, {'1': ev(visto=200)}, {'2': ev(league='Egypt - Premier League', visto=200)}):
             s = {'events': events, 'games': {}}
             self.assertEqual(self.corre(s), (0, []))
             self.assertEqual(s[pv.BOX]['dias'], {})
+            n, out = self.corre(s, NOW + dt.timedelta(hours=1))
+            self.assertEqual((n, len(out)), (1, 1))
+            self.assertIn('Previsões de 30/12', out[0])
+            self.assertIn('não encontrei jogos', out[0])
+            self.assertEqual(self.corre(s, NOW + dt.timedelta(hours=2)), (0, []))
+            p = pv.public(s, NOW + dt.timedelta(hours=2))
+            self.assertEqual((p['dia'], p['jogos'], p['outras'], p['status']), ('2026-12-30', [], False, 'entregue'))
+
+    def test_sem_jogos_das_18_ligas_saem_os_das_outras_com_registo_a_parte(self):
+        s = {'events': {'2': ev('Zamalek', 'Enppi', 'Egypt - Cup & Shield'), '3': ev(league='Egypt - Cup', h=30)}, 'games': {}}
+        n, out = self.corre(s, obter=falha)                  # não espera pelos perfis: não servem para estas ligas
+        self.assertEqual((n, list(s[pv.BOX]['dias']['2026-12-30']['jogos'])), (1, ['2']))
+        self.assertIn('Hoje não há previsões das 18 ligas. <b>Outras ligas</b>: 1 jogo.', out[0])
+        self.assertIn('Zamalek – Enppi, 15:05 (Egypt - Cup &amp; Shield)', out[0])
+        self.assertNotIn('perfil', out[0])
+        s['games'] = {'2': {'ft': [2, 1]}}
+        p = pv.public(s, NOW + dt.timedelta(hours=9))
+        self.assertEqual((p['outras'], p['jogos'][0]['h'], p['jogos'][0]['league']), (True, {}, 'Egypt - Cup & Shield'))
+        self.assertEqual([v['n'] for v in p['registo'].values()], [0] * 4)
+        self.assertEqual((p['registo_outras']['n'], p['registo_outras']['certas']), (3, 3))
+        antes = p['registo_outras']
+        s[pv.BOX]['dias'].update({'2027-02-%02d' % i: {'em': 'x', 'jogos': {}, 'status': 'entregue'} for i in range(1, pv.DIAS + 1)})
+        pv.poda(s)
+        self.assertNotIn('2026-12-30', s[pv.BOX]['dias'])
+        self.assertEqual((pv.public(s, NOW)['registo_outras'], [v['n'] for v in pv.public(s, NOW)['registo'].values()]), (antes, [0] * 4))
+
+    def test_a_pagina_diz_o_que_se_passa_hoje(self):
+        casos = [{'dia': '2026-12-30', 'hora': 9, 'jogos': [1]}, {'dia': None, 'hora': 9, 'jogos': []}, {'dia': '2026-12-31', 'jogos': []},
+                 {'dia': '2026-12-31', 'jogos': [1], 'outras': True}, {'dia': '2026-12-31', 'jogos': [1], 'outras': False}]
+        js = 'const P=require(%s);console.log(JSON.stringify(%s.map(d=>P.nota(d,"2026-12-31"))))' % (json.dumps(str(ROOT/'docs/previsoes.js')), json.dumps(casos))
+        r = json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout)
+        self.assertIn('Estas são as de 30/12/2026', r[0])
+        self.assertEqual(r[1], 'As previsões de hoje saem a partir das 9h00.')
+        self.assertIn('Hoje não há jogos', r[2])
+        self.assertIn('outras ligas', r[3])
+        self.assertEqual(r[4], '')
 
     def test_sem_rede_espera_ate_as_10_e_depois_sai_so_com_a_pinnacle(self):
         s = {'events': {'1': ev(h=8)}, 'games': {}}

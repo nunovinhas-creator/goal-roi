@@ -16,7 +16,10 @@ Handicap: só linhas inteiras e meias até 1,5. Nas inteiras a aposta pode ser d
 quando a Pinnacle não os oferece, saem do 1X2 dela, que diz o mesmo.
 
 Os perfis vêm do football-data.co.uk (CSV públicos, época actual e anterior), uma vez por dia. Se falhar, ficam os últimos; sem nenhuns,
-a previsão sai só com a Pinnacle. Em dias sem jogos dessas ligas não há mensagem. Corre dentro de scripts/pinnapi_live.py. Não aposta dinheiro e não gasta pedidos da pinnapi.
+a previsão sai só com a Pinnacle. Corre dentro de scripts/pinnapi_live.py. Não aposta dinheiro e não gasta pedidos da pinnapi.
+
+Há sempre mensagem (pedido do Nuno, 31/12/2026): em dias sem jogos das 18 ligas saem os das outras, assim identificados e sem perfil, com
+registo à parte; se não houver nenhuns, uma linha a dizê-lo.
 """
 import collections
 import csv
@@ -316,14 +319,14 @@ def medidas(casa, fora, liga):
     return [100 * x for x in (*casa['g'][:2], *fora['g'][:2], math.log(sum(liga['golos']) / 2))]
 
 
-def candidatos(state, now, ligas):
-    """[(id, jogo, liga)] das 18 ligas que começam entre agora e as 06:00 de amanhã (Lisboa)."""
+def candidatos(state, now, ligas, outras=False):
+    """[(id, jogo, liga)] das 18 ligas que começam entre agora e as 06:00 de amanhã (Lisboa). outras: os das restantes, com liga None."""
     dia = now.astimezone(quedas.LISBOA).date() + dt.timedelta(days=1)
     fim = dt.datetime.combine(dia, dt.time(FIM), quedas.LISBOA)
     out = []
     for eid, ev in (state.get('events') or {}).items():
         div, kickoff = ligas.get(ev.get('league')), pd.utc(ev.get('starts'))
-        if div and kickoff and now + dt.timedelta(minutes=ANTES_MIN) < kickoff < fim:
+        if bool(div) != outras and kickoff and now + dt.timedelta(minutes=ANTES_MIN) < kickoff < fim:
             out.append((eid, ev, div))
     return out
 
@@ -363,7 +366,11 @@ def mensagem(dia, d, altas=None):
     altas = altas or {}
     num = lambda x, n=0: ('%.*f' % (n, x)).replace('.', ',')  # noqa: E731
     hora = lambda g: pd.utc(g['kickoff']).astimezone(quedas.LISBOA).strftime('%H:%M')  # noqa: E731
-    jogos = list(d['jogos'].values())
+    titulo_dia = '<b>Previsões de %s</b>' % '/'.join(reversed(dia.split('-')[1:]))
+    jogos, outras = list(d['jogos'].values()), d.get('outras')
+    if not jogos:
+        return '%s\nHoje não encontrei jogos por começar com odds que cheguem para uma previsão. A próxima mensagem sai amanhã, a partir das %dh00.' % (titulo_dia, HORA)
+    quantos = '%d %s' % (len(jogos), 'jogo' if len(jogos) == 1 else 'jogos')
     dos = {id(g): altas.get(eid) or {} for eid, g in d['jogos'].items()}
 
     def ha(g, x):
@@ -372,7 +379,7 @@ def mensagem(dia, d, altas=None):
 
     def linhas(f, n):
         c = sorted(((g['p'][x], x, g) for g in jogos for x in g['picks'] if FAMILIA[x] == f), key=lambda t: (-t[0], t[2]['kickoff'], t[2]['home']))
-        return ['%s %% (%s%s) <b>%s</b>, %s – %s, %s' % (num(100 * p), num(1 / p, 2), ha(g, x), html.escape(por_extenso(x, g)), html.escape(str(g['home'])), html.escape(str(g['away'])), hora(g))
+        return ['%s %% (%s%s) <b>%s</b>, %s – %s, %s' % (num(100 * p), num(1 / p, 2), ha(g, x), html.escape(por_extenso(x, g)), html.escape(str(g['home'])), html.escape(str(g['away'])), hora(g) + (' (%s)' % html.escape(str(g['league'])) if outras else ''))
                 for p, x, g in c[:n]]
     for n in range(NA_MENSAGEM, 0, -1):
         corpo = []
@@ -380,9 +387,9 @@ def mensagem(dia, d, altas=None):
             c = linhas(f, n)
             if c:
                 corpo += ['<b>%s</b>%s' % (titulo, ' (estimada, sem odd da Pinnacle)' if f == 'ambas' else '')] + c + ['']
-        texto = '\n'.join(['<b>Previsões de %s</b>' % '/'.join(reversed(dia.split('-')[1:])),
-                           '%d %s. Em cada mercado, as mais prováveis com odd mínima de %s ou mais:' % (len(jogos), 'jogo' if len(jogos) == 1 else 'jogos', num(ODD_MIN, 2)), ''] + corpo +
-                          ['Entre parênteses, a odd mínima: abaixo dela a casa paga de menos.' + (' «Há a» é a odd mais alta que vi entre várias casas.' if any(dos.values()) else ''), '<a href="%s">Todos os jogos e o perfil de cada um</a>' % SITE])
+        texto = '\n'.join([titulo_dia, '%s. Em cada mercado, as mais prováveis com odd mínima de %s ou mais:' % (
+                           'Hoje não há previsões das 18 ligas. <b>Outras ligas</b>: ' + quantos if outras else quantos, num(ODD_MIN, 2)), ''] + corpo +
+                          ['Entre parênteses, a odd mínima: abaixo dela a casa paga de menos.' + (' «Há a» é a odd mais alta que vi entre várias casas.' if any(dos.values()) else ''), '<a href="%s">Todos os jogos%s</a>' % (SITE, '' if outras else ' e o perfil de cada um')])
         if len(texto) <= LIMITE:
             break
     return texto
@@ -405,8 +412,9 @@ def actualiza(state, now, obter):
 
 
 def notify(state, now, send, obter=descarrega):
-    """Uma vez por dia, a partir das 09:00 de Lisboa: actualiza os perfis, prevê, regista e envia. Sem jogos das 18 ligas, ou sem
-    odds frescas para eles, não faz nada e volta a ver na recolha seguinte. -> mensagens entregues"""
+    """Uma vez por dia, a partir das 09:00 de Lisboa: actualiza os perfis, prevê, regista e envia. Sem jogos das 18 ligas
+    vale o que houver nas outras. Se faltarem os perfis ou não houver nada para prever, volta a ver na recolha seguinte até às 10:00.
+    -> mensagens entregues"""
     box = state.setdefault(BOX, {})
     dias = box.setdefault('dias', {})
     local = now.astimezone(quedas.LISBOA)
@@ -416,16 +424,21 @@ def notify(state, now, send, obter=descarrega):
     if dia not in dias:
         mapa = carrega('data/perfil_equipas.json')
         jogos = candidatos(state, now, mapa['ligas'])
-        if not jogos:
-            return 0
     actualiza(state, now, obter)                           # se falhou, volta a tentar mesmo depois de a mensagem sair
     if dia not in dias:
-        if box.get('perfis_dia') != dia and local.hour < ESPERA_ATE:
+        cedo = local.hour < ESPERA_ATE
+        if jogos and box.get('perfis_dia') != dia and cedo:
             return 0                                       # tenta outra vez na recolha seguinte, daqui a 20 min
-        jogos = prever(state, now, jogos, mapa)
-        if not jogos:
-            return 0
-        dias[dia] = {'em': pd.iso(now), 'jogos': jogos, 'status': None}
+        d = {'em': pd.iso(now), 'jogos': prever(state, now, jogos, mapa), 'status': None}
+        if not d['jogos']:
+            if cedo and jogos:
+                return 0                                   # há jogos das 18 ligas, mas ainda sem odds frescas
+            d['jogos'] = prever(state, now, candidatos(state, now, mapa['ligas'], True), mapa)
+            if d['jogos']:
+                d['outras'] = True
+            elif cedo:
+                return 0
+        dias[dia] = d
         poda(state)
     d = dias[dia]
     if d['status'] not in (None, 'falhou'):
@@ -470,12 +483,19 @@ def _junta(a, b):
     return {k: [x + y for x, y in zip(a.get(k) or [0, 0., 0], b[k])] for k in b}
 
 
+def _registo(state, soma, dias, outras):
+    """As outras ligas contam-se à parte: o registo das 18 fica comparável de um dia para o outro."""
+    return _junta(soma or {}, _soma(state, [d for d in dias if bool(d.get('outras')) == outras]))
+
+
 def poda(state):
     """Só os últimos DIAS dias ficam jogo a jogo; os outros passam para a soma."""
     box = state[BOX]
     velhos = sorted(box['dias'])[:-DIAS]
     if velhos:
-        box['soma'] = _junta(box.get('soma') or {}, _soma(state, [box['dias'].pop(d) for d in velhos]))
+        saem = [box['dias'].pop(d) for d in velhos]
+        for k, outras in (('soma', False), ('soma_outras', True)):
+            box[k] = _registo(state, box.get(k), saem, outras)
 
 
 def public(state, now):
@@ -485,11 +505,12 @@ def public(state, now):
            'perfis': box.get('perfis'), 'erro': box.get('erro'), 'registo': None}
     if not dias:
         return out
-    s = _junta(box.get('soma') or {}, _soma(state, dias.values()))
-    out['registo'] = {k: {'n': n, 'previsto': round(p / n, 4), 'certas': c} if n else {'n': 0} for k, (n, p, c) in s.items()}
+    conta = lambda n, p, c: {'n': n, 'previsto': round(p / n, 4), 'certas': c} if n else {'n': 0}  # noqa: E731
+    out['registo'] = {k: conta(*x) for k, x in _registo(state, box.get('soma'), dias.values(), False).items()}
+    out['registo_outras'] = conta(*map(sum, zip(*_registo(state, box.get('soma_outras'), dias.values(), True).values())))
     out['dia'] = max(dias)
     d = dias[out['dia']]
-    out.update(em=d['em'], status='entregue' if d['status'] == 'entregue' else 'reservado' if str(d['status']).startswith('a_enviar:') else d['status'])
+    out.update(em=d['em'], outras=bool(d.get('outras')), status='entregue' if d['status'] == 'entregue' else 'reservado' if str(d['status']).startswith('a_enviar:') else d['status'])
     for eid, g in d['jogos'].items():
         ev = (state.get('events') or {}).get(eid) or {}
         kickoff = pd.utc(ev.get('starts') or g['kickoff'])

@@ -30,7 +30,10 @@ mercado; depois pediu que isso lesse os jogos do dia e lhe mandasse a previsão.
 - Handicap só em linhas inteiras e meias até 1,5. O −0,5 é o mesmo que vencer e fica no 1X2. As linhas de quarto ficam de fora.
   O 0 e o +0,5 saem do 1X2 quando a Pinnacle não os oferece.
 - Odd mínima = 1 / probabilidade. «Ambas marcam» vai sempre marcada como estimada: não se apresenta como odd da Pinnacle.
-- Uma mensagem por dia, na primeira recolha depois das 09:00 de Lisboa, pelas duas fases do ADR 0004. Sem jogos das 18 ligas não há mensagem.
+- Uma mensagem por dia, na primeira recolha depois das 09:00 de Lisboa, pelas duas fases do ADR 0004.
+- Há sempre mensagem (pedido do Nuno, 31/12/2026, depois de um dia sem jogos das 18 ligas ter parecido uma avaria). Sem jogos dessas ligas
+  saem os das outras, assim identificados, com o nome da liga e sem perfil; a medição acima já era de todas as ligas. O que acontece a essas
+  sugestões conta-se à parte. Sem jogo nenhum, depois das 10:00 sai uma linha a dizê-lo. A página mostra sempre a data de hoje.
 - Corre dentro do `pinnapi-live`: não gasta pedidos, não precisa de chaves novas, nem de workflow ou ramo novos. Os perfis vêm uma vez por dia
   dos CSV públicos do football-data.co.uk (36 ficheiros). Se falharem, ficam os anteriores; sem nenhuns, a previsão sai só com a Pinnacle.
 - Conta-se o que aconteceu a cada sugestão, por mercado, para se ver se a percentagem é verdadeira.
