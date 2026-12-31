@@ -102,4 +102,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sleep 1140   # ~20 min entre fotografias (72/dia) + quedas pinnapi a cada 85 min (17/dia) < 95
-          gh workflow run pinnapi-live.yml --ref main --repo "$GITHUB_REPOSITORY"
+          # a 31/12/2026 um erro 500 do GitHub neste pedido parou a recolha: repete durante ~5 min (cabe nos 30 do job). Um pedido a
+          # mais não faz mal: fica à espera no grupo de concorrência e o seguinte substitui-o.
+          for pausa in 15 30 60 90 120 0; do
+            if gh workflow run pinnapi-live.yml --ref main --repo "$GITHUB_REPOSITORY"; then exit 0; fi
+            echo "::warning::o GitHub recusou o pedido da próxima recolha"
+            sleep "$pausa"
+          done
+          exit 1
