@@ -61,4 +61,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sleep 1700   # ~30 min entre execuções; a recolha publica de 20 em 20 min
-          gh workflow run cross-market-lab.yml --ref main --repo "$GITHUB_REPOSITORY"
+          # se o GitHub responder com erro, repete durante ~5 min (cabe nos 50 do job), como na recolha ao vivo
+          for pausa in 15 30 60 90 120 0; do
+            if gh workflow run cross-market-lab.yml --ref main --repo "$GITHUB_REPOSITORY"; then exit 0; fi
+            echo "::warning::o GitHub recusou o pedido da próxima execução"
+            sleep "$pausa"
+          done
+          exit 1
